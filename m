@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitch-hls-client: 1.3.14 -> 1.4.0
-Date: Mon, 21 Apr 2025 08:16:50 +0000
-Message-ID: <400488.patch.4360b1663002@nixpkgs.nixlore.dev>
-In-Reply-To: <400488@nixpkgs.nixlore.dev>
-References: <400488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
+Date: Mon, 21 Apr 2025 08:19:07 +0000
+Message-ID: <400430.rc2052120249@nixpkgs.nixlore.dev>
+In-Reply-To: <400430.patch.1d315c8bb16c@nixpkgs.nixlore.dev>
+References: <400430@nixpkgs.nixlore.dev> <400430.patch.1d315c8bb16c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400488/commits/4360b1663002f5932e9be7ebed93ebba11416d05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052120249
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twitch-hls-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +          --replace-fail "/usr/share/man" "share/man"
+> +      '';
+> +
+> +      nativeBuildInputs = [
+> +        bashNonInteractive
+> +      ];
+> +
+> +      buildPhase = "# no build";
 
-diff --git a/pkgs/by-name/tw/twitch-hls-client/package.nix b/pkgs/by-name/tw/twitch-hls-client/package.nix
-index a0a2150e5189..7e2a7e5ffaee 100644
---- a/pkgs/by-name/tw/twitch-hls-client/package.nix
-+++ b/pkgs/by-name/tw/twitch-hls-client/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "twitch-hls-client";
--  version = "1.3.14";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "2bc4";
-     repo = "twitch-hls-client";
-     rev = version;
--    hash = "sha256-g7pnTu6NHvtge7vUyG1Cms6hv4ozPgawMUKYGU7VRak=";
-+    hash = "sha256-bMND6TFM2lpnUFE6BfrNF88JRImYJy/cGhbSjIWi974=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Suq+j4/lmkEMg6VlLT8UcPcVjDyBLyjUaqPXdqDo3dU=";
-+  cargoHash = "sha256-TvgRj6OyDcL0/I0o14CD8t2+VYu37kFXMwrS093uA1o=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+```suggestion
+      dontBuild = true;
+```

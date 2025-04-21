@@ -1,35 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FZDSLR" <FZDSLR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydralauncher: 3.4.0 -> 3.4.4
-Date: Mon, 21 Apr 2025 05:41:41 +0000
-Message-ID: <400464.patch.480ad8d96b35@nixpkgs.nixlore.dev>
-In-Reply-To: <400464@nixpkgs.nixlore.dev>
-References: <400464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] criu: support cross-compile for loongarch64-linux
+Date: Mon, 21 Apr 2025 05:41:44 +0000
+Message-ID: <400465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400464/commits/480ad8d96b3585d9881a08b24b945d50dead16e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400465
+X-GitHub-Login: FZDSLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
-index e2b8a72ee143..f020a7951433 100644
---- a/pkgs/by-name/hy/hydralauncher/package.nix
-+++ b/pkgs/by-name/hy/hydralauncher/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "hydralauncher";
--  version = "3.4.0";
-+  version = "3.4.4";
-   src = fetchurl {
-     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
--    hash = "sha256-d2ZtCAbj7xYkLhsuTPi9/ORb+Nkk5KbGvaDSaawqGcU=";
-+    hash = "sha256-7mYwjxfef9uiBI2idLUqQxJ4hiWiPVCdMnw1MaovUEM=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
+This fixes the criu package to support cross-compilation to loongarch64 architectures (tested on an x86 build host).
+- add new archmap for loongarch64.
+- move `libuuid` from `nativeBuildInputs` to `buildInputs`  to pass the cross-compilation process.
+
+The following pkgs have been tested on a x86 host:
+  - pkgs.criu
+  - pkgsCross.aarch64-multiplatform.criu
+  - pkgsCross.loongarch64-linux.criu
+
+---
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400465
+base-commit: 44e253b34d3ef8191ef67cbd41dc45ee4718aa5b

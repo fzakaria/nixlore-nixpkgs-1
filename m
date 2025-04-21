@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: switch instances of lib.teams.*.members to the new meta.teams attribute
-Date: Mon, 21 Apr 2025 06:19:51 +0000
-Message-ID: <400458.c2817733175@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2025 06:21:14 +0000
+Message-ID: <400458.c2817735098@nixpkgs.nixlore.dev>
 In-Reply-To: <400458@nixpkgs.nixlore.dev>
 References: <400458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400458#issuecomment-2817733175
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400458#issuecomment-2817735098
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably a good idea to only merge this when we get search (and diffing, trying to muck with the maintainer script to get that figured out)... or maintainers may disappear.
-
-That being said, thanks for taking these on!
+I agree. Currently this doesn't even eval yet, so we're still a ways away to get this merged.

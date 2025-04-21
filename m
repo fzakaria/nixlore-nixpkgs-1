@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `llvmPackages.stdenv` should be an actual Clang/LLVM toolchain
-Date: Mon, 17 Mar 2025 18:06:31 +0000
-Message-ID: <277564.c2730428657@nixpkgs.nixlore.dev>
-In-Reply-To: <277564@nixpkgs.nixlore.dev>
-References: <277564@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pyside6: Include missing wheels and scripts
+Date: Mon, 21 Apr 2025 17:01:47 +0000
+Message-ID: <277849.c2819024875@nixpkgs.nixlore.dev>
+In-Reply-To: <277849@nixpkgs.nixlore.dev>
+References: <277849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277564#issuecomment-2730428657
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277849#issuecomment-2819024875
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is likely to change with the LLVM refactoring that's coming which makes overrides easier.
+cc: @gebner @Enzime any plans for this?

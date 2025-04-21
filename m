@@ -1,45 +1,49 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
-Date: Mon, 21 Apr 2025 10:43:58 +0000
-Message-ID: <400430.c2818153923@nixpkgs.nixlore.dev>
-In-Reply-To: <400430@nixpkgs.nixlore.dev>
-References: <400430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayfirePlugins.qwf-overview: init at 1.0.0
+Date: Mon, 21 Apr 2025 10:45:03 +0000
+Message-ID: <400509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#issuecomment-2818153923
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400509
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This adds a new overview plugin for wayfire.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://codeberg.org/qtea/qwf-overview
 
-Command: `nixpkgs-review pr 400430 --package apparmor-teardown --package apparmor-parser --package nixosTests.apparmor --package dbus --package libapparmor --package apparmor-bin-utils --package apparmor-utils --package apparmor-pam --package systemd`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 test built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixosTests.apparmor
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 16 packages built:
-
-- apparmor-bin-utils
-- apparmor-pam
-- apparmor-parser
-- apparmor-teardown
-- apparmor-utils
-- dbus
-- dbus.debug (dbus.debug.debug, dbus.debug.dev, dbus.debug.doc, dbus.debug.lib, dbus.debug.man)
-- dbus.dev (dbus.dev.debug, dbus.dev.dev, dbus.dev.doc, dbus.dev.lib, dbus.dev.man)
-- dbus.doc (dbus.doc.debug, dbus.doc.dev, dbus.doc.doc, dbus.doc.lib, dbus.doc.man)
-- dbus.lib (dbus.lib.debug, dbus.lib.dev, dbus.lib.doc, dbus.lib.lib, dbus.lib.man)
-- dbus.man (dbus.man.debug, dbus.man.dev, dbus.man.doc, dbus.man.lib, dbus.man.man)
-- libapparmor
-- systemd
-- systemd.debug (systemd.debug.debug, systemd.debug.dev, systemd.debug.man)
-- systemd.dev (systemd.dev.debug, systemd.dev.dev, systemd.dev.man)
-- systemd.man (systemd.man.debug, systemd.man.dev, systemd.man.man)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400509
+base-commit: d4afce51c168e7dddf0d137ab7509e2ee36217ce

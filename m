@@ -1,15 +1,32 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Sun, 20 Apr 2025 19:30:31 +0000
-Message-ID: <361571.c2817307338@nixpkgs.nixlore.dev>
-In-Reply-To: <361571@nixpkgs.nixlore.dev>
-References: <361571@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2025 21:34:58 +0000
+Message-ID: <361571.rc2053023897@nixpkgs.nixlore.dev>
+In-Reply-To: <361571.patch.8f5d24c1b2a4@nixpkgs.nixlore.dev>
+References: <361571@nixpkgs.nixlore.dev> <361571.patch.8f5d24c1b2a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2817307338
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2053023897
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try and take a look tomorrow. Feel free to ping me in case I forget :)
+> diff --git a/nixos/modules/services/networking/pihole-ftl.md b/nixos/modules/services/networking/pihole-ftl.md
+> @@ -0,0 +1,124 @@
+> [...]
+> +```nix
+> +{
+> +  services.pihole-ftl = {
+> +    enable = true;
+> +    queryLogDeleter.enable = true;
+> +    lists = [
+> +      {
+> +        url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
+
+Consider adding:
+
+```suggestion
+        url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
+        # Or: url = "file://${pkgs.stevenblack-blocklist}/hosts";
+```

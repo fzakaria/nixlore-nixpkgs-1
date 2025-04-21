@@ -1,15 +1,55 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amnezia-vpn: 4.8.5.0 -> 4.8.6.0
-Date: Mon, 21 Apr 2025 18:02:01 +0000
-Message-ID: <400099.merged.1745258521@nixpkgs.nixlore.dev>
-In-Reply-To: <400099@nixpkgs.nixlore.dev>
-References: <400099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdl3-image: add option to disable stb and modernize
+Date: Mon, 21 Apr 2025 18:21:28 +0000
+Message-ID: <400078.c2819196370@nixpkgs.nixlore.dev>
+In-Reply-To: <400078@nixpkgs.nixlore.dev>
+References: <400078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400099
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400078#issuecomment-2819196370
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21c17995f55657aabcea716b48012c51c633d7ad.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400078`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- sdl3-image
+- sdl3-image.dev
+- sdl3-image.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- sdl3-image
+- sdl3-image.dev
+- sdl3-image.lib
+
+---
+### `x86_64-darwin`
+
+  :x: 3 packages failed to build:
+
+- sdl3-image
+- sdl3-image.dev
+- sdl3-image.lib
+
+---
+### `aarch64-darwin`
+
+  :x: 3 packages failed to build:
+
+- sdl3-image
+- sdl3-image.dev
+- sdl3-image.lib

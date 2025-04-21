@@ -1,90 +1,47 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.gitlab: add minimal test for gitlab-container-registry
-Date: Mon, 21 Apr 2025 16:39:51 +0000
-Message-ID: <400556.patch.19c1277a6a2e@nixpkgs.nixlore.dev>
-In-Reply-To: <400556@nixpkgs.nixlore.dev>
-References: <400556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readline: Fix MinGW Build
+Date: Mon, 21 Apr 2025 16:42:05 +0000
+Message-ID: <400557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400556/commits/19c1277a6a2e74c10bd02cab2aaa99b31ce568da
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400557
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd7583a7d91ffedf4a69a97e9cf9286b3fc2ef34)
----
- nixos/tests/gitlab.nix | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+This is needed to cross-compile Nix itself, among other things. The need for change I assume stems from toolchains / newer versions of C becoming more strict.
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index da27cfbbc195..b04c93ea03aa 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -42,6 +42,10 @@ in
- 
-         environment.systemPackages = with pkgs; [ git ];
- 
-+        networking.hosts."127.0.0.1" = [
-+          "registry.localhost"
-+          "pages.localhost"
-+        ];
-         virtualisation.memorySize = 6144;
-         virtualisation.cores = 4;
-         virtualisation.useNixStoreImage = true;
-@@ -59,6 +63,12 @@ in
-             localhost = {
-               locations."/".proxyPass = "http://unix:/run/gitlab/gitlab-workhorse.socket";
-             };
-+            "pages.localhost" = {
-+              locations."/".proxyPass = "http://localhost:8090";
-+            };
-+            "registry.localhost" = {
-+              locations."/".proxyPass = "http://localhost:4567";
-+            };
-           };
-         };
- 
-@@ -78,7 +88,7 @@ in
-           smtp.enable = true;
-           pages = {
-             enable = true;
--            settings.pages-domain = "localhost";
-+            settings.pages-domain = "pages.localhost";
-           };
-           extraConfig = {
-             incoming_email = {
-@@ -98,6 +108,14 @@ in
-             jwsFile = pkgs.runCommand "oidcKeyBase" { } "${pkgs.openssl}/bin/openssl genrsa 2048 > $out";
-           };
- 
-+          registry = {
-+            enable = true;
-+            certFile = "/var/lib/gitlab/registry_auth_cert";
-+            keyFile = "/var/lib/gitlab/registry_auth_key";
-+            externalAddress = "registry.localhost";
-+            externalPort = 443;
-+          };
-+
-           # reduce memory usage
-           sidekiq.concurrency = 1;
-           puma.workers = 2;
-@@ -210,6 +228,7 @@ in
-         gitlab.wait_for_unit("gitlab-sidekiq.service")
-         gitlab.wait_for_file("${nodes.gitlab.services.gitlab.statePath}/tmp/sockets/gitlab.socket")
-         gitlab.wait_until_succeeds("curl -sSf http://gitlab/users/sign_in")
-+        gitlab.wait_for_unit("docker-registry.service")
-       '';
- 
-       # The actual test of GitLab. Only push data to GitLab if
-@@ -447,6 +466,10 @@ in
-                   """
-               )
-               gitlab.succeed("test -s /tmp/archive.tar.bz2")
-+        ''
-+        + ''
-+          with subtest("Test docker registry http is available"):
-+              gitlab.succeed("curl -sSf http://registry.localhost")
-         '';
- 
-     in
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400557
+base-commit: b150da7bd4d82d10430e1fb08804000407428c00

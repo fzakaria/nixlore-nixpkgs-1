@@ -1,41 +1,48 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.cx-freeze: 8.0.0 -> 8.1.0
-Date: Mon, 21 Apr 2025 06:42:34 +0000
-Message-ID: <400473.patch.127bd2297376@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.cx-freeze: unbreak
+Date: Mon, 21 Apr 2025 06:42:35 +0000
+Message-ID: <400473.patch.3ba6ce02f269@nixpkgs.nixlore.dev>
 In-Reply-To: <400473@nixpkgs.nixlore.dev>
 References: <400473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400473/commits/127bd229737612fae210efad1482ceca7e18e52e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400473/commits/3ba6ce02f269a51e8b8a83ab27a5d37d581826ad
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cx-freeze/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cx-freeze/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
-index f6b327721f05..dd07a6f71cba 100644
+index dd07a6f71cba..0a0e530e58a8 100644
 --- a/pkgs/development/python-modules/cx-freeze/default.nix
 +++ b/pkgs/development/python-modules/cx-freeze/default.nix
-@@ -18,15 +18,15 @@
+@@ -33,7 +33,8 @@ buildPythonPackage rec {
+     sed -i /patchelf/d pyproject.toml
+     # Build system requirements
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=70.1,<76" "setuptools"
++      --replace-fail "setuptools>=70.1,<=78.1.0" "setuptools" \
++      --replace-fail "setuptools>=65.6.3,<=78.1.0" "setuptools"
+   '';
  
- buildPythonPackage rec {
-   pname = "cx-freeze";
--  version = "8.0.0";
-+  version = "8.1.0";
-   pyproject = true;
+   build-system = [
+@@ -47,6 +48,7 @@ buildPythonPackage rec {
+       distutils
+       packaging
+       setuptools
++      filelock
+     ]
+     ++ lib.optionals (pythonOlder "3.11") [
+       tomli
+@@ -55,7 +57,6 @@ buildPythonPackage rec {
+       importlib-metadata
+       typing-extensions
+     ]
+-    ++ lib.optional stdenv.hostPlatform.isLinux filelock
+     ++ lib.optional stdenv.hostPlatform.isDarwin dmgbuild;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
--    pname = "cx_freeze";
-+    pname = "cx_Freeze";
-     inherit version;
--    hash = "sha256-gOH4e7FS7Q+X98ZDXgI31Eqt6Zl5knxGJ3cTIqJdVQ0=";
-+    hash = "sha256-23hXovh4235rFMZrhW0SAggTquebJbAsxzqY+fBfeuA=";
-   };
- 
-   postPatch = ''
+   makeWrapperArgs = [

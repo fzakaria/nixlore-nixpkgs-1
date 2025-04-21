@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen-pipe: 0.1.48 -> 0.2.58
-Date: Sun, 20 Apr 2025 23:11:20 +0000
-Message-ID: <384611.closed.1745190680@nixpkgs.nixlore.dev>
-In-Reply-To: <384611@nixpkgs.nixlore.dev>
-References: <384611@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: python3Packages.pydantic-core
+Date: Mon, 21 Apr 2025 17:00:31 +0000
+Message-ID: <384709.c2819022564@nixpkgs.nixlore.dev>
+In-Reply-To: <384709@nixpkgs.nixlore.dev>
+References: <384709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384611
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384709#issuecomment-2819022564
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@raboof I think we can close this now

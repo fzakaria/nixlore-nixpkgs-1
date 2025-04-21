@@ -1,112 +1,90 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.embreex: init at 2.17.7.post6
-Date: Mon, 21 Apr 2025 17:29:51 +0000
-Message-ID: <400578.patch.5b705e3cdec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.trimesh: add optional-dependencies.easy
+Date: Mon, 21 Apr 2025 17:29:52 +0000
+Message-ID: <400578.patch.ed88e2ef17b2@nixpkgs.nixlore.dev>
 In-Reply-To: <400578@nixpkgs.nixlore.dev>
 References: <400578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400578/commits/5b705e3cdec52d7932b20b791d0f7e39b7b82e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400578/commits/ed88e2ef17b28ae56f34a2dfcc9867fc5c17c8d3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trimesh/embreex/
 ---
- .../python-modules/embreex/default.nix        | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/embreex/default.nix
+ .../python-modules/trimesh/default.nix        | 41 ++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/embreex/default.nix b/pkgs/development/python-modules/embreex/default.nix
-new file mode 100644
-index 000000000000..38b2904a2cbf
---- /dev/null
-+++ b/pkgs/development/python-modules/embreex/default.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  buildPythonPackage,
-+  embree2,
-+  cython,
-+  numpy,
-+  setuptools,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "embreex";
-+  version = "2.17.7.post6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "trimesh";
-+    repo = "embreex";
-+    tag = version;
-+    hash = "sha256-iLIfhngorSFOdkOvlCAJQXGQrVuRfBSDGzvjXOlQuHk=";
+diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
+index 10e2d252dc21..fb16df1046bc 100644
+--- a/pkgs/development/python-modules/trimesh/default.nix
++++ b/pkgs/development/python-modules/trimesh/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  python,
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
+@@ -7,6 +8,7 @@
+   pythonOlder,
+   numpy,
+   lxml,
++  trimesh,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -27,6 +29,31 @@ buildPythonPackage rec {
+ 
+   dependencies = [ numpy ];
+ 
++  optional-dependencies = with python.pkgs; {
++    easy =
++      [
++        colorlog
++        manifold3d
++        charset-normalizer
++        lxml
++        jsonschema
++        networkx
++        svg-path
++        pycollada
++        shapely
++        xxhash
++        rtree
++        httpx
++        scipy
++        pillow
++        # vhacdx # not packaged
++        mapbox-earcut
++      ]
++      ++ lib.optionals embreex.meta.available [
++        embreex
++      ];
 +  };
 +
-+  patches = [
-+    # https://github.com/trimesh/embreex/pull/7
-+    (fetchpatch {
-+      name = "fix-use-after-free.patch";
-+      url = "https://github.com/trimesh/embreex/commit/c6b047285419f8986fae962e2734a01522be7ef7.patch";
-+      hash = "sha256-s8x2vsqbsIR3aoNUDrYs2vQttuNY8lLJ6TC7H8FMRyQ=";
-+    })
-+  ];
-+
-+  build-system = [
-+    setuptools
-+    numpy
-+    cython
-+  ];
-+
-+  dependencies = [
-+    numpy
-+  ];
-+
-+  buildInputs = [
-+    embree2
-+    embree2.tbb
-+  ];
-+
+   nativeCheckInputs = [
+     lxml
+     pytestCheckHook
+@@ -39,7 +66,19 @@ buildPythonPackage rec {
+ 
+   pytestFlagsArray = [ "tests/test_minimal.py" ];
+ 
+-  pythonImportsCheck = [ "trimesh" ];
 +  pythonImportsCheck = [
-+    "embreex"
-+    "embreex.mesh_construction"
-+    "embreex.rtcore"
-+    "embreex.rtcore_scene"
-+    "embreex.triangles"
++    "trimesh"
++    "trimesh.ray"
++    "trimesh.path"
++    "trimesh.path.exchange"
++    "trimesh.scene"
++    "trimesh.voxel"
++    "trimesh.visual"
++    "trimesh.viewer"
++    "trimesh.exchange"
++    "trimesh.resources"
++    "trimesh.interfaces"
 +  ];
-+
-+  preCheck = ''
-+    # conflicts with $out
-+    rm -rf embreex/
-+  '';
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = {
-+    description = "Maintained PyEmbree fork, wrapper for Embree v2";
-+    homepage = "https://github.com/trimesh/embreex";
-+    changelog = "https://github.com/trimesh/embreex/releases/tag/${src.tag}";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ pbsds ];
-+    inherit (embree2.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a6a77d1ea23..0fe2cd819c26 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4395,6 +4395,8 @@ self: super: with self; {
  
-   embrace = callPackage ../development/python-modules/embrace { };
- 
-+  embreex = callPackage ../development/python-modules/embreex { };
-+
-   emcee = callPackage ../development/python-modules/emcee { };
- 
-   emoji = callPackage ../development/python-modules/emoji { };
+   meta = {
+     description = "Python library for loading and using triangular meshes";

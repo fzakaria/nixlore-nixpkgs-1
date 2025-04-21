@@ -1,23 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Partially revert "treewide: remove usage of deprecated apple_sdk framework stubs"
-Date: Mon, 21 Apr 2025 22:46:50 +0000
-Message-ID: <400565.c2819651591@nixpkgs.nixlore.dev>
-In-Reply-To: <400565@nixpkgs.nixlore.dev>
-References: <400565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cebra: init at 0.5.0
+Date: Mon, 21 Apr 2025 22:50:12 +0000
+Message-ID: <400673.c2819655753@nixpkgs.nixlore.dev>
+In-Reply-To: <400673@nixpkgs.nixlore.dev>
+References: <400673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400565#issuecomment-2819651591
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400673#issuecomment-2819655753
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be addressed by 8be10d8041af3735c039e74b8fd51dc59f78a8da.
+## `nixpkgs-review` result
 
-> when the temporary merge is successful
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-IIRC the merge will fail even when git can automatically solve the conflict, so these things are unfortunately sort of unavoidable with how haskell-updates works at the moment.
+Command: `nixpkgs-review pr 400673`
 
-> We had 6 months of deprecation
+---
+### `x86_64-linux`
 
-I must say that I've only heard of this change a few days ago…
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cebra
+- python312Packages.cebra.dist

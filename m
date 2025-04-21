@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: 1.1.5 -> 1.1.6
-Date: Mon, 21 Apr 2025 01:01:17 +0000
-Message-ID: <398773.c2817435379@nixpkgs.nixlore.dev>
-In-Reply-To: <398773@nixpkgs.nixlore.dev>
-References: <398773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsduck: 3.31-2761 -> 3.40-4165; fix Darwin build
+Date: Mon, 21 Apr 2025 01:46:53 +0000
+Message-ID: <398829.merged.1745200013@nixpkgs.nixlore.dev>
+In-Reply-To: <398829@nixpkgs.nixlore.dev>
+References: <398829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398773#issuecomment-2817435379
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398829
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 2338d7a0d43393a662898e31fe4f4d665898768f.

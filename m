@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: add dark mode and other styling improvements
-Date: Mon, 21 Apr 2025 11:18:13 +0000
-Message-ID: <400012.c2818209013@nixpkgs.nixlore.dev>
-In-Reply-To: <400012@nixpkgs.nixlore.dev>
-References: <400012@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.woob
+Date: Mon, 21 Apr 2025 11:18:35 +0000
+Message-ID: <399969.c2818209764@nixpkgs.nixlore.dev>
+In-Reply-To: <399969@nixpkgs.nixlore.dev>
+References: <399969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400012#issuecomment-2818209013
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399969#issuecomment-2818209764
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, great job! :)
+I'm not using woob anymore. Anyone willing to take over?

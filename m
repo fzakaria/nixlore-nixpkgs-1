@@ -1,46 +1,175 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "Schweber" <64630479+Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Nixos/modules: add `gammastep` module
-Date: Mon, 21 Apr 2025 10:55:11 +0000
-Message-ID: <400511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Nixos/modules: add `gammastep` module
+Date: Mon, 21 Apr 2025 10:55:12 +0000
+Message-ID: <400511.patch.9a31e9e419f5@nixpkgs.nixlore.dev>
+In-Reply-To: <400511@nixpkgs.nixlore.dev>
+References: <400511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400511/commits/9a31e9e419f59dc79d467d9836f98e4b0d344972
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a module for `gammastep`, the wayland compatible fork of `redshift`.
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/wayland/gammastep.nix | 150 +++++++++++++++++++
+ 1 file changed, 150 insertions(+)
+ create mode 100644 nixos/modules/services/wayland/gammastep.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400511
-base-commit: 90383537b8de3798fc4c09ccae8b8f58dc102946
+diff --git a/nixos/modules/services/wayland/gammastep.nix b/nixos/modules/services/wayland/gammastep.nix
+new file mode 100644
+index 000000000000..6cdcaada2a3c
+--- /dev/null
++++ b/nixos/modules/services/wayland/gammastep.nix
+@@ -0,0 +1,150 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++with lib;
++
++let
++
++  cfg = config.services.gammastep;
++  lcfg = config.location;
++
++in
++{
++
++  imports = [
++    (mkChangedOptionModule [ "services" "gammastep" "latitude" ] [ "location" "latitude" ] (
++      config:
++      let
++        value = getAttrFromPath [ "services" "gammastep" "latitude" ] config;
++      in
++      if value == null then
++        throw "services.gammastep.latitude is set to null, you can remove this"
++      else
++        builtins.fromJSON value
++    ))
++    (mkChangedOptionModule [ "services" "gammastep" "longitude" ] [ "location" "longitude" ] (
++      config:
++      let
++        value = getAttrFromPath [ "services" "gammastep" "longitude" ] config;
++      in
++      if value == null then
++        throw "services.gammastep.longitude is set to null, you can remove this"
++      else
++        builtins.fromJSON value
++    ))
++    (mkRenamedOptionModule [ "services" "gammastep" "provider" ] [ "location" "provider" ])
++  ];
++
++  options.services.gammastep = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enable Gammastep to change your screen's colour temperature depending on
++        the time of day.
++      '';
++    };
++
++    temperature = {
++      day = mkOption {
++        type = types.int;
++        default = 5500;
++        description = ''
++          Colour temperature to use during the day, between
++          `1000` and `25000` K.
++        '';
++      };
++      night = mkOption {
++        type = types.int;
++        default = 3700;
++        description = ''
++          Colour temperature to use at night, between
++          `1000` and `25000` K.
++        '';
++      };
++    };
++
++    brightness = {
++      day = mkOption {
++        type = types.str;
++        default = "1";
++        description = ''
++          Screen brightness to apply during the day,
++          between `0.1` and `1.0`.
++        '';
++      };
++      night = mkOption {
++        type = types.str;
++        default = "1";
++        description = ''
++          Screen brightness to apply during the night,
++          between `0.1` and `1.0`.
++        '';
++      };
++    };
++
++    package = mkPackageOption pkgs "gammastep" { };
++
++    executable = mkOption {
++      type = types.str;
++      default = "/bin/gammastep";
++      example = "/bin/gammastep-indicator";
++      description = ''
++        Gammastep executable to use within the package.
++      '';
++    };
++
++    extraOptions = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = [
++        "-v"
++        "-m randr"
++      ];
++      description = ''
++        Additional command-line arguments to pass to
++        {command}`gammastep`.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    # needed so that .desktop files are installed, which geoclue cares about
++    environment.systemPackages = [ cfg.package ];
++
++    services.geoclue2.appConfig.gammastep = {
++      isAllowed = true;
++      isSystem = true;
++    };
++
++    systemd.user.services.gammastep =
++      let
++        providerString =
++          if lcfg.provider == "manual" then
++            "${toString lcfg.latitude}:${toString lcfg.longitude}"
++          else
++            lcfg.provider;
++      in
++      {
++        description = "Gammastep colour temperature adjuster";
++        wantedBy = [ "graphical-session.target" ];
++        partOf = [ "graphical-session.target" ];
++        serviceConfig = {
++          ExecStart = ''
++            ${cfg.package}${cfg.executable} \
++              -l ${providerString} \
++              -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
++              -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
++              ${lib.strings.concatStringsSep " " cfg.extraOptions}
++          '';
++          RestartSec = 3;
++          Restart = "always";
++        };
++      };
++  };
++
++}

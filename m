@@ -1,68 +1,47 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] smlnj: remove references to deprecated `darwin.Libsystem` stub
-Date: Mon, 21 Apr 2025 00:05:05 +0000
-Message-ID: <400424.patch.afcf1c942e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ovftool: remove references to deprecated `darwin.Libsystem` stub
+Date: Mon, 21 Apr 2025 00:05:06 +0000
+Message-ID: <400424.patch.c1b43799fd89@nixpkgs.nixlore.dev>
 In-Reply-To: <400424@nixpkgs.nixlore.dev>
 References: <400424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400424/commits/afcf1c942e0b752b974d060524040128d2f819d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400424/commits/c1b43799fd892ec9725c61aef33ad58be4bdd217
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That code path is only used for 32‐bit Darwin.
 ---
- pkgs/development/compilers/smlnj/default.nix | 15 ++++-----------
- pkgs/top-level/all-packages.nix              |  4 +---
- 2 files changed, 5 insertions(+), 14 deletions(-)
+ pkgs/by-name/ov/ovftool/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/smlnj/default.nix b/pkgs/development/compilers/smlnj/default.nix
-index cbd4168b6024..41c186050e34 100644
---- a/pkgs/development/compilers/smlnj/default.nix
-+++ b/pkgs/development/compilers/smlnj/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  Libsystem,
- }:
- let
-   version = "110.99.7.1";
-@@ -62,16 +61,10 @@ stdenv.mkDerivation {
-     ./config/unpack $TMP runtime
-   '';
+diff --git a/pkgs/by-name/ov/ovftool/package.nix b/pkgs/by-name/ov/ovftool/package.nix
+index 10156450bec7..2b1654b1d73a 100644
+--- a/pkgs/by-name/ov/ovftool/package.nix
++++ b/pkgs/by-name/ov/ovftool/package.nix
+@@ -72,7 +72,6 @@ stdenv.mkDerivation {
+       glibc
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      darwin.Libsystem
+       libxml2
+     ];
  
--  patchPhase =
--    ''
--      sed -i '/^PATH=/d' config/_arch-n-opsys base/runtime/config/gen-posix-names.sh
--      echo SRCARCHIVEURL="file:/$TMP" > config/srcarchiveurl
--    ''
--    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      # Locate standard headers like <unistd.h>
--      substituteInPlace base/runtime/config/gen-posix-names.sh \
--        --replace "\$SDK_PATH/usr" "${Libsystem}"
--    '';
-+  patchPhase = ''
-+    sed -i '/^PATH=/d' config/_arch-n-opsys base/runtime/config/gen-posix-names.sh
-+    echo SRCARCHIVEURL="file:/$TMP" > config/srcarchiveurl
-+  '';
+@@ -186,7 +185,6 @@ stdenv.mkDerivation {
+       done
  
-   buildPhase = ''
-     ./config/install.sh -default ${arch}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 707126c1a872..3e265c8d15e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6560,9 +6560,7 @@ with pkgs;
-   };
-   # smlnjBootstrap should be redundant, now that smlnj works on Darwin natively
-   smlnjBootstrap = callPackage ../development/compilers/smlnj/bootstrap.nix { };
--  smlnj = callPackage ../development/compilers/smlnj {
--    inherit (darwin) Libsystem;
--  };
-+  smlnj = callPackage ../development/compilers/smlnj { };
+       # Patches for ovftool binary
+-      change_args+=(-change /usr/lib/libSystem.B.dylib ${darwin.Libsystem}/lib/libSystem.B.dylib)
+       change_args+=(-change /usr/lib/libc++.1.dylib ${stdenv.cc.libcxx}/lib/libc++.1.dylib)
+       change_args+=(-change /usr/lib/libiconv.2.dylib ${libiconv}/lib/libiconv.2.dylib)
+       change_args+=(-change /usr/lib/libxml2.2.dylib ${libxml2}/lib/libxml2.2.dylib)
+@@ -201,7 +199,7 @@ stdenv.mkDerivation {
+       install_name_tool "''${change_args[@]}" "$out/libexec/ovftool"
  
-   sqlx-cli = callPackage ../development/tools/rust/sqlx-cli { };
- 
+       # Additional patches for ovftool dylibs
+-      change_args+=(-change /usr/lib/libresolv.9.dylib ${darwin.Libsystem}/lib/libresolv.9.dylib)
++      change_args+=(-change /usr/lib/libresolv.9.dylib ${lib.getLib darwin.libresolv}/lib/libresolv.9.dylib)
+       change_args+=(-change @loader_path/libcares.2.dylib ${c-ares}/lib/libcares.2.dylib)
+       change_args+=(-change @loader_path/libexpat.dylib ${expat}/lib/libexpat.dylib)
+       change_args+=(-change @loader_path/libicudata.60.2.dylib ${icu60}/lib/libicudata.60.2.dylib)

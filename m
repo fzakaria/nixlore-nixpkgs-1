@@ -1,29 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langgraph-checkpoint-postgres: 2.0.19 -> 2.0.21
-Date: Mon, 21 Apr 2025 05:24:15 +0000
-Message-ID: <400452.c2817662934@nixpkgs.nixlore.dev>
-In-Reply-To: <400452@nixpkgs.nixlore.dev>
-References: <400452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] thunderbird-bin-unwrapped: 128.9.1esr -> 128.9.2esr
+Date: Mon, 21 Apr 2025 05:25:02 +0000
+Message-ID: <400461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400452#issuecomment-2817662934
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-24.11`, triggered by a label in #400181.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400452`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/400461
+base-commit: 15067cd0d8bb0291b5b6d606095ea351d60b2ed1

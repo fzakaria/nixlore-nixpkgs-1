@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribus: 1.6.3 -> 1.6.4
-Date: Mon, 21 Apr 2025 14:06:50 +0000
-Message-ID: <400527.c2818479065@nixpkgs.nixlore.dev>
-In-Reply-To: <400527@nixpkgs.nixlore.dev>
-References: <400527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.google-cloud-bigquery: cleanup, fix
+Date: Mon, 21 Apr 2025 14:06:52 +0000
+Message-ID: <400528.c2818479127@nixpkgs.nixlore.dev>
+In-Reply-To: <400528@nixpkgs.nixlore.dev>
+References: <400528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400527#issuecomment-2818479065
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528#issuecomment-2818479127
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,42 +16,124 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400527`
+Command: `nixpkgs-review pr 400528`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 24 packages built:
 
-- scribus (scribus_1_5)
-- sla2pdf
-- sla2pdf.dist
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- harlequin
+- harlequin.dist
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery.dist
+- python312Packages.harlequin-bigquery
+- python312Packages.harlequin-bigquery.dist
+- python313Packages.google-cloud-bigquery
+- python313Packages.google-cloud-bigquery.dist
+- python313Packages.harlequin-bigquery
+- python313Packages.harlequin-bigquery.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 24 packages built:
 
-- scribus (scribus_1_5)
-- sla2pdf
-- sla2pdf.dist
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- harlequin
+- harlequin.dist
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery.dist
+- python312Packages.harlequin-bigquery
+- python312Packages.harlequin-bigquery.dist
+- python313Packages.google-cloud-bigquery
+- python313Packages.google-cloud-bigquery.dist
+- python313Packages.harlequin-bigquery
+- python313Packages.harlequin-bigquery.dist
 
 ---
 ### `x86_64-darwin`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 24 packages built:
 
-- scribus
-- scribus_1_5
-- sla2pdf
-- sla2pdf.dist
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- harlequin
+- harlequin.dist
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery.dist
+- python312Packages.harlequin-bigquery
+- python312Packages.harlequin-bigquery.dist
+- python313Packages.google-cloud-bigquery
+- python313Packages.google-cloud-bigquery.dist
+- python313Packages.harlequin-bigquery
+- python313Packages.harlequin-bigquery.dist
 
 ---
 ### `aarch64-darwin`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 24 packages built:
 
-- scribus
-- scribus_1_5
-- sla2pdf
-- sla2pdf.dist
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- harlequin
+- harlequin.dist
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery.dist
+- python312Packages.harlequin-bigquery
+- python312Packages.harlequin-bigquery.dist
+- python313Packages.google-cloud-bigquery
+- python313Packages.google-cloud-bigquery.dist
+- python313Packages.harlequin-bigquery
+- python313Packages.harlequin-bigquery.dist

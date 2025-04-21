@@ -1,45 +1,157 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diylc: 4.18.0 -> 5.2.0
-Date: Mon, 21 Apr 2025 18:42:25 +0000
-Message-ID: <400595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diylc: 4.18.0 -> 5.2.0
+Date: Mon, 21 Apr 2025 18:42:26 +0000
+Message-ID: <400595.patch.355fa8bec617@nixpkgs.nixlore.dev>
+In-Reply-To: <400595@nixpkgs.nixlore.dev>
+References: <400595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400595/commits/355fa8bec61790f2b5d02ac2224248d93ba36885
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/diylc/package.nix | 109 +++++++++++++-----------------
+ 1 file changed, 46 insertions(+), 63 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400595
-base-commit: d23dbdb383b625c6f8dd87da561640fb4c489e2f
+diff --git a/pkgs/by-name/di/diylc/package.nix b/pkgs/by-name/di/diylc/package.nix
+index b56c50137d47..271a72f9f37d 100644
+--- a/pkgs/by-name/di/diylc/package.nix
++++ b/pkgs/by-name/di/diylc/package.nix
+@@ -2,88 +2,71 @@
+   lib,
+   stdenv,
+   fetchurl,
++  copyDesktopItems,
+   makeDesktopItem,
+   unzip,
+-  bash,
+-  jre8,
++  jdk17,
++  makeBinaryWrapper,
+ }:
+ 
+-let
++stdenv.mkDerivation (finalAttrs: {
+   pname = "diylc";
+-  version = "4.18.0";
+-  files = {
+-    app = fetchurl {
+-      url = "https://github.com/bancika/diy-layout-creator/releases/download/v${version}/diylc-${version}.zip";
+-      sha256 = "09fpp3dn086clgnjz5yj4fh5bnjvj6mvxkx9n3zamcwszjmxr40d";
+-    };
+-    icon16 = fetchurl {
+-      url = "https://raw.githubusercontent.com/bancika/diy-layout-creator/v${version}/diylc/diylc-core/src/org/diylc/core/images/icon_small.png";
+-      sha256 = "1is50aidfwzwfzwqv57s2hwhx0r5c21cp77bkl93xkdqkh2wd8x4";
+-    };
+-    icon32 = fetchurl {
+-      url = "https://raw.githubusercontent.com/bancika/diy-layout-creator/v${version}/diylc/diylc-core/src/org/diylc/core/images/icon_medium.png";
+-      sha256 = "0a45p18n84xz1nd3zv3y16jlimvqzhbzg3q3f4lawgx4rcrn2n3d";
+-    };
+-    icon48 = fetchurl {
+-      url = "https://raw.githubusercontent.com/bancika/diy-layout-creator/v${version}/diylc/diylc-core/src/org/diylc/core/images/icon_large.png";
+-      sha256 = "06dkz0dcy8hfmnzr5ri5n1sh8r7mg83kzbvs3zy58wwhgzs1ddk6";
+-    };
+-  };
+-  launcher = makeDesktopItem {
+-    name = "diylc";
+-    desktopName = "DIY Layout Creator";
+-    comment = "Multi platform circuit layout and schematic drawing tool";
+-    exec = "diylc";
+-    icon = "diylc_icon";
+-    categories = [
+-      "Development"
+-      "Electronics"
+-    ];
++  version = "5.2.0";
++
++  src = fetchurl {
++    url = "https://github.com/bancika/diy-layout-creator/releases/download/v${finalAttrs.version}/diylc-${finalAttrs.version}-universal.zip";
++    hash = "sha256-lsUA6ksaRpHrVOlpMUIZeuZ+jLpl9GFTBttzUhRplH4=";
+   };
+-in
+-stdenv.mkDerivation {
+-  inherit pname version;
+ 
+-  dontUnpack = true;
++  nativeBuildInputs = [
++    copyDesktopItems
++    unzip
++    makeBinaryWrapper
++  ];
+ 
+-  buildInputs = [ jre8 ];
+-  nativeBuildInputs = [ unzip ];
++  desktopItems = [
++    (makeDesktopItem {
++      name = "diylc";
++      desktopName = "DIY Layout Creator";
++      comment = "Multi platform circuit layout and schematic drawing tool";
++      exec = "diylc";
++      icon = "diylc_icon";
++      categories = [
++        "Development"
++        "Electronics"
++      ];
++    })
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/diylc
+-    unzip -UU ${files.app} -d $out/share/diylc
+-    rm $out/share/diylc/diylc.exe
+-    rm $out/share/diylc/run.sh
+-
+     # Nope, the icon cannot be named 'diylc' because KDE does not like it.
+-    install -Dm644 ${files.icon16} $out/share/icons/hicolor/16x16/apps/diylc_icon.png
+-    install -Dm644 ${files.icon32} $out/share/icons/hicolor/32x32/apps/diylc_icon.png
+-    install -Dm644 ${files.icon48} $out/share/icons/hicolor/48x48/apps/diylc_icon.png
+-
+-    mkdir -p $out/share/applications
+-    ln -s ${launcher}/share/applications/* $out/share/applications/
+-
+-    mkdir -p $out/bin
+-    cat <<EOF > $out/bin/diylc
+-    #!${bash}/bin/sh
+-    cd $out/share/diylc
+-    ${jre8}/bin/java -Xms512m -Xmx2048m -Dorg.diylc.scriptRun=true -Dfile.encoding=UTF-8 -cp diylc.jar:lib org.diylc.DIYLCStarter
+-    EOF
+-    chmod +x $out/bin/diylc
++    install -Dm644 icons/icon_16x16.png $out/share/icons/hicolor/16x16/apps/diylc_icon.png
++    install -Dm644 icons/icon_32x32.png $out/share/icons/hicolor/32x32/apps/diylc_icon.png
++    install -Dm644 icons/icon_48x48.png $out/share/icons/hicolor/48x48/apps/diylc_icon.png
++    install -Dm644 icons/icon_64x64.png $out/share/icons/hicolor/64x64/apps/diylc_icon.png
++    install -Dm644 icons/icon_512x512.png $out/share/icons/hicolor/512x512/apps/diylc_icon.png
++    install -Dm644 diylc.jar $out/app/diylc/diylc.jar
++    install -Dm755 run.sh $out/app/diylc/run.sh
++    patchShebangs $out/app/diylc/run.sh
++    substituteInPlace $out/app/diylc/run.sh \
++      --replace-fail '$(which java)' "${jdk17}/bin/java" \
++      --replace-fail "exec java" "exec ${jdk17}/bin/java"
++    mkdir $out/bin
++    makeWrapper $out/app/diylc/run.sh $out/bin/diylc
+ 
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Multi platform circuit layout and schematic drawing tool";
+     mainProgram = "diylc";
+-    homepage = "https://bancika.github.io/diy-layout-creator/";
++    homepage = "https://bancika.github.io/diy-layout-creator";
+     changelog = "https://github.com/bancika/diy-layout-creator/releases";
+-    license = licenses.gpl3Plus;
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    platforms = lib.platforms.linux;
+     maintainers = [ ];
+   };
+-}
++})

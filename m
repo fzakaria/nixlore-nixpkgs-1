@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mkDerivation rec {} -> mkDerivation (finalAttrs: {})
-Date: Mon, 21 Apr 2025 17:40:22 +0000
-Message-ID: <400544.c2819102290@nixpkgs.nixlore.dev>
-In-Reply-To: <400544@nixpkgs.nixlore.dev>
-References: <400544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.volvo_cars: init at 1.5.1
+Date: Mon, 21 Apr 2025 17:47:17 +0000
+Message-ID: <400542.merged.1745257637@nixpkgs.nixlore.dev>
+In-Reply-To: <400542@nixpkgs.nixlore.dev>
+References: <400542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400544#issuecomment-2819102290
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400542
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha yeah... this is a tremendous work... hence my "Good luck".
+Merged into master as 22005dd1da8d12059e3415a37dce6a3c89cabf3c.

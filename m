@@ -1,49 +1,101 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "tea" <tea@teatwig.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayfirePlugins.qwf-overview: init at 1.0.0
-Date: Mon, 21 Apr 2025 10:45:03 +0000
-Message-ID: <400509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayfirePlugins.qwf-overview: init at 1.0.0
+Date: Mon, 21 Apr 2025 10:45:04 +0000
+Message-ID: <400509.patch.220c2938213f@nixpkgs.nixlore.dev>
+In-Reply-To: <400509@nixpkgs.nixlore.dev>
+References: <400509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400509/commits/220c2938213fe4466a38232cee7f3d74d48d9ea1
 X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a new overview plugin for wayfire.
-
-https://codeberg.org/qtea/qwf-overview
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/wayfire/plugins.nix       |  1 +
+ .../window-managers/wayfire/qwf-overview.nix  | 63 +++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/wayfire/qwf-overview.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400509
-base-commit: d4afce51c168e7dddf0d137ab7509e2ee36217ce
+diff --git a/pkgs/applications/window-managers/wayfire/plugins.nix b/pkgs/applications/window-managers/wayfire/plugins.nix
+index 5675e53b7e33..24122b19c9af 100644
+--- a/pkgs/applications/window-managers/wayfire/plugins.nix
++++ b/pkgs/applications/window-managers/wayfire/plugins.nix
+@@ -8,6 +8,7 @@ lib.makeScope pkgs.newScope (
+   {
+     firedecor = callPackage ./firedecor.nix { };
+     focus-request = callPackage ./focus-request.nix { };
++    qwf-overview = callPackage ./qwf-overview.nix { };
+     wayfire-plugins-extra = callPackage ./wayfire-plugins-extra.nix { };
+     wayfire-shadows = callPackage ./wayfire-shadows.nix { };
+     wcm = callPackage ./wcm.nix { };
+diff --git a/pkgs/applications/window-managers/wayfire/qwf-overview.nix b/pkgs/applications/window-managers/wayfire/qwf-overview.nix
+new file mode 100644
+index 000000000000..53c2b4058074
+--- /dev/null
++++ b/pkgs/applications/window-managers/wayfire/qwf-overview.nix
+@@ -0,0 +1,63 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitea,
++  gitUpdater,
++  meson,
++  ninja,
++  pkg-config,
++  wayfire,
++  libGL,
++  libinput,
++  libxkbcommon,
++  nlohmann_json,
++  xcbutilwm,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "qwf-overview";
++  version = "1.0.0";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "qtea";
++    repo = "qwf-overview";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-nyTb91n1Qz1UKGrbp7Z/Jlv25Eu6/SLI5ooYjmW9PYM=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    wayfire
++    libGL
++    libinput
++    libxkbcommon
++    nlohmann_json
++    xcbutilwm
++  ];
++
++  # Don't use git to determine version
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail "run_command('version.sh', 'get-vcs').stdout().strip()" "'$version'"
++  '';
++
++  env = {
++    PKG_CONFIG_WAYFIRE_METADATADIR = "${placeholder "out"}/share/wayfire/metadata";
++  };
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    homepage = "https://codeberg.org/qtea/qwf-overview";
++    description = "Wayfire overview plugin inspired by the GNOME Activity Overview";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ teatwig ];
++    inherit (wayfire.meta) platforms;
++  };
++})

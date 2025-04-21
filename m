@@ -1,47 +1,70 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mprime: 30.8b15 -> 30.19b21
-Date: Mon, 21 Apr 2025 20:31:37 +0000
-Message-ID: <400625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mprime: 30.8b15 -> 30.19b21
+Date: Mon, 21 Apr 2025 20:31:38 +0000
+Message-ID: <400625.patch.1a118d767a65@nixpkgs.nixlore.dev>
+In-Reply-To: <400625@nixpkgs.nixlore.dev>
+References: <400625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400625/commits/1a118d767a6506b74cf0555cd03cf90180113174
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried using it today, noticed a newer version is available...
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mp/mprime/package.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400625
-base-commit: 28d46db113bc718774bd3781dfe2c8d45fb87fcc
+diff --git a/pkgs/by-name/mp/mprime/package.nix b/pkgs/by-name/mp/mprime/package.nix
+index 8cdf5f1b1479..4dc51ba2a9ea 100644
+--- a/pkgs/by-name/mp/mprime/package.nix
++++ b/pkgs/by-name/mp/mprime/package.nix
+@@ -29,23 +29,21 @@ let
+     ."${stdenv.hostPlatform.system}" or throwSystem;
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "mprime";
+-  version = "30.8b15";
++  version = "30.19b21";
+ 
+   src = fetchurl {
+-    url = "https://www.mersenne.org/ftp_root/gimps/p95v${
+-      lib.replaceStrings [ "." ] [ "" ] version
+-    }.source.zip";
+-    hash = "sha256-CNYorZStHV0aESGX9LfLZ4oD5PFR2UOFLN1MiLaKw58=";
++    url = "https://www.mersenne.org/download/software/v30/30.19/p95v3019b21.source.zip";
++    hash = "sha256-vchDpUem+R3GcASj77zZmFivfbB17Nd7cYiyPlrCzio=";
+   };
+ 
+   postPatch = ''
+     sed -i ${srcDir}/makefile \
+       -e 's/^LFLAGS =.*//'
+     substituteInPlace ${srcDir}/makefile \
+-      --replace '-Wl,-Bstatic'  "" \
+-      --replace '-Wl,-Bdynamic' ""
++      --replace-fail '-Wl,-Bstatic'  "" \
++      --replace-fail '-Wl,-Bdynamic' ""
+   '';
+ 
+   sourceRoot = ".";
+@@ -70,7 +68,7 @@ stdenv.mkDerivation rec {
+     install -Dm555 -t $out/bin ${srcDir}/mprime
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Mersenne prime search / System stability tester";
+     longDescription = ''
+       MPrime is the Linux command-line interface version of Prime95, to be run
+@@ -81,7 +79,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.mersenne.org/";
+     # Unfree, because of a license requirement to share prize money if you find
+     # a suitable prime. http://www.mersenne.org/legal/#EULA
+-    license = licenses.unfree;
++    license = lib.licenses.unfree;
+     # Untested on linux-32 and osx. Works in theory.
+     platforms = [
+       "i686-linux"

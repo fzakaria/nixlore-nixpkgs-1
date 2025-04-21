@@ -1,15 +1,17 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: remark42
-Date: Sun, 20 Apr 2025 15:51:33 +0000
-Message-ID: <392724.closed.1745164293@nixpkgs.nixlore.dev>
-In-Reply-To: <392724@nixpkgs.nixlore.dev>
-References: <392724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdbm: 1.24 -> 1.25
+Date: Mon, 21 Apr 2025 06:09:07 +0000
+Message-ID: <392644.c2817718836@nixpkgs.nixlore.dev>
+In-Reply-To: <392644@nixpkgs.nixlore.dev>
+References: <392644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392724
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392644#issuecomment-2817718836
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5402

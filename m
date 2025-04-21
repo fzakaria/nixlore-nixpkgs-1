@@ -1,27 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
-Date: Mon, 21 Apr 2025 15:40:40 +0000
-Message-ID: <400157.rc2052624175@nixpkgs.nixlore.dev>
-In-Reply-To: <400157.rc2052127913@nixpkgs.nixlore.dev>
-References: <400157@nixpkgs.nixlore.dev> <400157.rc2052127913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mkDerivation rec {} -> mkDerivation (finalAttrs: {})
+Date: Mon, 21 Apr 2025 15:41:13 +0000
+Message-ID: <400544.rc2052624857@nixpkgs.nixlore.dev>
+In-Reply-To: <400544.rc2052584753@nixpkgs.nixlore.dev>
+References: <400544@nixpkgs.nixlore.dev> <400544.rc2052584753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#discussion_r2052624175
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400544#discussion_r2052624857
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dl/dleyna-core/package.nix b/pkgs/by-name/dl/dleyna-core/package.nix
-> @@ -1,53 +0,0 @@
-> [...]
-> -
-> -  nativeBuildInputs = [
-> -    meson
-> -    ninja
-> -    pkg-config
-> -  ];
-> -
-> -  propagatedBuildInputs = [
+> diff --git a/pkgs/games/duckmarines/default.nix b/pkgs/games/duckmarines/default.nix
+> @@ -19,16 +19,16 @@ stdenv.mkDerivation rec {
+>  
+>    desktopItem = makeDesktopItem {
+>      name = "duckmarines";
+> -    exec = pname;
+> -    icon = icon;
+> +    exec = finalAttrs.pname;
 
-Wait why would this need to propagate? previously, -core  propagated because it was needed for renderer/server. However, now that it is all combined and built all at once, i don't see the need for the propagation anymore
+shouldn't we be removing reference to pname anyway?

@@ -1,21 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sun, 20 Apr 2025 22:19:06 +0000
-Message-ID: <393359.c2817364861@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2025 03:54:55 +0000
+Message-ID: <393359.c2817574667@nixpkgs.nixlore.dev>
 In-Reply-To: <393359@nixpkgs.nixlore.dev>
 References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2817364861
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2817574667
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ollama`, the local LLM runner, is updated from 0.3.12 (`release-24.11`) to 0.5.7 (`master`).
+> Should we add a release note for this, or perhaps `ollama_0_5_4`?
 
-However, the upstream introduces a breaking change  in 0.5.5 (ollama/ollama#7935), causing `ollama create my-model -f path/to/my-modelfile.txt` to fail when `my-modefile.txt` uses the previously-supported Dockerfile-like format instead of JSON. (ollama/ollama-js#194, while the same error message is encountered when invoking the command line). Such update hits Nixpkgs at #373234.
+A release note is probably a good idea, but I don't personally think it's worth keeping an old version of ollama around in Nixpkgs just for a change in modelfile format. Ollama is unstable software (version `0.x.y`), so breaking changes like this are going to happen sometimes.
 
-Should we add a release note for this, or perhaps `ollama_0_5_4`?
+Additional elaboration/rambling
+@ShamrockLee Are you proposing to keep the older version around temporarily or permanently? If temporarily, it's merely postponing the eventual (porting file formats). If permanently, then old versions may start to accumulate. Should old versions of ollama be added to Nixpkgs for every breaking change?
 
-@abysssol @dit7ya @elohmeier @prusnak @RoyDubnium
+Generally, Nixpkgs only keeps multiple versions of the same package occasionally, particularly when the different versions are all in widespread use (postgres, gtk, python, etc). If a particular user really needs an older version of an arbitrary package, the solution is usually to import an older version of Nixpkgs (with an additional flake input or channel) just for the specific packages that are needed.
+
+I've never used this feature, though, so maybe I simply don't understand how impactful this change is.

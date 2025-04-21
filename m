@@ -1,47 +1,79 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dump1090: 9.0 -> 10.0.1
-Date: Mon, 21 Apr 2025 21:52:19 +0000
-Message-ID: <400660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dump1090: 9.0 -> 10.0.1
+Date: Mon, 21 Apr 2025 21:52:20 +0000
+Message-ID: <400660.patch.5b4e5e9338ee@nixpkgs.nixlore.dev>
+In-Reply-To: <400660@nixpkgs.nixlore.dev>
+References: <400660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400660/commits/5b4e5e9338eea3e617aa7c9721c224edaae4b5d3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/flightaware/dump1090/compare/v9.0...v10.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/du/dump1090/package.nix | 28 ++++++++++------------------
+ 1 file changed, 10 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400660
-base-commit: 8f256d7af1a7f758f12925e0bffd91103abf2810
+diff --git a/pkgs/by-name/du/dump1090/package.nix b/pkgs/by-name/du/dump1090/package.nix
+index d61dbe92411e..f5617b57a5ef 100644
+--- a/pkgs/by-name/du/dump1090/package.nix
++++ b/pkgs/by-name/du/dump1090/package.nix
+@@ -13,25 +13,17 @@
+   soapysdr-with-plugins,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dump1090";
+-  version = "9.0";
++  version = "10.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "flightaware";
+     repo = "dump1090";
+-    rev = "v${version}";
+-    sha256 = "sha256-rc4mg+Px+0p2r38wxIah/rHqWjHSU0+KCPgqj/Gl3oo=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-un2AK5RNkdQSWNbgbrn5K4eZXQdDOgUEzkcoLUVZ+sY=";
+   };
+ 
+-  patches = [
+-    # GCC 14 fix, remove when included in release
+-    (fetchpatch {
+-      url = "https://github.com/flightaware/dump1090/commit/eb08fd7fce8d133b0e7a0d45d0cb9423b09ddc55.patch";
+-      hash = "sha256-le9rDeU4+r2kROjCuqt0cSN4pPkwfiD4YTdM9qFeYyQ=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+@@ -46,7 +38,7 @@ stdenv.mkDerivation rec {
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-implicit-function-declaration -Wno-int-conversion -Wno-unknown-warning-option";
+ 
+   buildFlags = [
+-    "DUMP1090_VERSION=${version}"
++    "DUMP1090_VERSION=${finalAttrs.version}"
+     "showconfig"
+     "dump1090"
+     "view1090"
+@@ -64,11 +56,11 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Simple Mode S decoder for RTLSDR devices";
+     homepage = "https://github.com/flightaware/dump1090";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ earldouglas ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ earldouglas ];
+   };
+-}
++})

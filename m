@@ -1,25 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupen64plus: Patch src to remove unused mupen64plus-core headers, erroneously requiring libX11
-Date: Mon, 21 Apr 2025 17:07:35 +0000
-Message-ID: <400155.rc2052726637@nixpkgs.nixlore.dev>
-In-Reply-To: <400155.rc2052681574@nixpkgs.nixlore.dev>
-References: <400155@nixpkgs.nixlore.dev> <400155.rc2052681574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.claude-code-nvim: init at 2025-03-29
+Date: Mon, 21 Apr 2025 17:18:58 +0000
+Message-ID: <400548.merged.1745255938@nixpkgs.nixlore.dev>
+In-Reply-To: <400548@nixpkgs.nixlore.dev>
+References: <400548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400155#discussion_r2052726637
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400548
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mupen64plus/package.nix b/pkgs/by-name/mu/mupen64plus/package.nix
-> @@ -24,6 +25,16 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-KX4XGAzXanuOqAnRob4smO1cc1LccWllqA3rWYsh4TE=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      # https://github.com/mupen64plus/mupen64plus-core/pull/1132
-> +      url = "https://github.com/mupen64plus/mupen64plus-core/pull/1132/commits/d737386a5422f798dcb196bc58a99808a0843317.patch";
-
-Grepping through nixpkgs with `'url.*github.*pull'` yields many instances of fetching commits from unmerged PRs. I think it's discouraged to fetch PRs themselves as patches (as in `https://github.com/mupen64plus/mupen64plus-core/pull/1132.patch`) but commits are okay.
+Merged into master as c9ba9abe520d64659cf0f63793abb3eae2abfc86.

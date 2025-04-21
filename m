@@ -1,25 +1,17 @@
-From: "JachymPutta" <JachymPutta@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.dailies-nvim: init at 2025-04-15
-Date: Mon, 21 Apr 2025 18:03:31 +0000
-Message-ID: <400577.rc2052788493@nixpkgs.nixlore.dev>
-In-Reply-To: <400577.rc2052783979@nixpkgs.nixlore.dev>
-References: <400577@nixpkgs.nixlore.dev> <400577.rc2052783979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.quaternion: 2024.0.3 -> 2024.0.8
+Date: Mon, 21 Apr 2025 18:07:09 +0000
+Message-ID: <400573.r2781908558@nixpkgs.nixlore.dev>
+In-Reply-To: <400573@nixpkgs.nixlore.dev>
+References: <400573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400577#discussion_r2052788493
-X-GitHub-Login: JachymPutta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400573#pullrequestreview-2781908558
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -884,6 +885,12 @@ in
->      '';
->    };
->  
-> +  dailies-nvim = super.dailies-nvim.overrideAttrs {
-> +    dependencies = with super; [
-> +      dailies
-> +    ];
+Approved.
 
-Oh my bad, updated!
+Reviewed-by: ocfox <ocfox@users.noreply.github.com>

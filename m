@@ -1,47 +1,193 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gildas: add an update script
-Date: Mon, 21 Apr 2025 17:18:18 +0000
-Message-ID: <400568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gildas: add an update script
+Date: Mon, 21 Apr 2025 17:18:19 +0000
+Message-ID: <400568.patch.5dfbdf2273b8@nixpkgs.nixlore.dev>
+In-Reply-To: <400568@nixpkgs.nixlore.dev>
+References: <400568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400568/commits/5dfbdf2273b871b3981f818294aefe23ce704e95
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds an update script to the gildas package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gildas/package.nix |   4 +-
+ pkgs/by-name/gi/gildas/update.py   | 145 +++++++++++++++++++++++++++++
+ 2 files changed, 148 insertions(+), 1 deletion(-)
+ create mode 100755 pkgs/by-name/gi/gildas/update.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400568
-base-commit: 1ae77f4f5c4cb907882ec25585909ef5c958ecb0
+diff --git a/pkgs/by-name/gi/gildas/package.nix b/pkgs/by-name/gi/gildas/package.nix
+index 6370487384b4..e9ecdf646aea 100644
+--- a/pkgs/by-name/gi/gildas/package.nix
++++ b/pkgs/by-name/gi/gildas/package.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+       "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
+       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz"
+     ];
+-    sha256 = "sha256-5XKImlE5A6JjA6LLqmGc4IzaMMPoHDo8cUPmgRtnEp0=";
++    hash = "sha256-5XKImlE5A6JjA6LLqmGc4IzaMMPoHDo8cUPmgRtnEp0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -97,6 +97,8 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  passthru.updateScript = ./update.py;
++
+   meta = {
+     description = "Radioastronomy data analysis software";
+     longDescription = ''
+diff --git a/pkgs/by-name/gi/gildas/update.py b/pkgs/by-name/gi/gildas/update.py
+new file mode 100755
+index 000000000000..19e0d09294b1
+--- /dev/null
++++ b/pkgs/by-name/gi/gildas/update.py
+@@ -0,0 +1,145 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p "python3.withPackages (ps: [ ps.beautifulsoup4 ps.requests ])"
++
++"""
++Update the gildas package in nixpkgs.
++
++"""
++
++import re
++import subprocess
++import requests
++import os
++from bs4 import BeautifulSoup
++
++
++def to_version(srcVersion):
++    """
++    Convert the source version to the package version
++
++    This function converts the source version from the format "apr25a"
++    to "20250401_a".
++
++    """
++
++    months = {
++        "jan": "01",
++        "feb": "02",
++        "mar": "03",
++        "apr": "04",
++        "may": "05",
++        "jun": "06",
++        "jul": "07",
++        "aug": "08",
++        "sep": "09",
++        "oct": "10",
++        "nov": "11",
++        "dec": "12",
++    }
++
++    month = srcVersion[0:3]
++    year = srcVersion[3:5]
++    revision = srcVersion[5:6]
++
++    return f"20{year}{months[month]}01_{revision}"
++
++
++def get_srcVersion():
++    """
++    Get the available source versions from the gildas website
++
++    """
++
++    srcVersions = []
++    response = requests.get("https://www.iram.fr/~gildas/dist/index.html")
++    soup = BeautifulSoup(response.text, "html.parser")
++    pattern = r"^gildas-src-([a-z]{3}\d{2}[a-z])\.tar\.xz$"
++    for link in soup.find_all("a"):
++        href = link["href"]
++        match = re.search(pattern, href)
++        if match:
++            srcVersions.append(match.group(1))
++
++    return srcVersions
++
++
++def find_latest(srcVersions):
++    """
++    Return the latest source version from a list
++
++    """
++
++    latestVersion = ""
++    for srcVersion in srcVersions:
++        version = to_version(srcVersion)
++        if version > latestVersion:
++            latest = srcVersion
++
++    return latest
++
++
++def get_hash(srcVersion):
++    """
++    Get the hash of a given source versionn
++
++    """
++
++    url = f"http://www.iram.fr/~gildas/dist/gildas-src-{srcVersion}.tar.xz"
++    srcHash = (
++        subprocess.check_output(["nix-prefetch-url", url, "--unpack"]).decode().strip()
++    )
++
++    return f"sha256:{srcHash}"
++
++
++def get_package_attribute(attr):
++    """
++    Get a package attribute
++
++    """
++
++    pattern = attr + r'\s*=\s*"([^"]+)";'
++    with open("package.nix", "r") as f:
++        for line in f:
++            match = re.search(pattern, line)
++            if match:
++                return match.group(1)
++
++
++def update_package(srcVersion, version, srcHash):
++    """
++    Update the package
++
++    """
++
++    current_srcVersion = get_package_attribute("srcVersion")
++    current_version = get_package_attribute("version")
++    current_hash = get_package_attribute("hash")
++
++    with open("package.nix", "r") as f:
++        lines = f.readlines()
++
++    with open("package.nix", "w") as f:
++        for line in lines:
++            line = line.replace(current_srcVersion, srcVersion)
++            line = line.replace(current_version, version)
++            line = line.replace(current_hash, srcHash)
++            f.write(line)
++
++
++def main():
++    os.chdir(os.path.dirname(os.path.abspath(__file__)))  # allow to run from anywhere
++    latest = find_latest(get_srcVersion())
++    if latest != get_package_attribute("srcVersion"):
++        srcVersion = latest
++        version = to_version(srcVersion)
++        print(f"Updating gildas to {version}...")
++        srcHash = get_hash(srcVersion)
++        update_package(srcVersion, version, srcHash)
++        print("done")
++    else:
++        print("Already up to date")
++
++
++if __name__ == "__main__":
++    main()

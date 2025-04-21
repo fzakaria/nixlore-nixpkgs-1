@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.spacy: cleanup, mark as broken
-Date: Mon, 21 Apr 2025 13:58:43 +0000
-Message-ID: <400518.merged.1745243923@nixpkgs.nixlore.dev>
-In-Reply-To: <400518@nixpkgs.nixlore.dev>
-References: <400518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.google-cloud-bigquery: cleanup, fix
+Date: Mon, 21 Apr 2025 13:59:26 +0000
+Message-ID: <400528.rc2052419946@nixpkgs.nixlore.dev>
+In-Reply-To: <400528.patch.32694b668216@nixpkgs.nixlore.dev>
+References: <400528@nixpkgs.nixlore.dev> <400528.patch.32694b668216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400518
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528#discussion_r2052419946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8399dc7d28fa7ea5676142f6ec00db2317d715ce.
+> diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
+> @@ -20,28 +19,18 @@
+> [...]
+> -    owner = "dbt-labs";
+> -    repo = "dbt-common";
+> -    # Unfortunately, upstream doesn't tag commits on GitHub, and the pypi source
+> -    # doesn't include tests. TODO: Write an update script that will detect the
+> -    # version from `dbt_common/__about__.py`.
+> -    rev = "965ad815f0dd546678d2595a3010d81f344f8b73";
+> -    hash = "sha256-63gWkETi52uOrO0FTPwM831UHECqcyCtb7wVHQuujnc=";
+> +  # No tags on GitHub
+
+Are the tests comprehensive?

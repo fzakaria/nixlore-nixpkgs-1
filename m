@@ -1,17 +1,17 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
-Date: Mon, 21 Apr 2025 07:14:30 +0000
-Message-ID: <387173.c2817815569@nixpkgs.nixlore.dev>
-In-Reply-To: <387173@nixpkgs.nixlore.dev>
-References: <387173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types: check paths in pathWith with hasStorePathPrefix
+Date: Mon, 21 Apr 2025 08:43:45 +0000
+Message-ID: <387304.c2817955431@nixpkgs.nixlore.dev>
+In-Reply-To: <387304@nixpkgs.nixlore.dev>
+References: <387304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#issuecomment-2817815569
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387304#issuecomment-2817955431
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil @roberth Do we want this to be merged before 25.05?
+> carded for the purpose of checking. The option value retains any context.
 
-This is the only open question right now: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r2024059752
+Ah yeah, my mistake right. :+1:

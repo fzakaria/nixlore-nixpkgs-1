@@ -1,56 +1,53 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "TheGlitch76" <TheGlitch76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e2tools: 0.1.0 -> 0.1.2
-Date: Mon, 21 Apr 2025 22:07:24 +0000
-Message-ID: <400664.patch.2e22fa4e2c72@nixpkgs.nixlore.dev>
-In-Reply-To: <400664@nixpkgs.nixlore.dev>
-References: <400664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: Append PATH in wrapper script
+Date: Mon, 21 Apr 2025 22:08:27 +0000
+Message-ID: <400665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400664/commits/2e22fa4e2c724c2510a3988dc17aff6c585be969
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400665
+X-GitHub-Login: TheGlitch76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/e2tools/e2tools/compare/v0.1.0...v0.1.2
----
- pkgs/by-name/e2/e2tools/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Some packages, like envrc and Doom Emacs, expect to be able to overwrite exec-path at will.
+They typically overwrite it with the value of the PATH plus their extensions, so adding $out/bin to the PATH as well prevents it from disappearing from the exec-path.
 
-diff --git a/pkgs/by-name/e2/e2tools/package.nix b/pkgs/by-name/e2/e2tools/package.nix
-index b8a6d72b9517..569fbbda60a7 100644
---- a/pkgs/by-name/e2/e2tools/package.nix
-+++ b/pkgs/by-name/e2/e2tools/package.nix
-@@ -7,21 +7,22 @@
-   e2fsprogs,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "e2tools";
--  version = "0.1.0";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "e2tools";
-     repo = "e2tools";
--    rev = "6ee7c2d9015dce7b90c3388096602e307e3bd790";
--    sha256 = "0nlqynrhj6ww7bnfhhfcx6bawii8iyvhgp6vz60zbnpgd68ifcx7";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-h5Asz3bG1zMOwJBLWZY0NBLRB3W8+6va6MkuOQvCuAc=";
-   };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-   ];
-+
-   buildInputs = [ e2fsprogs ];
- 
-   enableParallelBuilding = true;
-@@ -33,4 +34,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.leenaars ];
-   };
--}
-+})
+-----
+I think expecting to be able to overwrite `exec-path` is reasonable, so instead of asking each maintainer to add a Nix-specific workaround it should be done in nixpkgs.
+
+I tested that this works as expected on Emacs 30.1, appending `$out/bin` to the value of `(getenv "PATH")`. I also verified that this prevents `$out/bin` from being removed from the `exec-path` by Doom Emac's envfile feature and by using direnv with `M-x envrc-allow`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400665
+base-commit: 402991e38be8fd55368865d97fa8e300ff9dae54

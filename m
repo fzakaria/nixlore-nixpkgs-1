@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ooniprobe-cli: 3.24.0 -> 3.25.0
-Date: Mon, 21 Apr 2025 18:45:09 +0000
-Message-ID: <400597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ooniprobe-cli: 3.24.0 -> 3.25.0
+Date: Mon, 21 Apr 2025 18:45:10 +0000
+Message-ID: <400597.patch.22ac5cedcb58@nixpkgs.nixlore.dev>
+In-Reply-To: <400597@nixpkgs.nixlore.dev>
+References: <400597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400597/commits/22ac5cedcb5827b67ca3ddfe2bfe76c755c76760
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ooni/probe-cli/compare/v3.24.0...v3.25.0
 
 Changelog: https://github.com/ooni/probe-cli/releases/tag/v3.25.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oo/ooniprobe-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400597
-base-commit: d23dbdb383b625c6f8dd87da561640fb4c489e2f
+diff --git a/pkgs/by-name/oo/ooniprobe-cli/package.nix b/pkgs/by-name/oo/ooniprobe-cli/package.nix
+index 9c14e54425d8..9cb0b79de641 100644
+--- a/pkgs/by-name/oo/ooniprobe-cli/package.nix
++++ b/pkgs/by-name/oo/ooniprobe-cli/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "ooniprobe-cli";
+-  version = "3.24.0";
++  version = "3.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ooni";
+     repo = "probe-cli";
+-    rev = "v${version}";
+-    hash = "sha256-jg09yIX3jHMp0PwSwy2RMwYhZm0haJFTmpwcyTc5I0A=";
++    tag = "v${version}";
++    hash = "sha256-6BZ1ZhlskvP1eYS/yMaPgR0gbAUDJS0rS3KId+Lq450=";
+   };
+ 
+-  vendorHash = "sha256-QH5PyCvfJWWDhjH6Jo8O3wBq3MwfpHWKSuYMmpaqjWk=";
++  vendorHash = "sha256-WPfeelgKGY0zTfP19+x8PLBrCFpla2uJFstXxJM966o=";
+ 
+   subPackages = [ "cmd/ooniprobe" ];
+ 
+@@ -25,7 +25,7 @@ buildGoModule rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/ooni/probe-cli/releases/tag/${src.rev}";
++    changelog = "https://github.com/ooni/probe-cli/releases/tag/${src.tag}";
+     description = "Open Observatory of Network Interference command line network probe";
+     homepage = "https://ooni.org/install/cli";
+     license = licenses.gpl3Plus;

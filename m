@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "codingcoffee" <codingcoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: 1.8.0 -> 1.9.0
-Date: Mon, 21 Apr 2025 08:55:41 +0000
-Message-ID: <399223.r2780857556@nixpkgs.nixlore.dev>
-In-Reply-To: <399223@nixpkgs.nixlore.dev>
-References: <399223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.2.3
+Date: Mon, 21 Apr 2025 09:49:59 +0000
+Message-ID: <399386.c2818065450@nixpkgs.nixlore.dev>
+In-Reply-To: <399386@nixpkgs.nixlore.dev>
+References: <399386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399223#pullrequestreview-2780857556
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399386#issuecomment-2818065450
+X-GitHub-Login: codingcoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+@n8henrie I don't really have a macos system at hand. Any recommendation on how I could go about fixing this?

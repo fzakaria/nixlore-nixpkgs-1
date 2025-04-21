@@ -1,30 +1,29 @@
-From: "Yeshey" <Yeshey@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luanti: null context when constructing CivetServer
-Date: Sun, 20 Apr 2025 16:38:27 +0000
-Message-ID: <383670.c2817247486@nixpkgs.nixlore.dev>
-In-Reply-To: <383670@nixpkgs.nixlore.dev>
-References: <383670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeus-cli: init at 1.6.7
+Date: Mon, 21 Apr 2025 21:20:14 +0000
+Message-ID: <383699.rc2053008709@nixpkgs.nixlore.dev>
+In-Reply-To: <383699.patch.b7502c307fc9@nixpkgs.nixlore.dev>
+References: <383699@nixpkgs.nixlore.dev> <383699.patch.b7502c307fc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383670#issuecomment-2817247486
-X-GitHub-Login: Yeshey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383699#discussion_r2053008709
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't know if it helps, but I made a flake that allows multiple luanti servers. https://github.com/lomenzel/nix-luanti . It's far from perfect but it covers my use case. As I am not very experienced in nix especially the nixpkgs repo it most likely is not directly upstramable but you might take inspiration from that or give me feedback how to make it in a way that it can be included in nixpkgs
+> diff --git a/pkgs/by-name/ze/zeus-cli/package.nix b/pkgs/by-name/ze/zeus-cli/package.nix
+> @@ -0,0 +1,47 @@
+> +{
+> +  lib,
+> +  fetchzip,
+> +  buildNpmPackage,
+> +  makeWrapper,
+> +  nodejs,
+> +}:
+> +buildNpmPackage rec {
 
-I'm by no means an experienced nix developer as well, far from it. Just looking at your flake it seems way more polished and complete than [what I have](https://github.com/Yeshey/nixOS-Config/blob/39699111feef4b6c10b3b2744df74e2d37c438b1/modules/nixos/toHost/mineclonia/minecloniaNixpkgsModule.nix) ahahah, using the new pipe operator, and the way you're pulling the game and mod packages.
-I think I'll go ahead with a PR to nixpkgs to address the following problems:
-- add `openFirewall` option
-- allow multiple instances of minetest servers
-- choose the `package` to use for each isntance
-- rename to luanti
-- Use these systemd options instead of creating a minetest user:
-   ```nix
-   serviceConfig = {
-      DynamicUser = true;
-      StateDirectory = "minetest-${name}";
-    };
-  ``` 
-But in my personal config I'll likely change to use your flake 🙃
+preferred
+```suggestion
+buildNpmPackage (finalAttrs: {
+```

@@ -1,17 +1,27 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.5 -> 1.4.6
-Date: Mon, 21 Apr 2025 08:29:23 +0000
-Message-ID: <400440.r2780819534@nixpkgs.nixlore.dev>
-In-Reply-To: <400440@nixpkgs.nixlore.dev>
-References: <400440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20241023 -> 20250419
+Date: Mon, 21 Apr 2025 08:31:23 +0000
+Message-ID: <400300.c2817936210@nixpkgs.nixlore.dev>
+In-Reply-To: <400300@nixpkgs.nixlore.dev>
+References: <400300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400440#pullrequestreview-2780819534
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400300#issuecomment-2817936210
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400300`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cpuid
+- hw-probe

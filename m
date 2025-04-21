@@ -1,92 +1,47 @@
-From: "Danylo Kondratiev" <knightpp@proton.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] guile-lsp-server: init at 0.4.7
-Date: Mon, 21 Apr 2025 20:59:25 +0000
-Message-ID: <400634.patch.e203028e4061@nixpkgs.nixlore.dev>
-In-Reply-To: <400634@nixpkgs.nixlore.dev>
-References: <400634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] butterfly: 2.2.4 -> 2.3.0
+Date: Mon, 21 Apr 2025 21:03:04 +0000
+Message-ID: <400635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400634/commits/e203028e40616e5d929b8f0043256cdcd6468e33
-X-GitHub-Login: knightpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400635
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/guile-lsp-server/package.nix | 67 ++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/gu/guile-lsp-server/package.nix
+Diff: https://github.com/LinwoodDev/Butterfly/compare/refs/tags/v2.2.4...refs/tags/v2.3.0
 
-diff --git a/pkgs/by-name/gu/guile-lsp-server/package.nix b/pkgs/by-name/gu/guile-lsp-server/package.nix
-new file mode 100644
-index 000000000000..26a2258ffcc6
---- /dev/null
-+++ b/pkgs/by-name/gu/guile-lsp-server/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  guile,
-+  stdenv,
-+  fetchFromGitea,
-+  pkg-config,
-+  bash,
-+  makeWrapper,
-+  guile-json-rpc,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "guile-lsp-server";
-+  version = "0.4.7";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "rgherdt";
-+    repo = "scheme-lsp-server";
-+    tag = finalAttrs.version;
-+    hash = "sha256-XNzon1l6CnCd4RasNrHHxWEBNhyaHXgdNLsvjvRLbfk=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+    guile
-+  ];
-+
-+  buildInputs = [
-+    guile
-+  ];
-+
-+  propagatedBuildInputs = [
-+    guile-json-rpc
-+  ];
-+
-+  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
-+
-+  preConfigure = ''
-+    cd guile
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/guile-lsp-server \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          guile
-+          bash
-+        ]
-+      } \
-+      --set GUILE_AUTO_COMPILE 0 \
-+      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
-+      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH" \
-+      --argv0 $out/bin/guile-lsp-server
-+  '';
-+
-+  meta = {
-+    homepage = "https://codeberg.org/rgherdt/scheme-lsp-server";
-+    description = "An LSP server for Guile";
-+    mainProgram = "guile-lsp-server";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ knightpp ];
-+    platforms = guile.meta.platforms;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400635
+base-commit: e145b5ba3702fb230e17c56174549a5248a171ab

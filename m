@@ -1,23 +1,107 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] SDL2_image_2_0: drop
-Date: Mon, 21 Apr 2025 14:09:09 +0000
-Message-ID: <400338.rc2052430367@nixpkgs.nixlore.dev>
-In-Reply-To: <400338.rc2052376436@nixpkgs.nixlore.dev>
-References: <400338@nixpkgs.nixlore.dev> <400338.rc2052376436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update on 2025-04-21
+Date: Mon, 21 Apr 2025 14:11:06 +0000
+Message-ID: <400531.c2818488447@nixpkgs.nixlore.dev>
+In-Reply-To: <400531@nixpkgs.nixlore.dev>
+References: <400531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338#discussion_r2052430367
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400531#issuecomment-2818488447
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
-> @@ -117,7 +115,7 @@ buildPythonPackage rec {
->  
->    env =
->      {
-> -      SDL_CONFIG = lib.getExe' (lib.getDev SDL2) "sdl2-config";
-> +      SDL_CONFIG = lib.getExe' (lib.getDev SDL2_classic) "sdl2-config";
+## `nixpkgs-review` result
 
-Oh, the override is on image. Derp
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400531`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer

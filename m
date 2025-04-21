@@ -1,72 +1,72 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] crystalline: add updateScript
-Date: Mon, 21 Apr 2025 16:44:32 +0000
-Message-ID: <400558.patch.90d558abd83c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] crystalline: 0.15.0 -> 0.17.1
+Date: Mon, 21 Apr 2025 16:44:33 +0000
+Message-ID: <400558.patch.3a7541cf1eae@nixpkgs.nixlore.dev>
 In-Reply-To: <400558@nixpkgs.nixlore.dev>
 References: <400558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400558/commits/90d558abd83cd02103ca8e7c1f1973e9e0f90f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400558/commits/3a7541cf1eaee3453bc5bbaa88e8d4a87e02adcd
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/elbywan/crystalline/compare/v0.15.0...v0.17.1
 ---
- .../language-servers/crystalline/default.nix  | 31 ++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ .../tools/language-servers/crystalline/default.nix          | 6 ++++--
+ .../tools/language-servers/crystalline/shards.nix           | 5 -----
+ 2 files changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
-index ee347a86788c..314520bea4cf 100644
+index 314520bea4cf..da09b48bf735 100644
 --- a/pkgs/development/tools/language-servers/crystalline/default.nix
 +++ b/pkgs/development/tools/language-servers/crystalline/default.nix
-@@ -5,12 +5,17 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
    llvmPackages,
    openssl,
++  shards,
    makeWrapper,
-+  _experimental-update-script-combinators,
-+  crystal2nix,
-+  runCommand,
-+  writeShellScript,
-+  gitUpdater,
+   _experimental-update-script-combinators,
+   crystal2nix,
+@@ -13,7 +14,7 @@
  }:
  
  let
-   version = "0.15.0";
+-  version = "0.15.0";
++  version = "0.17.1";
  in
--crystal.buildCrystalPackage {
-+crystal.buildCrystalPackage rec {
+ crystal.buildCrystalPackage rec {
    pname = "crystalline";
-   inherit version;
+@@ -23,7 +24,7 @@ crystal.buildCrystalPackage rec {
+     owner = "elbywan";
+     repo = "crystalline";
+     rev = "v${version}";
+-    hash = "sha256-6ZAogEuOJH1QQ6NSJ+8KZUSFSgQAcvd4U9vWNAGix/M=";
++    hash = "sha256-SIfInDY6KhEwEPZckgobOrpKXBDDd0KhQt/IjdGBhWo=";
+   };
  
-@@ -47,6 +52,30 @@ crystal.buildCrystalPackage {
-     wrapProgram "$out/bin/crystalline" --prefix PATH : '${lib.makeBinPath [ llvmPackages.llvm.dev ]}'
-   '';
+   format = "crystal";
+@@ -33,6 +34,7 @@ crystal.buildCrystalPackage rec {
+     llvmPackages.llvm
+     openssl
+     makeWrapper
++    shards
+   ];
  
-+  passthru = {
-+    updateScript = _experimental-update-script-combinators.sequence [
-+      (gitUpdater { rev-prefix = "v"; })
-+      (_experimental-update-script-combinators.copyAttrOutputToFile "crystalline.shardLock" "${builtins.toString ./.}/shard.lock")
-+      {
-+        command = [
-+          (writeShellScript "update-lock" "cd $1; ${lib.getExe crystal2nix}")
-+          ./.
-+        ];
-+        supportedFeatures = [ "silent" ];
-+      }
-+      {
-+        command = [
-+          "rm"
-+          "${builtins.toString ./.}/shard.lock"
-+        ];
-+        supportedFeatures = [ "silent" ];
-+      }
-+    ];
-+    shardLock = runCommand "shard.lock" { inherit src; } ''
-+      cp $src/shard.lock $out
-+    '';
-+  };
-+
-   meta = {
-     description = "Language Server Protocol implementation for Crystal";
-     mainProgram = "crystalline";
+   doCheck = false;
+diff --git a/pkgs/development/tools/language-servers/crystalline/shards.nix b/pkgs/development/tools/language-servers/crystalline/shards.nix
+index 2e53527fd0b8..562ce6870101 100644
+--- a/pkgs/development/tools/language-servers/crystalline/shards.nix
++++ b/pkgs/development/tools/language-servers/crystalline/shards.nix
+@@ -19,9 +19,4 @@
+     rev = "e448ce83486f99ef016c311e10ec0cac805cded3";
+     sha256 = "13yp7805xpd605jpfpb3srqb0psy25w7n6x9mpkcyvzhqmpnpfyq";
+   };
+-  version_from_shard = {
+-    url = "https://github.com/hugopl/version_from_shard.git";
+-    rev = "v1.2.5";
+-    sha256 = "0xizj0q4rd541rwjbx04cjifc2gfx4l5v6q2y7gmd0ndjmkgb8ik";
+-  };
+ }

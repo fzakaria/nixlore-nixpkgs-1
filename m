@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.unstructured-client: 0.32.3 -> 0.33.0
-Date: Mon, 21 Apr 2025 16:30:22 +0000
-Message-ID: <400554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.unstructured-client: 0.32.3 -> 0.33.0
+Date: Mon, 21 Apr 2025 16:30:23 +0000
+Message-ID: <400554.patch.cb25ef82e638@nixpkgs.nixlore.dev>
+In-Reply-To: <400554@nixpkgs.nixlore.dev>
+References: <400554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400554/commits/cb25ef82e638a8fc06d29123955adaa23519621a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,39 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Unstructured-IO/unstructured-python-client/compare/refs/tags/v0.32.3...refs/tags/v0.33.0
 
 Changelog: https://github.com/Unstructured-IO/unstructured-python-client/blob/v0.33.0/RELEASES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/unstructured-client/default.nix        | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400554
-base-commit: 0292bfd61f4bc4940fb6268aca504bf1fe52a45c
+diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
+index 261c343d5c9f..4329ae297996 100644
+--- a/pkgs/development/python-modules/unstructured-client/default.nix
++++ b/pkgs/development/python-modules/unstructured-client/default.nix
+@@ -21,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "unstructured-client";
+-  version = "0.32.3";
++  version = "0.33.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Unstructured-IO";
+     repo = "unstructured-python-client";
+     tag = "v${version}";
+-    hash = "sha256-bHiYV86c3ViCLix6vR55GiM8qTv64jj9tD8nF/jMUm4=";
++    hash = "sha256-leQlBLR4BfirUpjhxSiXIgTm7Di6lh5ic0oELzON+Uw=";
+   };
+ 
+   preBuild = ''
+@@ -37,6 +37,10 @@ buildPythonPackage rec {
+ 
+   build-system = [ poetry-core ];
+ 
++  pythonRelaxDeps = [
++    "pydantic"
++  ];
++
+   dependencies = [
+     aiofiles
+     cryptography

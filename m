@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretls: init at 3.8.1
-Date: Mon, 21 Apr 2025 19:45:02 +0000
-Message-ID: <393761.merged.1745264702@nixpkgs.nixlore.dev>
-In-Reply-To: <393761@nixpkgs.nixlore.dev>
-References: <393761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tuya-vacuum: init at 0.1.9
+Date: Mon, 21 Apr 2025 22:52:51 +0000
+Message-ID: <394045.c2819658736@nixpkgs.nixlore.dev>
+In-Reply-To: <394045@nixpkgs.nixlore.dev>
+References: <394045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393761
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045#issuecomment-2819658736
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81865a30301955439f36ec44c1ea49f4d4104006.
+@Daholli No pressure, just wanna ping you to make sure you havent forgotten this PR.

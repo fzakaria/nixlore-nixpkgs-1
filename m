@@ -1,130 +1,45 @@
-From: "FKouhai" <frandres00@gmail.com>
+From: "Oughie" <Oughie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cebra: init at 0.5.0
-Date: Mon, 21 Apr 2025 22:40:12 +0000
-Message-ID: <400673.patch.01478bf46872@nixpkgs.nixlore.dev>
-In-Reply-To: <400673@nixpkgs.nixlore.dev>
-References: <400673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clock-rs: 0.1.214 -> 0.1.215
+Date: Mon, 21 Apr 2025 22:41:39 +0000
+Message-ID: <400674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400673/commits/01478bf46872a8746aca7b7cbc91dfdd2605b6ff
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400674
+X-GitHub-Login: Oughie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cebra/default.nix          | 91 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/development/python-modules/cebra/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/cebra/default.nix b/pkgs/development/python-modules/cebra/default.nix
-new file mode 100644
-index 000000000000..c1d3bdb57ec9
---- /dev/null
-+++ b/pkgs/development/python-modules/cebra/default.nix
-@@ -0,0 +1,91 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchPypi,
-+  joblib,
-+  numpy,
-+  matplotlib,
-+  pythonOlder,
-+  requests,
-+  setuptools,
-+  scipy,
-+  scikit-learn,
-+  torch,
-+  tqdm,
-+}:
-+let
-+  version = "0.5.0";
-+
-+  # building literate_dataclasses which is a core dependency for the project
-+  literate_dataclasses = buildPythonPackage {
-+    pname = "literate-dataclasses";
-+    version = "0.0.6";
-+    src = fetchPypi {
-+      pname = "literate_dataclasses";
-+      version = "0.0.6";
-+      hash = "sha256-usA7MYqhlQTcabfOOxoDwXMEuPKpFWM37IrCwCp4By0=";
-+    };
-+
-+    pyproject = true;
-+
-+    pythonImportsCheck = [
-+      "literate_dataclasses"
-+    ];
-+
-+    buildInputs = [
-+      setuptools
-+    ];
-+  };
-+in
-+buildPythonPackage {
-+  inherit version;
-+  pname = "cebra";
-+  src = fetchFromGitHub {
-+    owner = "AdaptiveMotorControlLab";
-+    repo = "CEBRA";
-+    tag = "v${version}";
-+    hash = "sha256-sZSpRjeQSCV7jmWsZ28nd8KCcai3BVXkrPCwh0qaW4A=";
-+  };
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  dependencies = [
-+    literate_dataclasses
-+    joblib
-+    numpy
-+    scipy
-+    scikit-learn
-+    torch
-+    tqdm
-+    matplotlib
-+    requests
-+  ];
-+
-+  buildInputs = [
-+    setuptools
-+  ];
-+
-+  doCheck = true;
-+  # checking the main imports work
-+  pythonImportsCheckHook = [
-+    "cebra"
-+    "cebra.CEBRA"
-+    "literate_dataclasses"
-+  ];
-+
-+  #copying the needed outputs of literate_dataclasses into cebra's derivation
-+  postInstall = ''
-+    mkdir -p $out/lib/python3.12/site-packages/literate_dataclasses
-+    cp -r ${literate_dataclasses}/lib/python3.12/site-packages/* $out/lib/python3.12/site-packages/literate_dataclasses/
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/AdaptiveMotorControlLab/CEBRA/releases/tag/v${version}";
-+    description = "Learnable latent embeddings for joint behavioral and neural analysis";
-+    homepage = "https://cebra.ai/";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.FKouhai ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebcbb4eefda6..dae0ca27bc9d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2284,6 +2284,8 @@ self: super: with self; {
- 
-   cdcs = callPackage ../development/python-modules/cdcs { };
- 
-+  cebra = callPackage ../development/python-modules/cebra { };
-+
-   celery = callPackage ../development/python-modules/celery { };
- 
-   celery-batches = callPackage ../development/python-modules/celery-batches { };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400674
+base-commit: 90ef023373b3529e8ff204bf2fa67a7d206df992

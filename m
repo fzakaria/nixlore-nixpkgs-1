@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdbctl: init at 1.0.0
-Date: Mon, 21 Apr 2025 15:07:16 +0000
-Message-ID: <392023.merged.1745248036@nixpkgs.nixlore.dev>
-In-Reply-To: <392023@nixpkgs.nixlore.dev>
-References: <392023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libselinux: fix build on 32-bit LFS platforms
+Date: Mon, 21 Apr 2025 20:05:41 +0000
+Message-ID: <391728.c2819395305@nixpkgs.nixlore.dev>
+In-Reply-To: <391728@nixpkgs.nixlore.dev>
+References: <391728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392023
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391728#issuecomment-2819395305
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1e172d8a7d5593940dc216c30df3de0d576e2c5.
+That sounds fine to me.

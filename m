@@ -1,41 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Partially revert "treewide: remove usage of deprecated apple_sdk framework stubs"
-Date: Mon, 21 Apr 2025 19:59:35 +0000
-Message-ID: <400565.c2819383013@nixpkgs.nixlore.dev>
-In-Reply-To: <400565@nixpkgs.nixlore.dev>
-References: <400565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastlane: 2.227.0 -> 2.227.1
+Date: Mon, 21 Apr 2025 20:03:15 +0000
+Message-ID: <400611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400565#issuecomment-2819383013
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400611
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I understand that, but I think the question is whose problem that is.
+Update and resync all gems between Gemfile and Gemfile.lock to fix the frozen lockfile error.
 
-I'm not saying this is your problem to fix, far from it - that's why I immediately put up a PR for cabal2nix as well. For me, the best solution would be that all nixpkgs-specific things are maintained in the nixpkgs repo and not in the cabal2nix repo. In that case, the current situation would have not come up at all. But the way there is not easy.
+## Things done
 
-> If we’re talking about the short‐term – merging `haskell-updates` within the next few days – it seems fine for it to handle the merge conflict after running it again and then fix `cabal2nix` before the next round of Haskell updates.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-One problem with the "solve conflict right before merge" approach is, that CI will not run properly on the haskell-updates branch until then. That's because CI depends on a "merge-commit" for most jobs, which is only available ... when the temporary merge is successful!
+---
 
-> I’m not sure I understand. The `haskell-updates` branch targets `staging`, and so when it’s due to be merged the person merging it can either push a cherry‐pick that removes the deprecated frameworks, negating the conflict with `staging`, or push a merge commit of the branch directly to `staging` that resolves the conflict, right?
+Add a :+1: [reaction] to [pull requests you find important].
 
-See above, the intermediate state where a conflict is pending is problematic.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-> (Usually we’d rebase for conflicts, but I can understand wanting to avoid that on a shared branch – though in this case it would only be done right before merge anyway.)
-
-I don't think we'd rebase on branches like staging or staging-next either. haskell-updates can be considered the same.
-
-> My understanding from discussing on Matrix prior to this is that the plan is to merge it on the Tuesday breaking changes deadline at the latest. That’s also the nominal deadline for getting this old Darwin pattern stuff into the aliases file, though, so you can see the issue here…
-
-One possible solution to that: Merge the aliases into haskell-updates before? Then, they would essentially get in together.
-
-> It seems like it’s just a question of whether I should have to block on `haskell-updates` or whether `haskell-updates` should have to block on resolving the conflict or updating `cabal2nix`.. I hope to put up the final PR – that would make using these frameworks in Nixpkgs an evaluation error – tonight or tomorrow if possible, so as far as timing goes it seems like the Darwin side will be ready to merge before Haskell.
-
-We had 6 months of deprecation, as you have written earlier. Thus we did have plenty of time to fix cabal2nix in theory. I don't think you should be aware of cabal2nix carrying darwin-specific code - and I don't think haskell maintainers should be aware of darwin deprecations either. So why is this a problem now?
-
-I think that's because the time between "removing this from all of nixpkgs" and "make this an eval error" is just way too short. Imho, the removal from nixpkgs (without error) should have happened fairly soon after deprecating. haskell-updates would have conflicted much earlier and everything would have fallen into place.
-
-This is the only reasonable approach I can find to solve the above question and with this, I think the darwin-aliases should be blocked on haskell-updates / cabal2nix getting done first.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400611
+base-commit: 47f7aede935496f10cf83b46798033f282abcaeb

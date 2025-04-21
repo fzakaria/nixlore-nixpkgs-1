@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.23.1 -> 0.23.2
-Date: Mon, 21 Apr 2025 07:44:25 +0000
-Message-ID: <400482.c2817861157@nixpkgs.nixlore.dev>
-In-Reply-To: <400482@nixpkgs.nixlore.dev>
-References: <400482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SDL2_image_2_0: drop
+Date: Mon, 21 Apr 2025 07:44:55 +0000
+Message-ID: <400338.r2780754908@nixpkgs.nixlore.dev>
+In-Reply-To: <400338@nixpkgs.nixlore.dev>
+References: <400338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400482#issuecomment-2817861157
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338#pullrequestreview-2780754908
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Approved.
+
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

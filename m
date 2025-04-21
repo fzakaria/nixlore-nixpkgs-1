@@ -1,53 +1,138 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "BirdeeHub" <birdee@localhost>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeShellWrapper: --add-flag to match new makeBinaryWrapper --add-flag
-Date: Mon, 21 Apr 2025 21:31:23 +0000
-Message-ID: <400650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeShellWrapper: --add-flag to match new makeBinaryWrapper --add-flag
+Date: Mon, 21 Apr 2025 21:31:24 +0000
+Message-ID: <400650.patch.884ab1627a67@nixpkgs.nixlore.dev>
+In-Reply-To: <400650@nixpkgs.nixlore.dev>
+References: <400650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400650/commits/884ab1627a674fcc6f74a3310615b3ed72989b2c
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 also added its paired argument, --append-flag
-
-https://github.com/NixOS/nixpkgs/pull/400649
-
-Please see this PR adding the argument to makeBinaryWrapper for context.
-
-Also coming soon will be doc updates to makeWrapper in the manual as the current info is insufficient on when to choose which option
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../build-support/setup-hooks/make-wrapper.sh | 20 ++++++++--
+ pkgs/test/make-wrapper/default.nix            | 39 ++++++++++++++++++-
+ 2 files changed, 54 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400650
-base-commit: b47b3a9427a694f81e37e1dcb59e8cba5675d681
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index cba158bd31ea..7cefedc165ad 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -22,10 +22,14 @@ assertExecutable() {
+ # --unset        VAR     : remove VAR from the environment
+ # --chdir        DIR     : change working directory (use instead of --run "cd DIR")
+ # --run          COMMAND : run command before the executable
+-# --add-flags    ARGS    : prepend ARGS to the invocation of the executable
++# --add-flags    ARGS    : prepend ARGS to the invocation of the executable, to be split as if provided to a command
+ #                          (that is, *before* any arguments passed on the command line)
+-# --append-flags ARGS    : append ARGS to the invocation of the executable
++# --append-flags ARGS    : append ARGS to the invocation of the executable, to be split as if provided to a command
+ #                          (that is, *after* any arguments passed on the command line)
++# --add-flag    ARG      : prepend ARG to the invocation of the executable, escaped as a single argument
++#                           (these are added before arguments provided to --add-flags)
++# --append-flag ARG      : append ARG to the invocation of the executable, escaped as a single argument
++#                           (these are added before arguments provided to --append-flags)
+ 
+ # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
+ # --suffix
+@@ -39,7 +43,7 @@ makeShellWrapper() {
+     local original="$1"
+     local wrapper="$2"
+     local params varName value command separator n fileNames
+-    local argv0 flagsBefore flagsAfter flags
++    local argv0 flagsBefore flagsAfter flags flagAfter flagBefore
+ 
+     assertExecutable "$original"
+ 
+@@ -164,6 +168,14 @@ makeShellWrapper() {
+                 contents="$(cat "$fileName")"
+                 addValue "$p" "$varName" "$separator" "$contents"
+             done
++        elif [[ "$p" == "--add-flag" ]]; then
++            flags="$(printf '%q' "${params[$((n + 1))]}")"
++            n=$((n + 1))
++            flagBefore="${flagBefore-} $flags"
++        elif [[ "$p" == "--append-flag" ]]; then
++            flags="$(printf '%q' "${params[$((n + 1))]}")"
++            n=$((n + 1))
++            flagAfter="${flagAfter-} $flags"
+         elif [[ "$p" == "--add-flags" ]]; then
+             flags="${params[$((n + 1))]}"
+             n=$((n + 1))
+@@ -187,7 +199,7 @@ makeShellWrapper() {
+     done
+ 
+     echo exec ${argv0:+-a \"$argv0\"} \""$original"\" \
+-         "${flagsBefore-}" '"$@"' "${flagsAfter-}" >> "$wrapper"
++         "${flagBefore-}" "${flagsBefore-}" '"$@"' "${flagAfter-}" "${flagsAfter-}" >> "$wrapper"
+ 
+     chmod +x "$wrapper"
+ }
+diff --git a/pkgs/test/make-wrapper/default.nix b/pkgs/test/make-wrapper/default.nix
+index db54a01946a1..5d85fc23e4d8 100644
+--- a/pkgs/test/make-wrapper/default.nix
++++ b/pkgs/test/make-wrapper/default.nix
+@@ -46,6 +46,25 @@ let
+         makeWrapper "${wrapped}" "$out/bin/${name}" ${lib.escapeShellArgs args}
+       '';
+ 
++  mkArgTest =
++    cmd: toExpect:
++    let
++      args = lib.escapeShellArgs toExpect;
++    in
++    ''
++      output=( $(${cmd}) )
++      args=( ${args} )
++      if [[ "''${output[@]}" != "''${args[@]}" ]]; then
++        echo "test failed: the output of ${cmd} was "\'"''${output[@]}', expected '"${args}"'"
++        echo "the wrapper contents:"
++        for i in ${cmd}; do
++          if [[ $i =~ ^test- ]]; then
++            cat $(which $i)
++          fi
++        done
++        exit 1
++      fi
++    '';
+   mkTest = cmd: toExpect: ''
+     output="$(${cmd})"
+     if [[ "$output" != '${toExpect}' ]]; then
+@@ -122,6 +141,16 @@ runCommand "make-wrapper-test"
+         ];
+         wrapped = wrappedBinaryArgs;
+       })
++      (mkWrapperBinary {
++        name = "test-arg";
++        args = [
++          "--add-flag"
++          "abc 'aaaaa' jkhhjk"
++          "--append-flag"
++          "xyz ggg"
++        ];
++        wrapped = wrappedBinaryArgs;
++      })
+       (mkWrapperBinary {
+         name = "test-prefix";
+         args = [
+@@ -225,7 +254,15 @@ runCommand "make-wrapper-test"
+     + mkTest "VAR=foo test-unset" "VAR="
+ 
+     # --add-flags and --append-flags work
+-    + mkTest "test-args" "abc xyz"
++    + mkArgTest "test-args" [
++      "abc"
++      "xyz"
++    ]
++    # --add-flag and --append-flag work
++    + mkArgTest "test-arg" [
++      "abc 'aaaaa' jkhhjk"
++      "xyz ggg"
++    ]
+     # given flags are kept
+     + mkTest "test-args foo" "abc foo xyz"
+ 

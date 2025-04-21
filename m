@@ -1,38 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hedgedoc: use `writableTmpDirAsHomeHook`
-Date: Mon, 21 Apr 2025 05:11:17 +0000
-Message-ID: <400459.patch.1985b5f53191@nixpkgs.nixlore.dev>
-In-Reply-To: <400459@nixpkgs.nixlore.dev>
-References: <400459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: switch instances of lib.teams.*.members to the new meta.teams attribute
+Date: Mon, 21 Apr 2025 05:11:34 +0000
+Message-ID: <400458.c2817648103@nixpkgs.nixlore.dev>
+In-Reply-To: <400458@nixpkgs.nixlore.dev>
+References: <400458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400459/commits/1985b5f53191b13f698286ba10259d36c8f09fb4
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400458#issuecomment-2817648103
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hedgedoc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
-index 700bbe3abe2d..8091974a7f06 100644
---- a/pkgs/by-name/he/hedgedoc/package.nix
-+++ b/pkgs/by-name/he/hedgedoc/package.nix
-@@ -56,6 +56,7 @@ stdenv.mkDerivation {
-     makeBinaryWrapper
-     (python3.withPackages (ps: with ps; [ setuptools ])) # required to build sqlite3 bindings
-     yarn
-+    writableTmpDirAsHomeHook # A writable home directory is required for yarn
-   ];
- 
-   buildInputs = [
-@@ -67,7 +68,6 @@ stdenv.mkDerivation {
-   buildPhase = ''
-     runHook preBuild
- 
--    export HOME=$(mktemp -d)
-     yarn config set enableTelemetry 0
-     yarn config set cacheFolder ${offlineCache}
-     export npm_config_nodedir=${nodejs} # prevent node-gyp from downloading headers
+Some notable manual changes went to `pkgs/development/haskell-modules/generic-builder.nix`, as the Haskell builder did not support a top-level `teams` attribute.

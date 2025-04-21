@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc: cleanup
-Date: Mon, 21 Apr 2025 06:09:56 +0000
-Message-ID: <400164.c2817719911@nixpkgs.nixlore.dev>
-In-Reply-To: <400164@nixpkgs.nixlore.dev>
-References: <400164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-bin (darwin): 7.47.0 -> 7.51.0
+Date: Mon, 21 Apr 2025 06:17:30 +0000
+Message-ID: <400444.r2780620231@nixpkgs.nixlore.dev>
+In-Reply-To: <400444@nixpkgs.nixlore.dev>
+References: <400444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164#issuecomment-2817719911
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400444#pullrequestreview-2780620231
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-400164-to-release-24.11 origin/release-24.11
-cd .worktree/backport-400164-to-release-24.11
-git switch --create backport-400164-to-release-24.11
-git cherry-pick -x 540ddbcf2ff3d194d190bab59ecadf14b1532681 47f000d991220f689bbfb32406cdc4a24b83ac3c b4515ff6c24516b4a19262239a5002d9553ca750 30eb01e120bfa3180542bf6fade9b35c970913f8 ac04a5c492f7668882e99c0b5075aaa81a434713 3218a4204f02eb8a2f78ec5671207682cc694c2f
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 400444`
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/14568430242
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

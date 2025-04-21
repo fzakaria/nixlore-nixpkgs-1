@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krillinai: 1.1.0 -> 1.1.3
-Date: Mon, 21 Apr 2025 07:07:00 +0000
-Message-ID: <400478.c2817803954@nixpkgs.nixlore.dev>
-In-Reply-To: <400478@nixpkgs.nixlore.dev>
-References: <400478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_23: drop
+Date: Mon, 21 Apr 2025 07:14:09 +0000
+Message-ID: <400371.merged.1745219649@nixpkgs.nixlore.dev>
+In-Reply-To: <400371@nixpkgs.nixlore.dev>
+References: <400371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400478#issuecomment-2817803954
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400371
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 5bd86631c3360dc3c051242737c40ad60b45b165.

@@ -1,66 +1,70 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] code-cursor: 0.48.9 -> 0.49.6
-Date: Mon, 21 Apr 2025 05:20:16 +0000
-Message-ID: <400460.patch.99c1a0217afb@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] starship: cleanup
+Date: Mon, 21 Apr 2025 05:20:17 +0000
+Message-ID: <400460.patch.d2ea370197ad@nixpkgs.nixlore.dev>
 In-Reply-To: <400460@nixpkgs.nixlore.dev>
 References: <400460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400460/commits/99c1a0217afbcc5b2003f2986fb1270916b65a56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400460/commits/d2ea370197adf214ca04ac767977899b3091ec94
 X-GitHub-Login: armadilloT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/code-cursor/package.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/by-name/st/starship/package.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index 3d1426ada583..ffbb707574f9 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -48,26 +48,26 @@
+diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
+index 4505b2e7c754..404816b79a83 100644
+--- a/pkgs/by-name/st/starship/package.nix
++++ b/pkgs/by-name/st/starship/package.nix
+@@ -5,7 +5,7 @@
+   rustPlatform,
+   installShellFiles,
+   writableTmpDirAsHomeHook,
+-  git,
++  gitMinimal,
+   nixosTests,
+   buildPackages,
  }:
- let
-   pname = "cursor";
--  version = "0.48.9";
-+  version = "0.49.6";
- 
-   inherit (stdenvNoCC) hostPlatform;
- 
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://downloads.cursor.com/production/61e99179e4080fecf9d8b92c6e2e3e00fbfb53f4/linux/x64/Cursor-0.48.9-x86_64.AppImage";
--      hash = "sha256-Rw96CIN+vL1bIj5o68gWkHeiqgxExzbjwcW4ad10M2I=";
-+      url = "https://downloads.cursor.com/production/0781e811de386a0c5bcb07ceb259df8ff8246a52/linux/x64/Cursor-0.49.6-x86_64.AppImage";
-+      hash = "sha256-WH4/Zw0VJmRGyRzMlkThkhZ4fGysMKBUSIPCTsyGS4w=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://downloads.cursor.com/production/61e99179e4080fecf9d8b92c6e2e3e00fbfb53f4/linux/arm64/Cursor-0.48.9-aarch64.AppImage";
--      hash = "sha256-RMDYoQSIO0jukhC5j1TjpwCcK0tEnvoVpXbFOxp/K8o=";
-+      url = "https://downloads.cursor.com/production/0781e811de386a0c5bcb07ceb259df8ff8246a52/linux/arm64/Cursor-0.49.6-aarch64.AppImage";
-+      hash = "sha256-cpNoff6mDRkT2RicaDlxzqVP9BNe6UEGgJVHr1xMiv0=";
-     };
-     x86_64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/production/61e99179e4080fecf9d8b92c6e2e3e00fbfb53f4/darwin/x64/Cursor-darwin-x64.dmg";
--      hash = "sha256-172BGNNVvpZhk99rQN19tTsxvRADjmtEzgkZazke/v4=";
-+      url = "https://downloads.cursor.com/production/0781e811de386a0c5bcb07ceb259df8ff8246a52/darwin/x64/Cursor-darwin-x64.dmg";
-+      hash = "sha256-fAaLY9YTIuNThFl5OsIMHavy2xwDgYooL4xTSp4Cwzw=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/production/61e99179e4080fecf9d8b92c6e2e3e00fbfb53f4/darwin/arm64/Cursor-darwin-arm64.dmg";
--      hash = "sha256-IQ4UZwEBVGMaGUrNVHWxSRjbw8qhLjOJ2KYc9Y26LZU=";
-+      url = "https://downloads.cursor.com/production/0781e811de386a0c5bcb07ceb259df8ff8246a52/darwin/arm64/Cursor-darwin-arm64.dmg";
-+      hash = "sha256-DNN2+gfs9u0tZmh75J258d2TL6ErIYludMgPJZcgfb8=";
-     };
+@@ -17,18 +17,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = "starship";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-5Euhbuu1uiJ5HJNlPs9sUoGcc5QWqXqNmEH0jpfGLlc=";
    };
  
-@@ -113,7 +113,6 @@ stdenvNoCC.mkDerivation {
-     libdrm
-     libgbm
-     libGL
--    libGL
-     libva-minimal
-     libxkbcommon
-     libxkbfile
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ writableTmpDirAsHomeHook ];
+-
+-  # tries to access HOME only in aarch64-darwin environment when building mac-notification-sys
+-  preBuild = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
+-    export HOME=$TMPDIR
+-  '';
++  buildInputs = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++    writableTmpDirAsHomeHook
++  ];
+ 
+   postInstall =
+     ''
+@@ -51,11 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-cxDWaPlNK7POJ3GhA21NlJ6q62bqHdA/4sru5pLkvOA=";
+ 
+-  nativeCheckInputs = [ git ];
+-
+-  preCheck = ''
+-    HOME=$TMPDIR
+-  '';
++  nativeCheckInputs = [
++    gitMinimal
++    writableTmpDirAsHomeHook
++  ];
+ 
+   passthru.tests = {
+     inherit (nixosTests) starship;

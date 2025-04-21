@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ppft: 1.7.6.9 -> 1.7.7
-Date: Mon, 21 Apr 2025 17:39:02 +0000
-Message-ID: <400580.patch.4d40403620f9@nixpkgs.nixlore.dev>
-In-Reply-To: <400580@nixpkgs.nixlore.dev>
-References: <400580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.quaternion: 2024.0.3 -> 2024.0.8
+Date: Mon, 21 Apr 2025 17:43:18 +0000
+Message-ID: <400573.c2819107902@nixpkgs.nixlore.dev>
+In-Reply-To: <400573@nixpkgs.nixlore.dev>
+References: <400573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400580/commits/4d40403620f9c4fc2d102e5bf3cea60d4485eb1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400573#issuecomment-2819107902
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ppft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ppft/default.nix b/pkgs/development/python-modules/ppft/default.nix
-index b9616b0c9230..bffb83169ef7 100644
---- a/pkgs/development/python-modules/ppft/default.nix
-+++ b/pkgs/development/python-modules/ppft/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "ppft";
--  version = "1.7.6.9";
-+  version = "1.7.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cxYcZ0dOqdgdBLza0WbTmc/z8ITV0twh691GwHW7wmU=";
-+    hash = "sha256-8/d0SM/iTCuNIpa22HMigLJQQaPz4fVRhWxkUdPgG5Y=";
-   };
- 
-   propagatedBuildInputs = [ six ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400573`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.quaternion
+- python312Packages.quaternion.dist
+- python313Packages.quaternion
+- python313Packages.quaternion.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.quaternion
+- python312Packages.quaternion.dist
+- python313Packages.quaternion
+- python313Packages.quaternion.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.quaternion
+- python312Packages.quaternion.dist
+- python313Packages.quaternion
+- python313Packages.quaternion.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.quaternion
+- python312Packages.quaternion.dist
+- python313Packages.quaternion
+- python313Packages.quaternion.dist

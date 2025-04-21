@@ -1,100 +1,71 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.dbt-bigquery: cleanup & relax google-cloud-storage dependency
-Date: Mon, 21 Apr 2025 13:11:24 +0000
-Message-ID: <400528.patch.321262155769@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.dbt-common: 1.14.0 -> 1.22.0
+Date: Mon, 21 Apr 2025 13:11:25 +0000
+Message-ID: <400528.patch.32694b668216@nixpkgs.nixlore.dev>
 In-Reply-To: <400528@nixpkgs.nixlore.dev>
 References: <400528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528/commits/321262155769a62fa8dc6f6b3c357223ec163b65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528/commits/32694b6682166c87229b7bd66c49db45908d8957
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbt-bigquery/default.nix   | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+Diff: https://github.com/dbt-labs/dbt-common/compare/965ad815f0dd546678d2595a3010d81f344f8b73...965ad815f0dd546678d2595a3010d81f344f8b73
 
-diff --git a/pkgs/development/python-modules/dbt-bigquery/default.nix b/pkgs/development/python-modules/dbt-bigquery/default.nix
-index c5ae4e4ef2e8..311c22b7e478 100644
---- a/pkgs/development/python-modules/dbt-bigquery/default.nix
-+++ b/pkgs/development/python-modules/dbt-bigquery/default.nix
-@@ -1,17 +1,22 @@
+Changelog: https://github.com/dbt-labs/dbt-common/blob/1.22.0/CHANGELOG.md
+---
+ .../python-modules/dbt-common/default.nix     | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
+index 1ee4ca70b6c6..334c2bd37b55 100644
+--- a/pkgs/development/python-modules/dbt-common/default.nix
++++ b/pkgs/development/python-modules/dbt-common/default.nix
+@@ -1,8 +1,7 @@
  {
    lib,
--  agate,
-   buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  agate,
-   dbt-adapters,
-   dbt-common,
-   dbt-core,
 -  fetchFromGitHub,
-   google-cloud-bigquery,
-   google-cloud-dataproc,
-   google-cloud-storage,
-+
-+  # tests
-   pytestCheckHook,
+   buildPythonPackage,
 -  pythonOlder,
--  setuptools,
- }:
++  fetchPypi,
+ 
+   # build-system
+   hatchling,
+@@ -29,19 +28,14 @@
  
  buildPythonPackage rec {
-@@ -19,8 +24,6 @@ buildPythonPackage rec {
-   version = "1.9.1";
+   pname = "dbt-common";
+-  version = "1.14.0";
++  version = "1.22.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.9";
 -
-   src = fetchFromGitHub {
-     owner = "dbt-labs";
-     repo = "dbt-bigquery";
-@@ -28,7 +31,10 @@ buildPythonPackage rec {
-     hash = "sha256-YZA8lcUGoq5jMNS1GlbBd036X2F3khsZWr5Pv65zpPI=";
+-  src = fetchFromGitHub {
+-    owner = "dbt-labs";
+-    repo = "dbt-common";
+-    # Unfortunately, upstream doesn't tag commits on GitHub, and the pypi source
+-    # doesn't include tests. TODO: Write an update script that will detect the
+-    # version from `dbt_common/__about__.py`.
+-    rev = "965ad815f0dd546678d2595a3010d81f344f8b73";
+-    hash = "sha256-63gWkETi52uOrO0FTPwM831UHECqcyCtb7wVHQuujnc=";
++  # No tags on GitHub
++  src = fetchPypi {
++    pname = "dbt_common";
++    inherit version;
++    hash = "sha256-6cdTMVCCB6SNEUsQtzKUBnKuJgwfttl7o2+zBp8Fu5g=";
    };
  
--  pythonRelaxDeps = [ "agate" ];
-+  pythonRelaxDeps = [
-+    "agate"
-+    "google-cloud-storage"
-+  ];
- 
-   build-system = [
-     setuptools
-@@ -36,12 +42,12 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     agate
--    dbt-common
-     dbt-adapters
-+    dbt-common
-     dbt-core
-     google-cloud-bigquery
--    google-cloud-storage
-     google-cloud-dataproc
-+    google-cloud-storage
+   build-system = [ hatchling ];
+@@ -82,6 +76,9 @@ buildPythonPackage rec {
+     "test_extra_dict_on_event"
    ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
-@@ -50,11 +56,11 @@ buildPythonPackage rec {
++  # No tests in the pypi archive
++  doCheck = false;
++
+   pythonImportsCheck = [ "dbt_common" ];
  
-   pythonImportsCheck = [ "dbt.adapters.bigquery" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Plugin enabling dbt to operate on a BigQuery database";
-     homepage = "https://github.com/dbt-labs/dbt-bigquery";
-     changelog = "https://github.com/dbt-labs/dbt-bigquery/blob/${version}/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ tjni ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ tjni ];
-   };
- }
+   meta = {

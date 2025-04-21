@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: fix hash
-Date: Mon, 21 Apr 2025 09:01:11 +0000
-Message-ID: <400483.merged.1745226071@nixpkgs.nixlore.dev>
-In-Reply-To: <400483@nixpkgs.nixlore.dev>
-References: <400483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs*: fix test failure on darwin on latest MacOS 15.4
+Date: Mon, 21 Apr 2025 09:02:41 +0000
+Message-ID: <400401.c2817985810@nixpkgs.nixlore.dev>
+In-Reply-To: <400401@nixpkgs.nixlore.dev>
+References: <400401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400483
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400401#issuecomment-2817985810
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5918a6dac2a6ba6afc46dbabd4bb417f2776c89.
+> I wonder why it's not picking up nodejs_23 as well
+
+This is because I manually specified the packages to build in Nixpkgs-review to reduce the load on GitHub actions.

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb-apache: 2.19.2 -> 2.19.3
-Date: Mon, 21 Apr 2025 03:26:55 +0000
-Message-ID: <400456.patch.8c739c788b12@nixpkgs.nixlore.dev>
-In-Reply-To: <400456@nixpkgs.nixlore.dev>
-References: <400456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove references to deprecated `darwin.Libsystem` stub
+Date: Mon, 21 Apr 2025 04:00:14 +0000
+Message-ID: <400424.c2817578560@nixpkgs.nixlore.dev>
+In-Reply-To: <400424@nixpkgs.nixlore.dev>
+References: <400424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400456/commits/8c739c788b12f9539c817568aa4db2f197f05d65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400424#issuecomment-2817578560
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index c19590b6ea77..579706e1afa0 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -14,13 +14,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.19.2";
-+  version = "2.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
-     tag = finalAttrs.version;
--    hash = "sha256-H46lhvM6rA9J4nLRLeFArCc7tqmVmpWztsGFAboSM0k=";
-+    hash = "sha256-CMK9snkMXsXqmq3f1hTDYCduL0arwM7XyIg4xq6UfR8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+The changes to ponyc and ovftool look fine to me. I don't think the latest PRs to those packages change things with those.

@@ -1,45 +1,65 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcomet: 2.12.1 -> 2.13.1
-Date: Mon, 21 Apr 2025 01:49:33 +0000
-Message-ID: <400441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcomet: 2.12.1 -> 2.13.1
+Date: Mon, 21 Apr 2025 01:49:34 +0000
+Message-ID: <400441.patch.da18e86afcaa@nixpkgs.nixlore.dev>
+In-Reply-To: <400441@nixpkgs.nixlore.dev>
+References: <400441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400441/commits/da18e86afcaac4d92d909da7ce4ca7b2e105c00a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/bitcomet/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400441
-base-commit: 4dd2ae128ec1744501638f39912d5c72c8c56537
+diff --git a/pkgs/by-name/bi/bitcomet/package.nix b/pkgs/by-name/bi/bitcomet/package.nix
+index 4c5c9f69a8cd..ecbbb057b8bd 100644
+--- a/pkgs/by-name/bi/bitcomet/package.nix
++++ b/pkgs/by-name/bi/bitcomet/package.nix
+@@ -1,16 +1,19 @@
+ {
+   lib,
+-  fetchurl,
+   appimageTools,
+-  webkitgtk_4_0,
++  fetchurl,
++  webkitgtk_4_1,
+ }:
++
+ let
+   pname = "bitcomet";
+-  version = "2.12.1";
++  version = "2.13.1";
++
+   src = fetchurl {
+     url = "https://download.bitcomet.com/linux/x86_64/BitComet-${version}-x86_64.AppImage";
+-    hash = "sha256-iaUPf9gSTd2m641Ja9/5v4wkO3H4+R08YXohLCeFuTQ=";
++    hash = "sha256-s8kCsPKr5XoS/Y6KzuiQV9ARq2UIo2PPKRinvik0aRo=";
+   };
++
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
+ appimageTools.wrapType2 {
+@@ -20,15 +23,14 @@ appimageTools.wrapType2 {
+     pkgs: with pkgs; [
+       libxml2
+       libpng
+-      webkitgtk_4_0
++      webkitgtk_4_1
+     ];
+ 
+   extraInstallCommands = ''
+-    mkdir -p $out/share/applications
+-    install -m 444 ${appimageContents}/com.bitcomet.linux.desktop $out/share/applications/bitcomet.desktop
++    install -Dm644 ${appimageContents}/com.bitcomet.linux.desktop $out/share/applications/bitcomet.desktop
+     substituteInPlace $out/share/applications/bitcomet.desktop \
+       --replace-fail 'Exec=usr/bin/BitComet' 'Exec=bitcomet'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++    cp -r ${appimageContents}/usr/share/icons $out/share/icons
+   '';
+ 
+   meta = {

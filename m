@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.xnd: cleanup, fix
-Date: Mon, 21 Apr 2025 23:32:51 +0000
-Message-ID: <400567.r2782412888@nixpkgs.nixlore.dev>
-In-Reply-To: <400567@nixpkgs.nixlore.dev>
-References: <400567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.holoviews: cleanup, skip failing test
+Date: Mon, 21 Apr 2025 23:32:52 +0000
+Message-ID: <400680.merged.1745278372@nixpkgs.nixlore.dev>
+In-Reply-To: <400680@nixpkgs.nixlore.dev>
+References: <400680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400567#pullrequestreview-2782412888
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400680
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 52275df3a4035dd0b397a3224d802ee9f981e241.

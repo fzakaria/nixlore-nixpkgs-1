@@ -1,21 +1,28 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puredata: 0.54-1 -> 0.55-2
-Date: Mon, 21 Apr 2025 17:55:29 +0000
-Message-ID: <399548.r2781884913@nixpkgs.nixlore.dev>
-In-Reply-To: <399548@nixpkgs.nixlore.dev>
-References: <399548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyang: propagate pcre2 dependency
+Date: Mon, 21 Apr 2025 18:00:48 +0000
+Message-ID: <399217.c2819141347@nixpkgs.nixlore.dev>
+In-Reply-To: <399217@nixpkgs.nixlore.dev>
+References: <399217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399548#pullrequestreview-2781884913
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399217#issuecomment-2819141347
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM to update from 0.54-1 to 0.55-2 if that fixes the underlying issue.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-As follow-up, would also like to get in something akin to https://github.com/NixOS/nixpkgs/pull/400553 in order to make sure macOS support keeps working.
+Command: `nixpkgs-review pr 399217`
 
-Reviewed-by: carlthome <carlthome@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- frr
+- libyang
+- libyang.dev

@@ -1,15 +1,19 @@
-From: "Oughie" <Oughie@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clock-rs: 0.1.214 -> 0.1.215
-Date: Mon, 21 Apr 2025 22:42:40 +0000
-Message-ID: <400546.closed.1745275360@nixpkgs.nixlore.dev>
-In-Reply-To: <400546@nixpkgs.nixlore.dev>
-References: <400546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.google-cloud-bigquery: cleanup, fix
+Date: Mon, 21 Apr 2025 22:48:39 +0000
+Message-ID: <400528.r2782373455@nixpkgs.nixlore.dev>
+In-Reply-To: <400528@nixpkgs.nixlore.dev>
+References: <400528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400546
-X-GitHub-Login: Oughie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528#pullrequestreview-2782373455
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

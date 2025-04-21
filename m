@@ -1,71 +1,37 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Valentino" <65391343+luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python312Packages.pypugjs: modernize
-Date: Mon, 21 Apr 2025 05:19:18 +0000
-Message-ID: <400460.patch.f38c6ad3afb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] mpvScripts.eisa01.simplebookmark: init at 0-unstable-2023-09-22 (#402041)
+Date: Mon, 21 Apr 2025 05:19:19 +0000
+Message-ID: <400460.patch.488d37d95bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <400460@nixpkgs.nixlore.dev>
 References: <400460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400460/commits/f38c6ad3afb7542c1d87f7989415c1dfb9c3c745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400460/commits/488d37d95bb5de4ad38cbd647e792574b7147800
 X-GitHub-Login: armadilloT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypugjs/default.nix          | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/applications/video/mpv/scripts/eisa01.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pypugjs/default.nix b/pkgs/development/python-modules/pypugjs/default.nix
-index 316c2ea55a7b..46a40dfe6673 100644
---- a/pkgs/development/python-modules/pypugjs/default.nix
-+++ b/pkgs/development/python-modules/pypugjs/default.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitHub,
-   jinja2,
-   mako,
-+  poetry-core,
-   pyramid,
-   pyramid-mako,
-   pytestCheckHook,
-@@ -16,7 +17,7 @@
- buildPythonPackage rec {
-   pname = "pypugjs";
-   version = "5.12.0";
--  format = "setuptools";
-+  pyproject = true;
+diff --git a/pkgs/applications/video/mpv/scripts/eisa01.nix b/pkgs/applications/video/mpv/scripts/eisa01.nix
+index 76567b8f5126..e09e350ac38a 100644
+--- a/pkgs/applications/video/mpv/scripts/eisa01.nix
++++ b/pkgs/applications/video/mpv/scripts/eisa01.nix
+@@ -54,6 +54,14 @@ lib.recurseIntoAttrs (
+       };
+     };
  
-   src = fetchFromGitHub {
-     owner = "kakulukia";
-@@ -25,11 +26,19 @@ buildPythonPackage rec {
-     hash = "sha256-JHZzyEilCjpZFIrl5kk1oJ4C/vgQTfVoRRGBK+DuHAE=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    poetry-core
-+  ];
++    simplebookmark = {
++      scriptPath = "scripts/SimpleBookmark.lua";
++      meta = {
++        description = "Simple bookmarks script based on assigning keys";
++        maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
++      };
++    };
 +
-+  dependencies = [
-     six
-     charset-normalizer
-   ];
- 
-+  pythonRelaxDeps = [
-+    "charset-normalizer"
-+  ];
-+
-   nativeCheckInputs = [
-     django
-     jinja2
-@@ -42,6 +51,10 @@ buildPythonPackage rec {
- 
-   pytestCheckFlags = [ "pypugjs/testsuite" ];
- 
-+  pythonImportsCheck = [
-+    "pypugjs"
-+  ];
-+
-   meta = with lib; {
-     description = "PugJS syntax template adapter for Django, Jinja2, Mako and Tornado templates";
-     mainProgram = "pypugjs";
+     simplehistory = {
+       scriptPath = "scripts/SimpleHistory.lua";
+       meta = {

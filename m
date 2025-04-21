@@ -1,15 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.claude-code-nvim: init at 2025-03-29
-Date: Mon, 21 Apr 2025 17:18:58 +0000
-Message-ID: <400548.merged.1745255938@nixpkgs.nixlore.dev>
-In-Reply-To: <400548@nixpkgs.nixlore.dev>
-References: <400548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q2pro: 0-unstable-2025-04-03 -> 0-unstable-2025-04-18
+Date: Mon, 21 Apr 2025 17:19:41 +0000
+Message-ID: <400420.c2819060331@nixpkgs.nixlore.dev>
+In-Reply-To: <400420@nixpkgs.nixlore.dev>
+References: <400420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400548
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400420#issuecomment-2819060331
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9ba9abe520d64659cf0f63793abb3eae2abfc86.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400420`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- q2pro
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- q2pro
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- q2pro
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- q2pro

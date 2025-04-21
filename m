@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.0.1 -> 4.0.2
-Date: Mon, 21 Apr 2025 08:52:30 +0000
-Message-ID: <400349.r2780852168@nixpkgs.nixlore.dev>
-In-Reply-To: <400349@nixpkgs.nixlore.dev>
-References: <400349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kdePackages.krohnkite: 0.9.8.5 -> 0.9.9.0 and others
+Date: Mon, 21 Apr 2025 08:52:50 +0000
+Message-ID: <400485.c2817969748@nixpkgs.nixlore.dev>
+In-Reply-To: <400485@nixpkgs.nixlore.dev>
+References: <400485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400349#pullrequestreview-2780852168
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400485#issuecomment-2817969748
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey thanks for doing this, I've been very busy with uni for a while.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I'll not be able to test this myself any time soon so I'll not give it my review but your changes look good to me.

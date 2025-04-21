@@ -1,19 +1,31 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xastir: upgrade pcre to pcre2
-Date: Mon, 21 Apr 2025 13:42:45 +0000
-Message-ID: <400532.r2781266822@nixpkgs.nixlore.dev>
-In-Reply-To: <400532@nixpkgs.nixlore.dev>
-References: <400532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exatorrent: init at 1.3.0
+Date: Mon, 21 Apr 2025 13:43:44 +0000
+Message-ID: <400526.rc2052400604@nixpkgs.nixlore.dev>
+In-Reply-To: <400526.patch.ff53ebdc4859@nixpkgs.nixlore.dev>
+References: <400526@nixpkgs.nixlore.dev> <400526.patch.ff53ebdc4859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400532#pullrequestreview-2781266822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400526#discussion_r2052400604
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ex/exatorrent/package.nix b/pkgs/by-name/ex/exatorrent/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "exatorrent";
+> +  version = "1.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "varbhat";
+> +    repo = "exatorrent";
+> +    rev = "v${version}";
 
-Merge commit https://github.com/Xastir/Xastir/commit/d1e92eb29c852912a0a545b488e28c2080bdaa49 is part of the 2.2.0 release, this change is good.
+nit
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```

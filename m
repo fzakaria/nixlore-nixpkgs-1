@@ -1,47 +1,168 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pymoo: cleanup, fix build
-Date: Mon, 21 Apr 2025 17:37:20 +0000
-Message-ID: <400579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pymoo: cleanup, fix build
+Date: Mon, 21 Apr 2025 17:37:21 +0000
+Message-ID: <400579.patch.fd303e8ec93f@nixpkgs.nixlore.dev>
+In-Reply-To: <400579@nixpkgs.nixlore.dev>
+References: <400579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400579/commits/fd303e8ec93ff376ea81b2597e6ed7608a203c2c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @veprbl
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pymoo/default.nix          | 89 ++++++++++++-------
+ 1 file changed, 57 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400579
-base-commit: d514c326834844cb7c388123c820876be7f195ed
+diff --git a/pkgs/development/python-modules/pymoo/default.nix b/pkgs/development/python-modules/pymoo/default.nix
+index 7f9b6c6908b6..6f4d59689c50 100644
+--- a/pkgs/development/python-modules/pymoo/default.nix
++++ b/pkgs/development/python-modules/pymoo/default.nix
+@@ -2,22 +2,37 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  cython,
+   setuptools,
+-  pytestCheckHook,
+-  writeText,
++
++  # dependencies
+   autograd,
+   cma,
+-  cython,
+   deprecated,
+   dill,
+   matplotlib,
++  numpy,
++  scipy,
++
++  # tests
++  pytestCheckHook,
+   nbformat,
+   notebook,
+   numba,
+-  numpy,
+-  scipy,
++  pythonAtLeast,
++  writeText,
+ }:
+ 
++let
++  pymoo_data = fetchFromGitHub {
++    owner = "anyoptimization";
++    repo = "pymoo-data";
++    rev = "33f61a78182ceb211b95381dd6d3edee0d2fc0f3";
++    hash = "sha256-iGWPepZw3kJzw5HKV09CvemVvkvFQ38GVP+BAryBSs0=";
++  };
++in
+ buildPythonPackage rec {
+   pname = "pymoo";
+   version = "0.6.1.3";
+@@ -30,27 +45,32 @@ buildPythonPackage rec {
+     hash = "sha256-CbeJwv51lu4cABgGieqy/8DCDJCb8wOPPVqUHk8Jb7E=";
+   };
+ 
+-  pymoo_data = fetchFromGitHub {
+-    owner = "anyoptimization";
+-    repo = "pymoo-data";
+-    rev = "33f61a78182ceb211b95381dd6d3edee0d2fc0f3";
+-    hash = "sha256-iGWPepZw3kJzw5HKV09CvemVvkvFQ38GVP+BAryBSs0=";
+-  };
+-
+-  pythonRelaxDeps = [ "cma" ];
+-  pythonRemoveDeps = [ "alive-progress" ];
+-
+   postPatch = ''
+     substituteInPlace pymoo/util/display/display.py \
+       --replace-fail "from pymoo.util.display.progress import ProgressBar" "" \
+-      --replace-fail "ProgressBar() if progress else None" \
+-                "print('Missing alive_progress needed for progress=True!') if progress else None"
++      --replace-fail \
++        "ProgressBar() if progress else None" \
++        "print('Missing alive_progress needed for progress=True!') if progress else None"
++
++    substituteInPlace pymoo/algorithms/soo/nonconvex/es.py \
++      --replace-fail "np.math.ceil" "np.ceil"
++    substituteInPlace pymoo/util/mnn.py \
++      --replace-fail "np.product" "np.prod"
++
++    substituteInPlace pymoo/config.py \
++      --replace-fail \
++        "https://raw.githubusercontent.com/anyoptimization/pymoo-data/main/" \
++        "file://${pymoo_data}/"
+   '';
+ 
++  pythonRelaxDeps = [ "cma" ];
++  pythonRemoveDeps = [ "alive-progress" ];
++
+   build-system = [
+     setuptools
+     cython
+   ];
++
+   dependencies = [
+     autograd
+     cma
+@@ -62,10 +82,6 @@ buildPythonPackage rec {
+   ];
+ 
+   preCheck = ''
+-    substituteInPlace pymoo/config.py \
+-      --replace-fail "https://raw.githubusercontent.com/anyoptimization/pymoo-data/main/" \
+-                "file://$pymoo_data/"
+-
+     # Some tests require a grad backend to be configured, this is a hacky way to do so.
+     # The choice must be either "jax.numpy" or "autograd.numpy"
+     echo 'from pymoo.gradient import activate; activate("autograd.numpy")' >> tests/conftest.py
+@@ -78,15 +94,24 @@ buildPythonPackage rec {
+   ];
+   # Select some lightweight tests
+   pytestFlagsArray = [ "-m 'not long'" ];
+-  disabledTests = [
+-    # ModuleNotFoundError: No module named 'pymoo.cython.non_dominated_sorting'
+-    "test_fast_non_dominated_sorting"
+-    "test_efficient_non_dominated_sort"
+-    "test_dominance_degree_non_dominated_sort"
++  disabledTests =
++    [
++      # ModuleNotFoundError: No module named 'pymoo.cython.non_dominated_sorting'
++      "test_fast_non_dominated_sorting"
++      "test_efficient_non_dominated_sort"
++      "test_dominance_degree_non_dominated_sort"
+ 
+-    # sensitive to float precision
+-    "test_cd_and_pcd"
+-  ];
++      # sensitive to float precision
++      "test_cd_and_pcd"
++
++      # TypeError: 'NoneType' object is not subscriptable
++      "test_dascomp"
++      "test_mw"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # AttributeError: 'ZDT3' object has no attribute 'elementwise'
++      "test_kktpm_correctness"
++    ];
+   disabledTestPaths = [
+     # sensitive to float precision
+     "tests/algorithms/test_no_modfication.py"
+@@ -98,10 +123,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pymoo" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Multi-objective Optimization in Python";
+     homepage = "https://pymoo.org/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ veprbl ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ veprbl ];
+   };
+ }

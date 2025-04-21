@@ -1,25 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic-rest-server: add htpasswd-file setting
-Date: Mon, 21 Apr 2025 02:06:49 +0000
-Message-ID: <398536.rc2051875413@nixpkgs.nixlore.dev>
-In-Reply-To: <398536.rc2051557724@nixpkgs.nixlore.dev>
-References: <398536@nixpkgs.nixlore.dev> <398536.rc2051557724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamja: 1.0.0-beta.10 -> 1.0.0-beta.11
+Date: Mon, 21 Apr 2025 05:50:38 +0000
+Message-ID: <398408.r2780588380@nixpkgs.nixlore.dev>
+In-Reply-To: <398408@nixpkgs.nixlore.dev>
+References: <398408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398536#discussion_r2051875413
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398408#pullrequestreview-2780588380
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic-rest-server.nix b/nixos/modules/services/backup/restic-rest-server.nix
-> @@ -36,6 +36,12 @@ in
->        '';
->      };
->  
-> +    htpasswd-file = lib.mkOption {
-> +      default = null;
-> +      type = lib.types.nullOr lib.types.path;
-> +      description = "The path to the servers .htpasswd file. Defaults to {dataDir}/htpasswd.";
+Approved.
 
-Yes, please open another PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398408`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gamja
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

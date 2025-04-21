@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: fix hash
-Date: Mon, 21 Apr 2025 15:02:40 +0000
-Message-ID: <400483.c2818688971@nixpkgs.nixlore.dev>
-In-Reply-To: <400483@nixpkgs.nixlore.dev>
-References: <400483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exatorrent: init at 1.3.0
+Date: Mon, 21 Apr 2025 15:03:05 +0000
+Message-ID: <400526.rc2052545487@nixpkgs.nixlore.dev>
+In-Reply-To: <400526.rc2052400604@nixpkgs.nixlore.dev>
+References: <400526@nixpkgs.nixlore.dev> <400526.rc2052400604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400483#issuecomment-2818688971
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400526#discussion_r2052545487
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda as you understand the matter better than us, would you mind opening a PR to fix this issue?
+> diff --git a/pkgs/by-name/ex/exatorrent/package.nix b/pkgs/by-name/ex/exatorrent/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "exatorrent";
+> +  version = "1.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "varbhat";
+> +    repo = "exatorrent";
+> +    rev = "v${version}";
+
+yeah, forgot about that, cuz I just started with nix-init

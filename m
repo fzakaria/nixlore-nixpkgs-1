@@ -1,50 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.bosch-alarm-mode2: 0.4.3 -> 0.4.6
-Date: Mon, 21 Apr 2025 21:46:46 +0000
-Message-ID: <400657.patch.26875a64956b@nixpkgs.nixlore.dev>
-In-Reply-To: <400657@nixpkgs.nixlore.dev>
-References: <400657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dtbloader: 1.2.2 -> 1.4.0
+Date: Mon, 21 Apr 2025 21:47:27 +0000
+Message-ID: <400658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400657/commits/26875a64956bba63e1cc5bcd84875ba7448ca8ad
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400658
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mag1024/bosch-alarm-mode2/compare/refs/tags/v0.4.3...refs/tags/v0.4.6
----
- .../python-modules/bosch-alarm-mode2/default.nix           | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Diff: https://github.com/TravMurav/dtbloader/compare/refs/tags/1.2.2...refs/tags/1.4.0
 
-diff --git a/pkgs/development/python-modules/bosch-alarm-mode2/default.nix b/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-index b9b3e6501c57..bbbf81d71d18 100644
---- a/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-+++ b/pkgs/development/python-modules/bosch-alarm-mode2/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "bosch-alarm-mode2";
--  version = "0.4.3";
-+  version = "0.4.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mag1024";
-     repo = "bosch-alarm-mode2";
-     tag = "v${version}";
--    hash = "sha256-bVLwEPWpdCuLanEOAykvvVnL8C8JvOrbcVic/kV15BE=";
-+    hash = "sha256-oTGkEguN4EFJI5+UhqxKBN1x2Ppf9wQ0AeYbiLi1fhk=";
-   };
- 
-   build-system = [
-@@ -25,6 +25,9 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "bosch_alarm_mode2" ];
- 
-+  # upstream has no tests
-+  doCheck = false;
-+
-   meta = {
-     description = "Async Python library for interacting with Bosch Alarm Panels supporting the 'Mode 2' API";
-     homepage = "https://github.com/mag1024/bosch-alarm-mode2";
+Changelog: https://github.com/TravMurav/dtbloader/releases/tag/1.4.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400658
+base-commit: 8f256d7af1a7f758f12925e0bffd91103abf2810

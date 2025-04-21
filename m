@@ -1,33 +1,27 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_10: 10.8.1 -> 10.9.0
-Date: Mon, 21 Apr 2025 10:05:25 +0000
-Message-ID: <400504.patch.c02ed9d9bd52@nixpkgs.nixlore.dev>
-In-Reply-To: <400504@nixpkgs.nixlore.dev>
-References: <400504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
+Date: Mon, 21 Apr 2025 10:06:27 +0000
+Message-ID: <400430.rc2052217903@nixpkgs.nixlore.dev>
+In-Reply-To: <400430.rc2052199881@nixpkgs.nixlore.dev>
+References: <400430@nixpkgs.nixlore.dev> <400430.rc2052199881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400504/commits/c02ed9d9bd52072f16bd2d5c9227324be6736af8
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052217903
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ap/apparmor-pam/package.nix b/pkgs/by-name/ap/apparmor-pam/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  sourceRoot = "${libapparmor.src.name}/changehat/pam_apparmor";
+> +
+> +  makeFlags = [ "USE_SYSTEM=1" ];
+> +  installFlags = [ "DESTDIR=$(out)" ];
+> +
+> +  meta = libapparmor.meta // {
+> +    description = "Mandatory access control system - PAM service";
+> +    broken = stdenv.hostPlatform != stdenv.buildPlatform;
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index cc1e1ce06109..991dda967c2e 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.8.1";
--      hash = "sha256-2LLrvGXPAsNJ7Ka0XJZAuRDxa2revbe5JunbRA5Hysc=";
-+      version = "10.9.0";
-+      hash = "sha256-6lOrdHrIt5Id5jtC6rGt8CHh/m3tBfYvAIhcwzpGEY0=";
-     };
-   };
- 
+That did it, thank you so much!

@@ -1,71 +1,134 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.dbt-common: 1.14.0 -> 1.22.0
-Date: Mon, 21 Apr 2025 13:11:25 +0000
-Message-ID: <400528.patch.32694b668216@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.dbt-core: 1.9.3 -> 1.10.0b2
+Date: Mon, 21 Apr 2025 13:11:26 +0000
+Message-ID: <400528.patch.ca33c51d51da@nixpkgs.nixlore.dev>
 In-Reply-To: <400528@nixpkgs.nixlore.dev>
 References: <400528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528/commits/32694b6682166c87229b7bd66c49db45908d8957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528/commits/ca33c51d51da959ec560b5cfc1e468749d930d88
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dbt-labs/dbt-common/compare/965ad815f0dd546678d2595a3010d81f344f8b73...965ad815f0dd546678d2595a3010d81f344f8b73
+Diff: https://github.com/dbt-labs/dbt-core/compare/refs/tags/v1.9.3...refs/tags/v1.10.0b2
 
-Changelog: https://github.com/dbt-labs/dbt-common/blob/1.22.0/CHANGELOG.md
+Changelog: https://github.com/dbt-labs/dbt-core/blob/v1.10.0b2/CHANGELOG.md
 ---
- .../python-modules/dbt-common/default.nix     | 23 ++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ .../python-modules/dbt-core/default.nix       | 40 +++++++++++++------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
-index 1ee4ca70b6c6..334c2bd37b55 100644
---- a/pkgs/development/python-modules/dbt-common/default.nix
-+++ b/pkgs/development/python-modules/dbt-common/default.nix
-@@ -1,8 +1,7 @@
+diff --git a/pkgs/development/python-modules/dbt-core/default.nix b/pkgs/development/python-modules/dbt-core/default.nix
+index dce85a6395f1..fb57ff19af1c 100644
+--- a/pkgs/development/python-modules/dbt-core/default.nix
++++ b/pkgs/development/python-modules/dbt-core/default.nix
+@@ -1,14 +1,19 @@
  {
    lib,
--  fetchFromGitHub,
+-  agate,
    buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  agate,
+   click,
+   daff,
+   dbt-adapters,
+   dbt-common,
+   dbt-extractor,
+   dbt-semantic-interfaces,
+-  fetchFromGitHub,
+   jinja2,
+   logbook,
+   mashumaro,
+@@ -16,35 +21,41 @@
+   packaging,
+   pathspec,
+   protobuf,
+-  callPackage,
 -  pythonOlder,
-+  fetchPypi,
- 
-   # build-system
-   hatchling,
-@@ -29,19 +28,14 @@
++  pydantic,
++  pydantic-settings,
+   pytz,
+   pyyaml,
+   requests,
+-  setuptools,
+   snowplow-tracker,
+   sqlparse,
+   typing-extensions,
++
++  # passthru
++  callPackage,
+ }:
  
  buildPythonPackage rec {
-   pname = "dbt-common";
--  version = "1.14.0";
-+  version = "1.22.0";
+   pname = "dbt-core";
+-  version = "1.9.3";
++  version = "1.10.0b2";
    pyproject = true;
  
 -  disabled = pythonOlder "3.9";
 -
--  src = fetchFromGitHub {
--    owner = "dbt-labs";
--    repo = "dbt-common";
--    # Unfortunately, upstream doesn't tag commits on GitHub, and the pypi source
--    # doesn't include tests. TODO: Write an update script that will detect the
--    # version from `dbt_common/__about__.py`.
--    rev = "965ad815f0dd546678d2595a3010d81f344f8b73";
--    hash = "sha256-63gWkETi52uOrO0FTPwM831UHECqcyCtb7wVHQuujnc=";
-+  # No tags on GitHub
-+  src = fetchPypi {
-+    pname = "dbt_common";
-+    inherit version;
-+    hash = "sha256-6cdTMVCCB6SNEUsQtzKUBnKuJgwfttl7o2+zBp8Fu5g=";
+   src = fetchFromGitHub {
+     owner = "dbt-labs";
+     repo = "dbt-core";
+     tag = "v${version}";
+-    hash = "sha256-kJyeXKETYYZIHyx1LeOVcC1ELQ9NkHFhkd8gb6cuzZc=";
++    hash = "sha256-MTrdpbPqdakFDmLKRFJ23u9hLgGhZ5T+r4om9HPBjkw=";
    };
  
-   build-system = [ hatchling ];
-@@ -82,6 +76,9 @@ buildPythonPackage rec {
-     "test_extra_dict_on_event"
++  postPatch = ''
++    substituteInPlace dbt/utils/artifact_upload.py \
++      --replace-fail \
++        "from pydantic import BaseSettings" \
++        "from pydantic_settings import BaseSettings"
++  '';
++
+   sourceRoot = "${src.name}/core";
+ 
+   pythonRelaxDeps = [
+-    "protobuf"
+     "agate"
+     "click"
+     "dbt-common"
+@@ -54,6 +65,7 @@ buildPythonPackage rec {
+     "networkx"
+     "pathspec"
+     "protobuf"
++    "pydantic"
+     "urllib3"
    ];
  
-+  # No tests in the pypi archive
-+  doCheck = false;
-+
-   pythonImportsCheck = [ "dbt_common" ];
+@@ -76,6 +88,8 @@ buildPythonPackage rec {
+     packaging
+     pathspec
+     protobuf
++    pydantic
++    pydantic-settings
+     pytz
+     pyyaml
+     requests
+@@ -91,7 +105,7 @@ buildPythonPackage rec {
+     withAdapters = callPackage ./with-adapters.nix { };
+   };
  
-   meta = {
+-  meta = with lib; {
++  meta = {
+     description = "Enables data analysts and engineers to transform their data using the same practices that software engineers use to build applications";
+     longDescription = ''
+       The dbt tool needs adapters to data sources in order to work. The available
+@@ -111,8 +125,8 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/dbt-labs/dbt-core";
+     changelog = "https://github.com/dbt-labs/dbt-core/blob/${src.tag}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       mausch
+       tjni
+     ];

@@ -1,48 +1,45 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geteduroam-cli: make use of finalAttrs
-Date: Mon, 21 Apr 2025 09:45:07 +0000
-Message-ID: <400499.patch.fa579770354c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] elf-info: make use of finalAttrs
+Date: Mon, 21 Apr 2025 09:45:08 +0000
+Message-ID: <400499.patch.36423a8b8b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <400499@nixpkgs.nixlore.dev>
 References: <400499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400499/commits/fa579770354c0b79877e88e65e5e04d51bfa229b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400499/commits/36423a8b8b2c00bbed33bf9d75bf9a245e3ce8e8
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/geteduroam-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/el/elf-info/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ge/geteduroam-cli/package.nix b/pkgs/by-name/ge/geteduroam-cli/package.nix
-index 60a000488a20..f9e6f4dfa4cc 100644
---- a/pkgs/by-name/ge/geteduroam-cli/package.nix
-+++ b/pkgs/by-name/ge/geteduroam-cli/package.nix
+diff --git a/pkgs/by-name/el/elf-info/package.nix b/pkgs/by-name/el/elf-info/package.nix
+index 776a386483f6..051e238e7fec 100644
+--- a/pkgs/by-name/el/elf-info/package.nix
++++ b/pkgs/by-name/el/elf-info/package.nix
 @@ -5,14 +5,14 @@
-   versionCheckHook,
    nix-update-script,
  }:
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "geteduroam-cli";
-   version = "0.8";
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "elf-info";
+   version = "0.3.0";
  
    src = fetchFromGitHub {
-     owner = "geteduroam";
-     repo = "linux-app";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-2iAvE38r3iwulBqW+rrbrpNVgQlDhhcVUsjZSOT5P1A=";
+     owner = "kevin-lesenechal";
+     repo = "elf-info";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-wbFVuoarOoxV9FqmuHJ9eZlG4rRqy1rsnuqbGorC2Rk=";
    };
  
-@@ -40,6 +40,6 @@ buildGoModule rec {
-     license = lib.licenses.bsd3;
+@@ -28,4 +28,4 @@ rustPlatform.buildRustPackage rec {
      maintainers = with lib.maintainers; [ viperML ];
-     platforms = lib.platforms.linux;
--    changelog = "https://github.com/geteduroam/linux-app/releases/tag/${version}";
-+    changelog = "https://github.com/geteduroam/linux-app/releases/tag/${finalAttrs.version}";
+     mainProgram = "elf";
    };
 -}
 +})

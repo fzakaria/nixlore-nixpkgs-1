@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nodriver: 0.44 -> 0.45.2
-Date: Mon, 21 Apr 2025 20:22:26 +0000
-Message-ID: <400281.merged.1745266946@nixpkgs.nixlore.dev>
-In-Reply-To: <400281@nixpkgs.nixlore.dev>
-References: <400281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] darwin: drop broken/unused miscellanea
+Date: Mon, 21 Apr 2025 20:24:54 +0000
+Message-ID: <400406.merged.1745267094@nixpkgs.nixlore.dev>
+In-Reply-To: <400406@nixpkgs.nixlore.dev>
+References: <400406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400281
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400406
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b8c7865e1233b58dd68f448b29655b9574237f0.
+Merged into staging as c6e59efa8a9730f5c832704dd85f6393902a926a.

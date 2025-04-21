@@ -1,16 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
-Date: Mon, 21 Apr 2025 19:56:26 +0000
-Message-ID: <400417.c2819377897@nixpkgs.nixlore.dev>
-In-Reply-To: <400417@nixpkgs.nixlore.dev>
-References: <400417@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: input-leap
+Date: Mon, 21 Apr 2025 20:02:08 +0000
+Message-ID: <400513.c2819389397@nixpkgs.nixlore.dev>
+In-Reply-To: <400513@nixpkgs.nixlore.dev>
+References: <400513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#issuecomment-2819377897
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400513#issuecomment-2819389397
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and for new packages we usually place them in: pkgs/by-name/
-in your case should be under pkgs/by-name/SU/sui/
+@devurandom Yeah, the issue is with our KeySequence handler. We'll need to add an `#ifdef` so we can handle this edge-case (although it won't be an edge case for much longer).

@@ -1,45 +1,105 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dpdk: 24.07 -> 25.03
-Date: Mon, 21 Apr 2025 20:23:53 +0000
-Message-ID: <400621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpdk: 24.07 -> 25.03
+Date: Mon, 21 Apr 2025 20:23:54 +0000
+Message-ID: <400621.patch.ba20cfea2590@nixpkgs.nixlore.dev>
+In-Reply-To: <400621@nixpkgs.nixlore.dev>
+References: <400621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400621/commits/ba20cfea25902894fb414f3e8dcdea8a3b5ad3a2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dp/dpdk/package.nix | 30 +++++++++++-------------------
+ 1 file changed, 11 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400621
-base-commit: 59391acc7f5421ca1511e4a54b3c1bde42d1193a
+diff --git a/pkgs/by-name/dp/dpdk/package.nix b/pkgs/by-name/dp/dpdk/package.nix
+index 442095436484..02263802f709 100644
+--- a/pkgs/by-name/dp/dpdk/package.nix
++++ b/pkgs/by-name/dp/dpdk/package.nix
+@@ -1,6 +1,6 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
+   fetchurl,
+   pkg-config,
+   meson,
+@@ -18,7 +18,6 @@
+   doxygen,
+   python3,
+   pciutils,
+-  fetchpatch,
+   withExamples ? [ ],
+   shared ? false,
+   machine ? (
+@@ -31,13 +30,13 @@
+   ),
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dpdk";
+-  version = "24.07";
++  version = "25.03";
+ 
+   src = fetchurl {
+-    url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "sha256-mUT35fJo56ybQZPizVTvbZj24dfd3JZ8d65PZhbW+70=";
++    url = "https://fast.dpdk.org/rel/dpdk-${finalAttrs.version}.tar.xz";
++    hash = "sha256-akCnMTKChuvXloWxj/pZkua3cME4Q9Zf0NEVfPzP9j0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,6 +49,7 @@ stdenv.mkDerivation rec {
+     python3.pkgs.sphinx
+     python3.pkgs.pyelftools
+   ];
++
+   buildInputs = [
+     jansson
+     libbpf
+@@ -69,14 +69,6 @@ stdenv.mkDerivation rec {
+     libbsd
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2024-11614.patch";
+-      url = "https://git.dpdk.org/dpdk-stable/patch/?id=fdf13ea6fede07538fbe5e2a46fa6d4b2368fa81";
+-      hash = "sha256-lD2mhPm5r1tWZb4IpzHa2SeK1DyQ3rwjzArRTpAgZAY=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs config/arm buildtools
+   '';
+@@ -110,20 +102,20 @@ stdenv.mkDerivation rec {
+     "doc"
+   ] ++ lib.optional (withExamples != [ ]) "examples";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Set of libraries and drivers for fast packet processing";
+     homepage = "http://dpdk.org/";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       lgpl21
+       gpl2Only
+       bsd2
+     ];
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
+       magenbluten
+       orivej
+       mic92
+       zhaofengli
+     ];
+   };
+-}
++})

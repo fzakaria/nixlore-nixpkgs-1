@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.29.0 -> 0.30.3
-Date: Mon, 21 Apr 2025 16:15:11 +0000
-Message-ID: <400539.c2818920267@nixpkgs.nixlore.dev>
-In-Reply-To: <400539@nixpkgs.nixlore.dev>
-References: <400539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/team-list: add michaelBelsanti to cosmic team
+Date: Mon, 21 Apr 2025 16:16:05 +0000
+Message-ID: <400552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400539#issuecomment-2818920267
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400552
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I am a Nixpkgs and nixos-cosmic contributor and am active in the cosmic matrix room. I would like to help contribute to cosmic in nixpkgs :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400552
+base-commit: f1bf73322146a23a12cb9b99420dfe6a26dc9807

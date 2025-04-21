@@ -1,27 +1,18 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
-Date: Mon, 21 Apr 2025 08:41:54 +0000
-Message-ID: <400430.rc2052140599@nixpkgs.nixlore.dev>
-In-Reply-To: <400430.rc2052120249@nixpkgs.nixlore.dev>
-References: <400430@nixpkgs.nixlore.dev> <400430.rc2052120249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-command-community-project: init at 6.2.2
+Date: Mon, 21 Apr 2025 08:44:01 +0000
+Message-ID: <400403.c2817955846@nixpkgs.nixlore.dev>
+In-Reply-To: <400403@nixpkgs.nixlore.dev>
+References: <400403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052140599
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400403#issuecomment-2817955846
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +          --replace-fail "/usr/share/man" "share/man"
-> +      '';
-> +
-> +      nativeBuildInputs = [
-> +        bashNonInteractive
-> +      ];
-> +
-> +      buildPhase = "# no build";
-
-Ah yeah now it works
+Thanks for the comprehensive review @SigmaSquadron !
+I've implemented your suggestions, and a couple more :
+* Un-vendored the patch
+* Better description

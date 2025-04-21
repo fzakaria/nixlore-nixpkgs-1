@@ -1,23 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueviewer: add missing deps
-Date: Mon, 21 Apr 2025 20:47:21 +0000
-Message-ID: <400202.rc2052978238@nixpkgs.nixlore.dev>
-In-Reply-To: <400202.rc2051619762@nixpkgs.nixlore.dev>
-References: <400202@nixpkgs.nixlore.dev> <400202.rc2051619762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyexcel: 0.7.2 -> 0.7.3
+Date: Mon, 21 Apr 2025 20:47:40 +0000
+Message-ID: <400323.r2782217106@nixpkgs.nixlore.dev>
+In-Reply-To: <400323@nixpkgs.nixlore.dev>
+References: <400323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400202#discussion_r2052978238
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400323#pullrequestreview-2782217106
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ue/ueviewer/package.nix b/pkgs/by-name/ue/ueviewer/package.nix
-> @@ -60,6 +62,8 @@ gccStdenv.mkDerivation (finalAttrs: {
->      [
->        libpng
->        zlib
-> +      libGLU
-> +      xorg.libX11
+Approved.
 
-I'll just push the change then test in gha
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

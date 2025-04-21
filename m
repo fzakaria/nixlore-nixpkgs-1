@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint-langserver: re-enable check
-Date: Mon, 21 Apr 2025 08:49:57 +0000
-Message-ID: <400010.merged.1745225397@nixpkgs.nixlore.dev>
-In-Reply-To: <400010@nixpkgs.nixlore.dev>
-References: <400010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmstream: disable CELT support on non-x86_64
+Date: Mon, 21 Apr 2025 10:07:48 +0000
+Message-ID: <399984.c2818093769@nixpkgs.nixlore.dev>
+In-Reply-To: <399984@nixpkgs.nixlore.dev>
+References: <399984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400010
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399984#issuecomment-2818093769
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc722a107ab0b80d869b151134138a1a2733eb2.
+@ofborg build vgmstream

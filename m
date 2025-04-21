@@ -1,21 +1,75 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Partially revert "treewide: remove usage of deprecated apple_sdk framework stubs"
-Date: Mon, 21 Apr 2025 23:31:37 +0000
-Message-ID: <400565.c2819701252@nixpkgs.nixlore.dev>
-In-Reply-To: <400565@nixpkgs.nixlore.dev>
-References: <400565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.xnd: cleanup, fix
+Date: Mon, 21 Apr 2025 23:32:05 +0000
+Message-ID: <400567.c2819701714@nixpkgs.nixlore.dev>
+In-Reply-To: <400567@nixpkgs.nixlore.dev>
+References: <400567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400565#issuecomment-2819701252
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400567#issuecomment-2819701714
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I said, GitHub doesn't try to automatically merge conflicts unfortunately even if some strategy of git could merge it. I've manually merged the PR to staging for this reason before.
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 400567`
 
-> The Darwin rework was announced [at the very top of the NixOS 24.11 release notes](https://nixos.org/manual/nixos/stable/release-notes#sec-release-24.11)
+---
+### `x86_64-linux`
 
-Ah, so this is related to that one, I did not make the connection earlier then (I guess I'm a bit tired, 6 months should have given it away…).
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gumath
+- python312Packages.gumath.dist
+- python312Packages.xnd
+- python312Packages.xnd.dist
+- python313Packages.gumath
+- python313Packages.gumath.dist
+- python313Packages.xnd
+- python313Packages.xnd.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gumath
+- python312Packages.gumath.dist
+- python312Packages.xnd
+- python312Packages.xnd.dist
+- python313Packages.gumath
+- python313Packages.gumath.dist
+- python313Packages.xnd
+- python313Packages.xnd.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gumath
+- python312Packages.gumath.dist
+- python312Packages.xnd
+- python312Packages.xnd.dist
+- python313Packages.gumath
+- python313Packages.gumath.dist
+- python313Packages.xnd
+- python313Packages.xnd.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gumath
+- python312Packages.gumath.dist
+- python312Packages.xnd
+- python312Packages.xnd.dist
+- python313Packages.gumath
+- python313Packages.gumath.dist
+- python313Packages.xnd
+- python313Packages.xnd.dist

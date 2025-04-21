@@ -1,40 +1,27 @@
-From: "patka" <patka@patka.dev>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xastir: upgrade pcre to pcre2
-Date: Mon, 21 Apr 2025 13:30:21 +0000
-Message-ID: <400532.patch.9823357d294e@nixpkgs.nixlore.dev>
-In-Reply-To: <400532@nixpkgs.nixlore.dev>
-References: <400532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: 1.28.5 -> 1.33.0
+Date: Mon, 21 Apr 2025 13:30:23 +0000
+Message-ID: <400439.rc2052387802@nixpkgs.nixlore.dev>
+In-Reply-To: <400439.rc2051964022@nixpkgs.nixlore.dev>
+References: <400439@nixpkgs.nixlore.dev> <400439.rc2051964022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400532/commits/9823357d294e6b7240718451bedb443091b40b78
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400439#discussion_r2052387802
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xastir/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
+> @@ -7,27 +7,28 @@
+> [...]
+> -  ldFlags = [
+> +  ldflags = [
+>      "-s"
+>      "-w"
+> +    "-X main.Version=${version}"
+> +  ];
+> +
+> +  patches = [
 
-diff --git a/pkgs/by-name/xa/xastir/package.nix b/pkgs/by-name/xa/xastir/package.nix
-index 94e2681afe10..8c3c452a3b29 100644
---- a/pkgs/by-name/xa/xastir/package.nix
-+++ b/pkgs/by-name/xa/xastir/package.nix
-@@ -9,7 +9,7 @@
-   libgeotiff,
-   xorg,
-   motif,
--  pcre,
-+  pcre2,
-   perl,
-   proj,
-   graphicsmagick,
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-     xorg.libXpm
-     xorg.libXt
-     motif
--    pcre
-+    pcre2
-     perl
-     proj
-     graphicsmagick
+good point - updated the PR to remove this patch. This way there's no patch or `substituteInPlace` for the version string. It looks like the updates were failing because upstream changed the version string which meant that the call to `substituteInPlace` was failing. Not having any version string to find/replace is the most robust way to approach this, I think.

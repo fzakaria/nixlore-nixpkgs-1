@@ -1,55 +1,47 @@
-From: "cr0n" <cr0n@cypherpunks.cc>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] necesse-server: add udpate script
-Date: Mon, 21 Apr 2025 23:37:57 +0000
-Message-ID: <400690.patch.735ca2b3a4c5@nixpkgs.nixlore.dev>
-In-Reply-To: <400690@nixpkgs.nixlore.dev>
-References: <400690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fileshelter: 4.0.1 -> 6.2.0
+Date: Mon, 21 Apr 2025 23:45:10 +0000
+Message-ID: <400691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400690/commits/735ca2b3a4c57206d3cfaac93257baaf84c7226e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400691
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 601d77be83b6d85d3b2121e45859606e57a7d04b)
----
- pkgs/by-name/ne/necesse-server/package.nix |  2 ++
- pkgs/by-name/ne/necesse-server/update.sh   | 15 +++++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100755 pkgs/by-name/ne/necesse-server/update.sh
+Diff: https://github.com/epoupon/fileshelter/compare/v4.0.1...v6.2.0
 
-diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
-index eab106307a0d..e338cc02af71 100644
---- a/pkgs/by-name/ne/necesse-server/package.nix
-+++ b/pkgs/by-name/ne/necesse-server/package.nix
-@@ -39,6 +39,8 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = ./update.sh;
-+
-   meta = {
-     homepage = "https://necessegame.com/server/";
-     description = "Dedicated server for Necesse";
-diff --git a/pkgs/by-name/ne/necesse-server/update.sh b/pkgs/by-name/ne/necesse-server/update.sh
-new file mode 100755
-index 000000000000..19c409d3700a
---- /dev/null
-+++ b/pkgs/by-name/ne/necesse-server/update.sh
-@@ -0,0 +1,15 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl pup common-updater-scripts
-+
-+set -eu -o pipefail
-+
-+version=$(
-+    curl -s http://www.necessegame.com/server \
-+        | pup 'a[href*="linux64"] text{}' \
-+        | awk -F'[v ]' '/Linux64/ {print $4"-"$6}' \
-+        | sort -Vu \
-+        | tail -n1
-+)
-+
-+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+\-[0-9]+$ ]] \
-+    && update-source-version necesse-server "$version"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400691
+base-commit: 1018ba1b568552d1b671651e53b9dc1664596c20

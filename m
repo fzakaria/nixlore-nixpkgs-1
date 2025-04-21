@@ -1,15 +1,47 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readline: Fix MinGW Build
-Date: Mon, 21 Apr 2025 17:04:45 +0000
-Message-ID: <400557.merged.1745255085@nixpkgs.nixlore.dev>
-In-Reply-To: <400557@nixpkgs.nixlore.dev>
-References: <400557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystalline: 0.15.0 -> 0.17.1 with added updateScript
+Date: Mon, 21 Apr 2025 17:06:56 +0000
+Message-ID: <400558.c2819035108@nixpkgs.nixlore.dev>
+In-Reply-To: <400558@nixpkgs.nixlore.dev>
+References: <400558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400557
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400558#issuecomment-2819035108
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fac571e03bd0eb75e3aa43f68c0762a0407c64a9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400558`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crystalline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crystalline
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- crystalline
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- crystalline

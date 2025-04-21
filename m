@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfilemanager: move to by-name
-Date: Mon, 21 Apr 2025 16:37:44 +0000
-Message-ID: <400240.c2818982685@nixpkgs.nixlore.dev>
-In-Reply-To: <400240@nixpkgs.nixlore.dev>
-References: <400240@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: git 2.49 cross-compiled
+Date: Mon, 21 Apr 2025 16:37:48 +0000
+Message-ID: <400472.c2818982830@nixpkgs.nixlore.dev>
+In-Reply-To: <400472@nixpkgs.nixlore.dev>
+References: <400472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400240#issuecomment-2818982685
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400472#issuecomment-2818982830
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on all platforms in ofborg. Not sure why your darwin fails
+Fixed by #399955

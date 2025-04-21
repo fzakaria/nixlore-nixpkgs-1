@@ -1,60 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.fuzzyfinder: 2.2.0 -> 2.3.0
-Date: Mon, 21 Apr 2025 21:34:03 +0000
-Message-ID: <400651.patch.a5a92ad67a70@nixpkgs.nixlore.dev>
-In-Reply-To: <400651@nixpkgs.nixlore.dev>
-References: <400651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
+Date: Mon, 21 Apr 2025 21:35:25 +0000
+Message-ID: <400649.c2819552571@nixpkgs.nixlore.dev>
+In-Reply-To: <400649@nixpkgs.nixlore.dev>
+References: <400649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400651/commits/a5a92ad67a7075ac4d8e77beca6b6476546e9076
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649#issuecomment-2819552571
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/amjith/fuzzyfinder/compare/refs/tags/v2.2.0...refs/tags/v2.3.0
+Not quite.
 
-Changelog: https://github.com/amjith/fuzzyfinder/blob/v2.3.0/CHANGELOG.rst
----
- .../development/python-modules/fuzzyfinder/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+I attempted to fix --add-flags in the other PR (and found a solution) but it wasnt meant to be.
 
-diff --git a/pkgs/development/python-modules/fuzzyfinder/default.nix b/pkgs/development/python-modules/fuzzyfinder/default.nix
-index 99ee29d91688..20a922509bc6 100644
---- a/pkgs/development/python-modules/fuzzyfinder/default.nix
-+++ b/pkgs/development/python-modules/fuzzyfinder/default.nix
-@@ -3,29 +3,29 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  setuptools,
-+  setuptools-scm,
- }:
- 
- buildPythonPackage rec {
-   pname = "fuzzyfinder";
--  version = "2.2.0";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "amjith";
-     repo = "fuzzyfinder";
-     tag = "v${version}";
--    hash = "sha256-QWUABljgtzsZONl1klCrxEh0tPYodMOXokEb3YvWsyg=";
-+    hash = "sha256-Zqh2H2d2TCxErmEE9gQwdpzZBGsjeQIo3AxBsc+C5u0=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [ setuptools-scm ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "fuzzyfinder" ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/amjith/fuzzyfinder/blob/${src.rev}/CHANGELOG.rst";
-+    changelog = "https://github.com/amjith/fuzzyfinder/blob/${src.tag}/CHANGELOG.rst";
-     description = "Fuzzy Finder implemented in Python";
-     homepage = "https://github.com/amjith/fuzzyfinder";
-     license = licenses.bsd3;
+But this does help with that!
+
+This does make `makeBinaryWrapper` more useful. It does fix a major issue, that issue being it wasnt possible to pass an argument that contained a quoted string with a space in it using `--add-flags`
+
+It does this by allowing you to pass single arguments, which are guaranteed to be grouped as single arguments.
+
+It doesnt fix all the issues, nor make them interchangeable, and they arent necessarily meant to be, although I do think consistency should be something to think about regardless, but it does fix at least some of the issues!
+
+See the other PR for why it isnt just fixing --add-flags to work correctly. I'm still of the opinion that it should be fixed, but the problem space was quite thoroughly explored and the required solution was 100 lines of bash tokenizer unless someone finds a better way, so I understand why others are of the opinion that it should be left as is to avoid breaking changes.

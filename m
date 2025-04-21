@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.prophet: 1.1.5 -> 1.1.6, fix build
-Date: Sun, 20 Apr 2025 23:06:20 +0000
-Message-ID: <369207.closed.1745190380@nixpkgs.nixlore.dev>
-In-Reply-To: <369207@nixpkgs.nixlore.dev>
-References: <369207@nixpkgs.nixlore.dev>
+Subject: Re: Suspend/resume broken on NixOS 24.11 when using KVM
+Date: Mon, 21 Apr 2025 06:28:34 +0000
+Message-ID: <369376.c2817744856@nixpkgs.nixlore.dev>
+In-Reply-To: <369376@nixpkgs.nixlore.dev>
+References: <369376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369207
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369376#issuecomment-2817744856
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/suspend-resume-broken-after-24-11-update/56906/17

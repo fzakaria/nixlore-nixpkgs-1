@@ -1,29 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
-Date: Mon, 21 Apr 2025 10:35:53 +0000
-Message-ID: <400430.rc2052242921@nixpkgs.nixlore.dev>
-In-Reply-To: <400430.patch.1d315c8bb16c@nixpkgs.nixlore.dev>
-References: <400430@nixpkgs.nixlore.dev> <400430.patch.1d315c8bb16c@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2025 10:35:58 +0000
+Message-ID: <400430.c2818142330@nixpkgs.nixlore.dev>
+In-Reply-To: <400430@nixpkgs.nixlore.dev>
+References: <400430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052242921
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#issuecomment-2818142330
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +    (lib.withFeature withPerl "perl")
-> +    (lib.withFeature withPython "python")
-> +  ];
-> +
-> +  doCheck = withPerl && withPython;
-> +
-> +  checkInputs = [ dejagnu ];
-> +  checkTarget = "check";
-
-"check" is the default `checkTarget`
-```suggestion
-```
+Thank you so much for the detailed review, finding reviewers for these things is hard! I hope i addressed everything you found.

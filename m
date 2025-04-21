@@ -1,47 +1,113 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] suwayomi-server: 1.1.1 -> 2.1.1867
-Date: Mon, 21 Apr 2025 18:11:17 +0000
-Message-ID: <400589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] suwayomi-server: 1.1.1 -> 2.1.1867
+Date: Mon, 21 Apr 2025 18:11:18 +0000
+Message-ID: <400589.patch.57c298f8cd4b@nixpkgs.nixlore.dev>
+In-Reply-To: <400589@nixpkgs.nixlore.dev>
+References: <400589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400589/commits/57c298f8cd4bd8a4427076d902964aee879aeaf4
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/Suwayomi/Suwayomi-Server/releases/tag/v2.0.1727)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/suwayomi-server.nix             | 17 ++++++++++++-----
+ pkgs/by-name/su/suwayomi-server/package.nix | 16 ++++++++--------
+ 2 files changed, 20 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400589
-base-commit: 8318d85db9328e6dac2f4adccdb683ea73579e73
+diff --git a/nixos/tests/suwayomi-server.nix b/nixos/tests/suwayomi-server.nix
+index 7f7da9c3d831..94f22b7f417b 100644
+--- a/nixos/tests/suwayomi-server.nix
++++ b/nixos/tests/suwayomi-server.nix
+@@ -17,11 +17,6 @@ let
+           settings.server.port = 1234;
+         };
+       };
+-    testScript = ''
+-      machine.wait_for_unit("suwayomi-server.service")
+-      machine.wait_for_open_port(1234)
+-      machine.succeed("curl --fail http://localhost:1234/")
+-    '';
+   };
+ in
+ 
+@@ -29,6 +24,12 @@ in
+   without-auth = makeTest (
+     recursiveUpdate baseTestConfig {
+       name = "suwayomi-server-without-auth";
++
++      testScript = ''
++        machine.wait_for_unit("suwayomi-server.service")
++        machine.wait_for_open_port(1234)
++        machine.succeed("curl --fail http://localhost:1234/")
++      '';
+     }
+   );
+ 
+@@ -50,6 +51,12 @@ in
+             };
+           };
+         };
++
++      testScript = ''
++        machine.wait_for_unit("suwayomi-server.service")
++        machine.wait_for_open_port(1234)
++        machine.succeed("curl --fail -u alice:pass http://localhost:1234/")
++      '';
+     }
+   );
+ }
+diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
+index 31da4c3a1833..c88cd902cba2 100644
+--- a/pkgs/by-name/su/suwayomi-server/package.nix
++++ b/pkgs/by-name/su/suwayomi-server/package.nix
+@@ -3,22 +3,21 @@
+   stdenvNoCC,
+   fetchurl,
+   makeWrapper,
+-  jdk17_headless,
++  jdk21_headless,
+   nixosTests,
+ }:
+ 
+ let
+-  jdk = jdk17_headless;
++  jdk = jdk21_headless;
+ in
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "suwayomi-server";
+-  version = "1.1.1";
+-  revision = 1535;
++  version = "2.1.1867";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${finalAttrs.version}/Suwayomi-Server-v${finalAttrs.version}-r${toString finalAttrs.revision}.jar";
+-    hash = "sha256-mPzREuH89RGhZLK+5aIPuq1gmNGc9MGG0wh4ZV5dLTg=";
++    url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${finalAttrs.version}/Suwayomi-Server-v${finalAttrs.version}.jar";
++    hash = "sha256-UeMHwlgeThoAKZGrPjp3UDyLB0xCaVmHqYSnOC0Kxa8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,9 +41,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = with lib; {
+-    description = "Free and open source manga reader server that runs extensions built for Tachiyomi";
++    description = "Free and open source manga reader server that runs extensions built for Mihon (Tachiyomi)";
+     longDescription = ''
+-      Suwayomi is an independent Tachiyomi compatible software and is not a Fork of Tachiyomi.
++      Suwayomi is an independent Mihon (Tachiyomi) compatible software and is not a Fork of Mihon (Tachiyomi).
+ 
+       Suwayomi-Server is as multi-platform as you can get. Any platform that runs java and/or has a modern browser can run it. This includes Windows, Linux, macOS, chrome OS, etc.
+     '';
+@@ -53,6 +52,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/Suwayomi/Suwayomi-Server/releases/tag/v${finalAttrs.version}";
+     license = licenses.mpl20;
+     platforms = jdk.meta.platforms;
++    sourceProvenance = [ sourceTypes.binaryBytecode ];
+     maintainers = with maintainers; [ ratcornu ];
+     mainProgram = "tachidesk-server";
+   };

@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lomiri.lomiri-thumbnailer (after gst-plugins-bad bump)
-Date: Mon, 21 Apr 2025 20:29:05 +0000
-Message-ID: <399599.closed.1745267345@nixpkgs.nixlore.dev>
-In-Reply-To: <399599@nixpkgs.nixlore.dev>
-References: <399599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr: 0.7.0 -> 0.8.0
+Date: Mon, 21 Apr 2025 21:42:26 +0000
+Message-ID: <399630.merged.1745271746@nixpkgs.nixlore.dev>
+In-Reply-To: <399630@nixpkgs.nixlore.dev>
+References: <399630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399599
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399630
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 8f256d7af1a7f758f12925e0bffd91103abf2810.

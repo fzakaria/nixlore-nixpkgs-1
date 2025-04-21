@@ -1,30 +1,31 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/documentation: add nixpkgs-help
-Date: Mon, 21 Apr 2025 22:54:05 +0000
-Message-ID: <400381.rc2053082246@nixpkgs.nixlore.dev>
-In-Reply-To: <400381.patch.5116dffccb98@nixpkgs.nixlore.dev>
-References: <400381@nixpkgs.nixlore.dev> <400381.patch.5116dffccb98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
+Date: Mon, 21 Apr 2025 22:56:50 +0000
+Message-ID: <400417.c2819663252@nixpkgs.nixlore.dev>
+In-Reply-To: <400417@nixpkgs.nixlore.dev>
+References: <400417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400381#discussion_r2053082246
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#issuecomment-2819663252
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -413,6 +453,12 @@ in
-> [...]
->      })
->  
-> +    (mkIf cfg.nixpkgs.enable {
-> +      environment.systemPackages =
-> +        [ ]
-> +        ++ optionals cfg.doc.enable [
-> +          nixpkgs-help
-> +        ];
 
-```suggestion
-      environment.systemPackages = optional cfg.doc.enable nixpkgs-help;
-```
-No need to be this verbose.
+![image](https://github.com/user-attachments/assets/6e53065b-8360-487f-844d-0c6c0e8e4db1)
+
+LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400417`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sui

@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "tiecia" <tiecia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc: 1.30.2 -> 2.0.0
-Date: Mon, 21 Apr 2025 22:38:13 +0000
-Message-ID: <395262.merged.1745275093@nixpkgs.nixlore.dev>
-In-Reply-To: <395262@nixpkgs.nixlore.dev>
-References: <395262@nixpkgs.nixlore.dev>
+Subject: Re: flutter329: Unable to build apk
+Date: Mon, 21 Apr 2025 23:23:07 +0000
+Message-ID: <395096.c2819692133@nixpkgs.nixlore.dev>
+In-Reply-To: <395096@nixpkgs.nixlore.dev>
+References: <395096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395262
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395096#issuecomment-2819692133
+X-GitHub-Login: tiecia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90ef023373b3529e8ff204bf2fa67a7d206df992.
+I was able to get around this by letting the VSCode flutter plugin download the flutter SDK to my home directory then pointing `FLUTTER_ROOT` to it.
+
+https://github.com/tiecia/flutter-playground/blob/main/flake.nix

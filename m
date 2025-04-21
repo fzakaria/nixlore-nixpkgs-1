@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] nixosTests.gitlab: add minimal test for gitlab-container-registry
-Date: Mon, 21 Apr 2025 16:39:49 +0000
-Message-ID: <400556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gitlab: convert gitlab-registry-cert.service to oneshot
+Date: Mon, 21 Apr 2025 16:39:50 +0000
+Message-ID: <400556.patch.aa8a695c9608@nixpkgs.nixlore.dev>
+In-Reply-To: <400556@nixpkgs.nixlore.dev>
+References: <400556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400556/commits/aa8a695c96082551ac402cb875c875c366bc3639
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #390623.
+docker-registry.service has a `After` dependency on gitlab-registry-cert.
+On the first start, docker-registry.service fails to start as it already
+runs when gitlab-registry-cert.service starts up, and not when it finished.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 50fc446be16901047ac0efd55fdc77a287845ed5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/400556
-base-commit: c16961fda203155a314b0c75c13961c29e9ea7b0
+ nixos/modules/services/misc/gitlab.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 32ea7245923d..103308c09fb7 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -1302,6 +1302,7 @@ in
+         ConditionPathExists = "!${cfg.registry.certFile}";
+       };
+       serviceConfig = {
++        Type = "oneshot";
+         Slice = "system-gitlab.slice";
+       };
+     };

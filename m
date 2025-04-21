@@ -1,17 +1,15 @@
-From: "savalet" <savalet@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: 4.0beta16 -> 4.0beta18
-Date: Mon, 21 Apr 2025 10:12:34 +0000
-Message-ID: <400502.r2780970632@nixpkgs.nixlore.dev>
-In-Reply-To: <400502@nixpkgs.nixlore.dev>
-References: <400502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.19.6 -> 1.22.1
+Date: Mon, 21 Apr 2025 10:13:06 +0000
+Message-ID: <400199.c2818102016@nixpkgs.nixlore.dev>
+In-Reply-To: <400199@nixpkgs.nixlore.dev>
+References: <400199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400502#pullrequestreview-2780970632
-X-GitHub-Login: savalet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400199#issuecomment-2818102016
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: savalet <savalet@users.noreply.github.com>
+Ok, thanks for providing this update!

@@ -1,130 +1,201 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "emaryn" <197520219+emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dnsviz: 0.9.4 -> 0.11.1
-Date: Mon, 21 Apr 2025 18:58:37 +0000
-Message-ID: <400601.patch.3280b11e5b3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dnsviz: move to pkgs/by-name
+Date: Mon, 21 Apr 2025 18:58:38 +0000
+Message-ID: <400601.patch.3953f9442c35@nixpkgs.nixlore.dev>
 In-Reply-To: <400601@nixpkgs.nixlore.dev>
 References: <400601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400601/commits/3280b11e5b3d0721a8e6c64273caf55e23a69109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400601/commits/3953f9442c350777ad8cc3e25f92217f2fc05f5b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dnsviz/dnsviz/compare/v0.9.4...v0.11.1
 ---
- pkgs/tools/networking/dnsviz/default.nix    | 30 ++++++++++-----------
- pkgs/tools/networking/dnsviz/fix-path.patch |  6 ++---
- pkgs/top-level/all-packages.nix             |  2 +-
- 3 files changed, 18 insertions(+), 20 deletions(-)
+ pkgs/by-name/dn/dnsviz/fix-path.patch       | 18 ++++++++
+ pkgs/by-name/dn/dnsviz/package.nix          | 51 +++++++++++++++++++++
+ pkgs/tools/networking/dnsviz/default.nix    | 51 ---------------------
+ pkgs/tools/networking/dnsviz/fix-path.patch | 18 --------
+ pkgs/top-level/all-packages.nix             |  2 -
+ 5 files changed, 69 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/dn/dnsviz/fix-path.patch
+ create mode 100644 pkgs/by-name/dn/dnsviz/package.nix
+ delete mode 100644 pkgs/tools/networking/dnsviz/default.nix
+ delete mode 100644 pkgs/tools/networking/dnsviz/fix-path.patch
 
-diff --git a/pkgs/tools/networking/dnsviz/default.nix b/pkgs/tools/networking/dnsviz/default.nix
-index 46a9617cc2cc..bba786016014 100644
---- a/pkgs/tools/networking/dnsviz/default.nix
-+++ b/pkgs/tools/networking/dnsviz/default.nix
-@@ -1,21 +1,18 @@
- {
-   lib,
--  buildPythonApplication,
+diff --git a/pkgs/by-name/dn/dnsviz/fix-path.patch b/pkgs/by-name/dn/dnsviz/fix-path.patch
+new file mode 100644
+index 000000000000..4dc963dec71f
+--- /dev/null
++++ b/pkgs/by-name/dn/dnsviz/fix-path.patch
+@@ -0,0 +1,18 @@
++diff --git a/dnsviz/config.py.in b/dnsviz/config.py.in
++index 373fde2..007f0f1 100644
++--- a/dnsviz/config.py.in
+++++ b/dnsviz/config.py.in
++@@ -26,12 +26,7 @@
++ import os
++ import sys
++
++-_prefix = '__DNSVIZ_INSTALL_PREFIX__'
++-if (hasattr(sys, 'real_prefix') or hasattr(sys, 'base_prefix')) and \
++-        not _prefix:
++-    DNSVIZ_INSTALL_PREFIX = sys.prefix
++-else:
++-    DNSVIZ_INSTALL_PREFIX = _prefix
+++DNSVIZ_INSTALL_PREFIX = "@out@"
++ DNSVIZ_SHARE_PATH = os.getenv('DNSVIZ_SHARE_PATH', os.path.join(DNSVIZ_INSTALL_PREFIX, 'share', 'dnsviz'))
++ JQUERY_PATH = __JQUERY_PATH__
++ JQUERY_UI_PATH = __JQUERY_UI_PATH__
+diff --git a/pkgs/by-name/dn/dnsviz/package.nix b/pkgs/by-name/dn/dnsviz/package.nix
+new file mode 100644
+index 000000000000..bba786016014
+--- /dev/null
++++ b/pkgs/by-name/dn/dnsviz/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
 +  python3Packages,
-   fetchFromGitHub,
--  dnspython,
--  m2crypto,
--  pygraphviz,
- }:
- 
--buildPythonApplication rec {
++  fetchFromGitHub,
++}:
++
 +python3Packages.buildPythonApplication rec {
-   pname = "dnsviz";
--  version = "0.9.4";
++  pname = "dnsviz";
 +  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "dnsviz";
-     repo = "dnsviz";
--    rev = "v${version}";
--    sha256 = "sha256-x6LdPVQFfsJIuKde1+LbFKz5bBEi+Mri9sVH0nGsbCU=";
++
++  src = fetchFromGitHub {
++    owner = "dnsviz";
++    repo = "dnsviz";
 +    tag = "v${version}";
 +    hash = "sha256-JlPikEvRPFhHcTyRJ2ZgmQOrrc6qzhbAO6+NtiN+Wqo=";
-   };
- 
-   patches = [
-@@ -23,22 +20,23 @@ buildPythonApplication rec {
-     ./fix-path.patch
-   ];
- 
--  propagatedBuildInputs = [
++  };
++
++  patches = [
++    # override DNSVIZ_INSTALL_PREFIX with $out
++    ./fix-path.patch
++  ];
++
 +  postPatch = ''
 +    substituteInPlace dnsviz/config.py.in \
 +      --replace-fail '@out@' $out
 +  '';
 +
 +  dependencies = with python3Packages; [
-     dnspython
-     m2crypto
-     pygraphviz
-   ];
- 
--  postPatch = ''
--    substituteInPlace dnsviz/config.py.in --replace '@out@' $out
--  '';
--
-   # Tests require network connection and /etc/resolv.conf
-   doCheck = false;
- 
-   pythonImportsCheck = [ "dnsviz" ];
- 
--  meta = with lib; {
++    dnspython
++    m2crypto
++    pygraphviz
++  ];
++
++  # Tests require network connection and /etc/resolv.conf
++  doCheck = false;
++
++  pythonImportsCheck = [ "dnsviz" ];
++
 +  meta = {
-     description = "Tool suite for analyzing and visualizing DNS and DNSSEC behavior";
-     mainProgram = "dnsviz";
-     longDescription = ''
-@@ -47,7 +45,7 @@ buildPythonApplication rec {
- 
-       This tool suite powers the Web-based analysis available at https://dnsviz.net/
-     '';
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ jojosch ];
++    description = "Tool suite for analyzing and visualizing DNS and DNSSEC behavior";
++    mainProgram = "dnsviz";
++    longDescription = ''
++      DNSViz is a tool suite for analysis and visualization of Domain Name System (DNS) behavior,
++      including its security extensions (DNSSEC).
++
++      This tool suite powers the Web-based analysis available at https://dnsviz.net/
++    '';
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ jojosch ];
-   };
- }
++  };
++}
+diff --git a/pkgs/tools/networking/dnsviz/default.nix b/pkgs/tools/networking/dnsviz/default.nix
+deleted file mode 100644
+index bba786016014..000000000000
+--- a/pkgs/tools/networking/dnsviz/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  python3Packages,
+-  fetchFromGitHub,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "dnsviz";
+-  version = "0.11.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "dnsviz";
+-    repo = "dnsviz";
+-    tag = "v${version}";
+-    hash = "sha256-JlPikEvRPFhHcTyRJ2ZgmQOrrc6qzhbAO6+NtiN+Wqo=";
+-  };
+-
+-  patches = [
+-    # override DNSVIZ_INSTALL_PREFIX with $out
+-    ./fix-path.patch
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace dnsviz/config.py.in \
+-      --replace-fail '@out@' $out
+-  '';
+-
+-  dependencies = with python3Packages; [
+-    dnspython
+-    m2crypto
+-    pygraphviz
+-  ];
+-
+-  # Tests require network connection and /etc/resolv.conf
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "dnsviz" ];
+-
+-  meta = {
+-    description = "Tool suite for analyzing and visualizing DNS and DNSSEC behavior";
+-    mainProgram = "dnsviz";
+-    longDescription = ''
+-      DNSViz is a tool suite for analysis and visualization of Domain Name System (DNS) behavior,
+-      including its security extensions (DNSSEC).
+-
+-      This tool suite powers the Web-based analysis available at https://dnsviz.net/
+-    '';
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ jojosch ];
+-  };
+-}
 diff --git a/pkgs/tools/networking/dnsviz/fix-path.patch b/pkgs/tools/networking/dnsviz/fix-path.patch
-index 7906058cd98e..4dc963dec71f 100644
+deleted file mode 100644
+index 4dc963dec71f..000000000000
 --- a/pkgs/tools/networking/dnsviz/fix-path.patch
-+++ b/pkgs/tools/networking/dnsviz/fix-path.patch
-@@ -2,10 +2,10 @@ diff --git a/dnsviz/config.py.in b/dnsviz/config.py.in
- index 373fde2..007f0f1 100644
- --- a/dnsviz/config.py.in
- +++ b/dnsviz/config.py.in
--@@ -26,12 +26,7 @@ from __future__ import unicode_literals
-+@@ -26,12 +26,7 @@
-  import os
-  import sys
-- 
-+
- -_prefix = '__DNSVIZ_INSTALL_PREFIX__'
- -if (hasattr(sys, 'real_prefix') or hasattr(sys, 'base_prefix')) and \
- -        not _prefix:
-@@ -13,6 +13,6 @@ index 373fde2..007f0f1 100644
- -else:
- -    DNSVIZ_INSTALL_PREFIX = _prefix
- +DNSVIZ_INSTALL_PREFIX = "@out@"
-- DNSVIZ_SHARE_PATH = os.path.join(DNSVIZ_INSTALL_PREFIX, 'share', 'dnsviz')
-+ DNSVIZ_SHARE_PATH = os.getenv('DNSVIZ_SHARE_PATH', os.path.join(DNSVIZ_INSTALL_PREFIX, 'share', 'dnsviz'))
-  JQUERY_PATH = __JQUERY_PATH__
-  JQUERY_UI_PATH = __JQUERY_UI_PATH__
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/dnsviz/config.py.in b/dnsviz/config.py.in
+-index 373fde2..007f0f1 100644
+---- a/dnsviz/config.py.in
+-+++ b/dnsviz/config.py.in
+-@@ -26,12 +26,7 @@
+- import os
+- import sys
+-
+--_prefix = '__DNSVIZ_INSTALL_PREFIX__'
+--if (hasattr(sys, 'real_prefix') or hasattr(sys, 'base_prefix')) and \
+--        not _prefix:
+--    DNSVIZ_INSTALL_PREFIX = sys.prefix
+--else:
+--    DNSVIZ_INSTALL_PREFIX = _prefix
+-+DNSVIZ_INSTALL_PREFIX = "@out@"
+- DNSVIZ_SHARE_PATH = os.getenv('DNSVIZ_SHARE_PATH', os.path.join(DNSVIZ_INSTALL_PREFIX, 'share', 'dnsviz'))
+- JQUERY_PATH = __JQUERY_PATH__
+- JQUERY_UI_PATH = __JQUERY_UI_PATH__
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2cc78d7b1dfe..30a5b7482906 100644
+index 30a5b7482906..bc90b5e4c221 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3171,7 +3171,7 @@ with pkgs;
+@@ -3171,8 +3171,6 @@ with pkgs;
  
    deluge-2_x = deluge;
  
--  dnsviz = python3Packages.callPackage ../tools/networking/dnsviz { };
-+  dnsviz = callPackage ../tools/networking/dnsviz { };
- 
+-  dnsviz = callPackage ../tools/networking/dnsviz { };
+-
    diffoscopeMinimal = diffoscope.override {
      enableBloat = false;
+   };

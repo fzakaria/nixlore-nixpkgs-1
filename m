@@ -1,44 +1,55 @@
 From: "cr0n" <cr0n@cypherpunks.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] necesse-server: 0.31.1-17664948 -> 0.32.1-18110069
-Date: Mon, 21 Apr 2025 23:37:56 +0000
-Message-ID: <400690.patch.5b422423ff67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] necesse-server: add udpate script
+Date: Mon, 21 Apr 2025 23:37:57 +0000
+Message-ID: <400690.patch.735ca2b3a4c5@nixpkgs.nixlore.dev>
 In-Reply-To: <400690@nixpkgs.nixlore.dev>
 References: <400690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400690/commits/5b422423ff67d4bcf0421a3162fa9007022b4c33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400690/commits/735ca2b3a4c57206d3cfaac93257baaf84c7226e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-client release notes for this version:
-https://store.steampowered.com/news/app/1169040/view/836088461785040068
-
-(cherry picked from commit d30cd06704098aceab8866e90c78258bffa4d6da)
+(cherry picked from commit 601d77be83b6d85d3b2121e45859606e57a7d04b)
 ---
- pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/necesse-server/package.nix |  2 ++
+ pkgs/by-name/ne/necesse-server/update.sh   | 15 +++++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100755 pkgs/by-name/ne/necesse-server/update.sh
 
 diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
-index 49cffba090e0..eab106307a0d 100644
+index eab106307a0d..e338cc02af71 100644
 --- a/pkgs/by-name/ne/necesse-server/package.nix
 +++ b/pkgs/by-name/ne/necesse-server/package.nix
-@@ -6,7 +6,7 @@
- }:
+@@ -39,6 +39,8 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
  
- let
--  version = "0.31.1-17664948";
-+  version = "0.32.1-18110069";
-   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
- 
- in
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://necessegame.com/content/server/${urlVersion}/necesse-server-linux64-${urlVersion}.zip";
--    hash = "sha256-H7/fc3zkuEMuv9Uq00TLSLF4rT8+UWsofnuCFrmUtjU=";
-+    hash = "sha256-qeFr4dl4MD2rMVD+PIu/3zcRvCWOT1Bj8JB0FWXP1Yw=";
-   };
- 
-   # removing packaged jre since we use our own
++  passthru.updateScript = ./update.sh;
++
+   meta = {
+     homepage = "https://necessegame.com/server/";
+     description = "Dedicated server for Necesse";
+diff --git a/pkgs/by-name/ne/necesse-server/update.sh b/pkgs/by-name/ne/necesse-server/update.sh
+new file mode 100755
+index 000000000000..19c409d3700a
+--- /dev/null
++++ b/pkgs/by-name/ne/necesse-server/update.sh
+@@ -0,0 +1,15 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl pup common-updater-scripts
++
++set -eu -o pipefail
++
++version=$(
++    curl -s http://www.necessegame.com/server \
++        | pup 'a[href*="linux64"] text{}' \
++        | awk -F'[v ]' '/Linux64/ {print $4"-"$6}' \
++        | sort -Vu \
++        | tail -n1
++)
++
++[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+\-[0-9]+$ ]] \
++    && update-source-version necesse-server "$version"

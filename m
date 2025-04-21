@@ -1,35 +1,49 @@
 From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libblake3: 1.8.0 -> 1.8.2
-Date: Mon, 21 Apr 2025 00:44:40 +0000
-Message-ID: <400426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libblake3: 1.8.0 -> 1.8.2
+Date: Mon, 21 Apr 2025 00:44:41 +0000
+Message-ID: <400426.patch.d7afeaea8ae7@nixpkgs.nixlore.dev>
+In-Reply-To: <400426@nixpkgs.nixlore.dev>
+References: <400426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400426/commits/d7afeaea8ae76ffadf5da4e587454d238a1cd8a6
 X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates `libblake3` to version `1.8.2`.
-
-This release resolves issues around CMake and pkgconfig and also the MinGW builds.
-
-Related:
-
-- https://github.com/NixOS/nix/issues/12889
-- https://github.com/NixOS/nixpkgs/pull/397773
-- https://github.com/NixOS/nix/pull/12676
-
-CC @Ericson2314 @Mic92 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/400426
-base-commit: 89df43f46b4e1f9ca227bbe337403876b834bbe7
+ pkgs/by-name/li/libblake3/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
+index 59306559958e..008a35b88254 100644
+--- a/pkgs/by-name/li/libblake3/package.nix
++++ b/pkgs/by-name/li/libblake3/package.nix
+@@ -5,23 +5,18 @@
+   fetchFromGitHub,
+   tbb_2021_11,
+ 
+-  # Until we have a release with
+-  # https://github.com/BLAKE3-team/BLAKE3/pull/461 and similar, or those
+-  # PRs are patched onto this current release. Even then, I think we
+-  # still need to disable for MinGW build because
+-  # https://github.com/BLAKE3-team/BLAKE3/issues/467
+-  useTBB ? false,
++  useTBB ? true,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libblake3";
+-  version = "1.8.0";
++  version = "1.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "BLAKE3-team";
+     repo = "BLAKE3";
+     tag = finalAttrs.version;
+-    hash = "sha256-Krh0yVNZKL6Mb0McqWTIMNownsgM3MUEX2IP+F/fu+k=";
++    hash = "sha256-IABVErXWYQFXZcwsFKfQhm3ox7UZUcW5uzVrGwsSp94=";
+   };
+ 
+   sourceRoot = finalAttrs.src.name + "/c";

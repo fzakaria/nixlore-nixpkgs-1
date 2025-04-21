@@ -1,12 +1,12 @@
 From: "orvitpng" <orvitpng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] polymc-unwrapped: init at 7.0, polymc: init at 7.0
-Date: Mon, 21 Apr 2025 03:32:48 +0000
-Message-ID: <369915.rc2051913146@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2025 03:43:00 +0000
+Message-ID: <369915.rc2051917263@nixpkgs.nixlore.dev>
 In-Reply-To: <369915.rc2009001039@nixpkgs.nixlore.dev>
 References: <369915@nixpkgs.nixlore.dev> <369915.rc2009001039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915#discussion_r2051913146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915#discussion_r2051917263
 X-GitHub-Login: orvitpng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +      (lib.cmakeFeature "Launcher_BUILD_PLATFORM" "nixpkgs")
 > +      (lib.cmakeFeature "Launcher_QT_VERSION_MAJOR" (lib.versions.major kdePackages.qtbase.version))
 
-> In the case of yt-dlp, the user is breaking the terms of service, not the software.
+Also: I took the time to read Minecraft's EULA and I actually don't think it can be argued that the software without the check would break this license agreement. Below are a few excerpts that *could* be related. I don't think any of these are violated by this software.
 
-I'm not sure how you mean. With `yt-dlp`, you give it a YouTube link and effectively say "I want this video." In the backend, it has a hack explicitly written for the purpose of extracting video segments from `youtube.com`. It is a cat and mouse game, an older version of `yt-dlp` won't work for you because it is constantly being patched and fixed.
+> We need all game downloads and updates to come from a source that we authorize.
 
-So in that case, the software is actively finding ways to circumvent DRM. YouTube disallows downloading their content and actively pursues methods to stop it from happening. On the other hand, you have this, where all it does is remove an `if` statement checking if you have a valid account connected. Keep in mind, the actual game has already been downloaded and installed on the system. There is no access control circumvention like in `yt-dlp`.
+> However, you must not distribute anything we've made unless we specifically agree to it.
+
+> By 'distribute anything we've made' what we mean is: give copies of our game software or content to anyone else; make commercial use of anything we've made; try to make money from anything we've made; or let other people get access to anything we've made in a way that is unfair or unreasonable.
+
+This last one is the closest I can think of that would apply, but even then it is vague. Specifically, it disallows "let[ting] other people get access to anything we've made in a way that is unfair or unreasonable." It is my opinion that distributing software that taps into unsecured endpoints IS NOT unfair or unreasonable. If the Foundation is still hesitant regarding this, I know a lawyer well and can get a quick opinion on this.
+
+We are not:
+
+- distributing Minecraft;
+- modifying or redistributing a Modded Version; or
+- hacking or breaching security.

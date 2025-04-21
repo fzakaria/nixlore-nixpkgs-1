@@ -1,53 +1,188 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.google-cloud-bigquery: cleanup, fix
-Date: Mon, 21 Apr 2025 13:11:21 +0000
-Message-ID: <400528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.google-cloud-bigquery: cleanup
+Date: Mon, 21 Apr 2025 13:11:22 +0000
+Message-ID: <400528.patch.7dd6767f44a8@nixpkgs.nixlore.dev>
+In-Reply-To: <400528@nixpkgs.nixlore.dev>
+References: <400528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400528/commits/7dd6767f44a8c6726620a1e75fdb7ae232fec1e6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.google-cloud-bigquery: cleanup**
-- **python312Packages.google-cloud-bigquery: skip failing tests**
-- **python312Packages.dbt-bigquery: cleanup & relax google-cloud-storage dependency**
-- **python312Packages.dbt-common: 1.14.0 -> 1.22.0**
-- **python312Packages.dbt-core: 1.9.3 -> 1.10.0b2**
-
 ---
+ .../google-cloud-bigquery/default.nix         | 79 ++++++++++---------
+ 1 file changed, 43 insertions(+), 36 deletions(-)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400528
-base-commit: 402991e38be8fd55368865d97fa8e300ff9dae54
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+index 660b87e6c63c..e53652bb3c38 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+@@ -1,31 +1,38 @@
+ {
+   lib,
+   buildPythonPackage,
+-  db-dtypes,
+   fetchPypi,
+-  freezegun,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   google-api-core,
+   google-cloud-bigquery-storage,
+   google-cloud-core,
+-  google-cloud-datacatalog,
+-  google-cloud-storage,
+-  google-cloud-testutils,
+   google-resumable-media,
+   grpcio,
+-  ipython,
+-  mock,
+-  pandas,
+   proto-plus,
+   protobuf,
+-  psutil,
+-  pyarrow,
+-  pytest-xdist,
+-  pytestCheckHook,
+   python-dateutil,
+-  pythonOlder,
+   requests,
+-  setuptools,
++
++  # optional-dependencies
++  pyarrow,
++  db-dtypes,
++  pandas,
+   tqdm,
++  ipython,
++
++  #  tests
++  freezegun,
++  google-cloud-datacatalog,
++  google-cloud-storage,
++  google-cloud-testutils,
++  mock,
++  psutil,
++  pytest-xdist,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -33,8 +40,6 @@ buildPythonPackage rec {
+   version = "3.31.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchPypi {
+     pname = "google_cloud_bigquery";
+     inherit version;
+@@ -44,15 +49,15 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    grpcio
+     google-api-core
+-    google-cloud-core
+     google-cloud-bigquery-storage
++    google-cloud-core
+     google-resumable-media
++    grpcio
+     proto-plus
+     protobuf
+-    requests
+     python-dateutil
++    requests
+   ] ++ google-api-core.optional-dependencies.grpc;
+ 
+   optional-dependencies = {
+@@ -73,13 +78,13 @@ buildPythonPackage rec {
+   nativeCheckInputs =
+     [
+       freezegun
++      google-cloud-datacatalog
++      google-cloud-storage
+       google-cloud-testutils
+       mock
+       psutil
+-      google-cloud-datacatalog
+-      google-cloud-storage
+-      pytestCheckHook
+       pytest-xdist
++      pytestCheckHook
+     ]
+     ++ optional-dependencies.pandas
+     ++ optional-dependencies.ipython;
+@@ -91,39 +96,41 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # requires credentials
+-    "test_bigquery_magic"
+     "TestBigQuery"
+-    "test_context_with_no_query_cache_from_context"
+     "test_arrow_extension_types_same_for_storage_and_REST_APIs_894"
++    "test_bigquery_magic"
++    "test_context_with_no_query_cache_from_context"
++    "test_dry_run"
+     "test_list_rows_empty_table"
+     "test_list_rows_page_size"
+-    "test_list_rows_range_csv"
+     "test_list_rows_range"
+-    "test_list_rows_scalars_extreme"
++    "test_list_rows_range_csv"
+     "test_list_rows_scalars"
+-    "test_dry_run"
++    "test_list_rows_scalars_extreme"
+     "test_session"
++
+     # Mocking of _ensure_bqstorage_client fails
+     "test_to_arrow_ensure_bqstorage_client_wo_bqstorage"
++
+     # requires network
++    "test__initiate_resumable_upload"
++    "test__initiate_resumable_upload_mtls"
++    "test__initiate_resumable_upload_with_retry"
++    "test_context_with_custom_connection"
++    "test_context_with_default_connection"
+     "test_dbapi_create_view"
+     "test_list_rows_nullable_scalars_dtypes"
+     "test_parameterized_types_round_trip"
+     "test_structs"
+-    "test_table_snapshots"
+-    "test__initiate_resumable_upload"
+-    "test__initiate_resumable_upload_mtls"
+-    "test__initiate_resumable_upload_with_retry"
+     "test_table_clones"
+-    "test_context_with_default_connection"
+-    "test_context_with_custom_connection"
++    "test_table_snapshots"
+   ];
+ 
+   disabledTestPaths = [
+     # Tests require credentials
+-    "tests/system/test_query.py"
+     "tests/system/test_job_retry.py"
+     "tests/system/test_pandas.py"
++    "tests/system/test_query.py"
+   ];
+ 
+   pythonImportsCheck = [
+@@ -131,11 +138,11 @@ buildPythonPackage rec {
+     "google.cloud.bigquery_v2"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Google BigQuery API client library";
+     homepage = "https://github.com/googleapis/python-bigquery";
+     changelog = "https://github.com/googleapis/python-bigquery/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+ }

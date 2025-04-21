@@ -1,51 +1,76 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.spacy: cleanup, mark as broken
-Date: Mon, 21 Apr 2025 12:11:28 +0000
-Message-ID: <400518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.spacy: cleanup
+Date: Mon, 21 Apr 2025 12:11:29 +0000
+Message-ID: <400518.patch.c7917cca58a1@nixpkgs.nixlore.dev>
+In-Reply-To: <400518@nixpkgs.nixlore.dev>
+References: <400518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400518/commits/c7917cca58a156ee1a3245c06f28f89ccc70aa9c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.spacy: cleanup**
-- **python312Packages.spacy: re-order inputs**
-- **python312Packages.spacy: mark as broken**
-
-cc @LordGrimmauld
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/spacy/default.nix          | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400518
-base-commit: 4f93cb1f7ec3ab39ffe0be1141030bf982a5bc91
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index a773e1cb7a93..dfcafdd57ddc 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -6,7 +6,7 @@
+   catalogue,
+   cymem,
+   cython_0,
+-  fetchPypi,
++  fetchFromGitHub,
+   git,
+   hypothesis,
+   jinja2,
+@@ -20,7 +20,6 @@
+   preshed,
+   pydantic,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
+   setuptools,
+   spacy-legacy,
+@@ -41,17 +40,13 @@ buildPythonPackage rec {
+   version = "3.8.5";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-OLyLh3+yT0FJBf8XliADFgfNMf5vkA1noGcwFCcVZRw=";
++  src = fetchFromGitHub {
++    owner = "explosion";
++    repo = "spaCy";
++    tag = "release-v${version}";
++    hash = "sha256-rgMstGSscUBACA5+veXD9H/lHuvWKs7hJ6hz6aKOB/0=";
+   };
+ 
+-  postPatch = ''
+-    # unpin numpy, cannot use pythonRelaxDeps because it's in build-system
+-    substituteInPlace pyproject.toml setup.cfg \
+-      --replace-fail ",<2.1.0" ""
+-  '';
+-
+   build-system = [
+     cymem
+     cython_0
+@@ -132,11 +127,11 @@ buildPythonPackage rec {
+     tests.annotation = callPackage ./annotation-test { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Industrial-strength Natural Language Processing (NLP)";
+     homepage = "https://github.com/explosion/spaCy";
+     changelog = "https://github.com/explosion/spaCy/releases/tag/release-v${version}";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
+     mainProgram = "spacy";
+   };

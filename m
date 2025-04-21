@@ -1,17 +1,15 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.19.1 -> 1.19.2
-Date: Mon, 21 Apr 2025 14:57:39 +0000
-Message-ID: <400474.r2781476798@nixpkgs.nixlore.dev>
-In-Reply-To: <400474@nixpkgs.nixlore.dev>
-References: <400474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytensor: fix hash
+Date: Mon, 21 Apr 2025 15:00:43 +0000
+Message-ID: <400483.c2818684988@nixpkgs.nixlore.dev>
+In-Reply-To: <400483@nixpkgs.nixlore.dev>
+References: <400483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400474#pullrequestreview-2781476798
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400483#issuecomment-2818684988
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+@kirillrdy Plesse read https://git-scm.com/docs/gitattributes#_export_subst.

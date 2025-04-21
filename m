@@ -1,27 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: use finalAttrs and fix version overriding
-Date: Mon, 21 Apr 2025 07:57:03 +0000
-Message-ID: <400457.rc2052099238@nixpkgs.nixlore.dev>
-In-Reply-To: <400457.rc2051950237@nixpkgs.nixlore.dev>
-References: <400457@nixpkgs.nixlore.dev> <400457.rc2051950237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.23.1 -> 0.23.2
+Date: Mon, 21 Apr 2025 08:02:54 +0000
+Message-ID: <400482.c2817888736@nixpkgs.nixlore.dev>
+In-Reply-To: <400482@nixpkgs.nixlore.dev>
+References: <400482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400457#discussion_r2052099238
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400482#issuecomment-2817888736
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -184,7 +177,7 @@ goBuild {
->    # replace inaccurate version number with actual release version
->    postPatch = ''
->      substituteInPlace version/version.go \
-> -      --replace-fail 0.0.0 '${version}'
-> +      --replace-fail 0.0.0 "$version"
+## `nixpkgs-review` result
 
-> This implies, that the top-level attributes are being passed down as environment variables.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This command is executed in the same Bash shell as other commands in `pkgs/stdenv/generic/setup.sh`. It doesn't have tobe an environment variable to bereferenced here.
+Command: `nixpkgs-review pr 400482`
 
-Attributes are still passed as shell variables in the `setup.sh`-based build flow when`__structuredAttrs` is true.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bpftrace (linuxKernel.packages.linux_5_10.bpftrace, linuxKernel.packages.linux_5_10_hardened.bpftrace, linuxKernel.packages.linux_5_15.bpftrace, linuxKernel.packages.linux_5_15_hardened.bpftrace, linuxKernel.packages.linux_5_4.bpftrace, linuxKernel.packages.linux_5_4_hardened.bpftrace, linuxKernel.packages.linux_6_1.bpftrace, linuxKernel.packages.linux_6_12.bpftrace, linuxKernel.packages.linux_6_12_hardened.bpftrace, linuxKernel.packages.linux_6_13.bpftrace, linuxKernel.packages.linux_6_13_hardened.bpftrace, linuxKernel.packages.linux_6_14.bpftrace, linuxKernel.packages.linux_6_1_hardened.bpftrace, linuxKernel.packages.linux_6_6.bpftrace, linuxKernel.packages.linux_6_6_hardened.bpftrace, linuxKernel.packages.linux_ham.bpftrace, linuxKernel.packages.linux_hardened.bpftrace, linuxKernel.packages.linux_latest_libre.bpftrace, linuxKernel.packages.linux_libre.bpftrace, linuxKernel.packages.linux_lqx.bpftrace, linuxKernel.packages.linux_xanmod.bpftrace, linuxKernel.packages.linux_xanmod_latest.bpftrace, linuxKernel.packages.linux_xanmod_stable.bpftrace, linuxKernel.packages.linux_zen.bpftrace, linuxPackages-libre.bpftrace, linuxPackages.bpftrace, linuxPackages_5_10_hardened.bpftrace, linuxPackages_5_15_hardened.bpftrace, linuxPackages_5_4_hardened.bpftrace, linuxPackages_6_12_hardened.bpftrace, linuxPackages_6_13_hardened.bpftrace, linuxPackages_6_1_hardened.bpftrace, linuxPackages_6_6_hardened.bpftrace, linuxPackages_ham.bpftrace, linuxPackages_hardened.bpftrace, linuxPackages_latest-libre.bpftrace, linuxPackages_latest.bpftrace, linuxPackages_lqx.bpftrace, linuxPackages_xanmod.bpftrace, linuxPackages_xanmod_latest.bpftrace, linuxPackages_xanmod_stable.bpftrace, linuxPackages_zen.bpftrace)
+- bpftrace.man (linuxKernel.packages.linux_5_10.bpftrace.man, linuxKernel.packages.linux_5_10_hardened.bpftrace.man, linuxKernel.packages.linux_5_15.bpftrace.man, linuxKernel.packages.linux_5_15_hardened.bpftrace.man, linuxKernel.packages.linux_5_4.bpftrace.man, linuxKernel.packages.linux_5_4_hardened.bpftrace.man, linuxKernel.packages.linux_6_1.bpftrace.man, linuxKernel.packages.linux_6_12.bpftrace.man, linuxKernel.packages.linux_6_12_hardened.bpftrace.man, linuxKernel.packages.linux_6_13.bpftrace.man, linuxKernel.packages.linux_6_13_hardened.bpftrace.man, linuxKernel.packages.linux_6_14.bpftrace.man, linuxKernel.packages.linux_6_1_hardened.bpftrace.man, linuxKernel.packages.linux_6_6.bpftrace.man, linuxKernel.packages.linux_6_6_hardened.bpftrace.man, linuxKernel.packages.linux_ham.bpftrace.man, linuxKernel.packages.linux_hardened.bpftrace.man, linuxKernel.packages.linux_latest_libre.bpftrace.man, linuxKernel.packages.linux_libre.bpftrace.man, linuxKernel.packages.linux_lqx.bpftrace.man, linuxKernel.packages.linux_xanmod.bpftrace.man, linuxKernel.packages.linux_xanmod_latest.bpftrace.man, linuxKernel.packages.linux_xanmod_stable.bpftrace.man, linuxKernel.packages.linux_zen.bpftrace.man, linuxPackages-libre.bpftrace.man, linuxPackages.bpftrace.man, linuxPackages_5_10_hardened.bpftrace.man, linuxPackages_5_15_hardened.bpftrace.man, linuxPackages_5_4_hardened.bpftrace.man, linuxPackages_6_12_hardened.bpftrace.man, linuxPackages_6_13_hardened.bpftrace.man, linuxPackages_6_1_hardened.bpftrace.man, linuxPackages_6_6_hardened.bpftrace.man, linuxPackages_ham.bpftrace.man, linuxPackages_hardened.bpftrace.man, linuxPackages_latest-libre.bpftrace.man, linuxPackages_latest.bpftrace.man, linuxPackages_lqx.bpftrace.man, linuxPackages_xanmod.bpftrace.man, linuxPackages_xanmod_latest.bpftrace.man, linuxPackages_xanmod_stable.bpftrace.man, linuxPackages_zen.bpftrace.man)

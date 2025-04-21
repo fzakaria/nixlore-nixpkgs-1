@@ -1,17 +1,15 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.nodriver: 0.44 -> 0.45.2
-Date: Mon, 21 Apr 2025 01:44:19 +0000
-Message-ID: <400281.r2780405909@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2025 01:44:28 +0000
+Message-ID: <400281.c2817467515@nixpkgs.nixlore.dev>
 In-Reply-To: <400281@nixpkgs.nixlore.dev>
 References: <400281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400281#pullrequestreview-2780405909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400281#issuecomment-2817467515
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Builds and runs nicely

@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] box2d: 2.4.2 -> 3.1.0
-Date: Sun, 20 Apr 2025 18:42:46 +0000
-Message-ID: <340470.merged.1745174566@nixpkgs.nixlore.dev>
-In-Reply-To: <340470@nixpkgs.nixlore.dev>
-References: <340470@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lmstudio-cuda / lmstudio-rocm
+Date: Mon, 21 Apr 2025 03:24:08 +0000
+Message-ID: <340346.c2817551591@nixpkgs.nixlore.dev>
+In-Reply-To: <340346@nixpkgs.nixlore.dev>
+References: <340346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340346#issuecomment-2817551591
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a602d8a99aee03e0f143e24bbbe7df468de5a8f9.
+> > [@ob7](https://github.com/ob7) nothing at all really for getting vulkan, lmstudio automatically on startup detected vulkan runtime and I was able to select and load it, with 7900XT graphics its a little strange as ROCM is stated as being incompatible but yet upon selecting it and using its run time to load and query a model it is functioning fine by which I deduce that rocm works on lmstudio but that is specifically for 7900XT, tried the same on 5700XT but it ROCM runtime failed. Vulkan worked for both cards
+> > ```
+> >   hardware.amdgpu.amdvlk.enable = true;
+> > ```
+> 
+> An update on this rocm was able to use GPU as I had not set the right environment variable for my GPU version (11.0.0) which determines the underlying binaries that the runtime will execute for the compatible version, after which rocm runtime was able to use GPU for compute
+
+Got an idea on how to do that?

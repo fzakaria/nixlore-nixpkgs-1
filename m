@@ -1,15 +1,18 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-command-community-project: init at 6.2.2
-Date: Mon, 21 Apr 2025 23:01:43 +0000
-Message-ID: <400403.c2819668663@nixpkgs.nixlore.dev>
-In-Reply-To: <400403@nixpkgs.nixlore.dev>
-References: <400403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation: add nixpkgs-help
+Date: Mon, 21 Apr 2025 23:11:02 +0000
+Message-ID: <400381.c2819679550@nixpkgs.nixlore.dev>
+In-Reply-To: <400381@nixpkgs.nixlore.dev>
+References: <400381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400403#issuecomment-2819668663
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400381#issuecomment-2819679550
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have boot.tmp.useTmpfs set to true, so that must be it. Still, unlinking the folder should ideally be done by the compiled application, not by shelling out to `rm`.
+I think we should be almost done (adding the release note later). However, the anchor links dont seem to work. I just get:
+> LibreWolf can’t find the file at /nix/store/pxd1xag13i26xn1894vvyjsyccdwgn92-nixpkgs-manual/share/doc/nixpkgs/index.html#part-stdenv
+
+When trying to click any anchor. There seems to be a mismatch in the name, as the anchors reference `index.html`, while the file is `manual.html`. Unsure if this is a mistake in the derivation, or if we should `substituteInPlace` somehow?

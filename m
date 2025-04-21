@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ydata-profiling: 4.12.1 -> 4.16.1
-Date: Mon, 21 Apr 2025 19:45:27 +0000
-Message-ID: <398267.merged.1745264727@nixpkgs.nixlore.dev>
-In-Reply-To: <398267@nixpkgs.nixlore.dev>
-References: <398267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-parallel-executor: init at 0.3.0
+Date: Mon, 21 Apr 2025 19:55:48 +0000
+Message-ID: <398423.rc2052924296@nixpkgs.nixlore.dev>
+In-Reply-To: <398423.rc2041189435@nixpkgs.nixlore.dev>
+References: <398423@nixpkgs.nixlore.dev> <398423.rc2041189435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398267
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398423#discussion_r2052924296
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a3a74e57f8f6f864dce40a7d56fbe6ac05975bc.
+> diff --git a/pkgs/development/python-modules/colcon-parallel-executor/default.nix b/pkgs/development/python-modules/colcon-parallel-executor/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "colcon_parallel_executor"
+> +  ];
+> +  pytestFlagsArray = [
+
+Ok. It's done

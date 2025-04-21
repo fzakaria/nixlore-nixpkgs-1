@@ -1,37 +1,23 @@
-From: "brokenpip3" <brokenpip3@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bats-detik: 1.3.2 -> 1.3.3
-Date: Mon, 21 Apr 2025 10:45:37 +0000
-Message-ID: <400510.patch.9b88776d080c@nixpkgs.nixlore.dev>
-In-Reply-To: <400510@nixpkgs.nixlore.dev>
-References: <400510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
+Date: Mon, 21 Apr 2025 10:46:07 +0000
+Message-ID: <400157.rc2052250967@nixpkgs.nixlore.dev>
+In-Reply-To: <400157.rc2052232511@nixpkgs.nixlore.dev>
+References: <400157@nixpkgs.nixlore.dev> <400157.rc2052232511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400510/commits/9b88776d080c35b053b2afaeeed4e56cd58744ee
-X-GitHub-Login: brokenpip3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#discussion_r2052250967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bats/libraries.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktops/dleyna.nix b/nixos/modules/services/desktops/dleyna.nix
 
-diff --git a/pkgs/by-name/ba/bats/libraries.nix b/pkgs/by-name/ba/bats/libraries.nix
-index cfd55ef64830..04ce140fd4f9 100644
---- a/pkgs/by-name/ba/bats/libraries.nix
-+++ b/pkgs/by-name/ba/bats/libraries.nix
-@@ -58,12 +58,12 @@
- 
-   bats-detik = stdenv.mkDerivation (finalAttrs: {
-     pname = "bats-detik";
--    version = "1.3.2";
-+    version = "1.3.3";
-     src = fetchFromGitHub {
-       owner = "bats-core";
-       repo = "bats-detik";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-f8PN+VsUdUXrR9JiQgVuYDy2QgOtaxE8tkkxOUF0uC4=";
-+      hash = "sha256-NM8/WDiTOJORC6+pAa6tYJC7wnuMH9OP5LBaatXyaYw=";
-     };
-     dontBuild = true;
-     installPhase = ''
+I just wanted to check that it still works (I last tested it ages ago) but did not even get it to work on nixos-unstable. The whole DLNA/UPNP ecosystem has always been extremely flaky in my experience (slow ARM devices taking tens of seconds for every request, often timing out or otherwise failing because the implementation is broken).
+
+I just gotten VLC on my desktop PC to discover the DLNA server and play the files once but after restarting VLC, I cannot get it to work again.
+
+So I would probably not spend too much time on it. Especially when of the four apps (Totem, GNOME Photos, ~~GNOME Music~~ currently [filtered out](https://gitlab.gnome.org/GNOME/gnome-music/-/merge_requests/713), Rhythmbox), only the last one is somewhat maintained and the package does not even include the necessary `grilo-plugins`.
+
+**Edit:** There is also `pragha` but there, the `grilo-plugins` are disabled by default.

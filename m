@@ -1,29 +1,47 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] kraken2: init at 2.1.5
-Date: Mon, 21 Apr 2025 07:40:19 +0000
-Message-ID: <400460.rc2052084005@nixpkgs.nixlore.dev>
-In-Reply-To: <400460.r2780746207@nixpkgs.nixlore.dev>
-References: <400460@nixpkgs.nixlore.dev> <400460.r2780746207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-async-path: 0-unstable-2024-10-21 -> 0-unstable-2025-04-13
+Date: Mon, 21 Apr 2025 07:40:30 +0000
+Message-ID: <400422.c2817855258@nixpkgs.nixlore.dev>
+In-Reply-To: <400422@nixpkgs.nixlore.dev>
+References: <400422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400460#discussion_r2052084005
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400422#issuecomment-2817855258
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kraken2/package.nix b/pkgs/by-name/kr/kraken2/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      using exact k-mer matches to achieve high accuracy and fast classification speeds.
-> +    '';
-> +    homepage = "https://ccb.jhu.edu/software/kraken2/";
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
-> +    maintainers = [ maintainers.cardealerT maintainers.A1egator];
-> +  };
-> +}
+## `nixpkgs-review` result
 
-```suggestion
-})
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400422`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path

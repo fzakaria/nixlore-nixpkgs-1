@@ -1,15 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] thunderbird-bin-unwrapped: 128.9.1esr -> 128.9.2esr
-Date: Mon, 21 Apr 2025 10:58:55 +0000
-Message-ID: <400461.merged.1745233135@nixpkgs.nixlore.dev>
-In-Reply-To: <400461@nixpkgs.nixlore.dev>
-References: <400461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
+Date: Mon, 21 Apr 2025 11:00:23 +0000
+Message-ID: <400430.rc2052261957@nixpkgs.nixlore.dev>
+In-Reply-To: <400430.rc2052247659@nixpkgs.nixlore.dev>
+References: <400430@nixpkgs.nixlore.dev> <400430.rc2052247659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400461
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052261957
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as f79148699826edea677698acddb68d796f37a1b0.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12689,16 +12689,7 @@ with pkgs;
+> [...]
+> -    apparmor-bin-utils
+> -    apparmor-parser
+> -    apparmor-pam
+> -    apparmor-profiles
+> -    apparmor-kernel-patches
+> -    apparmorRulesFromClosure
+> -    ;
+> +  inherit (libapparmor.passthru) apparmorRulesFromClosure;
+
+Ah, I misunderstood that.

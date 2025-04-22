@@ -1,32 +1,20 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: do not set the executable bit on desktop file
-Date: Tue, 22 Apr 2025 09:44:47 +0000
-Message-ID: <400781.patch.9de6d919a1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <400781@nixpkgs.nixlore.dev>
-References: <400781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] docker: 28.0.4 -> 28.1.1
+Date: Tue, 22 Apr 2025 09:45:46 +0000
+Message-ID: <400782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400781/commits/9de6d919a1f1f63ccccd5ebc630f11355febe82c
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevent Gnome to find the app correctly.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #399761.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 64cc87a62425..f2e7b430f825 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -487,7 +487,7 @@ let
-               done
-           fi
- 
--          install -D -t $out/share/applications $desktopItem/share/applications/*
-+          install -m 644 -D -t $out/share/applications $desktopItem/share/applications/*
- 
-         ''
-         + lib.optionalString hasMozSystemDirPatch ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400782
+base-commit: 9684b53175fc6c09581e94cc85f05ab77464c7e3

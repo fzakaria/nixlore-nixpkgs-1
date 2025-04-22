@@ -1,23 +1,28 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shh: init at 2025.4.12
-Date: Tue, 22 Apr 2025 11:08:34 +0000
-Message-ID: <396491.c2820977615@nixpkgs.nixlore.dev>
-In-Reply-To: <396491@nixpkgs.nixlore.dev>
-References: <396491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: add patch fixing libevent name in the .pc file
+Date: Tue, 22 Apr 2025 14:08:47 +0000
+Message-ID: <396426.c2821464418@nixpkgs.nixlore.dev>
+In-Reply-To: <396426@nixpkgs.nixlore.dev>
+References: <396426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396491#issuecomment-2820977615
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396426#issuecomment-2821464418
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe lazygit has some logic for processing commit messages, so when I rebase, it recognizes the first one as the author?
+## `nixpkgs-review` result
 
-> Could you double check if it's the same with your edit otherwise?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Honestly I am unsure, I will look into it. 
+Command: `nixpkgs-review pr 396426 --package avahi`
 
-Also sorry about my last comment. I should have reduced the state back to draft and not shown my sleep frustrations in my reply... 
+---
+### `x86_64-linux`
 
-I had noted in the merge notes that there still was that todo about manpages...
+  :white_check_mark: 3 packages built:
+
+- avahi
+- avahi.dev (avahi.dev.dev, avahi.dev.man)
+- avahi.man (avahi.man.dev, avahi.man.man)

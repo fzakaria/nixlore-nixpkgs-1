@@ -1,27 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
-Date: Tue, 22 Apr 2025 11:25:36 +0000
-Message-ID: <400760.rc2053913728@nixpkgs.nixlore.dev>
-In-Reply-To: <400760.rc2053848557@nixpkgs.nixlore.dev>
-References: <400760@nixpkgs.nixlore.dev> <400760.rc2053848557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shell-gpt: Add missing dependencies for functions feature.
+Date: Tue, 22 Apr 2025 11:25:39 +0000
+Message-ID: <400812.c2821019481@nixpkgs.nixlore.dev>
+In-Reply-To: <400812@nixpkgs.nixlore.dev>
+References: <400812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#discussion_r2053913728
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400812#issuecomment-2821019481
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +        export HOME=$TMPDIR
-> +        cat > test_file.py << 'EOF'
-> +        def hello_world():
-> +            print("Hello, world!")
-> +        EOF
-> +        scspell test_file.py
-> +      '';
-> +    };
-
-Much better indeed, thank you !
+Testing strategy: 
+1. `./result/bin/sgpt --install-functions`
+2. `./result/bin/sgpt --functions "what are the contents of the folder .."`
+3. Expected output should have the contents of the parent folder in the LLM's reply.

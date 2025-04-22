@@ -1,18 +1,15 @@
-From: "DaniD3v" <DaniD3v@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `extraPolicies` doesn't work on firefox-devedition-bin
-Date: Mon, 14 Apr 2025 16:41:55 +0000
-Message-ID: <265779.c2802286083@nixpkgs.nixlore.dev>
-In-Reply-To: <265779@nixpkgs.nixlore.dev>
-References: <265779@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Tue, 22 Apr 2025 18:05:37 +0000
+Message-ID: <265771.c2822091062@nixpkgs.nixlore.dev>
+In-Reply-To: <265771@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265779#issuecomment-2802286083
-X-GitHub-Login: DaniD3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#issuecomment-2822091062
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, `firefox-bin` reads the policy from wrapped path, doesn't it? If so, we should change the file destination based on the version.
-
-That sounds a bit hacky. I'm wondering why that happens in the first place.
-Are there any differences between `firefox-devedition-bin` and `firefox-bin` (apart from the source ofc)?
+Have you been able to build this on the libsoup-updates branch? I've been trying but I don't think I have the memory needed to build `webkitgtk-2.48.1+abi=4.1` and `gst-plugins-rs-0.13.5` seems to be getting stuck during the check phase.

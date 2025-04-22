@@ -1,15 +1,26 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm-nm: declare all unix platforms as officially supported
-Date: Tue, 22 Apr 2025 20:59:51 +0000
-Message-ID: <400881.c2822472445@nixpkgs.nixlore.dev>
-In-Reply-To: <400881@nixpkgs.nixlore.dev>
-References: <400881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Clarify commit separation convention
+Date: Tue, 22 Apr 2025 21:01:50 +0000
+Message-ID: <400934.rc2054867150@nixpkgs.nixlore.dev>
+In-Reply-To: <400934.patch.90a5b883645b@nixpkgs.nixlore.dev>
+References: <400934@nixpkgs.nixlore.dev> <400934.patch.90a5b883645b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400881#issuecomment-2822472445
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2054867150
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done + rebased
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -491,19 +491,27 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
+>  ## Commit conventions
+>  [commit-conventions]: #commit-conventions
+>  
+> -- Create a commit for each logical unit.
+> +- A commit should _only_ be split into more commits if it's not independent and understandable by itself.
+
+Shouldn't this be the opposite?
+```suggestion
+- A commit should _only_ be split into more commits if each split commit is independent and understandable by itself.
+```

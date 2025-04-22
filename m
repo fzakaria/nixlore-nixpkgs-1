@@ -1,47 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.haproxy: migrate to runTest
-Date: Tue, 22 Apr 2025 11:36:15 +0000
-Message-ID: <400184.c2821046973@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 11:44:35 +0000
+Message-ID: <400184.r2783821309@nixpkgs.nixlore.dev>
 In-Reply-To: <400184@nixpkgs.nixlore.dev>
 References: <400184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400184#issuecomment-2821046973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400184#pullrequestreview-2783821309
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400184 --package nixosTests.haproxy`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.haproxy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.haproxy
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.haproxy
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.haproxy
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

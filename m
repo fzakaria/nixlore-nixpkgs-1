@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 2.1.11 -> 2.1.12
-Date: Tue, 22 Apr 2025 20:38:49 +0000
-Message-ID: <400931.c2822432967@nixpkgs.nixlore.dev>
-In-Reply-To: <400931@nixpkgs.nixlore.dev>
-References: <400931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cebra: init at 0.5.0
+Date: Tue, 22 Apr 2025 20:39:15 +0000
+Message-ID: <400673.rc2054839040@nixpkgs.nixlore.dev>
+In-Reply-To: <400673.rc2054821603@nixpkgs.nixlore.dev>
+References: <400673@nixpkgs.nixlore.dev> <400673.rc2054821603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400931#issuecomment-2822432967
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400673#discussion_r2054839040
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/cebra/default.nix b/pkgs/development/python-modules/cebra/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  meta = {
+> +    changelog = "https://github.com/AdaptiveMotorControlLab/CEBRA/releases/tag/${version}";
+> +    description = "Learnable latent embeddings for joint behavioral and neural analysis";
+> +    homepage = "https://cebra.ai/";
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ lib.maintainers.FKouhai ];
+> +    platforms = [
+> +      "x86_64-linux"
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-400931-to-release-24.11 origin/release-24.11
-cd .worktree/backport-400931-to-release-24.11
-git switch --create backport-400931-to-release-24.11
-git cherry-pick -x 70566d844ea43f614e99d946eb61a576ab5f2dc4
-```
+yeah sounds good to me

@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.19.1 -> 1.19.2
-Date: Tue, 22 Apr 2025 23:38:53 +0000
-Message-ID: <400474.c2822713945@nixpkgs.nixlore.dev>
-In-Reply-To: <400474@nixpkgs.nixlore.dev>
-References: <400474@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/hyprland:_bump_of_nixpkgs_causes_`error:_=E2=80=98mkI?= =?utf-8?q?f=E2=80=99_called_with_a_non-Boolean_condition`?=
+Date: Tue, 22 Apr 2025 23:39:24 +0000
+Message-ID: <400287.c2822714674@nixpkgs.nixlore.dev>
+In-Reply-To: <400287@nixpkgs.nixlore.dev>
+References: <400287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400474#issuecomment-2822713945
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400287#issuecomment-2822714674
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this being actioned?
-
-> 
-> Caution
-> A test defined in passthru.tests did not pass.
+Fixed by the above

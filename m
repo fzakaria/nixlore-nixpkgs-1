@@ -1,17 +1,20 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: remove nondeterminism from build
-Date: Tue, 22 Apr 2025 11:04:40 +0000
-Message-ID: <400807.c2820968909@nixpkgs.nixlore.dev>
-In-Reply-To: <400807@nixpkgs.nixlore.dev>
-References: <400807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] borgbackup: 1.4.0 -> 1.4.1
+Date: Tue, 22 Apr 2025 11:05:04 +0000
+Message-ID: <400810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400807#issuecomment-2820968909
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400810
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Conceptually SGTM, has this been submitted upstream?
+Bot-based backport to `release-24.11`, triggered by a label in #400196.
 
-Yes, attached to https://bugreports.qt.io/browse/QTBUG-136068 as the branching strategy of https://github.com/qt/qtwebengine-chromium is not clear to me (that repo is pulled into https://github.com/qt/qtwebengine as a submodule)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400810
+base-commit: 9684b53175fc6c09581e94cc85f05ab77464c7e3

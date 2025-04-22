@@ -1,23 +1,18 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: libpinyin due to Berkeley DB uid field in generated index files
-Date: Tue, 22 Apr 2025 10:15:35 +0000
-Message-ID: <398375.c2820852637@nixpkgs.nixlore.dev>
-In-Reply-To: <398375@nixpkgs.nixlore.dev>
-References: <398375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php84Extensions.ctype: remove flaky test for `aarch64-darwin`
+Date: Tue, 22 Apr 2025 11:03:36 +0000
+Message-ID: <398521.c2820966347@nixpkgs.nixlore.dev>
+In-Reply-To: <398521@nixpkgs.nixlore.dev>
+References: <398521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398375#issuecomment-2820852637
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398521#issuecomment-2820966347
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> Right, so you want to track replacing BDB in other packages in this ticket as well?
->
-> This would be ideal. Other distros have similar tracking issues regarding BDB usage
+@drupol php81Extensions.ctype fails https://hydra.nixos.org/build/295112397/nixlog/2
+most likely rm -f would solve the problem 
 
-Makes sense to me - but then perhaps the title should reflect that?
-
-> every package that generates a Berkeley database is by definition unreproducible, it'd be good for us to catch up and remove/fix BDB in Nixpkgs.
-
-That's only if the BDB is created in the build process, I think, right? Still, seems like a good direction.
+If you don't have time I'll PR it this evening

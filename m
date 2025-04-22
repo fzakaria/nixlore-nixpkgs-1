@@ -1,15 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.1.3 -> 1.4.2.0
-Date: Tue, 22 Apr 2025 09:58:26 +0000
-Message-ID: <399178.c2820808695@nixpkgs.nixlore.dev>
-In-Reply-To: <399178@nixpkgs.nixlore.dev>
-References: <399178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 6.4.1 -> 6.5.0
+Date: Tue, 22 Apr 2025 10:56:03 +0000
+Message-ID: <399278.merged.1745319363@nixpkgs.nixlore.dev>
+In-Reply-To: <399278@nixpkgs.nixlore.dev>
+References: <399278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399178#issuecomment-2820808695
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399278
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, thanks for merging the other update!
+Merged into master as a8004f9f25903031c31a5e1421b357e71a1136df.

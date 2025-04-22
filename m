@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Zombiefleischer" <Zombiefleischer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.bump-my-version: 1.0.2 -> 1.1.2
-Date: Tue, 22 Apr 2025 20:39:39 +0000
-Message-ID: <399097.c2822434555@nixpkgs.nixlore.dev>
-In-Reply-To: <399097@nixpkgs.nixlore.dev>
-References: <399097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.4 -> 1.2.2
+Date: Tue, 22 Apr 2025 21:19:26 +0000
+Message-ID: <399309.r2785406644@nixpkgs.nixlore.dev>
+In-Reply-To: <399309@nixpkgs.nixlore.dev>
+References: <399309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399097#issuecomment-2822434555
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399309#pullrequestreview-2785406644
+X-GitHub-Login: Zombiefleischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However the build for [x86-64-darwin](https://logs.ofborg.org/?key=nixos/nixpkgs.399097&attempt_id=db78a1ef-6c86-4cdd-94c1-63a0001a86e4) seems to be failing,
+Approved.
 
-This was probably unrelated.
+Builds and works :+1:
+
+Reviewed-by: Zombiefleischer <Zombiefleischer@users.noreply.github.com>

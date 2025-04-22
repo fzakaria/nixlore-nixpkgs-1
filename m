@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nim-unwrapped: 2.2.2 -> 2.2.4
-Date: Tue, 22 Apr 2025 15:30:46 +0000
-Message-ID: <400843.r2784526480@nixpkgs.nixlore.dev>
-In-Reply-To: <400843@nixpkgs.nixlore.dev>
-References: <400843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-studio: 2024.3.1.14 -> 2024.3.1.15
+Date: Tue, 22 Apr 2025 15:31:44 +0000
+Message-ID: <400867.c2821711767@nixpkgs.nixlore.dev>
+In-Reply-To: <400867@nixpkgs.nixlore.dev>
+References: <400867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400843#pullrequestreview-2784526480
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400867#issuecomment-2821711767
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+@adrian-gierakowski , @hadilq , @JohnRTitor , @numinit , @RossComputerGuy : Not sure why but maintainers were not requested for review.

@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.vld: 0.18.0-unstable-2024-08-22 -> 0.18.0
-Date: Tue, 22 Apr 2025 21:09:10 +0000
-Message-ID: <400940.patch.66a7bac5ca7e@nixpkgs.nixlore.dev>
-In-Reply-To: <400940@nixpkgs.nixlore.dev>
-References: <400940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pettingzoo: 1.25.1 -> 1.25.0
+Date: Tue, 22 Apr 2025 21:09:26 +0000
+Message-ID: <400871.r2785377392@nixpkgs.nixlore.dev>
+In-Reply-To: <400871@nixpkgs.nixlore.dev>
+References: <400871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400940/commits/66a7bac5ca7e0414863f0b153912ab39618df222
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400871#pullrequestreview-2785377392
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/vld/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/php-packages/vld/default.nix b/pkgs/development/php-packages/vld/default.nix
-index 290350fc48af..3eca4d6b5172 100644
---- a/pkgs/development/php-packages/vld/default.nix
-+++ b/pkgs/development/php-packages/vld/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPecl {
-   pname = "vld";
--  version = "0.18.0-unstable-2024-08-22";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "derickr";
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

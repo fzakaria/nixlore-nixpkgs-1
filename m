@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-crispy-forms: 2.3 -> 2.4
-Date: Tue, 22 Apr 2025 07:30:47 +0000
-Message-ID: <400724.merged.1745307047@nixpkgs.nixlore.dev>
-In-Reply-To: <400724@nixpkgs.nixlore.dev>
-References: <400724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
+Date: Tue, 22 Apr 2025 07:32:30 +0000
+Message-ID: <400606.rc2053511139@nixpkgs.nixlore.dev>
+In-Reply-To: <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
+References: <400606@nixpkgs.nixlore.dev> <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400724
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2053511139
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cd944ad9cc7b7be5b33e008957aafff4f4e940f.
+> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  cmakeFlags = [
+> +    "-DBUILD_TESTING=OFF"
+> +  ];
+> +
+> +  meta = {
+> +    description = "CMake modules to build Gazebo projects";
+> +    homepage = "https://github.com/gazebosim/gz-cmake";
+> +    changelog = "https://github.com/gazebosim/gz-cmake/releases/tag/gz-cmake${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
+
+Use the intermediate variable here, this is the reason why I initially asked you to avoid repeating this logic and abstract it away in an intermediate var.

@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
-Date: Tue, 22 Apr 2025 12:46:34 +0000
-Message-ID: <399732.merged.1745325994@nixpkgs.nixlore.dev>
-In-Reply-To: <399732@nixpkgs.nixlore.dev>
-References: <399732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libint: 2.9.0 -> 2.10.2
+Date: Tue, 22 Apr 2025 13:35:40 +0000
+Message-ID: <399702.r2784143453@nixpkgs.nixlore.dev>
+In-Reply-To: <399702@nixpkgs.nixlore.dev>
+References: <399702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399732
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399702#pullrequestreview-2784143453
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 6aa2ab7ab6186ed6a1e7eca9dad3fe9d7d6f39b4.
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

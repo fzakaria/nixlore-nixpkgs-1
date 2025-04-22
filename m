@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] linien-gui: fix build
-Date: Tue, 22 Apr 2025 16:00:24 +0000
-Message-ID: <400799.rc2054416190@nixpkgs.nixlore.dev>
-In-Reply-To: <400799.rc2054170576@nixpkgs.nixlore.dev>
-References: <400799@nixpkgs.nixlore.dev> <400799.rc2054170576@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 16:02:06 +0000
+Message-ID: <400799.rc2054418862@nixpkgs.nixlore.dev>
+In-Reply-To: <400799.rc2054180989@nixpkgs.nixlore.dev>
+References: <400799@nixpkgs.nixlore.dev> <400799.rc2054180989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2054416190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2054418862
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/linien-gui/package.nix b/pkgs/by-name/li/linien-gui/package.nix
 > @@ -4,16 +4,44 @@
 > [...]
->  
-> -python3.pkgs.buildPythonApplication rec {
-> +let
-> +  loosenNumpy =
-> +    p: pattern:
-> +    p.overridePythonAttrs (old: {
-> +      postPatch =
-> +        (old.postPatch or "")
+> +      # NOTE: Both of these packages in principal support building against
+> +      # Numpy 2 and using with Numpy 1, but unfortunately we still have to
+> +      # rebuild them using Numpy 1 because we don't have yet good separation of
+> +      # runtime v.s build time depdencies in our Python ecosystem. See:
+> +      #
+> +      # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
+> +      pandas = loosenNumpy super.pandas "numpy>=2.0";
+> +      scipy = loosenNumpy super.scipy "numpy>=2.0.0,<2.5";
 
-Not 100% sure. Is it?
+If you prefer we can do this in a separate PR. But I definitely think it should be done in those packages because the override might otherwise break with the next update.

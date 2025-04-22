@@ -1,51 +1,134 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octoprint: 1.10.3 -> 1.11.0
-Date: Tue, 22 Apr 2025 13:02:59 +0000
-Message-ID: <400841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octoprint: 1.10.3 -> 1.11.0
+Date: Tue, 22 Apr 2025 13:03:00 +0000
+Message-ID: <400841.patch.7c09dad10e75@nixpkgs.nixlore.dev>
+In-Reply-To: <400841@nixpkgs.nixlore.dev>
+References: <400841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400841/commits/7c09dad10e75e7f49605a98f38f95fb93ee96913
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes [CVE-2025-32788](https://nvd.nist.gov/vuln/detail/CVE-2025-32788) ([GitHub Security Advisory](https://github.com/OctoPrint/OctoPrint/security/advisories/GHSA-qw93-h6pf-226x))
+fixes CVE-2025-32788
 
-see https://github.com/OctoPrint/OctoPrint/releases/tag/1.11.0
-
-@abbradar @WhittlesJr
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ pkgs/by-name/oc/octoprint/package.nix | 63 ++-------------------------
+ 1 file changed, 4 insertions(+), 59 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400841
-base-commit: a5424d37bb9080060d28899dda82022ca83238b9
+diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
+index 3a75f033f772..ab9179da180c 100644
+--- a/pkgs/by-name/oc/octoprint/package.nix
++++ b/pkgs/by-name/oc/octoprint/package.nix
+@@ -4,7 +4,6 @@
+   callPackage,
+   lib,
+   fetchFromGitHub,
+-  fetchPypi,
+   python3,
+   replaceVars,
+   nix-update-script,
+@@ -17,59 +16,6 @@ let
+   py = python3.override {
+     self = py;
+     packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([
+-      (
+-        # Due to flask > 2.3 the login will not work
+-        self: super: {
+-          werkzeug = super.werkzeug.overridePythonAttrs (oldAttrs: rec {
+-            version = "2.2.3";
+-            format = "setuptools";
+-            pyproject = null;
+-            src = fetchPypi {
+-              pname = "Werkzeug";
+-              inherit version;
+-              hash = "sha256-LhzMlBfU2jWLnebxdOOsCUOR6h1PvvLWZ4ZdgZ39Cv4=";
+-            };
+-            doCheck = false;
+-          });
+-          flask = super.flask.overridePythonAttrs (oldAttrs: rec {
+-            version = "2.2.5";
+-            format = "setuptools";
+-            pyproject = null;
+-            src = fetchPypi {
+-              pname = "Flask";
+-              inherit version;
+-              hash = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
+-            };
+-            doCheck = false;
+-          });
+-          flask-login = super.flask-login.overridePythonAttrs (oldAttrs: rec {
+-            version = "0.6.3";
+-            src = fetchPypi {
+-              pname = "Flask-Login";
+-              inherit version;
+-              hash = "sha256-XiPRSmB+8SgGxplZC4nQ8ODWe67sWZ11lHv5wUczAzM=";
+-            };
+-            build-system = [ self.setuptools ];
+-            doCheck = false; # DeprecationWarnings
+-          });
+-          pytest-httpbin = super.pytest-httpbin.overridePythonAttrs (oldAttrs: {
+-            doCheck = false; # fails in current overlay
+-          });
+-          httpcore = super.httpcore.overridePythonAttrs (oldAttrs: {
+-            doCheck = false; # fails in current overlay
+-          });
+-
+-          netaddr = super.netaddr.overridePythonAttrs (oldAttrs: rec {
+-            version = "0.9.0";
+-
+-            src = fetchPypi {
+-              pname = "netaddr";
+-              inherit version;
+-              hash = "sha256-e0b6mxotcf1d6eSjeE7zOXAKU6CMgEDwi69fEZTaASg=";
+-            };
+-          });
+-        })
+-
+       # Built-in dependency
+       (self: super: {
+         octoprint-filecheck = self.buildPythonPackage rec {
+@@ -105,14 +51,14 @@ let
+       (self: super: {
+         octoprint-pisupport = self.buildPythonPackage rec {
+           pname = "OctoPrint-PiSupport";
+-          version = "2023.5.24";
++          version = "2023.10.10";
+           format = "setuptools";
+ 
+           src = fetchFromGitHub {
+             owner = "OctoPrint";
+             repo = "OctoPrint-PiSupport";
+             rev = version;
+-            hash = "sha256-KfkZXJ2f02G2ee+J1w+YQRKz+LSWwxVIIwmdevDGhew=";
++            hash = "sha256-VSzDoFq4Yn6KOn+RNi1uVJHzH44973kd/VoMjqzyBRA=";
+           };
+ 
+           # requires octoprint itself during tests
+@@ -127,13 +73,13 @@ let
+       (self: super: {
+         octoprint = self.buildPythonPackage rec {
+           pname = "OctoPrint";
+-          version = "1.10.3";
++          version = "1.11.0";
+ 
+           src = fetchFromGitHub {
+             owner = "OctoPrint";
+             repo = "OctoPrint";
+             rev = version;
+-            hash = "sha256-BToW1/AcQ01OK7RWZrkstX2M4+uKuL/wFB6HGkVUflk=";
++            hash = "sha256-HvIMssPpRhzG//eyf0SfM5ddTUMr82F4ZS7c9tp88qw=";
+           };
+ 
+           propagatedBuildInputs =
+@@ -153,7 +99,6 @@ let
+               flask-login
+               flask-limiter
+               frozendict
+-              future
+               itsdangerous
+               immutabledict
+               jinja2

@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sentry-sdk: disable tests on darwin
-Date: Tue, 22 Apr 2025 15:30:22 +0000
-Message-ID: <400868.c2821707974@nixpkgs.nixlore.dev>
-In-Reply-To: <400868@nixpkgs.nixlore.dev>
-References: <400868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nim-unwrapped: 2.2.2 -> 2.2.4
+Date: Tue, 22 Apr 2025 15:30:46 +0000
+Message-ID: <400843.r2784526480@nixpkgs.nixlore.dev>
+In-Reply-To: <400843@nixpkgs.nixlore.dev>
+References: <400843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400868#issuecomment-2821707974
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400843#pullrequestreview-2784526480
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In all likelihood the tests are flaky. They're using small timeouts to verify something started/stopped.
+Approved.
 
-That being said, what I meant is: `disable failing tests on darwin` would be the preferred commit message.
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,34 +1,21 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.getAttrFromPath: fix docs
-Date: Tue, 22 Apr 2025 21:41:06 +0000
-Message-ID: <400948.patch.3ca8b685c8d7@nixpkgs.nixlore.dev>
-In-Reply-To: <400948@nixpkgs.nixlore.dev>
-References: <400948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.moltenvk: fix the eval on `linux`
+Date: Tue, 22 Apr 2025 21:44:47 +0000
+Message-ID: <400739.c2822549692@nixpkgs.nixlore.dev>
+In-Reply-To: <400739@nixpkgs.nixlore.dev>
+References: <400739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400948/commits/3ca8b685c8d7896baf39e5a6bd1d75d22a915f47
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400739#issuecomment-2822549692
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I would say the nowadays tooling is too good at skipping errors :) Attributes disappear all the time (especially tests) due to simple mistakes that break evaluation.
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 8482887023f7..4518a94b6745 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -301,9 +301,9 @@ rec {
-     Nix has an [attribute selection operator](https://nixos.org/manual/nix/stable/language/operators#attribute-selection) which is sufficient for such queries, as long as the number of attributes is static. For example:
- 
-     ```nix
--    x.a.b == getAttrByPath ["a" "b"] x
-+    x.a.b == getAttrFromPath ["a" "b"] x
-     # and
--    x.${f p}."example.com" == getAttrByPath [ (f p) "example.com" ] x
-+    x.${f p}."example.com" == getAttrFromPath [ (f p) "example.com" ] x
-     ```
- 
-     # Inputs
+I'm running https://trofi.github.io/posts/309-listing-all-nixpkgs-packages.html time to time to make sure most attributes evaluate without uncatchable exceptions (and to be able to build reverse dependency lists with a bit more confidence that they don't skip too much). The post accumulated about 100 past PRs over 1.5 years. Those show sometimes real ([my favourite](https://github.com/NixOS/nixpkgs/issues/277285)) sometimes benign (this case) errors.
+
+In `nixpkgs` a derivation can hide anywhere (and most attributes can also be used directly by users). Almost all of `nixpkgs` evaluates without problems down to 4 levels of attributes nesting (with [a few exceptions](https://github.com/trofi/nixpkgs-overlays/blob/main/lib/ignorable-attrs.nix)).
+
+If this kind of fixes is too much to bear I can skip `darwin.*` namespace and keep the hacks locally. Though it's a bit hard when it gets referenced directly from the outside. Or I can abandon the whole endeavour if the result does not look useful. I have no intention wasting peoples' time.

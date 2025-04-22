@@ -1,27 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
-Date: Tue, 22 Apr 2025 11:14:41 +0000
-Message-ID: <400760.rc2053897441@nixpkgs.nixlore.dev>
-In-Reply-To: <400760.rc2053850746@nixpkgs.nixlore.dev>
-References: <400760@nixpkgs.nixlore.dev> <400760.rc2053850746@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh got broken by Nix 2.25 or 2.26
+Date: Tue, 22 Apr 2025 11:15:53 +0000
+Message-ID: <400784.c2820996112@nixpkgs.nixlore.dev>
+In-Reply-To: <400784@nixpkgs.nixlore.dev>
+References: <400784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#discussion_r2053897441
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400784#issuecomment-2820996112
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "scspell" ];
-> +
-> +  meta = {
-> +    description = "A spell checker for source code";
-> +    homepage = "https://github.com/myint/scspell";
-> +    license = lib.licenses.gpl2;
-> +    maintainers = with lib.maintainers; [ guelakais ];
+I cannot reproduce this on my machine, at aca270648ecaa9450a6feb34ff2d995e0b0a3444
 
-yup
+I have `2.28.1` locally.

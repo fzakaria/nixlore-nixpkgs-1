@@ -1,15 +1,26 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.jdk(darwin): init at 21.0.4-b598.4; jetbrains.jcef(darwin): init at 867
-Date: Tue, 22 Apr 2025 21:08:40 +0000
-Message-ID: <398564.c2822488670@nixpkgs.nixlore.dev>
-In-Reply-To: <398564@nixpkgs.nixlore.dev>
-References: <398564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beyond-all-reason: init at 1.2988.0
+Date: Tue, 22 Apr 2025 22:04:25 +0000
+Message-ID: <398686.c2822579478@nixpkgs.nixlore.dev>
+In-Reply-To: <398686@nixpkgs.nixlore.dev>
+References: <398686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398564#issuecomment-2822488670
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398686#issuecomment-2822579478
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit in this PR should be split and retitled to better reflect the addition of darwin compatibility, as opposed to just a new version addition
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398686`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- beyond-all-reason

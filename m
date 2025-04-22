@@ -1,39 +1,31 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "ed9w2in6" <ed9w2in6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.8.9 -> 1.8.10
-Date: Tue, 22 Apr 2025 23:44:45 +0000
-Message-ID: <400890.r2785626897@nixpkgs.nixlore.dev>
-In-Reply-To: <400890@nixpkgs.nixlore.dev>
-References: <400890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor mas package + update from 1.9.0 release -> 2.1.0 release
+Date: Tue, 22 Apr 2025 23:54:45 +0000
+Message-ID: <400745.rc2055057021@nixpkgs.nixlore.dev>
+In-Reply-To: <400745.rc2054689123@nixpkgs.nixlore.dev>
+References: <400745@nixpkgs.nixlore.dev> <400745.rc2054689123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400890#pullrequestreview-2785626897
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400745#discussion_r2055057021
+X-GitHub-Login: ed9w2in6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
+> @@ -1,65 +1,84 @@
+> [...]
+> +  },
+> +  releaseSrc ? fetchurl {
+> +    url = "https://github.com/mas-cli/mas/releases/download/${repoRev}/mas-${version}.pkg";
+> +    hash = "sha256-pT8W/ZdNP7Fv5nyTX9vKbTa2jIk3THN1HVCmuEIibfc=";
+> +    name = "mas-${version}.pkg";
+> +  },
+> +  enableSwiftDylibFix ? false,
+> +  masBuildFromSource ? false,
 
-LGTM on Darwin
+Do you mean as in two separate package will be provided in nixpkgs usually?
 
-## `nixpkgs-review` result
+I have read [the READNE at by-name](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#recommendation-for-new-packages-with-multiple-versions) and it still seem unclear what is preferred in the case of multi-version packages.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400890`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- obsidian
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- obsidian
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+From what I understand `all-packages.nix` at top-level is being deprecated soon so how can one do things like what the swift (or swiftPackage) have done?

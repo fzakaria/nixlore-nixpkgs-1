@@ -1,35 +1,31 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] goocanvas3: add pandapip1 to maintainers
-Date: Tue, 22 Apr 2025 07:28:33 +0000
-Message-ID: <400758.patch.c2bf4000f2b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] gpredict: add pandapip1 to maintainers
+Date: Tue, 22 Apr 2025 07:28:34 +0000
+Message-ID: <400758.patch.d474f7f65d61@nixpkgs.nixlore.dev>
 In-Reply-To: <400758@nixpkgs.nixlore.dev>
 References: <400758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400758/commits/c2bf4000f2b8b84612dbe04e6e290f8eddfa4555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400758/commits/d474f7f65d6172c7f6a594545f45b942652a73d6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97edf1bc73c41ee6840d88b5a2ac285c63294956)
+(cherry picked from commit f9c0cf14f68c50dccc76baba9874f23079d728c9)
 ---
- pkgs/development/libraries/goocanvas/3.x.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/gp/gpredict/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/goocanvas/3.x.nix b/pkgs/development/libraries/goocanvas/3.x.nix
-index 0e316b874cb8..9414d48662dc 100644
---- a/pkgs/development/libraries/goocanvas/3.x.nix
-+++ b/pkgs/development/libraries/goocanvas/3.x.nix
-@@ -69,7 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Canvas widget for GTK based on the the Cairo 2D library";
-     homepage = "https://gitlab.gnome.org/Archive/goocanvas";
-     license = lib.licenses.lgpl2; # https://gitlab.gnome.org/GNOME/goocanvas/-/issues/12
--    maintainers = with lib.maintainers; [ bobby285271 ];
-+    maintainers = with lib.maintainers; [
-+      bobby285271
+diff --git a/pkgs/by-name/gp/gpredict/package.nix b/pkgs/by-name/gp/gpredict/package.nix
+index 608bd4c3f844..0dba091035a7 100644
+--- a/pkgs/by-name/gp/gpredict/package.nix
++++ b/pkgs/by-name/gp/gpredict/package.nix
+@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       markuskowa
+       cmcdragonkai
 +      pandapip1
-+    ];
-     platforms = lib.platforms.unix;
+     ];
    };
  })

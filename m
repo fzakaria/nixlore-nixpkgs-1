@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qmltestrunner: After update of flake.lock from April 06 to April 17 the QT6 build fails
-Date: Tue, 22 Apr 2025 23:41:03 +0000
-Message-ID: <400872.closed.1745365263@nixpkgs.nixlore.dev>
-In-Reply-To: <400872@nixpkgs.nixlore.dev>
-References: <400872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debian-devscripts: 2.23.5 -> 2.25.10
+Date: Tue, 22 Apr 2025 23:44:25 +0000
+Message-ID: <400566.merged.1745365465@nixpkgs.nixlore.dev>
+In-Reply-To: <400566@nixpkgs.nixlore.dev>
+References: <400566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400872
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400566
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 2a875b68adee59464634ce6e3240f95f990091e5.

@@ -1,85 +1,17 @@
-From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
+From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.brevo-python: init at 1.1.2
-Date: Tue, 22 Apr 2025 11:25:14 +0000
-Message-ID: <400817.patch.a61e175c6d42@nixpkgs.nixlore.dev>
-In-Reply-To: <400817@nixpkgs.nixlore.dev>
-References: <400817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shell-gpt: Add missing dependencies for functions feature.
+Date: Tue, 22 Apr 2025 11:25:15 +0000
+Message-ID: <400812.c2821017608@nixpkgs.nixlore.dev>
+In-Reply-To: <400812@nixpkgs.nixlore.dev>
+References: <400812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400817/commits/a61e175c6d420af23c5a096e91b11215d28a6125
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400812#issuecomment-2821017608
+X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/brevo-python/default.nix   | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/brevo-python/default.nix
+@SohamG I haven't used this package in a really long while and other people seem to be more active updating it than I am. Seeing that you've added yourself to maintainers, I'm down with being removed from maintainers.
 
-diff --git a/pkgs/development/python-modules/brevo-python/default.nix b/pkgs/development/python-modules/brevo-python/default.nix
-new file mode 100644
-index 000000000000..965fcdfee708
---- /dev/null
-+++ b/pkgs/development/python-modules/brevo-python/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  certifi,
-+  python-dateutil,
-+  six,
-+  urllib3,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "brevo-python";
-+  version = "1.1.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "getbrevo";
-+    repo = "brevo-python";
-+    tag = "v${version}";
-+    hash = "sha256-XOUFyUrqVlI7Qr4uzeXr6GJuQ+QTVhsueT1xxVQMm14=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    certifi
-+    python-dateutil
-+    six
-+    urllib3
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "brevo_python" ];
-+
-+  meta = {
-+    description = "Fully-featured Python API client to interact with Brevo";
-+    homepage = "https://github.com/getbrevo/brevo-python";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ soyouzpanda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a86891b0e65..f3c50e4202c0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2041,6 +2041,8 @@ self: super: with self; {
- 
-   brelpy = callPackage ../development/python-modules/brelpy { };
- 
-+  brevo-python = callPackage ../development/python-modules/brevo-python { };
-+
-   brian2 = callPackage ../development/python-modules/brian2 { };
- 
-   bring-api = callPackage ../development/python-modules/bring-api { };
+Thank you for improving the nix package ecosystem :)

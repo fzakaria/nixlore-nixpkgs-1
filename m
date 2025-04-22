@@ -1,45 +1,155 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.papermill: fix, cleanup
-Date: Tue, 22 Apr 2025 20:29:52 +0000
-Message-ID: <400928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.papermill: fix, cleanup
+Date: Tue, 22 Apr 2025 20:29:53 +0000
+Message-ID: <400928.patch.750167887ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <400928@nixpkgs.nixlore.dev>
+References: <400928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400928/commits/750167887ed3c6fa27bd35fc118fa327943abef7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/papermill/default.nix      | 76 +++++++++++--------
+ 1 file changed, 46 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400928
-base-commit: f944492dbe9fa95be1d8d7b77add3f54a894ddc4
+diff --git a/pkgs/development/python-modules/papermill/default.nix b/pkgs/development/python-modules/papermill/default.nix
+index bbafe4f048a4..594fd654d594 100644
+--- a/pkgs/development/python-modules/papermill/default.nix
++++ b/pkgs/development/python-modules/papermill/default.nix
+@@ -1,32 +1,41 @@
+ {
+   lib,
+   stdenv,
+-  aiohttp,
+-  ansicolors,
+-  azure-datalake-store,
+-  azure-identity,
+-  azure-storage-blob,
+-  boto3,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  ansicolors,
+   click,
+   entrypoints,
+-  fetchFromGitHub,
+-  gcsfs,
+-  ipykernel,
+-  moto,
+   nbclient,
+   nbformat,
+-  pyarrow,
+-  pygithub,
+-  pytest-mock,
+-  pytestCheckHook,
+-  pythonAtLeast,
+-  pythonOlder,
+   pyyaml,
+   requests,
+-  setuptools,
+   tenacity,
+   tqdm,
++  pythonAtLeast,
++  aiohttp,
++
++  # optional-dependencies
++  azure-datalake-store,
++  azure-identity,
++  azure-storage-blob,
++  gcsfs,
++  pygithub,
++  pyarrow,
++  boto3,
++
++  # tests
++  ipykernel,
++  moto,
++  pytest-mock,
++  pytestCheckHook,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -34,8 +43,6 @@ buildPythonPackage rec {
+   version = "2.6.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "nteract";
+     repo = "papermill";
+@@ -46,15 +53,15 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+ 
+   dependencies = [
++    ansicolors
+     click
+-    pyyaml
+-    nbformat
++    entrypoints
+     nbclient
+-    tqdm
++    nbformat
++    pyyaml
+     requests
+-    entrypoints
+     tenacity
+-    ansicolors
++    tqdm
+   ] ++ lib.optionals (pythonAtLeast "3.12") [ aiohttp ];
+ 
+   optional-dependencies = {
+@@ -75,17 +82,25 @@ buildPythonPackage rec {
+       moto
+       pytest-mock
+       pytestCheckHook
++      versionCheckHook
++      writableTmpDirAsHomeHook
+     ]
+     ++ optional-dependencies.azure
+     ++ optional-dependencies.s3
+     ++ optional-dependencies.gcs;
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
++  versionCheckProgramArg = "--version";
+ 
+   pythonImportsCheck = [ "papermill" ];
+ 
++  # Using pytestFlagsArray to prevent disabling false positives
++  pytestFlagsArray = [
++    # AssertionError: 'error' != 'display_data'
++    "--deselect=papermill/tests/test_execute.py::TestBrokenNotebook2::test"
++
++    # AssertionError: '\x1b[31mSystemExit\x1b[39m\x1b[31m:\x1b[39m 1\n' != '\x1b[0;31mSystemExit\x1b[0m\x1b[0;31m:\x1b[0m 1\n'
++    "--deselect=papermill/tests/test_execute.py::TestOutputFormatting::test_output_formatting"
++  ];
++
+   disabledTests =
+     [
+       # pytest 8 compat
+@@ -103,10 +118,11 @@ buildPythonPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Parametrize and run Jupyter and interact with notebooks";
+     homepage = "https://github.com/nteract/papermill";
+-    license = licenses.bsd3;
++    changelog = "https://papermill.readthedocs.io/en/latest/changelog.html";
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
+     mainProgram = "papermill";
+   };

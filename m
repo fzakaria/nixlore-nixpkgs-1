@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: support cross-compile for loongarch64-linux
-Date: Tue, 22 Apr 2025 15:57:10 +0000
-Message-ID: <400465.merged.1745337430@nixpkgs.nixlore.dev>
-In-Reply-To: <400465@nixpkgs.nixlore.dev>
-References: <400465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
+Date: Tue, 22 Apr 2025 16:19:08 +0000
+Message-ID: <400417.rc2054445114@nixpkgs.nixlore.dev>
+In-Reply-To: <400417.rc2052915050@nixpkgs.nixlore.dev>
+References: <400417@nixpkgs.nixlore.dev> <400417.rc2052915050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400465
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#discussion_r2054445114
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bf152cf3684d0a31075eac7283663566fcbf742.
+> diff --git a/pkgs/by-name/su/sui/package.nix b/pkgs/by-name/su/sui/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +        Sui, a next-generation smart contract platform with high throughput, low latency, and an asset-oriented programming model powered by the Move programming language 
+> +        ";
+> +        homepage = "https://sui.io/";
+> +        license = licenses.asl20;
+> +        platforms = [
+> +          "aarch64-linux"
+> +          "x86_64-linux"
+> +        ];
+
+yeah for what I've been told in some PR's Ive created its a pattern we are trying to move away from

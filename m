@@ -1,13 +1,13 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.colcon-defaults: init at 0.2.9
-Date: Tue, 22 Apr 2025 21:56:25 +0000
-Message-ID: <399279.rc2054946080@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 21:57:41 +0000
+Message-ID: <399279.rc2054947367@nixpkgs.nixlore.dev>
 In-Reply-To: <399279.rc2054944626@nixpkgs.nixlore.dev>
 References: <399279@nixpkgs.nixlore.dev> <399279.rc2054944626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399279#discussion_r2054946080
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399279#discussion_r2054947367
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "test/test_flake8.py"
 > +    #scspell doesn't exist in `nmixpkgs` right now
 
-sorry. Haven't seen that.
+I noticed ! https://github.com/NixOS/nixpkgs/pull/400760

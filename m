@@ -1,47 +1,52 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb_105: remove due to EOL
-Date: Tue, 22 Apr 2025 12:48:20 +0000
-Message-ID: <400835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb_105: remove due to EOL
+Date: Tue, 22 Apr 2025 12:48:21 +0000
+Message-ID: <400835.patch.de199835d046@nixpkgs.nixlore.dev>
+In-Reply-To: <400835@nixpkgs.nixlore.dev>
+References: <400835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400835/commits/de199835d04653a461960f5821a30c34dc06c597
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 End of life is on 2025-06-24, see https://mariadb.org/about/#maintenance-policy
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/release-notes/rl-2505.section.md | 2 ++
+ pkgs/servers/sql/mariadb/default.nix | 7 +------
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400835
-base-commit: 06979b75cd12110c46b1f692d631c231f53ffb21
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 5c7131be2f7d..08ac4a7c3f98 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -95,6 +95,8 @@
+ 
+ - `cassandra_3_0` and `cassandra_3_11` have been removed as they have reached end-of-life. Please update to `cassandra_4`. See the [changelog](https://github.com/apache/cassandra/blob/cassandra-4.0.17/NEWS.txt) for more information about the upgrade process.
+ 
++- `mariadb_105` has been removed as it has reached end-of-life in 2025-06. Please update to `mariadb_106`.
++
+ - NetBox was updated to `>= 4.2.0`. Have a look at the breaking changes
+   of the [4.1 release](https://github.com/netbox-community/netbox/releases/tag/v4.1.0)
+   and the [4.2 release](https://github.com/netbox-community/netbox/releases/tag/v4.2.0),
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 232b10706468..da1630b4625c 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -362,13 +362,8 @@ let
+     };
+ in
+ self: {
++  mariadb_105 = throw "'mariadb_105' has been removed because it reached its End of Life. Consider upgrading to 'mariadb_106'.";
+   # see https://mariadb.org/about/#maintenance-policy for EOLs
+-  mariadb_105 = self.callPackage generic {
+-    # Supported until 2025-06-24
+-    version = "10.5.28";
+-    hash = "sha256-C1BwII2gEWZA8gvQhfETZSf5mMwjJocVvL81Lnt/PME=";
+-    inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+-  };
+   mariadb_106 = self.callPackage generic {
+     # Supported until 2026-07-06
+     version = "10.6.21";

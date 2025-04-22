@@ -1,36 +1,25 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] signal-desktop-bin(darwin): 7.51.0 -> 7.52.0
-Date: Tue, 22 Apr 2025 21:22:37 +0000
-Message-ID: <400945.patch.4712c0b2d908@nixpkgs.nixlore.dev>
-In-Reply-To: <400945@nixpkgs.nixlore.dev>
-References: <400945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Clarify commit separation convention
+Date: Tue, 22 Apr 2025 21:22:45 +0000
+Message-ID: <400934.rc2054904586@nixpkgs.nixlore.dev>
+In-Reply-To: <400934.rc2054867150@nixpkgs.nixlore.dev>
+References: <400934@nixpkgs.nixlore.dev> <400934.rc2054867150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400945/commits/4712c0b2d908862d09061fcaf12b7ac8bcee628e
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2054904586
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -491,19 +491,27 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
+>  ## Commit conventions
+>  [commit-conventions]: #commit-conventions
+>  
+> -- Create a commit for each logical unit.
+> +- A commit should _only_ be split into more commits if it's not independent and understandable by itself.
 
-diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-index 1a6647bc8954..9b7cc31921be 100644
---- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-@@ -6,11 +6,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "signal-desktop-bin";
--  version = "7.51.0";
-+  version = "7.52.0";
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
--    hash = "sha256-dUcBvKbGVsEUxOSv8u/jjuvYjHar2+zbv+/ZRS85w1w=";
-+    hash = "sha256-GamsV4tWLEWbegUIrmZ4ZpAuRbfZzlxjnEy7FOo4q/E=";
-   };
-   sourceRoot = ".";
- 
+@SigmaSquadron No that's intentional. The idea is that one should be able to judge each commit separately, decide whether it's independent and understandable by itself, and _only_ if it clearly isn't, request it to be split. Once split, each of the split commits need to satisfy this condition by themselves too of course.
+
+With the given suggestion however, commits can't be judged separately, and whether to split seems to instead depend on the _outcome_ of the split, which is somewhat self-referential and kind of implying that authors are expected to split commits if possible, which is what I'm trying to avoid.

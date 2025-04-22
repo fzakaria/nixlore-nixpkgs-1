@@ -1,141 +1,113 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] slint-lsp: modernize
-Date: Tue, 22 Apr 2025 01:04:09 +0000
-Message-ID: <400707.patch.0b8c148bd2d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] doc: use `writableTmpDirAsHomeHook`
+Date: Tue, 22 Apr 2025 01:04:10 +0000
+Message-ID: <400707.patch.540ddbcf2ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/0b8c148bd2d7e2460f296bd16e301854dd3a7b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/540ddbcf2ff3d194d190bab59ecadf14b1532681
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slint-lsp/package.nix | 64 +++++++++++----------------
- pkgs/top-level/all-packages.nix       | 11 -----
- 2 files changed, 25 insertions(+), 50 deletions(-)
+ doc/languages-frameworks/bower.section.md      | 5 ++++-
+ doc/languages-frameworks/emscripten.section.md | 2 +-
+ doc/languages-frameworks/javascript.section.md | 5 ++++-
+ doc/languages-frameworks/python.section.md     | 5 +++--
+ doc/languages-frameworks/texlive.section.md    | 2 +-
+ 5 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slint-lsp/package.nix b/pkgs/by-name/sl/slint-lsp/package.nix
-index 001996294a8d..e9796901dbf4 100644
---- a/pkgs/by-name/sl/slint-lsp/package.nix
-+++ b/pkgs/by-name/sl/slint-lsp/package.nix
-@@ -10,17 +10,20 @@
-   xorg,
-   libxkbcommon,
-   wayland,
--  # Darwin Frameworks
--  AppKit,
--  CoreGraphics,
--  CoreServices,
--  CoreText,
--  Foundation,
--  libiconv,
--  OpenGL,
-+  versionCheckHook,
-+  nix-update-script,
- }:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "slint-lsp";
-+  version = "1.10.0";
+diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
+index 9e12afc68273..c22fa2febaf2 100644
+--- a/doc/languages-frameworks/bower.section.md
++++ b/doc/languages-frameworks/bower.section.md
+@@ -105,9 +105,12 @@ pkgs.stdenv.mkDerivation {
+     src = myWebApp;
+   };
+ 
++  nativeBuildInputs = [
++    writableTmpDirAsHomeHook # note 3
++  ];
 +
-+  src = fetchCrate {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-5LDEjJx+PC6pOem06DKFkPcjpIkF20gbxi/PAVZT1ns=";
-+  };
-+
-+  cargoHash = "sha256-1/4dOlhByJDpduExu9ZOjb7JYFKehnLiLCboWUnmfp8=";
- 
--let
-   rpathLibs =
-     [
-       fontconfig
-@@ -34,52 +37,35 @@ let
-       libxkbcommon
-       wayland
-     ];
--in
--rustPlatform.buildRustPackage rec {
--  pname = "slint-lsp";
--  version = "1.10.0";
--
--  src = fetchCrate {
--    inherit pname version;
--    hash = "sha256-5LDEjJx+PC6pOem06DKFkPcjpIkF20gbxi/PAVZT1ns=";
--  };
--
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-1/4dOlhByJDpduExu9ZOjb7JYFKehnLiLCboWUnmfp8=";
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     fontconfig
-   ];
--  buildInputs =
--    rpathLibs
--    ++ [ xorg.libxcb.dev ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      AppKit
--      CoreGraphics
--      CoreServices
--      CoreText
--      Foundation
--      libiconv
--      OpenGL
--    ];
-+  buildInputs = finalAttrs.rpathLibs ++ [ xorg.libxcb.dev ];
- 
-   # Tests requires `i_slint_backend_testing` which is only a dev dependency
-   doCheck = false;
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
--    patchelf --set-rpath ${lib.makeLibraryPath rpathLibs} $out/bin/slint-lsp
-+    patchelf --set-rpath ${lib.makeLibraryPath finalAttrs.rpathLibs} $out/bin/slint-lsp
+   buildPhase = ''
+     cp --reflink=auto --no-preserve=mode -R $bowerComponents/bower_components . # note 2
+-    export HOME=$PWD # note 3
+     ${pkgs.nodePackages.gulp}/bin/gulp build # note 4
    '';
  
-   dontPatchELF = true;
+diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
+index ce0956c51b02..ea9ddf5c6d71 100644
+--- a/doc/languages-frameworks/emscripten.section.md
++++ b/doc/languages-frameworks/emscripten.section.md
+@@ -118,6 +118,7 @@ pkgs.buildEmscriptenPackage rec {
+   ];
+   nativeBuildInputs = [
+     pkg-config
++    writableTmpDirAsHomeHook
+     zlib
+   ];
  
--  meta = with lib; {
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -140,7 +141,6 @@ pkgs.buildEmscriptenPackage rec {
+   '';
+ 
+   buildPhase = ''
+-    HOME=$TMPDIR
+     make -f Makefile.emEnv
+   '';
+ 
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 440e8c62adaa..31bb51d0dde9 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -646,8 +646,11 @@ It's important to use the `--offline` flag. For example if you script is `"build
+ 
+ ```nix
+ {
++  nativeBuildInputs = [
++    writableTmpDirAsHomeHook
++  ];
 +
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     description = "Language Server Protocol (LSP) for Slint UI language";
-     mainProgram = "slint-lsp";
-     homepage = "https://slint-ui.com/";
--    changelog = "https://github.com/slint-ui/slint/blob/v${version}/CHANGELOG.md";
--    license = with licenses; [ gpl3Plus ];
--    maintainers = with maintainers; [ xgroleau ];
-+    downloadPage = "https://github.com/slint-ui/slint/";
-+    changelog = "https://github.com/slint-ui/slint/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ xgroleau ];
-   };
--}
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e695a90ed900..2a92cc5a5e46 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8712,17 +8712,6 @@ with pkgs;
-   # pandoc takes long to build and documentation isn't needed for just running the cli
-   shellcheck-minimal = haskell.lib.compose.justStaticExecutables shellcheck.unwrapped;
+   buildPhase = ''
+-    export HOME=$(mktemp -d)
+     yarn --offline build
+   '';
+ }
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 119e19f71877..6594254a0387 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -2135,8 +2135,9 @@ Occasionally packages don't make use of a common test framework, which may then
  
--  slint-lsp = callPackage ../by-name/sl/slint-lsp/package.nix {
--    inherit (darwin.apple_sdk_11_0.frameworks)
--      AppKit
--      CoreGraphics
--      CoreServices
--      CoreText
--      Foundation
--      OpenGL
--      ;
--  };
--
-   sloc = nodePackages.sloc;
+ #### Common issues {#common-issues}
  
-   slurm = callPackage ../by-name/sl/slurm/package.nix {
+-* Tests that attempt to access `$HOME` can be fixed by using the following
+-  work-around before running tests (e.g. `preCheck`): `export HOME=$(mktemp -d)`
++* Tests that attempt to access `$HOME` can be fixed by using `writableTmpDirAsHomeHook` in
++  `nativeCheckInputs`, which sets up a writable temporary directory as the home directory. Alternatively,
++  you can achieve the same effect manually (e.g. in `preCheck`) with: `export HOME=$(mktemp -d)`.
+ * Compiling with Cython causes tests to fail with a `ModuleNotLoadedError`.
+   This can be fixed with two changes in the derivation: 1) replacing `pytest` with
+   `pytestCheckHook` and 2) adding a `preCheck` containing `cd $out` to run
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index 9256c9c38ce7..2a945827a487 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -173,6 +173,7 @@ let
+       (writeShellScript "force-tex-output.sh" ''
+         out="''${tex-}"
+       '')
++      writableTmpDirAsHomeHook # Need a writable $HOME for latexmk
+     ];
+ 
+     dontConfigure = true;
+@@ -184,7 +185,6 @@ let
+       latex foiltex.ins
+ 
+       # Generate the documentation
+-      export HOME=.
+       latexmk -pdf foiltex.dtx
+ 
+       runHook postBuild

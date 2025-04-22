@@ -1,30 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ed9w2in6" <ed9w2in6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.reportlab: add meta.changelog
-Date: Tue, 22 Apr 2025 22:44:41 +0000
-Message-ID: <400955.patch.db3344719ca1@nixpkgs.nixlore.dev>
-In-Reply-To: <400955@nixpkgs.nixlore.dev>
-References: <400955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dysk: platform meta declare linux support only
+Date: Tue, 22 Apr 2025 22:53:56 +0000
+Message-ID: <400833.rc2054995599@nixpkgs.nixlore.dev>
+In-Reply-To: <400833.rc2054122851@nixpkgs.nixlore.dev>
+References: <400833@nixpkgs.nixlore.dev> <400833.rc2054122851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400955/commits/db3344719ca171a5f6337060fe495fed85f7e9d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400833#discussion_r2054995599
+X-GitHub-Login: ed9w2in6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reportlab/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
+> @@ -38,5 +38,10 @@ rustPlatform.buildRustPackage rec {
+>        koral
+>      ];
+>      mainProgram = "dysk";
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +      "i686-linux"
+> +    ];
 
-diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
-index 516ad72c9880..52a1bde5552c 100644
---- a/pkgs/development/python-modules/reportlab/default.nix
-+++ b/pkgs/development/python-modules/reportlab/default.nix
-@@ -57,6 +57,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://hg.reportlab.com/hg-public/reportlab/file/tip/CHANGES.md";
-     description = "Open Source Python library for generating PDFs and graphics";
-     homepage = "https://www.reportlab.com/";
-     license = licenses.bsd3;
+ok

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quill-log: 9.0.1 -> 9.0.2
-Date: Tue, 22 Apr 2025 19:04:03 +0000
-Message-ID: <400909.patch.5917b567ff1d@nixpkgs.nixlore.dev>
-In-Reply-To: <400909@nixpkgs.nixlore.dev>
-References: <400909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [24.11] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 22 Apr 2025 19:04:31 +0000
+Message-ID: <400842.c2822224333@nixpkgs.nixlore.dev>
+In-Reply-To: <400842@nixpkgs.nixlore.dev>
+References: <400842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400909/commits/5917b567ff1df7c419019d981433bd648d0e8219
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400842#issuecomment-2822224333
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quill-log/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qu/quill-log/package.nix b/pkgs/by-name/qu/quill-log/package.nix
-index 18330dd65404..eea168fec2a9 100644
---- a/pkgs/by-name/qu/quill-log/package.nix
-+++ b/pkgs/by-name/qu/quill-log/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quill-log";
--  version = "9.0.1";
-+  version = "9.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "odygrd";
-     repo = "quill";
-     rev = "v${version}";
--    hash = "sha256-RPffzaFrkV7w40CAQLAXV47EyWv4M7pShaY7Phsmw1o=";
-+    hash = "sha256-8BXdSITZKdJSstS4LbOCT9BedFHbmd/6bAPiQsCC+8Y=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Wow, I have been building this for almost 3.75 hours and electron won't budge: I'm still on the first one at `26493/41560`. Didn't think this to be *that* big to compile... I'll keep it to just the first one picked by the review-shell builder, the `electron-33.4.10`...

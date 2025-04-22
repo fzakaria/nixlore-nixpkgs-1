@@ -1,74 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wsrepl: cleanup, fix
-Date: Tue, 22 Apr 2025 12:46:23 +0000
-Message-ID: <400834.patch.9f90ef1f5cb8@nixpkgs.nixlore.dev>
-In-Reply-To: <400834@nixpkgs.nixlore.dev>
-References: <400834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb_105: remove due to EOL
+Date: Tue, 22 Apr 2025 12:48:20 +0000
+Message-ID: <400835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400834/commits/9f90ef1f5cb8c2a5d43c9c6467f180e249bf5be6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400835
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ws/wsrepl/package.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+End of life is on 2025-06-24, see https://mariadb.org/about/#maintenance-policy
 
-diff --git a/pkgs/by-name/ws/wsrepl/package.nix b/pkgs/by-name/ws/wsrepl/package.nix
-index 7ceb84628f59..3c4c12988942 100644
---- a/pkgs/by-name/ws/wsrepl/package.nix
-+++ b/pkgs/by-name/ws/wsrepl/package.nix
-@@ -1,10 +1,11 @@
- {
-   lib,
-+  python3Packages,
-   fetchFromGitHub,
--  python3,
-+  nix-update-script,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "wsrepl";
-   version = "0.2.0";
-   pyproject = true;
-@@ -17,14 +18,15 @@ python3.pkgs.buildPythonApplication rec {
-   };
- 
-   pythonRelaxDeps = [
-+    "rich"
-     "textual"
-   ];
- 
--  build-system = with python3.pkgs; [
-+  build-system = with python3Packages; [
-     poetry-core
-   ];
- 
--  dependencies = with python3.pkgs; [
-+  dependencies = with python3Packages; [
-     pygments
-     pyperclip
-     rich
-@@ -39,12 +41,16 @@ python3.pkgs.buildPythonApplication rec {
-     "wsrepl"
-   ];
- 
--  meta = with lib; {
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-     description = "WebSocket REPL";
-     homepage = "https://github.com/doyensec/wsrepl";
-     changelog = "https://github.com/doyensec/wsrepl/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "wsrepl";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400835
+base-commit: 06979b75cd12110c46b1f692d631c231f53ffb21

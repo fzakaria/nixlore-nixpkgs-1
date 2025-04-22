@@ -1,15 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mihomo: 1.19.4 -> 1.19.5
-Date: Tue, 22 Apr 2025 04:18:50 +0000
-Message-ID: <400610.c2820020443@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 04:19:00 +0000
+Message-ID: <400610.merged.1745295540@nixpkgs.nixlore.dev>
 In-Reply-To: <400610@nixpkgs.nixlore.dev>
 References: <400610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400610#issuecomment-2820020443
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400610
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 444aae9bd9a13c72504d7b8fefffd6c819a2015d.

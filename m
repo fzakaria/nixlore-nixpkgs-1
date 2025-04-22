@@ -1,13 +1,13 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypipe: 0.10.3 -> 0.10.4
-Date: Tue, 22 Apr 2025 16:18:41 +0000
-Message-ID: <400732.c2821840137@nixpkgs.nixlore.dev>
-In-Reply-To: <400732@nixpkgs.nixlore.dev>
-References: <400732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [24.11] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 22 Apr 2025 16:21:10 +0000
+Message-ID: <400842.c2821847298@nixpkgs.nixlore.dev>
+In-Reply-To: <400842@nixpkgs.nixlore.dev>
+References: <400842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400732#issuecomment-2821840137
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400842#issuecomment-2821847298
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400732`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waypipe
+Command: `nixpkgs-review pr 400842`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- waypipe
+- electron-chromedriver_35
+- electron_35
+- electron_35-bin

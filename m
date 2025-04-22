@@ -1,31 +1,39 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] pocl: fix description
-Date: Tue, 22 Apr 2025 01:04:05 +0000
-Message-ID: <400707.patch.ebe20c9dbc24@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] pocl: remove updateScript
+Date: Tue, 22 Apr 2025 01:04:06 +0000
+Message-ID: <400707.patch.cd6a5a15fc23@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/ebe20c9dbc2447191fb22b0f3cf984aca4a53313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/cd6a5a15fc232b6273f5413880bfa52f98ae21e2
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pocl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/po/pocl/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
-index 54206adf201b..e883e1d64136 100644
+index e883e1d64136..4075762f19e5 100644
 --- a/pkgs/by-name/po/pocl/package.nix
 +++ b/pkgs/by-name/po/pocl/package.nix
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-   setupHook = ./setup-hook.sh;
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  nix-update-script,
+   cmake,
+   pkg-config,
+   hwloc,
+@@ -99,8 +98,6 @@ stdenv.mkDerivation (finalAttrs: {
+       lttng-ust
+     ];
  
-   meta = {
--    description = "A portable open source (MIT-licensed) implementation of the OpenCL standard";
-+    description = "portable open source (MIT-licensed) implementation of the OpenCL standard";
-     homepage = "http://portablecl.org";
-     changelog = "https://github.com/pocl/pocl/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
+-  passthru.updateScript = nix-update-script { };
+-
+   nativeInstallCheckInputs = [
+     writableTmpDirAsHomeHook
+   ];

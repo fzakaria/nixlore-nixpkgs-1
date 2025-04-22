@@ -1,49 +1,55 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.fingers: 2.2.2 -> 2.4.0
-Date: Tue, 22 Apr 2025 22:00:39 +0000
-Message-ID: <400951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.fingers: 2.2.2 -> 2.4.0
+Date: Tue, 22 Apr 2025 22:00:40 +0000
+Message-ID: <400951.patch.17e90629c2b6@nixpkgs.nixlore.dev>
+In-Reply-To: <400951@nixpkgs.nixlore.dev>
+References: <400951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400951/commits/17e90629c2b6cadaea9d7fcc7d6a8d7ec6d48748
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `tmuxPlugins.fingers` version to `2.4.0`.
-
-Changelog: https://github.com/Morantron/tmux-fingers/compare/2.2.2...2.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/tmux-plugins/tmux-fingers/default.nix | 4 ++--
+ pkgs/misc/tmux-plugins/tmux-fingers/shards.nix  | 5 +++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400951
-base-commit: ec9ef366451af88284d7dfd18ee017b7e86a0710
+diff --git a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
+index b9cc9abb40bf..9feecf8fcf2f 100644
+--- a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
++++ b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
+@@ -7,13 +7,13 @@
+ let
+   fingers = crystal.buildCrystalPackage rec {
+     format = "shards";
+-    version = "2.2.2";
++    version = "2.4.0";
+     pname = "fingers";
+     src = fetchFromGitHub {
+       owner = "Morantron";
+       repo = "tmux-fingers";
+       rev = "${version}";
+-      sha256 = "sha256-m9QON7diHVEDnnv/alXCJOG+BnfrAKygScrubZZ605I=";
++      sha256 = "sha256-bUxwJwOl7195jsbrimMOZNTOUGpkFF0lYYiRkc//bY4=";
+     };
+ 
+     shardsFile = ./shards.nix;
+diff --git a/pkgs/misc/tmux-plugins/tmux-fingers/shards.nix b/pkgs/misc/tmux-plugins/tmux-fingers/shards.nix
+index 9367ddf7b1a7..9b8136af9bd9 100644
+--- a/pkgs/misc/tmux-plugins/tmux-fingers/shards.nix
++++ b/pkgs/misc/tmux-plugins/tmux-fingers/shards.nix
+@@ -4,6 +4,11 @@
+     rev = "v3.0.0";
+     sha256 = "0mj5xvpiif1vhg4qds938p9zb5a47qzl397ybz1l1jks0gg361wq";
+   };
++  tablo = {
++    url = "https://github.com/hutou/tablo.git";
++    rev = "v0.10.1";
++    sha256 = "0aavacqa35y3zlrllw83bkmj27fmxph5h07ni5l0nx11w1m0l5j4";
++  };
+   xdg_base_directory = {
+     url = "https://github.com/tijn/xdg_base_directory.git";
+     rev = "60bf28dc060c221d5af52727927e92b840022eb0";

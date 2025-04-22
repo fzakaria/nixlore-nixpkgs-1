@@ -1,16 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
-Date: Tue, 22 Apr 2025 06:07:23 +0000
-Message-ID: <399404.r2782857814@nixpkgs.nixlore.dev>
-In-Reply-To: <399404@nixpkgs.nixlore.dev>
-References: <399404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pferd: 3.7.0 -> 3.8.0
+Date: Tue, 22 Apr 2025 06:15:14 +0000
+Message-ID: <399251.c2820179245@nixpkgs.nixlore.dev>
+In-Reply-To: <399251@nixpkgs.nixlore.dev>
+References: <399251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#pullrequestreview-2782857814
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399251#issuecomment-2820179245
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just deleting the pgadmin update script (which does not only update the yarn hash) isn't ok. Either ask me how we can migrate it, or try to remove the yarn specific parts. But blandly deleting it is IMHO not ok!
-Also I would wish for more details about your deep changes into the yarn ecosystem (preferably also as docs) and an entry into release docs.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399251`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pferd
+- pferd.dist

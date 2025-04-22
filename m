@@ -1,73 +1,79 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.ollama: cleanup, allow networking in darwin sandbox
-Date: Tue, 22 Apr 2025 11:52:04 +0000
-Message-ID: <400824.patch.3fdb31837b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] seagoat: 0.54.6 -> 0.54.9
+Date: Tue, 22 Apr 2025 11:52:05 +0000
+Message-ID: <400824.patch.76f3fb0d8807@nixpkgs.nixlore.dev>
 In-Reply-To: <400824@nixpkgs.nixlore.dev>
 References: <400824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400824/commits/3fdb31837b453644802a9f0ef05d49bc8ff40ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400824/commits/76f3fb0d8807c6d4858a80a0c4457c499171c451
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ollama/default.nix         | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Diff: https://github.com/kantord/SeaGOAT/compare/refs/tags/v0.54.6...refs/tags/v0.54.9
 
-diff --git a/pkgs/development/python-modules/ollama/default.nix b/pkgs/development/python-modules/ollama/default.nix
-index 0a3b6c857cdf..d200e098eecd 100644
---- a/pkgs/development/python-modules/ollama/default.nix
-+++ b/pkgs/development/python-modules/ollama/default.nix
-@@ -2,14 +2,19 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  httpx,
--  pillow,
+Changelog: https://github.com/kantord/SeaGOAT/blob/v0.54.9/CHANGELOG.md
+---
+ pkgs/by-name/se/seagoat/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/se/seagoat/package.nix b/pkgs/by-name/se/seagoat/package.nix
+index 2eedb9e44083..1333a7ed4f72 100644
+--- a/pkgs/by-name/se/seagoat/package.nix
++++ b/pkgs/by-name/se/seagoat/package.nix
+@@ -7,18 +7,21 @@
+   gitMinimal,
+   ripgrep,
+   writableTmpDirAsHomeHook,
 +
-+  # build-system
-   poetry-core,
-+
-+  # dependencies
-+  httpx,
-   pydantic,
-+
-+  # tests
-+  pillow,
-   pytest-asyncio,
-   pytest-httpserver,
-   pytestCheckHook,
--  pythonOlder,
++  versionCheckHook,
++  nix-update-script,
  }:
  
- buildPythonPackage rec {
-@@ -17,8 +22,6 @@ buildPythonPackage rec {
-   version = "0.4.8";
+ python3Packages.buildPythonApplication rec {
+   pname = "seagoat";
+-  version = "0.54.6";
++  version = "0.54.9";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama-python";
-@@ -47,13 +50,15 @@ buildPythonPackage rec {
-     pytestCheckHook
+     owner = "kantord";
+     repo = "SeaGOAT";
+     tag = "v${version}";
+-    hash = "sha256-KEFA1DUfsJpeNkWui/WKazImGCSwTFlPD8qsGFJNtr0=";
++    hash = "sha256-BfZbYQ6ylMj8cn7q2AavU570/ci83ffdDbeB+F/wZlk=";
+   };
+ 
+   build-system = [ python3Packages.poetry-core ];
+@@ -26,6 +29,7 @@ python3Packages.buildPythonApplication rec {
+   pythonRelaxDeps = [
+     "chromadb"
+     "psutil"
++    "setuptools"
    ];
  
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "ollama" ];
+   dependencies = with python3Packages; [
+@@ -59,8 +63,10 @@ python3Packages.buildPythonApplication rec {
+     ++ [
+       gitMinimal
+       ripgrep
++      versionCheckHook
+       writableTmpDirAsHomeHook
+     ];
++  versionCheckProgramArg = "--version";
  
--  meta = with lib; {
-+  meta = {
-     description = "Ollama Python library";
-     homepage = "https://github.com/ollama/ollama-python";
-     changelog = "https://github.com/ollama/ollama-python/releases/tag/${src.tag}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
+   disabledTests = import ./failing_tests.nix;
+ 
+@@ -80,6 +86,10 @@ python3Packages.buildPythonApplication rec {
+       --prefix PATH : "${ripgrep}/bin"
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Local-first semantic code search engine";
+     homepage = "https://kantord.github.io/SeaGOAT/";

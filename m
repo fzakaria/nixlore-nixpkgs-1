@@ -1,17 +1,17 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "quyse" <quyse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redisinsight: 2.48.0 -> 2.68.0
-Date: Tue, 22 Apr 2025 15:35:58 +0000
-Message-ID: <399823.r2784541113@nixpkgs.nixlore.dev>
-In-Reply-To: <399823@nixpkgs.nixlore.dev>
-References: <399823@nixpkgs.nixlore.dev>
+Subject: Re: wine: wineWowPackages.stable consistently crashes on startup with Unhandled page fault
+Date: Tue, 22 Apr 2025 15:50:17 +0000
+Message-ID: <399714.c2821762987@nixpkgs.nixlore.dev>
+In-Reply-To: <399714@nixpkgs.nixlore.dev>
+References: <399714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399823#pullrequestreview-2784541113
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399714#issuecomment-2821762987
+X-GitHub-Login: quyse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I ran git bisect and it returned [102f4b0](https://github.com/NixOS/nixpkgs/commit/102f4b0e09a3e4bd68046253ca058d2c229bb6ec) as the first bad commit (belongs to PR [#390052](https://github.com/NixOS/nixpkgs/pull/390052)).
 
-Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>
+Unfortunately reverting expat version to 2.6.4 on top of the master's current tip did not fix wine for me, so the bisect result might be wrong, or there's something else at play.

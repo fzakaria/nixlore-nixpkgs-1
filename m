@@ -1,43 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] inputplumber: 0.52.1 -> 0.53.0
-Date: Tue, 22 Apr 2025 01:04:36 +0000
-Message-ID: <400707.patch.506ec6a46830@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] timewarrior: 1.7.1 -> 1.8.0
+Date: Tue, 22 Apr 2025 01:04:37 +0000
+Message-ID: <400707.patch.96527c018ddd@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/506ec6a468304f41592c7d537649f44cefefc4a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/96527c018ddd93c936e8f6d3b27a8a86af7f23d6
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/inputplumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/timewarrior/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/inputplumber/package.nix b/pkgs/by-name/in/inputplumber/package.nix
-index 854f0c3d284b..76660af9bf6a 100644
---- a/pkgs/by-name/in/inputplumber/package.nix
-+++ b/pkgs/by-name/in/inputplumber/package.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/by-name/ti/timewarrior/package.nix b/pkgs/by-name/ti/timewarrior/package.nix
+index 054a32860248..a525b591c614 100644
+--- a/pkgs/by-name/ti/timewarrior/package.nix
++++ b/pkgs/by-name/ti/timewarrior/package.nix
+@@ -9,13 +9,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "inputplumber";
--  version = "0.52.1";
-+  version = "0.53.0";
+ stdenv.mkDerivation rec {
+   pname = "timewarrior";
+-  version = "1.7.1";
++  version = "1.8.0";
  
    src = fetchFromGitHub {
-     owner = "ShadowBlip";
-     repo = "InputPlumber";
-     tag = "v${version}";
--    hash = "sha256-Jgy6fHR1gdRX6HGMSA6QkoNq9eZBwM4P3f972CwsGUk=";
-+    hash = "sha256-pb1vyXJh0nmW8kc6hp6dgr84419Qcm6rjatzkjC4QNY=";
+     owner = "GothenburgBitFactory";
+     repo = "timewarrior";
+     rev = "v${version}";
+-    hash = "sha256-sc4AfdXLuA9evoGU6Z97+Hq7zj9nx093+nPALRkhziQ=";
++    hash = "sha256-6WZ5k9cxWe+eS9me700ITq0rKEiIuDhTtmuzhOnUM4k=";
+     fetchSubmodules = true;
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-/E2pmz1ohYQouLDnBCUYfpRWMc+rNEZ0FJR+RsSli04=";
-+  cargoHash = "sha256-zUK73enMMvrF196ILLNIx77IkvaMtTdbMRJXd8fzMzQ=";
- 
-   nativeBuildInputs = [
-     pkg-config

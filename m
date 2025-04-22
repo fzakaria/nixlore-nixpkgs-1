@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] grafanaPlugin.grafana-lokiexplore-app: init at 1.0.10
-Date: Tue, 22 Apr 2025 11:03:16 +0000
-Message-ID: <400570.r2783720438@nixpkgs.nixlore.dev>
-In-Reply-To: <400570@nixpkgs.nixlore.dev>
-References: <400570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: remove nondeterminism from build
+Date: Tue, 22 Apr 2025 11:04:40 +0000
+Message-ID: <400807.c2820968909@nixpkgs.nixlore.dev>
+In-Reply-To: <400807@nixpkgs.nixlore.dev>
+References: <400807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400570#pullrequestreview-2783720438
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400807#issuecomment-2820968909
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Conceptually SGTM, has this been submitted upstream?
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Yes, attached to https://bugreports.qt.io/browse/QTBUG-136068 as the branching strategy of https://github.com/qt/qtwebengine-chromium is not clear to me (that repo is pulled into https://github.com/qt/qtwebengine as a submodule)

@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
-Date: Tue, 22 Apr 2025 09:35:59 +0000
-Message-ID: <399404.rc2053744000@nixpkgs.nixlore.dev>
-In-Reply-To: <399404.rc2053121728@nixpkgs.nixlore.dev>
-References: <399404@nixpkgs.nixlore.dev> <399404.rc2053121728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.1.3 -> 1.4.2.0
+Date: Tue, 22 Apr 2025 09:58:26 +0000
+Message-ID: <399178.c2820808695@nixpkgs.nixlore.dev>
+In-Reply-To: <399178@nixpkgs.nixlore.dev>
+References: <399178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#discussion_r2053744000
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399178#issuecomment-2820808695
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/berry-4-offline.patch b/pkgs/by-name/ya/yarn-berry/fetcher/berry-4-offline.patch
-> @@ -0,0 +1,86 @@
-> [...]
-> +@@ -287,9 +287,9 @@ export async function prepareExternalProject(cwd: PortablePath, outputPath: Port
-> +             // Run an install; we can't avoid it unless we inspect the
-> +             // package.json, which I don't want to do to keep the codebase
-> +             // clean (even if it has a slight perf cost when cloning v1 repos)
-> +-            const install = await execUtils.pipevp(`yarn`, [`install`], {cwd, env, stdin, stdout, stderr, end: execUtils.EndStrategy.ErrorCode});
-> +-            if (install.code !== 0)
-> +-              return install.code;
-> ++            //const install = await execUtils.pipevp(`yarn`, [`install`], {cwd, env, stdin, stdout, stderr, end: execUtils.EndStrategy.ErrorCode});
-
-Same applies to `berry-3-offline.patch` .
+Rebased, thanks for merging the other update!

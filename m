@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_sqld_0.24.18_=E2=86=92_0.24.28?=
-Date: Sat, 05 Apr 2025 21:43:46 +0000
-Message-ID: <356276.closed.1743889426@nixpkgs.nixlore.dev>
-In-Reply-To: <356276@nixpkgs.nixlore.dev>
-References: <356276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/i18n: add `extraLocales` option
+Date: Tue, 22 Apr 2025 18:34:16 +0000
+Message-ID: <356477.c2822159984@nixpkgs.nixlore.dev>
+In-Reply-To: <356477@nixpkgs.nixlore.dev>
+References: <356477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356276
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#issuecomment-2822159984
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5408

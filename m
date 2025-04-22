@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coder: fix update.sh script according to new structure
-Date: Tue, 22 Apr 2025 21:34:15 +0000
-Message-ID: <399444.merged.1745357655@nixpkgs.nixlore.dev>
-In-Reply-To: <399444@nixpkgs.nixlore.dev>
-References: <399444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 4.4.0 -> 4.4.1
+Date: Tue, 22 Apr 2025 21:39:51 +0000
+Message-ID: <399292.r2785446915@nixpkgs.nixlore.dev>
+In-Reply-To: <399292@nixpkgs.nixlore.dev>
+References: <399292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399444
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399292#pullrequestreview-2785446915
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3a9b2f7d76bf1e4d7fe17cf64e9ef073cad3884.
+Approved.
+
+diff LGTM, someone please confirm if it truns as expected
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

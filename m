@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] necesse-server: 0.31.1-17664948 -> 0.32.1-18110069
-Date: Mon, 21 Apr 2025 23:37:56 +0000
-Message-ID: <398830.c2819707911@nixpkgs.nixlore.dev>
-In-Reply-To: <398830@nixpkgs.nixlore.dev>
-References: <398830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: drop uses of `libsoup_2_4` where possible
+Date: Tue, 22 Apr 2025 00:38:30 +0000
+Message-ID: <398783.r2782475008@nixpkgs.nixlore.dev>
+In-Reply-To: <398783@nixpkgs.nixlore.dev>
+References: <398783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398830#issuecomment-2819707911
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398783#pullrequestreview-2782475008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #400690
+Approved.
+
+LGTM, only tested dino though
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,45 +1,170 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noti: Migrate to by-name
-Date: Tue, 22 Apr 2025 15:37:12 +0000
-Message-ID: <400874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noti: Migrate to by-name
+Date: Tue, 22 Apr 2025 15:37:13 +0000
+Message-ID: <400874.patch.70237430f0b7@nixpkgs.nixlore.dev>
+In-Reply-To: <400874@nixpkgs.nixlore.dev>
+References: <400874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400874/commits/70237430f0b7fbb1fdcaecfaf3816f717d799bf9
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Switch to new darwin SDK pattern
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Refactor expressions
 
+Fix maintainers section
+
+Add lib
+
+Add lib.licenses
+
+noti: 3.7.0 -> 3.8.0
+
+noti: 3.7.0 -> 3.8.0
+
+noti: 3.7.0 -> 3.8.0
+
+Diff: https://github.com/variadico/noti/compare/refs/tags/3.7.0...refs/tags/3.8.0
 ---
+ pkgs/by-name/no/noti/package.nix | 50 +++++++++++++++++++++++++++++
+ pkgs/tools/misc/noti/default.nix | 54 --------------------------------
+ pkgs/top-level/all-packages.nix  |  4 ---
+ 3 files changed, 50 insertions(+), 58 deletions(-)
+ create mode 100644 pkgs/by-name/no/noti/package.nix
+ delete mode 100644 pkgs/tools/misc/noti/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400874
-base-commit: 6fc2f2e48b9042e83c15495d17a3da997f4bf83a
+diff --git a/pkgs/by-name/no/noti/package.nix b/pkgs/by-name/no/noti/package.nix
+new file mode 100644
+index 000000000000..b3e14128b166
+--- /dev/null
++++ b/pkgs/by-name/no/noti/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++}:
++
++buildGoModule rec {
++  pname = "noti";
++  version = "3.8.0";
++
++  src = fetchFromGitHub {
++    owner = "variadico";
++    repo = "noti";
++    tag = version;
++    hash = "sha256-FwOS4ifMiODIzKVQufLhkDYOcmXz9dAfWw+hM3rXT/Y=";
++  };
++
++  vendorHash = null;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/variadico/noti/internal/command.Version=${version}"
++  ];
++
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
++
++  postInstall = ''
++    installManPage docs/man/dist/*
++  '';
++
++  meta = {
++    description = "Monitor a process and trigger a notification";
++    longDescription = ''
++      Monitor a process and trigger a notification.
++
++      Never sit and wait for some long-running process to finish. Noti can alert
++      you when it's done. You can receive messages on your computer or phone.
++    '';
++    homepage = "https://github.com/variadico/noti";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.stites ];
++    mainProgram = "noti";
++  };
++}
+diff --git a/pkgs/tools/misc/noti/default.nix b/pkgs/tools/misc/noti/default.nix
+deleted file mode 100644
+index 71fb707312c9..000000000000
+--- a/pkgs/tools/misc/noti/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  Cocoa,
+-  installShellFiles,
+-}:
+-
+-buildGoModule rec {
+-  pname = "noti";
+-  version = "3.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "variadico";
+-    repo = "noti";
+-    rev = version;
+-    hash = "sha256-8CHSbKOiWNYqKBU1kqQm5t02DJq0JfoIaPsU6Ylc46E=";
+-  };
+-
+-  vendorHash = null;
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Cocoa;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/variadico/noti/internal/command.Version=${version}"
+-  ];
+-
+-  preCheck = ''
+-    export PATH=$out/bin:$PATH
+-  '';
+-
+-  postInstall = ''
+-    installManPage docs/man/dist/*
+-  '';
+-
+-  meta = with lib; {
+-    description = "Monitor a process and trigger a notification";
+-    longDescription = ''
+-      Monitor a process and trigger a notification.
+-
+-      Never sit and wait for some long-running process to finish. Noti can alert
+-      you when it's done. You can receive messages on your computer or phone.
+-    '';
+-    homepage = "https://github.com/variadico/noti";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ stites ];
+-    mainProgram = "noti";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 544f5f0355d2..6562970779d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2618,10 +2618,6 @@ with pkgs;
+ 
+   nixpkgs-pytools = with python3.pkgs; toPythonApplication nixpkgs-pytools;
+ 
+-  noti = callPackage ../tools/misc/noti {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa;
+-  };
+-
+   nsz = with python3.pkgs; toPythonApplication nsz;
+ 
+   ocrmypdf = with python3.pkgs; toPythonApplication ocrmypdf;

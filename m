@@ -1,49 +1,74 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtwebengine: remove nondeterminism from build
-Date: Tue, 22 Apr 2025 10:44:13 +0000
-Message-ID: <400807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtwebengine: remove nondeterminism from build
+Date: Tue, 22 Apr 2025 10:44:14 +0000
+Message-ID: <400807.patch.14aa10941807@nixpkgs.nixlore.dev>
+In-Reply-To: <400807@nixpkgs.nixlore.dev>
+References: <400807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400807/commits/14aa10941807ba2fa438858a6b7b5a0dbcfebe4a
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch makes sure the intermediate resource `QtWebEngineCore_objects.rsp` is sorted, which appears to remove the unreproducibility.
-
-fixes the qt6 instance of #393832
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch makes sure the intermediate resource
+`QtWebEngineCore_objects.rsp` is sorted, which
+appears to remove the unreproducibility.
 ---
+ .../qt-6/modules/qtwebengine/default.nix      |  2 ++
+ .../qtwebengine/gn-object-sorted.patch        | 32 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtwebengine/gn-object-sorted.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400807
-base-commit: bbe64fcc52ad33c3e6b45a95aef8fcd5c6e500e7
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+index 64c8b1ae044d..76c6221cb664 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+@@ -113,6 +113,8 @@ qtModule {
+ 
+     # Fix build with Pipewire 1.4
+     ./pipewire-1.4.patch
++    # Reproducibility QTBUG-136068
++    ./gn-object-sorted.patch
+   ];
+ 
+   postPatch =
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/gn-object-sorted.patch b/pkgs/development/libraries/qt-6/modules/qtwebengine/gn-object-sorted.patch
+new file mode 100644
+index 000000000000..4e6b0672d83a
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/gn-object-sorted.patch
+@@ -0,0 +1,32 @@
++diff --git a/gn/src/gn/rsp_target_writer.cc b/gn/src/gn/rsp_target_writer.cc
++index 6c1c687e99d..097b84b317e 100644
++--- a/src/3rdparty/gn/src/gn/rsp_target_writer.cc
+++++ b/src/3rdparty/gn/src/gn/rsp_target_writer.cc
++@@ -117,8 +117,7 @@ void RspTargetWriter::Run() {
++       PathOutput path_output(settings->build_settings()->build_dir(),
++                              settings->build_settings()->root_path_utf8(),
++                              ESCAPE_NONE);
++-      std::vector<SourceFile> object_files;
++-      object_files.reserve(target_->sources().size());
+++      std::set<SourceFile> object_files;
++ 
++       for (const auto& source : target_->sources()) {
++         const char* tool_type = nullptr;
++@@ -128,7 +127,7 @@ void RspTargetWriter::Run() {
++             other_files.push_back(source);
++           continue;  // No output for this source.
++         }
++-        object_files.push_back(
+++        object_files.insert(
++             tool_outputs[0].AsSourceFile(settings->build_settings()));
++       }
++       if (target_->config_values().has_precompiled_headers()) {
++@@ -137,7 +136,7 @@ void RspTargetWriter::Run() {
++         if (tool_cxx && tool_cxx->precompiled_header_type() == CTool::PCH_MSVC) {
++           GetPCHOutputFiles(target_, CTool::kCToolCxx, &tool_outputs);
++           if (!tool_outputs.empty())
++-            object_files.push_back(
+++            object_files.insert(
++                 tool_outputs[0].AsSourceFile(settings->build_settings()));
++         }
++       }

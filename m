@@ -1,161 +1,45 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atomicparsley: Migrate to by-name
-Date: Tue, 22 Apr 2025 18:44:36 +0000
-Message-ID: <400903.patch.17adefb63f5d@nixpkgs.nixlore.dev>
-In-Reply-To: <400903@nixpkgs.nixlore.dev>
-References: <400903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] some-sass-language-server: init at 2.1.2
+Date: Tue, 22 Apr 2025 18:45:03 +0000
+Message-ID: <400904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400903/commits/17adefb63f5d987fd2c0dd74c9e43bf60be25290
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400904
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to new darwin SDK pattern
----
- pkgs/by-name/at/atomicparsley/package.nix  | 55 +++++++++++++++++++++
- pkgs/tools/video/atomicparsley/default.nix | 56 ----------------------
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 55 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/by-name/at/atomicparsley/package.nix
- delete mode 100644 pkgs/tools/video/atomicparsley/default.nix
+## Things done
 
-diff --git a/pkgs/by-name/at/atomicparsley/package.nix b/pkgs/by-name/at/atomicparsley/package.nix
-new file mode 100644
-index 000000000000..823693975ac0
---- /dev/null
-+++ b/pkgs/by-name/at/atomicparsley/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "atomicparsley";
-+  version = "20240608.083822.1ed9031";
-+
-+  src = fetchFromGitHub {
-+    owner = "wez";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-VhrOMpGNMkNNYjcfCqlHI8gdApWr1ThtcxDwQ6gyV/g=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ zlib ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D AtomicParsley $out/bin/AtomicParsley
-+    runHook postInstall
-+  '';
-+
-+  doCheck = true;
-+
-+  postPatch = ''
-+    patchShebangs tests/test.sh
-+  '';
-+
-+  # copying files so that we dont need to patch the test.sh
-+  checkPhase = ''
-+    (
-+    cp AtomicParsley ../tests
-+    cd ../tests
-+    mkdir tests
-+    mv *.mp4 tests
-+    ./test.sh
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "CLI program for reading, parsing and setting metadata into MPEG-4 files";
-+    homepage = "https://github.com/wez/atomicparsley";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ pjones ];
-+    mainProgram = "AtomicParsley";
-+  };
-+}
-diff --git a/pkgs/tools/video/atomicparsley/default.nix b/pkgs/tools/video/atomicparsley/default.nix
-deleted file mode 100644
-index 3b5ccde7979e..000000000000
---- a/pkgs/tools/video/atomicparsley/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  zlib,
--  Cocoa,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "atomicparsley";
--  version = "20240608.083822.1ed9031";
--
--  src = fetchFromGitHub {
--    owner = "wez";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-VhrOMpGNMkNNYjcfCqlHI8gdApWr1ThtcxDwQ6gyV/g=";
--  };
--
--  nativeBuildInputs = [ cmake ];
--
--  buildInputs = [ zlib ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Cocoa ];
--
--  installPhase = ''
--    runHook preInstall
--    install -D AtomicParsley $out/bin/AtomicParsley
--    runHook postInstall
--  '';
--
--  doCheck = true;
--
--  postPatch = ''
--    patchShebangs tests/test.sh
--  '';
--
--  # copying files so that we dont need to patch the test.sh
--  checkPhase = ''
--    (
--    cp AtomicParsley ../tests
--    cd ../tests
--    mkdir tests
--    mv *.mp4 tests
--    ./test.sh
--    )
--  '';
--
--  meta = with lib; {
--    description = "CLI program for reading, parsing and setting metadata into MPEG-4 files";
--    homepage = "https://github.com/wez/atomicparsley";
--    license = licenses.gpl2Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ pjones ];
--    mainProgram = "AtomicParsley";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e64a670a0ebd..70d7e16fa735 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1713,10 +1713,6 @@ with pkgs;
- 
-   asymptote = libsForQt5.callPackage ../tools/graphics/asymptote { };
- 
--  atomicparsley = callPackage ../tools/video/atomicparsley {
--    inherit (darwin.apple_sdk.frameworks) Cocoa;
--  };
--
-   authelia = callPackage ../servers/authelia {
-     buildGoModule = buildGo124Module;
-     pnpm = pnpm_10;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400904
+base-commit: 8fcb7a49e589492ce6c6a05bf690cbff4339ffe3

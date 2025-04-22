@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] yarr: 2.4 -> 2.5, nixos/yarr: init
-Date: Tue, 22 Apr 2025 16:48:13 +0000
-Message-ID: <393922.rc2054487297@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 20:09:09 +0000
+Message-ID: <393922.rc2054781767@nixpkgs.nixlore.dev>
 In-Reply-To: <393922.rc2054374445@nixpkgs.nixlore.dev>
 References: <393922@nixpkgs.nixlore.dev> <393922.rc2054374445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393922#discussion_r2054487297
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393922#discussion_r2054781767
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    databasePath = mkOption {
 
-I thing it's better to drop it
+Done.

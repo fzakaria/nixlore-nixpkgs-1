@@ -1,15 +1,17 @@
 From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
-Date: Tue, 22 Apr 2025 02:38:40 +0000
-Message-ID: <374771.c2819910356@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 03:28:50 +0000
+Message-ID: <374771.c2819970542@nixpkgs.nixlore.dev>
 In-Reply-To: <374771@nixpkgs.nixlore.dev>
 References: <374771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2819910356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2819970542
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an attempt at an update. Please test it out and let me know if anything breaks (looks fine to me, but I don't use either AMD or NVIDIA). I dropped the `hwdata` commit cause it caused too many rebuilds making it impossible for me to test anything. Also please excuse the commits and bot spam, I tried my best to avoid all of that.
+> But as an Nvidia user, there are at least two other components that can't be read/loaded: the PCI ID database and the Nvidia Management Library:
+
+@MerkuR-92  The PCI ID database path is hardcoded so I patched it to use the one from `/nix/store`. Did you even try the 0.7.2 version from this PR? I believe most of the errors from the log you posted were addressed (unless it's nvidia specific). In any case, please test the recent commit I pushed.

@@ -1,27 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] redis: 7.2.7 -> 7.4.2
-Date: Tue, 22 Apr 2025 13:37:36 +0000
-Message-ID: <399462.c2821363894@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 13:57:53 +0000
+Message-ID: <399462.c2821425535@nixpkgs.nixlore.dev>
 In-Reply-To: <399462@nixpkgs.nixlore.dev>
 References: <399462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399462#issuecomment-2821363894
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399462#issuecomment-2821425535
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the idea would be to drop redis and do `redis = valkey;` basically.
-Btw, is valkey (still) a drop-in replacement? I.e. can I continue to use data dumped to disk?
+> Keep in mind that SSPL is a non-free license, so there's no way around having to build Redis by yourself
 
-Anyways, prior art: https://lists.archlinux.org/archives/list/arch-announce@lists.archlinux.org/thread/3XYVFXCBFJPEMLAOAGPRUPLJX7UQ3QB4/
-regarding sspl: https://ssplisbad.com/
+That's fine
 
-Keep in mind that SSPL is a non-free license, so there's no way around having to build Redis by yourself (instead of Hydra) from 7.4.
+> valkey is backed by the Linux foundation. What makes you think it's less maintained?
 
-> Switching to a less maintained fork
+We'll have to see how maintained it stays. Look at freenginx, openbao, yuzu and such projects. They never get the momentum to be a viable fork and be developed as the original project.
 
-Also, valkey is backed by the Linux foundation. What makes you think it's less maintained?
+> regarding sspl: https://ssplisbad.com/
 
-Anyways, CCing @berdario @globin
+hmmm, maybe sfl would have been a better choice, but who can talk to the redis developers to reconsider their licensing...

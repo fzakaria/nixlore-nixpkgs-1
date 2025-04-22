@@ -1,39 +1,46 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] goocanvas3: remove with lib
-Date: Tue, 22 Apr 2025 07:28:29 +0000
-Message-ID: <400758.patch.ab9ea0a179da@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] gpredict: switch to finalAttrs
+Date: Tue, 22 Apr 2025 07:28:30 +0000
+Message-ID: <400758.patch.93822b8df3b1@nixpkgs.nixlore.dev>
 In-Reply-To: <400758@nixpkgs.nixlore.dev>
 References: <400758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400758/commits/ab9ea0a179da71cfe126e9e44df7b8e9a5469165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400758/commits/93822b8df3b1020931600afecab9a3efa6090e8a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8dfd0e7c30da9aa2984d4749f1c15d817e55a7f2)
+(cherry picked from commit c7b946693a1e15d54f98bc75912b1623be671171)
 ---
- pkgs/development/libraries/goocanvas/3.x.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/astronomy/gpredict/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/goocanvas/3.x.nix b/pkgs/development/libraries/goocanvas/3.x.nix
-index 0a2a615637ea..0e316b874cb8 100644
---- a/pkgs/development/libraries/goocanvas/3.x.nix
-+++ b/pkgs/development/libraries/goocanvas/3.x.nix
-@@ -65,11 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
-     };
+diff --git a/pkgs/applications/science/astronomy/gpredict/default.nix b/pkgs/applications/science/astronomy/gpredict/default.nix
+index 7f0e0836d9ca..11ef07572aed 100644
+--- a/pkgs/applications/science/astronomy/gpredict/default.nix
++++ b/pkgs/applications/science/astronomy/gpredict/default.nix
+@@ -15,14 +15,14 @@
+   wrapGAppsHook3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gpredict";
+   version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "csete";
+     repo = "gpredict";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-+hgjImfT3nWMBYwde7+KC/hzd84pwQbpoJvaJSNG4E8=";
    };
  
--  meta = with lib; {
-+  meta = {
-     description = "Canvas widget for GTK based on the the Cairo 2D library";
-     homepage = "https://gitlab.gnome.org/Archive/goocanvas";
--    license = licenses.lgpl2; # https://gitlab.gnome.org/GNOME/goocanvas/-/issues/12
--    maintainers = with maintainers; [ bobby285271 ];
--    platforms = platforms.unix;
-+    license = lib.licenses.lgpl2; # https://gitlab.gnome.org/GNOME/goocanvas/-/issues/12
-+    maintainers = with lib.maintainers; [ bobby285271 ];
-+    platforms = lib.platforms.unix;
+@@ -77,4 +77,4 @@ stdenv.mkDerivation rec {
+       cmcdragonkai
+     ];
    };
- })
+-}
++})

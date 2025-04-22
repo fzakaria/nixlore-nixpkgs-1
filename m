@@ -1,61 +1,91 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/synapse: implement more advanced integration test
-Date: Tue, 22 Apr 2025 13:10:29 +0000
-Message-ID: <400845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rust-federation-tester: init at 0.5.2
+Date: Tue, 22 Apr 2025 13:10:30 +0000
+Message-ID: <400845.patch.fa813ababda0@nixpkgs.nixlore.dev>
+In-Reply-To: <400845@nixpkgs.nixlore.dev>
+References: <400845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400845/commits/fa813ababda04dbec78350475c4c14eec2e006c6
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an attempt to make better assertions on federation and basic
-functionality: so far we had a test that was essentially a
-regression-test for email-based authentication.
-
-This change adds the following things:
-
-* uses matrix-federation-tester to verify that federation is set up
-  properly.
-
-* uses matrix-commander (a CLI client) to test basic operations
-  (sending/receiving messages, invites).
-
-* merge basic synapse test & worker test: one of the federating servers
-  uses postgresql and a single federation worker, the other one no
-  workers and sqlite.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ru/rust-federation-tester/package.nix     | 66 +++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rust-federation-tester/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400845
-base-commit: 9ccbbb9c9a9aaaaf0871f4f28791e8aeac211b2c
+diff --git a/pkgs/by-name/ru/rust-federation-tester/package.nix b/pkgs/by-name/ru/rust-federation-tester/package.nix
+new file mode 100644
+index 000000000000..d56faf639fd9
+--- /dev/null
++++ b/pkgs/by-name/ru/rust-federation-tester/package.nix
+@@ -0,0 +1,66 @@
++{
++  rustPlatform,
++  fetchFromGitHub,
++  lib,
++  nixosTests,
++  cacert,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rust-federation-tester";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "MTRNord";
++    repo = "rust-federation-tester";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-KHRG+5AeK7h7k7LoTtcIjGmPYlVcV2ZwpJN8iDsBfHg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  cargoHash = "sha256-nTcE8eqQO0CFdeH0jjT6m1fd4qhG7e/CDpdZHkBq9f8=";
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++  cargoBuildFlags = [
++    "-p"
++    "rust-federation-tester"
++    "-p"
++    "migration"
++  ];
++
++  nativeCheckInputs = [ cacert ];
++
++  checkFlags = map (test: "--skip=${test}") [
++    # Tests depending on network access
++    "test_generate_json_report_ipv4_only_server"
++    "test_generate_json_report_known_bad_servers"
++    "test_generate_json_report_known_good_servers"
++    "test_generate_json_report_valid_domain"
++    "test_generate_json_report_with_port"
++    "test_lookup_server_well_known_valid"
++    "test_matrix_fed_srv_resolution_4msc4040"
++    "test_matrix_srv_resolution_4s"
++    "test_step2_explicit_port"
++    "test_step3b_wellknown_explicit_port"
++    "test_step3c_wellknown_matrix_fed_srv"
++    "test_step3c_wellknown_matrix_srv"
++    "test_step3d_wellknown_default_port"
++    "test_step6_wellknown_fails_default_port"
++    "test_generate_report"
++    "test_concurrent_requests"
++  ];
++
++  passthru.tests = {
++    inherit (nixosTests) matrix-synapse;
++  };
++
++  meta = {
++    description = "Matrix-Federation-Tester in Rust";
++    homepage = "https://connectivity-tester.mtrnord.blog/";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ ma27 ];
++    platforms = lib.platforms.linux;
++    mainProgram = "rust-federation-tester";
++  };
++})

@@ -1,20 +1,26 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sip: Fixed non-deterministic timestamps in wheel files
-Date: Tue, 22 Apr 2025 09:15:43 +0000
-Message-ID: <397335.c2820692992@nixpkgs.nixlore.dev>
-In-Reply-To: <397335@nixpkgs.nixlore.dev>
-References: <397335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.linien-common: fix build
+Date: Tue, 22 Apr 2025 09:44:51 +0000
+Message-ID: <397157.rc2053759631@nixpkgs.nixlore.dev>
+In-Reply-To: <397157.rc2051780287@nixpkgs.nixlore.dev>
+References: <397157@nixpkgs.nixlore.dev> <397157.rc2051780287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397335#issuecomment-2820692992
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397157#discussion_r2053759631
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems reasonable!
-> 
-Thank you ❤️ 
-> Could you propose this upstream to https://github.com/Python-SIP/sip/blob/main/sipbuild/builder.py as well?
+> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
+> @@ -35,9 +35,9 @@ buildPythonPackage rec {
+>  
+>    dependencies = [
+>      importlib-metadata
+> -    numpy
+> +    numpy_1
+>      rpyc
+> -    scipy
+> +    (scipy.override { runtimeNumpy = numpy_1; })
 
-Okay I'll do that now
+I figured it might be better to always build against the latest numpy, but perhaps this is simpler/preferable?

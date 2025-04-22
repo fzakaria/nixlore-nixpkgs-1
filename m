@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: S3: Rename autocreate (a no-op) to verify_bucket_exists
-Date: Tue, 22 Apr 2025 14:03:51 +0000
-Message-ID: <399629.merged.1745330631@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 14:04:25 +0000
+Message-ID: <399629.c2821450366@nixpkgs.nixlore.dev>
 In-Reply-To: <399629@nixpkgs.nixlore.dev>
 References: <399629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399629
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399629#issuecomment-2821450366
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cb444f4fc9b0061e6228cb651fbf206e3fd0d52.
+Successfully created backport PR for `release-24.11`:
+- #400857

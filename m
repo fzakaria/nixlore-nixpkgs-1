@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-secret-manager: 2.23.2 -> 2.23.3
-Date: Tue, 22 Apr 2025 05:44:33 +0000
-Message-ID: <400742.patch.0bfa66470b1f@nixpkgs.nixlore.dev>
-In-Reply-To: <400742@nixpkgs.nixlore.dev>
-References: <400742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: unbreak by relaxing jeepney
+Date: Tue, 22 Apr 2025 05:46:15 +0000
+Message-ID: <400699.r2782823623@nixpkgs.nixlore.dev>
+In-Reply-To: <400699@nixpkgs.nixlore.dev>
+References: <400699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400742/commits/0bfa66470b1f2b3e17feeb326da5f0d25905d058
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400699#pullrequestreview-2782823623
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-secret-manager/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-index 7fe77846fb34..0e22cb8961cf 100644
---- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-secret-manager";
--  version = "2.23.2";
-+  version = "2.23.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_secret_manager";
-     inherit version;
--    hash = "sha256-h2M3mSqredhkfbFYk3G8tztJhmK1hhlZmfjJRVpZfyk=";
-+    hash = "sha256-WYxMCp0Q1J1QDrSuoyVd/yUKovksAo9cl+OzZ/doyAg=";
-   };
- 
-   build-system = [ setuptools ];
+Alternatively, we can go to an unstable version of normcap, since jeepney has been updated upstream https://github.com/dynobo/normcap/pull/704

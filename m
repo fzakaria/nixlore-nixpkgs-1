@@ -1,60 +1,71 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.livekit-protocol: init at 1.0.2
-Date: Tue, 22 Apr 2025 11:25:16 +0000
-Message-ID: <400817.patch.5ea7c0bd7cd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.livekit-api: init at 1.0.2
+Date: Tue, 22 Apr 2025 11:25:17 +0000
+Message-ID: <400817.patch.018fd6276f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <400817@nixpkgs.nixlore.dev>
 References: <400817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400817/commits/5ea7c0bd7cd3944a0a075fa3b70c6a0077b78812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400817/commits/018fd6276f6e95bd789844ee31aba9ceef9fbfbc
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../livekit-protocol/default.nix              | 42 +++++++++++++++++++
+ .../python-modules/livekit-api/default.nix    | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/livekit-protocol/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/livekit-api/default.nix
 
-diff --git a/pkgs/development/python-modules/livekit-protocol/default.nix b/pkgs/development/python-modules/livekit-protocol/default.nix
+diff --git a/pkgs/development/python-modules/livekit-api/default.nix b/pkgs/development/python-modules/livekit-api/default.nix
 new file mode 100644
-index 000000000000..14aa92d3e9d0
+index 000000000000..6a95357173bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/livekit-protocol/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/livekit-api/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  pyjwt,
++  aiohttp,
 +  protobuf,
++  livekit-protocol,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "livekit-protocol";
++  pname = "livekit-api";
 +  version = "1.0.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "livekit";
 +    repo = "python-sdks";
-+    tag = "protocol-v${version}";
-+    hash = "sha256-1La7XYTo9onQFNx84CwabPM6N6LXIn/7swH50hFQvB8=";
++    tag = "api-v${version}";
++    hash = "sha256-QFUCMqRshEid08IbNjyvJvJSVhYfVJRjvXjSTlNlzlU=";
 +  };
 +
-+  pypaBuildFlags = [ "livekit-protocol" ];
++  pypaBuildFlags = [ "livekit-api" ];
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
++    pyjwt
++    aiohttp
 +    protobuf
++    livekit-protocol
 +  ];
 +
 +  pythonRemoveDeps = [ "types-protobuf" ];
 +
-+  doCheck = false; # no tests
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [ "livekit-api/tests" ];
 +
 +  pythonImportsCheck = [ "livekit" ];
 +
@@ -67,15 +78,15 @@ index 000000000000..14aa92d3e9d0
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebcfeff06115..c9b49dbad48a 100644
+index c9b49dbad48a..22e747e3494b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -8007,6 +8007,8 @@ self: super: with self; {
  
    littleutils = callPackage ../development/python-modules/littleutils { };
  
-+  livekit-protocol = callPackage ../development/python-modules/livekit-protocol { };
++  livekit-api = callPackage ../development/python-modules/livekit-api { };
 +
-   livelossplot = callPackage ../development/python-modules/livelossplot { };
+   livekit-protocol = callPackage ../development/python-modules/livekit-protocol { };
  
-   livereload = callPackage ../development/python-modules/livereload { };
+   livelossplot = callPackage ../development/python-modules/livelossplot { };

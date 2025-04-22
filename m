@@ -1,65 +1,43 @@
-From: "dramforever" <dramforever@live.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] kdePackages.krohnkite: Use nix-update-script
-Date: Tue, 22 Apr 2025 01:04:39 +0000
-Message-ID: <400707.patch.3cd35a8bd6be@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] twitch-hls-client: 1.3.14 -> 1.4.0
+Date: Tue, 22 Apr 2025 01:04:40 +0000
+Message-ID: <400707.patch.4360b1663002@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/3cd35a8bd6be898abc2ce35ff897a5fe22e77559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/4360b1663002f5932e9be7ebed93ebba11416d05
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/third-party/krohnkite/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/tw/twitch-hls-client/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
-index 2107958a53bb..5777b5360af6 100644
---- a/pkgs/kde/third-party/krohnkite/default.nix
-+++ b/pkgs/kde/third-party/krohnkite/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  nix-update-script,
-   buildNpmPackage,
-   fetchFromGitHub,
-   nodejs_22,
-@@ -7,14 +8,14 @@
-   kpackage,
-   zip,
- }:
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "krohnkite";
-   version = "0.9.8.5";
+diff --git a/pkgs/by-name/tw/twitch-hls-client/package.nix b/pkgs/by-name/tw/twitch-hls-client/package.nix
+index a0a2150e5189..7e2a7e5ffaee 100644
+--- a/pkgs/by-name/tw/twitch-hls-client/package.nix
++++ b/pkgs/by-name/tw/twitch-hls-client/package.nix
+@@ -8,17 +8,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "twitch-hls-client";
+-  version = "1.3.14";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "anametologin";
-     repo = "krohnkite";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-DcNU0nx6KHztfMPFs5PZtZIeu4hDxNYIJa5E1fwMa0Q=";
+     owner = "2bc4";
+     repo = "twitch-hls-client";
+     rev = version;
+-    hash = "sha256-g7pnTu6NHvtge7vUyG1Cms6hv4ozPgawMUKYGU7VRak=";
++    hash = "sha256-bMND6TFM2lpnUFE6BfrNF88JRImYJy/cGhbSjIWi974=";
    };
  
-@@ -46,9 +47,12 @@ buildNpmPackage rec {
-     runHook postInstall
-   '';
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Suq+j4/lmkEMg6VlLT8UcPcVjDyBLyjUaqPXdqDo3dU=";
++  cargoHash = "sha256-TvgRj6OyDcL0/I0o14CD8t2+VYu37kFXMwrS093uA1o=";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Dynamic Tiling Extension for KWin 6";
-     homepage = "https://github.com/anametologin/krohnkite";
-+    changelog = "https://github.com/anametologin/krohnkite/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       ben9986
-@@ -56,4 +60,4 @@ buildNpmPackage rec {
-     ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.apple_sdk.frameworks.Security

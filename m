@@ -1,38 +1,27 @@
-From: "wuyoli" <wuyoli@tilde.team>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redeclipse: add missing libGL dependency
-Date: Tue, 22 Apr 2025 18:54:15 +0000
-Message-ID: <400907.patch.ebf939da4f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <400907@nixpkgs.nixlore.dev>
-References: <400907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor mas package + update from 1.9.0 release -> 2.1.0 release
+Date: Tue, 22 Apr 2025 18:54:40 +0000
+Message-ID: <400745.rc2054688206@nixpkgs.nixlore.dev>
+In-Reply-To: <400745.patch.30dafa3ae47b@nixpkgs.nixlore.dev>
+References: <400745@nixpkgs.nixlore.dev> <400745.patch.30dafa3ae47b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400907/commits/ebf939da4f6b388a17f1bfd292cee2d3e9f22490
-X-GitHub-Login: wuyoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400745#discussion_r2054688206
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redeclipse/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/ma/mas/mas-from-src.nix b/pkgs/by-name/ma/mas/mas-from-src.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-certificates.crt"
+> +    swift build --configuration release --disable-sandbox --manifest-cache none
+> +
+> +    runHook postBuild
+> +  '';
 
-diff --git a/pkgs/by-name/re/redeclipse/package.nix b/pkgs/by-name/re/redeclipse/package.nix
-index 1bb741380b45..797c5a659ee7 100644
---- a/pkgs/by-name/re/redeclipse/package.nix
-+++ b/pkgs/by-name/re/redeclipse/package.nix
-@@ -7,6 +7,7 @@
-   pkg-config,
-   freetype,
-   zlib,
-+  libGL,
-   libX11,
-   SDL2,
-   SDL2_image,
-@@ -23,6 +24,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [
-+    libGL
-     libX11
-     freetype
-     zlib
+Nix builds must not access the internet like this; it breaks reproducibility. You’ll have to package this in the manner of other SwiftPM packages in Nixpkgs. I would suggest probably waiting for the Swift upgrade, which @reckenrode is currently working on, since it seems like we’ll need to bump to 2.2.0, which would break the source build here.

@@ -1,19 +1,17 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openwebrxplus: init at 1.2.82
-Date: Tue, 22 Apr 2025 12:09:07 +0000
-Message-ID: <400813.c2821125347@nixpkgs.nixlore.dev>
-In-Reply-To: <400813@nixpkgs.nixlore.dev>
-References: <400813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] .
+Date: Tue, 22 Apr 2025 12:09:59 +0000
+Message-ID: <400766.c2821127478@nixpkgs.nixlore.dev>
+In-Reply-To: <400766@nixpkgs.nixlore.dev>
+References: <400766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400813#issuecomment-2821125347
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400766#issuecomment-2821127478
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Development of openwebrx has moved from https://github.com/jketterl/openwebrx
-to https://github.com/luarvique/openwebrx.
-`openwebrxplus`  is just the brand name for the newer versions of  `openwebrx`.
+Could we reopen these PR?
 
-@astro What do you think about this ? Would you prefer a PR that updates the existing `openwebrx` to the new fork ?
+I can help if you are not familiar with `git rebase`.

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.phalcon: 5.9.2 -> 5.9.3
-Date: Tue, 22 Apr 2025 21:12:14 +0000
-Message-ID: <400942.patch.b544345095d5@nixpkgs.nixlore.dev>
-In-Reply-To: <400942@nixpkgs.nixlore.dev>
-References: <400942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Clarify commit separation convention
+Date: Tue, 22 Apr 2025 21:12:29 +0000
+Message-ID: <400934.rc2054885418@nixpkgs.nixlore.dev>
+In-Reply-To: <400934.patch.90a5b883645b@nixpkgs.nixlore.dev>
+References: <400934@nixpkgs.nixlore.dev> <400934.patch.90a5b883645b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400942/commits/b544345095d55ec9f0423709a2ce9aab6e765c41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2054885418
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phalcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -491,19 +491,27 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
+> [...]
+>  [commit-conventions]: #commit-conventions
+>  
+> -- Create a commit for each logical unit.
+> +- A commit should _only_ be split into more commits if it's not independent and understandable by itself.
+>  
+> -- Check for unnecessary whitespace with `git diff --check` before committing.
+> +  For example:
+> +  - For example, when adding yourself as maintainer in the same pull request,
 
-diff --git a/pkgs/development/php-packages/phalcon/default.nix b/pkgs/development/php-packages/phalcon/default.nix
-index d36cf582fbe6..7f67e6ef9a85 100644
---- a/pkgs/development/php-packages/phalcon/default.nix
-+++ b/pkgs/development/php-packages/phalcon/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPecl rec {
-   pname = "phalcon";
--  version = "5.9.2";
-+  version = "5.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "phalcon";
-     repo = "cphalcon";
-     rev = "v${version}";
--    hash = "sha256-SuY65GZ4eys2N5jX3/cmRMF4g+tGTeeQecoZvFkOnr4=";
-+    hash = "sha256-1+8+kIaKvgQCE+qvZOkYOW/RdDv4ln0njC5VzL9jvnQ=";
-   };
- 
-   internalDeps = [
+Duplicated "For example":
+
+```suggestion
+  - When adding yourself as maintainer in the same pull request,
+```

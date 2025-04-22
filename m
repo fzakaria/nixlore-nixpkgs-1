@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Joaqim" <Joaqim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deconz: 2.28.1 -> 2.29.5
+Subject: Re: [PATCH 0/1] commitizen: 4.5.0 -> 4.6.0
 Date: Tue, 22 Apr 2025 18:07:46 +0000
-Message-ID: <400836.merged.1745345266@nixpkgs.nixlore.dev>
-In-Reply-To: <400836@nixpkgs.nixlore.dev>
-References: <400836@nixpkgs.nixlore.dev>
+Message-ID: <400891.c2822096030@nixpkgs.nixlore.dev>
+In-Reply-To: <400891@nixpkgs.nixlore.dev>
+References: <400891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400836
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400891#issuecomment-2822096030
+X-GitHub-Login: Joaqim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b2a4299660a09ebac2ea66fc1f29a9c2e759822.
+Relevant issue: #400410

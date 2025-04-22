@@ -1,34 +1,19 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: do not set the executable bit on desktop file
-Date: Tue, 22 Apr 2025 10:15:29 +0000
-Message-ID: <400794.patch.708912eeba13@nixpkgs.nixlore.dev>
-In-Reply-To: <400794@nixpkgs.nixlore.dev>
-References: <400794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.banks: 2.1.1 -> 2.1.2
+Date: Tue, 22 Apr 2025 10:15:41 +0000
+Message-ID: <400647.r2783603250@nixpkgs.nixlore.dev>
+In-Reply-To: <400647@nixpkgs.nixlore.dev>
+References: <400647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400794/commits/708912eeba135894ff541be1720e4f6ead4d086f
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400647#pullrequestreview-2783603250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevent Gnome to find the app correctly.
+Approved.
 
-(cherry-picked from 9de6d919a1f1f63ccccd5ebc630f11355febe82c)
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Change looks good to me.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 9f75f58e731c..9cba72960e06 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -425,7 +425,7 @@ let
-             done
-         fi
- 
--        install -D -t $out/share/applications $desktopItem/share/applications/*
-+        install -m 644 -D -t $out/share/applications $desktopItem/share/applications/*
- 
-         mkdir -p $out/lib/mozilla/native-messaging-hosts
-         for ext in ${toString allNativeMessagingHosts}; do
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

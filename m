@@ -1,19 +1,20 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-discord: 0.7.2 -> 0.7.3
-Date: Tue, 22 Apr 2025 04:45:14 +0000
-Message-ID: <400085.r2782744374@nixpkgs.nixlore.dev>
-In-Reply-To: <400085@nixpkgs.nixlore.dev>
-References: <400085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdl3-image: add option to disable stb and modernize
+Date: Tue, 22 Apr 2025 16:29:55 +0000
+Message-ID: <400078.c2821868103@nixpkgs.nixlore.dev>
+In-Reply-To: <400078@nixpkgs.nixlore.dev>
+References: <400078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400085#pullrequestreview-2782744374
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400078#issuecomment-2821868103
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've been playing around with nixpkgs-review-gha macOS runner (aarch64-darwin) and I've noticed the following
 
-Running on my server and works fine.
+- I can't rebuild the `sdl3-image` package from `master`, I get the same error as @pbsds
+- Rebuilding `libavif` succeeds but shows error that output differs from the one in hydra cache
 
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+Based on these I suspect that there is some impurity in `libavif` package that allows the hydra build of `sdl3-image` to pass but fails in the github runners. The reported darwin failures are most likely not caused by this PR.

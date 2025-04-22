@@ -1,42 +1,30 @@
 From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] proton-vpn-local-agent: 1.4.4 -> 1.4.5
-Date: Tue, 22 Apr 2025 21:50:52 +0000
-Message-ID: <400949.patch.37702145d231@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.proton-vpn-network-manager: remove broken tag
+Date: Tue, 22 Apr 2025 21:50:53 +0000
+Message-ID: <400949.patch.30dd3cef6aea@nixpkgs.nixlore.dev>
 In-Reply-To: <400949@nixpkgs.nixlore.dev>
 References: <400949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400949/commits/37702145d23109bc0d59cecb326640fa4342892c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400949/commits/30dd3cef6aea023ea98b65ee72a0ce9d70ab524d
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package to the latest version.
 ---
- pkgs/by-name/pr/proton-vpn-local-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/proton-vpn-network-manager/default.nix        | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/proton-vpn-local-agent/package.nix b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-index c9a25a988dcd..98b8ce3c2a97 100644
---- a/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-+++ b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-@@ -8,15 +8,15 @@
+diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+index da9b102da053..937c54b5c103 100644
+--- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+@@ -77,7 +77,6 @@ buildPythonPackage rec {
+   '';
  
- rustPlatform.buildRustPackage rec {
-   pname = "proton-vpn-local-agent";
--  version = "1.4.4";
-+  version = "1.4.5";
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-i/qJwN8693MRaWTcvGGcWMCqclyOOIb/wlqiUilOhzQ=";
-+  cargoHash = "sha256-RrMhkOZyG0JBEk+ikRpQtsNVR6Jt94u71+srQ6qMq5U=";
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "python-proton-vpn-local-agent";
-     rev = version;
--    hash = "sha256-9dyyLZZEOB2080KxN0ffdkRhyvEY8xKE/7b2mA7JL+o=";
-+    hash = "sha256-njulvM8CNURy5Gy8thOT08y4cq9T68Ktl6wlfvg5I4w=";
-   };
- 
-   sourceRoot = "${src.name}/python-proton-vpn-local-agent";
+   meta = {
+-    broken = true; # ModuleNotFoundError: No module named 'proton.vpn.local_agent'
+     description = "Provides the necessary functionality for other ProtonVPN components to interact with NetworkManager";
+     homepage = "https://github.com/ProtonVPN/python-proton-vpn-network-manager";
+     license = lib.licenses.gpl3Only;

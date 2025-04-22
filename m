@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] linien-gui: fix build
-Date: Tue, 22 Apr 2025 14:54:49 +0000
-Message-ID: <400799.rc2054300217@nixpkgs.nixlore.dev>
-In-Reply-To: <400799.rc2054170576@nixpkgs.nixlore.dev>
-References: <400799@nixpkgs.nixlore.dev> <400799.rc2054170576@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 14:55:44 +0000
+Message-ID: <400799.rc2054302056@nixpkgs.nixlore.dev>
+In-Reply-To: <400799.rc2054180989@nixpkgs.nixlore.dev>
+References: <400799@nixpkgs.nixlore.dev> <400799.rc2054180989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2054300217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2054302056
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/linien-gui/package.nix b/pkgs/by-name/li/linien-gui/package.nix
 > @@ -4,16 +4,44 @@
 > [...]
->  
-> -python3.pkgs.buildPythonApplication rec {
-> +let
-> +  loosenNumpy =
-> +    p: pattern:
-> +    p.overridePythonAttrs (old: {
-> +      postPatch =
-> +        (old.postPatch or "")
+> +      # NOTE: Both of these packages in principal support building against
+> +      # Numpy 2 and using with Numpy 1, but unfortunately we still have to
+> +      # rebuild them using Numpy 1 because we don't have yet good separation of
+> +      # runtime v.s build time depdencies in our Python ecosystem. See:
+> +      #
+> +      # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
+> +      pandas = loosenNumpy super.pandas "numpy>=2.0";
+> +      scipy = loosenNumpy super.scipy "numpy>=2.0.0,<2.5";
 
-Are you sure that:
+> Doesn't it make sense to do this in the pandas and scipy packages? That way everybody can override numpy more easily.
 
-```nix
-old.postPatch or "" + ''
-  # more here
-''
-```
-
-Won't be evaluated like:
-
-```nix
-old.postPatch or ("" + ''
-  # more here
-'')
-```
-
-?
+Hmm well, that would cause a lot of rebuilds, but we can do that and target `staging`.

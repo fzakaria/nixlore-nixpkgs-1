@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmage: 1.4.51-dev_2024-01-30_19-35 -> 1.4.57-dev_2025-04-19_14-28
-Date: Tue, 22 Apr 2025 06:26:51 +0000
-Message-ID: <400590.merged.1745303211@nixpkgs.nixlore.dev>
-In-Reply-To: <400590@nixpkgs.nixlore.dev>
-References: <400590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
+Date: Tue, 22 Apr 2025 06:29:52 +0000
+Message-ID: <400649.c2820202817@nixpkgs.nixlore.dev>
+In-Reply-To: <400649@nixpkgs.nixlore.dev>
+References: <400649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400590
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649#issuecomment-2820202817
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b062881349837ea71e27b4a9cf70390fd42bfd2.
+I do still feel that this PR is ok though. Not being able to pass a string with a space at all needs to be solved, and adding a workaround flag like --add-flag seems to be the easiest and most uncontroversial way to do so, and makeShellWrapper has no need for such a flag due to it having an --add-flags that actually works as expected.

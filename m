@@ -1,37 +1,15 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unifi: 9.0.114 -> 9.1.119
-Date: Tue, 22 Apr 2025 21:51:15 +0000
-Message-ID: <400950.patch.50dae1449f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <400950@nixpkgs.nixlore.dev>
-References: <400950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.203.1 -> 0.203.2
+Date: Tue, 22 Apr 2025 21:53:16 +0000
+Message-ID: <400944.merged.1745358796@nixpkgs.nixlore.dev>
+In-Reply-To: <400944@nixpkgs.nixlore.dev>
+References: <400944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400950/commits/50dae1449f8d047403061425c75f78231507b1e7
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400944
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unifi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-index 26e8be2b802e..072d537e080d 100644
---- a/pkgs/by-name/un/unifi/package.nix
-+++ b/pkgs/by-name/un/unifi/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "unifi-controller";
--  version = "9.0.114";
-+  version = "9.1.119";
- 
-   # see https://community.ui.com/releases / https://www.ui.com/download/unifi
-   src = fetchurl {
-     url = "https://dl.ui.com/unifi/${finalAttrs.version}/unifi_sysvinit_all.deb";
--    hash = "sha256-3xumIIzr+tx60kPhPfSs2Kz2iJ39Kt5934Vca/MpUu4=";
-+    hash = "sha256-YKioJZG8lnVCIh1hrMxFElBKLPHurxWiGJMHKDlX1yE=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 182e7499f92f7c2ceac2c84a76d6f3552d8f4bc1.

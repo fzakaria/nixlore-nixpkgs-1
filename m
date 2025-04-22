@@ -1,17 +1,27 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: remove nondeterminism from build
-Date: Tue, 22 Apr 2025 11:14:23 +0000
-Message-ID: <400807.r2783747692@nixpkgs.nixlore.dev>
-In-Reply-To: <400807@nixpkgs.nixlore.dev>
-References: <400807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
+Date: Tue, 22 Apr 2025 11:14:41 +0000
+Message-ID: <400760.rc2053897441@nixpkgs.nixlore.dev>
+In-Reply-To: <400760.rc2053850746@nixpkgs.nixlore.dev>
+References: <400760@nixpkgs.nixlore.dev> <400760.rc2053850746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400807#pullrequestreview-2783747692
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#discussion_r2053897441
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "scspell" ];
+> +
+> +  meta = {
+> +    description = "A spell checker for source code";
+> +    homepage = "https://github.com/myint/scspell";
+> +    license = lib.licenses.gpl2;
+> +    maintainers = with lib.maintainers; [ guelakais ];
 
-Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
+yup

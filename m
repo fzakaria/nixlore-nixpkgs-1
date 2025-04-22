@@ -1,49 +1,58 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "Anthony Rodriguez" <anthony@nezia.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: fix nixpkgs-manual not being built under `index.html`
-Date: Tue, 22 Apr 2025 11:23:11 +0000
-Message-ID: <400816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: fix nixpkgs-manual not being built under `index.html`
+Date: Tue, 22 Apr 2025 11:23:12 +0000
+Message-ID: <400816.patch.266a0779af01@nixpkgs.nixlore.dev>
+In-Reply-To: <400816@nixpkgs.nixlore.dev>
+References: <400816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400816/commits/266a0779af010d54062818bc8677fb541ac8a24b
 X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the anchor links referencing `index.html` while being in `manual.html`.
-
-The derivation is just not functional in it's current state, as it is currently being moved under `manual.html`, which breaks every anchor link. Closes #400785.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes the anchor links referencing `index.html` while being in
+`manual.html`.
 ---
+ doc/doc-support/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400816
-base-commit: 8f55ad257761e92f05f42a4dcb10a31847c41c45
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index db8066c8dc56..50783c8b2f28 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -15,7 +15,6 @@
+   markdown-code-runner,
+   roboto,
+ }:
+-
+ stdenvNoCC.mkDerivation (
+   finalAttrs:
+   let
+@@ -97,14 +96,14 @@ stdenvNoCC.mkDerivation (
+       dest="$out/share/doc/nixpkgs"
+       mkdir -p "$(dirname "$dest")"
+       mv out "$dest"
+-      mv "$dest/index.html" "$dest/manual.html"
++      cp "$dest/index.html" "$dest/manual.html"
+ 
+       cp ${roboto.src}/web/Roboto\[ital\,wdth\,wght\].ttf "$dest/Roboto.ttf"
+ 
+       cp ${epub} "$dest/nixpkgs-manual.epub"
+ 
+       mkdir -p $out/nix-support/
+-      echo "doc manual $dest manual.html" >> $out/nix-support/hydra-build-products
++      echo "doc manual $dest index.html" >> $out/nix-support/hydra-build-products
+       echo "doc manual $dest nixpkgs-manual.epub" >> $out/nix-support/hydra-build-products
+ 
+       runHook postInstall
+@@ -123,7 +122,7 @@ stdenvNoCC.mkDerivation (
+         let
+           devmode' = devmode.override {
+             buildArgs = toString ../.;
+-            open = "/share/doc/nixpkgs/manual.html";
++            open = "/share/doc/nixpkgs/index.html";
+           };
+           nixos-render-docs-redirects' = writeShellScriptBin "redirects" "${lib.getExe nixos-render-docs-redirects} --file ${toString ../redirects.json} $@";
+         in

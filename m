@@ -1,31 +1,47 @@
-From: "aleksana" <me@aleksana.moe>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: Fix doCheck = false
-Date: Tue, 22 Apr 2025 11:56:00 +0000
-Message-ID: <400826.patch.eff423662086@nixpkgs.nixlore.dev>
-In-Reply-To: <400826@nixpkgs.nixlore.dev>
-References: <400826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbackrest: 2.54.2 -> 2.55.0
+Date: Tue, 22 Apr 2025 11:56:38 +0000
+Message-ID: <400713.c2821094172@nixpkgs.nixlore.dev>
+In-Reply-To: <400713@nixpkgs.nixlore.dev>
+References: <400713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400826/commits/eff423662086cafdf0dc7abfef7bf12981696deb
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400713#issuecomment-2821094172
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/common-meson.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/package-management/nix/common-meson.nix b/pkgs/tools/package-management/nix/common-meson.nix
-index 2639da6b8eca..d9f1c8492036 100644
---- a/pkgs/tools/package-management/nix/common-meson.nix
-+++ b/pkgs/tools/package-management/nix/common-meson.nix
-@@ -199,7 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   mesonFlags =
-     [
--      (lib.mesonBool "unit-tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
-+      (lib.mesonBool "unit-tests" finalAttrs.finalPackage.doCheck)
-       (lib.mesonBool "bindings" false)
-       (lib.mesonOption "libstore:store-dir" storeDir)
-       (lib.mesonOption "libstore:localstatedir" stateDir)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400713`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbackrest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbackrest
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pgbackrest
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pgbackrest

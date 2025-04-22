@@ -1,54 +1,291 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-appservice-slack: don't use mkYarnPackage, bump nodejs
-Date: Tue, 22 Apr 2025 22:03:45 +0000
-Message-ID: <400952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-appservice-slack: don't use mkYarnPackage, bump nodejs
+Date: Tue, 22 Apr 2025 22:03:46 +0000
+Message-ID: <400952.patch.fe06a5a3fa9a@nixpkgs.nixlore.dev>
+In-Reply-To: <400952@nixpkgs.nixlore.dev>
+References: <400952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400952/commits/fe06a5a3fa9ac23b759ab3d1ac1c5abe1e6838a1
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/399426
-
-Now that we don't need to vendor package.json, I could also remove the custom update script.
-Just using `nix-update` should handle updating perfectly fine.
-
-Using `packageResolutions` was prettier, I know, but at least we can now check that they are actually the same version.
-
-I don't know how to use the package, so please do test it out.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ma/matrix-appservice-slack/package.json   | 96 -------------------
+ .../ma/matrix-appservice-slack/package.nix    | 71 ++++++++------
+ .../ma/matrix-appservice-slack/pin.json       |  5 -
+ .../ma/matrix-appservice-slack/update.sh      | 36 -------
+ 4 files changed, 44 insertions(+), 164 deletions(-)
+ delete mode 100644 pkgs/by-name/ma/matrix-appservice-slack/package.json
+ delete mode 100644 pkgs/by-name/ma/matrix-appservice-slack/pin.json
+ delete mode 100755 pkgs/by-name/ma/matrix-appservice-slack/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400952
-base-commit: 0e2510859688884f39ec0561cdfd8b93e3564887
+diff --git a/pkgs/by-name/ma/matrix-appservice-slack/package.json b/pkgs/by-name/ma/matrix-appservice-slack/package.json
+deleted file mode 100644
+index d4a27436aea1..000000000000
+--- a/pkgs/by-name/ma/matrix-appservice-slack/package.json
++++ /dev/null
+@@ -1,96 +0,0 @@
+-{
+-  "name": "matrix-appservice-slack",
+-  "version": "2.1.2",
+-  "description": "A Matrix <--> Slack bridge",
+-  "engines": {
+-    "node": ">=16 <=18"
+-  },
+-  "main": "app.js",
+-  "scripts": {
+-    "prepare": "yarn build",
+-    "start": "node ./lib/app.js",
+-    "build": "yarn build:app && yarn build:widget",
+-    "build:app": "tsc --build",
+-    "build:widget": "vite build --config widget/vite.config.ts",
+-    "test": "yarn test:unit && yarn test:integration",
+-    "test:unit": "mocha --require ts-node/register --recursive tests/unit/*.ts",
+-    "test:integration": "mocha --exit --reporter list --ui bdd --require ts-node/register --recursive tests/integration/*.ts",
+-    "test:postgres": "SLACKBRIDGE_TEST_ENABLEPG=yes mocha --reporter list --ui bdd --require ts-node/register --recursive tests/integration/PgDatastoreTest.ts",
+-    "lint": "eslint -c .eslintrc.js ./src && eslint -c ./widget/.eslintrc.js 'widget/src/**/*.{ts,tsx}'"
+-  },
+-  "repository": {
+-    "type": "git",
+-    "url": "git+https://github.com/matrix-org/matrix-appservice-slack.git"
+-  },
+-  "keywords": [
+-    "matrix-org",
+-    "slack"
+-  ],
+-  "author": "Matrix.org",
+-  "license": "Apache-2.0",
+-  "bugs": {
+-    "url": "https://github.com/matrix-org/matrix-appservice-slack/issues"
+-  },
+-  "homepage": "https://github.com/matrix-org/matrix-appservice-slack#readme",
+-  "dependencies": {
+-    "@alloc/quick-lru": "^5.2.0",
+-    "@slack/logger": "^3.0.0",
+-    "@slack/rtm-api": "^6.0.0",
+-    "@slack/web-api": "^6.7.2",
+-    "Slackdown": "git+https://Half-Shot@github.com/half-shot/slackdown.git",
+-    "ajv": "^8.12.0",
+-    "axios": "^0.27.2",
+-    "classnames": "^2.3.2",
+-    "escape-string-regexp": "^4.0.0",
+-    "https-proxy-agent": "^5.0.1",
+-    "matrix-appservice-bridge": "^8.1.2",
+-    "matrix-widget-api": "^1.1.1",
+-    "minimist": "^1.2.6",
+-    "nedb": "^1.8.0",
+-    "node-emoji": "^1.10.0",
+-    "nunjucks": "^3.2.4",
+-    "p-queue": "^6.0.0",
+-    "pg-promise": "^10.11.1",
+-    "randomstring": "^1.2.1",
+-    "react": "^18.2.0",
+-    "react-dom": "^18.2.0",
+-    "url-join": "^5.0.0",
+-    "uuid": "^8.3.2",
+-    "yargs": "17.5.1"
+-  },
+-  "devDependencies": {
+-    "@tailwindcss/forms": "^0.5.3",
+-    "@tsconfig/node16": "^1.0.3",
+-    "@types/chai": "^4.2.21",
+-    "@types/js-yaml": "^4.0.2",
+-    "@types/mocha": "^9.1.1",
+-    "@types/nedb": "^1.8.12",
+-    "@types/node": "^18.6.1",
+-    "@types/node-emoji": "^1.8.1",
+-    "@types/nunjucks": "^3.1.5",
+-    "@types/randomstring": "^1.1.7",
+-    "@types/react": "^18.0.27",
+-    "@types/react-dom": "^18.0.10",
+-    "@types/uuid": "^8.3.1",
+-    "@types/yargs": "17.0.10",
+-    "@typescript-eslint/eslint-plugin": "^5.0.0",
+-    "@typescript-eslint/parser": "^5.50.0",
+-    "@vitejs/plugin-react": "^3.1.0",
+-    "autoprefixer": "^10.4.13",
+-    "chai": "^4.3.4",
+-    "eslint": "^8.20.0",
+-    "eslint-plugin-jsdoc": "^39.3.3",
+-    "eslint-plugin-prefer-arrow": "^1.2.3",
+-    "eslint-plugin-react": "^7.32.2",
+-    "eslint-plugin-react-hooks": "^4.6.0",
+-    "js-yaml": "^4.1.0",
+-    "mocha": "^10.0.0",
+-    "postcss": "^8.4.21",
+-    "prom-client": "^14.0.1",
+-    "source-map-support": "^0.5.19",
+-    "tailwindcss": "^3.2.4",
+-    "ts-node": "^10.1.0",
+-    "typescript": "^4.4.3",
+-    "vite": "^4.1.1"
+-  }
+-}
+diff --git a/pkgs/by-name/ma/matrix-appservice-slack/package.nix b/pkgs/by-name/ma/matrix-appservice-slack/package.nix
+index 0a24e694698a..0698c059c7c3 100644
+--- a/pkgs/by-name/ma/matrix-appservice-slack/package.nix
++++ b/pkgs/by-name/ma/matrix-appservice-slack/package.nix
+@@ -1,55 +1,74 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   fetchYarnDeps,
+-  makeWrapper,
+-  mkYarnPackage,
++  yarnConfigHook,
++  yarnBuildHook,
+   nodejs_20,
++  makeWrapper,
+   callPackage,
+ }:
+ 
+ let
+-  data = lib.importJSON ./pin.json;
+   nodejs = nodejs_20;
+   matrix-sdk-crypto-nodejs = callPackage ./matrix-sdk-crypto-nodejs-0_1_0-beta_3/package.nix { };
+ in
+-mkYarnPackage rec {
+-  inherit nodejs;
+-
++stdenv.mkDerivation rec {
+   pname = "matrix-appservice-slack";
+-  version = data.version;
++  version = "2.1.2";
+ 
+-  packageJSON = ./package.json;
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "matrix-appservice-slack";
+-    rev = data.version;
+-    hash = data.srcHash;
++    rev = version;
++    hash = "sha256-e9k+5xvgHkVt/fKAr0XhYjbEzHYwdGRdqiPWWbT0T5M=";
+   };
+ 
+-  offlineCache = fetchYarnDeps {
++  nativeBuildInputs = [
++    makeWrapper
++    nodejs
++    yarnConfigHook
++    yarnBuildHook
++  ];
++
++  postPatch = ''
++    # upstream locks the supported node version range down, which we don't want
++    substituteInPlace package.json \
++      --replace-fail '"node": ">=16 <=18"' '"node": ">=16"'
++  '';
++
++  yarnOfflineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    sha256 = data.yarnHash;
+-  };
+-  packageResolutions = {
+-    "@matrix-org/matrix-sdk-crypto-nodejs" =
+-      "${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs";
++    hash = "sha256-fw4gXh4wfzHFgUYiEAvbhVrjno/E70iMhdk60F3Oxgg=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  preBuild = ''
++    # matrix-sdk-crypto-nodejs needs rust to be built from source, which we can achieve in a separate derivation
++
++    # first, we ensure the separately built module's version is actually the same as the version in the lockfile
++    diff ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs/package.json node_modules/@matrix-org/matrix-sdk-crypto-nodejs/package.json
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-    yarn run build
+-    runHook postBuild
++    # then we copy it into node_modules
++    rm -r node_modules/@matrix-org/matrix-sdk-crypto-nodejs
++    ln -s ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs node_modules/@matrix-org/matrix-sdk-crypto-nodejs
+   '';
+ 
+-  postInstall = ''
+-    makeWrapper '${nodejs}/bin/node' "$out/bin/matrix-appservice-slack" --add-flags \
+-        "$out/libexec/matrix-appservice-slack/deps/matrix-appservice-slack/lib/app.js"
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out"/libexec
++    cp -r . "$out"/libexec/matrix-appservice-slack
++
++    makeWrapper '${lib.getExe nodejs}' "$out/bin/matrix-appservice-slack" --add-flags \
++        "$out/libexec/matrix-appservice-slack/lib/app.js"
++
++    runHook postInstall
+   '';
+ 
+-  doDist = false;
++  passthru = {
++    inherit matrix-sdk-crypto-nodejs;
++  };
+ 
+   meta = with lib; {
+     description = "Matrix <--> Slack bridge";
+@@ -59,7 +78,5 @@ mkYarnPackage rec {
+       chvp
+     ];
+     license = licenses.asl20;
+-    # Depends on nodejs_18 that has been removed.
+-    broken = true;
+   };
+ }
+diff --git a/pkgs/by-name/ma/matrix-appservice-slack/pin.json b/pkgs/by-name/ma/matrix-appservice-slack/pin.json
+deleted file mode 100644
+index 3adfcbabae62..000000000000
+--- a/pkgs/by-name/ma/matrix-appservice-slack/pin.json
++++ /dev/null
+@@ -1,5 +0,0 @@
+-{
+-  "version": "2.1.2",
+-  "srcHash": "sha256-e9k+5xvgHkVt/fKAr0XhYjbEzHYwdGRdqiPWWbT0T5M=",
+-  "yarnHash": "0266rrfx0fnrhn64ivy4iygf6nl5vc5i08j6h72k2zrh3rg203kz"
+-}
+diff --git a/pkgs/by-name/ma/matrix-appservice-slack/update.sh b/pkgs/by-name/ma/matrix-appservice-slack/update.sh
+deleted file mode 100755
+index dc3bab3311f2..000000000000
+--- a/pkgs/by-name/ma/matrix-appservice-slack/update.sh
++++ /dev/null
+@@ -1,36 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=../../../../ -i bash -p nix curl jq prefetch-yarn-deps nix-prefetch-github nix-prefetch-git
+-
+-if [ "$#" -gt 1 ] || [[ "$1" == -* ]]; then
+-  echo "Regenerates packaging data for matrix-appservice-slack."
+-  echo "Usage: $0 [git release tag]"
+-  exit 1
+-fi
+-
+-version="$1"
+-
+-set -euo pipefail
+-
+-if [ -z "$version" ]; then
+-  version="$(curl "https://api.github.com/repos/matrix-org/matrix-appservice-slack/releases?per_page=1" | jq -r '.[0].tag_name')"
+-fi
+-
+-src="https://raw.githubusercontent.com/matrix-org/matrix-appservice-slack/$version"
+-src_hash=$(nix-prefetch-github matrix-org matrix-appservice-slack --rev ${version} | jq -r .hash)
+-
+-tmpdir=$(mktemp -d)
+-trap 'rm -rf "$tmpdir"' EXIT
+-
+-pushd $tmpdir
+-curl -O "$src/yarn.lock"
+-yarn_hash=$(prefetch-yarn-deps yarn.lock)
+-popd
+-
+-curl -O "$src/package.json"
+-cat > pin.json << EOF
+-{
+-  "version": "$version",
+-  "srcHash": "$src_hash",
+-  "yarnHash": "$yarn_hash"
+-}
+-EOF

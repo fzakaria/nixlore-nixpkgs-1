@@ -1,17 +1,27 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh got broken by Nix 2.25 or 2.26
-Date: Tue, 22 Apr 2025 11:15:53 +0000
-Message-ID: <400784.c2820996112@nixpkgs.nixlore.dev>
-In-Reply-To: <400784@nixpkgs.nixlore.dev>
-References: <400784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
+Date: Tue, 22 Apr 2025 11:16:44 +0000
+Message-ID: <400760.rc2053900201@nixpkgs.nixlore.dev>
+In-Reply-To: <400760.rc2053854542@nixpkgs.nixlore.dev>
+References: <400760@nixpkgs.nixlore.dev> <400760.rc2053854542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400784#issuecomment-2820996112
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#discussion_r2053900201
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce this on my machine, at aca270648ecaa9450a6feb34ff2d995e0b0a3444
+> diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    basic-check = {
+> +      command = ''
+> +        export HOME=$TMPDIR
+> +        cat > test_file.py << 'EOF'
+> +        def hello_world():
+> +            print("Hello, world!")
+> +        EOF
+> +        scspell test_file.py
 
-I have `2.28.1` locally.
+Sounds sensible. Since `scspell` is a package for testing other packages, it naturally makes more sense to observe it when testing other packages. I block scspell in my other pull requests because `scspell` does not exist for them.

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update reference to Hydra-built architectures
-Date: Mon, 21 Apr 2025 15:02:57 +0000
-Message-ID: <364826.rc2052545322@nixpkgs.nixlore.dev>
-In-Reply-To: <364826.patch.d6373fecb3b1@nixpkgs.nixlore.dev>
-References: <364826@nixpkgs.nixlore.dev> <364826.patch.d6373fecb3b1@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 07:23:12 +0000
+Message-ID: <364826.rc2053494839@nixpkgs.nixlore.dev>
+In-Reply-To: <364826.rc2052545322@nixpkgs.nixlore.dev>
+References: <364826@nixpkgs.nixlore.dev> <364826.rc2052545322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364826#discussion_r2052545322
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364826#discussion_r2053494839
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -`x86_64-linux`, `i686-linux` and `x86_64-darwin`.
 > +`x86_64-linux`, `i686-linux`, `x86_64-darwin` and `aarch64-darwin`.
 
-Is i686-linux still correct? This should be replaced by aarch64-linux, right?
+I am not sure how I would check that, could you point me to the relevant code / documentation?

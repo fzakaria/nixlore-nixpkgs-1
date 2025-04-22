@@ -1,36 +1,36 @@
 From: "x" <nanophilip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] edusong: harmonize description and longDescription with the other two MOE fonts
-Date: Tue, 22 Apr 2025 07:32:39 +0000
-Message-ID: <400759.patch.be4069b7da7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] edusong: ensure correct filename in installPhase
+Date: Tue, 22 Apr 2025 07:32:40 +0000
+Message-ID: <400759.patch.00adb0968ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <400759@nixpkgs.nixlore.dev>
 References: <400759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400759/commits/be4069b7da7dfa754198bf158bd2a116ac74da25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400759/commits/00adb0968ce8592db442d4f30bf5a3494a45e101
 X-GitHub-Login: nanophilip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fetchzip's unzipping the file without any special options will create a
+file with garbled characters (mojibake) and 'invalid encoding' appended
+to the filename. The original filename can be seen using unzipNLS with
+option -O CP950. Also see
+https://wiki.archlinux.org/title/Character_encoding#Troubleshooting.
 ---
- pkgs/by-name/ed/edusong/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/ed/edusong/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ed/edusong/package.nix b/pkgs/by-name/ed/edusong/package.nix
-index 55da46ecbde1..bdd306c9b272 100644
+index bdd306c9b272..dec473ccf5f0 100644
 --- a/pkgs/by-name/ed/edusong/package.nix
 +++ b/pkgs/by-name/ed/edusong/package.nix
-@@ -20,11 +20,9 @@ stdenvNoCC.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   installPhase = ''
+     mkdir -p $out/share/fonts/
+-    mv *.ttf $out/share/fonts/
++    mv eduSong_Unicode*.ttf $out/share/fonts/eduSong_Unicode\(2024年12月\).ttf
    '';
  
    meta = {
--    description = "The MOE Standard Song Font, a Chinese font by the Ministry of Education, ROC (Taiwan)";
-+    description = "The MOE Song font, a Song-style Chinese character typeface";
-     longDescription = ''
--      The MOE Standard Song Font is a Chinese Song font provided by
--      the Midistry of Education, Republic of China (Taiwan).
--      Song or Ming is a category of CKJ typefaces in print.
-+      A Song-style Chinese character typeface published by the Ministry of Education of the Republic of China (Taiwan). The Song style is also referred to as 宋體, 宋体, sòngtǐ, 明體, 明体, or míngtǐ, in Chinese; 명조체, 明朝體, or myeongjo in Korean; 明朝体, みんちょうたい, or minchōtai in Japanese.
-     '';
-     homepage = "https://language.moe.gov.tw/result.aspx?classify_sn=23&subclassify_sn=436&content_sn=48";
-     license = lib.licenses.cc-by-nd-30;

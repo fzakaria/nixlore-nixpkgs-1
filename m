@@ -1,19 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 14.1.0 -> 14.2.0
-Date: Tue, 22 Apr 2025 15:00:01 +0000
-Message-ID: <400693.r2784434782@nixpkgs.nixlore.dev>
-In-Reply-To: <400693@nixpkgs.nixlore.dev>
-References: <400693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.14 -> 0.6.16
+Date: Tue, 22 Apr 2025 15:00:07 +0000
+Message-ID: <400848.merged.1745334007@nixpkgs.nixlore.dev>
+In-Reply-To: <400848@nixpkgs.nixlore.dev>
+References: <400848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400693#pullrequestreview-2784434782
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400848
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Merged into master as ccbbb0b0492bca4d2407b9f35ca9eb3b9aec4f04.

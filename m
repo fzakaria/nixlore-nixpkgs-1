@@ -1,17 +1,15 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "aschleck" <aschleck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-protocols: 1.42 -> 1.43
-Date: Tue, 22 Apr 2025 11:00:27 +0000
-Message-ID: <397497.r2783713395@nixpkgs.nixlore.dev>
-In-Reply-To: <397497@nixpkgs.nixlore.dev>
-References: <397497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dalphaball: init at 0-unstable-2023-06-15
+Date: Tue, 22 Apr 2025 17:28:26 +0000
+Message-ID: <397514.c2822008432@nixpkgs.nixlore.dev>
+In-Reply-To: <397514@nixpkgs.nixlore.dev>
+References: <397514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397497#pullrequestreview-2783713395
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397514#issuecomment-2822008432
+X-GitHub-Login: aschleck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
+@wegank is there anything else I need to do here? Thank you!

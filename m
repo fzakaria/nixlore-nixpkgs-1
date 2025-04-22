@@ -1,53 +1,85 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "Fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xow_dongle-firmware: install and use extra firmware blob, linuxPackages.xone: 0.3-unstable-2024-12-23 -> 0.3.1
-Date: Tue, 22 Apr 2025 20:59:10 +0000
-Message-ID: <400938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xow_dongle-firmware: install extra firmware blob
+Date: Tue, 22 Apr 2025 20:59:11 +0000
+Message-ID: <400938.patch.cf95ce0b4fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <400938@nixpkgs.nixlore.dev>
+References: <400938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400938/commits/cf95ce0b4fcfa63cba20c0272cce976ba7677bed
 X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This group of PRs does a few things.
-
-- adds myself as a maintainer of `xow_dongle-firmware`
-- installs an extra firmware blob which fixes #308028
-- updates `linuxPackages.xone` to take advantage of this new firmware blob with (https://github.com/dlundqvist/xone/commit/0dbd56e51118a5e7d3a4cecad255d99835985680)
-- As a bonus, updating `linuxPackages.xone` should also fix the build for upcoming 6.15 kernels. (https://github.com/dlundqvist/xone/pull/45)
-- **The release I've bumped xone to is now finally a proper release. No longer unstable, so I've updated the package to use it from the new 0.3.1 tag**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../xo/xow_dongle-firmware/package.nix        | 38 +++++++++++++------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400938
-base-commit: a87e640abfdfddf12e7a67403a7a353c34c846ec
+diff --git a/pkgs/by-name/xo/xow_dongle-firmware/package.nix b/pkgs/by-name/xo/xow_dongle-firmware/package.nix
+index a91702950a59..b4633c2098e8 100644
+--- a/pkgs/by-name/xo/xow_dongle-firmware/package.nix
++++ b/pkgs/by-name/xo/xow_dongle-firmware/package.nix
+@@ -4,36 +4,50 @@
+   fetchurl,
+   cabextract,
+ }:
+-
+ stdenvNoCC.mkDerivation rec {
+   pname = "xow_dongle-firmware";
+-  version = "2017-07";
++  version = "0-unstable-2025-04-22";
++
++  srcs = [
++    (fetchurl {
++      name = "xow_dongle.cab";
++      url = "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab";
++      hash = "sha256-ZXNqhP9ANmRbj47GAr7ZGrY1MBnJyzIz3sq5/uwPbwQ=";
++    })
++    (fetchurl {
++      name = "xow_dongle_045e_02e6.cab";
++      url = "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2015/12/20810869_8ce2975a7fbaa06bcfb0d8762a6275a1cf7c1dd3.cab";
++      hash = "sha256-5jiKJ6dXVpIN5zryRo461V16/vWavDoLUICU4JHRnwg=";
++    })
++  ];
++
++  sourceRoot = ".";
+ 
+   dontConfigure = true;
+   dontBuild = true;
+ 
+-  src = fetchurl {
+-    url = "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab";
+-    sha256 = "013g1zngxffavqrk5jy934q3bdhsv6z05ilfixdn8dj0zy26lwv5";
+-  };
+-
+   nativeBuildInputs = [ cabextract ];
+ 
+-  sourceRoot = ".";
++  unpackPhase = ''
++    sources=($srcs)
++
++    cabextract -F FW_ACC_00U.bin ''${sources[0]}
++    mv FW_ACC_00U.bin xow_dongle.bin
+ 
+-  unpackCmd = ''
+-    cabextract -F FW_ACC_00U.bin ${src}
++    cabextract -F FW_ACC_00U.bin ''${sources[1]}
++    mv FW_ACC_00U.bin xow_dongle_045e_02e6.bin
+   '';
+ 
+   installPhase = ''
+-    install -Dm644 FW_ACC_00U.bin ${placeholder "out"}/lib/firmware/xow_dongle.bin
++    install -Dm644 xow_dongle.bin $out/lib/firmware/xow_dongle.bin
++    install -Dm644 xow_dongle_045e_02e6.bin $out/lib/firmware/xow_dongle_045e_02e6.bin
+   '';
+ 
+   meta = with lib; {
+     description = "Xbox One wireless dongle firmware";
+     homepage = "https://www.xbox.com/en-NZ/accessories/adapters/wireless-adapter-windows";
+     license = licenses.unfree;
+-    maintainers = with lib.maintainers; [ rhysmdnz ];
++    maintainers = with maintainers; [ rhysmdnz ];
+     platforms = platforms.linux;
+   };
+ }

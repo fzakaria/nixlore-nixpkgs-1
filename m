@@ -1,47 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fuc: 2.2.0 -> 3.0.1
-Date: Tue, 22 Apr 2025 00:36:53 +0000
-Message-ID: <400698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fuc: 2.2.0 -> 3.0.1
+Date: Tue, 22 Apr 2025 00:36:54 +0000
+Message-ID: <400698.patch.1e9f086f93e2@nixpkgs.nixlore.dev>
+In-Reply-To: <400698@nixpkgs.nixlore.dev>
+References: <400698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400698/commits/1e9f086f93e20f1b1b574f8779a7779d79e180a1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/SUPERCILEX/fuc/compare/2.2.0...3.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fu/fuc/package.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400698
-base-commit: c23026638018f4f2f84e66e9e276fb33d4d9e40d
+diff --git a/pkgs/by-name/fu/fuc/package.nix b/pkgs/by-name/fu/fuc/package.nix
+index 8783a634fc47..1473591785a0 100644
+--- a/pkgs/by-name/fu/fuc/package.nix
++++ b/pkgs/by-name/fu/fuc/package.nix
+@@ -6,19 +6,19 @@
+   rustfmt,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fuc";
+-  version = "2.2.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "SUPERCILEX";
+     repo = "fuc";
+-    rev = version;
+-    hash = "sha256-ZEiMyX85woPOKaMtw8qqrUXUhY8Ewm71I25inUMH1GQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-wmCLJUuGL5u0VIIT17VB63xjfyBVy7/f0Qy27MezDN8=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-hNF/WCLkuUDigDpTIVOrza0JNiRSnZeYJDjLqHlHBnw=";
++  cargoHash = "sha256-hZEPH0Bx7lCU9xYIFLqBez4y+gIA0+WCqag3ZE6cPM0=";
+ 
+   RUSTC_BOOTSTRAP = 1;
+ 
+@@ -33,10 +33,13 @@ rustPlatform.buildRustPackage rec {
+     rustfmt
+   ];
+ 
+-  meta = with lib; {
++  # error[E0602]: unknown lint: `clippy::unnecessary_debug_formatting`
++  doCheck = false;
++
++  meta = {
+     description = "Modern, performance focused unix commands";
+     homepage = "https://github.com/SUPERCILEX/fuc";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ dit7ya ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dit7ya ];
+   };
+-}
++})

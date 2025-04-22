@@ -1,34 +1,125 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.moltenvk: fix the eval on `linux`
-Date: Tue, 22 Apr 2025 21:04:54 +0000
-Message-ID: <400739.c2822482256@nixpkgs.nixlore.dev>
-In-Reply-To: <400739@nixpkgs.nixlore.dev>
-References: <400739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.papermill: fix, cleanup
+Date: Tue, 22 Apr 2025 21:05:32 +0000
+Message-ID: <400928.c2822483329@nixpkgs.nixlore.dev>
+In-Reply-To: <400928@nixpkgs.nixlore.dev>
+References: <400928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400739#issuecomment-2822482256
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400928#issuecomment-2822483329
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't the `meta.platforms` line guard against it? I've fixed other interpolation issues that way.
+## `nixpkgs-review` result
 
-I think it depends on the attributes. Today `stdenv.mkDerivation` does not insert platform evaluation into every single attribute (maybe it should, but I suspect there are circular dependencies). As a result some attributes are accessible for everyone:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-nix-repl> darwin.moltenvk.version
-"1.2.11"
-```
+Command: `nixpkgs-review pr 400928`
 
-and some are not:
+---
+### `x86_64-linux`
 
-```
-nix-repl> darwin.moltenvk.outPath
- error: Package ‘MoltenVK-1.2.11’ in pkgs/by-name/mo/moltenvk/package.nix:205 is not available on the requested hostPlatform:
-         hostPlatform.config = "x86_64-unknown-linux-gnu"
-         package.meta.platforms = [
-           "x86_64-darwin"
-           "aarch64-darwin"
-         ]
-```
+  :white_check_mark: 21 packages built:
+
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+- xeus-cling
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+- xeus-cling
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.vector
+- python313Packages.vector.dist

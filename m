@@ -1,47 +1,44 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arduino-cli: 1.2.0 -> 1.2.2
-Date: Tue, 22 Apr 2025 14:09:16 +0000
-Message-ID: <400858.patch.1e595f40ae2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] arduino-cli: remove 'with lib'
+Date: Tue, 22 Apr 2025 14:09:17 +0000
+Message-ID: <400858.patch.60faec14b9b1@nixpkgs.nixlore.dev>
 In-Reply-To: <400858@nixpkgs.nixlore.dev>
 References: <400858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400858/commits/1e595f40ae2e83b753a260423ec61e80d3b17008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400858/commits/60faec14b9b10b984706b471b65d822e90fdc458
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arduino-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ar/arduino-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ar/arduino-cli/package.nix b/pkgs/by-name/ar/arduino-cli/package.nix
-index 9072f6e05ac8..faabfedf9552 100644
+index faabfedf9552..d1023f24e958 100644
 --- a/pkgs/by-name/ar/arduino-cli/package.nix
 +++ b/pkgs/by-name/ar/arduino-cli/package.nix
-@@ -12,13 +12,13 @@ let
+@@ -71,16 +71,16 @@ let
+       unset HOME
+     '';
  
-   pkg = buildGoModule rec {
-     pname = "arduino-cli";
--    version = "1.2.0";
-+    version = "1.2.2";
- 
-     src = fetchFromGitHub {
-       owner = "arduino";
-       repo = "arduino-cli";
-       tag = "v${version}";
--      hash = "sha256-7rruSIhKGm2R89Jo1jY+1ZWKloYsL5oaSWuppMKOeFQ=";
-+      hash = "sha256-zP0N9QfyaKCFP413S2rlrWwqVdfhdcxAgcxsAO/mfpE=";
-     };
- 
-     nativeBuildInputs = [ installShellFiles ];
-@@ -27,7 +27,7 @@ let
- 
-     subPackages = [ "." ];
- 
--    vendorHash = "sha256-uNrkDqw0JoRxe7FuAvQLd7Y4i+nQPhKH0/aWES2+FRc=";
-+    vendorHash = "sha256-BOB9K5N4ELLWdSHCNdFYCypbEyoZz2dOz9wouwP7AHw=";
- 
-     postPatch =
-       let
+-    meta = with lib; {
++    meta = {
+       inherit (src.meta) homepage;
+       description = "Arduino from the command line";
+       mainProgram = "arduino-cli";
+       changelog = "https://github.com/arduino/arduino-cli/releases/tag/${version}";
+-      license = [
+-        licenses.gpl3Only
+-        licenses.asl20
++      license = with lib.licenses; [
++        gpl3Only
++        asl20
+       ];
+-      maintainers = with maintainers; [
++      maintainers = with lib.maintainers; [
+         ryantm
+         sfrijters
+       ];

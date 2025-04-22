@@ -1,47 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] free42: 3.1.10 -> 3.2.8
-Date: Tue, 22 Apr 2025 00:10:45 +0000
-Message-ID: <400697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] free42: 3.1.10 -> 3.2.8
+Date: Tue, 22 Apr 2025 00:10:46 +0000
+Message-ID: <400697.patch.9b7f2e6cd0c3@nixpkgs.nixlore.dev>
+In-Reply-To: <400697@nixpkgs.nixlore.dev>
+References: <400697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400697/commits/9b7f2e6cd0c31f753c216f7219285a597c3e3a2f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/thomasokken/free42/compare/v3.1.10...v3.2.8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fr/free42/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400697
-base-commit: 1018ba1b568552d1b671651e53b9dc1664596c20
+diff --git a/pkgs/by-name/fr/free42/package.nix b/pkgs/by-name/fr/free42/package.nix
+index 6814a45f2d37..f551bd24c91f 100644
+--- a/pkgs/by-name/fr/free42/package.nix
++++ b/pkgs/by-name/fr/free42/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "free42";
+-  version = "3.1.10";
++  version = "3.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "thomasokken";
+     repo = "free42";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-X1fNr+0xc15KmR+qbDOkQraYPUj50b1eWmSheIKl4e8=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Hvq5YoiBVgKjz/+SVeF5WTj7CUZ7MrrFIAeesH3we68=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -26,9 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGAppsHook3
+   ];
+ 
+-  buildInputs = [
+-    alsa-lib
+-  ];
++  buildInputs = [ alsa-lib ];
+ 
+   postPatch = ''
+     sed -i -e "s|/bin/ls|ls|" gtk/Makefile
+@@ -86,7 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
+                         $out/share/icons/hicolor/128x128/apps
+ 
+     install -m755 gtk/free42dec gtk/free42bin $out/bin
+-    install -m644 gtk/README $out/share/doc/free42/README-GTK
+     install -m644 README $out/share/doc/free42/README
+ 
+     install -m644 gtk/icon-48x48.xpm $out/share/icons/hicolor/48x48/apps/free42.xpm

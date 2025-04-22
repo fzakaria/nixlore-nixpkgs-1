@@ -1,35 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.jsonschema-rs: 0.29.1 -> 0.30.0
-Date: Tue, 22 Apr 2025 07:56:00 +0000
-Message-ID: <400767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.jsonschema-rs: add update script
+Date: Tue, 22 Apr 2025 07:56:01 +0000
+Message-ID: <400767.patch.083538e5d229@nixpkgs.nixlore.dev>
+In-Reply-To: <400767@nixpkgs.nixlore.dev>
+References: <400767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400767/commits/083538e5d229dfa175fb7f92fa91101b1d866024
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/Stranger6667/jsonschema/blob/python-v0.30.0/crates/jsonschema-py/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To allow using the local update script for maintainers.
 ---
+ pkgs/development/python-modules/jsonschema-rs/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400767
-base-commit: 2cb2759a29e30eab527950ba3d9bd5d49422d298
+diff --git a/pkgs/development/python-modules/jsonschema-rs/default.nix b/pkgs/development/python-modules/jsonschema-rs/default.nix
+index b11211ff687d..b0b091ee83f5 100644
+--- a/pkgs/development/python-modules/jsonschema-rs/default.nix
++++ b/pkgs/development/python-modules/jsonschema-rs/default.nix
+@@ -3,6 +3,7 @@
+   fetchPypi,
+   hypothesis,
+   lib,
++  nix-update-script,
+   pytestCheckHook,
+   pythonOlder,
+   rustPlatform,
+@@ -41,6 +42,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "jsonschema_rs" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "High-performance JSON Schema validator for Python";
+     homepage = "https://github.com/Stranger6667/jsonschema/tree/master/crates/jsonschema-py";

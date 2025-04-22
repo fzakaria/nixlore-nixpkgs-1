@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.mypy-boto3-mediatailor: 1.37.21 -> 1.37.38
-Date: Tue, 22 Apr 2025 10:20:08 +0000
-Message-ID: <400796.patch.d9142b3b408c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python313Packages.botocore-stubs: 1.37.37 -> 1.37.38
+Date: Tue, 22 Apr 2025 10:20:09 +0000
+Message-ID: <400796.patch.867188fff751@nixpkgs.nixlore.dev>
 In-Reply-To: <400796@nixpkgs.nixlore.dev>
 References: <400796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400796/commits/d9142b3b408c50f8de72738960ea6e5dceb67c76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400796/commits/867188fff7519aa82d0315a5a6a5b9783ab00dad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5d50d2f15e27..1afe3fa3e86f 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -890,8 +890,8 @@ rec {
-       "sha256-g/KoroOmWZgWPfC0HMgLGQrGpr9QWEirTL3S9t7iMjs=";
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index cf091ef16a56..def4762de9e7 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -10,7 +10,7 @@
  
-   mypy-boto3-mediatailor =
--    buildMypyBoto3Package "mediatailor" "1.37.21"
--      "sha256-SssQmTozr5f/uwsbwmMZpkXKG4SWG43IkEmehVG53Lw=";
-+    buildMypyBoto3Package "mediatailor" "1.37.38"
-+      "sha256-TobCXyGJhfpcRO8s6n6tl/gXxEHo4m8DXR5k1IkzWdw=";
+ buildPythonPackage rec {
+   pname = "botocore-stubs";
+-  version = "1.37.37";
++  version = "1.37.38";
+   pyproject = true;
  
-   mypy-boto3-medical-imaging =
-     buildMypyBoto3Package "medical-imaging" "1.37.0"
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit version;
+-    hash = "sha256-0aWPUp6VSYknmqibg5FidCjJWOBj8CIEqgztpOMTYBU=";
++    hash = "sha256-ukdVtQZJZJ8xKbjympz8Rj1l1SlgXdOI8dpi+DbVYGc=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];

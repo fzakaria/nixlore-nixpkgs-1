@@ -1,17 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ed9w2in6" <ed9w2in6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmage: 1.4.51-dev_2024-01-30_19-35 -> 1.4.57-dev_2025-04-19_14-28
-Date: Tue, 22 Apr 2025 06:20:57 +0000
-Message-ID: <400590.r2782881687@nixpkgs.nixlore.dev>
-In-Reply-To: <400590@nixpkgs.nixlore.dev>
-References: <400590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor mas package + update from 1.9.0 release -> 2.1.0 release
+Date: Tue, 22 Apr 2025 06:21:10 +0000
+Message-ID: <400745.c2820188082@nixpkgs.nixlore.dev>
+In-Reply-To: <400745@nixpkgs.nixlore.dev>
+References: <400745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400590#pullrequestreview-2782881687
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400745#issuecomment-2820188082
+X-GitHub-Login: ed9w2in6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+The alternative versions: `mas-from-src`, `mas-from-release` can be exposed to nixpkgs later on.
+refs:
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#category-hierarchy
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#recommendation-for-new-packages-with-multiple-versions
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix

@@ -1,25 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Clarify commit separation convention
-Date: Tue, 22 Apr 2025 21:22:45 +0000
-Message-ID: <400934.rc2054904586@nixpkgs.nixlore.dev>
-In-Reply-To: <400934.rc2054867150@nixpkgs.nixlore.dev>
-References: <400934@nixpkgs.nixlore.dev> <400934.rc2054867150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.moltenvk: fix the eval on `linux`
+Date: Tue, 22 Apr 2025 21:24:20 +0000
+Message-ID: <400739.c2822516535@nixpkgs.nixlore.dev>
+In-Reply-To: <400739@nixpkgs.nixlore.dev>
+References: <400739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2054904586
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400739#issuecomment-2822516535
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -491,19 +491,27 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
->  ## Commit conventions
->  [commit-conventions]: #commit-conventions
->  
-> -- Create a commit for each logical unit.
-> +- A commit should _only_ be split into more commits if it's not independent and understandable by itself.
-
-@SigmaSquadron No that's intentional. The idea is that one should be able to judge each commit separately, decide whether it's independent and understandable by itself, and _only_ if it clearly isn't, request it to be split. Once split, each of the split commits need to satisfy this condition by themselves too of course.
-
-With the given suggestion however, commits can't be judged separately, and whether to split seems to instead depend on the _outcome_ of the split, which is somewhat self-referential and kind of implying that authors are expected to split commits if possible, which is what I'm trying to avoid.
+Right, makes sense. Is the worry that this will break Hydra or some other automated tooling that can’t catch the error? It seems impractical to ensure that attributes of a derivation can reliably be evaluated on unsupported `meta.platforms`, and it causes enough headaches when it does break channel eval that I’d rather move in the direction of expecting it to work less rather than more. But if this is actually going to break something that isn’t easily fixable then of course we should merge this to fix it.

@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soxr: fix include directory in pkgconfig file
-Date: Tue, 22 Apr 2025 10:47:03 +0000
-Message-ID: <400411.c2820927201@nixpkgs.nixlore.dev>
-In-Reply-To: <400411@nixpkgs.nixlore.dev>
-References: <400411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.haproxy: migrate to runTest
+Date: Tue, 22 Apr 2025 11:00:42 +0000
+Message-ID: <400184.c2820959616@nixpkgs.nixlore.dev>
+In-Reply-To: <400184@nixpkgs.nixlore.dev>
+References: <400184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400411#issuecomment-2820927201
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400184#issuecomment-2820959616
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @trofi
+@GaetanLepage could you give it another go?

@@ -1,15 +1,27 @@
-From: "hhei48" <hhei48@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ossdmk: init at 1.0.2
-Date: Tue, 22 Apr 2025 07:42:03 +0000
-Message-ID: <400495.r2783146090@nixpkgs.nixlore.dev>
-In-Reply-To: <400495@nixpkgs.nixlore.dev>
-References: <400495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier
+Date: Tue, 22 Apr 2025 07:42:39 +0000
+Message-ID: <400369.rc2053528693@nixpkgs.nixlore.dev>
+In-Reply-To: <400369.rc2051794552@nixpkgs.nixlore.dev>
+References: <400369@nixpkgs.nixlore.dev> <400369.rc2051794552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400495#pullrequestreview-2783146090
-X-GitHub-Login: hhei48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400369#discussion_r2053528693
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the correction!
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -283,35 +289,35 @@ For example:
+> [...]
+>  : The name of the resulting image.
+>  
+> -*`config`* (Attribute set)
+> +_`config`_ (Attribute set)
+>  
+>  : Introduce the parameter. Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
+>  
+> -  `outputHash` (String; _optional_)
+
+Thanks a lot @drupol!

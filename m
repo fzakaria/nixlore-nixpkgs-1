@@ -1,15 +1,37 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Tue, 22 Apr 2025 14:56:05 +0000
-Message-ID: <396553.c2821608983@nixpkgs.nixlore.dev>
-In-Reply-To: <396553@nixpkgs.nixlore.dev>
-References: <396553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: add patch fixing libevent name in the .pc file
+Date: Tue, 22 Apr 2025 15:45:26 +0000
+Message-ID: <396426.c2821749654@nixpkgs.nixlore.dev>
+In-Reply-To: <396426@nixpkgs.nixlore.dev>
+References: <396426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#issuecomment-2821608983
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396426#issuecomment-2821749654
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch isn't specific for NixOS nor nixpkgs but provides the ability to build ponyc with an LLVM toolchain. LLVM uses libc++ as the C++ stdlib. For the most part, they are compatible. You just need to refer to it as `libc++.a` instead of `libstdc++.a`. LLVM also provides its own builtins library called compiler-rt, GCC has libgcc_s and libgcc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396426 --checkout commit --package avahi`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- avahi
+- avahi.dev (avahi.dev.dev, avahi.dev.man)
+- avahi.man (avahi.man.dev, avahi.man.man)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- avahi
+- avahi.dev (avahi.dev.dev, avahi.dev.man)
+- avahi.man (avahi.man.dev, avahi.man.man)

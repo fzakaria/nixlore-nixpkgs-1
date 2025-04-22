@@ -1,17 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupen64plus: Patch src to remove unused mupen64plus-core headers, erroneously requiring libX11
-Date: Tue, 22 Apr 2025 15:27:08 +0000
-Message-ID: <400155.r2784516150@nixpkgs.nixlore.dev>
-In-Reply-To: <400155@nixpkgs.nixlore.dev>
-References: <400155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs*: fix test failure on darwin on latest MacOS 15.4
+Date: Tue, 22 Apr 2025 15:32:08 +0000
+Message-ID: <400401.merged.1745335928@nixpkgs.nixlore.dev>
+In-Reply-To: <400401@nixpkgs.nixlore.dev>
+References: <400401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400155#pullrequestreview-2784516150
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400401
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Merged into release-24.11 as 2808d061c983187cebe8bbe9e4de53accbfb1c91.

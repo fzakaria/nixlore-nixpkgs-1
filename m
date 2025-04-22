@@ -1,13 +1,13 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Mon, 21 Apr 2025 21:51:27 +0000
-Message-ID: <361571.rc2053037313@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 02:45:45 +0000
+Message-ID: <361571.rc2053243763@nixpkgs.nixlore.dev>
 In-Reply-To: <361571.rc2053023897@nixpkgs.nixlore.dev>
 References: <361571@nixpkgs.nixlore.dev> <361571.rc2053023897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2053037313
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2053243763
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +      {
 > +        url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
 
-Just noticed you suggested putting it in a comment. I'm not really against it, but I would prefer to add a warning that it won't be automatically updated
+This is fine. It's just that one of the nice things I like about NixOS is that generally your configurations stay static. So how about:
+
+```suggestion
+        url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
+        # Or, if you prefer updating your blocklist alongside the rest of your system:
+        # url = "file://${pkgs.stevenblack-blocklist}/hosts";
+        # This will, of course, not perform automatic updates
+```

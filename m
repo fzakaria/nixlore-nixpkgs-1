@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest.prl-tools: 20.2.2-55879 -> 20.3.0-55895
-Date: Tue, 22 Apr 2025 20:34:29 +0000
-Message-ID: <400863.merged.1745354069@nixpkgs.nixlore.dev>
-In-Reply-To: <400863@nixpkgs.nixlore.dev>
-References: <400863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cebra: init at 0.5.0
+Date: Tue, 22 Apr 2025 20:34:56 +0000
+Message-ID: <400673.rc2054832352@nixpkgs.nixlore.dev>
+In-Reply-To: <400673.rc2054815811@nixpkgs.nixlore.dev>
+References: <400673@nixpkgs.nixlore.dev> <400673.rc2054815811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400863
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400673#discussion_r2054832352
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e732d89fa7f6abb1a4afd6fded3b9228f9caf049.
+> diff --git a/pkgs/development/python-modules/cebra/default.nix b/pkgs/development/python-modules/cebra/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    hash = "sha256-wNTuK5i9VJvRQg10G1xtzf4bMIaRqdOQzTD4P08viZw=";
+> +  };
+> +
+> +  disabled = pythonOlder "3.9";
+> +
+> +  # not checking for deps since it fails to test without literate_dataclasses
+> +  doCheck = false;
+> +  dontCheckRuntimeDeps = true;
+
+Running part of the tests is better than running no test at all, no?

@@ -1,47 +1,68 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "Felix Stupp" <me+github/security-7XJy2od8@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-flakes: ref to man page about flake registry
-Date: Tue, 22 Apr 2025 08:09:55 +0000
-Message-ID: <400770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-flakes: ref to man page about flake registry
+Date: Tue, 22 Apr 2025 08:09:56 +0000
+Message-ID: <400770.patch.012fdbe02c4c@nixpkgs.nixlore.dev>
+In-Reply-To: <400770@nixpkgs.nixlore.dev>
+References: <400770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400770/commits/012fdbe02c4c59e1170a5b7ddf9245c03655895e
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add references to the man pages about flake references and the registry to the `nix.registry` options.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/nix-flakes.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400770
-base-commit: 455beb1ac0c25b21012b9358e9ec3f45358b2c7f
+diff --git a/nixos/modules/config/nix-flakes.nix b/nixos/modules/config/nix-flakes.nix
+index 69388e791154..1a7b2724b486 100644
+--- a/nixos/modules/config/nix-flakes.nix
++++ b/nixos/modules/config/nix-flakes.nix
+@@ -19,6 +19,10 @@ let
+ 
+   cfg = config.nix;
+ 
++  flakeRefFormat = ''
++    The format of flake references is described in {manpage}`nix3-flake(1)`.
++  '';
++
+ in
+ {
+   options = {
+@@ -46,7 +50,11 @@ in
+                     type = "indirect";
+                     id = "nixpkgs";
+                   };
+-                  description = "The flake reference to be rewritten.";
++                  description = ''
++                    The flake reference to be rewritten.
++
++                    ${flakeRefFormat}
++                  '';
+                 };
+                 to = mkOption {
+                   type = referenceAttrs;
+@@ -55,7 +63,11 @@ in
+                     owner = "my-org";
+                     repo = "my-nixpkgs";
+                   };
+-                  description = "The flake reference {option}`from` is rewritten to.";
++                  description = ''
++                    The flake reference {option}`from` is rewritten to.
++
++                    ${flakeRefFormat}
++                  '';
+                 };
+                 flake = mkOption {
+                   type = types.nullOr types.attrs;
+@@ -96,6 +108,8 @@ in
+         default = { };
+         description = ''
+           A system-wide flake registry.
++
++          See {manpage}`nix3-registry(1)` for more information.
+         '';
+       };
+     };

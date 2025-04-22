@@ -1,15 +1,15 @@
-From: "penalty1083" <penalty1083@users.noreply.github.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 4.99.16 -> 4.99.32
-Date: Tue, 22 Apr 2025 08:33:28 +0000
-Message-ID: <393414.closed.1745310808@nixpkgs.nixlore.dev>
-In-Reply-To: <393414@nixpkgs.nixlore.dev>
-References: <393414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
+Date: Tue, 22 Apr 2025 08:34:58 +0000
+Message-ID: <393287.c2820582914@nixpkgs.nixlore.dev>
+In-Reply-To: <393287@nixpkgs.nixlore.dev>
+References: <393287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393414
-X-GitHub-Login: penalty1083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#issuecomment-2820582914
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SigmaSquadron - this is ready for your re-review when you get a chance. I believe all outstanding items have been addressed.

@@ -1,27 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor mas package + update from 1.9.0 release -> 2.1.0 release
-Date: Tue, 22 Apr 2025 18:57:04 +0000
-Message-ID: <400745.rc2054691275@nixpkgs.nixlore.dev>
-In-Reply-To: <400745.patch.98b84f8831a9@nixpkgs.nixlore.dev>
-References: <400745@nixpkgs.nixlore.dev> <400745.patch.98b84f8831a9@nixpkgs.nixlore.dev>
+Subject: Re: Conflicting/confusing documentation regarding vendoring patches
+Date: Tue, 22 Apr 2025 18:57:08 +0000
+Message-ID: <400873.c2822207510@nixpkgs.nixlore.dev>
+In-Reply-To: <400873@nixpkgs.nixlore.dev>
+References: <400873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400745#discussion_r2054691275
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400873#issuecomment-2822207510
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
-> @@ -1,65 +1,84 @@
-> [...]
->  
-> -    runHook postInstall
-> -  '';
-> +      for systemLib in "''${!systemLibs[@]}"; do
-> +      install_name_tool -change "/usr/lib/swift/$systemLib" "${swift.swift.lib}/${swift.swiftLibSubdir}/$systemLib" "$out/bin/mas"
-> +      done
-> +      install_name_tool -rpath "${masRpathOrigin}" "${swift.swift.lib}/${swift.swiftLibSubdir}" "$out/bin/mas"
-> +    '';
+> Patch urls with `/pull` are a bad idea when the PR is still open, as it could change at any time.
 
-I’m not convinced this makes sense. Patching pre‐built binaries like this is usually a bad idea as our Swift libraries won’t necessarily be ABI‐compatible, and we don’t try to backport packages to OS versions that upstream doesn’t support anyway.
+Does this include urls of the form `https://github.com/Aeva/tangerine/pull/12/commits/2d7d1ae1e21e8fe52df2c4a33e947b2ff6b07812.patch` or just `https://github.com/Aeva/tangerine/pull/12.patch`?

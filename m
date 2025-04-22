@@ -1,15 +1,15 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] nextcloud-talk-desktop: 1.1.5 -> 1.1.6 (#398773)
-Date: Tue, 22 Apr 2025 01:03:28 +0000
-Message-ID: <400707.patch.99169340ca35@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] eduli: fix hash (#400428)
+Date: Tue, 22 Apr 2025 01:03:29 +0000
+Message-ID: <400707.patch.cf48ad5d9277@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/99169340ca35756c76c2f7ad810322f9d94d6552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/cf48ad5d9277ce02d76240c658a05485ef5c0ce6
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 99169340ca35756c76c2f7ad810322f9d94d6552 is a merge and has no patch of its own.]
+[nixlore: commit cf48ad5d9277ce02d76240c658a05485ef5c0ce6 is a merge and has no patch of its own.]

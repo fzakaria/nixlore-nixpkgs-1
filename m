@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.mypy-boto3-arc-zonal-shift: 1.37.21 -> 1.37.38
-Date: Tue, 22 Apr 2025 10:20:05 +0000
-Message-ID: <400796.patch.530df28014e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.mypy-boto3-budgets: 1.37.0 -> 1.37.38
+Date: Tue, 22 Apr 2025 10:20:06 +0000
+Message-ID: <400796.patch.0ad0f0777708@nixpkgs.nixlore.dev>
 In-Reply-To: <400796@nixpkgs.nixlore.dev>
 References: <400796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400796/commits/530df28014e2486aa8bf2ca336edc6129d1d8257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400796/commits/0ad0f0777708ba4198403d9f03548652d71c0a83
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index d0a30c7ff52e..bb4a984168c7 100644
+index bb4a984168c7..839f425cd283 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -138,8 +138,8 @@ rec {
-       "sha256-4eY2gziQLvX2t39e201UitkV/Cs0E2RSP4yAG6/OdbI=";
+@@ -178,8 +178,8 @@ rec {
+       "sha256-qGK4daMp3zODuppGz335Or5hpggK6uTkbQqfXOKq6eM=";
  
-   mypy-boto3-arc-zonal-shift =
--    buildMypyBoto3Package "arc-zonal-shift" "1.37.21"
--      "sha256-m88NXN/OxX65E92CnQoIZ9+Uq/D1idXzq3NvYQqEilM=";
-+    buildMypyBoto3Package "arc-zonal-shift" "1.37.38"
-+      "sha256-tCBeOSdgTbAYXxRfA9mH7ON5aAeXxbz3jNuRRoNxj5Q=";
+   mypy-boto3-budgets =
+-    buildMypyBoto3Package "budgets" "1.37.0"
+-      "sha256-M1WWs/HMcN0L9qK2eu4x+JmZsvbEbmxZzQBkjU5gfh4=";
++    buildMypyBoto3Package "budgets" "1.37.38"
++      "sha256-WdJfpMdYkmqNyh+YDnMJZ+q0gUC83e/L9lEnHsCQfrk=";
  
-   mypy-boto3-athena =
-     buildMypyBoto3Package "athena" "1.37.0"
+   mypy-boto3-ce =
+     buildMypyBoto3Package "ce" "1.37.30"

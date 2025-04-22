@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "hhei48" <hhei48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_h2o:_2.3.0.20250417_=E2=86=92_2.3.0.20250421?=
-Date: Tue, 22 Apr 2025 07:48:26 +0000
-Message-ID: <400477.merged.1745308106@nixpkgs.nixlore.dev>
-In-Reply-To: <400477@nixpkgs.nixlore.dev>
-References: <400477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ossdmk: init at 1.0.2
+Date: Tue, 22 Apr 2025 08:11:11 +0000
+Message-ID: <400495.c2820522332@nixpkgs.nixlore.dev>
+In-Reply-To: <400495@nixpkgs.nixlore.dev>
+References: <400495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400477
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400495#issuecomment-2820522332
+X-GitHub-Login: hhei48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54bd55332be44abfe5f4e8049b06f533c8395886.
+I got the boilerplate from nix-init. The "tag" was "rev" in the boilerplate, I am confused. Can someone explain what is happening please? Thanks you 😄

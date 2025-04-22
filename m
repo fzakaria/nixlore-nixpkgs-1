@@ -1,268 +1,36 @@
 From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] starsector: move to by-name
-Date: Tue, 22 Apr 2025 20:25:50 +0000
-Message-ID: <400925.patch.9f9c80fb5b2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] starsector: 0.98a-RC7 -> 0.98a-RC8
+Date: Tue, 22 Apr 2025 20:25:51 +0000
+Message-ID: <400925.patch.dfe8a26dcca6@nixpkgs.nixlore.dev>
 In-Reply-To: <400925@nixpkgs.nixlore.dev>
 References: <400925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400925/commits/9f9c80fb5b2b52ad5ca947a7c4f704391fb36c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400925/commits/dfe8a26dcca6854f3cfdba33d80fc062a31ce189
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/starsector/package.nix | 111 +++++++++++++++++++++++++
- pkgs/games/starsector/default.nix      | 108 ------------------------
- pkgs/top-level/all-packages.nix        |   4 -
- 3 files changed, 111 insertions(+), 112 deletions(-)
- create mode 100644 pkgs/by-name/st/starsector/package.nix
- delete mode 100644 pkgs/games/starsector/default.nix
+ pkgs/by-name/st/starsector/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/st/starsector/package.nix b/pkgs/by-name/st/starsector/package.nix
-new file mode 100644
-index 000000000000..759591b91080
---- /dev/null
+index 759591b91080..1f3eceec9c58 100644
+--- a/pkgs/by-name/st/starsector/package.nix
 +++ b/pkgs/by-name/st/starsector/package.nix
-@@ -0,0 +1,111 @@
-+{
-+  lib,
-+  fetchzip,
-+  libGL,
-+  makeWrapper,
-+  openal,
-+  openjdk17,
-+  stdenv,
-+  xorg,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  writeScript,
-+}:
-+let
-+  openjdk = openjdk17;
-+in
-+stdenv.mkDerivation rec {
-+  pname = "starsector";
-+  version = "0.98a-RC7";
-+
-+  src = fetchzip {
-+    url = "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-${version}.zip";
-+    sha256 = "sha256-qA4/9AvRWBOIbNKA9U8U7PoPmIwz8wgJZyYFln7LZHw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    xorg.libXxf86vm
-+    openal
-+    libGL
-+  ];
-+
-+  dontBuild = true;
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "starsector";
-+      exec = "starsector";
-+      icon = "starsector";
-+      comment = meta.description;
-+      genericName = "starsector";
-+      desktopName = "Starsector";
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-+  # need to cd into $out in order for classpath to pick up correct jar files
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/starsector
-+    rm -r jre_linux # remove bundled jre7
-+    rm starfarer.api.zip
-+    cp -r ./* $out/share/starsector
-+
-+    mkdir -p $out/share/icons/hicolor/64x64/apps
-+    ln -s $out/share/starsector/graphics/ui/s_icon64.png \
-+      $out/share/icons/hicolor/64x64/apps/starsector.png
-+
-+    wrapProgram $out/share/starsector/starsector.sh \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          openjdk
-+          xorg.xrandr
-+        ]
-+      } \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs} \
-+      --run 'mkdir -p ''${XDG_DATA_HOME:-~/.local/share}/starsector' \
-+      --chdir "$out/share/starsector"
-+    ln -s $out/share/starsector/starsector.sh $out/bin/starsector
-+
-+    runHook postInstall
-+  '';
-+
-+  # it tries to run everything with relative paths, which makes it CWD dependent
-+  # also point mod, screenshot, and save directory to $XDG_DATA_HOME
-+  # additionally, add some GC options to improve performance of the game,
-+  # remove flags "PermSize" and "MaxPermSize" that were removed with Java 8 and
-+  # pass-through CLI args ($@) to the JVM.
-+  postPatch = ''
-+    substituteInPlace starsector.sh \
-+      --replace-fail "./jre_linux/bin/java" "${lib.getExe openjdk}" \
-+      --replace-fail "./native/linux" "$out/share/starsector/native/linux" \
-+      --replace-fail "./compiler_directives.txt" "$out/share/starsector/compiler_directives.txt" \
-+      --replace-fail "=." "=\''${XDG_DATA_HOME:-\$HOME/.local/share}/starsector" \
-+      --replace-fail "com.fs.starfarer.StarfarerLauncher" "\"\$@\" com.fs.starfarer.StarfarerLauncher"
-+  '';
-+
-+  passthru.updateScript = writeScript "starsector-update-script" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl gnugrep common-updater-scripts
-+    set -eou pipefail;
-+    version=$(curl -s https://fractalsoftworks.com/preorder/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)" | head -1)
-+    update-source-version ${pname} "$version" --file=./pkgs/by-name/st/starsector/package.nix
-+  '';
-+
-+  meta = with lib; {
-+    description = "Open-world single-player space-combat, roleplaying, exploration, and economic game";
-+    homepage = "https://fractalsoftworks.com";
-+    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [
-+      bbigras
-+      rafaelrc
-+    ];
-+  };
-+}
-diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
-deleted file mode 100644
-index fe6621ab0468..000000000000
---- a/pkgs/games/starsector/default.nix
-+++ /dev/null
-@@ -1,108 +0,0 @@
--{
--  lib,
--  fetchzip,
--  libGL,
--  makeWrapper,
--  openal,
--  openjdk,
--  stdenv,
--  xorg,
--  copyDesktopItems,
--  makeDesktopItem,
--  writeScript,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "starsector";
+@@ -16,11 +16,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "starsector";
 -  version = "0.98a-RC7";
--
--  src = fetchzip {
--    url = "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-${version}.zip";
++  version = "0.98a-RC8";
+ 
+   src = fetchzip {
+     url = "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-${version}.zip";
 -    sha256 = "sha256-qA4/9AvRWBOIbNKA9U8U7PoPmIwz8wgJZyYFln7LZHw=";
--  };
--
--  nativeBuildInputs = [
--    copyDesktopItems
--    makeWrapper
--  ];
--  buildInputs = [
--    xorg.libXxf86vm
--    openal
--    libGL
--  ];
--
--  dontBuild = true;
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = "starsector";
--      exec = "starsector";
--      icon = "starsector";
--      comment = meta.description;
--      genericName = "starsector";
--      desktopName = "Starsector";
--      categories = [ "Game" ];
--    })
--  ];
--
--  # need to cd into $out in order for classpath to pick up correct jar files
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin $out/share/starsector
--    rm -r jre_linux # remove bundled jre7
--    rm starfarer.api.zip
--    cp -r ./* $out/share/starsector
--
--    mkdir -p $out/share/icons/hicolor/64x64/apps
--    ln -s $out/share/starsector/graphics/ui/s_icon64.png \
--      $out/share/icons/hicolor/64x64/apps/starsector.png
--
--    wrapProgram $out/share/starsector/starsector.sh \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          openjdk
--          xorg.xrandr
--        ]
--      } \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs} \
--      --run 'mkdir -p ''${XDG_DATA_HOME:-~/.local/share}/starsector' \
--      --chdir "$out/share/starsector"
--    ln -s $out/share/starsector/starsector.sh $out/bin/starsector
--
--    runHook postInstall
--  '';
--
--  # it tries to run everything with relative paths, which makes it CWD dependent
--  # also point mod, screenshot, and save directory to $XDG_DATA_HOME
--  # additionally, add some GC options to improve performance of the game,
--  # remove flags "PermSize" and "MaxPermSize" that were removed with Java 8 and
--  # pass-through CLI args ($@) to the JVM.
--  postPatch = ''
--    substituteInPlace starsector.sh \
--      --replace-fail "./jre_linux/bin/java" "${openjdk}/bin/java" \
--      --replace-fail "./native/linux" "$out/share/starsector/native/linux" \
--      --replace-fail "./compiler_directives.txt" "$out/share/starsector/compiler_directives.txt" \
--      --replace-fail "=." "=\''${XDG_DATA_HOME:-\$HOME/.local/share}/starsector" \
--      --replace-fail "com.fs.starfarer.StarfarerLauncher" "\"\$@\" com.fs.starfarer.StarfarerLauncher"
--  '';
--
--  passthru.updateScript = writeScript "starsector-update-script" ''
--    #!/usr/bin/env nix-shell
--    #!nix-shell -i bash -p curl gnugrep common-updater-scripts
--    set -eou pipefail;
--    version=$(curl -s https://fractalsoftworks.com/preorder/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)" | head -1)
--    update-source-version ${pname} "$version" --file=./pkgs/games/starsector/default.nix
--  '';
--
--  meta = with lib; {
--    description = "Open-world single-player space-combat, roleplaying, exploration, and economic game";
--    homepage = "https://fractalsoftworks.com";
--    sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [
--      bbigras
--      rafaelrc
--    ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39635a6a0939..5a5d7fea5154 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15232,10 +15232,6 @@ with pkgs;
-     buildShareware = true;
++    sha256 = "sha256-W/6QpgKbUJC+jWOlAOEEGStee5KJuLi020kRtPQXK3U=";
    };
  
--  starsector = callPackage ../games/starsector {
--    openjdk = openjdk17;
--  };
--
-   scummvm = callPackage ../games/scummvm { };
- 
-   inherit (callPackage ../games/scummvm/games.nix { })
+   nativeBuildInputs = [

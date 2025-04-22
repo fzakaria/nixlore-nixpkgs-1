@@ -1,10 +1,12 @@
-From: "evlli" <evlli@users.noreply.github.com>
+From: "Evelyn Alicke" <dev@evl.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ssh: use override priorities to set SSH_AUTH_SOCK
-Date: Tue, 22 Apr 2025 16:12:50 +0000
-Message-ID: <400878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ssh: use override priorities to set SSH_AUTH_SOCK
+Date: Tue, 22 Apr 2025 16:12:51 +0000
+Message-ID: <400878.patch.66c55f9e256b@nixpkgs.nixlore.dev>
+In-Reply-To: <400878@nixpkgs.nixlore.dev>
+References: <400878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400878/commits/66c55f9e256bbf0bf007a55557a77b529fe45cc3
 X-GitHub-Login: evlli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,77 @@ Content-Transfer-Encoding: 8bit
 
 these changes ensure that any conflicting two servies providing an SSH_AUTH_SOCK will conflict by default if they're both enabled, making the user set a higher priority on the service of their choosing or just enable the other service they don't wish to use.
 
-setting the env var unconditionally is intentional, if the env var is not overwritten intentionally, it is likely impure runtime magic which we would like to avoid :c
-
-~removing the asserts is debatable, as it undoubtably worsens the user experience if a conflit occours.
-please leave feedback as how to best solve this problem.~
-
-i have removed the asserts in favor of `addErrorContext` to provide extra information in case of conflict. I belive this is the best solution.
-
-i would like to keep this as a single commit even though it changes 4 modules, because it preserves the context of any individual change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+asserts are replaced by addErrorContext, which gives the user some helpful information if they have another agent enabled already
 ---
+ nixos/modules/programs/gnupg.nix                | 17 +++++------------
+ nixos/modules/programs/ssh.nix                  | 11 +++++------
+ .../modules/services/security/yubikey-agent.nix |  8 +++-----
+ 3 files changed, 13 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400878
-base-commit: 184ca6e55f54c1d947dd12dad3d5df14fae4c125
+diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+index b8e88aa64023..fb364901df8b 100644
+--- a/nixos/modules/programs/gnupg.nix
++++ b/nixos/modules/programs/gnupg.nix
+@@ -226,17 +226,10 @@ in
+       Match host * exec "${pkgs.runtimeShell} -c '${cfg.package}/bin/gpg-connect-agent --quiet updatestartuptty /bye >/dev/null 2>&1'"
+     '';
+ 
+-    environment.extraInit = mkIf cfg.agent.enableSSHSupport ''
+-      if [ -z "$SSH_AUTH_SOCK" ]; then
+-        export SSH_AUTH_SOCK=$(${cfg.package}/bin/gpgconf --list-dirs agent-ssh-socket)
+-      fi
+-    '';
+-
+-    assertions = [
+-      {
+-        assertion = cfg.agent.enableSSHSupport -> !config.programs.ssh.startAgent;
+-        message = "You can't use ssh-agent and GnuPG agent with SSH support enabled at the same time!";
+-      }
+-    ];
++    environment.variables.SSH_AUTH_SOCK = lib.mkIf cfg.agent.enableSSHSupport (
++      builtins.addErrorContext "while setting SSH_AUTH_SOCK, did you enable another agent already?" (
++        lib.mkDefault "$(${cfg.package}/bin/gpgconf --list-dirs agent-ssh-socket)"
++      )
++    );
+   };
+ }
+diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+index 443878715bc0..e65536aa6cb0 100644
+--- a/nixos/modules/programs/ssh.nix
++++ b/nixos/modules/programs/ssh.nix
+@@ -397,12 +397,11 @@ in
+       environment.DISPLAY = "fake"; # required to make ssh-agent start $SSH_ASKPASS
+     };
+ 
+-    environment.extraInit = lib.optionalString cfg.startAgent ''
+-      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
+-        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
+-      fi
+-    '';
+-
++    environment.variables.SSH_AUTH_SOCK = lib.mkIf cfg.startAgent (
++      builtins.addErrorContext "while setting SSH_AUTH_SOCK, did you enable another agent already?" (
++        lib.mkDefault "$XDG_RUNTIME_DIR/ssh-agent"
++      )
++    );
+     environment.variables.SSH_ASKPASS = lib.optionalString cfg.enableAskPassword cfg.askPassword;
+ 
+   };
+diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
+index 0cfc34b13553..bea9ac751f62 100644
+--- a/nixos/modules/services/security/yubikey-agent.nix
++++ b/nixos/modules/services/security/yubikey-agent.nix
+@@ -51,10 +51,8 @@ in
+     # Yubikey-agent expects pcsd to be running in order to function.
+     services.pcscd.enable = true;
+ 
+-    environment.extraInit = ''
+-      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
+-        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/yubikey-agent/yubikey-agent.sock"
+-      fi
+-    '';
++    environment.variables.SSH_AUTH_SOCK = builtins.addErrorContext "while setting SSH_AUTH_SOCK, did you enable another agent already?" (
++      lib.mkDefault "$XDG_RUNTIME_DIR/yubikey-agent/yubikey-agent.sock"
++    );
+   };
+ }

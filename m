@@ -1,50 +1,81 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buf: 1.52.1 -> 1.55.1
-Date: Tue, 22 Apr 2025 13:29:18 +0000
-Message-ID: <400847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buf: 1.53.0 -> 1.55.1
+Date: Tue, 22 Apr 2025 13:29:19 +0000
+Message-ID: <400847.patch.3779cd9fc1d4@nixpkgs.nixlore.dev>
+In-Reply-To: <400847@nixpkgs.nixlore.dev>
+References: <400847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400847/commits/3779cd9fc1d4a0518307f2f31e3b3f1f5e6b5b24
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bufbuild/buf/releases/tag/v1.53.0
 https://github.com/bufbuild/buf/releases/tag/v1.54.0
 https://github.com/bufbuild/buf/releases/tag/v1.55.0
 https://github.com/bufbuild/buf/releases/tag/v1.55.1
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/by-name/bu/buf/package.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix |  4 ----
+ 2 files changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400847
-base-commit: 01c5408b73f5a6d07fb96022364aaa589785a3a3
+diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
+index 3ef29d223170..eb93cae6c90d 100644
+--- a/pkgs/by-name/bu/buf/package.nix
++++ b/pkgs/by-name/bu/buf/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  protobuf_26,
++  protobuf,
+   git,
+   testers,
+   buf,
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "buf";
+-  version = "1.52.1";
++  version = "1.55.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bufbuild";
+     repo = "buf";
+     rev = "v${version}";
+-    hash = "sha256-oHmTOQBvuJWQdmC/LL72r+n2uwaQC8z3/1BRM0NzMbI=";
++    hash = "sha256-41IY2P2s9kCV6aQh5vg7xVmu4Ovl9gakGmgcI/QSwfw=";
+   };
+ 
+-  vendorHash = "sha256-+zJ2pCLyXnqFOIWWfnhAzSnUOjQSDo4AqCxBNNZED7E=";
++  vendorHash = "sha256-2kg7VXIFKXXY1uDUSV3+4vo6GYwnxyvJIZ/a8j99lhk=";
+ 
+   patches = [
+     # Skip a test that requires networking to be available to work.
+@@ -36,7 +36,7 @@ buildGoModule rec {
+ 
+   nativeCheckInputs = [
+     git # Required for TestGitCloner
+-    protobuf_26 # Required for buftesting.GetProtocFilePaths
++    protobuf # Required for buftesting.GetProtocFilePaths
+   ];
+ 
+   checkFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 712dd8d6eca9..938a1995c1cd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -340,10 +340,6 @@ with pkgs;
+     ];
+   } ../build-support/setup-hooks/gog-unpack.sh;
+ 
+-  buf = callPackage ../by-name/bu/buf/package.nix {
+-    buildGoModule = buildGo123Module;
+-  };
+-
+   buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
+ 
+   buildFHSEnv = buildFHSEnvBubblewrap;

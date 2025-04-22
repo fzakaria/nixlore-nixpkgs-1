@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: use fixed-point mkDerivation
-Date: Tue, 22 Apr 2025 17:03:02 +0000
-Message-ID: <399829.c2821950704@nixpkgs.nixlore.dev>
-In-Reply-To: <399829@nixpkgs.nixlore.dev>
-References: <399829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rapid-photo-downloader: 0.9.34 -> 0.9.36
+Date: Tue, 22 Apr 2025 18:08:11 +0000
+Message-ID: <399667.c2822097042@nixpkgs.nixlore.dev>
+In-Reply-To: <399667@nixpkgs.nixlore.dev>
+References: <399667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399829#issuecomment-2821950704
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399667#issuecomment-2822097042
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for your comments! For my future reference; for a Python library that builds against multiple Python versions, I should use the latest version in my commit message?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5407
+I am not sure why `dependencies` was not used, but it seems this can be used indeed.

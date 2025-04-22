@@ -1,40 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] rPackages.AneuFinder: fix build
-Date: Tue, 22 Apr 2025 20:23:00 +0000
-Message-ID: <400924.patch.fccedfe9134e@nixpkgs.nixlore.dev>
-In-Reply-To: <400924@nixpkgs.nixlore.dev>
-References: <400924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.galois: 0.4.4 -> 0.4.5
+Date: Tue, 22 Apr 2025 20:23:29 +0000
+Message-ID: <400773.r2785244120@nixpkgs.nixlore.dev>
+In-Reply-To: <400773@nixpkgs.nixlore.dev>
+References: <400773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400924/commits/fccedfe9134e89f3d49a011c2368f576a829cfda
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400773#pullrequestreview-2785244120
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strict R headers are now the default. This removes the legacy
-definitions of ‘PI’, ‘Calloc’, ‘Realloc’ and ‘Free’: use ‘M_PI’,
-‘R_Calloc’, ‘R_Realloc’ or ‘R_Free’ instead.
----
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index b68ec66e6f22..18594dae6f46 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1940,6 +1940,14 @@ let
-       postPatch = "patchShebangs configure";
-     });
- 
-+    AneuFinder = old.AneuFinder.overrideAttrs (attrs: {
-+      postPatch = ''
-+        substituteInPlace src/utility.cpp src/densities.cpp src/loghmm.cpp src/scalehmm.cpp \
-+          --replace-fail "Calloc(" "R_Calloc(" \
-+          --replace-fail "Free(" "R_Free("
-+      '';
-+    });
-+
-     b64 = old.b64.overrideAttrs (attrs: {
-       nativeBuildInputs =
-         with pkgs;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

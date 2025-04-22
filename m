@@ -1,15 +1,18 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "LowYieldFire" <LowYieldFire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixiecore: 2020-03-25 -> 0-unstable-2024-05-31 + add myself as maintainer
-Date: Sat, 19 Apr 2025 23:12:32 +0000
-Message-ID: <378513.c2816900188@nixpkgs.nixlore.dev>
-In-Reply-To: <378513@nixpkgs.nixlore.dev>
-References: <378513@nixpkgs.nixlore.dev>
+Subject: Re: Package request: goose
+Date: Tue, 22 Apr 2025 16:36:12 +0000
+Message-ID: <378090.c2821882587@nixpkgs.nixlore.dev>
+In-Reply-To: <378090@nixpkgs.nixlore.dev>
+References: <378090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378513#issuecomment-2816900188
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378090#issuecomment-2821882587
+X-GitHub-Login: LowYieldFire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that pixiecore is deprecated so people using it like me should start keeping an eye out for an alternative.
+Now that we have the CLI it would be great to see the Goose desktop UI packaged in Nixpkgs as well.
+It's an Electron application ([goose/ui/desktop](https://github.com/block/goose/tree/main/ui/desktop)), which generally makes packaging it with Nix feasible.
+
+For reference, there's ongoing work to package it for Debian ([block/goose#2070](https://github.com/block/goose/pull/2070)), which might offer helpful insights or steps.

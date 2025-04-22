@@ -1,49 +1,72 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] edopro: 40.1.4 -> 41.0.2
-Date: Tue, 22 Apr 2025 20:30:06 +0000
-Message-ID: <400930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] edopro: Fix passthru.updateScript
+Date: Tue, 22 Apr 2025 20:30:07 +0000
+Message-ID: <400930.patch.06727476d178@nixpkgs.nixlore.dev>
+In-Reply-To: <400930@nixpkgs.nixlore.dev>
+References: <400930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400930/commits/06727476d178e2ca79d8ce6f7c6f71be65840015
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![20250422_22h22m42s_grim](https://github.com/user-attachments/assets/840bdb36-fa1e-4395-88ef-79286d620fe3)
-
-*Bagoosker*
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Error output was not getting printed to stderr, so running it via update.nix wouldn't display the error
+- Fetched latest irrlicht was getting overridden by fixed irrlicht rev, meaning that irrlicht would never get an update
 ---
+ pkgs/by-name/ed/edopro/update.py | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400930
-base-commit: 9df75aa2c4d05fb99365e5a6adcdd1ce88a39d2f
+diff --git a/pkgs/by-name/ed/edopro/update.py b/pkgs/by-name/ed/edopro/update.py
+index c7594b758d21..5e0efed21ddc 100755
+--- a/pkgs/by-name/ed/edopro/update.py
++++ b/pkgs/by-name/ed/edopro/update.py
+@@ -2,6 +2,7 @@
+ #! nix-shell -i python -p nix-prefetch-github python3Packages.githubkit
+ import json
+ import subprocess
++import sys
+ 
+ from githubkit import GitHub, UnauthAuthStrategy
+ from githubkit.versions.latest.models import (
+@@ -15,15 +16,11 @@ DEPS_PATH: str = "./pkgs/by-name/ed/edopro/deps.nix"
+ with GitHub(UnauthAuthStrategy()) as github:
+     edopro: Tag = github.rest.repos.list_tags("edo9300", "edopro").parsed_data[0]
+ 
+-    # This dep is not versioned in anyway and is why we check below to see if this is a new version.
++    # This dep is not versioned in any way and is why we check below to see if this is a new version.
+     irrlicht: Commit = github.rest.repos.list_commits(
+         "edo9300", "irrlicht1-8-4"
+     ).parsed_data[0]
+ 
+-    irrlicht: Commit = github.rest.repos.get_commit(
+-        "edo9300", "irrlicht1-8-4", "7edde28d4f8c0c3589934c398a3a441286bb7c22"
+-    ).parsed_data
+-
+ 
+ edopro_working_version: str = ""
+ try:
+@@ -32,11 +29,11 @@ try:
+             if "edopro-version" in line:
+                 edopro_working_version = line.split('"')[1]
+ except FileNotFoundError:
+-    print("Error: Dep file not found.")
++    print("Error: Dep file not found.", file=sys.stderr)
+     exit(2)
+ 
+ if edopro_working_version == "":
+-    print("Working version is unbound")
++    print("Working version is unbound", file=sys.stderr)
+     exit(5)
+ 
+ if edopro_working_version == edopro.name:
+@@ -98,7 +95,7 @@ with open(DEPS_PATH, "w") as file:
+   edopro-version = "{edopro.name}";
+   edopro-rev = "{edopro.commit.sha}";
+   edopro-hash = "{edopro_hash}";
+-  irrlicht-version = "{"1.9.0-unstable-" + irrlicht.commit.committer.date.split("T")[0]}";
++  irrlicht-version = "{"1.9.0-unstable-" + irrlicht.commit.committer.date.strftime("%Y-%m-%d")}";
+   irrlicht-rev = "{irrlicht.sha}";
+   irrlicht-hash = "{irrlicht_hash}";
+ }}

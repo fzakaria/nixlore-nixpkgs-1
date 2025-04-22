@@ -1,26 +1,29 @@
 From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongodb-atlas-cli: init at 1.42.0
-Date: Tue, 22 Apr 2025 13:03:00 +0000
-Message-ID: <398530.c2821263593@nixpkgs.nixlore.dev>
-In-Reply-To: <398530@nixpkgs.nixlore.dev>
-References: <398530@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 13:06:10 +0000
+Message-ID: <398530.rc2054077182@nixpkgs.nixlore.dev>
+In-Reply-To: <398530.patch.a09871dc9835@nixpkgs.nixlore.dev>
+References: <398530@nixpkgs.nixlore.dev> <398530.patch.a09871dc9835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398530#issuecomment-2821263593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398530#discussion_r2054077182
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      package = mongodb-atlas-cli;
+> +      version = "v${version}";
+> +    };
+> +  };
+> +
+> +  meta = {
+> +    homepage = "https://www.mongodb.com/try/download/shell";
+> +    description = "MongoDB Atlas CLI";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+maybe a better description of what this package actually does.
 
-Command: `nixpkgs-review pr 398530`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mongodb-atlas-cli
+>The MongoDB Atlas CLI is a modern command line interface that enables you to manage MongoDB Atlas from the terminal.

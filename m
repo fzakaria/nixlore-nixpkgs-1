@@ -1,19 +1,15 @@
-From: "Zombiefleischer" <Zombiefleischer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.4 -> 1.2.2
-Date: Tue, 22 Apr 2025 21:19:26 +0000
-Message-ID: <399309.r2785406644@nixpkgs.nixlore.dev>
-In-Reply-To: <399309@nixpkgs.nixlore.dev>
-References: <399309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: fix update.sh script according to new structure
+Date: Tue, 22 Apr 2025 21:34:15 +0000
+Message-ID: <399444.merged.1745357655@nixpkgs.nixlore.dev>
+In-Reply-To: <399444@nixpkgs.nixlore.dev>
+References: <399444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399309#pullrequestreview-2785406644
-X-GitHub-Login: Zombiefleischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399444
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and works :+1:
-
-Reviewed-by: Zombiefleischer <Zombiefleischer@users.noreply.github.com>
+Merged into master as a3a9b2f7d76bf1e4d7fe17cf64e9ef073cad3884.

@@ -1,21 +1,48 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
-Date: Tue, 22 Apr 2025 18:36:39 +0000
-Message-ID: <400760.c2822165018@nixpkgs.nixlore.dev>
-In-Reply-To: <400760@nixpkgs.nixlore.dev>
-References: <400760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] furnace: fix deps after SDL2 migration
+Date: Tue, 22 Apr 2025 18:37:02 +0000
+Message-ID: <400902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#issuecomment-2822165018
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400902
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Guelakais Thank you for your contribution. I’d like to share some personal feedback as well.
+libGL is no longer propagated by SDL2, see #393386
 
-First, I’ve been reviewing PRs in this project for over four years now, entirely on a voluntary basis. I do it because I care about the project and believe in its value. That said, I found your attitude toward the review process frustrating at times. It made me feel like my time wasn’t respected, which led me to lose patience and cut corners — assuming, perhaps unfairly, that you were being deliberately difficult.
+fixes #400899
+## Things done
 
-Second, as I’ve already mentioned elsewhere, I apologise for closing your previous PR too quickly. I wasn’t aware that such a PR title was acceptable. I’ve learned something new from this, and I appreciate the opportunity to grow from it.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Finally, I genuinely hope the next PR goes more smoothly. I’m not here to block anyone or hold grudges against contributors. But I do value my time, and if I feel that it’s being wasted, I won’t hesitate to close a PR without further discussion. That said, I hope we can move forward positively, and that you’ll continue to enjoy contributing here.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400902
+base-commit: 9c3177de071343a4d2e9ae71828fde9010de7838

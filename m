@@ -1,17 +1,28 @@
-From: "Morxemplum" <Morxemplum@users.noreply.github.com>
+From: "ed9w2in6" <ed9w2in6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mcpelauncher-ui-qt
-Date: Tue, 22 Apr 2025 23:56:17 +0000
-Message-ID: <400889.c2822738185@nixpkgs.nixlore.dev>
-In-Reply-To: <400889@nixpkgs.nixlore.dev>
-References: <400889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor mas package + update from 1.9.0 release -> 2.1.0 release
+Date: Tue, 22 Apr 2025 23:58:03 +0000
+Message-ID: <400745.rc2055059077@nixpkgs.nixlore.dev>
+In-Reply-To: <400745.rc2054689123@nixpkgs.nixlore.dev>
+References: <400745@nixpkgs.nixlore.dev> <400745.rc2054689123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400889#issuecomment-2822738185
-X-GitHub-Login: Morxemplum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400745#discussion_r2055059077
+X-GitHub-Login: ed9w2in6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the pull request that you have linked seems to close an issue that produces pretty much the same log output that you have included in this issue. As the original issue describes, this is a failure with Qt 6.9.0, which has been merged into nixpkgs a few weeks back.
+> diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
+> @@ -1,65 +1,84 @@
+> [...]
+> +  },
+> +  releaseSrc ? fetchurl {
+> +    url = "https://github.com/mas-cli/mas/releases/download/${repoRev}/mas-${version}.pkg";
+> +    hash = "sha256-pT8W/ZdNP7Fv5nyTX9vKbTa2jIk3THN1HVCmuEIibfc=";
+> +    name = "mas-${version}.pkg";
+> +  },
+> +  enableSwiftDylibFix ? false,
+> +  masBuildFromSource ? false,
 
-As this pull request is fairly recent, there currently is no point release that incorporates the needed patch. We'll need to fetchpatch as a workaround until the next release comes out.
+One more question: Is calling `fetchFromGithub` at the parameters here acceptable in nixpkgs in general?
+The reason I did this here is to allow overriding, is this the right way?

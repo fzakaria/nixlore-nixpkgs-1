@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] supertag: drop package
-Date: Sun, 20 Apr 2025 12:50:56 +0000
-Message-ID: <385889.merged.1745153456@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 05:51:00 +0000
+Message-ID: <385889.c2820142841@nixpkgs.nixlore.dev>
 In-Reply-To: <385889@nixpkgs.nixlore.dev>
 References: <385889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385889
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385889#issuecomment-2820142841
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 882c12745ada0a5596575871b78ed7cd07d2dee7.
+@Aleksanaa: Thanks. I have somewhat lost track of GitHub notifications and have forgotten this PR. Also thanks to @donovanglover and @LordGrimmauld.

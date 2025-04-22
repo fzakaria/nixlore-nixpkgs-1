@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sentry-sdk: disable tests on darwin
-Date: Tue, 22 Apr 2025 15:54:29 +0000
-Message-ID: <400868.merged.1745337269@nixpkgs.nixlore.dev>
-In-Reply-To: <400868@nixpkgs.nixlore.dev>
-References: <400868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] linien-gui: fix build
+Date: Tue, 22 Apr 2025 16:00:24 +0000
+Message-ID: <400799.rc2054416190@nixpkgs.nixlore.dev>
+In-Reply-To: <400799.rc2054170576@nixpkgs.nixlore.dev>
+References: <400799@nixpkgs.nixlore.dev> <400799.rc2054170576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400868
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2054416190
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72a2620488b7002ddc38e0996beae1fc8587f222.
+> diff --git a/pkgs/by-name/li/linien-gui/package.nix b/pkgs/by-name/li/linien-gui/package.nix
+> @@ -4,16 +4,44 @@
+> [...]
+>  
+> -python3.pkgs.buildPythonApplication rec {
+> +let
+> +  loosenNumpy =
+> +    p: pattern:
+> +    p.overridePythonAttrs (old: {
+> +      postPatch =
+> +        (old.postPatch or "")
+
+Not 100% sure. Is it?

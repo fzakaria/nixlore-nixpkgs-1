@@ -1,27 +1,25 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
-Date: Tue, 22 Apr 2025 10:58:57 +0000
-Message-ID: <400760.rc2053874130@nixpkgs.nixlore.dev>
-In-Reply-To: <400760.rc2053848557@nixpkgs.nixlore.dev>
-References: <400760@nixpkgs.nixlore.dev> <400760.rc2053848557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic: bump electron version
+Date: Tue, 22 Apr 2025 10:59:46 +0000
+Message-ID: <400790.c2820956577@nixpkgs.nixlore.dev>
+In-Reply-To: <400790@nixpkgs.nixlore.dev>
+References: <400790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#discussion_r2053874130
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400790#issuecomment-2820956577
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +        export HOME=$TMPDIR
-> +        cat > test_file.py << 'EOF'
-> +        def hello_world():
-> +            print("Hello, world!")
-> +        EOF
-> +        scspell test_file.py
-> +      '';
-> +    };
+Just as a semi-related cleanup, you could also use the more correct headers for rebuilding the native deps
 
-So I understand to replace version test with the [`versionCheckHook`](https://nixos.org/manual/nixpkgs/stable/#versioncheckhook). What speaks against the other tests?
+```patch
+-    # taken from https://nixos.org/manual/nixpkgs/stable/#javascript-tool-specific
+-    mkdir -p $HOME/.node-gyp/${nodejs.version}
+-    echo 9 > $HOME/.node-gyp/${nodejs.version}/installVersion
+-    ln -sfv ${nodejs}/include $HOME/.node-gyp/${nodejs.version}
+-    export npm_config_nodedir=${nodejs}
++    export npm_config_nodedir=${electron.headers}
+```
+(I'm not sure what the first few lines actually achieved, it seemed to work without it)

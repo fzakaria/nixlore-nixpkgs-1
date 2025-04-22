@@ -1,26 +1,27 @@
-From: "ed9w2in6" <ed9w2in6@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dysk: platform meta declare linux support only
-Date: Tue, 22 Apr 2025 23:28:04 +0000
-Message-ID: <400833.rc2055017846@nixpkgs.nixlore.dev>
-In-Reply-To: <400833.rc2054122851@nixpkgs.nixlore.dev>
-References: <400833@nixpkgs.nixlore.dev> <400833.rc2054122851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cebra: init at 0.5.0
+Date: Tue, 22 Apr 2025 23:29:21 +0000
+Message-ID: <400673.rc2055018777@nixpkgs.nixlore.dev>
+In-Reply-To: <400673.rc2054819591@nixpkgs.nixlore.dev>
+References: <400673@nixpkgs.nixlore.dev> <400673.rc2054819591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400833#discussion_r2055017846
-X-GitHub-Login: ed9w2in6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400673#discussion_r2055018777
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
-> @@ -38,5 +38,10 @@ rustPlatform.buildRustPackage rec {
->        koral
->      ];
->      mainProgram = "dysk";
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +      "i686-linux"
-> +    ];
+> diff --git a/pkgs/development/python-modules/cebra/default.nix b/pkgs/development/python-modules/cebra/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    requests
+> +  ];
+> +
+> +  buildInputs = [
+> +    python3Packages.setuptools
+> +  ];
+> +
+> +  pythonRelaxDeps = [
 
-Done 25eeaba8a150d18460e0165a3f92c1c67f6f0384, thank you @kachick
+ended up getting rid of it

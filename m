@@ -1,29 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
-Date: Tue, 22 Apr 2025 15:08:44 +0000
-Message-ID: <400760.c2821646840@nixpkgs.nixlore.dev>
-In-Reply-To: <400760@nixpkgs.nixlore.dev>
-References: <400760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [24.11] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 22 Apr 2025 15:08:49 +0000
+Message-ID: <400842.c2821647064@nixpkgs.nixlore.dev>
+In-Reply-To: <400842@nixpkgs.nixlore.dev>
+References: <400842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#issuecomment-2821646840
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400842#issuecomment-2821647064
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400760`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- scspell (python312Packages.scspell)
-- scspell.dist (python312Packages.scspell.dist)
-- python313Packages.scspell
-- python313Packages.scspell.dist
+If you have a tmpfs mounted on /tmp, the build might fail. This is not the default on NixOS.

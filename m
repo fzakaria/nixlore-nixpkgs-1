@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cebra: init at 0.5.0
-Date: Tue, 22 Apr 2025 20:37:44 +0000
-Message-ID: <400673.rc2054836969@nixpkgs.nixlore.dev>
-In-Reply-To: <400673.rc2054821603@nixpkgs.nixlore.dev>
-References: <400673@nixpkgs.nixlore.dev> <400673.rc2054821603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 2.1.11 -> 2.1.12
+Date: Tue, 22 Apr 2025 20:38:07 +0000
+Message-ID: <400931.merged.1745354287@nixpkgs.nixlore.dev>
+In-Reply-To: <400931@nixpkgs.nixlore.dev>
+References: <400931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400673#discussion_r2054836969
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400931
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cebra/default.nix b/pkgs/development/python-modules/cebra/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  meta = {
-> +    changelog = "https://github.com/AdaptiveMotorControlLab/CEBRA/releases/tag/${version}";
-> +    description = "Learnable latent embeddings for joint behavioral and neural analysis";
-> +    homepage = "https://cebra.ai/";
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ lib.maintainers.FKouhai ];
-> +    platforms = [
-> +      "x86_64-linux"
-
-I believe pytorch is supported on {x86_64,aarch64}-{linux,darwin}, maybe leave platforms unset (defaults to python's platforms)?
+Merged into master as eed56a3cdd2df09691aed1e6b9e90e36af731592.

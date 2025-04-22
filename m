@@ -1,49 +1,78 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pureref: add desktop shortcut
-Date: Tue, 22 Apr 2025 19:53:32 +0000
-Message-ID: <400917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pureref: add desktop shortcut
+Date: Tue, 22 Apr 2025 19:53:33 +0000
+Message-ID: <400917.patch.cafc96cc1ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <400917@nixpkgs.nixlore.dev>
+References: <400917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400917/commits/cafc96cc1ba136b4727cd8ace847ffa1dfa2458c
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add desktop shortcut and other data, by extracting `/usr/share` from the `.deb` package.
-
-The binary from the `.deb` package is still just an AppImage executable, so we can keep using `appimageTools.wrapType1`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pu/pureref/package.nix | 30 +++++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400917
-base-commit: 2f201624aa789a0899f3501f2f04be8baabf046b
+diff --git a/pkgs/by-name/pu/pureref/package.nix b/pkgs/by-name/pu/pureref/package.nix
+index d9ff3269f162..069ff4f7e3a3 100644
+--- a/pkgs/by-name/pu/pureref/package.nix
++++ b/pkgs/by-name/pu/pureref/package.nix
+@@ -5,26 +5,39 @@
+   curl,
+   gnugrep,
+   cacert,
++  dpkg,
+ }:
+-
+-appimageTools.wrapType1 rec {
+-  pname = "pureref";
++let
+   version = "2.0.3";
+-
+-  src =
+-    runCommand "PureRef-${version}_x64.Appimage"
++  deb =
++    runCommand "PureRef-${version}_x64"
+       {
+         nativeBuildInputs = [
+           curl
+           gnugrep
+           cacert
++          dpkg
+         ];
+-        outputHash = "sha256-0iR1cP2sZvWWqKwRAwq6L/bmIBSYHKrlI8u8V2hANfM=";
++        outputHash = "sha256-VdKu1YQa+//FbNWqgTPoUhY4pSekgVohI53D4i5hVkQ=";
++        outputHashMode = "recursive";
+       }
+       ''
+         key="$(curl -A 'nixpkgs/Please contact maintainer if there is an issue' "https://www.pureref.com/download.php" --silent | grep '%3D%3D' | cut -d '"' -f2)"
+-        curl -L "https://www.pureref.com/files/build.php?build=LINUX64.Appimage&version=${version}&downloadKey=$key" --output $out
++        curl -L "https://www.pureref.com/files/build.php?build=LINUX64.deb&version=${version}&downloadKey=$key" --output $name.deb
++        dpkg-deb -x $name.deb $out
++        chmod 755 $out
+       '';
++in
++appimageTools.wrapType1 {
++  pname = "pureref";
++  inherit version;
++
++  src = "${deb}/usr/bin/PureRef";
++
++  extraInstallCommands = ''
++    mv $out/bin/pureref $out/bin/PureRef
++    cp -r ${deb}/usr/share $out
++  '';
+ 
+   meta = with lib; {
+     description = "Reference Image Viewer";
+@@ -35,6 +48,7 @@ appimageTools.wrapType1 rec {
+       husjon
+     ];
+     platforms = [ "x86_64-linux" ];
++    mainProgram = "PureRef";
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+   };
+ }

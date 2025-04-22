@@ -1,31 +1,33 @@
-From: "6543" <6543@obermui.de>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm-nm: declare all unix platforms as officially supported
-Date: Tue, 22 Apr 2025 16:16:58 +0000
-Message-ID: <400881.patch.11effb9b9872@nixpkgs.nixlore.dev>
-In-Reply-To: <400881@nixpkgs.nixlore.dev>
-References: <400881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypipe: 0.10.3 -> 0.10.4
+Date: Tue, 22 Apr 2025 16:18:41 +0000
+Message-ID: <400732.c2821840137@nixpkgs.nixlore.dev>
+In-Reply-To: <400732@nixpkgs.nixlore.dev>
+References: <400732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400881/commits/11effb9b9872bceb35c24e8284cedca92cc18679
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400732#issuecomment-2821840137
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slurm-nm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sl/slurm-nm/package.nix b/pkgs/by-name/sl/slurm-nm/package.nix
-index cee4e5ee8f75..13c617d79cd2 100644
---- a/pkgs/by-name/sl/slurm-nm/package.nix
-+++ b/pkgs/by-name/sl/slurm-nm/package.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     description = "Generic network load monitor";
-     homepage = "https://github.com/mattthias/slurm";
-     license = licenses.gpl2Plus;
--    platforms = [ "x86_64-linux" ];
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ mikaelfangel ];
-     mainProgram = "slurm";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400732`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- waypipe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- waypipe

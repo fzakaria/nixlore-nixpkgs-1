@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/hyprland: fix call to wayland-session.nix
-Date: Tue, 22 Apr 2025 23:02:45 +0000
-Message-ID: <400957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hyprland: fix call to wayland-session.nix
+Date: Tue, 22 Apr 2025 23:02:46 +0000
+Message-ID: <400957.patch.5c3ce773b1b3@nixpkgs.nixlore.dev>
+In-Reply-To: <400957@nixpkgs.nixlore.dev>
+References: <400957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400957/commits/5c3ce773b1b31bb78fc7cbf5793edfab0bd3454a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #394858.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 09879a452b37bb07d02599a247cd22aa87b8e864)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/400957
-base-commit: ba64efe057f0cecdc43bf53f26d66cc00a4d3793
+ nixos/modules/programs/wayland/hyprland.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+index d00f2a188d6d..5fa330362aa7 100644
+--- a/nixos/modules/programs/wayland/hyprland.nix
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -115,7 +115,7 @@ in
+       (import ./wayland-session.nix {
+         inherit lib pkgs;
+         enableXWayland = cfg.xwayland.enable;
+-        enableWlrPortal = lib.mkDefault false; # Hyprland has its own portal, wlr is not needed
++        enableWlrPortal = false; # Hyprland has its own portal, wlr is not needed
+       })
+     ]
+   );

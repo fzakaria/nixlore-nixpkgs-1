@@ -1,101 +1,50 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] opengamepadui: use source-built export template
-Date: Tue, 22 Apr 2025 18:24:11 +0000
-Message-ID: <400897.patch.71d45892c994@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] godot: fix compiler environment in scons
+Date: Tue, 22 Apr 2025 18:24:12 +0000
+Message-ID: <400897.patch.43c0c5704655@nixpkgs.nixlore.dev>
 In-Reply-To: <400897@nixpkgs.nixlore.dev>
 References: <400897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400897/commits/71d45892c99471a70bb0e24619651e80555eefa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400897/commits/43c0c570465580f8254a5889e7d498906ef88e92
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opengamepadui/package.nix | 46 +++++++++--------------
- 1 file changed, 17 insertions(+), 29 deletions(-)
+ pkgs/development/tools/godot/common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/op/opengamepadui/package.nix b/pkgs/by-name/op/opengamepadui/package.nix
-index 987c84ca11a4..497f1e03eda1 100644
---- a/pkgs/by-name/op/opengamepadui/package.nix
-+++ b/pkgs/by-name/op/opengamepadui/package.nix
-@@ -1,6 +1,5 @@
- {
-   alsa-lib,
--  autoPatchelfHook,
-   cargo,
-   dbus,
-   fetchFromGitHub,
-@@ -43,34 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoRoot = "extensions";
+diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+index 8f94d6c61812..6d8d178f3a53 100644
+--- a/pkgs/development/tools/godot/common.nix
++++ b/pkgs/development/tools/godot/common.nix
+@@ -24,6 +24,7 @@
+   libXrandr,
+   libXrender,
+   makeWrapper,
++  perl,
+   pkg-config,
+   runCommand,
+   scons,
+@@ -168,6 +169,11 @@ let
+         ./CSharpLanguage-fix-crash-in-reload_assemblies-after-.patch
+       ];
  
-   nativeBuildInputs = [
--    autoPatchelfHook
-     cargo
-     godot_4_4
--    godot_4_4.export-templates-bin
-     pkg-config
-     rustPlatform.cargoSetupHook
-   ];
- 
--  runtimeDependencies = [
--    alsa-lib
--    dbus
--    gamescope
--    hwdata
--    libGL
--    libpulseaudio
--    mesa-demos
--    udev
--    upower
--    vulkan-loader
--    xorg.libX11
--    xorg.libXcursor
--    xorg.libXext
--    xorg.libXi
--    xorg.libXrandr
--    xorg.libXres
--    xorg.libXtst
--  ];
--
-   dontStrip = withDebug;
- 
-   env =
-@@ -81,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-       GODOT = lib.getExe godot_4_4;
-       GODOT_VERSION = lib.elemAt versionAndRelease 0;
-       GODOT_RELEASE = lib.elemAt versionAndRelease 1;
--      EXPORT_TEMPLATE = "${godot_4_4.export-templates-bin}/share/godot/export_templates";
-+      EXPORT_TEMPLATE = "${godot_4_4.export-template}/share/godot/export_templates";
-       BUILD_TYPE = "${finalAttrs.buildType}";
-     };
- 
-@@ -96,11 +73,22 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s "$EXPORT_TEMPLATE" "$HOME"/.local/share/godot/
-   '';
- 
--  postInstall = ''
--    # The Godot binary looks in "../lib" for gdextensions
--    mkdir -p $out/share/lib
--    mv $out/share/opengamepadui/*.so $out/share/lib
--  '';
-+  postInstall =
-+    let
-+      runtimeDependencies = [
-+        gamescope
-+        hwdata
-+        mesa-demos
-+        udev
-+        upower
-+      ];
-+    in
-+    ''
-+      # The Godot binary looks in "../lib" for gdextensions
-+      mkdir -p $out/share/lib
-+      mv $out/share/opengamepadui/*.so $out/share/lib
-+      patchelf --add-rpath ${lib.makeLibraryPath runtimeDependencies} $out/share/lib/*.so
-+    '';
- 
-   passthru.updateScript = nix-update-script { };
- 
++      postPatch = ''
++        # this stops scons from hiding e.g. NIX_CFLAGS_COMPILE
++        perl -pi -e '{ $r += s:(env = Environment\(.*):\1\nenv["ENV"] = os.environ: } END { exit ($r != 1) }' SConstruct
++      '';
++
+       depsBuildBuild = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+         buildPackages.stdenv.cc
+         pkg-config
+@@ -179,6 +185,7 @@ let
+         [
+           autoPatchelfHook
+           installShellFiles
++          perl
+           pkg-config
+           scons
+         ]

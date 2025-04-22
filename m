@@ -1,18 +1,15 @@
-From: "pmeinhold" <pmeinhold@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scipopt-scip: 9.2.1 -> 922
-Date: Tue, 22 Apr 2025 11:40:49 +0000
-Message-ID: <399887.c2821057141@nixpkgs.nixlore.dev>
-In-Reply-To: <399887@nixpkgs.nixlore.dev>
-References: <399887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix stage1 gettext build (with gcc14)
+Date: Tue, 22 Apr 2025 11:58:19 +0000
+Message-ID: <399694.r2783855394@nixpkgs.nixlore.dev>
+In-Reply-To: <399694@nixpkgs.nixlore.dev>
+References: <399694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399887#issuecomment-2821057141
-X-GitHub-Login: pmeinhold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399694#pullrequestreview-2783855394
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I have my own update PR:  #400014 
-With `scipVersion 9.2.2`.
-
-Or should I just add to this one?
+Could you please include the explanation of the change in the commit message, not just the PR body?

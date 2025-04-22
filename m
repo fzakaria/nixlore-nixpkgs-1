@@ -1,27 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] linien-gui: fix build
-Date: Tue, 22 Apr 2025 16:10:26 +0000
-Message-ID: <400799.rc2054431511@nixpkgs.nixlore.dev>
-In-Reply-To: <400799.rc2054170576@nixpkgs.nixlore.dev>
-References: <400799@nixpkgs.nixlore.dev> <400799.rc2054170576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapp: 1.3.5 -> 1.3.6
+Date: Tue, 22 Apr 2025 16:10:39 +0000
+Message-ID: <400846.c2821819123@nixpkgs.nixlore.dev>
+In-Reply-To: <400846@nixpkgs.nixlore.dev>
+References: <400846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2054431511
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400846#issuecomment-2821819123
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linien-gui/package.nix b/pkgs/by-name/li/linien-gui/package.nix
-> @@ -4,16 +4,44 @@
-> [...]
->  
-> -python3.pkgs.buildPythonApplication rec {
-> +let
-> +  loosenNumpy =
-> +    p: pattern:
-> +    p.overridePythonAttrs (old: {
-> +      postPatch =
-> +        (old.postPatch or "")
+## `nixpkgs-review` result
 
-I just checked using `nix repl` and it woukd work without parentheses.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400846`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keymapp

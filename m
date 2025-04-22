@@ -1,49 +1,38 @@
-From: "khabdrick" <khabdrick@users.noreply.github.com>
+From: "Muhammed Ali" <Muhamzyali@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ISSUE_TEMPLATE: Create option for packages without a Hydra build status
-Date: Tue, 22 Apr 2025 06:50:23 +0000
-Message-ID: <400751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ISSUE_TEMPLATE: Create option for packages without a Hydra build status
+Date: Tue, 22 Apr 2025 06:50:24 +0000
+Message-ID: <400751.patch.e704a2098780@nixpkgs.nixlore.dev>
+In-Reply-To: <400751@nixpkgs.nixlore.dev>
+References: <400751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400751/commits/e704a209878098428c8fefc37d6bd4acede9e5e2
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #387305
-
-## Things done
-
-Created an option for in ISSUE_TEMPLATE for build failure report for when a user reports an i686-linux-specific build failure.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/ISSUE_TEMPLATE/04_build_failure.yml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400751
-base-commit: 7416ca5d5a6c4e648cc390469e8cae3c059277a6
+diff --git a/.github/ISSUE_TEMPLATE/04_build_failure.yml b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+index c672361dd56a..e16427171157 100644
+--- a/.github/ISSUE_TEMPLATE/04_build_failure.yml
++++ b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+@@ -60,6 +60,7 @@ body:
+         - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-check-2714.svg" width="20px" align="top" alt="Green Check Mark"> icon near the package entry, then it most likely means it's a local issue with your system. (Maybe you ran out of space?)
+           You can still open a build failure report, but please say '**No, Hydra cannot reproduce this build failure.**' below.
+         - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-question-2754.svg" width="20px" align="top" alt="Gray Question Mark"> icon near the package entry, say '**Hydra is currently rebuilding this package.**'
++        - If Hydra isn't supposed to build the package at all, say '**Hydra doesn’t try to build the package.**'
+         - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-stopsign-1f6d1.svg" width="20px" align="top" alt="Red Stop Sign"> icon near the package entry, then the build job was stopped manually. If this occurs, please coordinate with the [Infrastructure Team](https://matrix.to/#/#infra:nixos.org), and say '**The last build job was manually cancelled.**'
+       options:
+         - "Please select the Hydra Status."
+@@ -67,6 +68,7 @@ body:
+         - "No, Hydra cannot reproduce this build failure."
+         - "Hydra is currently rebuilding this package."
+         - "The last build job was manually cancelled."
++        - "Hydra doesn’t try to build the package."
+       default: 0
+     validations:
+       required: true

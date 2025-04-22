@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uefisettings: updateScript + update to 0-unstable-2024-11-28
-Date: Tue, 22 Apr 2025 09:09:09 +0000
-Message-ID: <398371.c2820673176@nixpkgs.nixlore.dev>
-In-Reply-To: <398371@nixpkgs.nixlore.dev>
-References: <398371@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: libpinyin due to Berkeley DB uid field in generated index files
+Date: Tue, 22 Apr 2025 10:15:35 +0000
+Message-ID: <398375.c2820852637@nixpkgs.nixlore.dev>
+In-Reply-To: <398375@nixpkgs.nixlore.dev>
+References: <398375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398371#issuecomment-2820673176
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398375#issuecomment-2820852637
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+>> Right, so you want to track replacing BDB in other packages in this ticket as well?
+>
+> This would be ideal. Other distros have similar tracking issues regarding BDB usage
 
-https://discourse.nixos.org/t/prs-ready-for-review-december/1711/27
+Makes sense to me - but then perhaps the title should reflect that?
+
+> every package that generates a Berkeley database is by definition unreproducible, it'd be good for us to catch up and remove/fix BDB in Nixpkgs.
+
+That's only if the BDB is created in the build process, I think, right? Still, seems like a good direction.

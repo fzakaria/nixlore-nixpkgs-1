@@ -1,13 +1,13 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
-Date: Tue, 22 Apr 2025 16:22:00 +0000
-Message-ID: <400417.rc2054449745@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 16:33:42 +0000
+Message-ID: <400417.rc2054467166@nixpkgs.nixlore.dev>
 In-Reply-To: <400417.rc2052915050@nixpkgs.nixlore.dev>
 References: <400417@nixpkgs.nixlore.dev> <400417.rc2052915050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#discussion_r2054449745
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#discussion_r2054467166
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          "x86_64-linux"
 > +        ];
 
-> Could you explain why I should avoid from using with lib for meta? Does it have some hidden cost?
-
-It increases eval time with not much of a benefit (#208242)
+oh and you might want to add the version check, looks like ofborg is having some troubles with the build
+https://github.com/NixOS/nixpkgs/pull/400417/checks?check_run_id=40919963293

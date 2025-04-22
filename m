@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] nextcloud: update
-Date: Tue, 22 Apr 2025 12:22:54 +0000
-Message-ID: <400407.c2821160935@nixpkgs.nixlore.dev>
-In-Reply-To: <400407@nixpkgs.nixlore.dev>
-References: <400407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.haproxy: migrate to runTest
+Date: Tue, 22 Apr 2025 12:39:02 +0000
+Message-ID: <400184.r2783964871@nixpkgs.nixlore.dev>
+In-Reply-To: <400184@nixpkgs.nixlore.dev>
+References: <400184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400407#issuecomment-2821160935
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400184#pullrequestreview-2783964871
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 can you merge? :)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

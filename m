@@ -1,17 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SmolPatches" <SmolPatches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
-Date: Tue, 22 Apr 2025 18:24:17 +0000
-Message-ID: <400430.c2822136300@nixpkgs.nixlore.dev>
-In-Reply-To: <400430@nixpkgs.nixlore.dev>
-References: <400430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
+Date: Tue, 22 Apr 2025 18:31:00 +0000
+Message-ID: <400417.rc2054655477@nixpkgs.nixlore.dev>
+In-Reply-To: <400417.rc2052915050@nixpkgs.nixlore.dev>
+References: <400417@nixpkgs.nixlore.dev> <400417.rc2052915050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#issuecomment-2822136300
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#discussion_r2054655477
+X-GitHub-Login: SmolPatches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the parser on musl is still somewhat broken, it can't be correct to hard-code glibc here. Asking stdenv for the correct libc for logprof is (hopefully) a little less broken.
+> diff --git a/pkgs/by-name/su/sui/package.nix b/pkgs/by-name/su/sui/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +        Sui, a next-generation smart contract platform with high throughput, low latency, and an asset-oriented programming model powered by the Move programming language 
+> +        ";
+> +        homepage = "https://sui.io/";
+> +        license = licenses.asl20;
+> +        platforms = [
+> +          "aarch64-linux"
+> +          "x86_64-linux"
+> +        ];
 
-Replacing the parser with the musl based parser via overlay does still pass our VM test, so it is probably not *completely* broken.
+@FKouhai Oops, thanks for reminding me! Done ✅

@@ -1,19 +1,43 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Backport code-cursor to release 24.11
-Date: Tue, 22 Apr 2025 01:03:00 +0000
-Message-ID: <400707@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python313Packages.zha: 0.0.55 -> 0.0.56
+Date: Tue, 22 Apr 2025 01:03:01 +0000
+Message-ID: <400707.patch.c583191be7aa@nixpkgs.nixlore.dev>
+In-Reply-To: <400707@nixpkgs.nixlore.dev>
+References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/c583191be7aa8affb736b16dfa334d717b0c26b2
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports code-cursor for the first time via #400632
+Diff: https://github.com/zigpy/zha/compare/refs/tags/0.0.55...0.0.56
 
-Supercedes #400702 (wrong branch targeted)
-
+Changelog: https://github.com/zigpy/zha/releases/tag/0.0.56
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/400707
-base-commit: 9684b53175fc6c09581e94cc85f05ab77464c7e3
+ pkgs/development/python-modules/zha/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index 527283d544f3..374c903ffbb3 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -27,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zha";
+-  version = "0.0.55";
++  version = "0.0.56";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha";
+     tag = version;
+-    hash = "sha256-LiHJk7xVdIqNl6BTfwlch3jqQm/MvbrKSExhOR5KD0c=";
++    hash = "sha256-k6Zegn7YUw5Wueb/8Z1RJ7teRMQ6Owdm8obM6XHI/aY=";
+   };
+ 
+   postPatch = ''

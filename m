@@ -1,52 +1,19 @@
-From: "atimofeev" <atimofeev@users.noreply.github.com>
+From: "evilwombat" <evilwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: xone-dongle driver is not loading
-Date: Tue, 22 Apr 2025 09:14:38 +0000
-Message-ID: <308028.c2820688393@nixpkgs.nixlore.dev>
+Date: Tue, 22 Apr 2025 10:49:34 +0000
+Message-ID: <308028.c2820932941@nixpkgs.nixlore.dev>
 In-Reply-To: <308028@nixpkgs.nixlore.dev>
 References: <308028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308028#issuecomment-2820688393
-X-GitHub-Login: atimofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308028#issuecomment-2820932941
+X-GitHub-Login: evilwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally managed to get this working.
-For some reason, `unpackCmd` was referring to original `src`, instead of `finalAttrs`. This resulted in same `src` used as in the original package.
+Not sure what's going on with Nix, but the new xone driver expects both firmware files to be present. The original xone_dongle.bin will be used for all standard dongles and the 045e_02e6.bin version will be used for the 02e6 hardware variant. Since the user could plug in a different dongle at any time, both firmware files need to be present in /lib, available for to the driver to choose. The driver already knows to select between them.
 
-I had to set it up as an additional firmware package, as this would overwise break compatibility of previously working dongles.
+In theory, it seems correct for a "firmware" package to install/distribute both files - having two packages for two versions of the firmware seems a bit too fine-grained. But, I don't know how y'all do it over in the nix world.
 
-
-Overlay:
-```nix
-final: prev: {
-  xow_dongle-firmware-045e_02e6 = prev.xow_dongle-firmware.overrideAttrs
-    (old: rec {
-      version = "045e_02e6";
-      src = prev.fetchurl {
-        url =
-          "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2015/12/20810869_8ce2975a7fbaa06bcfb0d8762a6275a1cf7c1dd3.cab";
-        sha256 = "sha256-5jiKJ6dXVpIN5zryRo461V16/vWavDoLUICU4JHRnwg=";
-      };
-      unpackCmd = ''
-        cabextract -F FW_ACC_00U.bin ${src}
-      '';
-      installPhase = ''
-        install -Dm644 FW_ACC_00U.bin ${
-          placeholder "out"
-        }/lib/firmware/xow_dongle_045e_02e6.bin
-      '';
-    });
-}
-```
-
-NixOS options:
-```nix
-  hardware = {
-    xone.enable = true;
-    firmware = [ pkgs.xow_dongle-firmware-045e_02e6 ];
-  };
-```
-
-I think this needs to be addressed in nixpkgs as separate package and as additional dependency for xone hardware option. We need additional firmware package, as proper xbox one dongles are not operational with `045e_02e6` firmware.
+The 045e_02e6 firmware file should never be used with "standard" dongles - the driver will not try to load the 02e6.bin file for a non-02e6 variant. The only way this can happen is if someone renames the 02e6.bin file to simply "xone_dongle.bin", which would be incorrect.

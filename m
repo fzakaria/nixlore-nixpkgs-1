@@ -1,52 +1,29 @@
-From: "ed9w2in6" <ed9w2in6@users.noreply.github.com>
+From: "ed9w2in6" <22890124+ed9w2in6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dysk: platform meta declare linux support only
-Date: Tue, 22 Apr 2025 12:41:57 +0000
-Message-ID: <400833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dysk: platform meta declare linux support only
+Date: Tue, 22 Apr 2025 12:41:58 +0000
+Message-ID: <400833.patch.25eeaba8a150@nixpkgs.nixlore.dev>
+In-Reply-To: <400833@nixpkgs.nixlore.dev>
+References: <400833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400833/commits/25eeaba8a150d18460e0165a3f92c1c67f6f0384
 X-GitHub-Login: ed9w2in6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 2021, it is apparent that it does NOT work in (macOS) darwin systems:
-- https://github.com/Canop/dysk/issues/24
-- https://github.com/Canop/dysk/issues/27
-
-Changes to `meta` only, no build changes.
-Easy to merge.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dy/dysk/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400833
-base-commit: 63629ba53b921a0c75006b98b426f91160ecb396
+diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
+index 4425ee65be01..ec2f05a4743c 100644
+--- a/pkgs/by-name/dy/dysk/package.nix
++++ b/pkgs/by-name/dy/dysk/package.nix
+@@ -38,5 +38,6 @@ rustPlatform.buildRustPackage rec {
+       koral
+     ];
+     mainProgram = "dysk";
++    platforms = platforms.linux;
+   };
+ }

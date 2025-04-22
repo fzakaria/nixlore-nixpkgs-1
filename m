@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh got broken by Nix 2.25 or 2.26
-Date: Tue, 22 Apr 2025 11:10:51 +0000
-Message-ID: <400784.c2820982748@nixpkgs.nixlore.dev>
-In-Reply-To: <400784@nixpkgs.nixlore.dev>
-References: <400784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
+Date: Tue, 22 Apr 2025 11:12:02 +0000
+Message-ID: <400760.rc2053892973@nixpkgs.nixlore.dev>
+In-Reply-To: <400760.rc2053850746@nixpkgs.nixlore.dev>
+References: <400760@nixpkgs.nixlore.dev> <400760.rc2053850746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400784#issuecomment-2820982748
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#discussion_r2053892973
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/haskell Can anyone reproduce this? Maybe it's due to a version mismatch between Nix and nix-daemon on my machine.
+> diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "scspell" ];
+> +
+> +  meta = {
+> +    description = "A spell checker for source code";
+> +    homepage = "https://github.com/myint/scspell";
+> +    license = lib.licenses.gpl2;
+> +    maintainers = with lib.maintainers; [ guelakais ];
+
+😄 @niklaskorz usually knows better than me, so I have no problem yielding. As it's a "non-blocking nit", this feedback does not prevent merging of this PR, you can simply do as you see fit @Guelakais.

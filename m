@@ -1,27 +1,27 @@
-From: "d-rens" <d-rens@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.7.0 -> 3.8.0
-Date: Tue, 22 Apr 2025 12:08:42 +0000
-Message-ID: <399251.c2821124198@nixpkgs.nixlore.dev>
-In-Reply-To: <399251@nixpkgs.nixlore.dev>
-References: <399251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] redis: 7.2.7 -> 7.4.2
+Date: Tue, 22 Apr 2025 13:37:36 +0000
+Message-ID: <399462.c2821363894@nixpkgs.nixlore.dev>
+In-Reply-To: <399462@nixpkgs.nixlore.dev>
+References: <399462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399251#issuecomment-2821124198
-X-GitHub-Login: d-rens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399462#issuecomment-2821363894
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think the idea would be to drop redis and do `redis = valkey;` basically.
+Btw, is valkey (still) a drop-in replacement? I.e. can I continue to use data dumped to disk?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Anyways, prior art: https://lists.archlinux.org/archives/list/arch-announce@lists.archlinux.org/thread/3XYVFXCBFJPEMLAOAGPRUPLJX7UQ3QB4/
+regarding sspl: https://ssplisbad.com/
 
-Command: `nixpkgs-review pr 399251`
+Keep in mind that SSPL is a non-free license, so there's no way around having to build Redis by yourself (instead of Hydra) from 7.4.
 
----
-### `x86_64-linux`
+> Switching to a less maintained fork
 
-  :white_check_mark: 2 packages built:
+Also, valkey is backed by the Linux foundation. What makes you think it's less maintained?
 
-- pferd
-- pferd.dist
+Anyways, CCing @berdario @globin

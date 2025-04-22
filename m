@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eztrace: 1.1-11 -> 2.1.1
-Date: Tue, 22 Apr 2025 07:15:21 +0000
-Message-ID: <392428.closed.1745306121@nixpkgs.nixlore.dev>
-In-Reply-To: <392428@nixpkgs.nixlore.dev>
-References: <392428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zabbix64, zabbix50: remove due to EOL
+Date: Tue, 22 Apr 2025 08:01:35 +0000
+Message-ID: <392468.r2783204845@nixpkgs.nixlore.dev>
+In-Reply-To: <392468@nixpkgs.nixlore.dev>
+References: <392468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392428
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392468#pullrequestreview-2783204845
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

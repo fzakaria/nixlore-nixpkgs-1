@@ -1,15 +1,17 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/continuwuity
-Date: Tue, 22 Apr 2025 04:45:32 +0000
-Message-ID: <400550.c2820057798@nixpkgs.nixlore.dev>
-In-Reply-To: <400550@nixpkgs.nixlore.dev>
-References: <400550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] mattermostLatest: 10.6.1 -> 10.7.0
+Date: Tue, 22 Apr 2025 06:21:42 +0000
+Message-ID: <400404.r2782883001@nixpkgs.nixlore.dev>
+In-Reply-To: <400404@nixpkgs.nixlore.dev>
+References: <400404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400550#issuecomment-2820057798
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400404#pullrequestreview-2782883001
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also https://github.com/matrix-construct/tuwunel by Jason (who was the co-maintainer of conduwuit iirc)
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>

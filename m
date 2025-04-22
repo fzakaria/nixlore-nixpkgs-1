@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.m2crypto: 0.44.0 -> 0.45.0
-Date: Tue, 22 Apr 2025 15:44:11 +0000
-Message-ID: <400875.patch.7b137f9a986e@nixpkgs.nixlore.dev>
-In-Reply-To: <400875@nixpkgs.nixlore.dev>
-References: <400875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noti: Migrate to by-name
+Date: Tue, 22 Apr 2025 15:47:15 +0000
+Message-ID: <400874.c2821754253@nixpkgs.nixlore.dev>
+In-Reply-To: <400874@nixpkgs.nixlore.dev>
+References: <400874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400875/commits/7b137f9a986ed100ba7d223c8c2f0748b0c8762a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400874#issuecomment-2821754253
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/m2crypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
-index 1767050052fc..5de2f6cd1996 100644
---- a/pkgs/development/python-modules/m2crypto/default.nix
-+++ b/pkgs/development/python-modules/m2crypto/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "m2crypto";
--  version = "0.44.0";
-+  version = "0.45.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OEu0y9F47g50AVMRt7H58sN342huA/oHCz7C9JRnHA8=";
-+    hash = "sha256-/8ENTQmQFRT0CNx09gpNffIcROvJv3dslHv9xzWUIc8=";
-   };
-   patches = [
-     (fetchurl {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 400874`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14598853491
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- noti
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- noti

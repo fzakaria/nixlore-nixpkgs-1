@@ -1,17 +1,33 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "penalty1083" <penalty1083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.jdk(darwin): init at 21.0.4-b598.4; jetbrains.jcef(darwin): init at 867
-Date: Tue, 22 Apr 2025 18:41:03 +0000
-Message-ID: <398564.c2822174934@nixpkgs.nixlore.dev>
-In-Reply-To: <398564@nixpkgs.nixlore.dev>
-References: <398564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
+Date: Tue, 22 Apr 2025 19:38:16 +0000
+Message-ID: <398813.rc2054741416@nixpkgs.nixlore.dev>
+In-Reply-To: <398813.patch.c8955ea96eb1@nixpkgs.nixlore.dev>
+References: <398813@nixpkgs.nixlore.dev> <398813.patch.c8955ea96eb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398564#issuecomment-2822174934
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2054741416
+X-GitHub-Login: penalty1083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! I wasn't sure about the title either, and I just followed the previous PR #152723
+> diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    copyDesktopItems
+> +  ];
+> +
+> +  buildInputs = [ openssl ];
 
-Ah, gotcha
+```suggestion
+  buildInputs = [
+    openssl
+    rust-jemalloc-sys
+    sqlite
+  ];
+```

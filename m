@@ -1,49 +1,53 @@
-From: "tehmatt" <tehmatt@users.noreply.github.com>
+From: "Matt Bryant" <tehmatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] functiontrace: add functiontrace-server dependency
-Date: Tue, 22 Apr 2025 08:05:11 +0000
-Message-ID: <400768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] functiontrace: add functiontrace-server dependency
+Date: Tue, 22 Apr 2025 08:05:12 +0000
+Message-ID: <400768.patch.c676783451aa@nixpkgs.nixlore.dev>
+In-Reply-To: <400768@nixpkgs.nixlore.dev>
+References: <400768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400768/commits/c676783451aa68fc69a3745913229272f6938441
 X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for `functiontrace foo.py` to work, as `functiontrace-server` must be in your path.
-
-While we're at it, this adds me as a maintainer since I'm the maintainer of `functiontrace`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/functiontrace/default.nix       | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400768
-base-commit: 455beb1ac0c25b21012b9358e9ec3f45358b2c7f
+diff --git a/pkgs/development/python-modules/functiontrace/default.nix b/pkgs/development/python-modules/functiontrace/default.nix
+index 505c5f14d9e8..7da09ce41208 100644
+--- a/pkgs/development/python-modules/functiontrace/default.nix
++++ b/pkgs/development/python-modules/functiontrace/default.nix
+@@ -4,6 +4,7 @@
+   fetchPypi,
+   setuptools,
+   toml,
++  functiontrace-server,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,10 +24,21 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "functiontrace" ];
+ 
++  # `functiontrace` needs `functiontrace-server` in its path.
++  # Technically we also need this when running via a Python import, such as for
++  # `python3 -m functiontrace`, but that's a less common use-case.
++  postFixup = ''
++    wrapProgram $out/bin/functiontrace \
++      --prefix PATH : ${lib.makeBinPath [ functiontrace-server ]}
++  '';
++
+   meta = with lib; {
+     homepage = "https://functiontrace.com";
+     description = "Python module for Functiontrace";
+     license = licenses.prosperity30;
+-    maintainers = with maintainers; [ mathiassven ];
++    maintainers = with maintainers; [
++      mathiassven
++      tehmatt
++    ];
+   };
+ }

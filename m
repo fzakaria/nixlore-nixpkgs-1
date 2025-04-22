@@ -1,33 +1,19 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.19.0 -> 20.19.1
-Date: Tue, 22 Apr 2025 12:02:41 +0000
-Message-ID: <400828.patch.52101e631cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <400828@nixpkgs.nixlore.dev>
-References: <400828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openwebrxplus: init at 1.2.82
+Date: Tue, 22 Apr 2025 12:09:07 +0000
+Message-ID: <400813.c2821125347@nixpkgs.nixlore.dev>
+In-Reply-To: <400813@nixpkgs.nixlore.dev>
+References: <400813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400828/commits/52101e631cbf9b51df24352fc7ebd71cb9555d8b
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400813#issuecomment-2821125347
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Development of openwebrx has moved from https://github.com/jketterl/openwebrx
+to https://github.com/luarvique/openwebrx.
+`openwebrxplus`  is just the brand name for the newer versions of  `openwebrx`.
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 20cceb5b5d1c..a9ba7efe7ae5 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -18,8 +18,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.19.0";
--  sha256 = "5ac2516fc905b6a0bc1a33e7302937eac664a820b887cc86bd48c035fba392d7";
-+  version = "20.19.1";
-+  sha256 = "5587b23e907d0c7af2ea8a8deb33ec50010453b46dbb3df5987c5678eee5ed51";
-   patches = [
-     ./configure-emulator.patch
-     ./configure-armv6-vfpv2.patch
+@astro What do you think about this ? Would you prefer a PR that updates the existing `openwebrx` to the new fork ?

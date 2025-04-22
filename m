@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eliza: init at 0-unstable-2025-02-21
-Date: Mon, 21 Apr 2025 13:10:49 +0000
-Message-ID: <386830.merged.1745241049@nixpkgs.nixlore.dev>
-In-Reply-To: <386830@nixpkgs.nixlore.dev>
-References: <386830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
+Date: Tue, 22 Apr 2025 02:37:59 +0000
+Message-ID: <386604.c2819909698@nixpkgs.nixlore.dev>
+In-Reply-To: <386604@nixpkgs.nixlore.dev>
+References: <386604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386830
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604#issuecomment-2819909698
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8aee2c10442c3a9994266998840a004eb01f0a50.
+you should be rebasing instead of making merge commits

@@ -1,17 +1,17 @@
-From: "x807x" <x807x@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
-Date: Tue, 22 Apr 2025 02:54:25 +0000
-Message-ID: <386604.c2819932219@nixpkgs.nixlore.dev>
-In-Reply-To: <386604@nixpkgs.nixlore.dev>
-References: <386604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trakkr: init at 0.1.7
+Date: Tue, 22 Apr 2025 19:16:55 +0000
+Message-ID: <386708.c2822254681@nixpkgs.nixlore.dev>
+In-Reply-To: <386708@nixpkgs.nixlore.dev>
+References: <386708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604#issuecomment-2819932219
-X-GitHub-Login: x807x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386708#issuecomment-2822254681
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you should be rebasing instead of making merge commits
+~~I should stop saying when I have free time out loud because something always messes up~~
 
-I'm sorry for updating branch with wrong method. Thanks for pointing this out and for your patience!
+Should be ready for merge now.

@@ -1,89 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python313Packages.zigpy: 0.78.0 -> 0.78.1
-Date: Tue, 22 Apr 2025 01:03:02 +0000
-Message-ID: <400707.patch.708cdac2737b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] apt: 2.9.35 -> 3.0.0 (#397586)
+Date: Tue, 22 Apr 2025 01:03:03 +0000
+Message-ID: <400707.patch.be653cb6d682@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/708cdac2737b6bdb5ab50d4e84af830ad042b610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/be653cb6d68284362b544e648e176acbb8c65b62
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zigpy/compare/refs/tags/0.78.0...0.78.1
-
-Changelog: https://github.com/zigpy/zigpy/releases/tag/0.78.1
----
- .../python-modules/zigpy/default.nix          | 36 ++++++++-----------
- 1 file changed, 14 insertions(+), 22 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index a9b9fde8ec90..dad6edf4dc1f 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -12,9 +12,7 @@
-   fetchFromGitHub,
-   freezegun,
-   frozendict,
--  importlib-resources,
-   jsonschema,
--  pycryptodome,
-   pyserial-asyncio,
-   pytest-asyncio,
-   pytest-timeout,
-@@ -27,16 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.78.0";
-+  version = "0.78.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zigpy";
-     tag = version;
--    hash = "sha256-7ckpg1ukuASWtTdQn/P0KfXaMo5l2NyB9alCXeTarEU=";
-+    hash = "sha256-b+4KqcswAKUNJb4e450VwmAR0mca9ApW4n+kif7BR7o=";
-   };
- 
-   postPatch = ''
-@@ -47,22 +43,18 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  dependencies =
--    [
--      attrs
--      aiohttp
--      aiosqlite
--      crccheck
--      cryptography
--      frozendict
--      jsonschema
--      pyserial-asyncio
--      typing-extensions
--      pycryptodome
--      voluptuous
--    ]
--    ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ]
--    ++ lib.optionals (pythonOlder "3.11") [ async-timeout ];
-+  dependencies = [
-+    attrs
-+    aiohttp
-+    aiosqlite
-+    crccheck
-+    cryptography
-+    frozendict
-+    jsonschema
-+    pyserial-asyncio
-+    typing-extensions
-+    voluptuous
-+  ] ++ lib.optionals (pythonOlder "3.11") [ async-timeout ];
- 
-   nativeCheckInputs = [
-     aioresponses
+[nixlore: commit be653cb6d68284362b544e648e176acbb8c65b62 is a merge and has no patch of its own.]

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: init at 0.5.0-rc.5; nixos/matrix-continuwuity: init
-Date: Tue, 22 Apr 2025 14:46:28 +0000
-Message-ID: <400637.c2821579956@nixpkgs.nixlore.dev>
-In-Reply-To: <400637@nixpkgs.nixlore.dev>
-References: <400637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] functiontrace: add functiontrace-server dependency
+Date: Tue, 22 Apr 2025 14:46:38 +0000
+Message-ID: <400768.r2784388359@nixpkgs.nixlore.dev>
+In-Reply-To: <400768@nixpkgs.nixlore.dev>
+References: <400768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#issuecomment-2821579956
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400768#pullrequestreview-2784388359
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5406
+Reviewed-by: MathiasSven <MathiasSven@users.noreply.github.com>

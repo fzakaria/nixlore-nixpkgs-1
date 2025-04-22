@@ -1,15 +1,17 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sqruff:_0.20.2_=E2=86=92_0.25.28?=
-Date: Tue, 22 Apr 2025 01:24:28 +0000
-Message-ID: <387266.c2819824730@nixpkgs.nixlore.dev>
-In-Reply-To: <387266@nixpkgs.nixlore.dev>
-References: <387266@nixpkgs.nixlore.dev>
+Subject: Re: Unwritten style guides should be written
+Date: Tue, 22 Apr 2025 20:41:38 +0000
+Message-ID: <387072.c2822438693@nixpkgs.nixlore.dev>
+In-Reply-To: <387072@nixpkgs.nixlore.dev>
+References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387266#issuecomment-2819824730
-X-GitHub-Login: Hasnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-2822438693
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@betaboon Upgraded to v0.25.28 :)
+I recently have the similar issue with this topic. I left the links: https://github.com/NixOS/nixpkgs/pull/399316 & https://github.com/NixOS/nixpkgs/pull/399316
+
+I really hope they change the way the code review is done, so that people can contribute without ending up feeling overwhelmed by stupid and meaningless changes. In the end it ends up being tedious for a small contributor.

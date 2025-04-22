@@ -1,15 +1,31 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] protobuf_23: drop (#400371)
-Date: Tue, 22 Apr 2025 01:04:25 +0000
-Message-ID: <400707.patch.5bd86631c336@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python312Packages.pytensor: fix hash
+Date: Tue, 22 Apr 2025 01:04:26 +0000
+Message-ID: <400707.patch.e8773c4e87d0@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/5bd86631c3360dc3c051242737c40ad60b45b165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/e8773c4e87d02d5c9edc1e5508b0c00624d0956d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5bd86631c3360dc3c051242737c40ad60b45b165 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/pytensor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index 7a64582d6058..0a63afaf7fa8 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "pymc-devs";
+     repo = "pytensor";
+     tag = "rel-${version}";
+-    hash = "sha256-Tsu+q3PeJSIVdW5wRB1RRk4oolXpj58ZbBQ20gaHJ7o=";
++    hash = "sha256-Iyiuvt86pfz8MmpwgDecKJFVOw+fKpEaA9m1MBA9Yxs=";
+   };
+ 
+   build-system = [

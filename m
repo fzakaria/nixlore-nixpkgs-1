@@ -1,49 +1,114 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fx-cast-bridge: bump nan version to support newer nodejs versions
-Date: Tue, 22 Apr 2025 20:39:46 +0000
-Message-ID: <400932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fx-cast-bridge: bump nan version to support newer nodejs versions
+Date: Tue, 22 Apr 2025 20:39:47 +0000
+Message-ID: <400932.patch.b1398793b303@nixpkgs.nixlore.dev>
+In-Reply-To: <400932@nixpkgs.nixlore.dev>
+References: <400932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400932/commits/b1398793b303e35b4c0bbfe55d10a6428b38258d
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/399426
-
-Also, some `--replace` --> `--replace-fail` changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fx/fx-cast-bridge/bump-nan.patch | 31 +++++++++++++++++++
+ pkgs/by-name/fx/fx-cast-bridge/package.nix    | 18 ++++++++---
+ 2 files changed, 44 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/fx/fx-cast-bridge/bump-nan.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400932
-base-commit: fec17c33fe70a1e406abfb0bf317749ef4f16d74
+diff --git a/pkgs/by-name/fx/fx-cast-bridge/bump-nan.patch b/pkgs/by-name/fx/fx-cast-bridge/bump-nan.patch
+new file mode 100644
+index 000000000000..c487fddd754a
+--- /dev/null
++++ b/pkgs/by-name/fx/fx-cast-bridge/bump-nan.patch
+@@ -0,0 +1,31 @@
++diff --git a/package-lock.json b/package-lock.json
++index c856a73..59d3cc5 100644
++--- a/package-lock.json
+++++ b/package-lock.json
++@@ -1240,9 +1240,10 @@
++             }
++         },
++         "node_modules/nan": {
++-            "version": "2.15.0",
++-            "resolved": "https://registry.npmjs.org/nan/-/nan-2.15.0.tgz",
++-            "integrity": "sha512-8ZtvEnA2c5aYCZYd1cvgdnU6cqwixRoYg70xPLWUws5ORTa/lnw+u4amixRS/Ac5U5mQVgp9pnlSUnbNWFaWZQ=="
+++            "version": "2.22.2",
+++            "resolved": "https://registry.npmjs.org/nan/-/nan-2.22.2.tgz",
+++            "integrity": "sha512-DANghxFkS1plDdRsX0X9pm0Z6SJNN6gBdtXfanwoZ8hooC5gosGFSBGRYHUVPz1asKA/kMRqDRdHrluZ61SpBQ==",
+++            "license": "MIT"
++         },
++         "node_modules/napi-build-utils": {
++             "version": "1.0.2",
++@@ -3189,9 +3190,9 @@
++             "dev": true
++         },
++         "nan": {
++-            "version": "2.15.0",
++-            "resolved": "https://registry.npmjs.org/nan/-/nan-2.15.0.tgz",
++-            "integrity": "sha512-8ZtvEnA2c5aYCZYd1cvgdnU6cqwixRoYg70xPLWUws5ORTa/lnw+u4amixRS/Ac5U5mQVgp9pnlSUnbNWFaWZQ=="
+++            "version": "2.22.2",
+++            "resolved": "https://registry.npmjs.org/nan/-/nan-2.22.2.tgz",
+++            "integrity": "sha512-DANghxFkS1plDdRsX0X9pm0Z6SJNN6gBdtXfanwoZ8hooC5gosGFSBGRYHUVPz1asKA/kMRqDRdHrluZ61SpBQ=="
++         },
++         "napi-build-utils": {
++             "version": "1.0.2",
+diff --git a/pkgs/by-name/fx/fx-cast-bridge/package.nix b/pkgs/by-name/fx/fx-cast-bridge/package.nix
+index 99e7e80a9431..b5276379abc0 100644
+--- a/pkgs/by-name/fx/fx-cast-bridge/package.nix
++++ b/pkgs/by-name/fx/fx-cast-bridge/package.nix
+@@ -3,7 +3,7 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   avahi-compat,
+-  nodejs_18,
++  nodejs_22,
+   python3,
+   stdenv,
+ }:
+@@ -12,7 +12,7 @@ buildNpmPackage rec {
+   pname = "fx-cast-bridge";
+   version = "0.3.1";
+ 
+-  nodejs = nodejs_18;
++  nodejs = nodejs_22;
+ 
+   src = fetchFromGitHub {
+     owner = "hensm";
+@@ -20,15 +20,23 @@ buildNpmPackage rec {
+     rev = "v${version}";
+     hash = "sha256-hB4NVJW2exHoKsMp0CKzHerYgj8aR77rV+ZsCoWA1Dg=";
+   };
++
+   sourceRoot = "${src.name}/app";
+-  npmDepsHash = "sha256-GLrDRZqKcX1PDGREx+MLZ1TEjr88r9nz4TvZ9nvo40g=";
++
++  patches = [
++    # to support later versions of nodejs
++    # generated by running `npm update nan --ignore-scripts` in the ./app dir
++    ./bump-nan.patch
++  ];
++
++  npmDepsHash = "sha256-23EZC9v4ODu3k+O9NDVhOdGJ/FfaiTVWtTrK8liAevk=";
+ 
+   nativeBuildInputs = [ python3 ];
+   buildInputs = [ avahi-compat ];
+ 
+   postPatch = ''
+     substituteInPlace bin/lib/paths.js \
+-      --replace "../../../" "../../"
++      --replace-fail "../../../" "../../"
+   '';
+ 
+   dontNpmInstall = true;
+@@ -38,7 +46,7 @@ buildNpmPackage rec {
+     mkdir -p $out/{bin,lib/mozilla/native-messaging-hosts}
+ 
+     substituteInPlace dist/app/fx_cast_bridge.json \
+-      --replace "$(realpath dist/app/fx_cast_bridge.sh)" "$out/bin/fx_cast_bridge"
++      --replace-fail "$(realpath dist/app/fx_cast_bridge.sh)" "$out/bin/fx_cast_bridge"
+     mv dist/app/fx_cast_bridge.json $out/lib/mozilla/native-messaging-hosts
+ 
+     rm dist/app/fx_cast_bridge.sh

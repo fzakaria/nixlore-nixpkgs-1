@@ -1,15 +1,17 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: add support for PCL
-Date: Tue, 22 Apr 2025 08:42:50 +0000
-Message-ID: <398393.c2820602460@nixpkgs.nixlore.dev>
-In-Reply-To: <398393@nixpkgs.nixlore.dev>
-References: <398393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steamtinkerlaunch: add dep, replace-fail, updater, update
+Date: Tue, 22 Apr 2025 09:09:08 +0000
+Message-ID: <398244.c2820673128@nixpkgs.nixlore.dev>
+In-Reply-To: <398244@nixpkgs.nixlore.dev>
+References: <398244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398393#issuecomment-2820602460
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398244#issuecomment-2820673128
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good! As for PCL there's no reason why not, it was just overlooked. If you're up for moving your PCL addition changes to another PR it'd be much appreciated.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-december/1711/27

@@ -1,13 +1,13 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "khabdrick" <khabdrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.11.2 -> 1.11.90
-Date: Tue, 22 Apr 2025 06:30:27 +0000
-Message-ID: <400524.closed.1745303427@nixpkgs.nixlore.dev>
-In-Reply-To: <400524@nixpkgs.nixlore.dev>
-References: <400524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ISSUE_TEMPLATE: Create option for packages without a Hydra build status
+Date: Tue, 22 Apr 2025 06:49:44 +0000
+Message-ID: <400125.closed.1745304584@nixpkgs.nixlore.dev>
+In-Reply-To: <400125@nixpkgs.nixlore.dev>
+References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400524
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125
+X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

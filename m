@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] tree-wide: use `stdenv.cc.libcxx` instead of `libcxx` on Darwin
-Date: Tue, 22 Apr 2025 05:39:34 +0000
-Message-ID: <399882.c2820128152@nixpkgs.nixlore.dev>
-In-Reply-To: <399882@nixpkgs.nixlore.dev>
-References: <399882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hoarder: rename to karakeep, nixos/karakeep: init module
+Date: Tue, 22 Apr 2025 06:19:44 +0000
+Message-ID: <399603.merged.1745302784@nixpkgs.nixlore.dev>
+In-Reply-To: <399603@nixpkgs.nixlore.dev>
+References: <399603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882#issuecomment-2820128152
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399603
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`stdenv.cc.libcxx` is `null` on Linux. This causes minor eval failures when attributes evaluated there. Proposed a small tweak as:
-- https://github.com/NixOS/nixpkgs/pull/400739
+Merged into master as d3ad1eb896973cd132b82a47ee299025ee893d47.

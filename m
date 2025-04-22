@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python313Packages.]scspell: init at 2.3
-Date: Tue, 22 Apr 2025 11:28:40 +0000
-Message-ID: <400760.rc2053919375@nixpkgs.nixlore.dev>
-In-Reply-To: <400760.rc2053848557@nixpkgs.nixlore.dev>
-References: <400760@nixpkgs.nixlore.dev> <400760.rc2053848557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix nixpkgs-manual not being built under `index.html`
+Date: Tue, 22 Apr 2025 11:30:36 +0000
+Message-ID: <400816.c2821032604@nixpkgs.nixlore.dev>
+In-Reply-To: <400816@nixpkgs.nixlore.dev>
+References: <400816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400760#discussion_r2053919375
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400816#issuecomment-2821032604
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +        export HOME=$TMPDIR
-> +        cat > test_file.py << 'EOF'
-> +        def hello_world():
-> +            print("Hello, world!")
-> +        EOF
-> +        scspell test_file.py
-> +      '';
-> +    };
+## `nixpkgs-review` result
 
-Oh righty then ! Nothing to add here anymore. Let's wait for the CI to be done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400816`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual

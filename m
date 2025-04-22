@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] vimPlugins.cmp-async-path: 0-unstable-2024-10-21 -> 0-unstable-2025-04-13
-Date: Tue, 22 Apr 2025 01:03:21 +0000
-Message-ID: <400707.patch.67d9e12dacd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python313Packages.sentry-sdk_2: turn into alias
+Date: Tue, 22 Apr 2025 01:03:22 +0000
+Message-ID: <400707.patch.a9e79b0f3c00@nixpkgs.nixlore.dev>
 In-Reply-To: <400707@nixpkgs.nixlore.dev>
 References: <400707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/67d9e12dacd91806b8603af19d252c40c6951fed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400707/commits/a9e79b0f3c00ac2f5ca9a9e772c3f1b39ae9af10
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vim/plugins/non-generated/cmp-async-path/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-aliases.nix  | 1 +
+ pkgs/top-level/python-packages.nix | 4 +---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
-index 2f5c42d5af2b..89a6d7e91767 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
-@@ -7,14 +7,14 @@
- }:
- vimUtils.buildVimPlugin {
-   pname = "cmp-async-path";
--  version = "0-unstable-2024-10-21";
-+  version = "0-unstable-2025-04-13";
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 43c91f01609a..44cef4e10582 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -694,6 +694,7 @@ mapAliases ({
+   scikits-samplerate = throw "scikits-samplerate has been removed, it was unsed and unmaintained since 2015"; # added 2024-05-23
+   selectors2 = throw "selectors2 has been removed: archived by upstream."; # added 2024-07-27
+   selectors34 = throw "selectors34 has been removed: functionality provided by Python itself; archived by upstream."; # added 2021-06-10
++  sentry-sdk_2 = sentry-sdk; # added 2025-04-20
+   sequoia = throw "python3Packages.sequoia was replaced by pysequoia - built from a dedicated repository, with a new API."; # added 2023-06-24
+   setuptools_dso = setuptools-dso; # added 2024-03-03
+   setuptools_scm = setuptools-scm; # added 2021-06-03
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e1704457b2d..ab486878f17f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15579,9 +15579,7 @@ self: super: with self; {
  
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "FelipeLema";
-     repo = "cmp-async-path";
--    rev = "d6d1ffa2075039632a2d71e8fa139818e15ac757";
--    hash = "sha256-MZFpNPtSDMZNkfoz+3ZcDxLb8PvDtm9nb1dE0CbYIPQ=";
-+    rev = "0ed1492f59e730c366d261a5ad822fa37e44c325";
-+    hash = "sha256-J1Iw7yNfvWq7Jul25Eyx4qk9lSiLpZt4TRvTYi1DXtk=";
-   };
+   sentinels = callPackage ../development/python-modules/sentinels { };
  
-   checkInputs = [ vimPlugins.nvim-cmp ];
+-  sentry-sdk = sentry-sdk_2;
+-
+-  sentry-sdk_2 = callPackage ../development/python-modules/sentry-sdk/default.nix { };
++  sentry-sdk = callPackage ../development/python-modules/sentry-sdk/default.nix { };
+ 
+   sepaxml = callPackage ../development/python-modules/sepaxml { };
+ 

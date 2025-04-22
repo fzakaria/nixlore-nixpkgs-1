@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol.*: 1.4.5 -> 2.1.0
-Date: Mon, 21 Apr 2025 20:52:04 +0000
-Message-ID: <394379.merged.1745268724@nixpkgs.nixlore.dev>
-In-Reply-To: <394379@nixpkgs.nixlore.dev>
-References: <394379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.20.2 -> 1.21.9
+Date: Tue, 22 Apr 2025 00:47:12 +0000
+Message-ID: <394178.r2782481817@nixpkgs.nixlore.dev>
+In-Reply-To: <394178@nixpkgs.nixlore.dev>
+References: <394178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394379
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394178#pullrequestreview-2782481817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee535f4f4833cb978a8ce6bd70f121be0f2bfd9e.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

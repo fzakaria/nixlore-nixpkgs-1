@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.vector: 1.6.1 -> 1.6.2
-Date: Tue, 22 Apr 2025 21:34:46 +0000
-Message-ID: <400912.c2822533564@nixpkgs.nixlore.dev>
-In-Reply-To: <400912@nixpkgs.nixlore.dev>
-References: <400912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.47.0 -> 7.52.0; signal-desktop-bin: replace apple emoji sheets
+Date: Tue, 22 Apr 2025 21:36:09 +0000
+Message-ID: <400945.c2822535676@nixpkgs.nixlore.dev>
+In-Reply-To: <400945@nixpkgs.nixlore.dev>
+References: <400945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400912#issuecomment-2822533564
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400945#issuecomment-2822535676
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,76 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400912`
+Command: `nixpkgs-review pr 400945`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
+- signal-desktop-bin
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.fastjet
-- python312Packages.fastjet.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-- python313Packages.fastjet
-- python313Packages.fastjet.dist
-- python313Packages.vector
-- python313Packages.vector.dist
+- signal-desktop-bin

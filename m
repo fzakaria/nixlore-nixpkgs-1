@@ -1,100 +1,80 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.yabadaba: 0.2.2 -> 0.3.1
-Date: Wed, 23 Apr 2025 12:12:19 +0000
-Message-ID: <401108.patch.df7855f54c4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.potentials: cleanup
+Date: Wed, 23 Apr 2025 12:12:20 +0000
+Message-ID: <401108.patch.d5c4969179ac@nixpkgs.nixlore.dev>
 In-Reply-To: <401108@nixpkgs.nixlore.dev>
 References: <401108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401108/commits/df7855f54c4cd8c9c5a2832d23336a1129218091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401108/commits/d5c4969179acb116cf546f071d69cbe955cd0398
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/usnistgov/yabadaba/compare/refs/tags/v0.2.2...refs/tags/v0.3.1
-
-Changelog: https://github.com/usnistgov/yabadaba/releases/tag/v0.3.1
 ---
- .../python-modules/yabadaba/default.nix       | 37 +++++++++++--------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ .../python-modules/potentials/default.nix     | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yabadaba/default.nix b/pkgs/development/python-modules/yabadaba/default.nix
-index 4e748ac1c800..f212cf70b81e 100644
---- a/pkgs/development/python-modules/yabadaba/default.nix
-+++ b/pkgs/development/python-modules/yabadaba/default.nix
-@@ -1,32 +1,37 @@
+diff --git a/pkgs/development/python-modules/potentials/default.nix b/pkgs/development/python-modules/potentials/default.nix
+index 36aeac395517..df99f4caaa9d 100644
+--- a/pkgs/development/python-modules/potentials/default.nix
++++ b/pkgs/development/python-modules/potentials/default.nix
+@@ -1,20 +1,24 @@
  {
    lib,
+-  bibtexparser,
    buildPythonPackage,
++  fetchPypi,
 +  fetchFromGitHub,
 +
 +  # build-system
 +  setuptools,
 +
 +  # dependencies
++  bibtexparser,
    cdcs,
    datamodeldict,
--  fetchFromGitHub,
-   ipython,
+-  fetchPypi,
+   habanero,
+   ipywidgets,
    lxml,
+   matplotlib,
    numpy,
    pandas,
-+  pillow,
-   pymongo,
--  pytestCheckHook,
 -  pythonOlder,
+   requests,
+   scipy,
 -  setuptools,
-   tqdm,
-+
-+  # tests
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "yabadaba";
--  version = "0.2.2";
-+  version = "0.3.1";
+   unidecode,
+   xmltodict,
+   yabadaba,
+@@ -25,11 +29,11 @@ buildPythonPackage rec {
+   version = "0.4.0";
    pyproject = true;
  
 -  disabled = pythonOlder "3.7";
 -
-   src = fetchFromGitHub {
-     owner = "usnistgov";
-     repo = "yabadaba";
-     tag = "v${version}";
--    hash = "sha256-NfvnUrTnOeNfiTMrcRtWU3a/Wb6qsDeQlk5jwZ1OpgI=";
-+    hash = "sha256-DpkJvi4w0aoD7RC2IFORy8uZ12TuLdcJxfLaSGyATac=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-7ujcfFa/cweUtCY2MrEh3bTkwAVzvbF+5AJ4fs5o6bE=";
++  src = fetchFromGitHub {
++    owner = "usnistgov";
++    repo = "potentials";
++    tag = "v${version}";
++    hash = "sha256-VDA3dQ34kvrs3XMfC0j3T63KrXlmOa/hPvOni/UkgP4=";
    };
  
    build-system = [ setuptools ];
-@@ -38,23 +43,23 @@ buildPythonPackage rec {
-     lxml
-     numpy
-     pandas
-+    pillow
-     pymongo
-     tqdm
-   ];
+@@ -56,11 +60,11 @@ buildPythonPackage rec {
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
+   pythonImportsCheck = [ "potentials" ];
  
-   pythonImportsCheck = [ "yabadaba" ];
- 
--  preCheck = ''
--    export HOME=$(mktemp -d);
--  '';
--
 -  meta = with lib; {
 +  meta = {
-     description = "Abstraction layer allowing for common interactions with databases and records";
-     homepage = "https://github.com/usnistgov/yabadaba";
-     changelog = "https://github.com/usnistgov/yabadaba/releases/tag/v${version}";
+     description = "Python API database tools for accessing the NIST Interatomic Potentials Repository";
+     homepage = "https://github.com/usnistgov/potentials";
+     changelog = "https://github.com/usnistgov/potentials/releases/tag/v${version}";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ fab ];
 +    license = lib.licenses.mit;

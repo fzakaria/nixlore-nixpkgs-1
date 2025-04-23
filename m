@@ -1,22 +1,28 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.9.5 -> 4.9.6
-Date: Wed, 23 Apr 2025 21:14:09 +0000
-Message-ID: <400949.c2825516928@nixpkgs.nixlore.dev>
-In-Reply-To: <400949@nixpkgs.nixlore.dev>
-References: <400949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowall: 0.2.0 > 0.2.1
+Date: Wed, 23 Apr 2025 21:16:38 +0000
+Message-ID: <400919.rc2056883763@nixpkgs.nixlore.dev>
+In-Reply-To: <400919.rc2056860725@nixpkgs.nixlore.dev>
+References: <400919@nixpkgs.nixlore.dev> <400919.rc2056860725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400949#issuecomment-2825516928
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400919#discussion_r2056883763
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Does proton-vpn-local-agent have an executable? If so please add `mainProgram`.
-> > 
-> > 
-> > To my knowledge, it doesn't. The main repository just compiles the library in rust and documents how to add it to your python site-packages.
-> 
-> Then why was it ever a top-level attribute?
+> diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
+> @@ -4,29 +4,35 @@
+> [...]
+> -  vendorHash = "sha256-H2Io1K2LEFmEPJYVcEaVAK2ieBrkV6u+uX82XOvNXj4=";
+> +  vendorHash = "sha256-V/VkbJZIzy4KlEPtlTTqdUIPG6lKD+XidNM0NWpATbk=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    export HOME=$TMPDIR
+> +    mkdir -p $HOME/.config
+> +
 
-The fault for that is on me. I wasn't aware at the time of packaging that this will only be a python library. Sorry about this.
+alrighty, for now im going to keep it as it is but for next times im going to take it into account and again thank you very much for the reviews
+I tried locally the writableTmpDirAsHomeHook and seems to work but im going to try it on another machine just in case I had some stuff cached

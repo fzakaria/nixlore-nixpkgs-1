@@ -1,27 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: use fixed-point mkDerivation
-Date: Wed, 23 Apr 2025 19:25:31 +0000
-Message-ID: <399829.rc2056751917@nixpkgs.nixlore.dev>
-In-Reply-To: <399829.patch.5178484fffa5@nixpkgs.nixlore.dev>
-References: <399829@nixpkgs.nixlore.dev> <399829.patch.5178484fffa5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anytype: 0.45.3 -> 0.46.4
+Date: Wed, 23 Apr 2025 20:14:10 +0000
+Message-ID: <399709.c2825406569@nixpkgs.nixlore.dev>
+In-Reply-To: <399709@nixpkgs.nixlore.dev>
+References: <399709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399829#discussion_r2056751917
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709#issuecomment-2825406569
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/metals/package.nix b/pkgs/by-name/me/metals/package.nix
-> @@ -7,15 +7,15 @@
->    setJavaClassPath,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: rec {
-
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
-
-and use `finalAttrs.deps` in line 33
+`0.46.3` is out.

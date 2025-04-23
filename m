@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv: cannot run 32 bit binary, misses /lib/ld-linux.so.2
-Date: Wed, 23 Apr 2025 05:36:55 +0000
-Message-ID: <400908.c2823118210@nixpkgs.nixlore.dev>
-In-Reply-To: <400908@nixpkgs.nixlore.dev>
-References: <400908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
+Date: Wed, 23 Apr 2025 05:40:12 +0000
+Message-ID: <400594.merged.1745386812@nixpkgs.nixlore.dev>
+In-Reply-To: <400594@nixpkgs.nixlore.dev>
+References: <400594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400908#issuecomment-2823118210
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400594
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need `glibc` for the dynamic loader.
+Merged into master as 80c51307b41b3b194d6070445315e4be0b8f7773.

@@ -1,19 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apple-sdk: add hack for C++ issues on `x86_64-darwin`
-Date: Wed, 23 Apr 2025 01:17:47 +0000
-Message-ID: <397398.r2785721715@nixpkgs.nixlore.dev>
-In-Reply-To: <397398@nixpkgs.nixlore.dev>
-References: <397398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: 3.11 -> 3.12
+Date: Wed, 23 Apr 2025 01:59:11 +0000
+Message-ID: <397374.merged.1745373551@nixpkgs.nixlore.dev>
+In-Reply-To: <397374@nixpkgs.nixlore.dev>
+References: <397374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397398#pullrequestreview-2785721715
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397374
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I thought I approved this when I looked at your other PRs. LGTM. I agree it’s kind of horrible, but we should be able to do something better for 25.11.
-
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+Merged into staging as 33a76486c763168f901dcbc10481887fa895f9ff.

@@ -1,19 +1,17 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.50.0 -> 11.51.1
-Date: Wed, 23 Apr 2025 07:33:00 +0000
-Message-ID: <401013.r2786254533@nixpkgs.nixlore.dev>
-In-Reply-To: <401013@nixpkgs.nixlore.dev>
-References: <401013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sonarlint-nvim: fix the update script
+Date: Wed, 23 Apr 2025 07:33:24 +0000
+Message-ID: <401047.r2786256183@nixpkgs.nixlore.dev>
+In-Reply-To: <401047@nixpkgs.nixlore.dev>
+References: <401047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401013#pullrequestreview-2786254533
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401047#pullrequestreview-2786256183
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

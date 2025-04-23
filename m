@@ -1,15 +1,17 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/hyprland:_bump_of_nixpkgs_causes_`error:_=E2=80=98mkI?= =?utf-8?q?f=E2=80=99_called_with_a_non-Boolean_condition`?=
-Date: Wed, 23 Apr 2025 00:26:01 +0000
-Message-ID: <400287.c2822769364@nixpkgs.nixlore.dev>
-In-Reply-To: <400287@nixpkgs.nixlore.dev>
-References: <400287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.graph-tool: 2.96 -> 2.97
+Date: Wed, 23 Apr 2025 01:17:11 +0000
+Message-ID: <400318.r2785721233@nixpkgs.nixlore.dev>
+In-Reply-To: <400318@nixpkgs.nixlore.dev>
+References: <400318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400287#issuecomment-2822769364
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400318#pullrequestreview-2785721233
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has the fix been added to 24.11? Still getting: `error: ‘mkIf’ called with a non-Boolean condition`
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

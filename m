@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "atimofeev" <atimofeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dysk: platform meta declare linux support only
-Date: Wed, 23 Apr 2025 12:56:17 +0000
-Message-ID: <400833.merged.1745412977@nixpkgs.nixlore.dev>
-In-Reply-To: <400833@nixpkgs.nixlore.dev>
-References: <400833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xow_dongle-firmware: install and use extra firmware blob, linuxPackages.xone: 0.3-unstable-2024-12-23 -> 0.3.1
+Date: Wed, 23 Apr 2025 12:58:12 +0000
+Message-ID: <400938.c2824216909@nixpkgs.nixlore.dev>
+In-Reply-To: <400938@nixpkgs.nixlore.dev>
+References: <400938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400833
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400938#issuecomment-2824216909
+X-GitHub-Login: atimofeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adf7bd992e4ac2799e57281eed0c8a7bd01f19d8.
+Firmware was tested with both types of Xbox One wireless dongles - genuine & counterfeit. It's operational with both of them.

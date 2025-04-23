@@ -1,33 +1,15 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: 22.14.0 -> 22.15.0
-Date: Wed, 23 Apr 2025 07:39:20 +0000
-Message-ID: <401052.patch.9407b1dfd1e3@nixpkgs.nixlore.dev>
-In-Reply-To: <401052@nixpkgs.nixlore.dev>
-References: <401052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sonarlint-nvim: fix the update script
+Date: Wed, 23 Apr 2025 07:40:24 +0000
+Message-ID: <401047.merged.1745394024@nixpkgs.nixlore.dev>
+In-Reply-To: <401047@nixpkgs.nixlore.dev>
+References: <401047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401052/commits/9407b1dfd1e39bf8229ead302593ab2c9fa08941
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401047
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 64e702a527c8..651de6bd94a8 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.14.0";
--  sha256 = "c609946bf793b55c7954c26582760808d54c16185d79cb2fb88065e52de21914";
-+  version = "22.15.0";
-+  sha256 = "e7c4226d1d92f33ad854d6da4f7e519e77690b8e73f93496881f8c539174d9df";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Merged into master as 0dbdbaae18783e08e4c0234050f987b23556f390.

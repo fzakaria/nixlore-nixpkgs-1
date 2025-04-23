@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npm-check-updates: 17.1.16 -> 17.1.18
-Date: Wed, 23 Apr 2025 21:37:57 +0000
-Message-ID: <397544.merged.1745444277@nixpkgs.nixlore.dev>
-In-Reply-To: <397544@nixpkgs.nixlore.dev>
-References: <397544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 7.0.9 -> 7.0.10
+Date: Wed, 23 Apr 2025 22:36:49 +0000
+Message-ID: <397530.merged.1745447809@nixpkgs.nixlore.dev>
+In-Reply-To: <397530@nixpkgs.nixlore.dev>
+References: <397530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397530
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a527053a649892b78eb0a6283a1872852f40fa27.
+Merged into master as 2641fc148735ce276ddc4a895cf8a5e616640bd0.

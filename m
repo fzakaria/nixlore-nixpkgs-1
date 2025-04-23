@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tpm2-psk11: disabling fapi no longer functions
-Date: Wed, 23 Apr 2025 09:09:46 +0000
-Message-ID: <391669.closed.1745399386@nixpkgs.nixlore.dev>
-In-Reply-To: <391669@nixpkgs.nixlore.dev>
-References: <391669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/geoclue2: set default location service to beaconDB
+Date: Wed, 23 Apr 2025 14:42:21 +0000
+Message-ID: <391845.r2787605704@nixpkgs.nixlore.dev>
+In-Reply-To: <391845@nixpkgs.nixlore.dev>
+References: <391845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391669
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391845#pullrequestreview-2787605704
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: 6543 <6543@users.noreply.github.com>

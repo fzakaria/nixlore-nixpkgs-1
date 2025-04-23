@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monit: fix hash of monit-5.35.0
-Date: Wed, 23 Apr 2025 20:10:40 +0000
-Message-ID: <401100.merged.1745439040@nixpkgs.nixlore.dev>
-In-Reply-To: <401100@nixpkgs.nixlore.dev>
-References: <401100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.19 -> 0.2.20
+Date: Wed, 23 Apr 2025 20:15:57 +0000
+Message-ID: <401198.c2825410000@nixpkgs.nixlore.dev>
+In-Reply-To: <401198@nixpkgs.nixlore.dev>
+References: <401198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401100
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401198#issuecomment-2825410000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95eadeb5d2a62d0eaa8b775353d9d15ca464bc7c.
+Successfully created backport PR for `release-24.11`:
+- #401223

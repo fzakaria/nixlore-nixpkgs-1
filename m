@@ -1,28 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
-Date: Wed, 23 Apr 2025 09:34:38 +0000
-Message-ID: <400606.rc2055658278@nixpkgs.nixlore.dev>
-In-Reply-To: <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
-References: <400606@nixpkgs.nixlore.dev> <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: a fetchpatch* that can handle mbox files
+Date: Wed, 23 Apr 2025 09:34:48 +0000
+Message-ID: <400905.c2823684155@nixpkgs.nixlore.dev>
+In-Reply-To: <400905@nixpkgs.nixlore.dev>
+References: <400905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2055658278
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400905#issuecomment-2823684155
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  ruby,
-> +  doxygen,
-> +  graphviz,
-> +}:
-> +let
-> +  version = "4.1.1";
-> +  tag_version = "${lib.versions.major version}_${version}";
-> +in
+Ah cool, did not know b4 is basically the solution to this.
 
-```suggestion
-```
+Maybe a fetcher named `fetchLoreKernelOrg` or `fetchMbox` or `fetchB4` could be upstreamed? Something that's basically just a wrapper around b4. (Not sure if there are any other public-inbox instances out there that people use, or if b4 can handle archives other than public-inbox.)

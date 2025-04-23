@@ -1,47 +1,105 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.noto-fonts: migrate to runTest
-Date: Wed, 23 Apr 2025 17:49:39 +0000
-Message-ID: <401188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.noto-fonts: migrate to runTest
+Date: Wed, 23 Apr 2025 17:49:40 +0000
+Message-ID: <401188.patch.ce207587ab1d@nixpkgs.nixlore.dev>
+In-Reply-To: <401188@nixpkgs.nixlore.dev>
+References: <401188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401188/commits/ce207587ab1d53c99f71ba83a347aa8411a66254
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix  |  2 +-
+ nixos/tests/noto-fonts.nix | 58 +++++++++++++++++++-------------------
+ 2 files changed, 30 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401188
-base-commit: d72d003fcac553047b693c7f52ef3a84cf035c2e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 78cc8b6c3d68..e3e2f5763d17 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -948,7 +948,7 @@ in
+   nomad = runTest ./nomad.nix;
+   non-default-filesystems = handleTest ./non-default-filesystems.nix { };
+   non-switchable-system = runTest ./non-switchable-system.nix;
+-  noto-fonts = handleTest ./noto-fonts.nix { };
++  noto-fonts = runTest ./noto-fonts.nix;
+   noto-fonts-cjk-qt-default-weight = handleTest ./noto-fonts-cjk-qt-default-weight.nix { };
+   novacomd = handleTestOn [ "x86_64-linux" ] ./novacomd.nix { };
+   npmrc = handleTest ./npmrc.nix { };
+diff --git a/nixos/tests/noto-fonts.nix b/nixos/tests/noto-fonts.nix
+index 2d204131dcf9..719ea9f33eac 100644
+--- a/nixos/tests/noto-fonts.nix
++++ b/nixos/tests/noto-fonts.nix
+@@ -1,13 +1,14 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  {
+-    name = "noto-fonts";
+-    meta.maintainers = with lib.maintainers; [
+-      nickcao
+-      midchildan
+-    ];
++{ lib, ... }:
++{
++  name = "noto-fonts";
++  meta.maintainers = with lib.maintainers; [
++    nickcao
++    midchildan
++  ];
+ 
+-    nodes.machine = {
++  nodes.machine =
++    { pkgs, ... }:
++    {
+       imports = [ ./common/x11.nix ];
+       environment.systemPackages = [ pkgs.gedit ];
+       fonts = {
+@@ -36,24 +37,23 @@ import ./make-test-python.nix (
+       };
+     };
+ 
+-    testScript =
+-      # extracted from http://www.clagnut.com/blog/2380/
+-      let
+-        testText = builtins.toFile "test.txt" ''
+-          the quick brown fox jumps over the lazy dog
+-          視野無限廣，窗外有藍天
+-          Eĥoŝanĝo ĉiuĵaŭde.
+-          いろはにほへと ちりぬるを わかよたれそ つねならむ うゐのおくやま けふこえて あさきゆめみし ゑひもせす
+-          다람쥐 헌 쳇바퀴에 타고파
+-          中国智造，慧及全球
+-        '';
+-      in
+-      ''
+-        machine.wait_for_x()
+-        machine.succeed("gedit ${testText} >&2 &")
+-        machine.wait_for_window(".* - gedit")
+-        machine.sleep(10)
+-        machine.screenshot("screen")
++  testScript =
++    # extracted from http://www.clagnut.com/blog/2380/
++    let
++      testText = builtins.toFile "test.txt" ''
++        the quick brown fox jumps over the lazy dog
++        視野無限廣，窗外有藍天
++        Eĥoŝanĝo ĉiuĵaŭde.
++        いろはにほへと ちりぬるを わかよたれそ つねならむ うゐのおくやま けふこえて あさきゆめみし ゑひもせす
++        다람쥐 헌 쳇바퀴에 타고파
++        中国智造，慧及全球
+       '';
+-  }
+-)
++    in
++    ''
++      machine.wait_for_x()
++      machine.succeed("gedit ${testText} >&2 &")
++      machine.wait_for_window(".* - gedit")
++      machine.sleep(10)
++      machine.screenshot("screen")
++    '';
++}

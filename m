@@ -1,17 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.9.5 -> 4.9.6
-Date: Wed, 23 Apr 2025 20:15:24 +0000
-Message-ID: <400949.c2825408982@nixpkgs.nixlore.dev>
-In-Reply-To: <400949@nixpkgs.nixlore.dev>
-References: <400949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-tools: 1.32.0 -> 1.33.0
+Date: Wed, 23 Apr 2025 20:37:28 +0000
+Message-ID: <400837.r2788633166@nixpkgs.nixlore.dev>
+In-Reply-To: <400837@nixpkgs.nixlore.dev>
+References: <400837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400949#issuecomment-2825408982
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400837#pullrequestreview-2788633166
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does proton-vpn-local-agent have an executable? If so please add `mainProgram`.
+Approved.
 
-To my knowledge, it doesn't. The main repository just compiles the library in rust and documents how to add it to your python site-packages.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

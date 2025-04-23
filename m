@@ -1,85 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydantic-compat: cleanup, fix
-Date: Wed, 23 Apr 2025 09:29:39 +0000
-Message-ID: <401077.c2823666584@nixpkgs.nixlore.dev>
-In-Reply-To: <401077@nixpkgs.nixlore.dev>
-References: <401077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/rke2: add auto-deploying capabilities
+Date: Wed, 23 Apr 2025 09:29:40 +0000
+Message-ID: <401080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401077#issuecomment-2823666584
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401080
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Add an option for auto-deploying manifests (AddOns): https://docs.rke2.io/advanced#auto-deploying-manifests
+- Add an option to automatically import container images: https://docs.rke2.io/install/airgap#tarball-method
 
-Command: `nixpkgs-review pr 401077`
+This allows to configure cluster workloads directly in the Nix config, instead of applying them at runtime, and helps in building reproducible nodes. Both options are used and covered extensively in the RKE2 module tests.
 
----
-### `x86_64-linux`
+@stefan-bordei @zimbatm
 
-  :white_check_mark: 8 packages built:
-
-- napari (python312Packages.napari)
-- napari.dist (python312Packages.napari.dist)
-- python312Packages.app-model
-- python312Packages.app-model.dist
-- python312Packages.pydantic-compat
-- python312Packages.pydantic-compat.dist
-- python313Packages.pydantic-compat
-- python313Packages.pydantic-compat.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- napari (python312Packages.napari)
-- napari.dist (python312Packages.napari.dist)
-- python312Packages.app-model
-- python312Packages.app-model.dist
-- python312Packages.pydantic-compat
-- python312Packages.pydantic-compat.dist
-- python313Packages.pydantic-compat
-- python313Packages.pydantic-compat.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- napari
-- napari.dist
-- python312Packages.napari
-- python312Packages.napari.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.app-model
-- python312Packages.app-model.dist
-- python312Packages.pydantic-compat
-- python312Packages.pydantic-compat.dist
-- python313Packages.pydantic-compat
-- python313Packages.pydantic-compat.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- napari
-- napari.dist
-- python312Packages.napari
-- python312Packages.napari.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.app-model
-- python312Packages.app-model.dist
-- python312Packages.pydantic-compat
-- python312Packages.pydantic-compat.dist
-- python313Packages.pydantic-compat
-- python313Packages.pydantic-compat.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/401080
+base-commit: 4be47f83368a7208ce872fb731fe6b35e9f735ec

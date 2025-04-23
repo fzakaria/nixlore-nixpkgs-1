@@ -1,35 +1,25 @@
-From: "Katherine Jamison" <axertheaxe@proton.me>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.14.1-lqx1 -> 6.14.3-lqx1
-Date: Wed, 23 Apr 2025 10:10:57 +0000
-Message-ID: <401091.patch.12b6fb1d9302@nixpkgs.nixlore.dev>
-In-Reply-To: <401091@nixpkgs.nixlore.dev>
-References: <401091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: fixate the Linux version
+Date: Wed, 23 Apr 2025 10:13:17 +0000
+Message-ID: <401073.rc2055726528@nixpkgs.nixlore.dev>
+In-Reply-To: <401073.rc2055655564@nixpkgs.nixlore.dev>
+References: <401073@nixpkgs.nixlore.dev> <401073.rc2055655564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401091/commits/12b6fb1d9302876d7884c7abc50cbd54a8412ee7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401073#discussion_r2055726528
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 17beb475f69af5de545cdfff78576a8d20b14648)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+> @@ -278,7 +279,9 @@ stdenv.mkDerivation rec {
+>      ]
+>      ++ lib.optional (
+>        qttranslations != null && !isCrossBuild
+> -    ) "-DINSTALL_TRANSLATIONSDIR=${qttranslations}/translations";
+> +    ) "-DINSTALL_TRANSLATIONSDIR=${qttranslations}/translations"
+> +    # https://bugreports.qt.io/browse/QTBUG-136060
+> +    ++ lib.optional stdenv.hostPlatform.isLinux "-DCMAKE_SYSTEM_VERSION=${linuxKernel.kernels.linux_default.version}";
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 4446cca2e5bd..a68042714795 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -19,9 +19,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.14.1"; # lqx
-+      version = "6.14.3"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "0gga9xrdp9q5jdzl3mjbx140wnwxibavvvdgxvqz9f2g3f20d69y"; # lqx
-+      sha256 = "1xqhjvi7a6gbsm3zq3gwc5hl8xw17afqx1b1db0p1cp5c9xn3vxa"; # lqx
-       isLqx = true;
-     };
-   };
+right, since it's actually "supported" there that seems like a reasonable thing to do.

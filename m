@@ -1,170 +1,88 @@
 From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Modules.highctidh: init at 1.0.2024092800
-Date: Wed, 23 Apr 2025 12:40:45 +0000
-Message-ID: <401111.patch.fce0e2514b22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pymonocypher: init at 4.0.2.5
+Date: Wed, 23 Apr 2025 12:40:46 +0000
+Message-ID: <401111.patch.57f713e6eac4@nixpkgs.nixlore.dev>
 In-Reply-To: <401111@nixpkgs.nixlore.dev>
 References: <401111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401111/commits/fce0e2514b2292c4de48fcd899220e388968313d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401111/commits/57f713e6eac4cf7ceedeedcd6643ed84a361e5b3
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hi/highctidh/package.nix | 108 ++++++++++++++++++--------
- pkgs/top-level/python-packages.nix    |   7 ++
- 2 files changed, 84 insertions(+), 31 deletions(-)
+ .../python-modules/pymonocypher/default.nix   | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymonocypher/default.nix
 
-diff --git a/pkgs/by-name/hi/highctidh/package.nix b/pkgs/by-name/hi/highctidh/package.nix
-index 16cebbb57107..64ed9f41043e 100644
---- a/pkgs/by-name/hi/highctidh/package.nix
-+++ b/pkgs/by-name/hi/highctidh/package.nix
-@@ -1,51 +1,97 @@
- {
-   fetchgit,
-+  # unused for python module package because that provides all field sizes
-   fieldSize ? 2048,
-   lib,
-   stdenv,
-   useAssemblyBackendIfAvailable ? true,
-+  # `"c-library"` | `"python-module"`
-+  package ? "c-library",
-+  python3Packages,
- }:
- let
-   filename = "libhighctidh_${toString fieldSize}.so";
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "libhighctidh_${toString fieldSize}";
--  version = "1.0.2024092800";
--
--  src = fetchgit {
--    url = "https://codeberg.org/vula/highctidh.git";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-UStNvXnaFLxL9aiMtxAKB8IbC0qnB6Pw+BObtG1XGKg=";
-+
-+  commonAttrs = finalAttrs: {
-+    version = "1.0.2024092800";
-+
-+    src = fetchgit {
-+      url = "https://codeberg.org/vula/highctidh.git";
-+      rev = "v${finalAttrs.version}";
-+      hash = "sha256-UStNvXnaFLxL9aiMtxAKB8IbC0qnB6Pw+BObtG1XGKg=";
-+    };
-+
-+    sourceRoot = "${finalAttrs.src.name}/src";
-+
-+    env.${if useAssemblyBackendIfAvailable then null else "HIGHCTIDH_PORTABLE"} = "1";
-+
-+    meta = with lib; {
-+      homepage = "https://codeberg.org/vula/highctidh";
-+      description = "high-ctidh fork as a portable shared library";
-+      maintainers = with maintainers; [ mightyiam ];
-+      license = licenses.publicDomain;
-+    };
-   };
- 
--  sourceRoot = "${finalAttrs.src.name}/src";
-+  impl = {
-+    c-library = stdenv.mkDerivation (
-+      finalAttrs:
-+      commonAttrs finalAttrs
-+      // {
-+        pname = "libhighctidh_${toString fieldSize}";
- 
--  buildFlags = [ filename ];
-+        buildFlags = [ filename ];
- 
--  doCheck = true;
--  checkTarget = lib.concatStringsSep " " [
--    "testrandom"
--    "test${toString fieldSize}"
--  ];
-+        doCheck = true;
- 
--  installPhase = ''
--    $preInstall
-+        checkTarget = lib.concatStringsSep " " [
-+          "testrandom"
-+          "test${toString fieldSize}"
-+        ];
- 
--    mkdir -p $out/include/libhighctidh
--    cp *.h $out/include/libhighctidh
-+        installPhase = ''
-+          $preInstall
- 
--    mkdir -p $out/lib
--    cp ${filename} $out/lib
-+          mkdir -p $out/include/libhighctidh
-+          cp *.h $out/include/libhighctidh
- 
--    $postInstall
--  '';
-+          mkdir -p $out/lib
-+          cp ${filename} $out/lib
- 
--  env.${if useAssemblyBackendIfAvailable then null else "HIGHCTIDH_PORTABLE"} = "1";
-+          $postInstall
-+        '';
-+      }
-+    );
- 
--  meta = with lib; {
--    homepage = "https://codeberg.org/vula/highctidh";
--    description = "high-ctidh fork as a portable shared library";
--    maintainers = with maintainers; [ mightyiam ];
--    license = licenses.publicDomain;
-+    # Not using `buildPythonPackage` because want attr overrides and
-+    # https://github.com/NixOS/nixpkgs/issues/258246
-+
-+    # Ideally, the python module would depend on the c library package,
-+    # but upstream claims that that is currently impossible:
-+    # > later, we can - but as of today, it isn't linking it as a library
-+    # > the python compiles a .so file (four) internally and uses ctypes to load it.
-+    # > This means it can work in a virtual environment regardless of the system library versions of highctidh installed.
-+    # > it's a bad idea but it surprisingly works ;)
-+    # So the python module builds all four library variants (four field sizes).
-+    python-module = stdenv.mkDerivation (
-+      finalAttrs:
-+      commonAttrs finalAttrs
-+      // {
-+        pname = "highctidh";
-+
-+        pyproject = true;
-+
-+        nativeBuildInputs = with python3Packages; [
-+          pypaBuildHook
-+          pythonImportsCheckHook
-+          pythonRemoveBinBytecodeHook
-+          setuptoolsBuildHook
-+          pipInstallHook
-+        ];
-+
-+        nativeCheckInputs = [ python3Packages.pytestCheckHook ];
-+      }
-+    );
-   };
--})
+diff --git a/pkgs/development/python-modules/pymonocypher/default.nix b/pkgs/development/python-modules/pymonocypher/default.nix
+new file mode 100644
+index 000000000000..cc7e7f6674b3
+--- /dev/null
++++ b/pkgs/development/python-modules/pymonocypher/default.nix
+@@ -0,0 +1,49 @@
++{
++  buildPythonPackage,
++  cython,
++  fetchFromGitHub,
++  lib,
++  monocypher,
++  numpy,
++  setuptools,
++  unittestCheckHook,
++}:
++let
++  version = "4.0.2.5";
 +in
-+impl.${package}
++buildPythonPackage {
++  pname = "pymonocypher";
++  inherit version;
++
++  pyproject = true;
++  build-system = [
++    cython
++    setuptools
++  ];
++
++  src = fetchFromGitHub {
++    owner = "jetperch";
++    repo = "pymonocypher";
++    rev = "v${version}";
++    hash = "sha256-3vnF2MnrjI7pRiOTjPZ0D8tDojfdGJ2kSlLqF7Kkp5Y=";
++  };
++
++  buildInputs = [ monocypher ];
++
++  doCheck = true;
++
++  pythonImportsCheck = [ "monocypher" ];
++
++  nativeCheckInputs = [ unittestCheckHook ];
++  checkInputs = [ numpy ];
++
++  meta = with lib; {
++    description = "Python bindings for Monocypher crypto library";
++    homepage = "https://github.com/jetperch/pymonocypher";
++    license = [
++      licenses.bsd2
++      licenses.cc0
++    ];
++    maintainers = with maintainers; [ mightyiam ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b973dcbacd0..4edc70398290 100644
+index 4edc70398290..65b3b342913d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6195,6 +6195,13 @@ self: super: with self; {
+@@ -12619,6 +12619,8 @@ self: super: with self; {
  
-   hieroglyph = callPackage ../development/python-modules/hieroglyph { };
+   pymongo-inmemory = callPackage ../development/python-modules/pymongo-inmemory { };
  
-+  highctidh = toPythonModule (
-+    pkgs.highctidh.override {
-+      python3Packages = self;
-+      package = "python-module";
-+    }
-+  );
++  pymonocypher = callPackage ../development/python-modules/pymonocypher { };
 +
-   highdicom = callPackage ../development/python-modules/highdicom { };
+   pymoo = callPackage ../development/python-modules/pymoo { };
  
-   highspy = callPackage ../development/python-modules/highspy { };
+   pymorphy2 = callPackage ../development/python-modules/pymorphy2 { };

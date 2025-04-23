@@ -1,38 +1,95 @@
 From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kew: 3.1.2 -> 3.2.0
-Date: Wed, 23 Apr 2025 20:55:01 +0000
-Message-ID: <401236.patch.da3abd5b24d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kew: linux audio fix
+Date: Wed, 23 Apr 2025 20:55:02 +0000
+Message-ID: <401236.patch.d6bbfcdfc89a@nixpkgs.nixlore.dev>
 In-Reply-To: <401236@nixpkgs.nixlore.dev>
 References: <401236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401236/commits/da3abd5b24d754135bca309f0ce5bd67d4c1d2da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401236/commits/d6bbfcdfc89abdb15439b4dbbf3874d13c64e847
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ke/kew/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ke/kew/package.nix | 45 +++++++++++++++++++++++++++------
+ 1 file changed, 37 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
-index d58fef547d01..ef1bb480003f 100644
+index ef1bb480003f..5bcd51ad9ead 100644
 --- a/pkgs/by-name/ke/kew/package.nix
 +++ b/pkgs/by-name/ke/kew/package.nix
-@@ -19,13 +19,13 @@
+@@ -1,20 +1,29 @@
+ {
++  config,
+   lib,
+   stdenv,
+-  fetchFromGitHub,
+-  fftwFloat,
++  alsa-lib,
++  autoPatchelfHook,
+   chafa,
+   curl,
++  faad2,
++  fetchFromGitHub,
++  fftwFloat,
+   glib,
++  libogg,
+   libopus,
+-  opusfile,
++  libjack2,
++  libpulseaudio,
+   libvorbis,
+-  taglib,
+-  faad2,
+-  libogg,
++  nix-update-script,
++  opusfile,
+   pkg-config,
++  taglib,
+   versionCheckHook,
+-  nix-update-script,
++
++  withALSA ? stdenv.hostPlatform.isLinux,
++  withJACK ? false,
++  withPulseaudio ? config.pulseaudio or stdenv.hostPlatform.isLinux,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "kew";
--  version = "3.1.2";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "ravachol";
-     repo = "kew";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-64xdxRx4OanAcLgir9N7p/q71+gQYhffnWnxZzz93h8=";
-+    hash = "sha256-nntbxDy1gfd4F/FvlilLeOAepqtxhnYE2XRjJSlFvgI=";
+@@ -28,7 +37,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-nntbxDy1gfd4F/FvlilLeOAepqtxhnYE2XRjJSlFvgI=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs =
++    [
++      pkg-config
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      autoPatchelfHook
++    ];
++
+   buildInputs = [
+     fftwFloat.dev
+     chafa
+@@ -42,6 +58,19 @@ stdenv.mkDerivation (finalAttrs: {
+     libogg
+   ];
+ 
++  runtimeDependencies =
++    lib.optionals withPulseaudio [
++      libpulseaudio
++    ]
++    ++ lib.optionals (withALSA || withJACK) [
++      alsa-lib
++    ]
++    ++ lib.optionals withJACK [
++      libjack2
++    ];
++
++  enableParallelBuilding = true;
++
+   installFlags = [
+     "MAN_DIR=${placeholder "out"}/share/man"
+     "PREFIX=${placeholder "out"}"

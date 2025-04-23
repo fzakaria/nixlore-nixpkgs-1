@@ -1,15 +1,15 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathmod: 12.0 -> 12.1
-Date: Wed, 23 Apr 2025 15:47:26 +0000
-Message-ID: <396970.merged.1745423246@nixpkgs.nixlore.dev>
-In-Reply-To: <396970@nixpkgs.nixlore.dev>
-References: <396970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texturepacker: 7.6.1 -> 7.6.2
+Date: Wed, 23 Apr 2025 15:49:28 +0000
+Message-ID: <396686.merged.1745423368@nixpkgs.nixlore.dev>
+In-Reply-To: <396686@nixpkgs.nixlore.dev>
+References: <396686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396686
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71fe684f0b8f212b2487c3bfa0e5fa6a9457529f.
+Merged into master as f867d24fbf38992f07f137fa85ac91df401926c6.

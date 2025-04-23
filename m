@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.88.24 -> 3.88.25
-Date: Wed, 23 Apr 2025 07:42:16 +0000
-Message-ID: <400921.merged.1745394136@nixpkgs.nixlore.dev>
-In-Reply-To: <400921@nixpkgs.nixlore.dev>
-References: <400921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bleak-esphome: 2.12.0 -> 2.13.1
+Date: Wed, 23 Apr 2025 07:42:28 +0000
+Message-ID: <400830.merged.1745394148@nixpkgs.nixlore.dev>
+In-Reply-To: <400830@nixpkgs.nixlore.dev>
+References: <400830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400830
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d99d79a815992e60fe59d4c76f73e0cd6ae0bfe3.
+Merged into master as f58014f344641ff4b482c511284afc6b0d260c95.

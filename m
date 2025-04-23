@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmsquic: 2.4.8 -> 2.4.9
-Date: Wed, 23 Apr 2025 14:41:36 +0000
-Message-ID: <401138.patch.ccb369af5797@nixpkgs.nixlore.dev>
-In-Reply-To: <401138@nixpkgs.nixlore.dev>
-References: <401138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notion: 4.0.2 -> 4.0.3; fix build failure
+Date: Wed, 23 Apr 2025 14:45:02 +0000
+Message-ID: <401134.r2787614766@nixpkgs.nixlore.dev>
+In-Reply-To: <401134@nixpkgs.nixlore.dev>
+References: <401134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401138/commits/ccb369af5797a22e2795e4d355a2a241139ee4f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401134#pullrequestreview-2787614766
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmsquic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
-index f8e38afd0b2f..8e81434c8b4d 100644
---- a/pkgs/by-name/li/libmsquic/package.nix
-+++ b/pkgs/by-name/li/libmsquic/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmsquic";
--  version = "2.4.8";
-+  version = "2.4.9";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "msquic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cgLrTcoa77XuVsMBvOWw9oKoNtD1ihJM553YpZ+GzQQ=";
-+    hash = "sha256-XcqSM4Kt6YuLsbqYcMd+g4pfBjoMMfX9xA85fWQhcck=";
-     fetchSubmodules = true;
-   };
- 
+Great!
+
+Could you PR these improvements upstream as well?
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>

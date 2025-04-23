@@ -1,28 +1,19 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] vscode: 1.98.2 -> 1.99.3
-Date: Wed, 23 Apr 2025 17:17:46 +0000
-Message-ID: <401180.c2824999752@nixpkgs.nixlore.dev>
-In-Reply-To: <401180@nixpkgs.nixlore.dev>
-References: <401180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.devito: 4.8.14 -> 4.8.15
+Date: Wed, 23 Apr 2025 17:24:09 +0000
+Message-ID: <401144.r2788179821@nixpkgs.nixlore.dev>
+In-Reply-To: <401144@nixpkgs.nixlore.dev>
+References: <401144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401180#issuecomment-2824999752
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401144#pullrequestreview-2788179821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 401180`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

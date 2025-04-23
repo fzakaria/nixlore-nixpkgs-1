@@ -1,47 +1,17 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotosocial: 0.18.3 -> 0.19.0
-Date: Wed, 23 Apr 2025 16:43:37 +0000
-Message-ID: <401177.patch.4880d3ae43d1@nixpkgs.nixlore.dev>
-In-Reply-To: <401177@nixpkgs.nixlore.dev>
-References: <401177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mlcroissant: init at 1.0.17
+Date: Wed, 23 Apr 2025 16:43:40 +0000
+Message-ID: <401172.r2788064806@nixpkgs.nixlore.dev>
+In-Reply-To: <401172@nixpkgs.nixlore.dev>
+References: <401172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401177/commits/4880d3ae43d1c813c476ee70766a1132d0a4d3df
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401172#pullrequestreview-2788064806
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/superseriousbusiness/gotosocial/releases/tag/v0.19.0
-Full changelog: https://github.com/superseriousbusiness/gotosocial/compare/v0.18.3...v0.19.0
----
- pkgs/by-name/go/gotosocial/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 6a6f48c67f6d..639d0718a22b 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -9,11 +9,11 @@ let
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
- 
--  version = "0.18.3";
-+  version = "0.19.0";
- 
-   web-assets = fetchurl {
-     url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
--    hash = "sha256-60aSiWHHHDxZggreqTVHip2Ld/PyN9T4k+NGjX/ONQc=";
-+    hash = "sha256-Ba497VKK30MWcLlR4CDDUrFZKWf/UXiSgeDr/f7fFkc=";
-   };
- in
- buildGoModule rec {
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     inherit owner repo;
-     tag = "v${version}";
--    hash = "sha256-fn3QrfTrKYWABRMF3imyoeVEpARl13fcq6Fu2GwsrcE=";
-+    hash = "sha256-ioIsa2L1w4z1b7tWFhHScmPwRRq0WLngIdm4r2eCveM=";
-   };
- 
-   vendorHash = null;
+Reviewed-by: flokli <flokli@users.noreply.github.com>

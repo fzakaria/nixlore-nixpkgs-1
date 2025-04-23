@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.13.0 -> 1.13.1
-Date: Wed, 23 Apr 2025 20:43:53 +0000
-Message-ID: <400937.merged.1745441033@nixpkgs.nixlore.dev>
-In-Reply-To: <400937@nixpkgs.nixlore.dev>
-References: <400937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] protonvpn-gui: 4.9.5 -> 4.9.6
+Date: Wed, 23 Apr 2025 20:49:46 +0000
+Message-ID: <400949.rc2056853812@nixpkgs.nixlore.dev>
+In-Reply-To: <400949.rc2056292207@nixpkgs.nixlore.dev>
+References: <400949@nixpkgs.nixlore.dev> <400949.rc2056292207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400937
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400949#discussion_r2056853812
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeb4be025c797c5fefef731a88d06b72f4ca53f1.
+> diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+> @@ -77,7 +77,6 @@ buildPythonPackage rec {
+>    '';
+>  
+>    meta = {
+> -    broken = true; # ModuleNotFoundError: No module named 'proton.vpn.local_agent'
+
+now it does yes, and that was the initial proposed fix in https://github.com/NixOS/nixpkgs/pull/400949#issuecomment-2824695368

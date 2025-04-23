@@ -1,33 +1,17 @@
-From: "PerchunPak" <git@perchun.it>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.sonarlint-nvim: fix the update script
-Date: Wed, 23 Apr 2025 07:17:32 +0000
-Message-ID: <401047.patch.05bddca866a4@nixpkgs.nixlore.dev>
-In-Reply-To: <401047@nixpkgs.nixlore.dev>
-References: <401047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.11] linuxKernel.kernels.linux_lqx: 6.12.14-lqx1 -> 6.12.16-lqx1
+Date: Wed, 23 Apr 2025 07:23:48 +0000
+Message-ID: <401048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401047/commits/05bddca866a45175adc5517dfa8a21f55cb5a68c
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401048
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/sonarlint-nvim/default.nix      | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/384049 because the action doesn't seem to be working.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
-index 0a6bff6bebdc..39a0a0c2bea0 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
-@@ -15,7 +15,9 @@ vimUtils.buildVimPlugin {
-     hash = "sha256-EUwuIFFe4tmw8u6RqEvOLL0Yi8J5cLBQx7ICxnmkT4k=";
-   };
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
- 
-   meta = {
-     homepage = "https://gitlab.com/schrieveslaach/sonarlint.nvim";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401048
+base-commit: 71b60fc8b81f9169faf7f05e6dceab9b17939bf0

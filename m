@@ -1,62 +1,98 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "bebugz" <bebugz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt: fixate the linux version
-Date: Wed, 23 Apr 2025 09:11:13 +0000
-Message-ID: <401073.patch.fb14fab9778f@nixpkgs.nixlore.dev>
-In-Reply-To: <401073@nixpkgs.nixlore.dev>
-References: <401073@nixpkgs.nixlore.dev>
+Subject: amnezia-vpn: fails to build
+Date: Wed, 23 Apr 2025 09:13:21 +0000
+Message-ID: <401074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401073/commits/fb14fab9778f02a00194442a3b7193fa5b24e629
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401074
+X-GitHub-Login: bebugz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building on Linux, the Qt build process includes
-`CMAKE_SYSTEM_VERSION` in the resulting module description, which
-defaults to the kernel version of the build host, breaking
-reproducibility.
+### Nixpkgs version
 
-This change clears the `CMAKE_SYSTEM_VERSION` which is supported
-by the build process and leaves out the version, giving us
-reproducibility and avoiding increased rebuilds when the Linux
-kernel is updated.
+- Unstable (25.05)
 
-This is tracked upstream as QTBUG-136060
+### Describe the bug
+
+Unable to build package anymore (regression)
+
+### Steps to reproduce
+
+build package
+
+### Expected behaviour
+
+package built successfully
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+/nix/store/cp30fin83aimfljxb5988bkn2micgi04-qtbase-6.9.0/include/QtCore/qbytearray.h:501:22: note: declared here
+  501 |     inline qsizetype count() const noexcept { return size(); }
+      |                      ^~~~~
+[ 28%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/sortercontainer.cpp.o
+[ 28%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/rolesorter.cpp.o
+[ 29%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/stringsorter.cpp.o
+[ 29%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/expressionsorter.cpp.o
+[ 30%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/sortersqmltypes.cpp.o
+[ 30%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/proxyrole.cpp.o
+[ 30%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/proxyrolecontainer.cpp.o
+[ 31%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/joinrole.cpp.o
+[ 31%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/switchrole.cpp.o
+[ 32%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/expressionrole.cpp.o
+make[1]: *** [CMakeFiles/Makefile2:619: service/server/CMakeFiles/AmneziaVPN-service.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 32%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/proxyrolesqmltypes.cpp.o
+[ 33%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/singlerole.cpp.o
+[ 33%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/regexprole.cpp.o
+[ 33%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/filtersorter.cpp.o
+[ 34%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/filterrole.cpp.o
+[ 34%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/utils/utils.cpp.o
+[ 34%] Built target SortFilterProxyModel
+make: *** [Makefile:136: all] Error 2
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.23, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
+
+### Notify maintainers
+
+
+
 ---
- pkgs/development/libraries/qt-6/modules/qtbase/default.nix | 3 +++
- pkgs/development/libraries/qt-6/qtModule.nix               | 7 +++++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-index 9329008e29a6..7410132dd38f 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-@@ -263,6 +263,9 @@ stdenv.mkDerivation rec {
-       "-DQT_FEATURE_system_sqlite=ON"
-       "-DQT_FEATURE_openssl_linked=ON"
-       "-DQT_FEATURE_vulkan=ON"
-+      # don't leak OS version into the final output
-+      # https://bugreports.qt.io/browse/QTBUG-136060
-+      "-DCMAKE_SYSTEM_VERSION="
-     ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-       "-DQT_FEATURE_sctp=ON"
-diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-index d21056419477..e5089813c39a 100644
---- a/pkgs/development/libraries/qt-6/qtModule.nix
-+++ b/pkgs/development/libraries/qt-6/qtModule.nix
-@@ -39,8 +39,11 @@ stdenv.mkDerivation (
-       ++ (args.propagatedBuildInputs or [ ]);
- 
-     cmakeFlags =
--      args.cmakeFlags or [ ]
--      ++ lib.optional stdenv.hostPlatform.isDarwin "-DQT_NO_XCODE_MIN_VERSION_CHECK=ON";
-+      # don't leak OS version into the final output
-+      # https://bugreports.qt.io/browse/QTBUG-136060
-+      [ "-DCMAKE_SYSTEM_VERSION=" ]
-+      ++ lib.optional stdenv.hostPlatform.isDarwin "-DQT_NO_XCODE_MIN_VERSION_CHECK=ON"
-+      ++ args.cmakeFlags or [ ];
- 
-     moveToDev = false;
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401074

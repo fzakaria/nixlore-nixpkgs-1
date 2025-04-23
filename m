@@ -1,40 +1,15 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] blender: use openimageio_2
-Date: Wed, 23 Apr 2025 10:08:56 +0000
-Message-ID: <401089.patch.a7d096c30ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <401089@nixpkgs.nixlore.dev>
-References: <401089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linuxKernel.kernels.linux_zen: 6.14.0-zen1 -> 6.14.1-zen1, linuxKernel.kernels.linux_lqx: 6.14.0-lqx1 -> 6.14.1-lqx1
+Date: Wed, 23 Apr 2025 10:09:37 +0000
+Message-ID: <401087.merged.1745402977@nixpkgs.nixlore.dev>
+In-Reply-To: <401087@nixpkgs.nixlore.dev>
+References: <401087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401089/commits/a7d096c30ab9b5fdfa3fadd78be3b2c52674bf65
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401087
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blender/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index ea942a8ec9f6..4a3dff0fe3e5 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -59,7 +59,7 @@
-   opencolorio,
-   openexr,
-   openimagedenoise,
--  openimageio,
-+  openimageio_2,
-   openjpeg,
-   openpgl,
-   opensubdiv,
-@@ -251,7 +251,7 @@ stdenv'.mkDerivation (finalAttrs: {
-       libwebp
-       opencolorio
-       openexr
--      openimageio
-+      openimageio_2
-       openjpeg
-       openpgl
-       (opensubdiv.override { inherit cudaSupport; })
+Merged into release-24.11 as 38f58f371ee5900c458f30693f651ffee222d865.

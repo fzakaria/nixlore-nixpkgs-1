@@ -1,36 +1,29 @@
-From: "Winter" <winter@winter.cafe>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: fix tests in darwin sandbox
-Date: Wed, 23 Apr 2025 19:40:37 +0000
-Message-ID: <401214.patch.d050496fb8da@nixpkgs.nixlore.dev>
-In-Reply-To: <401214@nixpkgs.nixlore.dev>
-References: <401214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluxcd-operator: init at 0.19.0
+Date: Wed, 23 Apr 2025 19:40:48 +0000
+Message-ID: <401176.rc2056770287@nixpkgs.nixlore.dev>
+In-Reply-To: <401176.patch.869aae7927e4@nixpkgs.nixlore.dev>
+References: <401176@nixpkgs.nixlore.dev> <401176.patch.869aae7927e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401214/commits/d050496fb8da9cf8984f797a63e7b4fa5ab04126
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401176#discussion_r2056770287
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/345333
----
- pkgs/by-name/ol/ollama/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/fl/fluxcd-operator/package.nix b/pkgs/by-name/fl/fluxcd-operator/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    homepage = "https://fluxcd.control-plane.io/operator/";
+> +    downloadPage = "https://github.com/controlplaneio-fluxcd/flux-operator";
+> +    longDescription = ''
+> +      The Flux Operator is a Kubernetes CRD controller that manages the lifecycle of CNCF Flux CD
+> +      and the ControlPlane enterprise distribution. The operator extends Flux with self-service
+> +      capabilities and preview environments for GitLab and GitHub pull requests testing.
+> +    '';
+> +    changelog = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/tag/v${version}";
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index d2aac371a353..9eddd2717509 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -239,6 +239,12 @@ goBuild (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  # required for github.com/ollama/ollama/detect's tests
-+  sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    (allow file-read* (subpath "/System/Library/Extensions"))
-+    (allow iokit-open (iokit-user-client-class "AGXDeviceUserClient"))
-+  '';
-+
-   passthru = {
-     tests =
-       {
+```suggestion
+    changelog = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/tag/v${finalAttrs.version}";
+```

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: Clarify commit separation convention
-Date: Wed, 23 Apr 2025 17:23:00 +0000
-Message-ID: <400934.rc2056552886@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 17:24:12 +0000
+Message-ID: <400934.rc2056555924@nixpkgs.nixlore.dev>
 In-Reply-To: <400934.rc2055743783@nixpkgs.nixlore.dev>
 References: <400934@nixpkgs.nixlore.dev> <400934.rc2055743783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2056552886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2056555924
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +> Reviewers should _not_ ask commit authors to make changes to the commit history unless it _clearly_ violates a written guideline.
 > +> Notably there is a wide range of acceptable options for the commit history, ranging from many small independent commits to larger commits that are still independent and understandable by themselves.
 
-> but I think that you could easily merge all of these without much of a detriment to reviewability:
+> I also think it’s basically okay to do minor fixes or clean‐ups in a version bump commit, for instance.
 
-Yes, that's exactly the "narrow range" / variation that I have in mind, too. Maybe with the exception of reorder arguments, because that's annoying to check by hand together with a removal of an unused argument.
+That's something that I really dislike. I'd really like to understand whether a version bump forces us to make any other changes to keep the package building - and anything else in there, just blurries the picture. This could easily be two commits, cleanup + bump.

@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblake3: 1.8.0 -> 1.8.2
-Date: Wed, 23 Apr 2025 11:27:46 +0000
-Message-ID: <400426.c2823972916@nixpkgs.nixlore.dev>
-In-Reply-To: <400426@nixpkgs.nixlore.dev>
-References: <400426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dfilemanager: move to by-name
+Date: Wed, 23 Apr 2025 12:15:39 +0000
+Message-ID: <400240.c2824091384@nixpkgs.nixlore.dev>
+In-Reply-To: <400240@nixpkgs.nixlore.dev>
+References: <400240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400426#issuecomment-2823972916
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400240#issuecomment-2824091384
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/401102
+Sorry, could you force push again? There's a GitHub bug preventing me to merge.

@@ -1,38 +1,23 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tumiki-fighters: fix build
-Date: Wed, 23 Apr 2025 17:36:30 +0000
-Message-ID: <401185.patch.357dcb24973b@nixpkgs.nixlore.dev>
-In-Reply-To: <401185@nixpkgs.nixlore.dev>
-References: <401185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monit: fix hash of monit-5.35.0
+Date: Wed, 23 Apr 2025 17:40:15 +0000
+Message-ID: <401100.rc2056584760@nixpkgs.nixlore.dev>
+In-Reply-To: <401100.rc2055810381@nixpkgs.nixlore.dev>
+References: <401100@nixpkgs.nixlore.dev> <401100.rc2055810381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401185/commits/357dcb24973bfd6e5e85a5a3ab2e8b3d649d04e9
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401100#discussion_r2056584760
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tumiki-fighters/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/mo/monit/package.nix b/pkgs/by-name/mo/monit/package.nix
+> @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "https://mmonit.com/monit/dist/monit-${version}.tar.gz";
+> -    sha256 = "sha256-l2DDqihhH8FDhmZUCs4A1XKk8pdCo6VG1lYodEr19HQ=";
+> +    sha256 = "sha256-6VIqeLlU6u6TPEgQ23uZo2+UHgIsorAVcBhdTOQdjxI=";
 
-diff --git a/pkgs/by-name/tu/tumiki-fighters/package.nix b/pkgs/by-name/tu/tumiki-fighters/package.nix
-index f89c6f5275b8..85bf974bcaf4 100644
---- a/pkgs/by-name/tu/tumiki-fighters/package.nix
-+++ b/pkgs/by-name/tu/tumiki-fighters/package.nix
-@@ -5,6 +5,7 @@
-   fetchurl,
-   unzip,
-   gdc,
-+  libGL,
-   SDL,
-   SDL_mixer,
-   bulletml,
-@@ -64,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    libGL
-     SDL
-     SDL_mixer
-     bulletml
+Should be fixed!

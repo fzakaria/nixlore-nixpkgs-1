@@ -1,19 +1,21 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
-Date: Wed, 23 Apr 2025 07:10:25 +0000
-Message-ID: <392804.c2823284976@nixpkgs.nixlore.dev>
-In-Reply-To: <392804@nixpkgs.nixlore.dev>
-References: <392804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dependency-track: fix nginx config for frontend
+Date: Wed, 23 Apr 2025 13:33:48 +0000
+Message-ID: <393041.r2787347089@nixpkgs.nixlore.dev>
+In-Reply-To: <393041@nixpkgs.nixlore.dev>
+References: <393041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2823284976
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393041#pullrequestreview-2787347089
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also, GNOME's default is wayland, and x11 sessions is an option, that could be [dropped](https://gitlab.gnome.org/GNOME/gnome-session/-/merge_requests/99) in future.
+Approved.
 
+Thanks for linking the official config. Looks good.
 
-seems like *will* be:
-https://gitlab.gnome.org/GNOME/gdm/-/merge_requests/277
+There is also a `sub_filter` rewrite and error page handling in the official example. Not required to fix the current issues (no need to change anything in this PR), but do we need/want those eventually? I have not seen any errors with our setup :grin:
+
+Reviewed-by: snue <snue@users.noreply.github.com>

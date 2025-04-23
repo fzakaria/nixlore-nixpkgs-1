@@ -1,27 +1,19 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
-Date: Wed, 23 Apr 2025 17:58:18 +0000
-Message-ID: <399404.rc2056623976@nixpkgs.nixlore.dev>
-In-Reply-To: <399404.rc2056018144@nixpkgs.nixlore.dev>
-References: <399404@nixpkgs.nixlore.dev> <399404.rc2056018144@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 18:47:20 +0000
+Message-ID: <399404.r2788404119@nixpkgs.nixlore.dev>
+In-Reply-To: <399404@nixpkgs.nixlore.dev>
+References: <399404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#discussion_r2056623976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#pullrequestreview-2788404119
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://cyberchaos.dev/yuka/yarn-berry-fetcher";
-> +    license = licenses.mit;
-> +    mainProgram = "yarn-berry-fetcher";
-> +    maintainers = [
-> +      maintainers.yuka
-> +      maintainers.flokli
+Approved.
 
-@yuyuyureka see #208242 and https://nix.dev/guides/best-practices#with-scopes
+LGTM. I can't really comment on the patch changes to yarn but the rest looks good to me
+
+Reviewed-by: gador <gador@users.noreply.github.com>

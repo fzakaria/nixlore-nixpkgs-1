@@ -1,40 +1,331 @@
-From: "phaer" <hello@phaer.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age-plugin-se: build on linux as well
-Date: Wed, 23 Apr 2025 23:44:00 +0000
-Message-ID: <401265.patch.9cb693202e8d@nixpkgs.nixlore.dev>
-In-Reply-To: <401265@nixpkgs.nixlore.dev>
-References: <401265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.pygame{,-ce}: unbreak on darwin
+Date: Wed, 23 Apr 2025 23:50:08 +0000
+Message-ID: <401206.c2825792301@nixpkgs.nixlore.dev>
+In-Reply-To: <401206@nixpkgs.nixlore.dev>
+References: <401206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401265/commits/9cb693202e8d03f823d5ce5aa5b6d8d1cf36e43c
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401206#issuecomment-2825792301
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/age-plugin-se/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
-index 1be525dfd59d..49f485ee2b64 100644
---- a/pkgs/by-name/ag/age-plugin-se/package.nix
-+++ b/pkgs/by-name/ag/age-plugin-se/package.nix
-@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
-     swiftpm
-   ];
- 
-+  # Can't find libdispatch without this on NixOS. (swift 5.8)
-+  LD_LIBRARY_PATH = lib.optionalString stdenv.isLinux "${swiftPackages.Dispatch}/lib";
-+
-   postPatch =
-     let
-       swift-crypto = fetchFromGitHub {
-@@ -58,6 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
-       remko
-     ];
-     mainProgram = "age-plugin-se";
--    platforms = lib.platforms.darwin;
-+    platforms = lib.platforms.unix;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401206`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :x: 1 package failed to build:
+
+- easyabc
+
+  :white_check_mark: 77 packages built:
+
+- SDL2_classic_image
+- SDL2_classic_mixer
+- SDL2_classic_mixer.dev
+- SDL2_classic_mixer_2_0
+- SDL2_classic_mixer_2_0.dev
+- SDL2_classic_ttf
+- _20kly
+- brutalmaze
+- brutalmaze.dist
+- drum-machine
+- endgame-singularity
+- endgame-singularity.dist
+- frescobaldi
+- frescobaldi.dist
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
+- pysolfc
+- pysolfc.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pyautogui
+- python312Packages.pyautogui.dist
+- python312Packages.pygame
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python312Packages.pygame.dist
+- python312Packages.pygetwindow
+- python312Packages.pygetwindow.dist
+- python312Packages.pyrect
+- python312Packages.pyrect.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.open-interpreter
+- python313Packages.open-interpreter.dist
+- python313Packages.pyautogui
+- python313Packages.pyautogui.dist
+- python313Packages.pygame
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist
+- python313Packages.pygame.dist
+- python313Packages.pygetwindow
+- python313Packages.pygetwindow.dist
+- python313Packages.pyrect
+- python313Packages.pyrect.dist
+- python313Packages.pytmx
+- python313Packages.pytmx.dist
+- video2midi
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :x: 1 package failed to build:
+
+- easyabc
+
+  :white_check_mark: 77 packages built:
+
+- SDL2_classic_image
+- SDL2_classic_mixer
+- SDL2_classic_mixer.dev
+- SDL2_classic_mixer_2_0
+- SDL2_classic_mixer_2_0.dev
+- SDL2_classic_ttf
+- _20kly
+- brutalmaze
+- brutalmaze.dist
+- drum-machine
+- endgame-singularity
+- endgame-singularity.dist
+- frescobaldi
+- frescobaldi.dist
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
+- pysolfc
+- pysolfc.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pyautogui
+- python312Packages.pyautogui.dist
+- python312Packages.pygame
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python312Packages.pygame.dist
+- python312Packages.pygetwindow
+- python312Packages.pygetwindow.dist
+- python312Packages.pyrect
+- python312Packages.pyrect.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.open-interpreter
+- python313Packages.open-interpreter.dist
+- python313Packages.pyautogui
+- python313Packages.pyautogui.dist
+- python313Packages.pygame
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist
+- python313Packages.pygame.dist
+- python313Packages.pygetwindow
+- python313Packages.pygetwindow.dist
+- python313Packages.pyrect
+- python313Packages.pyrect.dist
+- python313Packages.pytmx
+- python313Packages.pytmx.dist
+- video2midi
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- frescobaldi
+- frescobaldi.dist
+
+  :white_check_mark: 51 packages built:
+
+- SDL2_classic_image
+- SDL2_classic_mixer
+- SDL2_classic_mixer.dev
+- SDL2_classic_mixer_2_0
+- SDL2_classic_mixer_2_0.dev
+- SDL2_classic_ttf
+- _20kly
+- endgame-singularity
+- endgame-singularity.dist
+- pysolfc
+- pysolfc.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pygame
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python312Packages.pygame.dist
+- python312Packages.pygetwindow
+- python312Packages.pygetwindow.dist
+- python312Packages.pyrect
+- python312Packages.pyrect.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.pygame
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist
+- python313Packages.pygame.dist
+- python313Packages.pygetwindow
+- python313Packages.pygetwindow.dist
+- python313Packages.pyrect
+- python313Packages.pyrect.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- frescobaldi
+- frescobaldi.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+
+  :white_check_mark: 53 packages built:
+
+- SDL2_classic_image
+- SDL2_classic_mixer
+- SDL2_classic_mixer.dev
+- SDL2_classic_mixer_2_0
+- SDL2_classic_mixer_2_0.dev
+- SDL2_classic_ttf
+- _20kly
+- endgame-singularity
+- endgame-singularity.dist
+- pysolfc
+- pysolfc.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pygame
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python312Packages.pygame.dist
+- python312Packages.pygetwindow
+- python312Packages.pygetwindow.dist
+- python312Packages.pyrect
+- python312Packages.pyrect.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.pygame
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist
+- python313Packages.pygame.dist
+- python313Packages.pygetwindow
+- python313Packages.pygetwindow.dist
+- python313Packages.pyrect
+- python313Packages.pyrect.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist

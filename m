@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpl-gpu-rt: 25.2.0 -> 25.2.1
-Date: Wed, 23 Apr 2025 20:49:17 +0000
-Message-ID: <401165.c2825472344@nixpkgs.nixlore.dev>
-In-Reply-To: <401165@nixpkgs.nixlore.dev>
-References: <401165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.6.5 -> 0.6.6
+Date: Wed, 23 Apr 2025 20:51:27 +0000
+Message-ID: <401230.r2788659100@nixpkgs.nixlore.dev>
+In-Reply-To: <401230@nixpkgs.nixlore.dev>
+References: <401230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401165#issuecomment-2825472344
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401230#pullrequestreview-2788659100
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

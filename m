@@ -1,22 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages.bolt: add experimental bolt hook
-Date: Sun, 20 Apr 2025 15:27:36 +0000
-Message-ID: <375435.rc2051749623@nixpkgs.nixlore.dev>
-In-Reply-To: <375435.rc1923669744@nixpkgs.nixlore.dev>
-References: <375435@nixpkgs.nixlore.dev> <375435.rc1923669744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.2.6 -> 3.2.7
+Date: Wed, 23 Apr 2025 05:59:40 +0000
+Message-ID: <375215.merged.1745387980@nixpkgs.nixlore.dev>
+In-Reply-To: <375215@nixpkgs.nixlore.dev>
+References: <375215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375435#discussion_r2051749623
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375215
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -211,6 +211,20 @@ let
->        };
->      };
->  
-> +    pkgsBolt = nixpkgsFun {
-
-This is done in #400351
+Merged into master as f47229c2466aa59d00b559225974bdb106b55a8a.

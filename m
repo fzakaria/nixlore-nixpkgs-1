@@ -1,88 +1,98 @@
 From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pymonocypher: init at 4.0.2.5
-Date: Wed, 23 Apr 2025 12:40:46 +0000
-Message-ID: <401111.patch.57f713e6eac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.rendez: init at 1.2.1-unstable-2025-04-20
+Date: Wed, 23 Apr 2025 12:40:47 +0000
+Message-ID: <401111.patch.ef86edfcf172@nixpkgs.nixlore.dev>
 In-Reply-To: <401111@nixpkgs.nixlore.dev>
 References: <401111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401111/commits/57f713e6eac4cf7ceedeedcd6643ed84a361e5b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401111/commits/ef86edfcf1724fa802c4f1f3aab4f4eba6d26172
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymonocypher/default.nix   | 49 +++++++++++++++++++
+ .../python-modules/rendez/default.nix         | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymonocypher/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rendez/default.nix
 
-diff --git a/pkgs/development/python-modules/pymonocypher/default.nix b/pkgs/development/python-modules/pymonocypher/default.nix
+diff --git a/pkgs/development/python-modules/rendez/default.nix b/pkgs/development/python-modules/rendez/default.nix
 new file mode 100644
-index 000000000000..cc7e7f6674b3
+index 000000000000..18d5508a6f94
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymonocypher/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/rendez/default.nix
+@@ -0,0 +1,59 @@
 +{
++  asgiref,
 +  buildPythonPackage,
-+  cython,
-+  fetchFromGitHub,
++  click,
++  cryptography,
++  fetchgit,
++  flask,
++  flit-core,
++  highctidh,
++  ifaddr,
 +  lib,
-+  monocypher,
-+  numpy,
-+  setuptools,
++  pymonocypher,
++  pysocks,
++  requests,
++  stem,
++  toml,
 +  unittestCheckHook,
 +}:
-+let
-+  version = "4.0.2.5";
-+in
 +buildPythonPackage {
-+  pname = "pymonocypher";
-+  inherit version;
++  pname = "rendez";
++  version = "1.2.1-unstable-2025-04-20";
 +
-+  pyproject = true;
-+  build-system = [
-+    cython
-+    setuptools
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "jetperch";
-+    repo = "pymonocypher";
-+    rev = "v${version}";
-+    hash = "sha256-3vnF2MnrjI7pRiOTjPZ0D8tDojfdGJ2kSlLqF7Kkp5Y=";
++  src = fetchgit {
++    url = "https://codeberg.org/rendezvous/reunion.git";
++    rev = "070fff7bcd233afde008b222413c6d757ee4b9a7";
++    hash = "sha256-5aHHSeydDUA/Umf6YCzywVaTdmuLIu6RSCJuypUKWcQ=";
 +  };
 +
-+  buildInputs = [ monocypher ];
++  pyproject = true;
++  nativeBuildInputs = [ flit-core ];
++
++  dependencies = [
++    asgiref
++    click
++    cryptography
++    flask
++    flask.optional-dependencies.async
++    highctidh
++    ifaddr
++    pymonocypher
++    pysocks
++    requests
++    stem
++    toml
++  ];
 +
 +  doCheck = true;
 +
-+  pythonImportsCheck = [ "monocypher" ];
++  pythonImportsCheck = [ "rendez" ];
 +
 +  nativeCheckInputs = [ unittestCheckHook ];
-+  checkInputs = [ numpy ];
 +
 +  meta = with lib; {
-+    description = "Python bindings for Monocypher crypto library";
-+    homepage = "https://github.com/jetperch/pymonocypher";
-+    license = [
-+      licenses.bsd2
-+      licenses.cc0
-+    ];
++    description = "The reference implementation of the REUNION cryptographic redezvous protocol";
++    homepage = "https://codeberg.org/rendezvous/reunion";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ mightyiam ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4edc70398290..65b3b342913d 100644
+index 65b3b342913d..b8736c54a5e1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12619,6 +12619,8 @@ self: super: with self; {
+@@ -14764,6 +14764,8 @@ self: super: with self; {
  
-   pymongo-inmemory = callPackage ../development/python-modules/pymongo-inmemory { };
+   rencode = callPackage ../development/python-modules/rencode { };
  
-+  pymonocypher = callPackage ../development/python-modules/pymonocypher { };
++  rendez = callPackage ../development/python-modules/rendez { };
 +
-   pymoo = callPackage ../development/python-modules/pymoo { };
+   reno = callPackage ../development/python-modules/reno { };
  
-   pymorphy2 = callPackage ../development/python-modules/pymorphy2 { };
+   renson-endura-delta = callPackage ../development/python-modules/renson-endura-delta { };

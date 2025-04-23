@@ -1,20 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] cmake: 3.31.7 -> 4.1.1
-Date: Wed, 23 Apr 2025 12:57:24 +0000
-Message-ID: <394444.c2824214642@nixpkgs.nixlore.dev>
-In-Reply-To: <394444@nixpkgs.nixlore.dev>
-References: <394444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Waveforms
+Date: Wed, 23 Apr 2025 13:33:33 +0000
+Message-ID: <394237.rc2056072413@nixpkgs.nixlore.dev>
+In-Reply-To: <394237.patch.ac781c8e6f7e@nixpkgs.nixlore.dev>
+References: <394237@nixpkgs.nixlore.dev> <394237.patch.ac781c8e6f7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#issuecomment-2824214642
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237#discussion_r2056072413
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Again [the same failure](https://logs.ofborg.org/?key=nixos/nixpkgs.394444&attempt_id=0c90460c-93e9-4449-b330-bf9a2f335fbe) of the long llvm build due to low timeout:
+> diff --git a/pkgs/by-name/wa/waveforms/rewrite-usr.c b/pkgs/by-name/wa/waveforms/rewrite-usr.c
+> @@ -0,0 +1,32 @@
+> [...]
+> +FILE *fopen(const char *restrict pathname, const char *restrict mode) {
+> +  FILE *(*fopen_real)(const char *restrict pathname,
+> +                      const char *restrict mode) = dlsym(RTLD_NEXT, "fopen");
+> +
+> +  if (strncmp(pathname, "/usr/", 5) == 0) {
+> +    char buf[1024];
+> +    strcpy(buf, DRV_DIR);
+> +    strcat(buf, pathname + 4);
 
-Timeouts happen. The timeout on ofborg is quite low due to computation power being limited.
-Hydra apparently has a timeout of 12h. I wouldn't worry too much about the CI timing out here, if the package itself does actually build locally. Once we get past 25.05 branchoff, we'll validate the package (and some basic core dependencies to get a minimal system) do build.
-
-Or, also proposed, run this against a dedicated hydra job set, though that would have to wait a little later as hydra compute is basically booked until 25.05 release.
+This is a buffer overflow. Please use safe version.

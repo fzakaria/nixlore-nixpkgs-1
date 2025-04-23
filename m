@@ -1,42 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.distributed: 2025.7.0 -> 2025.9.1
-Date: Wed, 23 Apr 2025 07:12:30 +0000
-Message-ID: <401045.patch.41fb743966b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.dask-awkward: 2025.5.0 -> 2025.9.0
+Date: Wed, 23 Apr 2025 07:12:31 +0000
+Message-ID: <401045.patch.a1703ab77d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <401045@nixpkgs.nixlore.dev>
 References: <401045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401045/commits/41fb743966b00c3e07868f71d8a22c3a1c9e5d89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401045/commits/a1703ab77d5be7507efbbadf0534d876f61d2708
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/distributed/compare/2025.7.0...2025.9.1
+Diff: https://github.com/dask-contrib/dask-awkward/compare/2025.5.0...2025.9.0
 
-Changelog: https://github.com/dask/distributed/releases/tag/2025.9.1
+Changelog: https://github.com/dask-contrib/dask-awkward/releases/tag/2025.9.0
 ---
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
+ pkgs/development/python-modules/dask-awkward/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index db117b6a05af..48d14350fef3 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
+index 929ce2972247..53a6cc0e2c04 100644
+--- a/pkgs/development/python-modules/dask-awkward/default.nix
++++ b/pkgs/development/python-modules/dask-awkward/default.nix
+@@ -26,14 +26,14 @@
  
  buildPythonPackage rec {
-   pname = "distributed";
--  version = "2025.7.0";
-+  version = "2025.9.1";
+   pname = "dask-awkward";
+-  version = "2025.5.0";
++  version = "2025.9.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dask";
-     repo = "distributed";
+     owner = "dask-contrib";
+     repo = "dask-awkward";
      tag = version;
--    hash = "sha256-np4hCamNTbnmLdfjFeHsxEEm9XI1O0kOczDe1YjSziw=";
-+    hash = "sha256-L51tDcjOgPX6d6PAOEJksX9drPw1AaEUPTlgDdHGgI8=";
+-    hash = "sha256-TLMT7YxedBUfz05F8wTsS5LQ9LyBbcUhQENM8C7Xric=";
++    hash = "sha256-7z9SkkE4WqULW0m7lk+oohq1uwSO7XLcrnh6U7wqTgo=";
    };
  
-   postPatch = ''
+   build-system = [

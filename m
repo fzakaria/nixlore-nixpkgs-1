@@ -1,21 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nioncode" <nioncode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noti: Migrate to by-name
-Date: Wed, 23 Apr 2025 07:57:36 +0000
-Message-ID: <400874.r2786322643@nixpkgs.nixlore.dev>
-In-Reply-To: <400874@nixpkgs.nixlore.dev>
-References: <400874@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv: cannot run 32 bit binary, misses /lib/ld-linux.so.2
+Date: Wed, 23 Apr 2025 08:00:41 +0000
+Message-ID: <400908.c2823408142@nixpkgs.nixlore.dev>
+In-Reply-To: <400908@nixpkgs.nixlore.dev>
+References: <400908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400874#pullrequestreview-2786322643
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400908#issuecomment-2823408142
+X-GitHub-Login: nioncode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the fast response! Adding `glibc` to either `targetPkgs` or `multiPkgs` does not help though, I still don't have the 32bit loader.
 
-Great! Can you also change `rev` for `tag`?
-
-The build fails on darwin due to the `TestLatestRelease` (httptest operation not permitted)
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+What helps though is adding `glibc_multi` to any of those. I don't even know how I came up with the `_multi` suffix (might have read about it yesterday somewhere before creating the issue). Are there any docs on this? Should it go into `targetPkgs` or `multiPkgs` or is there no difference for this use case?

@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "starrymohannad" <starrymohannad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.sonarlint-nvim: init at 0-unstable-2025-04-18
-Date: Wed, 23 Apr 2025 07:26:31 +0000
-Message-ID: <377720.rc2055421296@nixpkgs.nixlore.dev>
-In-Reply-To: <377720.rc2052298825@nixpkgs.nixlore.dev>
-References: <377720@nixpkgs.nixlore.dev> <377720.rc2052298825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aseprite: 1.3.7 -> 1.3.13
+Date: Wed, 23 Apr 2025 17:25:11 +0000
+Message-ID: <377614.c2825016076@nixpkgs.nixlore.dev>
+In-Reply-To: <377614@nixpkgs.nixlore.dev>
+References: <377614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377720#discussion_r2055421296
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377614#issuecomment-2825016076
+X-GitHub-Login: starrymohannad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitLab {
-> +    owner = "schrieveslaach";
-> +    repo = "sonarlint.nvim";
-> +    rev = "0b78f1db800f9ba76f81de773ba09ce2222bdcc2";
-> +    hash = "sha256-EUwuIFFe4tmw8u6RqEvOLL0Yi8J5cLBQx7ICxnmkT4k=";
-> +  };
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-Thanks @MattSturgeon !
+when will this be added :P

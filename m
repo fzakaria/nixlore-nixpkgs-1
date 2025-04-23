@@ -1,20 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] netbox_4_1: 4.1.7 -> 4.1.11
-Date: Wed, 23 Apr 2025 09:38:51 +0000
-Message-ID: <401083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbox_4_1: 4.1.7 -> 4.1.11
+Date: Wed, 23 Apr 2025 09:38:52 +0000
+Message-ID: <401083.patch.8c88e0264bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <401083@nixpkgs.nixlore.dev>
+References: <401083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401083/commits/8c88e0264bf8860dd6d816637ae6d3d9577c5e23
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #398097.
+Release notes:
+- https://github.com/netbox-community/netbox/releases/tag/v4.1.8
+- https://github.com/netbox-community/netbox/releases/tag/v4.1.9
+- https://github.com/netbox-community/netbox/releases/tag/v4.1.10
+- https://github.com/netbox-community/netbox/releases/tag/v4.1.11
+Full changelog: https://github.com/netbox-community/netbox/compare/v4.1.7...v4.1.11
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c4692bcda1d9d550b14cfd6e4b76af759c6a4f72)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/401083
-base-commit: 73fa8c1289d22294e2f061de6d3653d338d819ae
+ pkgs/by-name/ne/netbox_4_1/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netbox_4_1/package.nix b/pkgs/by-name/ne/netbox_4_1/package.nix
+index e0b1d7b15897..9716ec8976e2 100644
+--- a/pkgs/by-name/ne/netbox_4_1/package.nix
++++ b/pkgs/by-name/ne/netbox_4_1/package.nix
+@@ -15,7 +15,7 @@ let
+ in
+ py.pkgs.buildPythonApplication rec {
+   pname = "netbox";
+-  version = "4.1.7";
++  version = "4.1.11";
+ 
+   format = "other";
+ 
+@@ -23,7 +23,7 @@ py.pkgs.buildPythonApplication rec {
+     owner = "netbox-community";
+     repo = "netbox";
+     tag = "v${version}";
+-    hash = "sha256-0AyIXSiNsAHELM8Ry/bcm7sd7K+ApeoEguiEm8ecAU0=";
++    hash = "sha256-Nd8HWXn7v0llmg934KGtS5+Tj2RvBhJDuXEvB2Pg3nQ=";
+   };
+ 
+   patches = [

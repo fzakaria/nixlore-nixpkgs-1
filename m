@@ -1,15 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] anytype: 0.45.3 -> 0.46.4
-Date: Wed, 23 Apr 2025 20:14:10 +0000
-Message-ID: <399709.c2825406569@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 20:20:40 +0000
+Message-ID: <399709.c2825418822@nixpkgs.nixlore.dev>
 In-Reply-To: <399709@nixpkgs.nixlore.dev>
 References: <399709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709#issuecomment-2825406569
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709#issuecomment-2825418822
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`0.46.3` is out.
+I noticed. I will update it once again tomorrow.

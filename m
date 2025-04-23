@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
-Date: Wed, 23 Apr 2025 14:25:48 +0000
-Message-ID: <399404.rc2056190304@nixpkgs.nixlore.dev>
-In-Reply-To: <399404.rc2056018144@nixpkgs.nixlore.dev>
-References: <399404@nixpkgs.nixlore.dev> <399404.rc2056018144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-defaults: init at 0.2.9
+Date: Wed, 23 Apr 2025 14:25:53 +0000
+Message-ID: <399279.merged.1745418353@nixpkgs.nixlore.dev>
+In-Reply-To: <399279@nixpkgs.nixlore.dev>
+References: <399279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#discussion_r2056190304
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399279
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://cyberchaos.dev/yuka/yarn-berry-fetcher";
-> +    license = licenses.mit;
-> +    mainProgram = "yarn-berry-fetcher";
-> +    maintainers = [
-> +      maintainers.yuka
-> +      maintainers.flokli
-
-If I'd had to guess, to push down the `with` only to when `maintainers` is forced. I applied the suggestion.
+Merged into master as 55c60987208c40dcb92b29628dbf3836598bc1ad.

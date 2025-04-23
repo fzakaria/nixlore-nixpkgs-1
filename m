@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
-Date: Wed, 23 Apr 2025 09:35:22 +0000
-Message-ID: <400606.rc2055659532@nixpkgs.nixlore.dev>
-In-Reply-To: <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
-References: <400606@nixpkgs.nixlore.dev> <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: a fetchpatch* that can handle mbox files
+Date: Wed, 23 Apr 2025 09:42:48 +0000
+Message-ID: <400905.c2823710553@nixpkgs.nixlore.dev>
+In-Reply-To: <400905@nixpkgs.nixlore.dev>
+References: <400905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2055659532
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400905#issuecomment-2823710553
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    hash = "sha256-BWgRm+3UW65Cu7TqXtFFG05JlYF52dbpAsIE8aDnJM0=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    doxygen
-> +    graphviz
+According to https://git.kernel.org/pub/scm/utils/b4/b4.git/about/
 
-Order alphabetically please.
+> This is a helper utility to work with patches made available via a public-inbox archive like lore.kernel.org.
+
+So it seems that it's public-inbox specific. So what about `fetchPublicInbox`?

@@ -1,20 +1,24 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2025-04-14 -> 0-unstable-2025-04-23
-Date: Wed, 23 Apr 2025 15:17:50 +0000
-Message-ID: <401058.rc2056296840@nixpkgs.nixlore.dev>
-In-Reply-To: <401058.rc2056140188@nixpkgs.nixlore.dev>
-References: <401058@nixpkgs.nixlore.dev> <401058.rc2056140188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: fix aliases
+Date: Wed, 23 Apr 2025 15:20:26 +0000
+Message-ID: <401126.rc2056301579@nixpkgs.nixlore.dev>
+In-Reply-To: <401126.rc2056285436@nixpkgs.nixlore.dev>
+References: <401126@nixpkgs.nixlore.dev> <401126.rc2056285436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401058#discussion_r2056296840
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401126#discussion_r2056301579
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-> @@ -7,13 +7,13 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4165,10 +4165,6 @@ with pkgs;
+>    nodejs-slim = nodejs-slim_22;
+>    corepack = hiPrio corepack_22;
 >  
->  stdenvNoCC.mkDerivation rec {
+> -  nodejs_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
+> -  nodejs-slim_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
+> -  corepack_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
 
-Done
+FWIW 1 stable release would be 25.05, so we could remove them on `master` as soon as after the cutoff – for 2 stable releases, we should wait indeed

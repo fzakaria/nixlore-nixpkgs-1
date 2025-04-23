@@ -1,35 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.playwrightcapture: 1.28.6 -> 1.29.0, python313Packages.lacuscore: 1.13.9 -> 1.14.0
-Date: Wed, 23 Apr 2025 07:02:46 +0000
-Message-ID: <400798.c2823271940@nixpkgs.nixlore.dev>
-In-Reply-To: <400798@nixpkgs.nixlore.dev>
-References: <400798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchCargoVendor: add timeout to requests
+Date: Wed, 23 Apr 2025 07:03:55 +0000
+Message-ID: <400738.c2823274271@nixpkgs.nixlore.dev>
+In-Reply-To: <400738@nixpkgs.nixlore.dev>
+References: <400738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400798#issuecomment-2823271940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400738#issuecomment-2823274271
+X-GitHub-Login: thatsmydoing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400798`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- lacus
-- lacus.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.playwrightcapture
-- python312Packages.playwrightcapture.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.playwrightcapture
-- python313Packages.playwrightcapture.dist
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/400865

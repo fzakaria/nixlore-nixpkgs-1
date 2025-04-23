@@ -1,52 +1,49 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "hhei48" <hhei48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2025-04-14 -> 0-unstable-2025-04-23
-Date: Wed, 23 Apr 2025 08:02:52 +0000
-Message-ID: <401058.patch.0c98d7181458@nixpkgs.nixlore.dev>
-In-Reply-To: <401058@nixpkgs.nixlore.dev>
-References: <401058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ossdmk: init at 1.0.0
+Date: Wed, 23 Apr 2025 08:13:03 +0000
+Message-ID: <401059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401058/commits/0c98d718145877e4c9a454f6086b4bd00ac46ba0
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401059
+X-GitHub-Login: hhei48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+The package is for a CLI calculator that calculates a high school curriculum's mark (OSSD).
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index ba5531df44c2..3c96e4592374 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -5,15 +5,15 @@
-   unstableGitUpdater,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2025-04-14";
-+  version = "0-unstable-2025-04-23";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
--    repo = pname;
--    rev = "c639113adebdf05f25e0e33b833798a6b0c624d4";
--    hash = "sha256-aeYe642070aAvhIES9apQAC/vyj7pnXiQbn7QTYVVlQ=";
-+    repo = "nu_scripts";
-+    rev = "9560df937090b640ed04aa270641a77b8d5f991c";
-+    hash = "sha256-Zw6eIo9BTn6/4qd03Jca3Kp3KZwHJEwEoUcnuS3Z9NM=";
-   };
- 
-   installPhase = ''
-@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation rec {
-   meta = {
-     description = "Place to share Nushell scripts with each other";
-     homepage = "https://github.com/nushell/nu_scripts";
--    license = lib.licenses.free;
-+    license = lib.licenses.mit;
- 
-     platforms = lib.platforms.unix;
-     maintainers = [ lib.maintainers.CardboardTurkey ];
+Link: [GitHub](https://github.com/udontur/ossdmk)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401059
+base-commit: 92fc691f234e579740cf5e865acbfc5cb1091170

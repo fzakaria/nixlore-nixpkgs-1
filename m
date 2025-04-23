@@ -1,19 +1,20 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo-rs: add meta.mainProgram
-Date: Wed, 23 Apr 2025 20:39:54 +0000
-Message-ID: <401168.c2825455134@nixpkgs.nixlore.dev>
-In-Reply-To: <401168@nixpkgs.nixlore.dev>
-References: <401168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vivaldi: 7.3.3635.7 -> 7.3.3635.11
+Date: Wed, 23 Apr 2025 20:40:31 +0000
+Message-ID: <401229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401168#issuecomment-2825455134
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Mainly to use `lib.getExe` instead of `lib.getExe' "sudo"`, for consistency reasons. Also, as sudo has a `meta.mainProgram`, I think it's valuable to have the same behavior.
-> 
-> But what will you do with that? The binary you'll get won't have the setuid bit set and so it won't be useful.
+Bot-based backport to `release-24.11`, triggered by a label in #399693.
 
-If you want to make the security wrapper yourself or change it in any way it becomes easier/more consistent, for example.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401229
+base-commit: 11985f8cb2010a69d8c58923895acb3bae6e85ee

@@ -1,51 +1,225 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fltk14: 1.4.x-2021-12-21 -> 1.4.4, refactor
-Date: Wed, 23 Apr 2025 22:48:42 +0000
-Message-ID: <401257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fltk14: 1.4.x-2021-12-21 -> 1.4.4
+Date: Wed, 23 Apr 2025 22:48:43 +0000
+Message-ID: <401257.patch.0539f392d457@nixpkgs.nixlore.dev>
+In-Reply-To: <401257@nixpkgs.nixlore.dev>
+References: <401257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401257/commits/0539f392d457618c323a7af5a0ec47aebc1139b4
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the distant year of 2024, I filed #357462 then proceeded to never actually do it. I think it's about time to try to take care of this, hopefully prior to NixOS 25.05 branching off.
-
-I think FLTK 1.3 and FLTK 1.4 have diverged enough to justify forking off the 1.4 derivation and getting rid of `common.nix`.
-
-(Note: `default.nix` is almost entirely just what `common.nix` used to be, just with the values inlined. Unfortunately there's no real way to make the Git diff cleaner without changing the filename, which I opted to not do.)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is branched off of common.nix as FLTK 1.4.0 makes some fairly substantial changes that are difficult to reconcile across 1.3 and 1.4.
 ---
+ pkgs/development/libraries/fltk/1.4.nix | 201 +++++++++++++++++++++++-
+ 1 file changed, 196 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401257
-base-commit: 9dad8c47e8c69ed8c02daf6629a5ec15ad79ec80
+diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
+index 3246e8908a06..a00364bd8395 100644
+--- a/pkgs/development/libraries/fltk/1.4.nix
++++ b/pkgs/development/libraries/fltk/1.4.nix
+@@ -1,5 +1,196 @@
+-import ./common.nix {
+-  version = "1.4.x-2021-12-21";
+-  rev = "c8bb2a35850be7c6eaec5ad5a2936a77f7913de2";
+-  sha256 = "1fwfg1hp1ajqh2b4ra4phi96854q9i8c0gbyi7pr35ljyv848295";
+-}
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  zlib,
++  libjpeg,
++  libpng,
++  fontconfig,
++  freetype,
++  libX11,
++  libXext,
++  libXinerama,
++  libXfixes,
++  libXcursor,
++  libXft,
++  libXrender,
++  darwin,
++
++  withGL ? true,
++  libGL,
++  libGLU,
++  glew,
++
++  withCairo ? true,
++  cairo,
++
++  withPango ? stdenv.hostPlatform.isLinux,
++  pango,
++
++  withDocs ? true,
++  doxygen,
++  graphviz,
++
++  withExamples ? (stdenv.buildPlatform == stdenv.hostPlatform),
++}:
++
++let
++  onOff = value: if value then "ON" else "OFF";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fltk";
++  version = "1.4.4";
++
++  src = fetchFromGitHub {
++    owner = "fltk";
++    repo = "fltk";
++    rev = "release-${finalAttrs.version}";
++    hash = "sha256-xba9uiiwQhM4a3Rf4PoGshY3mUKZrcsm+Iv7qnE2sEA=";
++  };
++
++  outputs = [ "out" ] ++ lib.optional withExamples "bin" ++ lib.optional withDocs "doc";
++
++  # Manually move example & test binaries to $bin to avoid cyclic dependencies on dev binaries
++  outputBin = lib.optionalString withExamples "out";
++
++  postPatch = ''
++    patchShebangs documentation/make_*
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ]
++  ++ lib.optionals withDocs [
++    doxygen
++    graphviz
++  ];
++
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.apple_sdk.frameworks.ApplicationServices
++      darwin.apple_sdk.frameworks.Carbon
++    ]
++    ++ lib.optionals (withGL && !stdenv.hostPlatform.isDarwin) [
++      libGL
++      libGLU
++    ]
++    ++ lib.optionals (withExamples && withGL) [
++      glew
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      fontconfig
++    ];
++
++  propagatedBuildInputs = [
++    zlib
++    libjpeg
++    libpng
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    freetype
++    libX11
++    libXext
++    libXinerama
++    libXfixes
++    libXcursor
++    libXft
++    libXrender
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.Cocoa
++  ]
++  ++ lib.optionals (withGL && stdenv.hostPlatform.isDarwin) [
++    darwin.apple_sdk.frameworks.OpenGL
++  ]
++  ++ lib.optionals withCairo [
++    cairo
++  ]
++  ++ lib.optionals withPango [
++    pango
++  ];
++
++  cmakeFlags = [
++    # Common
++    "-DFLTK_BUILD_SHARED_LIBS=${onOff (!stdenv.hostPlatform.isStatic)}"
++    "-DFLTK_USE_SYSTEM_LIBDECOR=ON"
++    "-DFLTK_USE_SYSTEM_LIBJPEG=ON"
++    "-DFLTK_USE_SYSTEM_LIBPNG=ON"
++    "-DFLTK_USE_SYSTEM_ZLIB=ON"
++
++    # X11
++    "-DFLTK_USE_XINERAMA=${onOff stdenv.hostPlatform.isLinux}"
++    "-DFLTK_USE_XFIXES=${onOff stdenv.hostPlatform.isLinux}"
++    "-DFLTK_USE_XCURSOR=${onOff stdenv.hostPlatform.isLinux}"
++    "-DFLTK_USE_XFT=${onOff stdenv.hostPlatform.isLinux}"
++    "-DFLTK_USE_XRENDER=${onOff stdenv.hostPlatform.isLinux}"
++
++    # GL
++    "-DFLTK_BUILD_GL=${onOff withGL}"
++    "-DOpenGL_GL_PREFERENCE=GLVND"
++
++    # Cairo
++    "-DFLTK_OPTION_CAIRO_WINDOW=${onOff withCairo}"
++    "-DFLTK_OPTION_CAIRO_EXT=${onOff withCairo}"
++
++    # Pango
++    "-DFLTK_USE_PANGO=${onOff withPango}"
++
++    # Examples & Tests
++    "-DFLTK_BUILD_EXAMPLES=${onOff withExamples}"
++    "-DFLTK_BUILD_TEST=${onOff withExamples}"
++
++    # Docs
++    "-DFLTK_BUILD_HTML_DOCS=${onOff withDocs}"
++    "-DFLTK_BUILD_PDF_DOCS=OFF"
++    "-DFLTK_INSTALL_HTML_DOCS=${onOff withDocs}"
++    "-DFLTK_INSTALL_PDF_DOCS=OFF"
++    "-DFLTK_INCLUDE_DRIVER_DOCS=${onOff withDocs}"
++
++    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
++    "-DCMAKE_SKIP_BUILD_RPATH=ON"
++  ];
++
++  postBuild = lib.optionalString withDocs ''
++    make docs
++  '';
++
++  postInstall =
++    lib.optionalString withExamples ''
++      mkdir -p $bin/bin
++      mv bin/{test,examples}/* $bin/bin/
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      moveAppBundles() {
++        echo "Moving and symlinking $1"
++        appname="$(basename "$1")"
++        binname="$(basename "$(find "$1"/Contents/MacOS/ -type f -executable | head -n1)")"
++        curpath="$(dirname "$1")"
++
++        mkdir -p "$curpath"/../Applications/
++        mv "$1" "$curpath"/../Applications/
++        [ -f "$curpath"/"$binname" ] && rm "$curpath"/"$binname"
++        ln -s ../Applications/"$appname"/Contents/MacOS/"$binname" "$curpath"/"$binname"
++      }
++
++      for app in $out/bin/*.app ${lib.optionalString withExamples "$bin/bin/*.app"}; do
++        moveAppBundles "$app"
++      done
++    '';
++
++  postFixup = ''
++    substituteInPlace $out/bin/fltk-config \
++      --replace "/$out/" "/"
++  '';
++
++  meta = with lib; {
++    description = "C++ cross-platform lightweight GUI library";
++    homepage = "https://www.fltk.org";
++    platforms = platforms.unix;
++    # LGPL2 with static linking exception
++    # https://www.fltk.org/COPYING.php
++    license = licenses.lgpl2Only;
++  };
++})

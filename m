@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maddy: 0.7.1 -> unstable-2024-01-29
-Date: Sat, 19 Apr 2025 20:40:08 +0000
-Message-ID: <285519.closed.1745095208@nixpkgs.nixlore.dev>
-In-Reply-To: <285519@nixpkgs.nixlore.dev>
-References: <285519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add clarification on logical unit for each commit
+Date: Wed, 23 Apr 2025 08:14:11 +0000
+Message-ID: <285193.c2823442577@nixpkgs.nixlore.dev>
+In-Reply-To: <285193@nixpkgs.nixlore.dev>
+References: <285193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285519
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285193#issuecomment-2823442577
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ref #400934

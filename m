@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.7.0 -> 3.8.0
-Date: Wed, 23 Apr 2025 10:25:18 +0000
-Message-ID: <399251.merged.1745403918@nixpkgs.nixlore.dev>
-In-Reply-To: <399251@nixpkgs.nixlore.dev>
-References: <399251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-defaults: init at 0.2.9
+Date: Wed, 23 Apr 2025 11:01:56 +0000
+Message-ID: <399279.rc2055804565@nixpkgs.nixlore.dev>
+In-Reply-To: <399279.rc2054805864@nixpkgs.nixlore.dev>
+References: <399279@nixpkgs.nixlore.dev> <399279.rc2054805864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399251
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399279#discussion_r2055804565
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71c6860ae344b4f05a0d4bfdede8923028352702.
+> diff --git a/pkgs/development/python-modules/colcon-defaults/default.nix b/pkgs/development/python-modules/colcon-defaults/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  dependencies = [
+> +    colcon
+> +    pyaml
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
+
+Nope.

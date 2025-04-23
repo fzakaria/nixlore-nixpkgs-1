@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.4 -> 1.2.2
-Date: Wed, 23 Apr 2025 21:11:31 +0000
-Message-ID: <399309.merged.1745442691@nixpkgs.nixlore.dev>
-In-Reply-To: <399309@nixpkgs.nixlore.dev>
-References: <399309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_goxlr-utility_1.1.4_=E2=86=92_1.2.1?=
+Date: Wed, 23 Apr 2025 21:11:32 +0000
+Message-ID: <399166.closed.1745442692@nixpkgs.nixlore.dev>
+In-Reply-To: <399166@nixpkgs.nixlore.dev>
+References: <399166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399166
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c6fc54035baeb3214b3f8a0eb3578815f95155d.
+Closed.

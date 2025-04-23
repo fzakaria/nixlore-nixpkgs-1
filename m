@@ -1,49 +1,64 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nh: change `FLAKE` variable to `NH_FLAKE`; improve option docs
-Date: Wed, 23 Apr 2025 22:37:48 +0000
-Message-ID: <401255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nh: change `FLAKE` variable to `NH_FLAKE`; improve option documentation
+Date: Wed, 23 Apr 2025 22:37:49 +0000
+Message-ID: <401255.patch.a4df39f2b268@nixpkgs.nixlore.dev>
+In-Reply-To: <401255@nixpkgs.nixlore.dev>
+References: <401255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401255/commits/a4df39f2b2682c7516116f17de871a9293bfdef2
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nh now favors `NH_FLAKE` over the `FLAKE` variable. This is fine, as nh will still honor `FLAKE` but I plan to hard-error in the future. Let's fix this while we're at it. Also adds myself as a module maintainer.
-
-(I've forgotten to change this in https://github.com/NixOS/nixpkgs/pull/401205)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/nh.nix | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401255
-base-commit: 2641fc148735ce276ddc4a895cf8a5e616640bd0
+diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+index 21ffa5cc17d2..321893f4bd23 100644
+--- a/nixos/modules/programs/nh.nix
++++ b/nixos/modules/programs/nh.nix
+@@ -8,7 +8,10 @@ let
+   cfg = config.programs.nh;
+ in
+ {
+-  meta.maintainers = [ lib.maintainers.viperML ];
++  meta.maintainers = with lib.maintainers; [
++    NotAShelf
++    viperML
++  ];
+ 
+   options.programs.nh = {
+     enable = lib.mkEnableOption "nh, yet another Nix CLI helper";
+@@ -19,9 +22,18 @@ in
+       type = lib.types.nullOr lib.types.path;
+       default = null;
+       description = ''
+-        The path that will be used for the `FLAKE` environment variable.
++        The path that will be used for the `NH_FLAKE` environment variable.
+ 
+-        `FLAKE` is used by nh as the default flake for performing actions, like `nh os switch`.
++        `NH_FLAKE` is used by nh as the default flake for performing actions, such as
++        `nh os switch`. This behaviour can be overriden per-command with environment
++        variables that will take priority.
++
++        - `NH_OS_FLAKE`: will take priority for `nh os` commands.
++        - `NH_HOME_FLAKE`: will take priority for `nh home` commands.
++        - `NH_DARWIN_FLAKE`: will take priority for `nh darwin` commands.
++
++        The formerly valid `FLAKE` is now deprecated by nh, and will cause hard errors
++        in future releases if `NH_FLAKE` is not set.
+       '';
+     };
+ 
+@@ -77,7 +89,7 @@ in
+     environment = lib.mkIf cfg.enable {
+       systemPackages = [ cfg.package ];
+       variables = lib.mkIf (cfg.flake != null) {
+-        FLAKE = cfg.flake;
++        NH_FLAKE = cfg.flake;
+       };
+     };
+ 

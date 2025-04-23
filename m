@@ -1,15 +1,23 @@
-From: "dinckelman" <dinckelman@users.noreply.github.com>
+From: "Schuasda" <Schuasda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mupen64plus
-Date: Wed, 23 Apr 2025 13:19:35 +0000
-Message-ID: <400154.closed.1745414375@nixpkgs.nixlore.dev>
-In-Reply-To: <400154@nixpkgs.nixlore.dev>
-References: <400154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/hyprland:_bump_of_nixpkgs_causes_`error:_=E2=80=98mkI?= =?utf-8?q?f=E2=80=99_called_with_a_non-Boolean_condition`?=
+Date: Wed, 23 Apr 2025 13:20:42 +0000
+Message-ID: <400287.c2824284088@nixpkgs.nixlore.dev>
+In-Reply-To: <400287@nixpkgs.nixlore.dev>
+References: <400287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400154
-X-GitHub-Login: dinckelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400287#issuecomment-2824284088
+X-GitHub-Login: Schuasda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+still doesn't work for me.
+but this 
+> [@guttermonk](https://github.com/guttermonk): You can track when the PR hits the different branches here: https://nixpk.gs/pr-tracker.html?pr=400957
+
+makes it seem like it should already be in the default 24.11 channel?
+i updated the channel and verified I'm not using the unstable package
+
+EDIT/Update: I have no idea about hydra, but I think the PR is already merged, but the new version of channel 24.11 has not been built yet, so we can't get the update yet.
+Does that sound right?

@@ -1,15 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] emacs: disable native compilation on Darwin
-Date: Wed, 23 Apr 2025 16:53:33 +0000
-Message-ID: <401173.merged.1745427213@nixpkgs.nixlore.dev>
-In-Reply-To: <401173@nixpkgs.nixlore.dev>
-References: <401173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: nix.sshServe: add trusted option
+Date: Wed, 23 Apr 2025 16:54:25 +0000
+Message-ID: <401132.rc2056506605@nixpkgs.nixlore.dev>
+In-Reply-To: <401132.patch.7b593827dda6@nixpkgs.nixlore.dev>
+References: <401132@nixpkgs.nixlore.dev> <401132.patch.7b593827dda6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401173
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401132#discussion_r2056506605
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 29442d6a90e5af3359f85e19f83d2956e3dc7dbe.
+> diff --git a/nixos/modules/services/misc/nix-ssh-serve.nix b/nixos/modules/services/misc/nix-ssh-serve.nix
+> @@ -59,6 +65,8 @@ in
+>      };
+>      users.groups.nix-ssh = { };
+>  
+> +    nix.settings.trusted-users = lib.optional cfg.trusted "nix-ssh";
+
+Probably should be `lib.mkIf cfg.trusted [ "nix-ssh" ]` technically (but it's not a blocker)

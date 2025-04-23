@@ -1,73 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] spirv-llvm-translator: 16.0.0 -> 16.0.11
-Date: Wed, 23 Apr 2025 16:23:53 +0000
-Message-ID: <401171.patch.0909a14982a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] spirv-llvm-translator: correct 14 version number
+Date: Wed, 23 Apr 2025 16:23:54 +0000
+Message-ID: <401171.patch.dddde3aaa916@nixpkgs.nixlore.dev>
 In-Reply-To: <401171@nixpkgs.nixlore.dev>
 References: <401171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401171/commits/0909a14982a9f6433d5cff6d6ebf36c2f67d091b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401171/commits/dddde3aaa916e6d78f12d6062dc4f147c29efee6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sp/spirv-llvm-translator/package.nix      | 36 ++++++-------------
- 1 file changed, 10 insertions(+), 26 deletions(-)
+ pkgs/by-name/sp/spirv-llvm-translator/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-index 7799ce111a7b..301cee4ac571 100644
+index 301cee4ac571..61da8d363a79 100644
 --- a/pkgs/by-name/sp/spirv-llvm-translator/package.nix
 +++ b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-@@ -34,9 +34,9 @@ let
-       hash = "sha256-Ba4GZS7Rc93Fphj2xaBZ3AqwXvxB9UU0gzPNoDEoaQM=";
+@@ -44,7 +44,7 @@ let
+       hash = "sha256-RnGbBHUUGjIBcakQJO4nAm3/oIrQ8nkx+BC8Evw6Jmc=";
      };
-     "16" = rec {
--      version = "16.0.0";
-+      version = "16.0.11";
-       rev = "v${version}";
--      hash = "sha256-EUabcYqSjXshbPmcs1DRLvCSL1nd9rEdpqELBrItCW8=";
-+      hash = "sha256-PI4cT/PGqpaF5SysOTrEE4D+OcIUsIOMzww4CRPtwBQ=";
+     "14" = {
+-      version = "14.0.0+unstable-2025-01-28";
++      version = "14.0.11+unstable-2025-01-28";
+       rev = "9df26b6af308cb834a4013deb8094f386f29accd";
+       hash = "sha256-8VRQwXFbLcYgHtWKs73yuTsy2kkCgYgPqD+W/GPy1BM=";
      };
-     "15" = rec {
-       version = "15.0.13";
-@@ -64,30 +64,14 @@ stdenv.mkDerivation {
-     inherit (branch) rev hash;
-   };
- 
--  patches =
--    lib.optionals (lib.versionAtLeast llvmMajor "16" && lib.versionOlder llvmMajor "17") [
--      # Fixes build after spirv-headers breaking change
--      (fetchpatch {
--        url = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/commit/0166a0fb86dc6c0e8903436bbc3a89bc3273ebc0.patch";
--        excludes = [ "spirv-headers-tag.conf" ];
--        hash = "sha256-17JJG8eCFVphElY5fVT/79hj0bByWxo8mVp1ZNjQk/M=";
--      })
--    ]
--    ++ lib.optionals (llvmMajor == "16") [
--      # Fixes builds that link against external LLVM dynamic library
--      (fetchpatch {
--        url = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/commit/f3b9b604d7eda18d0d1029d94a6eebd33aa3a3fe.patch";
--        hash = "sha256-opDjyZcy7O4wcSfm/A51NCIiDyIvbcmbv9ns1njdJbc=";
--      })
--    ]
--    ++ lib.optionals (llvmMajor == "14") [
--      (fetchpatch {
--        # tries to install llvm-spirv into llvm nix store path
--        url = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/commit/cce9a2f130070d799000cac42fe24789d2b777ab.patch";
--        revert = true;
--        hash = "sha256-GbFacttZRDCgA0jkUoFA4/B3EDn3etweKvM09OwICJ8=";
--      })
--    ];
-+  patches = lib.optionals (llvmMajor == "14") [
-+    (fetchpatch {
-+      # tries to install llvm-spirv into llvm nix store path
-+      url = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/commit/cce9a2f130070d799000cac42fe24789d2b777ab.patch";
-+      revert = true;
-+      hash = "sha256-GbFacttZRDCgA0jkUoFA4/B3EDn3etweKvM09OwICJ8=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     pkg-config

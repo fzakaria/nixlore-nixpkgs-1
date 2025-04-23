@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: add goSum attribute to make goModules rebuild
-Date: Wed, 23 Apr 2025 20:12:05 +0000
-Message-ID: <399532.c2825402598@nixpkgs.nixlore.dev>
-In-Reply-To: <399532@nixpkgs.nixlore.dev>
-References: <399532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.4 -> 1.2.2
+Date: Wed, 23 Apr 2025 21:11:31 +0000
+Message-ID: <399309.merged.1745442691@nixpkgs.nixlore.dev>
+In-Reply-To: <399309@nixpkgs.nixlore.dev>
+References: <399309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399532#issuecomment-2825402598
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399309
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll add one shortly.
+Merged into master as 3c6fc54035baeb3214b3f8a0eb3578815f95155d.

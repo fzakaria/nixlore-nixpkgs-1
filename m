@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.1231 -> 9.1.1336
-Date: Wed, 23 Apr 2025 09:54:36 +0000
-Message-ID: <401064.r2786714687@nixpkgs.nixlore.dev>
-In-Reply-To: <401064@nixpkgs.nixlore.dev>
-References: <401064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rioxarray: 0.18.2 -> 0.19.0
+Date: Wed, 23 Apr 2025 09:55:24 +0000
+Message-ID: <401079.merged.1745402124@nixpkgs.nixlore.dev>
+In-Reply-To: <401079@nixpkgs.nixlore.dev>
+References: <401079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401064#pullrequestreview-2786714687
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401079
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as aa1e58fea05b2e8b27dab6a2c78ed43def360500.

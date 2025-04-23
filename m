@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteta: 0.26.20 -> 0.26.21
-Date: Wed, 23 Apr 2025 20:29:52 +0000
-Message-ID: <396041.merged.1745440192@nixpkgs.nixlore.dev>
-In-Reply-To: <396041@nixpkgs.nixlore.dev>
-References: <396041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-local: 1.0.57 -> 1.0.58
+Date: Wed, 23 Apr 2025 20:59:03 +0000
+Message-ID: <395979.c2825490130@nixpkgs.nixlore.dev>
+In-Reply-To: <395979@nixpkgs.nixlore.dev>
+References: <395979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395979#issuecomment-2825490130
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c0eec5fde0939285870d55b449890b783f29439.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395979`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sd-local

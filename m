@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reddit-tui: 0.3.4 -> 0.3.5
-Date: Wed, 23 Apr 2025 10:10:58 +0000
-Message-ID: <400973.c2823788723@nixpkgs.nixlore.dev>
-In-Reply-To: <400973@nixpkgs.nixlore.dev>
-References: <400973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250417 -> 1.0.2.20250423
+Date: Wed, 23 Apr 2025 10:18:33 +0000
+Message-ID: <401043.closed.1745403513@nixpkgs.nixlore.dev>
+In-Reply-To: <401043@nixpkgs.nixlore.dev>
+References: <401043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400973#issuecomment-2823788723
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed without merging.

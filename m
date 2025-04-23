@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packagekit: 1.3.0 -> 1.3.1
-Date: Wed, 23 Apr 2025 13:28:19 +0000
-Message-ID: <401123.patch.65a95fa94296@nixpkgs.nixlore.dev>
-In-Reply-To: <401123@nixpkgs.nixlore.dev>
-References: <401123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: fixate the Linux version
+Date: Wed, 23 Apr 2025 13:28:47 +0000
+Message-ID: <401073.rc2056060738@nixpkgs.nixlore.dev>
+In-Reply-To: <401073.patch.fb14fab9778f@nixpkgs.nixlore.dev>
+References: <401073@nixpkgs.nixlore.dev> <401073.patch.fb14fab9778f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401123/commits/65a95fa94296ade3f2cb5c1e5f02e534aca1b5f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401073#discussion_r2056060738
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/packagekit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+> @@ -40,7 +40,9 @@ stdenv.mkDerivation (
+>  
+>      cmakeFlags =
+>        args.cmakeFlags or [ ]
+> -      ++ lib.optional stdenv.hostPlatform.isDarwin "-DQT_NO_XCODE_MIN_VERSION_CHECK=ON";
+> +      ++ lib.optional stdenv.hostPlatform.isDarwin "-DQT_NO_XCODE_MIN_VERSION_CHECK=ON"
+> +      # https://bugreports.qt.io/browse/QTBUG-136060
+> +      ++ [ "-DCMAKE_SYSTEM_VERSION=" ];
 
-diff --git a/pkgs/tools/package-management/packagekit/default.nix b/pkgs/tools/package-management/packagekit/default.nix
-index 0c66f2310825..628f1ab65155 100644
---- a/pkgs/tools/package-management/packagekit/default.nix
-+++ b/pkgs/tools/package-management/packagekit/default.nix
-@@ -30,7 +30,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "packagekit";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   outputs = [
-     "out"
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     owner = "PackageKit";
-     repo = "PackageKit";
-     rev = "v${version}";
--    hash = "sha256-MYZFI1Q90F/AXVSJJBhmw+E7IMLXrdwmSuFJwv5D/z4=";
-+    hash = "sha256-8sgvD6pZ2n4Du44kTPsvYtSYpkMKCpfxeSrGjWeSw50=";
-   };
- 
-   buildInputs =
+This is like, extremely nitpicky, but I'd maybe flip the order of these?
+
+```
+cmakeFlags = [ "-DCMAKE_SYSTEM_VERSION=" ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin "-DQT_NO_XCODE_MIN_VERSION_CHECK=ON"
+  ++ args.cmakeFlags or [];
+```
+
+just scans better to me?

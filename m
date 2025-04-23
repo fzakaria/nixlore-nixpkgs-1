@@ -1,40 +1,40 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] gpupad: use openimageio_2
-Date: Wed, 23 Apr 2025 10:08:53 +0000
-Message-ID: <401089.patch.6fb1418bfb88@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.materialx: use openimageio_2
+Date: Wed, 23 Apr 2025 10:08:54 +0000
+Message-ID: <401089.patch.b8aff036fb17@nixpkgs.nixlore.dev>
 In-Reply-To: <401089@nixpkgs.nixlore.dev>
 References: <401089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401089/commits/6fb1418bfb881931f4ba74a63952362e3ade6645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401089/commits/b8aff036fb17a55b341efd94ff17869fcf54bb77
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gpupad/package.nix | 4 ++--
+ pkgs/development/python-modules/materialx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gp/gpupad/package.nix b/pkgs/by-name/gp/gpupad/package.nix
-index 7b076839a3d5..d9b87cdc3a47 100644
---- a/pkgs/by-name/gp/gpupad/package.nix
-+++ b/pkgs/by-name/gp/gpupad/package.nix
-@@ -7,7 +7,7 @@
-   glslang,
-   imath,
-   ktx-tools,
+diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
+index 43b766a5662f..d15207ee0a70 100644
+--- a/pkgs/development/python-modules/materialx/default.nix
++++ b/pkgs/development/python-modules/materialx/default.nix
+@@ -8,7 +8,7 @@
+   libX11,
+   libXt,
+   libGL,
 -  openimageio,
 +  openimageio_2,
-   qt6Packages,
-   spdlog,
-   spirv-cross,
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     glslang
-     imath # needed for openimageio
-     ktx-tools
--    openimageio
-+    openimageio_2
-     qt6Packages.qtbase
-     qt6Packages.qtdeclarative
-     qt6Packages.qtmultimedia
+   imath,
+   python,
+   apple-sdk_14,
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+ 
+   buildInputs =
+     [
+-      openimageio
++      openimageio_2
+       imath
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [

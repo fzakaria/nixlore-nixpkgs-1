@@ -1,17 +1,47 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 23 Apr 2025 11:52:45 +0000
-Message-ID: <393359.c2824031475@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.57 -> 0.107.61
+Date: Wed, 23 Apr 2025 15:10:33 +0000
+Message-ID: <393454.c2824641363@nixpkgs.nixlore.dev>
+In-Reply-To: <393454@nixpkgs.nixlore.dev>
+References: <393454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2824031475
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393454#issuecomment-2824641363
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if it was mentioned here already, but wine seems to be pretty broken on unstable currently. See [#399714](https://github.com/NixOS/nixpkgs/issues/399714)
+## `nixpkgs-review` result
 
-Proposed fix at https://github.com/NixOS/nixpkgs/pull/401107 .
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393454`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- adguardhome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- adguardhome
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- adguardhome
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- adguardhome

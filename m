@@ -1,26 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exploitdb: 2025-04-19 -> 2025-04-23
-Date: Wed, 23 Apr 2025 15:06:34 +0000
-Message-ID: <401044.c2824628532@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 15:06:45 +0000
+Message-ID: <401044.merged.1745420805@nixpkgs.nixlore.dev>
 In-Reply-To: <401044@nixpkgs.nixlore.dev>
 References: <401044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401044#issuecomment-2824628532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401044
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401044`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+Merged into master as 042b910738f96f995b523c3f78ad52aff8701aab.

@@ -1,27 +1,32 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
-Date: Wed, 23 Apr 2025 19:26:27 +0000
-Message-ID: <400594.rc2056753028@nixpkgs.nixlore.dev>
-In-Reply-To: <400594.rc2056672707@nixpkgs.nixlore.dev>
-References: <400594@nixpkgs.nixlore.dev> <400594.rc2056672707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
+Date: Wed, 23 Apr 2025 19:29:00 +0000
+Message-ID: <400649.rc2056756292@nixpkgs.nixlore.dev>
+In-Reply-To: <400649.patch.7b9c6346ffc9@nixpkgs.nixlore.dev>
+References: <400649@nixpkgs.nixlore.dev> <400649.patch.7b9c6346ffc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400594#discussion_r2056753028
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649#discussion_r2056756292
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+> @@ -147,16 +150,51 @@ makeCWrapper() {
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ros2-rust";
-> +    repo = "cargo-ament-build";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-5D0eB3GCQLgVYuYkHMTkboruiYSAaWy3qZjF/hVpRP0=";
-> +  };
-> +
-> +  cargoLock.lockFile = ./Cargo.lock;
+> +                    reenableGlob=1
+> +                fi
+> +                set -o noglob
+> +                # shellcheck disable=SC2086
+> +                flagsBefore+=($flags)
+> +                if (( reenableGlob )); then
+> +                    set +o noglob
+> +                fi
 
-You do realise that [I](https://github.com/ros2-rust/cargo-ament-build/pull/23) and the [main maintainer](https://github.com/ros2-rust/cargo-ament-build/pull/20) of this [repository](https://github.com/ros2-rust/cargo-ament-build/) have made corresponding pull requests?
+While you're at it, please get rid of this nonsense and use `read -ra` (see https://mywiki.wooledge.org/BashFAQ/100#Splitting_a_string_into_fields).
+```bash
+local tmp
+read -ra tmp <<< "$flags"
+flagsBefore+=("${tmp[@]}")
+```

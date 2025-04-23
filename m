@@ -1,44 +1,21 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 1.33.3.5008 -> 1.34.1.5021
-Date: Wed, 23 Apr 2025 14:14:33 +0000
-Message-ID: <401131.patch.f5c66e7dfcec@nixpkgs.nixlore.dev>
-In-Reply-To: <401131@nixpkgs.nixlore.dev>
-References: <401131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2025-04-14 -> 0-unstable-2025-04-23
+Date: Wed, 23 Apr 2025 14:16:28 +0000
+Message-ID: <401058.r2787465057@nixpkgs.nixlore.dev>
+In-Reply-To: <401058@nixpkgs.nixlore.dev>
+References: <401058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401131/commits/f5c66e7dfcec9b4cf9d9abd4d72d21092371fd22
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401058#pullrequestreview-2787465057
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prowlarr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index dbb681dabf42..8f87eb79c254 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -37,16 +37,16 @@ let
- 
-   hash =
-     {
--      aarch64-darwin = "sha256-glN+QlawtpG9aZ2ROCRkDjNCLTLh8IUWs695XShDhzI=";
--      aarch64-linux = "sha256-oyeZrUC2l5O62fknNBdfwEH3p2tFXX8fFrEaA7vWoRg=";
--      x86_64-darwin = "sha256-58io1d+mKcXvcoMQzGBIOQg2b6ehLQS2G6r0RnR+blw=";
--      x86_64-linux = "sha256-8owcCOPSKfZrAxeuGT8dZnmnbAtQiyv12K9Yr0KJhQE=";
-+      aarch64-darwin = "sha256-V9i3n/q8GrPQ9qt0AzKJPedAZeeiUm9A5IQ/8FD62b4=";
-+      aarch64-linux = "sha256-Qhx/zh9E+5oBjf7vMvvAVQF05rJI0aB0KcBMXZaYlDA=";
-+      x86_64-darwin = "sha256-eVu3RCFTHz/uVyt3aBnXBlpCtH5Jdnil0PTEREnxZvs=";
-+      x86_64-linux = "sha256-1tZq12F676RhbMvl4ubDirpNjU1a9yOLxd0DAK2xNqY=";
-     }
-     .${stdenv.hostPlatform.system} or unsupported;
- in
- stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.33.3.5008";
-+  version = "1.34.1.5021";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+The licence should be set more specifically to `lib.licenses.mit` instead of `lib.licenses.free`.
+
+The package outputs look good, although I would like to note that the repository’s README and LICENSE files are included in the script directory. They could be moved to `share/doc` for example, for cleanliness, but this is not important in my opinion.
+
+The package update itself is fine, but I’d recommend to drop `rec` or use `finalAttrs`, set the source `repo` name literally, and correct `meta.license` in additional commits.

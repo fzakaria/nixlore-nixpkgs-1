@@ -1,15 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.1231 -> 9.1.1336
-Date: Wed, 23 Apr 2025 17:17:08 +0000
-Message-ID: <401064.merged.1745428628@nixpkgs.nixlore.dev>
-In-Reply-To: <401064@nixpkgs.nixlore.dev>
-References: <401064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] vscode: 1.98.2 -> 1.99.3
+Date: Wed, 23 Apr 2025 17:17:46 +0000
+Message-ID: <401180.c2824999752@nixpkgs.nixlore.dev>
+In-Reply-To: <401180@nixpkgs.nixlore.dev>
+References: <401180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401064
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401180#issuecomment-2824999752
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7ea12508db16283c1d02ae4c8311e553703ae4f2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401180`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions

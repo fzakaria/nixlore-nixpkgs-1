@@ -1,29 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] font-{alias,util}, gccmakedep, libp{ciacces,threadstub}s: refactor and migrate to pkgs/by-name from xorg namespace
-Date: Tue, 22 Apr 2025 20:42:08 +0000
-Message-ID: <369520.rc2054843166@nixpkgs.nixlore.dev>
-In-Reply-To: <369520.rc2039033264@nixpkgs.nixlore.dev>
-References: <369520@nixpkgs.nixlore.dev> <369520.rc2039033264@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 17:35:20 +0000
+Message-ID: <369520.r2788209285@nixpkgs.nixlore.dev>
+In-Reply-To: <369520@nixpkgs.nixlore.dev>
+References: <369520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369520#discussion_r2054843166
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369520#pullrequestreview-2788209285
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libpciaccess/package.nix b/pkgs/by-name/li/libpciaccess/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    hash = "sha256-SvQ0RLOK21VF0O0cLORtlgjMR7McI4f8UYFlZ2Wm+nY=";
-> +  };
-> +
-> +  # not sure if needed
-> +  hardeningDisable = [
-> +    "bindnow"
-> +    "relro"
-> +  ];
+Approved.
 
-gentoo wiki that says relro and bindnow are enabled by default: https://wiki.gentoo.org/wiki/Hardened/Toolchain#Changes
+I think this good to go now
 
-edit: oh wait its only if you enable the hardened toolchain
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

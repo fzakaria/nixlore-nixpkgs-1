@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.venstarcolortouch: 0.19 -> 0.20
-Date: Wed, 23 Apr 2025 07:05:45 +0000
-Message-ID: <400801.merged.1745391945@nixpkgs.nixlore.dev>
-In-Reply-To: <400801@nixpkgs.nixlore.dev>
-References: <400801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mocket: disable test_httprettish_httpx_session on darwin
+Date: Wed, 23 Apr 2025 07:06:34 +0000
+Message-ID: <400644.r2786176755@nixpkgs.nixlore.dev>
+In-Reply-To: <400644@nixpkgs.nixlore.dev>
+References: <400644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400801
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400644#pullrequestreview-2786176755
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94fcaeb0c4fd75d4f3b704cf844b012b8dd45843.
+Approved.
+
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>

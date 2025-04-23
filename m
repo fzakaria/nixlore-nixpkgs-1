@@ -1,24 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] openimageio: 2.5.16.0 -> 3.0.5.0
-Date: Wed, 23 Apr 2025 12:03:05 +0000
-Message-ID: <401089.rc2055898233@nixpkgs.nixlore.dev>
-In-Reply-To: <401089.patch.9e60f372c3a5@nixpkgs.nixlore.dev>
-References: <401089@nixpkgs.nixlore.dev> <401089.patch.9e60f372c3a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: fix stable / yabridge builds with binutils 2.44
+Date: Wed, 23 Apr 2025 12:04:49 +0000
+Message-ID: <401107.rc2055900734@nixpkgs.nixlore.dev>
+In-Reply-To: <401107.patch.3c40ba828fba@nixpkgs.nixlore.dev>
+References: <401107@nixpkgs.nixlore.dev> <401107.patch.3c40ba828fba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401089#discussion_r2055898233
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401107#discussion_r2055900734
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openimageio/package.nix b/pkgs/by-name/op/openimageio/package.nix
-> @@ -76,8 +76,8 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      homepage = "https://openimageio.org";
->      description = "Library and tools for reading and writing images";
-> -    license = licenses.bsd3;
-> -    maintainers = [ ];
-> +    license = licenses.asl20;
+> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+> @@ -65,6 +65,16 @@ let
+> [...]
+> 
+> +  # Needed for wine versions < 10.2 to fix compatibility with binutils 2.44
+> +  # https://github.com/NixOS/nixpkgs/issues/399714
+> +  # https://bugs.winehq.org/show_bug.cgi?id=57819
+> +  # https://gitlab.winehq.org/wine/wine/-/merge_requests/7328
+> +  patch-binutils-2_44-fix-wine-older-than-10_2 = pkgs.fetchpatch {
+> +    name = "binutils-2.44-fix-wine-older-than-10.2";
+> +    url = "https://gitlab.winehq.org/wine/wine/-/merge_requests/7328.patch";
 
-The license change should be called out in whatever commit it’s in, ideally with reference to when the change happened (looks like we missed this for quite some time).
+Usually we don't allow referencing PRs directly for patches, since they could change. But this PR is merged so it might be okay.

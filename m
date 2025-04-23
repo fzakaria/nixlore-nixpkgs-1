@@ -1,27 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: fix stable / yabridge builds with binutils 2.44
-Date: Wed, 23 Apr 2025 12:42:09 +0000
-Message-ID: <401107.rc2055966556@nixpkgs.nixlore.dev>
-In-Reply-To: <401107.rc2055900734@nixpkgs.nixlore.dev>
-References: <401107@nixpkgs.nixlore.dev> <401107.rc2055900734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] netbox_4_1: 4.1.7 -> 4.1.11
+Date: Wed, 23 Apr 2025 12:42:39 +0000
+Message-ID: <401083.r2787159212@nixpkgs.nixlore.dev>
+In-Reply-To: <401083@nixpkgs.nixlore.dev>
+References: <401083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401107#discussion_r2055966556
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401083#pullrequestreview-2787159212
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-> @@ -65,6 +65,16 @@ let
-> [...]
-> 
-> +  # Needed for wine versions < 10.2 to fix compatibility with binutils 2.44
-> +  # https://github.com/NixOS/nixpkgs/issues/399714
-> +  # https://bugs.winehq.org/show_bug.cgi?id=57819
-> +  # https://gitlab.winehq.org/wine/wine/-/merge_requests/7328
-> +  patch-binutils-2_44-fix-wine-older-than-10_2 = pkgs.fetchpatch {
-> +    name = "binutils-2.44-fix-wine-older-than-10.2";
-> +    url = "https://gitlab.winehq.org/wine/wine/-/merge_requests/7328.patch";
+Approved.
 
-Since it's (only) two commits I referenced the commits directly, if that's acceptable?
+Just checked, and it's only the `python311` versions that fail, which is expected because the NetBox is a `python3` (Python 3.12) package.
+
+NetBox plugins are only expected to work with NetBox' Python.
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

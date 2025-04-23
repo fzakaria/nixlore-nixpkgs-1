@@ -1,94 +1,96 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.kfactory: 0.21.7 -> 1.4.4
-Date: Wed, 23 Apr 2025 09:14:08 +0000
-Message-ID: <401075.patch.f35c0b9b7b0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.gdsfactory: 8.18.1 -> 9.5.1
+Date: Wed, 23 Apr 2025 09:14:09 +0000
+Message-ID: <401075.patch.27f0b9aa9406@nixpkgs.nixlore.dev>
 In-Reply-To: <401075@nixpkgs.nixlore.dev>
 References: <401075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401075/commits/f35c0b9b7b0f295b45de8060036d6ab9f179c1a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401075/commits/27f0b9aa940658a1d1b6c48c3ff32f6f8cb3ed71
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gdsfactory/kfactory/compare/v0.21.7...v1.4.4
+Diff: https://github.com/gdsfactory/gdsfactory/compare/v8.18.1...v9.5.1
 ---
- .../python-modules/kfactory/default.nix       | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ .../python-modules/gdsfactory/default.nix     | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kfactory/default.nix b/pkgs/development/python-modules/kfactory/default.nix
-index 3652d517d048..2f661515e329 100644
---- a/pkgs/development/python-modules/kfactory/default.nix
-+++ b/pkgs/development/python-modules/kfactory/default.nix
-@@ -2,37 +2,43 @@
+diff --git a/pkgs/development/python-modules/gdsfactory/default.nix b/pkgs/development/python-modules/gdsfactory/default.nix
+index b2282a04a1c0..0499fd810b80 100644
+--- a/pkgs/development/python-modules/gdsfactory/default.nix
++++ b/pkgs/development/python-modules/gdsfactory/default.nix
+@@ -2,8 +2,11 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
 -  pytestCheckHook,
 +
 +  # build-system
-   setuptools,
-   setuptools-scm,
--  klayout,
+   flit-core,
 +
 +  # dependencies
-   aenum,
-   cachetools,
-   gitpython,
-+  klayout,
+   jinja2,
    loguru,
-+  numpy,
-   pydantic,
-   pydantic-settings,
-   rectangle-packer,
-   requests,
-+  ruamel-yaml,
-   ruamel-yaml-string,
-   scipy,
-   tomli,
-   toolz,
-   typer,
--  numpy,
--  ruamel-yaml,
+   matplotlib,
+@@ -32,21 +35,25 @@
+   ipykernel,
+   attrs,
+   graphviz,
++  pyglet,
++  typing-extensions,
 +
-+  # tests
+   # tests
+   jsondiff,
+   jsonschema,
+   pytest-regressions,
 +  pytestCheckHook,
  }:
- 
  buildPythonPackage rec {
-   pname = "kfactory";
--  version = "0.21.7";
-+  version = "1.4.4";
+   pname = "gdsfactory";
+-  version = "8.18.1";
++  version = "9.5.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "gdsfactory";
-     repo = "kfactory";
+     repo = "gdsfactory";
 -    rev = "v${version}";
--    sha256 = "sha256-VLhAJ5rOBKEO1FDCnlaseA+SmrMSoyS+BaEzjdHm59Y=";
+-    hash = "sha256-wDz8QpRgu40FB8+otnGsHVn2e6/SWXIZgA1aeMqMhPQ=";
 +    tag = "v${version}";
-+    hash = "sha256-/dhlAcrqQP/YeKGhnBAVMEy80X3yShn65ywoZMRU/ZM=";
++    hash = "sha256-z8zKPbWLl554MZq6/Iy3ecvwWiRpy57VYji8xHR+JBo=";
    };
  
-   build-system = [
-@@ -63,15 +69,16 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  # https://github.com/gdsfactory/kfactory/issues/511
-   disabledTestPaths = [
-+    # https://github.com/gdsfactory/kfactory/issues/511
-     "tests/test_pdk.py"
+   build-system = [ flit-core ];
+@@ -80,13 +87,15 @@ buildPythonPackage rec {
+     ipykernel
+     attrs
+     graphviz
++    pyglet
++    typing-extensions
    ];
+ 
+   nativeCheckInputs = [
+     jsondiff
+     jsonschema
+-    pytestCheckHook
+     pytest-regressions
++    pytestCheckHook
+   ];
+ 
+   pythonRelaxDeps = [
+@@ -99,10 +108,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "gdsfactory" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "KLayout API implementation of gdsfactory";
-     homepage = "https://github.com/gdsfactory/kfactory";
+     description = "Python library to generate GDS layouts";
+     homepage = "https://github.com/gdsfactory/gdsfactory";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ fbeffa ];
-+    changelog = "https://github.com/gdsfactory/kfactory/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/gdsfactory/gdsfactory/blob/v${version}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fbeffa ];
    };

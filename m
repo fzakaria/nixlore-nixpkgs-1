@@ -1,13 +1,13 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gowall: 0.2.0 > 0.2.1
-Date: Wed, 23 Apr 2025 20:58:33 +0000
-Message-ID: <400919.rc2056863932@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 21:08:20 +0000
+Message-ID: <400919.rc2056874864@nixpkgs.nixlore.dev>
 In-Reply-To: <400919.rc2056860725@nixpkgs.nixlore.dev>
 References: <400919@nixpkgs.nixlore.dev> <400919.rc2056860725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400919#discussion_r2056863932
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400919#discussion_r2056874864
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $HOME/.config
 > +
 
-thanks for the review btw, I'm down to look into it would you think it might be wise to split the commits? as I mentioned earlier its more of a tradeoff in my opinion but I could split them if you think it is better
+At this stage, it doesn't make much difference anymore - this PR already has committer attention, and I already went through the changes - so splitting things up would not help the review process anymore. I still think it's "cleaner", but I would not actively suggest (or even block on) that. So up to you, really :)

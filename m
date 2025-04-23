@@ -1,17 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monit: fix hash of monit-5.35.0
-Date: Wed, 23 Apr 2025 20:07:31 +0000
-Message-ID: <401100.r2788575069@nixpkgs.nixlore.dev>
-In-Reply-To: <401100@nixpkgs.nixlore.dev>
-References: <401100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 1.131.3 -> 1.132.1
+Date: Wed, 23 Apr 2025 20:09:04 +0000
+Message-ID: <401191.r2788578127@nixpkgs.nixlore.dev>
+In-Reply-To: <401191@nixpkgs.nixlore.dev>
+References: <401191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401100#pullrequestreview-2788575069
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401191#pullrequestreview-2788578127
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wmertens <wmertens@users.noreply.github.com>
+NixOS test passes on x86_64-linux
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

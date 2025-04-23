@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] courier-unicode: 2.3.1 -> 2.3.2
-Date: Wed, 23 Apr 2025 23:42:49 +0000
-Message-ID: <396818.c2825776253@nixpkgs.nixlore.dev>
-In-Reply-To: <396818@nixpkgs.nixlore.dev>
-References: <396818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.42.4 -> 1.46.0
+Date: Wed, 23 Apr 2025 23:44:54 +0000
+Message-ID: <396743.c2825782779@nixpkgs.nixlore.dev>
+In-Reply-To: <396743@nixpkgs.nixlore.dev>
+References: <396743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396818#issuecomment-2825776253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396743#issuecomment-2825782779
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 396818`
+Command: `nixpkgs-review pr 396743`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- courier-unicode
-- courier-unicode.dev
-- maildrop
+- codeium

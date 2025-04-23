@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitizen: 4.5.0 -> 4.5.1
-Date: Wed, 23 Apr 2025 18:42:38 +0000
-Message-ID: <397431.closed.1745433758@nixpkgs.nixlore.dev>
-In-Reply-To: <397431@nixpkgs.nixlore.dev>
-References: <397431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reactionmenu: init at 3.1.7
+Date: Wed, 23 Apr 2025 18:43:30 +0000
+Message-ID: <397413.merged.1745433810@nixpkgs.nixlore.dev>
+In-Reply-To: <397413@nixpkgs.nixlore.dev>
+References: <397413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397431
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397413
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2dabcfa44746848104fc9a73748d8cb5c14e4d05.

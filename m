@@ -1,27 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snander: init at 1.7.8
-Date: Wed, 23 Apr 2025 16:00:03 +0000
-Message-ID: <401003.rc2056389785@nixpkgs.nixlore.dev>
-In-Reply-To: <401003.patch.708f6593378e@nixpkgs.nixlore.dev>
-References: <401003@nixpkgs.nixlore.dev> <401003.patch.708f6593378e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.relative-motions: 25.2.7-unstable-2025-04-07 -> 25.4.8-unstable-2025-04-16
+Date: Wed, 23 Apr 2025 16:02:02 +0000
+Message-ID: <401021.merged.1745424122@nixpkgs.nixlore.dev>
+In-Reply-To: <401021@nixpkgs.nixlore.dev>
+References: <401021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401003#discussion_r2056389785
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401021
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snander/package.nix b/pkgs/by-name/sn/snander/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  libusb1,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "snander";
-> +  version = "1.7.8-unstable-2025-03-28";
-
-May I ask why the stable release is unsuitable?
+Merged into master as c89f26c5e2e1936db90af35f57ae8ebffb6823b7.

@@ -1,27 +1,27 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
-Date: Wed, 23 Apr 2025 13:48:19 +0000
-Message-ID: <399404.rc2056104122@nixpkgs.nixlore.dev>
-In-Reply-To: <399404.rc2056018144@nixpkgs.nixlore.dev>
-References: <399404@nixpkgs.nixlore.dev> <399404.rc2056018144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-defaults: init at 0.2.9
+Date: Wed, 23 Apr 2025 13:53:41 +0000
+Message-ID: <399279.rc2056114980@nixpkgs.nixlore.dev>
+In-Reply-To: <399279.rc2055817653@nixpkgs.nixlore.dev>
+References: <399279@nixpkgs.nixlore.dev> <399279.rc2055817653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#discussion_r2056104122
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399279#discussion_r2056114980
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/python-modules/colcon-defaults/default.nix b/pkgs/development/python-modules/colcon-defaults/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
+> +  ];
 > +
-> +  meta = with lib; {
-> +    homepage = "https://cyberchaos.dev/yuka/yarn-berry-fetcher";
-> +    license = licenses.mit;
-> +    mainProgram = "yarn-berry-fetcher";
-> +    maintainers = [
-> +      maintainers.yuka
-> +      maintainers.flokli
+> +  pythonImportsCheck = [ "colcon_defaults" ];
+> +
+> +  pythonRemoveDeps = [
+> +    "pytest-cov"
+> +  ];
+> +
 
-the `meta = with lib;` is a very common pattern in nixpkgs. What's wrong about it?
+done

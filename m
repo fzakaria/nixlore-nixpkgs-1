@@ -1,50 +1,72 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wgsl-analyzer: 0.9.8 -> 2025-04-04
-Date: Wed, 23 Apr 2025 10:33:48 +0000
-Message-ID: <401093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wgsl-analyzer: 0.9.8 -> 2025-04-04
+Date: Wed, 23 Apr 2025 10:33:49 +0000
+Message-ID: <401093.patch.83df0ca14bad@nixpkgs.nixlore.dev>
+In-Reply-To: <401093@nixpkgs.nixlore.dev>
+References: <401093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401093/commits/83df0ca14badcc20fa745da208d63815e1bec8cb
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to `2025-04-04` and added `nix-update-script`.
-
-Diff: https://github.com/wgsl-analyzer/wgsl-analyzer/compare/v0.9.8...2025-04-04
+Diff: wgsl-analyzer/wgsl-analyzer@v0.9.8...2025-04-04
 Changelog: https://github.com/wgsl-analyzer/wgsl-analyzer/blob/2025-04-04/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wg/wgsl-analyzer/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401093
-base-commit: a0a29997519cdd8b352e17ff291ab59a9ae2485b
+diff --git a/pkgs/by-name/wg/wgsl-analyzer/package.nix b/pkgs/by-name/wg/wgsl-analyzer/package.nix
+index 9829631855d3..60d047ee4d31 100644
+--- a/pkgs/by-name/wg/wgsl-analyzer/package.nix
++++ b/pkgs/by-name/wg/wgsl-analyzer/package.nix
+@@ -2,21 +2,22 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wgsl-analyzer";
+-  version = "0.9.8";
++  version = "2025-04-04";
+ 
+   src = fetchFromGitHub {
+     owner = "wgsl-analyzer";
+     repo = "wgsl-analyzer";
+-    tag = "v${version}";
+-    hash = "sha256-UizD6cTRs6M5GaOX3wvacMr5JWwyHrQS6L19fRnw6Xo=";
++    tag = finalAttrs.version;
++    hash = "sha256-t+Gpm+p2EaobuzUppkhCsaj3q/v+YjMSlau4GVoLgJo=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-W1WQ00SFpYOm4J1C65Jg1Yb3pujdcDQFdrpIgqKRLk4=";
++  cargoHash = "sha256-QjR0O/GFOsYi0+r3rYBdR9rw/4Qa5pNjWSbn6CsshqU=";
+ 
+   checkFlags = [
+     # Imports failures
+@@ -26,10 +27,12 @@ rustPlatform.buildRustPackage rec {
+     "--skip=tests::struct_recover_3"
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Language server implementation for the WGSL shading language";
+     homepage = "https://github.com/wgsl-analyzer/wgsl-analyzer";
+-    changelog = "https://github.com/wgsl-analyzer/wgsl-analyzer/releases/tag/v${version}";
++    changelog = "https://github.com/wgsl-analyzer/wgsl-analyzer/releases/tag/v${finalAttrs.version}";
+     license = with lib.licenses; [
+       asl20
+       mit
+@@ -37,4 +40,4 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ genga898 ];
+     mainProgram = "wgsl-analyzer";
+   };
+-}
++})

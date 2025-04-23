@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anytype: 0.45.3 -> 0.46.4
-Date: Wed, 23 Apr 2025 20:20:40 +0000
-Message-ID: <399709.c2825418822@nixpkgs.nixlore.dev>
-In-Reply-To: <399709@nixpkgs.nixlore.dev>
-References: <399709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.3.3635.7 -> 7.3.3635.11
+Date: Wed, 23 Apr 2025 20:39:59 +0000
+Message-ID: <399693.merged.1745440799@nixpkgs.nixlore.dev>
+In-Reply-To: <399693@nixpkgs.nixlore.dev>
+References: <399693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709#issuecomment-2825418822
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399693
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed. I will update it once again tomorrow.
+Merged into master as 8df9a83aab08618947edf083a57719e48a6ae970.

@@ -1,106 +1,75 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spyder: 6.1.0a1 -> 6.1.0a2
-Date: Wed, 23 Apr 2025 09:43:28 +0000
-Message-ID: <401085.patch.71c787b1f790@nixpkgs.nixlore.dev>
-In-Reply-To: <401085@nixpkgs.nixlore.dev>
-References: <401085@nixpkgs.nixlore.dev>
+Subject: beeper: should not try to autoupdate
+Date: Wed, 23 Apr 2025 09:43:49 +0000
+Message-ID: <401086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401085/commits/71c787b1f79076100f7b942c1c0e593e6d4f10d7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401086
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/spyder-ide/spyder/compare/v6.1.0a1...v6.1.0a2
+### Nixpkgs version
 
-Changelog:
-https://github.com/spyder-ide/spyder/blob/v6.1.0a2/changelogs/Spyder-6.md
+- Unstable (25.05)
+
+### Describe the bug
+
+beeper auto update mechanism tries to update beeper, but should not.
+
+### Steps to reproduce
+
+run an old version of beeper (should be newer than v4 and older than the current version, current nixpkgs version v4.0.623 for example). login and go to settings -> about.
+
+### Expected behaviour
+
+beeper should not try to update. I think it shoud be relativly straightforward to patch that out or disable it.
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/ee7c2f24-e327-4dbc-87da-94bff1104bc4)
+![Image](https://github.com/user-attachments/assets/5701bd46-be56-46ee-8735-9af0b308257a)
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.12.24, NixOS, 25.05 (Warbler), 25.05.20250421.c11863f`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.28.1`
+- nixpkgs: `/nix/store/kcmmd6alr3lx56vkf72503h3pxgf6iv4-source`
+
+### Notify maintainers
+
+@jshcmpbll @mjm @edmundmiller @zh4ngx
 ---
- .../python-modules/spyder-kernels/default.nix      |  4 ++++
- pkgs/development/python-modules/spyder/default.nix | 14 +++++++++++---
- 2 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 4f0a0c211bf4..556f21fba780 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -30,6 +30,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "ipython"
-+  ];
-+
-   dependencies = [
-     cloudpickle
-     ipykernel
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index df8fa28d2ca4..057a3e17600e 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -13,6 +13,7 @@
-   aiohttp,
-   asyncssh,
-   atomicwrites,
-+  bcrypt,
-   chardet,
-   cloudpickle,
-   cookiecutter,
-@@ -27,6 +28,7 @@
-   nbconvert,
-   numpy,
-   numpydoc,
-+  packaging,
-   pickleshare,
-   psutil,
-   pygithub,
-@@ -56,12 +58,12 @@
- 
- buildPythonPackage rec {
-   pname = "spyder";
--  version = "6.1.0a1";
-+  version = "6.1.0a2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Yjii1YUmdWdrrSLe3trAoATJXt2bfjc0JX5CBMVIEq8=";
-+    hash = "sha256-KbGfG9T3XkYXntIQx325mYb0Bh8c0idb+25awFlWD9s=";
-   };
- 
-   patches = [ ./dont-clear-pythonpath.patch ];
-@@ -70,10 +72,15 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "ipython"
-+  ];
-+
-   dependencies = [
-     aiohttp
-     asyncssh
-     atomicwrites
-+    bcrypt
-     chardet
-     cloudpickle
-     cookiecutter
-@@ -88,6 +95,7 @@ buildPythonPackage rec {
-     nbconvert
-     numpy
-     numpydoc
-+    packaging
-     pickleshare
-     psutil
-     pygithub
-@@ -141,7 +149,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://www.spyder-ide.org/";
-     downloadPage = "https://github.com/spyder-ide/spyder/releases";
--    changelog = "https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md";
-+    changelog = "https://github.com/spyder-ide/spyder/blob/v${version}/changelogs/Spyder-6.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.linux;
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401086

@@ -1,51 +1,60 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nh: 3.6.0 -> 4.0.0; add NotAShelf to maintainers
-Date: Wed, 23 Apr 2025 19:16:33 +0000
-Message-ID: <401205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nh: 3.6.0 -> 4.0.0
+Date: Wed, 23 Apr 2025 19:16:34 +0000
+Message-ID: <401205.patch.7486ec0e387e@nixpkgs.nixlore.dev>
+In-Reply-To: <401205@nixpkgs.nixlore.dev>
+References: <401205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401205/commits/7486ec0e387ec5885e21c82785028656d60ac6aa
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nh 4.0.0 was released today, which changes shell completions. Manually updating the package here to make new nh features before the bot picks them up.
-
-Also adds myself to maintainers, as I'm now a co-maintainer of nh.
-
-[Changelog](https://github.com/nix-community/nh/compare/v3.6.0...v4.0.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nh/nh/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401205
-base-commit: 6c679116a4260de3d0a0add76ca844df5a6afde8
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index 90b23a32c65c..de14c9ca3470 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nh";
+-  version = "3.6.0";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-k8rz5RF1qi7RXzQYWGbw5pJRNRFIdX85SIYN+IHiVL4=";
++    hash = "sha256-Pqff6gVSNP2kA0Oo0t9CUy9cdf2yGnwSfwlOvS5LtKM=";
+   };
+ 
+   strictDeps = true;
+@@ -45,9 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     in
+     ''
+       mkdir completions
+-      ${emulator} $out/bin/nh completions --shell bash > completions/nh.bash
+-      ${emulator} $out/bin/nh completions --shell zsh > completions/nh.zsh
+-      ${emulator} $out/bin/nh completions --shell fish > completions/nh.fish
++      ${emulator} $out/bin/nh completions bash > completions/nh.bash
++      ${emulator} $out/bin/nh completions zsh > completions/nh.zsh
++      ${emulator} $out/bin/nh completions fish > completions/nh.fish
+ 
+       installShellCompletion completions/*
+     ''
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Csh8M5BquAD2vUYIu0nNWSvznTZxno1WxvkEhBVN+9c=";
++  cargoHash = "sha256-alZFjeBJskp4vu+uaEy9tMkdS1aXcv8d6AQ8jeJKEOA=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

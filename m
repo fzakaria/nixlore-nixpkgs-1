@@ -1,28 +1,27 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gowall: 0.2.0 > 0.2.1
-Date: Wed, 23 Apr 2025 21:16:38 +0000
-Message-ID: <400919.rc2056883763@nixpkgs.nixlore.dev>
-In-Reply-To: <400919.rc2056860725@nixpkgs.nixlore.dev>
-References: <400919@nixpkgs.nixlore.dev> <400919.rc2056860725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
+Date: Wed, 23 Apr 2025 21:26:31 +0000
+Message-ID: <400649.rc2056894155@nixpkgs.nixlore.dev>
+In-Reply-To: <400649.rc2056756292@nixpkgs.nixlore.dev>
+References: <400649@nixpkgs.nixlore.dev> <400649.rc2056756292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400919#discussion_r2056883763
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649#discussion_r2056894155
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
-> @@ -4,29 +4,35 @@
+> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+> @@ -147,16 +150,51 @@ makeCWrapper() {
 > [...]
-> -  vendorHash = "sha256-H2Io1K2LEFmEPJYVcEaVAK2ieBrkV6u+uX82XOvNXj4=";
-> +  vendorHash = "sha256-V/VkbJZIzy4KlEPtlTTqdUIPG6lKD+XidNM0NWpATbk=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    export HOME=$TMPDIR
-> +    mkdir -p $HOME/.config
-> +
+> +                    reenableGlob=1
+> +                fi
+> +                set -o noglob
+> +                # shellcheck disable=SC2086
+> +                flagsBefore+=($flags)
+> +                if (( reenableGlob )); then
+> +                    set +o noglob
+> +                fi
 
-alrighty, for now im going to keep it as it is but for next times im going to take it into account and again thank you very much for the reviews
-I tried locally the writableTmpDirAsHomeHook and seems to work but im going to try it on another machine just in case I had some stuff cached
+true that would have the same whitespace splitting behavior. I didnt think to do that because I was attempting to retain existing logic so I just moved it as is. I will do that :)

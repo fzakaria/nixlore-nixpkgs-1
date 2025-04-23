@@ -1,17 +1,20 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.core=5Funix:_0.17.0_=E2=86=92_0.1?= =?utf-8?q?7.1?=
-Date: Wed, 23 Apr 2025 06:53:25 +0000
-Message-ID: <400993.r2786146543@nixpkgs.nixlore.dev>
-In-Reply-To: <400993@nixpkgs.nixlore.dev>
-References: <400993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] tone: 0.2.4 -> 0.2.5
+Date: Wed, 23 Apr 2025 06:53:48 +0000
+Message-ID: <401039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400993#pullrequestreview-2786146543
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401039
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #400538.
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401039
+base-commit: 11fbaa8e3decd8b0b7ebd6eec6090738bcfc502c

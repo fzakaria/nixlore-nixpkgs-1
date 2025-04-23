@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rspamd: fix openblas not actually being enabled, enable fasttext
-Date: Wed, 23 Apr 2025 12:24:35 +0000
-Message-ID: <400709.c2824113645@nixpkgs.nixlore.dev>
-In-Reply-To: <400709@nixpkgs.nixlore.dev>
-References: <400709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] linien-gui: fix build
+Date: Wed, 23 Apr 2025 12:30:09 +0000
+Message-ID: <400799.merged.1745411409@nixpkgs.nixlore.dev>
+In-Reply-To: <400799@nixpkgs.nixlore.dev>
+References: <400799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400709#issuecomment-2824113645
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #401109
+Merged into staging as 20be50bff8779c5b45ad93fa6a882a93510b87c2.

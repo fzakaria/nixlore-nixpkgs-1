@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "libblake3: 1.8.0 -> 1.8.2"
-Date: Wed, 23 Apr 2025 11:27:41 +0000
-Message-ID: <401102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "libblake3: 1.8.0 -> 1.8.2"
+Date: Wed, 23 Apr 2025 11:27:42 +0000
+Message-ID: <401102.patch.e07930358d55@nixpkgs.nixlore.dev>
+In-Reply-To: <401102@nixpkgs.nixlore.dev>
+References: <401102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401102/commits/e07930358d556231af35423f8a07f13f7a4006c4
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,38 @@ Content-Transfer-Encoding: 8bit
 This reverts commit d7afeaea8ae76ffadf5da4e587454d238a1cd8a6.
 
 It breaks the Nix build, as well as the nixos docs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libblake3/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401102
-base-commit: 13c54bde10dec8d815b2cf150791a7757409b3cd
+diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
+index 008a35b88254..59306559958e 100644
+--- a/pkgs/by-name/li/libblake3/package.nix
++++ b/pkgs/by-name/li/libblake3/package.nix
+@@ -5,18 +5,23 @@
+   fetchFromGitHub,
+   tbb_2021_11,
+ 
+-  useTBB ? true,
++  # Until we have a release with
++  # https://github.com/BLAKE3-team/BLAKE3/pull/461 and similar, or those
++  # PRs are patched onto this current release. Even then, I think we
++  # still need to disable for MinGW build because
++  # https://github.com/BLAKE3-team/BLAKE3/issues/467
++  useTBB ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libblake3";
+-  version = "1.8.2";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "BLAKE3-team";
+     repo = "BLAKE3";
+     tag = finalAttrs.version;
+-    hash = "sha256-IABVErXWYQFXZcwsFKfQhm3ox7UZUcW5uzVrGwsSp94=";
++    hash = "sha256-Krh0yVNZKL6Mb0McqWTIMNownsgM3MUEX2IP+F/fu+k=";
+   };
+ 
+   sourceRoot = finalAttrs.src.name + "/c";

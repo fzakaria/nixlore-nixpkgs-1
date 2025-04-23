@@ -1,17 +1,15 @@
-From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python313Packages.rich: 13.9.4 -> 14.0.0"
-Date: Wed, 23 Apr 2025 11:58:01 +0000
-Message-ID: <400983.c2824044071@nixpkgs.nixlore.dev>
-In-Reply-To: <400983@nixpkgs.nixlore.dev>
-References: <400983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.globus-sdk: 3.54.0 -> 3.55.0
+Date: Wed, 23 Apr 2025 12:43:57 +0000
+Message-ID: <401031.c2824166078@nixpkgs.nixlore.dev>
+In-Reply-To: <401031@nixpkgs.nixlore.dev>
+References: <401031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400983#issuecomment-2824044071
-X-GitHub-Login: Maxwell-lt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401031#issuecomment-2824166078
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seeing how many rebuilds this causes, it should probably go through the `staging` branch?
-
-Sure, swapped the base for the PR.
+@NixOS/nixpkgs-merge-bot merge

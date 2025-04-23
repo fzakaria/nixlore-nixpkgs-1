@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] media-downloader: refactor
-Date: Mon, 21 Apr 2025 02:08:48 +0000
-Message-ID: <389220.merged.1745201328@nixpkgs.nixlore.dev>
-In-Reply-To: <389220@nixpkgs.nixlore.dev>
-References: <389220@nixpkgs.nixlore.dev>
+Subject: Re: vscode csdevkit not able to start
+Date: Wed, 23 Apr 2025 06:21:49 +0000
+Message-ID: <389351.c2823190947@nixpkgs.nixlore.dev>
+In-Reply-To: <389351@nixpkgs.nixlore.dev>
+References: <389351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389220
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389351#issuecomment-2823190947
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3857c966f1bc9d6f67e02421fdc1a1e7b76b6bbd.
+I believe this is a side effect of not setting DOTNET_ROOT properly. Check that your config is setting it properly.
+
+In my case I use `/etc/dotnet/install_location` to avoid having to restart my PC so environment vars get refreshed (but the logic/path is the exact same for DOTNET_ROOT):
+https://github.com/GGG-KILLER/nixos-configs/blob/b2612e5a97f2f973986707e3696199b2a3cbda24/hosts/sora/system/programs/default.nix#L10-L18
+https://github.com/GGG-KILLER/nixos-configs/blob/b2612e5a97f2f973986707e3696199b2a3cbda24/hosts/sora/system/programs/default.nix#L133-L135
+
+My relevant VSCode settings are also in there on `hosts/sora/users/ggg/vscode.nix`. Everything else is set through the UI but path-based stuff is in nix.

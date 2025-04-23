@@ -1,24 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_18: fix aliases
-Date: Wed, 23 Apr 2025 15:11:39 +0000
-Message-ID: <401126.rc2056285436@nixpkgs.nixlore.dev>
-In-Reply-To: <401126.patch.358fb704bac4@nixpkgs.nixlore.dev>
-References: <401126@nixpkgs.nixlore.dev> <401126.patch.358fb704bac4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apksigner: 34.0.5-unstable-2024-03-06 -> 35.0.6-unstable-2024-11-15
+Date: Wed, 23 Apr 2025 15:12:26 +0000
+Message-ID: <401142.c2824647026@nixpkgs.nixlore.dev>
+In-Reply-To: <401142@nixpkgs.nixlore.dev>
+References: <401142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401126#discussion_r2056285436
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401142#issuecomment-2824647026
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4165,10 +4165,6 @@ with pkgs;
->    nodejs-slim = nodejs-slim_22;
->    corepack = hiPrio corepack_22;
->  
-> -  nodejs_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
-> -  nodejs-slim_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
-> -  corepack_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
+> Use actual version of the tool. (apksigner --version reports 0.9)
 
-In general we want to keep aliases for removed packages for at least 1 (2?) stable releases. So instead of removing you should move those aliases to the `aliases.nix` file.
+It seems apksigner always report 0.9. Debian also uses the version of corresponding sdk. https://packages.debian.org/bookworm/apksigner

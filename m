@@ -1,16 +1,17 @@
-From: "knyazevaa81" <knyazevaa81@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mattermost-desktop: Audio and video calls not working
-Date: Tue, 22 Apr 2025 10:54:57 +0000
-Message-ID: <391288.c2820945681@nixpkgs.nixlore.dev>
-In-Reply-To: <391288@nixpkgs.nixlore.dev>
-References: <391288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davmail: 6.2.2 -> 6.3.0
+Date: Wed, 23 Apr 2025 19:59:21 +0000
+Message-ID: <391271.r2788558973@nixpkgs.nixlore.dev>
+In-Reply-To: <391271@nixpkgs.nixlore.dev>
+References: <391271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391288#issuecomment-2820945681
-X-GitHub-Login: knyazevaa81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391271#pullrequestreview-2788558973
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same problem with desktop app. in web mode i can access to media devices. but on desktop apps media devices is empty.  Try on Windows and Linux clients. No one popup windows. Client log:
- [WebContentsEventM...] [renderer] com.mattermost.calls: failed to get audio devices [object DOMException]
+Approved.
+
+Reviewed-by: jolars <jolars@users.noreply.github.com>

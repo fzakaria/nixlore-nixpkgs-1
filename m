@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.sonarlint-nvim: init at 0-unstable-2025-04-18
-Date: Wed, 23 Apr 2025 07:26:03 +0000
-Message-ID: <377720.rc2055420410@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 07:26:31 +0000
+Message-ID: <377720.rc2055421296@nixpkgs.nixlore.dev>
 In-Reply-To: <377720.rc2052298825@nixpkgs.nixlore.dev>
 References: <377720@nixpkgs.nixlore.dev> <377720.rc2052298825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377720#discussion_r2055420410
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377720#discussion_r2055421296
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.updateScript = nix-update-script { };
 
-Created https://github.com/NixOS/nixpkgs/pull/401047
+Thanks @MattSturgeon !

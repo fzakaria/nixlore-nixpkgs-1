@@ -1,15 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.vfblib: 0.9.1 -> 0.9.2
-Date: Wed, 23 Apr 2025 16:51:00 +0000
-Message-ID: <400731.merged.1745427060@nixpkgs.nixlore.dev>
-In-Reply-To: <400731@nixpkgs.nixlore.dev>
-References: <400731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] edopro: 40.1.4 -> 41.0.2
+Date: Wed, 23 Apr 2025 16:53:44 +0000
+Message-ID: <400930.c2824939538@nixpkgs.nixlore.dev>
+In-Reply-To: <400930@nixpkgs.nixlore.dev>
+References: <400930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400731
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400930#issuecomment-2824939538
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7271b3a2c3851fa47d52f03e9d14451ee47aecf9.
+> > I disagree, we are taking a package that was automatic and adding manual requirements to updating it again.
+> 
+> What "manual requirement" are you talking about? Currently, there _is_ a manual requirement (irrlicht rev pin inside of the script) which I'm _removing_ to make it more automatic (latest irrlicht whenever new edopro tag is found).
+ 
+OOPS MY BAD LMAO. I pinned that for testing and forgot to remove it. I was confused because I knew I wrote the logic you're describing.

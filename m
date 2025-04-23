@@ -1,17 +1,20 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx-cast-bridge: bump nan version to support newer nodejs versions
-Date: Wed, 23 Apr 2025 05:59:19 +0000
-Message-ID: <400932.r2786019041@nixpkgs.nixlore.dev>
-In-Reply-To: <400932@nixpkgs.nixlore.dev>
-References: <400932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mocket: disable test_httprettish_httpx_session on darwin
+Date: Wed, 23 Apr 2025 06:15:49 +0000
+Message-ID: <400644.rc2055321893@nixpkgs.nixlore.dev>
+In-Reply-To: <400644.patch.70c1259f96f8@nixpkgs.nixlore.dev>
+References: <400644@nixpkgs.nixlore.dev> <400644.patch.70c1259f96f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400932#pullrequestreview-2786019041
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400644#discussion_r2055321893
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+> @@ -78,15 +79,19 @@ buildPythonPackage rec {
+>  
+>    _darwinAllowLocalNetworking = true;
 
-Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>
+I think this should be `__darwinAllowLocalNetworking`, but it not works too...

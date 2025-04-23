@@ -1,13 +1,13 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
-Date: Wed, 23 Apr 2025 11:10:37 +0000
-Message-ID: <400606.rc2055818457@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 11:11:51 +0000
+Message-ID: <400606.rc2055820329@nixpkgs.nixlore.dev>
 In-Reply-To: <400606.rc2055810319@nixpkgs.nixlore.dev>
 References: <400606@nixpkgs.nixlore.dev> <400606.rc2055810319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2055818457
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2055820329
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  cmakeFlags = [
 > +    (lib.cmakeBool "BUILD_TESTING" false)
 
-yup. The last time, I've looked, they didn't work.
+Ok, could you insert a comment with the build or runtime error then?
+
+Otherwise, this seems ready to merge.

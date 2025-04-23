@@ -1,36 +1,42 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/53] haskellPackages.cabal2nix-unstable: 2025-04-22 -> 2025-04-23
-Date: Wed, 23 Apr 2025 11:35:35 +0000
-Message-ID: <401105.patch.a7ab1a41e9e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/53] postgrest: 12.2.7 -> 12.2.11
+Date: Wed, 23 Apr 2025 11:35:36 +0000
+Message-ID: <401105.patch.117c6e37ef28@nixpkgs.nixlore.dev>
 In-Reply-To: <401105@nixpkgs.nixlore.dev>
 References: <401105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105/commits/a7ab1a41e9e602d2a507c0a87d08d206752bfe3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105/commits/117c6e37ef287fe3e00b7fb0a2ca7750c196dfa8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes:
+https://github.com/PostgREST/postgrest/releases/tag/v12.2.11
+https://github.com/PostgREST/postgrest/releases/tag/v12.2.10
+https://github.com/PostgREST/postgrest/releases/tag/v12.2.9
+https://github.com/PostgREST/postgrest/releases/tag/v12.2.8
 ---
- pkgs/development/haskell-modules/cabal2nix-unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-index 4a212e7f76d9..e9bd6d1518d0 100644
---- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-+++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-@@ -35,10 +35,10 @@
- }:
- mkDerivation {
-   pname = "cabal2nix";
--  version = "unstable-2025-04-22";
-+  version = "unstable-2025-04-23";
-   src = fetchzip {
--    url = "https://github.com/NixOS/cabal2nix/archive/e6ed81965def7775aabdda7456d0c13f626295ee.tar.gz";
--    sha256 = "1fh428r4wfrqjj77dxy1l3d9scm4ywz89rp7dhp07y3bq5yr7hs4";
-+    url = "https://github.com/NixOS/cabal2nix/archive/43fbd58ec8ef82c4fa627c89218d215442bcc3ac.tar.gz";
-+    sha256 = "1620iaxs99rjq15v01xhqjzalvdbk7d69w7bz1ih782g7jqhkqsq";
-   };
-   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
-   isLibrary = true;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 88b4fc70c073..3c8ec462fe65 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2733,12 +2733,12 @@ self: super:
+         doJailbreak
+         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
+         (overrideSrc rec {
+-          version = "12.2.7";
++          version = "12.2.11";
+           src = pkgs.fetchFromGitHub {
+             owner = "PostgREST";
+             repo = "postgrest";
+             rev = "v${version}";
+-            hash = "sha256-4lKA+U7J8maKiDX9CWxWGjepGKSUu4ZOAA188yMt0bU=";
++            hash = "sha256-ArKq+IDkGOPwGT42unwPogx+xVdK4iFcJh2GCO8eLXE=";
+           };
+         })
+         # 2024-11-03: Fixes build on aarch64-darwin. Can be removed after updating to 13+.

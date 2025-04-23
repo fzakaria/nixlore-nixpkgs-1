@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mlv-app: unbreak, modernize, 1.14 -> 1.15
-Date: Wed, 23 Apr 2025 05:04:05 +0000
-Message-ID: <400723.r2785939599@nixpkgs.nixlore.dev>
-In-Reply-To: <400723@nixpkgs.nixlore.dev>
-References: <400723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pystac: 1.12.2 -> 1.13.0
+Date: Wed, 23 Apr 2025 05:33:59 +0000
+Message-ID: <400819.c2823114116@nixpkgs.nixlore.dev>
+In-Reply-To: <400819@nixpkgs.nixlore.dev>
+References: <400819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400723#pullrequestreview-2785939599
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400819#issuecomment-2823114116
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

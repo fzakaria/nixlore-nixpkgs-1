@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
-Date: Wed, 23 Apr 2025 11:15:32 +0000
-Message-ID: <400606.c2823945001@nixpkgs.nixlore.dev>
-In-Reply-To: <400606@nixpkgs.nixlore.dev>
-References: <400606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] linien-gui: fix build
+Date: Wed, 23 Apr 2025 11:18:14 +0000
+Message-ID: <400799.rc2055830061@nixpkgs.nixlore.dev>
+In-Reply-To: <400799.patch.1774663088df@nixpkgs.nixlore.dev>
+References: <400799@nixpkgs.nixlore.dev> <400799.patch.1774663088df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#issuecomment-2823945001
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2055830061
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/linien-gui/package.nix b/pkgs/by-name/li/linien-gui/package.nix
+> @@ -4,16 +4,24 @@
+> [...]
+> -  inherit (python3.pkgs.linien-common) src version;
+> +  inherit (python.pkgs.linien-common) src version;
+>  
+>    sourceRoot = "${src.name}/linien-gui";
+>  
+> -  nativeBuildInputs =
+> -    with python3.pkgs;
+> +  build-system =
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400606`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gz-cmake
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gz-cmake
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gz-cmake
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gz-cmake
+Sorry, one more thing I overlooked. `wrapQtAppsHook` should be in `nativeBuildInputs`.

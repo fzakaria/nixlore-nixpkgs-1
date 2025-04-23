@@ -1,31 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rspamd: fix openblas not actually being enabled
-Date: Wed, 23 Apr 2025 12:24:34 +0000
-Message-ID: <401109.patch.c4b4af1ab2af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rspamd: enable fasttext
+Date: Wed, 23 Apr 2025 12:24:35 +0000
+Message-ID: <401109.patch.d850c18d74ec@nixpkgs.nixlore.dev>
 In-Reply-To: <401109@nixpkgs.nixlore.dev>
 References: <401109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401109/commits/c4b4af1ab2af48c592feece94c9dc85b2bc5ac5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401109/commits/d850c18d74ec40bc1bc7bb00e15a2e8397fe4490
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c69711cfbb5e63315814bb3492863f5f2b4e25a)
+(cherry picked from commit 2496f5d8f2fd8c2f0ac0a18f1f28356c4a3147a8)
 ---
- pkgs/by-name/rs/rspamd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/rs/rspamd/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/rs/rspamd/package.nix b/pkgs/by-name/rs/rspamd/package.nix
-index 84704aa15f79..bca93857db6b 100644
+index bca93857db6b..35b0839ea46f 100644
 --- a/pkgs/by-name/rs/rspamd/package.nix
 +++ b/pkgs/by-name/rs/rspamd/package.nix
-@@ -80,6 +80,7 @@ stdenv.mkDerivation rec {
-     "-DDBDIR=/var/lib/rspamd"
+@@ -13,6 +13,7 @@
+   pkg-config,
+   sqlite,
+   ragel,
++  fasttext,
+   icu,
+   vectorscan,
+   jemalloc,
+@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
+       pcre
+       sqlite
+       ragel
++      fasttext
+       icu
+       jemalloc
+       libsodium
+@@ -81,6 +83,7 @@ stdenv.mkDerivation rec {
      "-DLOGDIR=/var/log/rspamd"
      "-DLOCAL_CONFDIR=/etc/rspamd"
-+    "-DENABLE_BLAS=${if withBlas then "ON" else "OFF"}"
+     "-DENABLE_BLAS=${if withBlas then "ON" else "OFF"}"
++    "-DENABLE_FASTTEXT=ON"
      "-DENABLE_JEMALLOC=ON"
      "-DSYSTEM_DOCTEST=ON"
      "-DSYSTEM_FMT=ON"

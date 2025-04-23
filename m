@@ -1,15 +1,26 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Tue, 22 Apr 2025 23:23:31 +0000
-Message-ID: <396553.c2822693596@nixpkgs.nixlore.dev>
-In-Reply-To: <396553@nixpkgs.nixlore.dev>
-References: <396553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sonar: init at 1.3.0
+Date: Wed, 23 Apr 2025 07:17:47 +0000
+Message-ID: <396265.c2823297196@nixpkgs.nixlore.dev>
+In-Reply-To: <396265@nixpkgs.nixlore.dev>
+References: <396265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#issuecomment-2822693596
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396265#issuecomment-2823297196
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can set `broken = stdenv.cc.isClang` in meta with a TODO.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396265`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-sonar

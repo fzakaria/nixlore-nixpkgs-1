@@ -1,15 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: init at 0.2.9
-Date: Tue, 22 Apr 2025 23:13:33 +0000
-Message-ID: <398406.c2822675808@nixpkgs.nixlore.dev>
-In-Reply-To: <398406@nixpkgs.nixlore.dev>
-References: <398406@nixpkgs.nixlore.dev>
+Subject: Re: `ldc` and all other Dlang programs: SIGSEGV on macOS 15.4 (fixed upstream; released as beta, but see notes)
+Date: Wed, 23 Apr 2025 00:25:51 +0000
+Message-ID: <398443.c2822769202@nixpkgs.nixlore.dev>
+In-Reply-To: <398443@nixpkgs.nixlore.dev>
+References: <398443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398406#issuecomment-2822675808
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398443#issuecomment-2822769202
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It landed in `nixos-unstable`: https://nixpk.gs/pr-tracker.html?pr=398406
+Apparently the `ldc2` binary itself from the bootstrap archives works for some reason, but most other things fail, including the bootstrap version of the `ldmd2` wrapper - meaning that Nix can't build its own version of LDC (Hydra: [`ldc.x86_64-darwin`](https://hydra.nixos.org/build/294781119), [`ldc.aarch64-darwin`](https://hydra.nixos.org/build/294781120)).

@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.15.32 -> 3.15.37
-Date: Wed, 23 Apr 2025 21:42:41 +0000
-Message-ID: <401246.patch.711e70a88599@nixpkgs.nixlore.dev>
-In-Reply-To: <401246@nixpkgs.nixlore.dev>
-References: <401246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-lsp: 0.5.0 -> 0.6.0
+Date: Wed, 23 Apr 2025 21:47:40 +0000
+Message-ID: <401192.c2825570814@nixpkgs.nixlore.dev>
+In-Reply-To: <401192@nixpkgs.nixlore.dev>
+References: <401192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401246/commits/711e70a88599af2c2e533397ed8ec01bb9a8bb87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401192#issuecomment-2825570814
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flexget/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
-index ae94950eacbe..fd3006933239 100644
---- a/pkgs/by-name/fl/flexget/package.nix
-+++ b/pkgs/by-name/fl/flexget/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.15.32";
-+  version = "3.15.37";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Flexget";
-     repo = "Flexget";
-     tag = "v${version}";
--    hash = "sha256-jKjsqj5q3egjyRzISW4UXpTpxq9QeqUQMfJ0wjC1PsQ=";
-+    hash = "sha256-g/RFU2HT4SjiexbfBFkYp7N3qqvoBxJiIwxZQ3+//5s=";
-   };
- 
-   pythonRelaxDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401192`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp

@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-bench: 0.10.4 -> 0.10.5
-Date: Wed, 23 Apr 2025 15:14:49 +0000
-Message-ID: <401148.patch.c4a7273c3962@nixpkgs.nixlore.dev>
-In-Reply-To: <401148@nixpkgs.nixlore.dev>
-References: <401148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] telepathy-logger: revert drop
+Date: Wed, 23 Apr 2025 15:16:33 +0000
+Message-ID: <401149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401148/commits/c4a7273c3962197ed2f58871a626745a30525930
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401149
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kube-bench/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Partial revert of https://github.com/NixOS/nixpkgs/pull/400308
+Reverts https://github.com/NixOS/nixpkgs/pull/400329
+Includes https://github.com/NixOS/nixpkgs/pull/384284
+Part of https://github.com/NixOS/nixpkgs/issues/388196
 
-diff --git a/pkgs/by-name/ku/kube-bench/package.nix b/pkgs/by-name/ku/kube-bench/package.nix
-index 6941c8dafe24..60faa6132cfd 100644
---- a/pkgs/by-name/ku/kube-bench/package.nix
-+++ b/pkgs/by-name/ku/kube-bench/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "kube-bench";
--  version = "0.10.4";
-+  version = "0.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-BlznHX8iUFv9knFlv80Ac6SADfGtnB2F5atG8yfKQ0E=";
-+    hash = "sha256-SI7rkJdl54e6b+zZEsj7CIU0wheDRcrAmCLoNWr7O8E=";
-   };
- 
--  vendorHash = "sha256-dO4rJ7pNVtz8ZZlO1vEHQU3sIMEy/qM30rlDvsfuuso=";
-+  vendorHash = "sha256-BB7DHACKELwvquOwmBSXl1kwKw43mNnpp5yY33wwdVo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Judging by https://github.com/NixOS/nixpkgs/pull/400308#issuecomment-2824601721, people are still using `telepathy-logger` and it shouldn't have been removed.
+
+I kept the fix commit as authored by @poly2it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401149
+base-commit: 28e65222f82d7ebfc667ab560e7d58c58f3d0142

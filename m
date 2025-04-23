@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 136.0.4-1 -> 137.0.2-1
-Date: Wed, 23 Apr 2025 21:34:17 +0000
-Message-ID: <398115.c2825550172@nixpkgs.nixlore.dev>
-In-Reply-To: <398115@nixpkgs.nixlore.dev>
-References: <398115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steamtinkerlaunch: add dep, replace-fail, updater, update
+Date: Wed, 23 Apr 2025 22:27:04 +0000
+Message-ID: <398244.r2788799347@nixpkgs.nixlore.dev>
+In-Reply-To: <398244@nixpkgs.nixlore.dev>
+References: <398244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398115#issuecomment-2825550172
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398244#pullrequestreview-2788799347
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-398115-to-release-24.11 origin/release-24.11
-cd .worktree/backport-398115-to-release-24.11
-git switch --create backport-398115-to-release-24.11
-git cherry-pick -x 9688081d5e88d093809f76b2408ba0e955f28600
-```
+Running great for me. Thanks for updating!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398244`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- steamtinkerlaunch
+- steamtinkerlaunch.steamcompattool
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

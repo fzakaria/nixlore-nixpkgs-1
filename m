@@ -1,85 +1,59 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] opencl-clang: 14.0.0-unstable-2024-07-09 -> 15.0.1, use --replace-fail
-Date: Wed, 23 Apr 2025 14:49:16 +0000
-Message-ID: <401140.patch.8d5ea4715e80@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] intel-graphics-compiler: 2.8.3 -> 2.10.8
+Date: Wed, 23 Apr 2025 14:49:17 +0000
+Message-ID: <401140.patch.6c0f086621ed@nixpkgs.nixlore.dev>
 In-Reply-To: <401140@nixpkgs.nixlore.dev>
 References: <401140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401140/commits/8d5ea4715e800fa2de7e0a686efaac6f9b8b0f6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401140/commits/6c0f086621ed585a9ec2ee326a8bc1693f7294eb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/intel/intel-graphics-compiler/releases/tag/v2.10.8
 ---
- pkgs/by-name/op/opencl-clang/package.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/by-name/in/intel-graphics-compiler/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencl-clang/package.nix b/pkgs/by-name/op/opencl-clang/package.nix
-index 3a195fc68aa6..0d31c8f5b920 100644
---- a/pkgs/by-name/op/opencl-clang/package.nix
-+++ b/pkgs/by-name/op/opencl-clang/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
-   cmake,
-   git,
+diff --git a/pkgs/by-name/in/intel-graphics-compiler/package.nix b/pkgs/by-name/in/intel-graphics-compiler/package.nix
+index b8e63635ac24..41661f41af7a 100644
+--- a/pkgs/by-name/in/intel-graphics-compiler/package.nix
++++ b/pkgs/by-name/in/intel-graphics-compiler/package.nix
+@@ -8,7 +8,7 @@
+   bison,
+   flex,
+   intel-compute-runtime,
 -  llvmPackages_14,
 +  llvmPackages_15,
-   spirv-llvm-translator,
-   buildWithPatches ? true,
- }:
-@@ -23,7 +23,7 @@ let
-         '';
-     });
+   opencl-clang,
+   python3,
+   spirv-tools,
+@@ -26,8 +26,8 @@ let
+     hash = "sha256-dSK+kNEZoF4bBx24S0No9aZLZiHK0U9TR1jRyEBL+2U=";
+   };
  
--  llvmPkgs = llvmPackages_14;
-+  llvmPkgs = llvmPackages_15;
-   inherit (llvmPkgs) llvm;
+-  inherit (llvmPackages_14) lld llvm;
+-  inherit (if buildWithPatches then opencl-clang else llvmPackages_14) clang libclang;
++  inherit (llvmPackages_15) lld llvm;
++  inherit (if buildWithPatches then opencl-clang else llvmPackages_15) clang libclang;
    spirv-llvm-translator' = spirv-llvm-translator.override { inherit llvm; };
-   libclang = if buildWithPatches then passthru.libclang else llvmPkgs.libclang;
-@@ -46,8 +46,8 @@ let
-       postPatch = ''
-         for filename in patches/clang/*.patch; do
-           substituteInPlace "$filename" \
--            --replace "a/clang/" "a/" \
--            --replace "b/clang/" "b/"
-+            --replace-fail "a/clang/" "a/" \
-+            --replace-fail "b/clang/" "b/"
-         done
-       '';
  
-@@ -58,14 +58,13 @@ let
-     };
-   };
- 
--  version = "14.0.0-unstable-2024-07-09";
-+  version = "15.0.1";
-   src = applyPatches {
-     src = fetchFromGitHub {
-       owner = "intel";
-       repo = "opencl-clang";
--      # https://github.com/intel/opencl-clang/compare/ocl-open-140
--      rev = "470cf0018e1ef6fc92eda1356f5f31f7da452abc";
--      hash = "sha256-Ja+vJ317HI3Nh45kcAMhyLVTIqyy6pE5KAsKs4ou9J8=";
-+      tag = "v${version}";
-+      hash = "sha256-mUqxe3lZQdhz/CRE1+NU2q5g2Taxlh7nzPwUHOB6I0c=";
-     };
- 
-     patches = [
-@@ -78,13 +77,13 @@ let
-       ''
-         # fix not be able to find clang from PATH
-         substituteInPlace cl_headers/CMakeLists.txt \
--          --replace " NO_DEFAULT_PATH" ""
-+          --replace-fail " NO_DEFAULT_PATH" ""
-       ''
-       + lib.optionalString stdenv.hostPlatform.isDarwin ''
-         # Uses linker flags that are not supported on Darwin.
-         sed -i -e '/SET_LINUX_EXPORTS_FILE/d' CMakeLists.txt
-         substituteInPlace CMakeLists.txt \
--          --replace '-Wl,--no-undefined' ""
-+          --replace-fail '-Wl,--no-undefined' ""
-       '';
-   };
+   # Handholding the braindead build script
+@@ -42,13 +42,13 @@ let
  in
+ stdenv.mkDerivation rec {
+   pname = "intel-graphics-compiler";
+-  version = "2.8.3";
++  version = "2.10.8";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "intel-graphics-compiler";
+     tag = "v${version}";
+-    hash = "sha256-1YzvzVmMW5s4keQfa7r6xfyVg7RWSdKNgBtdTN6SADg=";
++    hash = "sha256-BFEl2LiaGRZXnQtOTEY/86ymKuQO3QN4HPbwHsdSZMs=";
+   };
+ 
+   postPatch = ''

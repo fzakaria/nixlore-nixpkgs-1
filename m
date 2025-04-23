@@ -1,98 +1,50 @@
-From: "bebugz" <bebugz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: amnezia-vpn: fails to build
-Date: Wed, 23 Apr 2025 09:13:21 +0000
-Message-ID: <401074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.gdsfactory: 8.18.1 -> 9.5.1
+Date: Wed, 23 Apr 2025 09:14:07 +0000
+Message-ID: <401075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401074
-X-GitHub-Login: bebugz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401075
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
+- **python312Packages.kfactory: 0.21.7 -> 1.4.4**
+- **python312Packages.gdsfactory: 8.18.1 -> 9.5.1**
 
-### Describe the bug
+cc @fedeinthemix
 
-Unable to build package anymore (regression)
-
-### Steps to reproduce
-
-build package
-
-### Expected behaviour
-
-package built successfully
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-/nix/store/cp30fin83aimfljxb5988bkn2micgi04-qtbase-6.9.0/include/QtCore/qbytearray.h:501:22: note: declared here
-  501 |     inline qsizetype count() const noexcept { return size(); }
-      |                      ^~~~~
-[ 28%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/sortercontainer.cpp.o
-[ 28%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/rolesorter.cpp.o
-[ 29%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/stringsorter.cpp.o
-[ 29%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/expressionsorter.cpp.o
-[ 30%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/sortersqmltypes.cpp.o
-[ 30%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/proxyrole.cpp.o
-[ 30%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/proxyrolecontainer.cpp.o
-[ 31%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/joinrole.cpp.o
-[ 31%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/switchrole.cpp.o
-[ 32%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/expressionrole.cpp.o
-make[1]: *** [CMakeFiles/Makefile2:619: service/server/CMakeFiles/AmneziaVPN-service.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 32%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/proxyrolesqmltypes.cpp.o
-[ 33%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/singlerole.cpp.o
-[ 33%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/regexprole.cpp.o
-[ 33%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/sorters/filtersorter.cpp.o
-[ 34%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/proxyroles/filterrole.cpp.o
-[ 34%] Building CXX object client/3rd/SortFilterProxyModel/CMakeFiles/SortFilterProxyModel.dir/utils/utils.cpp.o
-[ 34%] Built target SortFilterProxyModel
-make: *** [Makefile:136: all] Error 2
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.23, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
-
-### Notify maintainers
-
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/401074
+GitHub: https://github.com/NixOS/nixpkgs/pull/401075
+base-commit: e6031a08f659a178d0e4dcb9f3c8d065a0e6da4d

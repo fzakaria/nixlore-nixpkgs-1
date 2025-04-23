@@ -1,99 +1,41 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] anubis: 1.15.2 -> 1.16.0 (#397605)
-Date: Wed, 23 Apr 2025 11:31:55 +0000
-Message-ID: <401104.patch.d5c0f7253563@nixpkgs.nixlore.dev>
-In-Reply-To: <401104@nixpkgs.nixlore.dev>
-References: <401104@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/53] haskellPackages: Stackage 23.17 -> 23.19
+Date: Wed, 23 Apr 2025 11:35:24 +0000
+Message-ID: <401105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401104/commits/d5c0f7253563622ccc5a33d272c20d66bb996e98
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e049c438a985eca2c9e2c6bf35fd6e3ea8b655ac)
----
- pkgs/by-name/an/anubis/package.nix | 50 +++++++++++++++++++++++++++---
- 1 file changed, 46 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index 8f9337534175..c80ec3907cb5 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -1,22 +1,56 @@
- {
-   lib,
-   buildGo124Module,
-+  buildNpmPackage,
-   fetchFromGitHub,
-   nix-update-script,
-   stdenv,
-+
-+  esbuild,
-+  brotli,
-+  zstd,
- }:
--buildGo124Module rec {
-+let
-   pname = "anubis";
--  version = "1.15.2";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "TecharoHQ";
-     repo = "anubis";
-     tag = "v${version}";
--    hash = "sha256-5OqpmuRTrM+hseIhR2sTb+K01Co6X+Rhb6mN+U54NAI=";
-+    hash = "sha256-/7GMf0QGR0rtz05vHN/yYYuzxN25NhqidITdAf6jSXY=";
-+  };
-+
-+  anubisXess = buildNpmPackage {
-+    inherit version src;
-+    pname = "${pname}-xess";
-+
-+    npmDepsHash = "sha256-QrW0grgNRZRum2mCec86Za1UV4R5QSRlhjVYFsZDwY8=";
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      npx postcss ./xess/xess.css -o xess.min.css
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp xess.min.css $out
-+      runHook postInstall
-+    '';
-   };
-+in
-+buildGo124Module rec {
-+  inherit pname version src;
-+
-+  vendorHash = "sha256-D0+SDJIagAPqd71fIHCh29vPMVL0ZZAFg0rmgW2EaGw=";
- 
--  vendorHash = "sha256-Rcra5cu7zxGm2LhL2x9Kd3j/uQaEb8OOh/j5Rhh8S1k=";
-+  nativeBuildInputs = [
-+    esbuild
-+    brotli
-+    zstd
-+  ];
- 
-   subPackages = [
-     "cmd/anubis"
-@@ -32,6 +66,14 @@ buildGo124Module rec {
-       "-extldflags=-static"
-     ];
- 
-+  postPatch = ''
-+    patchShebangs ./web/build.sh
-+  '';
-+
-+  preBuild = ''
-+    go generate ./... && ./web/build.sh && cp -r ${anubisXess}/xess.min.css ./xess
-+  '';
-+
-   preCheck = ''
-     export DONT_USE_NETWORK=1
-   '';
+### This Merge
+
+This PR is the regular merge of the \`haskell-updates\` branch into \`staging\`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these \`haskell-updates\` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [\`pkgs/development/haskell-modules/HACKING.md\`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on \`haskell-updates\` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of \`haskell-updates\` into \`staging\` every two weeks.
+* We only do the merge if the [\`mergeable\`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [\`maintained\`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #371032. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401105
+base-commit: cda75b3636461a0c71877e0d1a849ad86ea9b32e

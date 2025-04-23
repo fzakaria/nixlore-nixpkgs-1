@@ -1,23 +1,22 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monit: Hash mismatch
-Date: Wed, 23 Apr 2025 10:59:26 +0000
-Message-ID: <400936.c2823905251@nixpkgs.nixlore.dev>
-In-Reply-To: <400936@nixpkgs.nixlore.dev>
-References: <400936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [haskell-updates] haskellPackages: LTS 23.17 -> 23.19
+Date: Wed, 23 Apr 2025 10:59:49 +0000
+Message-ID: <400861.rc2055801396@nixpkgs.nixlore.dev>
+In-Reply-To: <400861.patch.50b07fb28bb8@nixpkgs.nixlore.dev>
+References: <400861@nixpkgs.nixlore.dev> <400861.patch.50b07fb28bb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400936#issuecomment-2823905251
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400861#discussion_r2055801396
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Just for reference:
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -117,6 +117,7 @@ extra-packages:
+>    - weeder == 2.2.*                     # 2022-02-21: preserve for GHC 8.10.7
+>    - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
+>    - weeder == 2.4.*                     # 2023-02-02: preserve for GHC 9.2.*
+> +  - hpack == 0.38.0                     # 2025-04-23: preserve for stack == 3.5.1
 
-```
-(C) + nix hash to-sri --type sha256 $(nix-prefetch-url https://fossies.org/linux/privat/monit-5.35.0.tar.gz)
-sha256-l2DDqihhH8FDhmZUCs4A1XKk8pdCo6VG1lYodEr19HQ=
-``` 
-(But somehow I do not manage to download the tar.gz in the terminal, I guess `fossies` blocks `wget` with a 404?
-
-I am preparing a PR to fix the issue.
+The list is sorted by name now, let's keep it that way - makes tracking different versions of the same dependency easier later on.

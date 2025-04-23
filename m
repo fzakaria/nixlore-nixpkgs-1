@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.13.1-zen1 -> 6.13.3-zen1, linux_lqx: 6.12.10-lqx1 -> 6.12.14-lqx1
-Date: Tue, 22 Apr 2025 11:39:40 +0000
-Message-ID: <382934.c2821054588@nixpkgs.nixlore.dev>
-In-Reply-To: <382934@nixpkgs.nixlore.dev>
-References: <382934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oranda: fix build by pinning tailwind version
+Date: Wed, 23 Apr 2025 13:01:45 +0000
+Message-ID: <382937.c2824226879@nixpkgs.nixlore.dev>
+In-Reply-To: <382937@nixpkgs.nixlore.dev>
+References: <382937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382934#issuecomment-2821054588
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382937#issuecomment-2824226879
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #400822
+The change to tailwind 3 was reverted in 9e6de4ab6d1b85e1faf5bf9ebdd29a071ccc0b47, so this PR is not needed anymore.

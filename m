@@ -1,19 +1,19 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-unwrapped: permit system-level config
-Date: Tue, 22 Apr 2025 21:06:44 +0000
-Message-ID: <397410.c2822485376@nixpkgs.nixlore.dev>
-In-Reply-To: <397410@nixpkgs.nixlore.dev>
-References: <397410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple-sdk: add hack for C++ issues on `x86_64-darwin`
+Date: Wed, 23 Apr 2025 01:17:47 +0000
+Message-ID: <397398.r2785721715@nixpkgs.nixlore.dev>
+In-Reply-To: <397398@nixpkgs.nixlore.dev>
+References: <397398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397410#issuecomment-2822485376
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397398#pullrequestreview-2785721715
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, why nobody is answering...
+Approved.
 
-I just tested it and it looks good to me.
-No build issues et cetera and it works like expected:
-With this pr `/etc/mpv/config` gets read, without it doesn't.
+I thought I approved this when I looked at your other PRs. LGTM. I agree it’s kind of horrible, but we should be able to do something better for 25.11.
+
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>

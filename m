@@ -1,15 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Tue, 22 Apr 2025 15:30:13 +0000
-Message-ID: <388735.r2784524641@nixpkgs.nixlore.dev>
-In-Reply-To: <388735@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwertone: init at 0.5.0
+Date: Wed, 23 Apr 2025 07:25:52 +0000
+Message-ID: <388974.rc2055420126@nixpkgs.nixlore.dev>
+In-Reply-To: <388974.patch.d3e7821e8f59@nixpkgs.nixlore.dev>
+References: <388974@nixpkgs.nixlore.dev> <388974.patch.d3e7821e8f59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#pullrequestreview-2784524641
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388974#discussion_r2055420126
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/qw/qwertone/package.nix b/pkgs/by-name/qw/qwertone/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  pname = "qwertone";
+> +  version = "0.5.0";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.com";
+> +    owner = "azymohliad";
+> +    repo = "qwertone";
+> +    tag = "v${version}";
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "qwertone";
+  version = "0.5.0";
+
+  src = fetchFromGitLab {
+    domain = "gitlab.com";
+    owner = "azymohliad";
+    repo = "qwertone";
+    tag = "v${finalAttrs.version}";
+```

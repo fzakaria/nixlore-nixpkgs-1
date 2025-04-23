@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python312Packages.mypy-boto3-location: 1.37.0 -> 1.38.0
-Date: Wed, 23 Apr 2025 07:25:56 +0000
-Message-ID: <401049.patch.14cdd63acb06@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python312Packages.mypy-boto3-logs: 1.37.12 -> 1.38.0
+Date: Wed, 23 Apr 2025 07:25:57 +0000
+Message-ID: <401049.patch.f0936dc68048@nixpkgs.nixlore.dev>
 In-Reply-To: <401049@nixpkgs.nixlore.dev>
 References: <401049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401049/commits/14cdd63acb0686f3c8377dbd1c6802aea4f676f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401049/commits/f0936dc680483f552eb65fdb1e61b66c2feee9b2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 773f02a96c61..791639eab81e 100644
+index 791639eab81e..4e661760c4bd 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -806,8 +806,8 @@ rec {
-       "sha256-CDM5XoPpt5frDiqH3pxG1Ve6GoucBAPH1pB6TPiRdv4=";
- 
-   mypy-boto3-location =
--    buildMypyBoto3Package "location" "1.37.0"
--      "sha256-PcBNOGGOtp+7V8UTqWIICoT0GjzYIx+XXx65neIfP9Q=";
-+    buildMypyBoto3Package "location" "1.38.0"
-+      "sha256-uypKW3Cqj98SLeWmSwCXVKhKpXWXEvwdUexqqFgXeEc=";
+@@ -810,8 +810,8 @@ rec {
+       "sha256-uypKW3Cqj98SLeWmSwCXVKhKpXWXEvwdUexqqFgXeEc=";
  
    mypy-boto3-logs =
-     buildMypyBoto3Package "logs" "1.37.12"
+-    buildMypyBoto3Package "logs" "1.37.12"
+-      "sha256-GEVHpH3q5NBtPza5PRi5dC1Vvwm2bcSOxKnnDHmp4to=";
++    buildMypyBoto3Package "logs" "1.38.0"
++      "sha256-5jb6bzG4T2w9jNW4XYf9m6t2ZjGZnEoMg8LPAAPv5ac=";
+ 
+   mypy-boto3-lookoutequipment =
+     buildMypyBoto3Package "lookoutequipment" "1.37.0"

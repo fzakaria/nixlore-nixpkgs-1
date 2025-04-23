@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.15.32 -> 3.15.37
-Date: Wed, 23 Apr 2025 22:04:47 +0000
-Message-ID: <401246.merged.1745445887@nixpkgs.nixlore.dev>
-In-Reply-To: <401246@nixpkgs.nixlore.dev>
-References: <401246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-utils: init at 3.1.1
+Date: Wed, 23 Apr 2025 22:05:03 +0000
+Message-ID: <401219.rc2056929037@nixpkgs.nixlore.dev>
+In-Reply-To: <401219.patch.b9e4c667fd4f@nixpkgs.nixlore.dev>
+References: <401219@nixpkgs.nixlore.dev> <401219.patch.b9e4c667fd4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401246
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401219#discussion_r2056929037
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8d202d857080bfb4af5011c19de0b042ca9cef1.
+> diff --git a/pkgs/by-name/gz/gz-utils/package.nix b/pkgs/by-name/gz/gz-utils/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "General purpose utility classes and functions for the Gazebo libraries";
+> +    homepage = "https://github.com/gazebosim/gz-utils";
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [ guelakais ]; # Add yourself if you're maintaining this
+
+Remove the comment 😄

@@ -1,19 +1,15 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 2.9.1 -> 2.15.1
-Date: Wed, 23 Apr 2025 14:37:40 +0000
-Message-ID: <400174.r2787589914@nixpkgs.nixlore.dev>
-In-Reply-To: <400174@nixpkgs.nixlore.dev>
-References: <400174@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_commitizen_4.5.0-_=E2=86=92_4.6.0?=
+Date: Wed, 23 Apr 2025 14:43:10 +0000
+Message-ID: <400410.closed.1745419390@nixpkgs.nixlore.dev>
+In-Reply-To: <400410@nixpkgs.nixlore.dev>
+References: <400410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400174#pullrequestreview-2787589914
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400410
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks @emaryn
-
-Reviewed-by: HaoZeke <HaoZeke@users.noreply.github.com>
+Closed.

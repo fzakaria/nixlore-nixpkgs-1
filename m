@@ -1,31 +1,27 @@
-From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] reunion: init at 1.2.1-unstable-2025-04-20
-Date: Wed, 23 Apr 2025 12:40:48 +0000
-Message-ID: <401111.patch.43118b8a514f@nixpkgs.nixlore.dev>
-In-Reply-To: <401111@nixpkgs.nixlore.dev>
-References: <401111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: fix stable / yabridge builds with binutils 2.44
+Date: Wed, 23 Apr 2025 12:42:09 +0000
+Message-ID: <401107.rc2055966556@nixpkgs.nixlore.dev>
+In-Reply-To: <401107.rc2055900734@nixpkgs.nixlore.dev>
+References: <401107@nixpkgs.nixlore.dev> <401107.rc2055900734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401111/commits/43118b8a514feea9f1369af0a864c483d69cdf05
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401107#discussion_r2055966556
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+> @@ -65,6 +65,16 @@ let
+> [...]
+> 
+> +  # Needed for wine versions < 10.2 to fix compatibility with binutils 2.44
+> +  # https://github.com/NixOS/nixpkgs/issues/399714
+> +  # https://bugs.winehq.org/show_bug.cgi?id=57819
+> +  # https://gitlab.winehq.org/wine/wine/-/merge_requests/7328
+> +  patch-binutils-2_44-fix-wine-older-than-10_2 = pkgs.fetchpatch {
+> +    name = "binutils-2.44-fix-wine-older-than-10.2";
+> +    url = "https://gitlab.winehq.org/wine/wine/-/merge_requests/7328.patch";
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c22807132215..cf463fc70097 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4676,6 +4676,8 @@ with pkgs;
-   inherit (callPackage ../development/misc/resholve { })
-     resholve;
- 
-+  reunion = with python3Packages; toPythonApplication rendez;
-+
-   reuse = with python3.pkgs; toPythonApplication reuse;
- 
-   riemann-tools = callPackage ../tools/misc/riemann-tools { };
+Since it's (only) two commits I referenced the commits directly, if that's acceptable?

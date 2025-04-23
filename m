@@ -1,47 +1,40 @@
-From: "mattfield" <mattfield@users.noreply.github.com>
+From: "Matt Field" <matt@mild.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fluxcd-operator: init at 0.19.0
-Date: Wed, 23 Apr 2025 16:42:21 +0000
-Message-ID: <401176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mattfield
+Date: Wed, 23 Apr 2025 16:42:22 +0000
+Message-ID: <401176.patch.73aff8e55cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <401176@nixpkgs.nixlore.dev>
+References: <401176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401176/commits/73aff8e55cb2e1b34fdf9999eee0c20680d720b4
 X-GitHub-Login: mattfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [FluxCD Operator](https://fluxcd.control-plane.io/operator/) package and myself as maintainer of said package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401176
-base-commit: fe36e49d3cb3ff1177987a2bfa3b02d14d150c37
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 362e77baf983..27c70c7d010f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15028,6 +15028,17 @@
+     githubId = 3139724;
+     name = "Matteo Pacini";
+   };
++  mattfield = {
++    email = "matt@mild.systems";
++    github = "mattfield";
++    githubId = 686826;
++    name = "Matt Field";
++    keys = [
++      {
++        fingerprint = "8BEE 1295 D9EC 9560 0273  7E57 45B8 21B5 CB29 C07A";
++      }
++    ];
++  };
+   matthewbauer = {
+     email = "mjbauer95@gmail.com";
+     github = "matthewbauer";

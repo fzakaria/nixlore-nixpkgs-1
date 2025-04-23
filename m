@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: update documentation patch
-Date: Wed, 23 Apr 2025 10:22:07 +0000
-Message-ID: <397603.r2786791544@nixpkgs.nixlore.dev>
-In-Reply-To: <397603@nixpkgs.nixlore.dev>
-References: <397603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fmpy: init at 0.3.23
+Date: Wed, 23 Apr 2025 11:37:41 +0000
+Message-ID: <397658.c2823996040@nixpkgs.nixlore.dev>
+In-Reply-To: <397658@nixpkgs.nixlore.dev>
+References: <397658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397603#pullrequestreview-2786791544
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#issuecomment-2823996040
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+dlopen error due to FMPy extracting FMU under `/tmp` which is mounted noexec on my system. Setting `TMPDIR=~/tmp` resolves this. I don't think this is a nixpkgs issue?

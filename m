@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dalphaball: init at 0-unstable-2023-06-15
-Date: Tue, 22 Apr 2025 19:30:06 +0000
-Message-ID: <397514.merged.1745350206@nixpkgs.nixlore.dev>
-In-Reply-To: <397514@nixpkgs.nixlore.dev>
-References: <397514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regname: init at 0.1.0
+Date: Wed, 23 Apr 2025 12:22:28 +0000
+Message-ID: <397457.c2824108573@nixpkgs.nixlore.dev>
+In-Reply-To: <397457@nixpkgs.nixlore.dev>
+References: <397457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397457#issuecomment-2824108573
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b74f5f647e8e2dde18d476e4dad2f9edb8e11ce.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397457`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- regname

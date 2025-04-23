@@ -1,33 +1,24 @@
-From: "provokateurin" <kate@provokateurin.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: Disable web updater by default
-Date: Wed, 23 Apr 2025 15:11:25 +0000
-Message-ID: <401147.patch.530c6f09c98e@nixpkgs.nixlore.dev>
-In-Reply-To: <401147@nixpkgs.nixlore.dev>
-References: <401147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: fix aliases
+Date: Wed, 23 Apr 2025 15:11:39 +0000
+Message-ID: <401126.rc2056285436@nixpkgs.nixlore.dev>
+In-Reply-To: <401126.patch.358fb704bac4@nixpkgs.nixlore.dev>
+References: <401126@nixpkgs.nixlore.dev> <401126.patch.358fb704bac4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401147/commits/530c6f09c98e6a3ebfcea5b257667eeb65cf5568
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401126#discussion_r2056285436
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disables the "Open updater" button in the admin overview and makes sure it is not possible to update the instance through the web interface.
-Nextcloud runs from the source code in the nix store and should not try to update itself manually.
-The only way to update Nextcloud is to update nixpkgs and therefore the web updater must be disabled.
----
- nixos/modules/services/web-apps/nextcloud.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4165,10 +4165,6 @@ with pkgs;
+>    nodejs-slim = nodejs-slim_22;
+>    corepack = hiPrio corepack_22;
+>  
+> -  nodejs_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
+> -  nodejs-slim_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
+> -  corepack_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed";
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 1864c34ad765..5f34d74cd71f 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1376,6 +1376,7 @@ in
-           ({
-             datadirectory = lib.mkDefault "${datadir}/data";
-             trusted_domains = [ cfg.hostName ];
-+            "upgrade.disable-web" = true;
-           })
-           (lib.mkIf cfg.configureRedis {
-             "memcache.distributed" = ''\OC\Memcache\Redis'';
+In general we want to keep aliases for removed packages for at least 1 (2?) stable releases. So instead of removing you should move those aliases to the `aliases.nix` file.

@@ -1,15 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ignite-cli: 28.8.2 -> 28.9.0
-Date: Wed, 23 Apr 2025 13:09:47 +0000
-Message-ID: <400982.c2824250018@nixpkgs.nixlore.dev>
-In-Reply-To: <400982@nixpkgs.nixlore.dev>
-References: <400982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-04-19 -> 2025-04-23
+Date: Wed, 23 Apr 2025 13:56:57 +0000
+Message-ID: <401044.c2824399535@nixpkgs.nixlore.dev>
+In-Reply-To: <401044@nixpkgs.nixlore.dev>
+References: <401044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400982#issuecomment-2824250018
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401044#issuecomment-2824399535
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401044`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb

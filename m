@@ -1,47 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rspamd: enable fasttext
-Date: Wed, 23 Apr 2025 12:24:35 +0000
-Message-ID: <401109.patch.d850c18d74ec@nixpkgs.nixlore.dev>
-In-Reply-To: <401109@nixpkgs.nixlore.dev>
-References: <401109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] NetBox: 4.2.7 -> 4.2.9 + cleanup
+Date: Wed, 23 Apr 2025 12:28:39 +0000
+Message-ID: <401110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401109/commits/d850c18d74ec40bc1bc7bb00e15a2e8397fe4490
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401110
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2496f5d8f2fd8c2f0ac0a18f1f28356c4a3147a8)
----
- pkgs/by-name/rs/rspamd/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/rs/rspamd/package.nix b/pkgs/by-name/rs/rspamd/package.nix
-index bca93857db6b..35b0839ea46f 100644
---- a/pkgs/by-name/rs/rspamd/package.nix
-+++ b/pkgs/by-name/rs/rspamd/package.nix
-@@ -13,6 +13,7 @@
-   pkg-config,
-   sqlite,
-   ragel,
-+  fasttext,
-   icu,
-   vectorscan,
-   jemalloc,
-@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
-       pcre
-       sqlite
-       ragel
-+      fasttext
-       icu
-       jemalloc
-       libsodium
-@@ -81,6 +83,7 @@ stdenv.mkDerivation rec {
-     "-DLOGDIR=/var/log/rspamd"
-     "-DLOCAL_CONFDIR=/etc/rspamd"
-     "-DENABLE_BLAS=${if withBlas then "ON" else "OFF"}"
-+    "-DENABLE_FASTTEXT=ON"
-     "-DENABLE_JEMALLOC=ON"
-     "-DSYSTEM_DOCTEST=ON"
-     "-DSYSTEM_FMT=ON"
+- Upgraded NetBox 4.2.7 -> 4.2.9
+  - NetBox 4.2.8 release notes: https://github.com/netbox-community/netbox/releases/tag/v4.2.8
+  - NetBox 4.2.9 release notes: https://github.com/netbox-community/netbox/releases/tag/v4.2.9
+- Marked NetBox 4.1.x as EOL
+- Removed NetBox 3.7.x
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401110
+base-commit: 9bdca69ed6dbf4c5678beeaae6222bfde3bafa06

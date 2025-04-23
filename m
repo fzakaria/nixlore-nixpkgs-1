@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "LazyStability" <LazyStability@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lls: 0.4.1 -> 0.4.2
-Date: Wed, 23 Apr 2025 10:02:34 +0000
-Message-ID: <401032.merged.1745402554@nixpkgs.nixlore.dev>
-In-Reply-To: <401032@nixpkgs.nixlore.dev>
-References: <401032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reddit-tui: 0.3.4 -> 0.3.5
+Date: Wed, 23 Apr 2025 10:10:39 +0000
+Message-ID: <400973.c2823788015@nixpkgs.nixlore.dev>
+In-Reply-To: <400973@nixpkgs.nixlore.dev>
+References: <400973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401032
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400973#issuecomment-2823788015
+X-GitHub-Login: LazyStability
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be48cb62a2d9e00345c6b42ab4dd861fa24320c.
+@NixOS/nixpkgs-merge-bot merge

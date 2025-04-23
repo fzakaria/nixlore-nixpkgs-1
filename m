@@ -1,39 +1,19 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "ekimber" <ekimber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fontconfig: add man pages checks
-Date: Wed, 23 Apr 2025 06:30:31 +0000
-Message-ID: <401037.patch.f80a788128b2@nixpkgs.nixlore.dev>
-In-Reply-To: <401037@nixpkgs.nixlore.dev>
-References: <401037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mev-boost: 1.8 -> 1.9
+Date: Wed, 23 Apr 2025 06:34:23 +0000
+Message-ID: <400991.r2786089229@nixpkgs.nixlore.dev>
+In-Reply-To: <400991@nixpkgs.nixlore.dev>
+References: <400991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401037/commits/f80a788128b2f8235b62f08cc1b4eed3077b308a
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400991#pullrequestreview-2786089229
+X-GitHub-Login: ekimber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fontconfig/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 8c1f058317ac..b51a835d6103 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -100,6 +100,16 @@ stdenv.mkDerivation (finalAttrs: {
-   versionCheckProgram = "${placeholder "bin"}/bin/fc-list";
-   versionCheckProgramArg = "--version";
- 
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    [ -d "$bin/share/man/man1" ]
-+    [ -d "$bin/share/man/man5" ]
-+    echo "man pages exist"
-+
-+    runHook postInstallCheck
-+  '';
-+
-   passthru = {
-     tests = {
-       pkg-config = testers.hasPkgConfigModules {
+Looks good. The binary runs on x86
+
+Reviewed-by: ekimber <ekimber@users.noreply.github.com>

@@ -1,39 +1,24 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.11.7 -> 0.11.9
-Date: Wed, 23 Apr 2025 11:58:35 +0000
-Message-ID: <401095.r2787034949@nixpkgs.nixlore.dev>
-In-Reply-To: <401095@nixpkgs.nixlore.dev>
-References: <401095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] openimageio: 2.5.16.0 -> 3.0.5.0
+Date: Wed, 23 Apr 2025 12:03:05 +0000
+Message-ID: <401089.rc2055898233@nixpkgs.nixlore.dev>
+In-Reply-To: <401089.patch.9e60f372c3a5@nixpkgs.nixlore.dev>
+References: <401089@nixpkgs.nixlore.dev> <401089.patch.9e60f372c3a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401095#pullrequestreview-2787034949
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401089#discussion_r2055898233
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openimageio/package.nix b/pkgs/by-name/op/openimageio/package.nix
+> @@ -76,8 +76,8 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      homepage = "https://openimageio.org";
+>      description = "Library and tools for reading and writing images";
+> -    license = licenses.bsd3;
+> -    maintainers = [ ];
+> +    license = licenses.asl20;
 
-## `nixpkgs-review` result
-
-Looking good on Darwin
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401095`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- television
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- television
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+The license change should be called out in whatever commit it’s in, ideally with reference to when the change happened (looks like we missed this for quite some time).

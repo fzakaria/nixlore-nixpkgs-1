@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-04-19 -> 2025-04-23
-Date: Wed, 23 Apr 2025 10:18:42 +0000
-Message-ID: <401044.reopened.1745403522@nixpkgs.nixlore.dev>
-In-Reply-To: <401044@nixpkgs.nixlore.dev>
-References: <401044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dask: 2025.7.0 -> 2025.9.0, python3Packages.distributed: 2025.7.0 -> 2025.9.0
+Date: Wed, 23 Apr 2025 10:56:43 +0000
+Message-ID: <401045.c2823899022@nixpkgs.nixlore.dev>
+In-Reply-To: <401045@nixpkgs.nixlore.dev>
+References: <401045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401044
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401045#issuecomment-2823899022
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+`dask-awkward` tests hang indefinitely.

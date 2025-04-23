@@ -1,41 +1,29 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.61.2 -> 0.61.3
-Date: Wed, 23 Apr 2025 14:31:43 +0000
-Message-ID: <401133.patch.71589f934d61@nixpkgs.nixlore.dev>
-In-Reply-To: <401133@nixpkgs.nixlore.dev>
-References: <401133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] notion: 4.0.2 -> 4.0.3; fix build failure
+Date: Wed, 23 Apr 2025 14:35:06 +0000
+Message-ID: <401134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401133/commits/71589f934d6119139fd348376ddf105262c178c1
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401134
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/junegunn/fzf/releases/tag/v0.61.3
+Fixes build errors in Notion (the tiling WM) by including missing headers
+(`stdio.h`, `string.h`, `linux/limits.h`) and defining `_POSIX_C_SOURCE`. This
+fixes issues with strdup, fdopen, and PATH_MAX when compiling under stricter C
+standards, which we enforce.
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+I've also taken the liberty of updating the package to the latest tag, and adding myself to maintainers.
+
 ---
- pkgs/by-name/fz/fzf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
-index da1181ce8be1..a2cbccaf403f 100644
---- a/pkgs/by-name/fz/fzf/package.nix
-+++ b/pkgs/by-name/fz/fzf/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "fzf";
--  version = "0.61.2";
-+  version = "0.61.3";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = "fzf";
-     rev = "v${version}";
--    hash = "sha256-k5yxsD7hTvinVYDOJb6rmI7ppkVW09dOivD8028Onxk=";
-+    hash = "sha256-J/udSravvLZAStYDhMRh8KCD9ae8WH6ELtKXiWlWJ+8=";
-   };
- 
-   vendorHash = "sha256-WcrJfvY3GZLDuRr2PZR1ooNPJ6FQ4S3RvUc2+zePw5w=";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401134
+base-commit: ab6a20ddec5aeea1cf0de574d50868f89542ac80

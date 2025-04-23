@@ -1,19 +1,38 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.relative-motions: 25.2.7-unstable-2025-04-07 -> 25.4.8-unstable-2025-04-16
-Date: Wed, 23 Apr 2025 15:58:40 +0000
-Message-ID: <401021.r2787870701@nixpkgs.nixlore.dev>
-In-Reply-To: <401021@nixpkgs.nixlore.dev>
-References: <401021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snander: init at 1.7.8
+Date: Wed, 23 Apr 2025 15:59:05 +0000
+Message-ID: <401003.rc2056388156@nixpkgs.nixlore.dev>
+In-Reply-To: <401003.patch.708f6593378e@nixpkgs.nixlore.dev>
+References: <401003@nixpkgs.nixlore.dev> <401003.patch.708f6593378e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401021#pullrequestreview-2787870701
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401003#discussion_r2056388156
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sn/snander/package.nix b/pkgs/by-name/sn/snander/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Serial Nor/nAND/Eeprom programmeR (based on CH341A)";
+> +    homepage = "https://github.com/Droid-MAX/SNANDer";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ bmwagner18 ];
+> +    mainProgram = "snander";
+> +    platforms = platforms.linux;
+> +  };
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Use `with lib;` is frowned upon nowadays.
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+```suggestion
+  meta = {
+    description = "Serial Nor/nAND/Eeprom programmeR (based on CH341A)";
+    homepage = "https://github.com/Droid-MAX/SNANDer";
+    license = lib.licenses.gpl2;
+    maintainers = with lib.maintainers; [ bmwagner18 ];
+    mainProgram = "snander";
+    platforms = lib.platforms.linux;
+  };
+```

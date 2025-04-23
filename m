@@ -1,129 +1,66 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/cosmic: move absolutely necessary packages under `corePkgs`
-Date: Wed, 23 Apr 2025 15:47:09 +0000
-Message-ID: <401159.patch.dd91d6ee3e4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/cosmic: add warning when a core package is excluded
+Date: Wed, 23 Apr 2025 15:47:10 +0000
+Message-ID: <401159.patch.38edd1aa6fed@nixpkgs.nixlore.dev>
 In-Reply-To: <401159@nixpkgs.nixlore.dev>
 References: <401159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159/commits/dd91d6ee3e4c035a86c81f6dc7da2eb0e6ef0b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159/commits/38edd1aa6fedd460c7befe72006fa5cf1397b807
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packages without which the COSMIC DE doesn't start at all, or has a
-high probability of not initializing are moved in the `corePkgs` list of
-packages. This clarifies what packages are not to be excluded when the
-user posts an issue about COSMIC crashing with either of the core
-packages excluded and inform the user.
+Also add an option to toggle the visibility of warning to not cause
+alarm fatigue.
 ---
- .../services/desktop-managers/cosmic.nix      | 88 +++++++++++--------
- 1 file changed, 50 insertions(+), 38 deletions(-)
+ .../services/desktop-managers/cosmic.nix      | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-index e161c19af664..4479b6f08ede 100644
+index 4479b6f08ede..67a6f8625c6e 100644
 --- a/nixos/modules/services/desktop-managers/cosmic.nix
 +++ b/nixos/modules/services/desktop-managers/cosmic.nix
-@@ -13,6 +13,32 @@
+@@ -13,6 +13,7 @@
  
  let
    cfg = config.services.desktopManager.cosmic;
-+  # **ONLY ADD PACKAGES WITHOUT WHICH COSMIC CRASHES, NOTHING ELSE**
-+  corePkgs =
-+    with pkgs;
-+    [
-+      cosmic-applets
-+      cosmic-applibrary
-+      cosmic-bg
-+      cosmic-comp
-+      cosmic-files
-+      config.services.displayManager.cosmic-greeter.package
-+      cosmic-idle
-+      cosmic-launcher
-+      cosmic-notifications
-+      cosmic-osd
-+      cosmic-panel
-+      cosmic-session
-+      cosmic-settings
-+      cosmic-settings-daemon
-+      cosmic-workspaces-epoch
-+    ]
-+    ++ lib.optionals cfg.xwayland.enable [
-+      # Why would you want to enable XWayland but exclude the package
-+      # providing XWayland support? Doesn't make sense. Add `xwayland` to the
-+      # `corePkgs` list.
-+      xwayland
-+    ];
- in
- {
-   meta.maintainers = lib.teams.cosmic.members;
-@@ -41,44 +67,30 @@ in
-       "/share/cosmic"
-     ];
-     environment.systemPackages = utils.removePackagesByName (
--      with pkgs;
--      [
--        adwaita-icon-theme
--        alsa-utils
--        cosmic-applets
--        cosmic-applibrary
--        cosmic-bg
--        cosmic-comp
--        cosmic-edit
--        cosmic-files
--        config.services.displayManager.cosmic-greeter.package
--        cosmic-icons
--        cosmic-idle
--        cosmic-launcher
--        cosmic-notifications
--        cosmic-osd
--        cosmic-panel
--        cosmic-player
--        cosmic-randr
--        cosmic-screenshot
--        cosmic-session
--        cosmic-settings
--        cosmic-settings-daemon
--        cosmic-term
--        cosmic-wallpapers
--        cosmic-workspaces-epoch
--        hicolor-icon-theme
--        playerctl
--        pop-icon-theme
--        pop-launcher
--        xdg-user-dirs
--      ]
--      ++ lib.optionals cfg.xwayland.enable [
--        xwayland
--      ]
--      ++ lib.optionals config.services.flatpak.enable [
--        cosmic-store
--      ]
-+      corePkgs
-+      ++ (
-+        with pkgs;
-+        [
-+          adwaita-icon-theme
-+          alsa-utils
-+          cosmic-edit
-+          cosmic-icons
-+          cosmic-player
-+          cosmic-randr
-+          cosmic-screenshot
-+          cosmic-term
-+          cosmic-wallpapers
-+          hicolor-icon-theme
-+          playerctl
-+          pop-icon-theme
-+          pop-launcher
-+          xdg-user-dirs
-+        ]
-+        ++ lib.optionals config.services.flatpak.enable [
-+          # User may have Flatpaks enabled but might not want the `cosmic-store` package.
-+          cosmic-store
-+        ]
-+      )
-     ) config.environment.cosmic.excludePackages;
++  excludedCorePkgs = lib.lists.intersectLists corePkgs config.environment.cosmic.excludePackages;
+   # **ONLY ADD PACKAGES WITHOUT WHICH COSMIC CRASHES, NOTHING ELSE**
+   corePkgs =
+     with pkgs;
+@@ -47,6 +48,10 @@ in
+     services.desktopManager.cosmic = {
+       enable = lib.mkEnableOption "Enable the COSMIC desktop environment";
  
-     # Distro-wide defaults for graphical sessions
++      showExcludedPkgsWarning = lib.mkEnableOption "Disable the warning for excluding core packages." // {
++        default = true;
++      };
++
+       xwayland.enable = lib.mkEnableOption "Xwayland support for the COSMIC compositor" // {
+         default = true;
+       };
+@@ -152,5 +157,22 @@ in
+     services.power-profiles-daemon.enable = lib.mkDefault (
+       !config.hardware.system76.power-daemon.enable
+     );
++
++    warnings = lib.optionals (cfg.showExcludedPkgsWarning && excludedCorePkgs != [ ]) [
++      ''
++        The `environment.cosmic.excludePackages` option was used to exclude some
++        packages from the environment which also includes some packages that the
++        maintainers of the COSMIC DE deem necessary for the COSMIC DE to start
++        and initialize. Excluding said packages creates a high probability that
++        the COSMIC DE will fail to initialize properly, or completely. This is an
++        unsupported use case. If this was not intentional, please assign an empty
++        list to the `environment.cosmic.excludePackages` option. If you want to
++        exclude non-essential packages, please look at the NixOS module for the
++        COSMIC DE and look for the essential packages in the `corePkgs` list.
++
++        You can stop this warning from appearing by setting the option
++        `services.desktopManager.cosmic.showExcludedPkgsWarning` to `false`.
++      ''
++    ];
+   };
+ }

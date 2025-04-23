@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 10.1.5 -> 10.3.0
-Date: Wed, 23 Apr 2025 13:05:10 +0000
-Message-ID: <401019.c2824236591@nixpkgs.nixlore.dev>
-In-Reply-To: <401019@nixpkgs.nixlore.dev>
-References: <401019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiet: 4.0.3 -> 4.1.2
+Date: Wed, 23 Apr 2025 13:09:29 +0000
+Message-ID: <400984.c2824248847@nixpkgs.nixlore.dev>
+In-Reply-To: <400984@nixpkgs.nixlore.dev>
+References: <400984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401019#issuecomment-2824236591
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400984#issuecomment-2824248847
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

@@ -1,33 +1,32 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemat: init at 0.4.0
-Date: Wed, 23 Apr 2025 15:33:39 +0000
-Message-ID: <401101.c2824709296@nixpkgs.nixlore.dev>
-In-Reply-To: <401101@nixpkgs.nixlore.dev>
-References: <401101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libblake3: 1.8.0 -> 1.8.2 (fixed nix build)
+Date: Wed, 23 Apr 2025 15:34:09 +0000
+Message-ID: <401156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401101#issuecomment-2824709296
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401156
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR updates `libblake3` to version `1.8.2`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is the second attempt and fixes #401117.
 
-Command: `nixpkgs-review pr 401101`
+The change that needed to be made was adding `tbb` to the `propagatedBuildInputs`.
+
+@spiage @floki @imincik Can you please verify this is working? I did test the previous PR locally but somehow my configuration didn't reveal the issue, although I was eventually able to reproduce and hopefully fix.
+
+Related:
+
+- #400426 
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schemat
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schemat
+GitHub: https://github.com/NixOS/nixpkgs/pull/401156
+base-commit: 9c3177de071343a4d2e9ae71828fde9010de7838

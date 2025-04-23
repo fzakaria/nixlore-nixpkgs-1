@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] substituteAll: deprecate
-Date: Wed, 23 Apr 2025 17:15:55 +0000
-Message-ID: <395275.r2788159618@nixpkgs.nixlore.dev>
-In-Reply-To: <395275@nixpkgs.nixlore.dev>
-References: <395275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-relay: 1.29.3 -> 1.29.4
+Date: Wed, 23 Apr 2025 18:39:29 +0000
+Message-ID: <395170.c2825184403@nixpkgs.nixlore.dev>
+In-Reply-To: <395170@nixpkgs.nixlore.dev>
+References: <395170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275#pullrequestreview-2788159618
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395170#issuecomment-2825184403
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I think this is still good to go.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Done in #400134.

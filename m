@@ -1,17 +1,17 @@
-From: "applejag" <applejag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecolor: 0.5.0 -> 0.5.1
-Date: Wed, 23 Apr 2025 14:20:04 +0000
-Message-ID: <401128.r2787528780@nixpkgs.nixlore.dev>
-In-Reply-To: <401128@nixpkgs.nixlore.dev>
-References: <401128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: fix aliases
+Date: Wed, 23 Apr 2025 14:23:06 +0000
+Message-ID: <401126.r2787539221@nixpkgs.nixlore.dev>
+In-Reply-To: <401126@nixpkgs.nixlore.dev>
+References: <401126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401128#pullrequestreview-2787528780
-X-GitHub-Login: applejag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401126#pullrequestreview-2787539221
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: applejag <applejag@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

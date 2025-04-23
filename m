@@ -1,24 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueviewer: add missing deps
-Date: Wed, 23 Apr 2025 06:22:50 +0000
-Message-ID: <400202.rc2055330899@nixpkgs.nixlore.dev>
-In-Reply-To: <400202.patch.a4b3b9d9e620@nixpkgs.nixlore.dev>
-References: <400202@nixpkgs.nixlore.dev> <400202.patch.a4b3b9d9e620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_28: 2.28.1 -> 2.28.2
+Date: Wed, 23 Apr 2025 06:35:29 +0000
+Message-ID: <400262.c2823215078@nixpkgs.nixlore.dev>
+In-Reply-To: <400262@nixpkgs.nixlore.dev>
+References: <400262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400202#discussion_r2055330899
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400262#issuecomment-2823215078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ue/ueviewer/package.nix b/pkgs/by-name/ue/ueviewer/package.nix
-> @@ -4,9 +4,11 @@
->    fetchFromGitHub,
->    fetchpatch,
->    unstableGitUpdater,
-> +  libGLU,
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Does this really need `libGLU` specifically, instead of just `libGL`? The latter seems to provide `GL/gl.h` and `GL/glext.h` just fine. Or does SDL2 require that?
-
-Just making sure we're not needlessly giving too many `buildInputs`.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-400262-to-release-24.11 origin/release-24.11
+cd .worktree/backport-400262-to-release-24.11
+git switch --create backport-400262-to-release-24.11
+git cherry-pick -x 756dda5cd13a59177ed8dfca8a0b4f5db12b1da1 e5b760b14f736e3f26fd351b619dd775ec963515
+```

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tone: 0.2.4 -> 0.2.5
-Date: Wed, 23 Apr 2025 06:53:49 +0000
-Message-ID: <400538.c2823254680@nixpkgs.nixlore.dev>
-In-Reply-To: <400538@nixpkgs.nixlore.dev>
-References: <400538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] rdma-core: 54.0 -> 54.2
+Date: Wed, 23 Apr 2025 07:11:26 +0000
+Message-ID: <400367.merged.1745392286@nixpkgs.nixlore.dev>
+In-Reply-To: <400367@nixpkgs.nixlore.dev>
+References: <400367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400538#issuecomment-2823254680
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400367
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #401039
+Merged into release-24.11 as dffe505dc352a3000db2e970681b5b1860dc1c55.

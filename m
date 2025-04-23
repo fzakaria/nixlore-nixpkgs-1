@@ -1,23 +1,17 @@
-From: "Relms12345" <Relms12345@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: 1.2.7 -> 1.2.10
-Date: Wed, 23 Apr 2025 00:11:24 +0000
-Message-ID: <400692.rc2055066529@nixpkgs.nixlore.dev>
-In-Reply-To: <400692.rc2053588137@nixpkgs.nixlore.dev>
-References: <400692@nixpkgs.nixlore.dev> <400692.rc2053588137@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: a fetchpatch* that can handle mbox files
+Date: Wed, 23 Apr 2025 00:13:22 +0000
+Message-ID: <400905.c2822756091@nixpkgs.nixlore.dev>
+In-Reply-To: <400905@nixpkgs.nixlore.dev>
+References: <400905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400692#discussion_r2055066529
-X-GitHub-Login: Relms12345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400905#issuecomment-2822756091
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-> @@ -73,6 +75,8 @@ stdenv.mkDerivation rec {
->        qtbase
->        sqlite
->        taglib
-> +      sparsehash
-> +      rapidjson
+I think this can be handled in general with [b4](https://b4.docs.kernel.org/en/latest/) (in `decode`). Here's an example: https://gist.github.com/al3xtjames/a9aff722b7ddf8c79d6ce4ca85c11eaa
 
-`sparsehash` is for reading tags from music streams and `rapidjson` is for Discord Rich Presence support, both features added in 1.2.8
+It should work for this case after removing the `gzip -dc` in `decodeMbox`.

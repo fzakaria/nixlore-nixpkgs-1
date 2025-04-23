@@ -1,69 +1,59 @@
-From: "Marc Jakobi" <marc.jakobi@tiko.energy>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/53] haskellPackages.cabal2nix-unstable: 2025-04-23 -> 2025-04-30
-Date: Wed, 23 Apr 2025 11:36:01 +0000
-Message-ID: <401105.patch.3d9dba7860eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/53] haskellPackages.postgresql-libpq-configure: unbreak
+Date: Wed, 23 Apr 2025 11:36:02 +0000
+Message-ID: <401105.patch.290cac96c749@nixpkgs.nixlore.dev>
 In-Reply-To: <401105@nixpkgs.nixlore.dev>
 References: <401105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105/commits/3d9dba7860ebad0c0ed06f3aa70ac9e7aa6ac771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105/commits/290cac96c749bc3af34f711c42ad1f63497a3e6b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for the pkg-config python3-embed library name.
+We split pg_config from libpq, so need to provide it manually for those
+packages that can't make use of pkgconfig.
 ---
- pkgs/development/haskell-modules/cabal2nix-unstable.nix | 6 +++---
- pkgs/development/haskell-modules/hackage-packages.nix   | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/configuration-nix.nix          | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 3 files changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-index e9bd6d1518d0..8a0cda37add8 100644
---- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-+++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-@@ -35,10 +35,10 @@
- }:
- mkDerivation {
-   pname = "cabal2nix";
--  version = "unstable-2025-04-23";
-+  version = "unstable-2025-04-30";
-   src = fetchzip {
--    url = "https://github.com/NixOS/cabal2nix/archive/43fbd58ec8ef82c4fa627c89218d215442bcc3ac.tar.gz";
--    sha256 = "1620iaxs99rjq15v01xhqjzalvdbk7d69w7bz1ih782g7jqhkqsq";
-+    url = "https://github.com/NixOS/cabal2nix/archive/fbe593fe71b916861b97117dfb91f7aae9c4fcce.tar.gz";
-+    sha256 = "0sdyyawsz5zl2ffg4h4r3xcf73gfz9v0vgahccbp01if3m2g7p0y";
-   };
-   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
-   isLibrary = true;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 1828da16f9af..5e0f423c3707 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4767,7 +4767,6 @@ broken-packages:
+   - postgresql-config # failure in job https://hydra.nixos.org/build/233197788 at 2023-09-02
+   - postgresql-cube # failure in job https://hydra.nixos.org/build/233195283 at 2023-09-02
+   - PostgreSQL # failure in job https://hydra.nixos.org/build/233258066 at 2023-09-02
+-  - postgresql-libpq-configure # failure in job https://hydra.nixos.org/build/295096222 at 2025-04-22
+   - postgresql-lo-stream # failure in job https://hydra.nixos.org/build/233194012 at 2023-09-02
+   - postgresql-ltree # failure in job https://hydra.nixos.org/build/233199998 at 2023-09-02
+   - postgresql-named # failure in job https://hydra.nixos.org/build/233241920 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index ab3a42259dc0..b412ae55f7dc 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1699,6 +1699,7 @@ builtins.intersectAttrs super {
+ 
+   postgresql-libpq-configure = overrideCabal (drv: {
+     librarySystemDepends = (drv.librarySystemDepends or [ ]) ++ [ pkgs.libpq ];
++    libraryToolDepends = (drv.libraryToolDepends or [ ]) ++ [ pkgs.libpq.pg_config ];
+   }) super.postgresql-libpq-configure;
+ 
+   postgresql-libpq-pkgconfig = addPkgconfigDepend pkgs.libpq super.postgresql-libpq-pkgconfig;
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ca46775e5e79..7ef9ef329d90 100644
+index 7ef9ef329d90..d9a9a93ab658 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -377817,7 +377817,7 @@ self: {
-       inline-c,
-       primitive,
-       process,
--      python3-embed,
-+      python3,
-       quickcheck-instances,
-       stm,
-       tasty,
-@@ -377851,7 +377851,7 @@ self: {
-         transformers
-         vector
-       ];
--      libraryPkgconfigDepends = [ python3-embed ];
-+      libraryPkgconfigDepends = [ python3 ];
-       testHaskellDepends = [
-         base
-         tasty
-@@ -377867,7 +377867,7 @@ self: {
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
+@@ -527867,8 +527867,6 @@ self: {
+       doHaddock = false;
+       description = "low-level binding to libpq: configure based provider";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
      }
--  ) { python3-embed = null; };
-+  ) { inherit (pkgs) python3; };
+   ) { };
  
-   "inline-r" = callPackage (
-     {

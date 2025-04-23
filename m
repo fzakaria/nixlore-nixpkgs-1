@@ -1,51 +1,40 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age-plugin-se: build on linux
-Date: Wed, 23 Apr 2025 23:43:59 +0000
-Message-ID: <401265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age-plugin-se: build on linux as well
+Date: Wed, 23 Apr 2025 23:44:00 +0000
+Message-ID: <401265.patch.9cb693202e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <401265@nixpkgs.nixlore.dev>
+References: <401265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401265/commits/9cb693202e8d03f823d5ce5aa5b6d8d1cf36e43c
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-follow-up on #382902. Building on linux is useful in order to be able to encrypt for age-plugin-se identities, while decrypting on the darwin machine with secure enclave.
-
-~~Also removed the swift-crypto dependency from darwin builds as it should not be needed there according to upstream.~~
-
-I tested basic operation: encrypting a secret for an age identity generated with age-plugin-se on darwin as well as decrypting that secret on (aarch64-)darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ag/age-plugin-se/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401265
-base-commit: 7cb1374679a56c3967c8a20e97666f92626de99d
+diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
+index 1be525dfd59d..49f485ee2b64 100644
+--- a/pkgs/by-name/ag/age-plugin-se/package.nix
++++ b/pkgs/by-name/ag/age-plugin-se/package.nix
+@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+     swiftpm
+   ];
+ 
++  # Can't find libdispatch without this on NixOS. (swift 5.8)
++  LD_LIBRARY_PATH = lib.optionalString stdenv.isLinux "${swiftPackages.Dispatch}/lib";
++
+   postPatch =
+     let
+       swift-crypto = fetchFromGitHub {
+@@ -58,6 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+       remko
+     ];
+     mainProgram = "age-plugin-se";
+-    platforms = lib.platforms.darwin;
++    platforms = lib.platforms.unix;
+   };
+ })

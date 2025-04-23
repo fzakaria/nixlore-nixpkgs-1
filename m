@@ -1,59 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.devito: 4.8.14 -> 4.8.15
-Date: Wed, 23 Apr 2025 16:34:10 +0000
-Message-ID: <401144.c2824887571@nixpkgs.nixlore.dev>
-In-Reply-To: <401144@nixpkgs.nixlore.dev>
-References: <401144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo-rs: add meta.mainProgram
+Date: Wed, 23 Apr 2025 16:35:00 +0000
+Message-ID: <401168.c2824890069@nixpkgs.nixlore.dev>
+In-Reply-To: <401168@nixpkgs.nixlore.dev>
+References: <401168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401144#issuecomment-2824887571
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401168#issuecomment-2824890069
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Which problem does this solve? Running the binary directly is never going to work AFAIK, since it needs to be setuid, and we cannot have setuid binaries in the nix store.
+The sudo-rs module adds a security wrapper to the path that has the setuid bit and that calls `${cfg.package.out}/bin/sudo`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401144`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
+So, I'm not necessarily against this change, since the main program is indeed `sudo`, but I'm skeptical that this is ever going to be really useful.

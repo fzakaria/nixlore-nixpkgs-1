@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6Packages.qscintilla: unmark as broken on darwin
-Date: Wed, 23 Apr 2025 02:31:42 +0000
-Message-ID: <400956.c2822905828@nixpkgs.nixlore.dev>
+Date: Wed, 23 Apr 2025 02:31:45 +0000
+Message-ID: <400956.c2822905896@nixpkgs.nixlore.dev>
 In-Reply-To: <400956@nixpkgs.nixlore.dev>
 References: <400956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400956#issuecomment-2822905828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400956#issuecomment-2822905896
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

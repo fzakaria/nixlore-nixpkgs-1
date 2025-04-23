@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.openafs: Patch for Linux kernel 6.14
-Date: Wed, 23 Apr 2025 22:08:16 +0000
-Message-ID: <393507.c2825600102@nixpkgs.nixlore.dev>
-In-Reply-To: <393507@nixpkgs.nixlore.dev>
-References: <393507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.rich-click: 1.8.6 -> 1.8.8
+Date: Wed, 23 Apr 2025 23:15:49 +0000
+Message-ID: <393237.merged.1745450149@nixpkgs.nixlore.dev>
+In-Reply-To: <393237@nixpkgs.nixlore.dev>
+References: <393237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393507#issuecomment-2825600102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393237
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5409
+Merged into master as babaf3de67ab1c4485e4305be0c49d56f6f89421.

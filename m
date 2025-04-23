@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.globus-sdk: 3.54.0 -> 3.55.0
-Date: Wed, 23 Apr 2025 20:54:12 +0000
-Message-ID: <401031.merged.1745441652@nixpkgs.nixlore.dev>
-In-Reply-To: <401031@nixpkgs.nixlore.dev>
-References: <401031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python313Packages.rich: 13.9.4 -> 14.0.0"
+Date: Wed, 23 Apr 2025 21:43:27 +0000
+Message-ID: <400983.c2825564396@nixpkgs.nixlore.dev>
+In-Reply-To: <400983@nixpkgs.nixlore.dev>
+References: <400983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401031
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400983#issuecomment-2825564396
+X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe36e49d3cb3ff1177987a2bfa3b02d14d150c37.
+> Or just use `pythonRelaxDeps` on `woob`? Or does it require additional code changes?
+
+I was not aware this was a feature, thanks for pointing it out! Yes, adding `rich` to the `pythonRelaxDeps` list does fix the `woob` build.

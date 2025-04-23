@@ -1,17 +1,26 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc: 1.30.2 -> 2.0.0
-Date: Wed, 23 Apr 2025 05:44:39 +0000
-Message-ID: <395262.c2823129050@nixpkgs.nixlore.dev>
-In-Reply-To: <395262@nixpkgs.nixlore.dev>
-References: <395262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gammastep: 2.0.9 -> 2.0.11
+Date: Wed, 23 Apr 2025 05:50:12 +0000
+Message-ID: <395106.c2823136547@nixpkgs.nixlore.dev>
+In-Reply-To: <395106@nixpkgs.nixlore.dev>
+References: <395106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395262#issuecomment-2823129050
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395106#issuecomment-2823136547
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello, I have not approved or merged the package...
+## `nixpkgs-review` result
 
-Sorry, I was mislead by `wegank added approvals: 1` :see_no_evil:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395106`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gammastep

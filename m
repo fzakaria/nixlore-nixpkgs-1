@@ -1,91 +1,49 @@
-From: "Matt Field" <matt@mild.systems>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fluxcd-operator: init at 0.19.0
-Date: Wed, 23 Apr 2025 16:42:23 +0000
-Message-ID: <401176.patch.869aae7927e4@nixpkgs.nixlore.dev>
-In-Reply-To: <401176@nixpkgs.nixlore.dev>
-References: <401176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotosocial: 0.18.3 -> 0.19.0
+Date: Wed, 23 Apr 2025 16:43:36 +0000
+Message-ID: <401177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401176/commits/869aae7927e42045befaa1bd91fb001c80781835
-X-GitHub-Login: mattfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401177
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxcd-operator/package.nix | 66 +++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/fl/fluxcd-operator/package.nix
+Release notes: https://github.com/superseriousbusiness/gotosocial/releases/tag/v0.19.0
+Full changelog: https://github.com/superseriousbusiness/gotosocial/compare/v0.18.3...v0.19.0
 
-diff --git a/pkgs/by-name/fl/fluxcd-operator/package.nix b/pkgs/by-name/fl/fluxcd-operator/package.nix
-new file mode 100644
-index 000000000000..dac5909a448f
---- /dev/null
-+++ b/pkgs/by-name/fl/fluxcd-operator/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  buildGo124Module,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
-+  stdenv,
-+}:
-+buildGo124Module (finalAttrs: {
-+  pname = "fluxcd-operator";
-+  version = "0.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "controlplaneio-fluxcd";
-+    repo = "fluxcd-operator";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2AkO8nie2ep3ASy0hkM9JEryv0ekyRNPkCoZ3WgBQwU=";
-+  };
-+
-+  vendorHash = "sha256-sQhp89AzICeu3oRVh3ys93PyeU5A24T36QwQsHxMSaY=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.VERSION=${finalAttrs.version}"
-+  ];
-+
-+  subPackages = [ "cmd/cli" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/flux-operator";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  env.CGO_ENABLED = 0;
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    mv $out/bin/cli $out/bin/flux-operator
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd flux-operator \
-+        --$shell <($out/bin/flux-operator completion $shell)
-+    done
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Kubernetes controller for managing the lifecycle of Flux CD";
-+    homepage = "https://fluxcd.control-plane.io/operator/";
-+    downloadPage = "https://github.com/controlplaneio-fluxcd/flux-operator";
-+    longDescription = ''
-+      The Flux Operator is a Kubernetes CRD controller that manages the lifecycle of CNCF Flux CD
-+      and the ControlPlane enterprise distribution. The operator extends Flux with self-service
-+      capabilities and preview environments for GitLab and GitHub pull requests testing.
-+    '';
-+    changelog = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      mattfield
-+    ];
-+    mainProgram = "flux-operator";
-+  };
-+})
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401177
+base-commit: cee01c387830f028621b5730173ec7f2c5bad89e

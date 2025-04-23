@@ -1,49 +1,93 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages_8_20.coqfmt: init at master
-Date: Wed, 23 Apr 2025 14:46:43 +0000
-Message-ID: <401139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages_8_20.coqfmt: init at master
+Date: Wed, 23 Apr 2025 14:46:44 +0000
+Message-ID: <401139.patch.d123f5997d4a@nixpkgs.nixlore.dev>
+In-Reply-To: <401139@nixpkgs.nixlore.dev>
+References: <401139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401139/commits/d123f5997d4a71e4d8804152cd3c3905d800e693
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added coqfmt. Tested on a couple of files from logical foundations.
-
-I'm not sure if the wrapProgram call is needed. I saw coq-lsp does it and copied somewhat blindly. Removing it didn't make a difference, but I'm not sure if that's because the project I'm running on is too simple (e.g. no ocaml deps), or if it actually is unnecessary.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../coq-modules/coqfmt/default.nix            | 55 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/coqfmt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401139
-base-commit: 55fe2920b6acf964836d82f73e56bc7a835b2c25
+diff --git a/pkgs/development/coq-modules/coqfmt/default.nix b/pkgs/development/coq-modules/coqfmt/default.nix
+new file mode 100644
+index 000000000000..d159a12f0fe6
+--- /dev/null
++++ b/pkgs/development/coq-modules/coqfmt/default.nix
+@@ -0,0 +1,55 @@
++{
++  coq,
++  coq-lsp,
++  ocamlPackages,
++  lib,
++  mkCoqDerivation,
++  version ? null,
++  makeWrapper,
++}:
++
++mkCoqDerivation rec {
++  pname = "coqfmt";
++  owner = "toku-sa-n";
++
++  inherit version;
++  displayVersion.coqfmt = v: "master-${v}";
++
++  release."master" = {
++    rev = "c26ce64d6ad1a1c3cafee38ab4889ad3b68a5c33";
++    sha256 = "sha256-4Q0z/KUHrJZKeKJDqa9mkxfy9LrGh2xPt561muUFYAY=";
++  };
++  namePrefix = [ ];
++
++  useDune = true;
++
++  defaultVersion =
++    with lib.versions;
++    lib.switch coq.version [
++      {
++        case = isEq "8.20";
++        out = "master";
++      }
++    ] null;
++
++  installPhase = ''
++    runHook preInstall
++    dune install -p ${pname} --prefix=$out --libdir $OCAMLFIND_DESTDIR
++    wrapProgram $out/bin/coqfmt --prefix OCAMLPATH : $OCAMLPATH
++    runHook postInstall
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = with ocamlPackages; [
++    dune-build-info
++    coq-lsp
++  ];
++
++  meta = {
++    description = "A command line tool to format your Coq source code.";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ DieracDelta ];
++  };
++
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 7d432736eb88..584f1a172963 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -94,6 +94,7 @@ let
+       coqtail-math = callPackage ../development/coq-modules/coqtail-math { };
+       coquelicot = callPackage ../development/coq-modules/coquelicot { };
+       coqutil = callPackage ../development/coq-modules/coqutil { };
++      coqfmt = callPackage ../development/coq-modules/coqfmt { };
+       corn = callPackage ../development/coq-modules/corn { };
+       deriving = callPackage ../development/coq-modules/deriving { };
+       dpdgraph = callPackage ../development/coq-modules/dpdgraph { };

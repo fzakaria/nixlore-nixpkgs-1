@@ -1,19 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.9.5 -> 4.9.6
-Date: Wed, 23 Apr 2025 20:41:44 +0000
-Message-ID: <400949.c2825458544@nixpkgs.nixlore.dev>
-In-Reply-To: <400949@nixpkgs.nixlore.dev>
-References: <400949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2: add meta.changelog, modernize
+Date: Wed, 23 Apr 2025 20:42:06 +0000
+Message-ID: <400623.rc2056844885@nixpkgs.nixlore.dev>
+In-Reply-To: <400623.rc2056704380@nixpkgs.nixlore.dev>
+References: <400623@nixpkgs.nixlore.dev> <400623.rc2056704380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400949#issuecomment-2825458544
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400623#discussion_r2056844885
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Does proton-vpn-local-agent have an executable? If so please add `mainProgram`.
-> 
-> To my knowledge, it doesn't. The main repository just compiles the library in rust and documents how to add it to your python site-packages.
+> diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
+> @@ -48,11 +48,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -  meta = with lib; {
+> +  meta = {
+>      homepage = "https://github.com/ngtcp2/ngtcp2";
+> -    description = "ngtcp2 project is an effort to implement QUIC protocol which is now being discussed in IETF QUICWG for its standardization";
+> -    license = licenses.mit;
+> -    platforms = platforms.unix;
+> -    maintainers = with maintainers; [ izorkin ];
+> +    changelog = "https://github.com/ngtcp2/ngtcp2/releases/tag/${finalAttrs.src.tag}";
 
-Then why was it ever a top-level attribute?
+Oh, I'll change it then.

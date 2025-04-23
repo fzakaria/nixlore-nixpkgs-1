@@ -1,15 +1,17 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 138.0b5 -> 138.0b9
-Date: Wed, 23 Apr 2025 16:35:56 +0000
-Message-ID: <400254.merged.1745426156@nixpkgs.nixlore.dev>
-In-Reply-To: <400254@nixpkgs.nixlore.dev>
-References: <400254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tenant-schemas-celery: 3.0.0 -> 4.0.0
+Date: Wed, 23 Apr 2025 16:41:49 +0000
+Message-ID: <400494.r2788060024@nixpkgs.nixlore.dev>
+In-Reply-To: <400494@nixpkgs.nixlore.dev>
+References: <400494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400494#pullrequestreview-2788060024
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 508388165a1b02e2d5f1d6715b928cd7369eb55c.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

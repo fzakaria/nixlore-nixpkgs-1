@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/hyprland:_bump_of_nixpkgs_causes_`error:_=E2=80=98mkI?= =?utf-8?q?f=E2=80=99_called_with_a_non-Boolean_condition`?=
-Date: Wed, 23 Apr 2025 16:50:52 +0000
-Message-ID: <400287.c2824932672@nixpkgs.nixlore.dev>
-In-Reply-To: <400287@nixpkgs.nixlore.dev>
-References: <400287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanobind: 2.6.1 -> 2.7.0
+Date: Wed, 23 Apr 2025 16:53:38 +0000
+Message-ID: <400523.c2824939328@nixpkgs.nixlore.dev>
+In-Reply-To: <400523@nixpkgs.nixlore.dev>
+References: <400523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400287#issuecomment-2824932672
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400523#issuecomment-2824939328
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/build-after-flake-update-hyprland-possible/63384/2
+Seems like it fails on ofborg too: https://github.com/NixOS/nixpkgs/pull/400523/checks?check_run_id=41028873321

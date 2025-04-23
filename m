@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild: Fix quoting in build-image output, improve docs
-Date: Wed, 23 Apr 2025 14:40:49 +0000
-Message-ID: <398529.c2824546956@nixpkgs.nixlore.dev>
-In-Reply-To: <398529@nixpkgs.nixlore.dev>
-References: <398529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimevr: 0.13.2 -> 0.14.1
+Date: Wed, 23 Apr 2025 14:48:23 +0000
+Message-ID: <398432.r2787626195@nixpkgs.nixlore.dev>
+In-Reply-To: <398432@nixpkgs.nixlore.dev>
+References: <398432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398529#issuecomment-2824546956
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398432#pullrequestreview-2787626195
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope to have addressed all outstanding feedback, so I think this might be good to merge?
+Approved.
+
+Reviewed-by: aprilthepink <aprilthepink@users.noreply.github.com>

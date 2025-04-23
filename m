@@ -1,47 +1,31 @@
-From: "enkerewpo" <enkerewpo@users.noreply.github.com>
+From: "wheatfox" <wheatfox17@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rt-tests: add cross compilation support
-Date: Wed, 23 Apr 2025 04:22:33 +0000
-Message-ID: <401020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rt-tests: add cross compilation support
+Date: Wed, 23 Apr 2025 04:22:34 +0000
+Message-ID: <401020.patch.4387e23ef357@nixpkgs.nixlore.dev>
+In-Reply-To: <401020@nixpkgs.nixlore.dev>
+References: <401020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401020/commits/4387e23ef357ffa0c2221db9b64fb32428e21445
 X-GitHub-Login: enkerewpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## rt-tests: add cross compilation support
-
-issue: #401023
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rt/rt-tests/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401020
-base-commit: 46b1bc1d5ea0a35b6b91f9a974e22585025cf67c
+diff --git a/pkgs/by-name/rt/rt-tests/package.nix b/pkgs/by-name/rt/rt-tests/package.nix
+index 692763c6d74a..c8f430119cc6 100644
+--- a/pkgs/by-name/rt/rt-tests/package.nix
++++ b/pkgs/by-name/rt/rt-tests/package.nix
+@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
+     "prefix=$(out)"
+     "DESTDIR="
+     "PYLIB=$(out)/${python3.sitePackages}"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "AR=${stdenv.cc.bintools.targetPrefix}ar"
+   ];
+ 
+   postInstall = ''

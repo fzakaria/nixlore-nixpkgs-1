@@ -1,33 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Clarify commit separation convention
-Date: Wed, 23 Apr 2025 20:56:57 +0000
-Message-ID: <400934.rc2056862128@nixpkgs.nixlore.dev>
-In-Reply-To: <400934.patch.90a5b883645b@nixpkgs.nixlore.dev>
-References: <400934@nixpkgs.nixlore.dev> <400934.patch.90a5b883645b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowall: 0.2.0 > 0.2.1
+Date: Wed, 23 Apr 2025 20:58:33 +0000
+Message-ID: <400919.rc2056863932@nixpkgs.nixlore.dev>
+In-Reply-To: <400919.rc2056860725@nixpkgs.nixlore.dev>
+References: <400919@nixpkgs.nixlore.dev> <400919.rc2056860725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400934#discussion_r2056862128
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400919#discussion_r2056863932
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -491,19 +491,27 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
+> diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
+> @@ -4,29 +4,35 @@
 > [...]
-> 
-> -- For consistency, there should not be a period at the end of the commit message's summary line (the first line of the commit message).
-> +  For example:
-> +  - If you have commits `pkg-name: oh, forgot to insert whitespace`: squash commits in this case. Use `git rebase -i`.
-> +    See [Squashing Commits](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History#_squashing) for additional information.
+> -  vendorHash = "sha256-H2Io1K2LEFmEPJYVcEaVAK2ieBrkV6u+uX82XOvNXj4=";
+> +  vendorHash = "sha256-V/VkbJZIzy4KlEPtlTTqdUIPG6lKD+XidNM0NWpATbk=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    export HOME=$TMPDIR
+> +    mkdir -p $HOME/.config
 > +
-> +> [!Note]
-> +> Reviewers should _not_ ask commit authors to make changes to the commit history unless it _clearly_ violates a written guideline.
 
-```suggestion
-> Reviewers should **not** ask commit authors to make changes to the commit history unless it _clearly_ violates a written guideline.
-```
-
-I also want to empower contributors to both :-1: such reviews and mark them resolved, but I assume such a guideline will never get merged
-
-EDIT: not a blocker
+thanks for the review btw, I'm down to look into it would you think it might be wise to split the commits? as I mentioned earlier its more of a tradeoff in my opinion but I could split them if you think it is better

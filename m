@@ -1,34 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
-Date: Wed, 23 Apr 2025 10:54:43 +0000
-Message-ID: <400606.rc2055792862@nixpkgs.nixlore.dev>
-In-Reply-To: <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
-References: <400606@nixpkgs.nixlore.dev> <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
+Subject: Re: monit: Hash mismatch
+Date: Wed, 23 Apr 2025 10:59:26 +0000
+Message-ID: <400936.c2823905251@nixpkgs.nixlore.dev>
+In-Reply-To: <400936@nixpkgs.nixlore.dev>
+References: <400936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2055792862
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400936#issuecomment-2823905251
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
-> @@ -0,0 +1,39 @@
-> +{
-> +  lib,
-> +  cmake,
-> +  doxygen,
-> +  fetchFromGitHub,
-> +  graphviz,
-> +  pkg-config,
-> +  stdenv,
+Thanks. Just for reference:
 
-```suggestion
-  lib,
-  stdenv,
-  fetchFromGitHub,
-  cmake,
-  doxygen,
-  graphviz,
-  pkg-config,
 ```
+(C) + nix hash to-sri --type sha256 $(nix-prefetch-url https://fossies.org/linux/privat/monit-5.35.0.tar.gz)
+sha256-l2DDqihhH8FDhmZUCs4A1XKk8pdCo6VG1lYodEr19HQ=
+``` 
+(But somehow I do not manage to download the tar.gz in the terminal, I guess `fossies` blocks `wget` with a 404?
+
+I am preparing a PR to fix the issue.

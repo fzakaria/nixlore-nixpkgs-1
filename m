@@ -1,15 +1,27 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv: cannot run 32 bit binary, misses /lib/ld-linux.so.2
-Date: Wed, 23 Apr 2025 09:43:13 +0000
-Message-ID: <400908.closed.1745401393@nixpkgs.nixlore.dev>
-In-Reply-To: <400908@nixpkgs.nixlore.dev>
-References: <400908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
+Date: Wed, 23 Apr 2025 09:48:22 +0000
+Message-ID: <400606.rc2055682702@nixpkgs.nixlore.dev>
+In-Reply-To: <400606.rc2055658079@nixpkgs.nixlore.dev>
+References: <400606@nixpkgs.nixlore.dev> <400606.rc2055658079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400908
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2055682702
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "gz-cmake";
+> +  version = version;
+> +  src = fetchFromGitHub {
+> +    owner = "gazebosim";
+> +    repo = "gz-cmake";
+> +    tag = "gz-cmake${tag_version}";
+
+again?

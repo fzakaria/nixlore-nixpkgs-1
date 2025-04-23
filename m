@@ -1,30 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: unbreak
-Date: Wed, 23 Apr 2025 21:51:38 +0000
-Message-ID: <400900.r2788755439@nixpkgs.nixlore.dev>
-In-Reply-To: <400900@nixpkgs.nixlore.dev>
-References: <400900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.moltenvk: fix the eval on `linux`
+Date: Wed, 23 Apr 2025 21:53:07 +0000
+Message-ID: <400739.c2825578409@nixpkgs.nixlore.dev>
+In-Reply-To: <400739@nixpkgs.nixlore.dev>
+References: <400739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400900#pullrequestreview-2788755439
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400739#issuecomment-2825578409
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400900`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rpcs3
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+I saw no new `darwin.*` eval failures after https://github.com/NixOS/nixpkgs/pull/400427. But today I only evaluate for `system = "x86_64-linux"`. I never seriously tried anything else (partly because `pkgsCross.*` is a good canary in the mine of so many pre-existing failures) mostly due to time constraints.

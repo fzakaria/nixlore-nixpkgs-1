@@ -1,58 +1,39 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] waypipe: use finalAttrs pattern
-Date: Wed, 23 Apr 2025 13:07:31 +0000
-Message-ID: <401115.patch.2b9ac4b05e3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] waypipe: provide update script
+Date: Wed, 23 Apr 2025 13:07:32 +0000
+Message-ID: <401115.patch.4fe61874741c@nixpkgs.nixlore.dev>
 In-Reply-To: <401115@nixpkgs.nixlore.dev>
 References: <401115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401115/commits/2b9ac4b05e3e8f42a0b579ea6d9069b941a4a5ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401115/commits/4fe61874741cf97d8304166a8644eaebe0e94e4c
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waypipe/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/wa/waypipe/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/wa/waypipe/package.nix b/pkgs/by-name/wa/waypipe/package.nix
-index 64288195166d..3fe1067aa369 100644
+index 3fe1067aa369..d163798486f6 100644
 --- a/pkgs/by-name/wa/waypipe/package.nix
 +++ b/pkgs/by-name/wa/waypipe/package.nix
-@@ -20,7 +20,7 @@
+@@ -19,6 +19,7 @@
+   autoPatchelfHook,
    wayland-scanner,
    rust-bindgen,
++  nix-update-script,
  }:
--llvmPackages.stdenv.mkDerivation rec {
-+llvmPackages.stdenv.mkDerivation (finalAttrs: {
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
    pname = "waypipe";
-   version = "0.10.4";
+@@ -69,6 +70,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     vulkan-loader
+   ];
  
-@@ -28,11 +28,11 @@ llvmPackages.stdenv.mkDerivation rec {
-     domain = "gitlab.freedesktop.org";
-     owner = "mstoeckl";
-     repo = "waypipe";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-O47b1CHCEwUSigjk0Ml3uLhRRxcPC6Phj2cnIlX1Hkg=";
-   };
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-c561GpU2XENILSzk0Zka0qrtXZm7xaq/hiJA4Iv++QI=";
-   };
- 
-@@ -77,10 +77,10 @@ llvmPackages.stdenv.mkDerivation rec {
-       makes application forwarding similar to ssh -X feasible.
-     '';
-     homepage = "https://mstoeckl.com/notes/gsoc/blog.html";
--    changelog = "https://gitlab.freedesktop.org/mstoeckl/waypipe/-/releases#v${version}";
-+    changelog = "https://gitlab.freedesktop.org/mstoeckl/waypipe/-/releases#v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ mic92 ];
-     mainProgram = "waypipe";
-   };
--}
-+})
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Network proxy for Wayland clients (applications)";
+     longDescription = ''

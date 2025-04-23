@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: question mark in check flag causes flag to be ignored
-Date: Wed, 23 Apr 2025 07:14:58 +0000
-Message-ID: <400979.c2823291987@nixpkgs.nixlore.dev>
-In-Reply-To: <400979@nixpkgs.nixlore.dev>
-References: <400979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.notus-scanner: 22.6.5 -> 22.7.1
+Date: Wed, 23 Apr 2025 07:15:25 +0000
+Message-ID: <400977.r2786191133@nixpkgs.nixlore.dev>
+In-Reply-To: <400977@nixpkgs.nixlore.dev>
+References: <400977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400979#issuecomment-2823291987
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400977#pullrequestreview-2786191133
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this is interpreting shell globs where it shouldn't.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

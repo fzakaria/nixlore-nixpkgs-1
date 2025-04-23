@@ -1,15 +1,29 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_18: drop due to upstream EOL
-Date: Wed, 23 Apr 2025 12:06:59 +0000
-Message-ID: <399426.merged.1745410019@nixpkgs.nixlore.dev>
-In-Reply-To: <399426@nixpkgs.nixlore.dev>
-References: <399426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ament-package: init at 0.17.2
+Date: Wed, 23 Apr 2025 12:37:01 +0000
+Message-ID: <399311.rc2055954714@nixpkgs.nixlore.dev>
+In-Reply-To: <399311.patch.87349255f5f9@nixpkgs.nixlore.dev>
+References: <399311@nixpkgs.nixlore.dev> <399311.patch.87349255f5f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399426
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399311#discussion_r2055954714
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 504a71651a2417e7d0ec1b4121e781f39b73f323.
+> diff --git a/pkgs/development/python-modules/ament-package/default.nix b/pkgs/development/python-modules/ament-package/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pname = "ament-package";
+> +  version = "0.17.2";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ament";
+> +    repo = "ament_package";
+> +    rev = "${version}";
+
+```suggestion
+    tag = version;
+```

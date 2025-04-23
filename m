@@ -1,27 +1,38 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
-Date: Wed, 23 Apr 2025 21:26:31 +0000
-Message-ID: <400649.rc2056894155@nixpkgs.nixlore.dev>
-In-Reply-To: <400649.rc2056756292@nixpkgs.nixlore.dev>
-References: <400649@nixpkgs.nixlore.dev> <400649.rc2056756292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pymodbus: 3.9.1 -> 3.9.2
+Date: Wed, 23 Apr 2025 21:31:46 +0000
+Message-ID: <400804.c2825545954@nixpkgs.nixlore.dev>
+In-Reply-To: <400804@nixpkgs.nixlore.dev>
+References: <400804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649#discussion_r2056894155
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400804#issuecomment-2825545954
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
-> @@ -147,16 +150,51 @@ makeCWrapper() {
-> [...]
-> +                    reenableGlob=1
-> +                fi
-> +                set -o noglob
-> +                # shellcheck disable=SC2086
-> +                flagsBefore+=($flags)
-> +                if (( reenableGlob )); then
-> +                    set +o noglob
-> +                fi
+## `nixpkgs-review` result
 
-true that would have the same whitespace splitting behavior. I didnt think to do that because I was attempting to retain existing logic so I just moved it as is. I will do that :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400804`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- expliot
+- expliot.dist
+- home-assistant-component-tests.iskra
+- home-assistant-component-tests.modbus
+- home-assistant-custom-components.solax_modbus
+- python312Packages.pyiskra
+- python312Packages.pyiskra.dist
+- python312Packages.pymodbus
+- python312Packages.pymodbus.dist
+- python313Packages.pyiskra
+- python313Packages.pyiskra.dist
+- python313Packages.pymodbus
+- python313Packages.pymodbus.dist

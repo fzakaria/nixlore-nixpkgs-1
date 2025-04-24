@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.falconpy: 1.4.8 -> 1.4.9
-Date: Thu, 24 Apr 2025 11:30:43 +0000
-Message-ID: <401410.patch.ac64c6cf7bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <401410@nixpkgs.nixlore.dev>
-References: <401410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unshieldv3: init at 0.2.2
+Date: Thu, 24 Apr 2025 11:31:44 +0000
+Message-ID: <401312.rc2058170331@nixpkgs.nixlore.dev>
+In-Reply-To: <401312.patch.3d94ec323e89@nixpkgs.nixlore.dev>
+References: <401312@nixpkgs.nixlore.dev> <401312.patch.3d94ec323e89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401410/commits/ac64c6cf7bb37f089f7eab3ac7080ac77db5402b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312#discussion_r2058170331
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/falconpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/un/unshieldv3/package.nix b/pkgs/by-name/un/unshieldv3/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +    for i in $src/test-data/*.Z; do
+> +      mkdir -p test
+> +      $out/bin/unshieldv3 extract $i test
+> +    done
+> +
+> +    runHook postInstallCheck
+> +  '';
 
-diff --git a/pkgs/development/python-modules/falconpy/default.nix b/pkgs/development/python-modules/falconpy/default.nix
-index d949207728e2..c8db462d1b42 100644
---- a/pkgs/development/python-modules/falconpy/default.nix
-+++ b/pkgs/development/python-modules/falconpy/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "falconpy";
--  version = "1.4.8";
-+  version = "1.4.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CrowdStrike";
-     repo = "falconpy";
-     tag = "v${version}";
--    hash = "sha256-tl/+mYilGFGxq9gJcu9tmm6wenF14gIP0gB+HAXQh0o=";
-+    hash = "sha256-P+/AT42aHkWX+4upSh1pul0kf8rFbdHsQLezypa3XyA=";
-   };
- 
-   build-system = [ hatchling ];
+Maybe that is being pedantic, but do you think that this could be done in `checkPhase` or `postCheck`?

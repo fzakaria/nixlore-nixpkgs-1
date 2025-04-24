@@ -1,28 +1,35 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-container-registry: Update maintainers
-Date: Thu, 24 Apr 2025 10:38:47 +0000
-Message-ID: <401350.rc2058078214@nixpkgs.nixlore.dev>
-In-Reply-To: <401350.patch.08a0cc126a24@nixpkgs.nixlore.dev>
-References: <401350@nixpkgs.nixlore.dev> <401350.patch.08a0cc126a24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.61.0 -> 0.61.1
+Date: Thu, 24 Apr 2025 10:39:28 +0000
+Message-ID: <401392.c2827154063@nixpkgs.nixlore.dev>
+In-Reply-To: <401392@nixpkgs.nixlore.dev>
+References: <401392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401350#discussion_r2058078214
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401392#issuecomment-2827154063
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-> @@ -35,13 +35,7 @@ buildGoModule rec {
-> [...]
-> -    maintainers =
-> -      with maintainers;
-> -      [
-> -        leona
-> -        yayayayaka
-> -      ]
-> -      ++ teams.cyberus.members;
-> +    teams = with teams; [ gitlab cyberius ];
+1 package built:
+trivy
 
-Eval error for some reason? Even though 
- we are following https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#teams-var-meta-teams ?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401392`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- trivy
+
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trivy

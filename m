@@ -1,34 +1,36 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] haskellPackages.Cabal-hooks: build with matching version of Cabal
-Date: Thu, 24 Apr 2025 19:01:13 +0000
-Message-ID: <401526.patch.b18e72812ff9@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] haskellPackages.copilot-libraries: provide test dependency z3
+Date: Thu, 24 Apr 2025 19:01:14 +0000
+Message-ID: <401526.patch.4a8d34c01357@nixpkgs.nixlore.dev>
 In-Reply-To: <401526@nixpkgs.nixlore.dev>
 References: <401526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/b18e72812ff9d53a0efee9230e80123c5e3baf76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/4a8d34c01357f41b517a349a8dce052efca74610
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/haskell-modules/configuration-nix.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8b9f587f8c43..6d19e2477aba 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -53,6 +53,11 @@ self: super:
-         )
-       );
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 789d5d0b6a13..83f74bc640db 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -778,6 +778,13 @@ builtins.intersectAttrs super {
+   # through $PATH but they aren't in $PATH
+   dhall-lsp-server = dontCheck super.dhall-lsp-server;
  
-+  # Needs matching version of Cabal
-+  Cabal-hooks = super.Cabal-hooks.override {
-+    Cabal = self.Cabal_3_14_1_1;
-+  };
++  # Test suite requires z3 to be in PATH
++  copilot-libraries = overrideCabal (drv: {
++    testToolDepends = drv.testToolDepends or [ ] ++ [
++      pkgs.z3
++    ];
++  }) super.copilot-libraries;
 +
-   # cabal-install needs most recent versions of Cabal and Cabal-syntax,
-   # so we need to put some extra work for non-latest GHCs
-   inherit
+   # Expects z3 to be on path so we replace it with a hard
+   #
+   # The tests expect additional solvers on the path, replace the

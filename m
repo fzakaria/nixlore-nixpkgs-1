@@ -1,51 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 135.0.7049.84 -> 135.0.7049.114
-Date: Thu, 24 Apr 2025 21:37:21 +0000
-Message-ID: <401566.patch.3656879e3cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <401566@nixpkgs.nixlore.dev>
-References: <401566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvr-scan: init at 1.8.2
+Date: Thu, 24 Apr 2025 21:44:04 +0000
+Message-ID: <401564.c2828927495@nixpkgs.nixlore.dev>
+In-Reply-To: <401564@nixpkgs.nixlore.dev>
+References: <401564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401566/commits/3656879e3cd994040091e1b048a7a1d4fadd14d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401564#issuecomment-2828927495
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 0df3d9391e3e..4fcb674e635d 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -171,11 +171,11 @@ let
- 
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "135.0.7049.84";
-+    version = "135.0.7049.114";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-ZygM2YuML23KPJQ8Kl5f2YqI+0vbXnC3fYk8l8R/nXk=";
-+      hash = "sha256-1YdXtlEY6icyPMngvfthLdhSaMGbpI0lifFkZSZc2a4=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -274,11 +274,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "135.0.7049.85";
-+    version = "135.0.7049.115";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/adtorua7m5iaphuubpwxkpgb7qwa_135.0.7049.85/GoogleChrome-135.0.7049.85.dmg";
--      hash = "sha256-NvCVflxCbMyx4wnbg+3IlO01xZuvzKAVPgg/S629Xls=";
-+      url = "http://dl.google.com/release2/chrome/ba5pqpswpjr5iyzekrawihvjey_135.0.7049.115/GoogleChrome-135.0.7049.115.dmg";
-+      hash = "sha256-0J1qJ8i141RsmDGGcMM4UvVlT9tBtyn3cOFTz1XIxSk=";
-     };
- 
-     dontPatch = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401564`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- dvr-scan
+- dvr-scan.dist
+- python312Packages.scenedetect
+- python312Packages.scenedetect.dist
+- python313Packages.scenedetect
+- python313Packages.scenedetect.dist

@@ -1,36 +1,59 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] haskellPackages.crucible-symio: provide missing test dep yices
-Date: Thu, 24 Apr 2025 19:01:20 +0000
-Message-ID: <401526.patch.3efab1b56758@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] haskellPackages.{crucible-*,llvm-pretty-bc-flags}: disable tests
+Date: Thu, 24 Apr 2025 19:01:21 +0000
+Message-ID: <401526.patch.493ccac27cf8@nixpkgs.nixlore.dev>
 In-Reply-To: <401526@nixpkgs.nixlore.dev>
 References: <401526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/3efab1b56758ac3a996ac1e5a7ab3b43ff50a989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/493ccac27cf8f97ecca7b0e468c3da3ca6450691
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Test suites won't work correctly (or entirely) since some test data is
+missing from the released tarballs.
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../haskell-modules/configuration-common.nix  | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cc5b50fe65e8..6cf25e6ca3bd 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -818,6 +818,13 @@ builtins.intersectAttrs super {
-   # The test-suite requires a running PostgreSQL server.
-   Frames-beam = dontCheck super.Frames-beam;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 20108c46d032..1b7fc7b1cecb 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3107,6 +3107,34 @@ self: super:
+     assert super.crucible.version == "0.7.2";
+     doJailbreak super.crucible;
  
-+  # Test suite requires yices to be in PATH
-+  crucible-symio = overrideCabal (drv: {
-+    testToolDepends = drv.testToolDepends or [ ] ++ [
-+      pkgs.yices
++  # 2025-04-23: jailbreak to allow megaparsec >= 9.7
++  # 2025-04-23: test data missing from tarball
++  crucible-syntax = doJailbreak (dontCheck super.crucible-syntax);
++  # 2025-04-23: missing test data
++  crucible-debug = overrideCabal (drv: {
++    testFlags = drv.testFlags or [ ] ++ [
++      "-p"
++      (lib.concatStringsSep "&&" [
++        "!/backtrace.txt/"
++        "!/block.txt/"
++        "!/call-basic.txt/"
++        "!/clear.txt/"
++        "!/frame.txt/"
++        "!/load-empty.txt/"
++        "!/obligation-false.txt/"
++        "!/prove-false.txt/"
++        "!/prove-true.txt/"
++        "!/test-data\\/.break.txt/"
++        "!/test-data\\/.reg.txt/"
++        "!/test-data\\/.reg.txt/"
++        "!/test-data\\/.trace.txt/"
++        "!/test-data\\/complete\\/.break.txt/"
++      ])
 +    ];
-+  }) super.crucible-symio;
++  }) super.crucible-debug;
++  # 2025-04-23: missing test data
++  llvm-pretty-bc-parser = dontCheck super.llvm-pretty-bc-parser;
 +
-   # Compile manpages (which are in RST and are compiled with Sphinx).
-   futhark =
-     overrideCabal
+   # 2025-04-23: Allow bytestring >= 0.12
+   # https://github.com/mrkkrp/wave/issues/48
+   wave = doJailbreak super.wave;

@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 13.38 -> 13.40
-Date: Thu, 24 Apr 2025 20:35:00 +0000
-Message-ID: <401239.merged.1745526900@nixpkgs.nixlore.dev>
-In-Reply-To: <401239@nixpkgs.nixlore.dev>
-References: <401239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: 1.0.0-alpha.6 -> 1.0.0-alpha.7
+Date: Thu, 24 Apr 2025 20:35:15 +0000
+Message-ID: <401497.rc2059188954@nixpkgs.nixlore.dev>
+In-Reply-To: <401497.patch.ac8c86c51e1d@nixpkgs.nixlore.dev>
+References: <401497@nixpkgs.nixlore.dev> <401497.patch.ac8c86c51e1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401239
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#discussion_r2059188954
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adff0735600234fbbd09b3e62b197983ec1093e5.
+> diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+> @@ -15,33 +14,17 @@
+> [...]
+> -    # marketing materials. Another reason to use the Orion Nebula image
+> -    # is that it's actually the default wallpaper as configured by the
+> -    # `cosmic-bg` package's configuration in upstream [1] [2].
+> -    #
+> -    # [1]: https://github.com/pop-os/cosmic-bg/blob/epoch-1.0.0-alpha.6/config/src/lib.rs#L142
+> -    # [2]: https://github.com/pop-os/cosmic-bg/blob/epoch-1.0.0-alpha.6/data/v1/all#L3
+> -    substituteInPlace src/view/mod.rs \
+> -      --replace-fail '/usr/share/backgrounds/pop/kate-hazen-COSMIC-desktop-wallpaper.png' "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
+
+What changed here?

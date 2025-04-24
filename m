@@ -1,17 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mlv-app: unbreak, modernize, 1.14 -> 1.15
-Date: Thu, 24 Apr 2025 17:29:50 +0000
-Message-ID: <400723.c2828352506@nixpkgs.nixlore.dev>
-In-Reply-To: <400723@nixpkgs.nixlore.dev>
-References: <400723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
+Date: Thu, 24 Apr 2025 17:35:12 +0000
+Message-ID: <400649.c2828364916@nixpkgs.nixlore.dev>
+In-Reply-To: <400649@nixpkgs.nixlore.dev>
+References: <400649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400723#issuecomment-2828352506
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649#issuecomment-2828364916
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please remove `pkgs/by-name/ml/mlv-app/aarch64-flags.patch`
+> > If you think the variables should expand at runtime in makeShellWrapper like the --add-flags arguments do
+> 
+> No, definitely not. `--add-flag` should be the default interface for adding verbatim arguments to the command line and should not be subject to _any_ kind of mangling.
 
-oops forgot about that
+ok.
+
+Nice.
+
+So the current behavior is correct then, it just needs cleanup.
+
+I will work on the cleanups you suggest soon!
+
+Thank you for taking the time to help me with this by the way!

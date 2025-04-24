@@ -1,26 +1,20 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drip: unbreak, modernize
-Date: Thu, 24 Apr 2025 03:19:08 +0000
-Message-ID: <394431.c2826202489@nixpkgs.nixlore.dev>
-In-Reply-To: <394431@nixpkgs.nixlore.dev>
-References: <394431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Waveforms
+Date: Thu, 24 Apr 2025 03:22:37 +0000
+Message-ID: <394237.c2826210733@nixpkgs.nixlore.dev>
+In-Reply-To: <394237@nixpkgs.nixlore.dev>
+References: <394237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394431#issuecomment-2826202489
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237#issuecomment-2826210733
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Also works with my Analog 3.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+However, I'm having issue with the python library as that does not work. Does not find the device.
 
-Command: `nixpkgs-review pr 394431`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- drip
+There's also this one on PyPI, but the source repo does not exist
+https://pypi.org/project/pydwf/

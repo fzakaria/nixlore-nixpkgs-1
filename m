@@ -1,19 +1,15 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.merkuro: calendar segfaults on launch
-Date: Thu, 24 Apr 2025 19:33:18 +0000
-Message-ID: <400230.c2828663949@nixpkgs.nixlore.dev>
-In-Reply-To: <400230@nixpkgs.nixlore.dev>
-References: <400230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: 0-unstable-2024-07-26 -> 0-unstable-2025-04-11
+Date: Thu, 24 Apr 2025 19:34:11 +0000
+Message-ID: <400255.merged.1745523251@nixpkgs.nixlore.dev>
+In-Reply-To: <400255@nixpkgs.nixlore.dev>
+References: <400255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400230#issuecomment-2828663949
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400255
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those look like traces through AOT compiled QML. IIRC the qml engine does not generate symbols for jitted bytecode.
-
-@typedrat can you rename your qml cache folder temporarily and see if it fixes it?
-
-I personally can't reproduce (slightly outdated nixpkgs though)
+Merged into master as 451aea47ecd14be0ac980fa9eaba95c1c8451b00.

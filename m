@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tinytag: 2.1.0 -> 2.1.1
-Date: Thu, 24 Apr 2025 13:24:06 +0000
-Message-ID: <401452.patch.46e9100fc4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <401452@nixpkgs.nixlore.dev>
-References: <401452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scenedetect: init at 0.6.6
+Date: Thu, 24 Apr 2025 13:25:10 +0000
+Message-ID: <401450.c2827627716@nixpkgs.nixlore.dev>
+In-Reply-To: <401450@nixpkgs.nixlore.dev>
+References: <401450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401452/commits/46e9100fc4bd0fa8ce7de4bed1f0e865d1902b29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401450#issuecomment-2827627716
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinytag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
-index 1860dcbfc084..8f6d6dfb692f 100644
---- a/pkgs/development/python-modules/tinytag/default.nix
-+++ b/pkgs/development/python-modules/tinytag/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tinytag";
--  version = "2.1.0";
-+  version = "2.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tinytag";
-     repo = "tinytag";
-     tag = version;
--    hash = "sha256-QRPnXPTMe0eM9nlZ1YFWJuP+OvifZnaNCwOcJz+48EY=";
-+    hash = "sha256-8+IXbLUevId4zusY6Nv55t/eRkYqGkf1cTZCMYSpuL8=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401450`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.scenedetect
+- python312Packages.scenedetect.dist
+- python313Packages.scenedetect
+- python313Packages.scenedetect.dist

@@ -1,67 +1,47 @@
-From: "padhia" <padhia@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.snowflake-sqlalchemy
-Date: Thu, 24 Apr 2025 16:22:00 +0000
-Message-ID: <401489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gfn-electron: 2.1.3 -> 2.2.0
+Date: Thu, 24 Apr 2025 16:27:46 +0000
+Message-ID: <401490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401489
-X-GitHub-Login: padhia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401490
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/hmlendea/gfn-electron/compare/refs/tags/v2.1.3...refs/tags/v2.2.0
 
-- Unstable (25.05)
+## Things done
 
-### Steps to reproduce
-
-The package has been marked as broken because of dependency on [`SQLAlchemy<2`](https://github.com/snowflakedb/snowflake-sqlalchemy/issues/380), but that has since been fixed, and SQLAlchemy 2.x versions are now supported.
-
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-```console
-error: Package ‘python3.12-snowflake-sqlalchemy-1.7.3’ in /nix/store/2ab9ljvsgkmn3zizflwf61207a23q6q1-source/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix:36 is marked as broken, refusing to evaluate.
-```
-### Additional context
-
-The package now uses [hatchling](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/hatchling/default.nix) to build the package. Besides removing the `broken` flag, there might be more changes needed
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.4.0, macOS 15.4.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.28.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/isfbldda5j8j6x3nbv1zim0c0dpf90v8-source`
-
-### Notify maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/401489
+GitHub: https://github.com/NixOS/nixpkgs/pull/401490
+base-commit: acd6de32b94ba222f49c34d9db57a32b7da8e9c7

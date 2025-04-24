@@ -1,33 +1,40 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] grafanaPlugins.grafana-oncall-app: 1.10.2 -> 1.15.6
-Date: Thu, 24 Apr 2025 18:44:59 +0000
-Message-ID: <401517.patch.a2b90c76406e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] grafanaPlugins.grafana-opensearch-datasource: 2.19.0 -> 2.24.0
+Date: Thu, 24 Apr 2025 18:45:00 +0000
+Message-ID: <401517.patch.18e7b544c8aa@nixpkgs.nixlore.dev>
 In-Reply-To: <401517@nixpkgs.nixlore.dev>
 References: <401517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401517/commits/a2b90c76406e4f22f779e511d28d2e1c86098f30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401517/commits/18e7b544c8aa8796512803e795c41b9484b3eea8
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/grafana/plugins/grafana-oncall-app/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../plugins/grafana-opensearch-datasource/default.nix  | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-index 8767f2b51e88..ef196c4eadd6 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
+index a3b36da66dd2..c7408576b357 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
+@@ -2,12 +2,12 @@
  
  grafanaPlugin {
-   pname = "grafana-oncall-app";
--  version = "1.10.2";
--  zipHash = "sha256-wRgzdPKSA24O4kSDhaO/09uOG6lIoJGWUGOgX1vdjlU=";
-+  version = "1.15.6";
-+  zipHash = "sha256-2BlR8dKcfevkajT571f2vSn+YOzfrjUaY+dmN0SSZHE=";
+   pname = "grafana-opensearch-datasource";
+-  version = "2.19.0";
++  version = "2.24.0";
+   zipHash = {
+-    x86_64-linux = "sha256-jTeiIbaM2wPBTxFyXPQhBXxxzgRZbaXkqeN9+tHgWPc=";
+-    aarch64-linux = "sha256-8ti5CibWbycAO9o3Wse/CuE07JjwV1Quhy/Vm6BDmyM=";
+-    x86_64-darwin = "sha256-6rqdTsYcqjqcXtM20ekJguT42w5dr4EUHvNuRDIU6k0=";
+-    aarch64-darwin = "sha256-Z4ISwwkFJXXdVcLOspAK8euI4yor4Ii08K7zZffY9tM=";
++    x86_64-linux = "sha256-ZxlHl08pSqnVKZvVph5Bqjki7ukrV3UScJFRwW4y97o=";
++    aarch64-linux = "sha256-ZwPq3Xz4Rcm2JiAZnZ0D/Z6SamlCnj0/PgXeT6rrxcQ=";
++    x86_64-darwin = "sha256-HMifdRPl8RNb+m/eFaXATNRgDYLMG1UA6N/rWHMTR04=";
++    aarch64-darwin = "sha256-MLVyOeVZ42zJjLpOnGSa5ogGNa7rlcA4qjASCVeA3eU=";
+   };
    meta = with lib; {
-     description = "Developer-friendly incident response for Grafana";
-     license = licenses.agpl3Only;
+     description = "The Grafana JSON Datasource plugin empowers you to seamlessly integrate JSON data into Grafana.";

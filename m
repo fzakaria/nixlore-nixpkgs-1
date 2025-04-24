@@ -1,15 +1,28 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] your_spotify: 1.12.0 -> 1.13.0
-Date: Thu, 24 Apr 2025 11:59:47 +0000
-Message-ID: <400008.c2827362323@nixpkgs.nixlore.dev>
-In-Reply-To: <400008@nixpkgs.nixlore.dev>
-References: <400008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rustup: refactor
+Date: Thu, 24 Apr 2025 12:36:35 +0000
+Message-ID: <400028.c2827465113@nixpkgs.nixlore.dev>
+In-Reply-To: <400028@nixpkgs.nixlore.dev>
+References: <400028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400008#issuecomment-2827362323
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400028#issuecomment-2827465113
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Yooooomi/your_spotify/issues/518 I think this is the issue here as well.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400028`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- cargo-dist
+- cargo-msrv
+- rustup

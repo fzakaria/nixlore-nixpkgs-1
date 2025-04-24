@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] courier-unicode: 2.3.1 -> 2.3.2
-Date: Thu, 24 Apr 2025 07:21:30 +0000
-Message-ID: <396818.merged.1745479290@nixpkgs.nixlore.dev>
-In-Reply-To: <396818@nixpkgs.nixlore.dev>
-References: <396818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocs-simple-blog: init at 0.2.0
+Date: Thu, 24 Apr 2025 07:27:04 +0000
+Message-ID: <396753.rc2057730499@nixpkgs.nixlore.dev>
+In-Reply-To: <396753.rc2056949811@nixpkgs.nixlore.dev>
+References: <396753@nixpkgs.nixlore.dev> <396753.rc2056949811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396818
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396753#discussion_r2057730499
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85007b93a78df4ee6a157f4192d450c382a45fa1.
+> diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    repo = "mkdocs-simple-blog";
+> +    tag = "v${version}";
+> +    hash = "sha256-pzoQb5cBzd7Gt2jbai4cr37i5n30y0lfaukhQETSsjA=";
+> +  };
+> +  build-system = [ setuptools ];
+> +  dependencies = [
+> +    mkdocs
+> +  ];
+
+done

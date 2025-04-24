@@ -1,80 +1,36 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gitlab: Repair --commit functionality in update.py
-Date: Thu, 24 Apr 2025 09:36:37 +0000
-Message-ID: <401372.patch.35ae40ca8a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gitlab: Reformat gemset.nix after updating with update.py
+Date: Thu, 24 Apr 2025 09:36:38 +0000
+Message-ID: <401372.patch.2ce423800edf@nixpkgs.nixlore.dev>
 In-Reply-To: <401372@nixpkgs.nixlore.dev>
 References: <401372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401372/commits/35ae40ca8a170db80538be4106e33bcdd59ca5bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401372/commits/2ce423800edfec9a40fdca4a14960805dc8ba32e
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages have been moved to `pkgs/by-name` in the meantime. With
-this commit it is possible again to automatically commit the changes
-after updating with `update.py`.
+`bundix` does not generate a `gemset.nix` according to nixpkgs' coding
+conventions, so we just reformat it afterwards.
 
-(cherry picked from commit f80e8ba5d4b8863faaace9d70b51b6e12e4ffcd6)
+(cherry picked from commit 295bb10f93c1325361c62839c57957aa8d9eeeef)
 ---
- .../version-management/gitlab/update.py       | 26 +++++++++++--------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ pkgs/applications/version-management/gitlab/update.py | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
-index f10da7686472..974f04cad267 100755
+index 974f04cad267..230e2f4f75ca 100755
 --- a/pkgs/applications/version-management/gitlab/update.py
 +++ b/pkgs/applications/version-management/gitlab/update.py
-@@ -375,15 +375,12 @@ def commit_gitlab(old_version: str, new_version: str, new_rev: str) -> None:
-         [
-             "git",
-             "add",
--            "data.json",
--            "rubyEnv",
--            "gitaly",
--            "gitlab-pages",
--            "gitlab-shell",
--            "gitlab-workhorse",
--            "gitlab-elasticsearch-indexer",
-+            "pkgs/applications/version-management/gitlab",
-+            "pkgs/by-name/gi/gitaly",
-+            "pkgs/by-name/gi/gitlab-elasticsearch-indexer",
-+            "pkgs/by-name/gi/gitlab-pages",
-         ],
--        cwd=GITLAB_DIR,
-+        cwd=NIXPKGS_PATH,
+@@ -241,6 +241,9 @@ def update_rubyenv():
      )
-     subprocess.run(
-         [
-@@ -392,13 +389,20 @@ def commit_gitlab(old_version: str, new_version: str, new_rev: str) -> None:
-             "--message",
-             f"""gitlab: {old_version} -> {new_version}\n\nhttps://gitlab.com/gitlab-org/gitlab/-/blob/{new_rev}/CHANGELOG.md""",
-         ],
--        cwd=GITLAB_DIR,
-+        cwd=NIXPKGS_PATH,
-     )
+     subprocess.check_output(["rm", "-rf", "vendor", "gems"], cwd=rubyenv_dir)
  
++    # Reformat gemset.nix
++    subprocess.check_output(["nix-shell", "--run", "treefmt pkgs/applications/version-management/gitlab"], cwd=NIXPKGS_PATH)
++
  
- def commit_container_registry(old_version: str, new_version: str) -> None:
-     """Commits the gitlab-container-registry changes for you"""
--    subprocess.run(["git", "add", "gitlab-container-registry"], cwd=GITLAB_DIR)
-+    subprocess.run(
-+        [
-+            "git",
-+            "add",
-+            "pkgs/by-name/gi/gitlab-container-registry"
-+        ],
-+        cwd=NIXPKGS_PATH,
-+    )
-     subprocess.run(
-         [
-             "git",
-@@ -406,7 +410,7 @@ def commit_container_registry(old_version: str, new_version: str) -> None:
-             "--message",
-             f"gitlab-container-registry: {old_version} -> {new_version}\n\nhttps://gitlab.com/gitlab-org/container-registry/-/blob/v{new_version}-gitlab/CHANGELOG.md",
-         ],
--        cwd=GITLAB_DIR,
-+        cwd=NIXPKGS_PATH,
-     )
- 
- 
+ @cli.command("update-gitaly")
+ def update_gitaly():

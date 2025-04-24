@@ -1,15 +1,17 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: VirtualBox-GuestAdditions
-Date: Thu, 24 Apr 2025 14:15:20 +0000
-Message-ID: <393791.c2827791654@nixpkgs.nixlore.dev>
-In-Reply-To: <393791@nixpkgs.nixlore.dev>
-References: <393791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ergogen: init at 4.1.0
+Date: Thu, 24 Apr 2025 21:20:54 +0000
+Message-ID: <393730.r2792548539@nixpkgs.nixlore.dev>
+In-Reply-To: <393730@nixpkgs.nixlore.dev>
+References: <393730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393791#issuecomment-2827791654
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393730#pullrequestreview-2792548539
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/400278
+Approved.
+
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

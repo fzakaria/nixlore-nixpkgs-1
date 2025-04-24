@@ -1,49 +1,64 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmolcas: use cmakeFlagsArray only for options where needed.
-Date: Thu, 24 Apr 2025 11:03:28 +0000
-Message-ID: <401404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmolcas: use cmakeFlagsArray only for options where needed.
+Date: Thu, 24 Apr 2025 11:03:29 +0000
+Message-ID: <401404.patch.b91da0582c0c@nixpkgs.nixlore.dev>
+In-Reply-To: <401404@nixpkgs.nixlore.dev>
+References: <401404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401404/commits/b91da0582c0cc2e5458e609c60fddba76b2fc203
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move back all options from `cmakeFlagsArray` to `cmakeFlags`, except for blas/lapack lib flags.
-I.e. use `cmakeFlagsArray` only where needed.
-Removing `cmakeFlags` breaks all downstream packages use `overrideAttrs`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openmolcas/package.nix | 33 +++++++++++++-------------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401404
-base-commit: 1f4a897bca187291c95316755dfaa88d5075f92e
+diff --git a/pkgs/by-name/op/openmolcas/package.nix b/pkgs/by-name/op/openmolcas/package.nix
+index 87e27a8a390a..544bd7f6a8cb 100644
+--- a/pkgs/by-name/op/openmolcas/package.nix
++++ b/pkgs/by-name/op/openmolcas/package.nix
+@@ -123,24 +123,25 @@ stdenv.mkDerivation rec {
+ 
+   passthru = lib.optionalAttrs enableMpi { inherit mpi; };
+ 
++  cmakeFlags = [
++    "-DOPENMP=ON"
++    "-DTOOLS=ON"
++    "-DHDF5=ON"
++    "-DFDE=ON"
++    "-DEXTERNAL_LIBXC=${lib.getDev libxc}"
++    (lib.strings.cmakeBool "DMRG" enableQcmaquis)
++    (lib.strings.cmakeBool "NEVPT2" enableQcmaquis)
++    "-DCMAKE_SKIP_BUILD_RPATH=ON"
++    (lib.strings.cmakeBool "BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic)
++    (lib.strings.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    "-DLINALG=Manual"
++    (lib.strings.cmakeBool "DGA" enableMpi)
++    (lib.strings.cmakeBool "MPI" enableMpi)
++  ];
++
+   preConfigure =
+     ''
+-      cmakeFlagsArray+=(
+-        "-DOPENMP=ON"
+-        "-DTOOLS=ON"
+-        "-DHDF5=ON"
+-        "-DFDE=ON"
+-        "-DEXTERNAL_LIBXC=${lib.getDev libxc}"
+-        ${lib.strings.cmakeBool "DMRG" enableQcmaquis}
+-        ${lib.strings.cmakeBool "NEVPT2" enableQcmaquis}
+-        "-DCMAKE_SKIP_BUILD_RPATH=ON"
+-        ${lib.strings.cmakeBool "BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic}
+-        ${lib.strings.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic)}
+-        "-DLINALG=Manual"
+-        "-DLINALG_LIBRARIES=-lblas -llapack"
+-        ${lib.strings.cmakeBool "DGA" enableMpi}
+-        ${lib.strings.cmakeBool "MPI" enableMpi}
+-      )
++      cmakeFlagsArray+=("-DLINALG_LIBRARIES=-lblas -llapack")
+     ''
+     + lib.optionalString enableMpi ''
+       export GAROOT=${globalarrays};

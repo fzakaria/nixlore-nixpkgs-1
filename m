@@ -1,27 +1,17 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] beeper: fix post extract commands and prevent updates
-Date: Thu, 24 Apr 2025 22:27:05 +0000
-Message-ID: <401415.rc2059325123@nixpkgs.nixlore.dev>
-In-Reply-To: <401415.patch.55dfbf42869a@nixpkgs.nixlore.dev>
-References: <401415@nixpkgs.nixlore.dev> <401415.patch.55dfbf42869a@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: openCloud-desktop
+Date: Thu, 24 Apr 2025 22:28:02 +0000
+Message-ID: <401546.c2828997420@nixpkgs.nixlore.dev>
+In-Reply-To: <401546@nixpkgs.nixlore.dev>
+References: <401546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401415#discussion_r2059325123
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401546#issuecomment-2828997420
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-> @@ -15,19 +15,27 @@ let
-> [...]
-> +      # prevent updates
-> +      sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $out/resources/app/build/main/main-entry-*.mjs
-> +    '';
->    };
->  in
-> -appimageTools.wrapType2 {
-> -  inherit pname version src;
-> +appimageTools.wrapAppImage {
+so far I got something that builds, although it seems to be failing with this error message:
 
-Due to this package needing `nix-update`, we won't be able to use `wrapAppImage`
+![Image](https://github.com/user-attachments/assets/3b5d4056-0686-4fb0-bb81-ef396f72d4ae)

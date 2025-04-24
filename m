@@ -1,41 +1,68 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] diffutils: skip `test-sigaction` on `x86_64-darwin`
-Date: Thu, 24 Apr 2025 19:02:02 +0000
-Message-ID: <401526.patch.6c133b163291@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] gdbm: add upstream patch for Darwin build failure
+Date: Thu, 24 Apr 2025 19:02:03 +0000
+Message-ID: <401526.patch.f86f75312764@nixpkgs.nixlore.dev>
 In-Reply-To: <401526@nixpkgs.nixlore.dev>
 References: <401526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/6c133b163291d87e9f710530e48f8693195c46ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/f86f75312764a491e6e9b4708e6f9cf88b9fba41
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More Rosetta 2 issues. AArch32 can continue coming along for the ride,
-I guess.
 ---
- pkgs/tools/text/diffutils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/gd/gdbm/package.nix              |  5 ++++
+ .../upstream-darwin-clock-nanosleep-fix.patch | 26 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/gd/gdbm/upstream-darwin-clock-nanosleep-fix.patch
 
-diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
-index 21a493dc4a2b..d62684b2569c 100644
---- a/pkgs/tools/text/diffutils/default.nix
-+++ b/pkgs/tools/text/diffutils/default.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ coreutils ];
+diff --git a/pkgs/by-name/gd/gdbm/package.nix b/pkgs/by-name/gd/gdbm/package.nix
+index 92f9e48eaefc..902e2e13cb31 100644
+--- a/pkgs/by-name/gd/gdbm/package.nix
++++ b/pkgs/by-name/gd/gdbm/package.nix
+@@ -15,6 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-0C2zxZJu2Hf4gXuBzR+S9T73TKjG21Q/u6AnGzTzk+w=";
+   };
  
-   # Disable stack-related gnulib tests on x86_64-darwin because they have problems running under
--  # Rosetta 2: test-c-stack hangs, test-sigsegv-catch-stackoverflow fails.
-+  # Rosetta 2: test-c-stack hangs, test-sigsegv-catch-stackoverflow and test-sigaction fail.
-   postPatch =
-     if
-       ((stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) || (stdenv.hostPlatform.isAarch32))
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-       ''
-         sed -i -E 's:[[:space:]]test-c-stack2?\.sh::g' gnulib-tests/Makefile.in
-         sed -i -E 's:[[:space:]]test-sigsegv-catch-stackoverflow[12]\$\(EXEEXT\)::g' gnulib-tests/Makefile.in
-+        sed -i -E 's:[[:space:]]test-sigaction\$\(EXEEXT\)::g' gnulib-tests/Makefile.in
-       ''
-     else
-       null;
++  patches = [
++    # Remove on next release.
++    ./upstream-darwin-clock-nanosleep-fix.patch
++  ];
++
+   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
+ 
+   configureFlags = [ (lib.enableFeature true "libgdbm-compat") ];
+diff --git a/pkgs/by-name/gd/gdbm/upstream-darwin-clock-nanosleep-fix.patch b/pkgs/by-name/gd/gdbm/upstream-darwin-clock-nanosleep-fix.patch
+new file mode 100644
+index 000000000000..cbc1045305b7
+--- /dev/null
++++ b/pkgs/by-name/gd/gdbm/upstream-darwin-clock-nanosleep-fix.patch
+@@ -0,0 +1,26 @@
++From ed0a865345681982ea02c6159c0f3d7702c928a1 Mon Sep 17 00:00:00 2001
++From: Sergey Poznyakoff <gray@gnu.org>
++Date: Thu, 27 Mar 2025 20:29:10 +0200
++Subject: Use nanosleep instead of clock_nanosleep
++
++The latter is not available on macOS
++---
++ src/lock.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/lock.c b/src/lock.c
++index a43d9c3..cf28478 100644
++--- a/src/lock.c
+++++ b/src/lock.c
++@@ -291,7 +291,7 @@ _gdbm_lockwait_retry (GDBM_FILE dbf, struct timespec const *ts,
++       if (timespec_cmp (&ttw, iv) < 0)
++ 	break;
++       timespec_sub (&ttw, iv);
++-      if (clock_nanosleep (CLOCK_REALTIME, 0, iv, &r))
+++      if (nanosleep (iv, &r))
++ 	{
++ 	  if (errno == EINTR)
++ 	    timespec_add (&ttw, &r);
++-- 
++cgit v1.2.3
++

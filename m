@@ -1,10 +1,12 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.module-signing: init
-Date: Thu, 24 Apr 2025 14:45:33 +0000
-Message-ID: <401468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.module-signing: init
+Date: Thu, 24 Apr 2025 14:45:34 +0000
+Message-ID: <401468.patch.829ccbe7d419@nixpkgs.nixlore.dev>
+In-Reply-To: <401468@nixpkgs.nixlore.dev>
+References: <401468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401468/commits/829ccbe7d419128148a23f75d421cd94d0d75fb3
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +16,107 @@ Expose the module signing helper tool of
 the Linux kernel. Can be used to sign e.g.
 out of tree modules.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
+ .../linux/kernel/module-signing/default.nix   | 78 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kernel/module-signing/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401468
-base-commit: 9552ff84574aa27275074bd9d72de09796bc9bcc
+diff --git a/pkgs/os-specific/linux/kernel/module-signing/default.nix b/pkgs/os-specific/linux/kernel/module-signing/default.nix
+new file mode 100644
+index 000000000000..5ccc56ad7e0e
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/module-signing/default.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  kernel,
++  openssl,
++  pkg-config,
++  writeShellScriptBin,
++}:
++
++let
++  # taken from: https://docs.kernel.org/admin-guide/module-signing.html
++  #
++  # Slightly adapted: changed -sha256 to -sha512
++  #
++  # Attention: THIS IS AN EXAMPLE AND NOT PRODUCTION GRADE
++  #     - You probably want to customize this and use e.g. a much lower
++  #       lifetime!
++  #     - You need to secure your private key or delete it immediately after signing!
++  #     - You may want to store your private key(s) in an HSM or at least in tmpfs and
++  #       not persist them unencrpyted.
++  default-keygen = writeShellScriptBin "kernel-module-default-keygen" ''
++    ${openssl}/bin/openssl req -new -nodes -utf8 -sha512 -days 36500 -batch -x509 \
++      -config #CONFIG_PATH#/usr/share/kernel-module-signing/default_x509.genkey \
++      -outform PEM -out kernel_cert.pem \
++      -keyout kernel_key.pem
++  '';
++in
++stdenv.mkDerivation {
++  pname = "linux-kernel-module-signing-tools";
++  inherit (kernel) version src;
++
++  postPatch = ''
++    pushd scripts
++    export CFLAGS=$(pkg-config --cflags --libs libcrypto)
++    substituteInPlace sign-file.c \
++      --replace-fail scripts/sign-file sign-file
++    popd
++  '';
++
++  buildPhase = ''
++    pushd scripts
++    cc -o sign-file -O2 `pkg-config --libs --cflags libcrypto` sign-file.c
++    popd
++    pushd certs
++    cc -o extract-cert -O2 `pkg-config --libs --cflags libcrypto` -I../scripts extract-cert.c
++    popd
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  doCheck = false; # there are no tests for this
++
++  # there is no install target in the kernel for this
++  installPhase = ''
++    install -d $out/bin $out/usr/share/kernel-module-signing
++    install certs/default_x509.genkey $out/usr/share/kernel-module-signing
++    install certs/extract-cert $out/bin/
++    install scripts/sign-file $out/bin/
++    install ${default-keygen}/bin/kernel-module-default-keygen $out/bin/
++  '';
++
++  postFixup = ''
++    substituteInPlace $out/bin/kernel-module-default-keygen \
++      --replace-fail "#CONFIG_PATH#" "$out"
++
++    substituteInPlace $out/usr/share/kernel-module-signing/default_x509.genkey \
++      --replace-fail "Build time autogenerated kernel key" "NixOS custom kernel module signing key"
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.kernel.org/";
++    description = "Linux helpers to sign kernel modules";
++    maintainers = with maintainers; [ thillux ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 900ef2f76a26..daf67646186d 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -591,6 +591,8 @@ in
+ 
+         mba6x_bl = callPackage ../os-specific/linux/mba6x_bl { };
+ 
++        module-signing = callPackage ../os-specific/linux/kernel/module-signing { };
++
+         mwprocapture = callPackage ../os-specific/linux/mwprocapture { };
+ 
+         mxu11x0 = callPackage ../os-specific/linux/mxu11x0 { };

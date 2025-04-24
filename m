@@ -1,18 +1,21 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-utils: init at 3.1.1
-Date: Thu, 24 Apr 2025 16:32:44 +0000
-Message-ID: <401219.r2791841140@nixpkgs.nixlore.dev>
-In-Reply-To: <401219@nixpkgs.nixlore.dev>
-References: <401219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kcl-language-server: init 0.11.2
+Date: Thu, 24 Apr 2025 16:33:57 +0000
+Message-ID: <401491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401219#pullrequestreview-2791841140
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401491
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+kcl-language-server: init 0.11.2
 
-The repository contains tests; you should build these too.
-They also contain a `test/gtest_vendor`, which you should remove from the tree, and prefer `gtest` from nixpkgs instead.
+https://github.com/kcl-lang/kcl/releases/tag/v0.11.2
+
+CC @mihakrumpestar @aldoborrero @sestegra @sestegra @diefans @vfarcic
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401491
+base-commit: 31fd496624998cb9f0ae41014c03a27378fe9ec3

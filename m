@@ -1,26 +1,19 @@
 From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ytdownloader: add ffmpeg to path
-Date: Thu, 24 Apr 2025 20:16:40 +0000
-Message-ID: <401518.c2828756589@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 20:17:04 +0000
+Message-ID: <401518.r2792386555@nixpkgs.nixlore.dev>
 In-Reply-To: <401518@nixpkgs.nixlore.dev>
 References: <401518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401518#issuecomment-2828756589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401518#pullrequestreview-2792386555
 X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+thanks for the update :)
 
-Command: `nixpkgs-review pr 401518`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ytdownloader
+Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>

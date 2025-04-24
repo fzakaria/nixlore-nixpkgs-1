@@ -1,17 +1,17 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.7 -> 1.20.9
-Date: Thu, 24 Apr 2025 22:42:34 +0000
-Message-ID: <401528.r2792674905@nixpkgs.nixlore.dev>
-In-Reply-To: <401528@nixpkgs.nixlore.dev>
-References: <401528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scenedetect: init at 0.6.6
+Date: Thu, 24 Apr 2025 22:45:53 +0000
+Message-ID: <401450.r2792678373@nixpkgs.nixlore.dev>
+In-Reply-To: <401450@nixpkgs.nixlore.dev>
+References: <401450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401528#pullrequestreview-2792674905
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401450#pullrequestreview-2792678373
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Ooop, just noticed the two commits, could you please squash so it's just the one commit
+Reviewed-by: ghost <ghost@users.noreply.github.com>

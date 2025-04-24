@@ -1,15 +1,19 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.benqprojector: init at 0.1.3
-Date: Thu, 24 Apr 2025 13:41:58 +0000
-Message-ID: <400094.c2827679477@nixpkgs.nixlore.dev>
-In-Reply-To: <400094@nixpkgs.nixlore.dev>
-References: <400094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig.hook: do not print empty lines in build output
+Date: Thu, 24 Apr 2025 14:48:56 +0000
+Message-ID: <400090.r2791505427@nixpkgs.nixlore.dev>
+In-Reply-To: <400090@nixpkgs.nixlore.dev>
+References: <400090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094#issuecomment-2827679477
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400090#pullrequestreview-2791505427
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda @mweinelt Would you please check once again? Or do we need to wait for @natsukium?
+Approved.
+
+LGTM
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

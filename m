@@ -1,22 +1,26 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/rl2505: mention addition of `goSum` to `buildGoModule`
-Date: Thu, 24 Apr 2025 06:22:28 +0000
-Message-ID: <401225.rc2057630172@nixpkgs.nixlore.dev>
-In-Reply-To: <401225.rc2057621726@nixpkgs.nixlore.dev>
-References: <401225@nixpkgs.nixlore.dev> <401225.rc2057621726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.23.3 -> 0.23.4
+Date: Thu, 24 Apr 2025 06:23:26 +0000
+Message-ID: <401289.c2826510841@nixpkgs.nixlore.dev>
+In-Reply-To: <401289@nixpkgs.nixlore.dev>
+References: <401289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401225#discussion_r2057630172
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401289#issuecomment-2826510841
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-> @@ -149,6 +149,8 @@
->  
->  - `buildGoPackage` has been removed. Use `buildGoModule` instead. See the [Go section in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#sec-language-go) for details.
->  
-> +- `buildGoModule` now supports a `goSum` attribute (`null` by default) to optionally provide a path to `go.sum` and enabling rebuilds when the file changes for better reproducibility
+## `nixpkgs-review` result
 
-That's exactly what I meant. :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401289`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freetube

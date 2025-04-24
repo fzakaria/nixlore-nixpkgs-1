@@ -1,26 +1,19 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freetube: 0.23.3 -> 0.23.4
-Date: Thu, 24 Apr 2025 06:23:26 +0000
-Message-ID: <401289.c2826510841@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 06:24:00 +0000
+Message-ID: <401289.r2789858881@nixpkgs.nixlore.dev>
 In-Reply-To: <401289@nixpkgs.nixlore.dev>
 References: <401289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401289#issuecomment-2826510841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401289#pullrequestreview-2789858881
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+works, LGTM and backported
 
-Command: `nixpkgs-review pr 401289`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freetube
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

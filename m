@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pay-respects: 0.7.5 -> 0.7.6
-Date: Thu, 24 Apr 2025 15:05:02 +0000
-Message-ID: <401472.patch.2b88fad7ba3f@nixpkgs.nixlore.dev>
-In-Reply-To: <401472@nixpkgs.nixlore.dev>
-References: <401472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.8 -> 1.3.9
+Date: Thu, 24 Apr 2025 15:06:51 +0000
+Message-ID: <401121.merged.1745507211@nixpkgs.nixlore.dev>
+In-Reply-To: <401121@nixpkgs.nixlore.dev>
+References: <401121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401472/commits/2b88fad7ba3f76c9f7cd1f6b1c94fa3a0ec7317a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401121
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pay-respects/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pa/pay-respects/package.nix b/pkgs/by-name/pa/pay-respects/package.nix
-index 06a7ef07bc03..0c9ffdb2eb4e 100644
---- a/pkgs/by-name/pa/pay-respects/package.nix
-+++ b/pkgs/by-name/pa/pay-respects/package.nix
-@@ -5,18 +5,18 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "pay-respects";
--  version = "0.7.5";
-+  version = "0.7.6";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "iff";
-     repo = "pay-respects";
-     rev = "v${version}";
--    hash = "sha256-NmFuu6uS8maAoN9U2ZdEyeJeozR3ubhoMrhvWKDxbMI=";
-+    hash = "sha256-+50MKpZgJqjuUvJeFFv8fMILkJ3cOAN7R7kmlR+98II=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xqq4PXvon6edjJ4VhrhXD8QtDGWlMeJnl8mnH8rdIvU=";
-+  cargoHash = "sha256-TJP+GPkXwPvnBwiF0SCkn8NGz/xyrYjbUZKCbUUSqHQ=";
- 
-   meta = {
-     description = "Terminal command correction, alternative to `thefuck`, written in Rust";
+Merged into master as db6c0e37904638908e8fef9a950b74084ca06ae6.

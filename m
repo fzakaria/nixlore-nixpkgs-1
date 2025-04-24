@@ -1,19 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.47.0 -> 7.52.0; signal-desktop-bin: replace apple emoji sheets
-Date: Thu, 24 Apr 2025 18:56:25 +0000
-Message-ID: <400945.c2828586677@nixpkgs.nixlore.dev>
-In-Reply-To: <400945@nixpkgs.nixlore.dev>
-References: <400945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] linien-gui: fix build
+Date: Thu, 24 Apr 2025 18:56:47 +0000
+Message-ID: <400799.rc2059056783@nixpkgs.nixlore.dev>
+In-Reply-To: <400799.patch.e3984ab16d75@nixpkgs.nixlore.dev>
+References: <400799@nixpkgs.nixlore.dev> <400799.patch.e3984ab16d75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400945#issuecomment-2828586677
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400799#discussion_r2059056783
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to `7.52.0`, updated the `darwin` package and cleaned up `copy-noto-emoji.py`.
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -84,10 +84,22 @@ let
+> [...]
+> +    #
+> +    # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
+> +    #
+> +    # Being able to build (& run) with Numpy 1 helps for python environments
+> +    # that override globally the `numpy` attribute to point to `numpy_1`.
+>      postPatch = ''
+>        substituteInPlace pyproject.toml \
+> +        --replace-fail "numpy>2.0.0,<2.5" numpy \
 
-@emilazy I'm not sure how we should explicitly check for the emoji version, did you have something in mind?
-
-@hraban do you mind testing the darwin build?
+Copy/paste error, proposed fix: #401523

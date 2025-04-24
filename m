@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eduke32: 0-unstable-2024-07-26 -> 0-unstable-2025-04-11
-Date: Thu, 24 Apr 2025 19:34:11 +0000
-Message-ID: <400255.merged.1745523251@nixpkgs.nixlore.dev>
-In-Reply-To: <400255@nixpkgs.nixlore.dev>
-References: <400255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dscanner: init at 0.15.2
+Date: Thu, 24 Apr 2025 19:35:44 +0000
+Message-ID: <400353.rc2059105682@nixpkgs.nixlore.dev>
+In-Reply-To: <400353.patch.1d916135fc33@nixpkgs.nixlore.dev>
+References: <400353@nixpkgs.nixlore.dev> <400353.patch.1d916135fc33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400255
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400353#discussion_r2059105682
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 451aea47ecd14be0ac980fa9eaba95c1c8451b00.
+> diff --git a/pkgs/by-name/ds/dscanner/package.nix b/pkgs/by-name/ds/dscanner/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    runHook preInstall
+> +    install -Dm755 bin/dscanner -t $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Swiss-army knife for D source code";
+> +    changelog = "https://github.com/dlang-community/D-Scanner/releases/tag/${src.rev}";
+
+```suggestion
+    changelog = "https://github.com/dlang-community/D-Scanner/releases/tag/v${version}";
+```

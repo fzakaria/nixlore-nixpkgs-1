@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdformat: 0.7.19 -> 0.7.22
-Date: Wed, 23 Apr 2025 18:33:35 +0000
-Message-ID: <383077.closed.1745433215@nixpkgs.nixlore.dev>
-In-Reply-To: <383077@nixpkgs.nixlore.dev>
-References: <383077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chow-multitool: init at 1.1.0
+Date: Thu, 24 Apr 2025 08:35:20 +0000
+Message-ID: <383187.closed.1745483720@nixpkgs.nixlore.dev>
+In-Reply-To: <383187@nixpkgs.nixlore.dev>
+References: <383187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383077
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383187
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

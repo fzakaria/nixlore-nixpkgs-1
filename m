@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyoverkiz: 1.17.0 -> 1.17.1
-Date: Thu, 24 Apr 2025 11:16:54 +0000
-Message-ID: <401405.c2827243612@nixpkgs.nixlore.dev>
-In-Reply-To: <401405@nixpkgs.nixlore.dev>
-References: <401405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pymiele: 0.2.0 -> 0.3.6
+Date: Thu, 24 Apr 2025 11:17:01 +0000
+Message-ID: <401406.c2827243896@nixpkgs.nixlore.dev>
+In-Reply-To: <401406@nixpkgs.nixlore.dev>
+References: <401406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401405#issuecomment-2827243612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401406#issuecomment-2827243896
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 401405`
+Command: `nixpkgs-review pr 401406`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 1 package failed to build:
 
-- home-assistant-component-tests.overkiz
-- python312Packages.pyoverkiz
-- python312Packages.pyoverkiz.dist
-- python313Packages.pyoverkiz
-- python313Packages.pyoverkiz.dist
+- home-assistant-custom-components.miele
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pymiele
+- python312Packages.pymiele.dist
+- python313Packages.pymiele
+- python313Packages.pymiele.dist

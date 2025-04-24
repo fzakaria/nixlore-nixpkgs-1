@@ -1,47 +1,79 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Sylvain Fankhauser" <sephi@nibelheim.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-admin-sortable2: add missing JS file
-Date: Thu, 24 Apr 2025 08:52:55 +0000
-Message-ID: <401356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-admin-sortable2: add missing JS file
+Date: Thu, 24 Apr 2025 08:52:56 +0000
+Message-ID: <401356.patch.1702dbf1a7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <401356@nixpkgs.nixlore.dev>
+References: <401356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401356/commits/1702dbf1a7c25df57c7aa3165a2c3d3724182f20
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-django-admin-sortable2 has stopped shipping precompiled JS assets.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../django-admin-sortable2/default.nix        | 32 ++++++++++++++++---
+ 1 file changed, 27 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401356
-base-commit: b32b0e868ada999e0da6035a626f9b96e9a8d786
+diff --git a/pkgs/development/python-modules/django-admin-sortable2/default.nix b/pkgs/development/python-modules/django-admin-sortable2/default.nix
+index 4c1109b10be5..3687449e4b8e 100644
+--- a/pkgs/development/python-modules/django-admin-sortable2/default.nix
++++ b/pkgs/development/python-modules/django-admin-sortable2/default.nix
+@@ -1,18 +1,15 @@
+ {
+   lib,
++  buildNpmPackage,
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
+   setuptools,
+   django,
+ }:
+-
+-buildPythonPackage rec {
++let
+   pname = "django-admin-sortable2";
+   version = "2.2.6";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "jrief";
+@@ -21,10 +18,35 @@ buildPythonPackage rec {
+     hash = "sha256-MIxZ33Q8dHo102zvQqMiOlxtPjkenQQYTRyXJOHdCqE=";
+   };
+ 
++  assets = buildNpmPackage {
++    pname = "${pname}-assets";
++    inherit version src;
++    npmDepsHash = "sha256-zM2iSCrGX5sS7Ysmmo8nR+/V9pMOatN6DX/G+hGdFEU=";
++
++    installPhase = ''
++      runHook preInstall
++
++      install -Dm644 adminsortable2/static/adminsortable2/js/*.js -t $out
++
++      runHook postInstall
++    '';
++  };
++in
++
++buildPythonPackage rec {
++  inherit pname version src;
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [ django ];
+ 
++  preBuild = ''
++    install -Dm644 ${assets}/*.js -t adminsortable2/static/adminsortable2/js
++  '';
++
+   pythonImportsCheck = [ "adminsortable2" ];
+ 
+   # Tests are very slow (end-to-end with playwright)

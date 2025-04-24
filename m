@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: 2.5.4.38621 -> 2.6.1.40902
-Date: Thu, 24 Apr 2025 15:39:24 +0000
-Message-ID: <401463.closed.1745509164@nixpkgs.nixlore.dev>
-In-Reply-To: <401463@nixpkgs.nixlore.dev>
-References: <401463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.407 -> 3.2.408
+Date: Thu, 24 Apr 2025 15:40:40 +0000
+Message-ID: <401417.c2828085524@nixpkgs.nixlore.dev>
+In-Reply-To: <401417@nixpkgs.nixlore.dev>
+References: <401417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401463
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401417#issuecomment-2828085524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401417`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

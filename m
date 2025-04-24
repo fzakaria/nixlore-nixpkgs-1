@@ -1,40 +1,33 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rPackages.methylKit: fix build
-Date: Thu, 24 Apr 2025 19:55:08 +0000
-Message-ID: <401545.patch.81079a9ebc04@nixpkgs.nixlore.dev>
-In-Reply-To: <401545@nixpkgs.nixlore.dev>
-References: <401545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasmusic-toolbar: 2.3.0 -> 2.4.0
+Date: Thu, 24 Apr 2025 19:56:31 +0000
+Message-ID: <401515.c2828716159@nixpkgs.nixlore.dev>
+In-Reply-To: <401515@nixpkgs.nixlore.dev>
+References: <401515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401545/commits/81079a9ebc0497f7f5b50253fe077623a95b9947
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401515#issuecomment-2828716159
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-revert unneeded backport fix
----
- pkgs/development/r-modules/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d8773979e01f..b8a51f48c204 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -2509,16 +2509,6 @@ let
-       RGL_USE_NULL = "true";
-     });
- 
--    methylKit = old.methylKit.overrideAttrs (attrs: {
--      # resolve missing function from data.table
--      patches = [
--        (pkgs.fetchpatch {
--          url = "https://github.com/al2na/methylKit/commit/5c30347630bc064d7aefc918923f723671f35253.patch";
--          sha256 = "sha256-hwtybBmSYwVInMIEZ7i7zudJWjiRJmrD0/tU7v78pPc=";
--        })
--      ];
--    });
--
-     Rrdrand = old.Rrdrand.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
- 
-     symengine = old.symengine.overrideAttrs (_: {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401515`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plasmusic-toolbar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plasmusic-toolbar

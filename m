@@ -1,48 +1,81 @@
-From: "Charterino" <Charterino@users.noreply.github.com>
+From: "Charterino" <charterinod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ms-vscode.cpptools: aarch64-darwin support
-Date: Thu, 24 Apr 2025 19:13:21 +0000
-Message-ID: <401529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ms-vscode.cpptools: aarch64-darwin support
+Date: Thu, 24 Apr 2025 19:13:22 +0000
+Message-ID: <401529.patch.f57c4983bd7b@nixpkgs.nixlore.dev>
+In-Reply-To: <401529@nixpkgs.nixlore.dev>
+References: <401529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401529/commits/f57c4983bd7beb428fccdf02cd1bc068a4ce99f5
 X-GitHub-Login: Charterino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable aarch64-darwin support for cpptools
-The extension supports it natively and is available for download on the original download page.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../extensions/ms-vscode.cpptools/default.nix    | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401529
-base-commit: fa42801050c1d56f70c783cf5f43fd79f3ab542a
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix
+index 8d2cfbad60c4..960e7410898a 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix
+@@ -39,6 +39,7 @@
+ let
+   gdbDefaultsTo = if gdbUseFixed then "${gdb}/bin/gdb" else "gdb";
+   isx86Linux = stdenv.hostPlatform.system == "x86_64-linux";
++  isDarwin = stdenv.hostPlatform.isDarwin;
+   supported = {
+     x86_64-linux = {
+       hash = "sha256-KWr+nfODCRoZq67qwswzbcPW5WMmf9kvRwNFKpjyt4k=";
+@@ -48,6 +49,10 @@ let
+       hash = "sha256-a6PwlSo3q1hLVx0JDSTwPGfjfk7CtdYCuFccSpPg7U8=";
+       arch = "linux-arm64";
+     };
++    aarch64-darwin = {
++      hash = "sha256-B6Dmcbk8Z8qPr/0Xv9GfBxL6+7DaVmYNVRfBY9geCoY=";
++      arch = "darwin-arm64";
++    };
+   };
+ 
+   base =
+@@ -68,13 +73,12 @@ vscode-utils.buildVscodeMarketplaceExtension {
+ 
+   buildInputs = [
+     jq
+-    lttng-ust
+     libkrb5
+     zlib
+     (lib.getLib stdenv.cc.cc)
+-  ];
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ lttng-ust ];
+ 
+-  dontAutoPatchelf = isx86Linux;
++  dontAutoPatchelf = isx86Linux || isDarwin;
+ 
+   postPatch =
+     ''
+@@ -97,10 +101,15 @@ vscode-utils.buildVscodeMarketplaceExtension {
+ 
+       # Patching binaries
+       chmod +x bin/cpptools bin/cpptools-srv bin/cpptools-wordexp debugAdapters/bin/OpenDebugAD7
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
+       patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so.1 ./debugAdapters/bin/libcoreclrtraceptprovider.so
+     ''
+     + lib.optionalString isx86Linux ''
+       chmod +x bin/libc.so
++    ''
++    + lib.optionalString isDarwin ''
++      chmod +x debugAdapters/lldb-mi/bin/lldb-mi
+     '';
+ 
+   # On aarch64 the binaries are statically linked
+@@ -128,6 +137,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"
++      "aarch64-darwin"
+     ];
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+   };

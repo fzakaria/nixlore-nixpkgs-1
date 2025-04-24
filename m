@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-packages: 1.0.0-alpha.6 -> 1.0.0-alpha.7
-Date: Thu, 24 Apr 2025 20:44:00 +0000
-Message-ID: <401497.c2828814890@nixpkgs.nixlore.dev>
-In-Reply-To: <401497@nixpkgs.nixlore.dev>
-References: <401497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geekbench: 6.3.0 -> 6.4.0
+Date: Thu, 24 Apr 2025 20:44:08 +0000
+Message-ID: <401319.r2792457171@nixpkgs.nixlore.dev>
+In-Reply-To: <401319@nixpkgs.nixlore.dev>
+References: <401319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#issuecomment-2828814890
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401319#pullrequestreview-2792457171
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that makes sense — they're not co-authors for the Nixpkgs commits.
+Approved.
+
+Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>

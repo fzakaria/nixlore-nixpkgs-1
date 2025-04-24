@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.docling-core: 2.26.4 -> 2.28.0
-Date: Thu, 24 Apr 2025 16:15:39 +0000
-Message-ID: <401487.patch.e6432339227b@nixpkgs.nixlore.dev>
-In-Reply-To: <401487@nixpkgs.nixlore.dev>
-References: <401487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootspec: generalize the bootspec tooling packaging
+Date: Thu, 24 Apr 2025 16:16:37 +0000
+Message-ID: <401484.c2828183237@nixpkgs.nixlore.dev>
+In-Reply-To: <401484@nixpkgs.nixlore.dev>
+References: <401484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401487/commits/e6432339227b3d0ef009501dcacf3b27d29dd831
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401484#issuecomment-2828183237
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docling-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm just confused / surprised, because the most development we've done on it is update dependencies add a json schema validation tool. We've not really even had external contributions, because the tool basically just does what it does. So I'm just a bit unsure what this is all about.
 
-diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
-index c26ff22120b2..5b3ab519150b 100644
---- a/pkgs/development/python-modules/docling-core/default.nix
-+++ b/pkgs/development/python-modules/docling-core/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "docling-core";
--  version = "2.26.4";
-+  version = "2.28.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-core";
-     tag = "v${version}";
--    hash = "sha256-SMjA/OSMKsQkT00kiDz6HLrE+FQoWVQuHvnHhPfJJ0g=";
-+    hash = "sha256-vvaqO9rsXeQUt5+u9aEC1JNvXSgFMgfqNjjZLXjqkmA=";
-   };
- 
-   build-system = [
+I don't know how to make it clearer, unfortunately. So let's maybe leave at it? This change does not impact you, in the sense of extra maintenance or functional change once it lands (e.g. no change in the bootspec package).
+
+Happy to clarify further if you want over a real-time chat medium if you need me to, but I am not sure what to explain further.
+
+DeterminateSystems/bootspec is not a vendor neutral avenue. If we had an organization that could shelter it, this would be great, in the meantime, there's none. I am not interested in my systems among other folks who share the same interest as me having a dependency on that repository. We only want to have the possibility while leaving other folks do their own research and pick their own choices. In the future, there might be divergence in the features provided.

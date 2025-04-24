@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: 0.2.0 -> 0.2.1
-Date: Thu, 24 Apr 2025 20:20:10 +0000
-Message-ID: <400089.merged.1745526010@nixpkgs.nixlore.dev>
-In-Reply-To: <400089@nixpkgs.nixlore.dev>
-References: <400089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.benqprojector: init at 0.1.3
+Date: Thu, 24 Apr 2025 21:37:06 +0000
+Message-ID: <400094.merged.1745530626@nixpkgs.nixlore.dev>
+In-Reply-To: <400094@nixpkgs.nixlore.dev>
+References: <400094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400089
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd910af13b46a2ab858b5db7c2649763aec2a374.
+Merged into master as edc4a59c28797bda08f09a67cf98f0262ae7f910.

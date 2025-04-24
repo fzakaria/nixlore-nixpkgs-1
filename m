@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equalx: init at 0.7.1-unstable-2020-02-26
-Date: Thu, 24 Apr 2025 20:40:26 +0000
-Message-ID: <401374.merged.1745527226@nixpkgs.nixlore.dev>
-In-Reply-To: <401374@nixpkgs.nixlore.dev>
-References: <401374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.18.14 -> 1.18.16
+Date: Thu, 24 Apr 2025 20:41:13 +0000
+Message-ID: <401275.r2792450047@nixpkgs.nixlore.dev>
+In-Reply-To: <401275@nixpkgs.nixlore.dev>
+References: <401275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401374
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401275#pullrequestreview-2792450047
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877b3d722d619d39bdc2d1015e720566a245034c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

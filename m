@@ -1,42 +1,38 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rPackages.scDDboost: fix build
-Date: Thu, 24 Apr 2025 19:55:06 +0000
-Message-ID: <401545.patch.483b356575e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rPackages.bandle: fix build
+Date: Thu, 24 Apr 2025 19:55:07 +0000
+Message-ID: <401545.patch.efcd75030648@nixpkgs.nixlore.dev>
 In-Reply-To: <401545@nixpkgs.nixlore.dev>
 References: <401545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401545/commits/483b356575e4b583b1e7e146ac1e6375d9c7c0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401545/commits/efcd75030648116bcb84a2ca90f4b6a6e5e5baf8
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert unneeded backported fix. It must build on EBSeq fix, because
-EBSeq is a dependency as well.
+revert unneeded backport fix
 ---
- pkgs/development/r-modules/default.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+ pkgs/development/r-modules/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3a23a6b79c7f..0874de40781b 100644
+index 0874de40781b..d8773979e01f 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1777,17 +1777,6 @@ let
-       ];
+@@ -1900,14 +1900,6 @@ let
+       postPatch = "patchShebangs configure";
      });
  
--    scDDboost = old.scDDboost.overrideAttrs (attrs: {
+-    bandle = old.bandle.overrideAttrs (attrs: {
 -      postPatch = ''
--        # https://code.bioconductor.org/browse/scDDboost/commit/f704a727c906075a2e271e9e2db93cf31e3822f5
--        substituteInPlace "DESCRIPTION" \
--          --replace-fail "c++11" "c++14"
--        # https://code.bioconductor.org/browse/scDDboost/commit/74d46e266957b38fe77185fa3ce683f891706538
+-        # https://code.bioconductor.org/browse/bandle/commit/e8f7aaa29c1ba772cee5d51e09b1f500bfee44b8
 -        substituteInPlace "src/Makevars" \
--          --replace-fail "#CXX_STD = CXX11" "CXX_STD = CXX14"
+-          --replace-fail "CXX_STD = CXX11" "CXX_STD = CXX14"
 -      '';
 -    });
 -
-     sf = old.sf.overrideAttrs (attrs: {
-       configureFlags = [
-         "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
+     graper = old.graper.overrideAttrs (attrs: {
+       postPatch = ''
+         substituteInPlace "src/Makevars" \

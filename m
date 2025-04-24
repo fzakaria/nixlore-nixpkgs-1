@@ -1,46 +1,96 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] equalx: init at 0.7.1-unstable-2020-02-26
-Date: Thu, 24 Apr 2025 09:40:07 +0000
-Message-ID: <401374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] equalx: init at 0.7.1-unstable-2020-02-26
+Date: Thu, 24 Apr 2025 09:40:08 +0000
+Message-ID: <401374.patch.d8e98aec7fab@nixpkgs.nixlore.dev>
+In-Reply-To: <401374@nixpkgs.nixlore.dev>
+References: <401374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401374/commits/d8e98aec7fab3cb57d3d2c7f93078dd0646fe89a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/eq/equalx/package.nix | 71 ++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/eq/equalx/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401374
-base-commit: e6d927fcfdc83d09abf2a73afefa36728f7eb579
+diff --git a/pkgs/by-name/eq/equalx/package.nix b/pkgs/by-name/eq/equalx/package.nix
+new file mode 100644
+index 000000000000..8783f6d4e08b
+--- /dev/null
++++ b/pkgs/by-name/eq/equalx/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++
++  # nativeBuildInputs
++  protobuf,
++  qt5,
++  libsForQt5,
++  pkg-config,
++  installShellFiles,
++
++  # buildInputs
++  ghostscript,
++  poppler-utils,
++  exempi,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "equalx";
++  version = "0.7.1-unstable-2020-02-26";
++
++  src = fetchFromGitLab {
++    owner = "q-quark";
++    repo = "equalx";
++    rev = "b7175a574379d86c43cabbdb6071f0b6d40d8e79";
++    hash = "sha256-3KIJk5bTmFjaojjHDurJjEgyvuIf0LHcSi+MrmsRPcg=";
++  };
++  postPatch = ''
++    substituteInPlace equalx.pro \
++      --replace-fail 'git describe --abbrev=0 --tags' 'echo ${finalAttrs.version}'
++  '';
++
++  nativeBuildInputs = [
++    protobuf
++    qt5.qmake
++    qt5.wrapQtAppsHook
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    qt5.qtbase
++    qt5.qtmultimedia
++    libsForQt5.poppler
++    ghostscript
++    poppler-utils
++    exempi
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    installBin equalx
++    installManPage equalx.1
++    install -Dm644 equalx.appdata.xml $out/share/metainfo/eqaulx.appdata.xml
++    install -Dm644 resources/equalx.ico $out/share/icons/hicolor/256x256/apps/equalx.ico
++    install -Dm644 resources/equalx.desktop $out/share/applications/equalx.desktop
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Graphical interface to latex and a bunch of conversion programs";
++    homepage = "https://equalx.sourceforge.io/";
++    mainProgram = "equalx";
++    downloadPage = "https://gitlab.com/q-quark/equalx";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++})

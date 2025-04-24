@@ -1,49 +1,38 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka: get `set` value from `privateBuildPlan`, if it's an attrset
-Date: Thu, 24 Apr 2025 18:53:36 +0000
-Message-ID: <401520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka: get `set` value from `privateBuildPlan`, if it's an attrset
+Date: Thu, 24 Apr 2025 18:53:37 +0000
+Message-ID: <401520.patch.2b9740196cca@nixpkgs.nixlore.dev>
+In-Reply-To: <401520@nixpkgs.nixlore.dev>
+References: <401520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401520/commits/2b9740196ccae11dd164c443b049fc5ca643d8bf
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I find it redundant to set `set`, when a config is supplied.
-
-Getting it from a TOML string would be too tedious, as the second level attr is an arbitrary name.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/io/iosevka/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401520
-base-commit: a6e1e48d3e03f3cfe3cc507c34f4aa186f6ef481
+diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
+index 90f9b1140ad5..353e7ca68813 100644
+--- a/pkgs/by-name/io/iosevka/package.nix
++++ b/pkgs/by-name/io/iosevka/package.nix
+@@ -47,10 +47,12 @@
+   #   sequence = "+>"
+   # '';
+   extraParameters ? null,
+-  # Custom font set name. Required if any custom settings above.
+-  set ? null,
++  # Custom font set name. Required if `extraParameters` is used and/or
++  # if `privateBuildPlan` is a TOML string.
++  set ? privateBuildPlan.family or null,
+ }:
+ 
++assert (builtins.isAttrs privateBuildPlan) -> builtins.hasAttr "family" privateBuildPlan;
+ assert (privateBuildPlan != null) -> set != null;
+ assert (extraParameters != null) -> set != null;
+ 

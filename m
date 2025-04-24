@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecos: 2.0.7 -> 2.0.10
-Date: Thu, 24 Apr 2025 22:50:21 +0000
-Message-ID: <400668.merged.1745535021@nixpkgs.nixlore.dev>
-In-Reply-To: <400668@nixpkgs.nixlore.dev>
-References: <400668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-json: 0.2.12 -> 0.2.13
+Date: Thu, 24 Apr 2025 22:55:00 +0000
+Message-ID: <400670.merged.1745535300@nixpkgs.nixlore.dev>
+In-Reply-To: <400670@nixpkgs.nixlore.dev>
+References: <400670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400670
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c3dec8770a465d59dd20ab48c30f53d72cf378e.
+Merged into master as 6baec771045fe2dc3df7a7c0942a6cff55e5aac5.

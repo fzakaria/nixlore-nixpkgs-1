@@ -1,55 +1,32 @@
-From: "Johan Larsson" <jolars@posteo.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oama: wrap binary with coreutils and keyring manager
-Date: Thu, 24 Apr 2025 11:52:20 +0000
-Message-ID: <401420.patch.8611acd9ba74@nixpkgs.nixlore.dev>
-In-Reply-To: <401420@nixpkgs.nixlore.dev>
-References: <401420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.60.0 -> 0.60.1
+Date: Thu, 24 Apr 2025 11:53:08 +0000
+Message-ID: <401408.c2827346251@nixpkgs.nixlore.dev>
+In-Reply-To: <401408@nixpkgs.nixlore.dev>
+References: <401408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401420/commits/8611acd9ba74caf78e60e2cc896220f5ba68afec
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401408#issuecomment-2827346251
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oa/oama/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oa/oama/package.nix b/pkgs/by-name/oa/oama/package.nix
-index d68fc20ae775..7a282ca82f88 100644
---- a/pkgs/by-name/oa/oama/package.nix
-+++ b/pkgs/by-name/oa/oama/package.nix
-@@ -2,6 +2,12 @@
-   haskell,
-   lib,
-   stdenv,
-+  coreutils,
-+  libsecret,
-+  gnupg,
-+  makeBinaryWrapper,
-+  withLibsecret ? true, # default oama config uses libsecret
-+  withGpg ? false,
- }:
- let
-   inherit (haskell.lib.compose) overrideCabal justStaticExecutables;
-@@ -12,6 +18,19 @@ let
-     maintainers = with lib.maintainers; [ aidalgol ];
- 
-     passthru.updateScript = ./update.sh;
-+
-+    buildDepends = [
-+      makeBinaryWrapper
-+    ];
-+
-+    postInstall = ''
-+      wrapProgram $out/bin/oama \
-+        --prefix PATH : ${
-+          lib.makeBinPath (
-+            [ coreutils ] ++ lib.optional withLibsecret libsecret ++ lib.optional withGpg gnupg
-+          )
-+        }
-+    '';
-   };
- 
-   raw-pkg = haskell.packages.ghc912.callPackage ./generated-package.nix { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401408`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.switchbot
+- python312Packages.pyswitchbot
+- python312Packages.pyswitchbot.dist
+- python313Packages.pyswitchbot
+- python313Packages.pyswitchbot.dist

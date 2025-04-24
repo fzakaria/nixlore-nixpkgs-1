@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "DrTeagle" <DrTeagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-packages: 1.0.0-alpha.6 -> 1.0.0-alpha.7
-Date: Thu, 24 Apr 2025 21:39:34 +0000
-Message-ID: <401497.rc2059274154@nixpkgs.nixlore.dev>
-In-Reply-To: <401497.rc2059188321@nixpkgs.nixlore.dev>
-References: <401497@nixpkgs.nixlore.dev> <401497.rc2059188321@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: CAGE
+Date: Thu, 24 Apr 2025 21:40:03 +0000
+Message-ID: <401332.c2828921530@nixpkgs.nixlore.dev>
+In-Reply-To: <401332@nixpkgs.nixlore.dev>
+References: <401332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#discussion_r2059274154
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401332#issuecomment-2828921530
+X-GitHub-Login: DrTeagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-> @@ -72,7 +72,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> -    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files"
-> +    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files -- \
-> +      --skip operation::tests::copy_dir_to_same_location \
-> +      --skip operation::tests::copy_file_to_same_location \
-> +      --skip operation::tests::copy_file_with_diff_name_to_diff_dir \
-> +      --skip operation::tests::copy_file_with_extension_to_same_loc \
-> +      --skip operation::tests::copy_to_diff_dir_doesnt_dupe_files \
-> +      --skip operation::tests::copying_file_multiple_times_to_same_location"
-
-Got it — please leave a comment.
+I agree it is something to do with my regreet config, but Ive tried everything, removing it completly works and will build, but isnt desired. If I comment everything out but ```programs.regreet.enable = true``` it still fails to build with the same eror

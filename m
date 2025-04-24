@@ -1,17 +1,60 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "jalil-salame" <jalil-salame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Meta] Package request issue template missing (?)
-Date: Thu, 24 Apr 2025 09:25:21 +0000
-Message-ID: <401349.c2826952441@nixpkgs.nixlore.dev>
-In-Reply-To: <401349@nixpkgs.nixlore.dev>
-References: <401349@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_whatstyle_0.1.8_=E2=86=92_0.2.0?=
+Date: Thu, 24 Apr 2025 09:27:27 +0000
+Message-ID: <401366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401349#issuecomment-2826952441
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401366
+X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-scroll down
+### Nixpkgs version
 
-![Image](https://github.com/user-attachments/assets/bd34bf5c-0ba8-456d-be6d-38fc86775956)
+- Unstable (25.05)
+
+### Package name
+
+whatstyle
+
+### Upstream version
+
+0.2.0
+
+### Nixpkgs version
+
+0.1.8
+
+### Changelog
+
+https://github.com/mikr/whatstyle/releases/tag/v0.2.0
+
+### Additional context
+
+Two updates where missed, `0.1.9` and `0.2.0`, the update bot @r-ryantm did do the `0.1.7 -> 0.1.8`, weird.
+
+### Notify maintainers
+
+No maintainers, @dtzWill added the package.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401366

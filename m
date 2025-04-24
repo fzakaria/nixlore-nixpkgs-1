@@ -1,66 +1,87 @@
-From: "John Chadwick" <john@jchw.io>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unshieldv3: init at 0.2.2
-Date: Thu, 24 Apr 2025 04:00:28 +0000
-Message-ID: <401312.patch.3d94ec323e89@nixpkgs.nixlore.dev>
-In-Reply-To: <401312@nixpkgs.nixlore.dev>
-References: <401312@nixpkgs.nixlore.dev>
+Subject: pkgs/gale bad graphics
+Date: Thu, 24 Apr 2025 04:00:51 +0000
+Message-ID: <401313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312/commits/3d94ec323e891bfba958739348d5366a70a732db
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401313
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unshieldv3/package.nix | 41 ++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/un/unshieldv3/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/un/unshieldv3/package.nix b/pkgs/by-name/un/unshieldv3/package.nix
-new file mode 100644
-index 000000000000..d16290f29a20
---- /dev/null
-+++ b/pkgs/by-name/un/unshieldv3/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "unshieldv3";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "wfr";
-+    repo = "unshieldv3";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-ScUlKuvkq4UglEVJL8NreAGDZFLVrEpEBQCZvu7XOrg=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  doCheck = true;
-+  postCheck = ''
-+    for i in $src/test-data/*.Z; do
-+      mkdir -p test
-+      ./unshieldv3 extract $i test
-+    done
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool to extract .Z files from InstallShield V3 (Z) installers";
-+    homepage = "https://github.com/wfr/unshieldv3";
-+    changelog = "https://github.com/wfr/unshieldv3/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "unshieldv3";
-+    maintainers = [ lib.maintainers.jchw ];
-+  };
-+})
+Please select a version.
+
+### Describe the bug
+
+Mesa fails to load
+
+### Steps to reproduce
+
+03:56:17 [INFO] gale v1.5.6 running on linux
+03:56:17 [INFO] connecting to database at /home/redhawk/.local/share/com.kesomannen.gale/data.sqlite3 (exists: true)
+03:56:17 [INFO] migrating legacy save data
+03:56:17 [INFO] switching thunderstore registry to game lethal-company
+03:56:17 [INFO] no cache file found at /home/redhawk/.local/share/com.kesomannen.gale/lethal-company/thunderstore_cache.json
+03:56:17 [INFO] fetching packages for lethal-company, write_directly: true
+03:56:17 [INFO] setup done in 25.958642ms
+03:56:17 [INFO] telemetry is disabled
+MESA-LOADER: failed to open dri: /run/opengl-driver/lib/gbm/dri_gbm.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/gbm, suffix _gbm)
+Failed to create GBM device for DRM node: /dev/dri/renderD128: No such file or directory
+03:56:20 [INFO] fetched 44181 packages for lethal-company in 2.79079245s
+
+
+### Expected behaviour
+
+mesa works
+
+### Screenshots
+
+from that discussion we had before where I said "its gale!"
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.85, NixOS, 24.11 (Vicuna), 24.11.20250421.9684b53`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/yl6bc4g0axk5z4v0lsz8fzpxkc3yv1jl-source`
+
+### Notify maintainers
+
+@TomaSajt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401313

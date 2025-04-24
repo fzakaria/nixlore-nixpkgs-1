@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rancher: 2.11.0 -> 2.11.1
-Date: Thu, 24 Apr 2025 21:20:47 +0000
-Message-ID: <401531.c2828886965@nixpkgs.nixlore.dev>
-In-Reply-To: <401531@nixpkgs.nixlore.dev>
-References: <401531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scenedetect: init at 0.6.6
+Date: Thu, 24 Apr 2025 21:24:34 +0000
+Message-ID: <401450.c2828893435@nixpkgs.nixlore.dev>
+In-Reply-To: <401450@nixpkgs.nixlore.dev>
+References: <401450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401531#issuecomment-2828886965
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401450#issuecomment-2828893435
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 401531`
+Command: `nixpkgs-review pr 401450`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- rancher
+- python312Packages.scenedetect
+- python312Packages.scenedetect.dist
+- python313Packages.scenedetect
+- python313Packages.scenedetect.dist

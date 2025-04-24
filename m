@@ -1,25 +1,27 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-packages: 1.0.0-alpha.6 -> 1.0.0-alpha.7
-Date: Thu, 24 Apr 2025 21:51:47 +0000
-Message-ID: <401497.rc2059293507@nixpkgs.nixlore.dev>
-In-Reply-To: <401497.rc2059189913@nixpkgs.nixlore.dev>
-References: <401497@nixpkgs.nixlore.dev> <401497.rc2059189913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-utils: init at 3.1.1
+Date: Thu, 24 Apr 2025 21:51:51 +0000
+Message-ID: <401219.rc2059293641@nixpkgs.nixlore.dev>
+In-Reply-To: <401219.patch.b9e4c667fd4f@nixpkgs.nixlore.dev>
+References: <401219@nixpkgs.nixlore.dev> <401219.patch.b9e4c667fd4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#discussion_r2059293507
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401219#discussion_r2059293641
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-> @@ -72,7 +72,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->      defaultCargoTestFlags="$cargoTestFlags"
->  
-> -    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files"
-> +    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files -- \
+> diff --git a/pkgs/by-name/gz/gz-utils/package.nix b/pkgs/by-name/gz/gz-utils/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    tag = "gz-utils${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
+> +    hash = "sha256-fYzysdB608jfMb/EbqiGD4hXmPxcaVTUrt9Wx0dBlto=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    gz-cmake
+> +    spdlog
 
-> Ideally, we want to disable the `runtime` feature of the `compio` crate during tests.
-
-I gave this a try, but compio requires either "io_uring" or "polling" be enabled to build, and the tests fail with both.
+`spdlog` should be under `buildInputs`

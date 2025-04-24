@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.getjump: 2.7.2 -> 2.7.3
-Date: Thu, 24 Apr 2025 10:49:33 +0000
-Message-ID: <401389.c2827178390@nixpkgs.nixlore.dev>
-In-Reply-To: <401389@nixpkgs.nixlore.dev>
-References: <401389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django-annoying: 0.10.7 -> 0.10.8
+Date: Thu, 24 Apr 2025 10:51:22 +0000
+Message-ID: <401391.c2827182351@nixpkgs.nixlore.dev>
+In-Reply-To: <401391@nixpkgs.nixlore.dev>
+References: <401391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401389#issuecomment-2827178390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401391#issuecomment-2827182351
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 401389`
+Command: `nixpkgs-review pr 401391`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 5 packages built:
 
-- python312Packages.getjump
-- python312Packages.getjump.dist
-- python313Packages.getjump
-- python313Packages.getjump.dist
+- python312Packages.django-annoying
+- python312Packages.django-annoying.dist
+- python313Packages.django-annoying
+- python313Packages.django-annoying.dist
+- tandoor-recipes

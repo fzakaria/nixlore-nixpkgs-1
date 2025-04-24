@@ -1,15 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 135.0.7049.95 -> 135.0.7049.114
-Date: Thu, 24 Apr 2025 12:13:01 +0000
-Message-ID: <401266.merged.1745496781@nixpkgs.nixlore.dev>
-In-Reply-To: <401266@nixpkgs.nixlore.dev>
-References: <401266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.77.97 -> 1.77.101
+Date: Thu, 24 Apr 2025 12:13:56 +0000
+Message-ID: <401416.r2790876212@nixpkgs.nixlore.dev>
+In-Reply-To: <401416@nixpkgs.nixlore.dev>
+References: <401416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401266
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401416#pullrequestreview-2790876212
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 48d97d2812b5e3ae7b4f9380a6028eb562a67cf0.
+Approved.
+
+LGTM on Darwin
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401416`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

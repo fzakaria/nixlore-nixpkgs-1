@@ -1,48 +1,65 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging] shaderc: 2024.0 -> 2025.2, koboldcpp: 1.86.2 -> 1.92
-Date: Thu, 24 Apr 2025 11:58:32 +0000
-Message-ID: <401421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] shaderc: 2024.0 -> 2025.2
+Date: Thu, 24 Apr 2025 11:58:33 +0000
+Message-ID: <401421.patch.09cb6d71cebf@nixpkgs.nixlore.dev>
+In-Reply-To: <401421@nixpkgs.nixlore.dev>
+References: <401421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401421/commits/09cb6d71cebfa868d3210ea6459e648c6ceeef53
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.92
-Diff: https://github.com/LostRuins/koboldcpp/compare/v1.86.2...v1.92
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/google/shaderc/compare/v2024.0...v2025.2
 ---
+ pkgs/development/compilers/shaderc/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401421
-base-commit: ae8989f50db4b15f0fc3c235fe1208d4004793e3
+diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
+index cbbb42b62cfc..82c032985c86 100644
+--- a/pkgs/development/compilers/shaderc/default.nix
++++ b/pkgs/development/compilers/shaderc/default.nix
+@@ -16,25 +16,25 @@ let
+   glslang = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "glslang";
+-    rev = "6be56e45e574b375d759b89dad35f780bbd4792f";
+-    hash = "sha256-tktdsj4sxwQHBavHzu1x8H28RrIqSQs/fp2TQcVCm2g=";
++    rev = "15.3.0";
++    hash = "sha256-HwFP4KJuA+BMQVvBWV0BCRj9U5I3CLEU+5bBtde2f6w=";
+   };
+   spirv-tools = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Tools";
+-    rev = "360d469b9eac54d6c6e20f609f9ec35e3a5380ad";
+-    hash = "sha256-Bned5Pa6zCFByfNvqD0M5t3l4uAJYkDlpe6wu8e7a3U=";
++    rev = "v2025.1";
++    hash = "sha256-2Wv0dxVQ8NvuDRTcsXkH1GKmuA6lsIuwTl0j6kbTefo=";
+   };
+   spirv-headers = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Headers";
+-    rev = "4183b260f4cccae52a89efdfcdd43c4897989f42";
+-    hash = "sha256-RKjw3H1z02bl6730xsbo38yjMaOCsHZP9xJOQbmWpnw=";
++    rev = "vulkan-sdk-1.4.309.0";
++    hash = "sha256-Q1i6i5XimULuGufP6mimwDW674anAETUiIEvDQwvg5Y=";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "shaderc";
+-  version = "2024.0";
++  version = "2025.2";
+ 
+   outputs = [
+     "out"
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     owner = "google";
+     repo = "shaderc";
+     rev = "v${version}";
+-    hash = "sha256-Cwp7WbaKWw/wL9m70wfYu47xoUGQW+QGeoYhbyyzstQ=";
++    hash = "sha256-u3gmH2lrkwBTZg9j4jInQceXK4MUWhKZPSPsN98mEkk=";
+   };
+ 
+   postPatch = ''

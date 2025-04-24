@@ -1,34 +1,29 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ssh-openpgp-auth: 0.2.2 -> 0.2.3
-Date: Thu, 24 Apr 2025 10:46:29 +0000
-Message-ID: <401398.patch.008fd08f9355@nixpkgs.nixlore.dev>
-In-Reply-To: <401398@nixpkgs.nixlore.dev>
-References: <401398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.yara-x: 0.13.0 -> 0.14.0
+Date: Thu, 24 Apr 2025 10:47:30 +0000
+Message-ID: <401369.c2827173833@nixpkgs.nixlore.dev>
+In-Reply-To: <401369@nixpkgs.nixlore.dev>
+References: <401369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401398/commits/008fd08f9355fdff0f236994e31491edb099531a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401369#issuecomment-2827173833
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/ssh-openpgp-auth/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ss/ssh-openpgp-auth/package.nix b/pkgs/by-name/ss/ssh-openpgp-auth/package.nix
-index 73f88ceeee1c..38c8e026ca14 100644
---- a/pkgs/by-name/ss/ssh-openpgp-auth/package.nix
-+++ b/pkgs/by-name/ss/ssh-openpgp-auth/package.nix
-@@ -2,8 +2,8 @@
- 
- callPackage ./generic.nix {
-   pname = "ssh-openpgp-auth";
--  version = "0.2.2";
--  srcHash = "sha256-5ew6jT6Zr54QYaWFQIGYXd8sqC3yHHZjPfoaCossm8o=";
--  cargoHash = "sha256-PHJiyq7zovn7EA7jDLJQxjxu2ErPHqBMwAlJpb5UVQY=";
-+  version = "0.2.3";
-+  srcHash = "sha256-YS8/q8faWSRNciR03wwiiGGgkvZqb5Euto22pde53C8=";
-+  cargoHash = "sha256-rBkKQAq1IAc4udS65RvprQe6knxyAFKxCWKGW5k5te4=";
-   metaDescription = "Command-line tool that provides client-side functionality to transparently verify the identity of remote SSH hosts";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401369`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yara-x
+- python312Packages.yara-x.dist
+- python313Packages.yara-x
+- python313Packages.yara-x.dist

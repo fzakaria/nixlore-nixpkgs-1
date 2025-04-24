@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pymiele: 0.2.0 -> 0.3.6
-Date: Thu, 24 Apr 2025 11:17:01 +0000
-Message-ID: <401406.c2827243896@nixpkgs.nixlore.dev>
-In-Reply-To: <401406@nixpkgs.nixlore.dev>
-References: <401406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1-psy: 2.3.0-B-unstable-2025-02-02 -> 3.0.2-unstable-2025-04-21
+Date: Thu, 24 Apr 2025 11:22:31 +0000
+Message-ID: <401379.c2827256246@nixpkgs.nixlore.dev>
+In-Reply-To: <401379@nixpkgs.nixlore.dev>
+References: <401379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401406#issuecomment-2827243896
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401379#issuecomment-2827256246
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Well it's just been a few days. I am gonna go ahead and merge this.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401406`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-custom-components.miele
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pymiele
-- python312Packages.pymiele.dist
-- python313Packages.pymiele
-- python313Packages.pymiele.dist
+No objection.

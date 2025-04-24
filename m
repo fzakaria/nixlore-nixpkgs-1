@@ -1,15 +1,18 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: 2.5.4.38621 -> 2.6.1.40902
-Date: Thu, 24 Apr 2025 15:40:24 +0000
-Message-ID: <399253.c2828084800@nixpkgs.nixlore.dev>
-In-Reply-To: <399253@nixpkgs.nixlore.dev>
-References: <399253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: add goSum attribute to make goModules rebuild
+Date: Thu, 24 Apr 2025 16:23:17 +0000
+Message-ID: <399532.c2828199438@nixpkgs.nixlore.dev>
+In-Reply-To: <399532@nixpkgs.nixlore.dev>
+References: <399532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399253#issuecomment-2828084800
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399532#issuecomment-2828199438
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following the discussion in #401463 would you mind bumping to 2.6.1 in order to get the fixes for CVE-2025-43014, CVE-2025-43013 and CVE-2025-42921?
+> That isn't what I asked, you're ignoring the potential (though in this case unlikely, given that Cole apologised) for conflict of interest that was clearly pointed out.
+
+I am sorry, but I will not judge maintainers on what they can hypothetical do wrong. I know @cole-h for a long time and trust him. 
+This is a zero-rebuild change that improves the usability for every buildGoModule user. I find it on the other hand problematic that are you creating an environment in which it's no longer possible for people to openly get payed to do what they love without getting accused of misconduct.

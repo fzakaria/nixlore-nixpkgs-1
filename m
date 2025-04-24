@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "lunaticare" <lunaticare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nh: change `FLAKE` variable to `NH_FLAKE`; improve option docs
-Date: Thu, 24 Apr 2025 21:45:44 +0000
-Message-ID: <401255.merged.1745531144@nixpkgs.nixlore.dev>
-In-Reply-To: <401255@nixpkgs.nixlore.dev>
-References: <401255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unionfs-fuse: add Darwin support
+Date: Thu, 24 Apr 2025 21:49:48 +0000
+Message-ID: <401242.c2828944079@nixpkgs.nixlore.dev>
+In-Reply-To: <401242@nixpkgs.nixlore.dev>
+References: <401242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401255
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401242#issuecomment-2828944079
+X-GitHub-Login: lunaticare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0f33d852d58fc7a6cac37a065fa7c5c3b68f718.
+@orivej could you please review?

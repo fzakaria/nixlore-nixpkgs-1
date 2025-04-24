@@ -1,27 +1,119 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cplay-ng: 5.3.1 -> 5.4.0
-Date: Thu, 24 Apr 2025 17:47:09 +0000
-Message-ID: <400334.rc2058949719@nixpkgs.nixlore.dev>
-In-Reply-To: <400334.rc2052671618@nixpkgs.nixlore.dev>
-References: <400334@nixpkgs.nixlore.dev> <400334.rc2052671618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: wrap with required dependencies
+Date: Thu, 24 Apr 2025 18:03:46 +0000
+Message-ID: <400415.c2828468321@nixpkgs.nixlore.dev>
+In-Reply-To: <400415@nixpkgs.nixlore.dev>
+References: <400415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400334#discussion_r2058949719
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400415#issuecomment-2828468321
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cplay-ng/package.nix b/pkgs/by-name/cp/cplay-ng/package.nix
-> @@ -1,32 +1,27 @@
-> [...]
-> -
-> -  build-system = [
-> -    python3.pkgs.setuptools
-> -  ];
-> +  nativeBuildInputs = [ makeWrapper ];
->  
-> -  pyproject = true;
-> +  build-system = [ python3Packages.setuptools ];
+## `nixpkgs-review` result
 
-@emaryn you marked the conversation as resolved, but you didn't comment or push anything, so I unresolved it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400415`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 94 packages built:
+
+- addwater
+- adwsteamgtk
+- ags
+- biblioteca
+- binary
+- blanket
+- blueprint-compiler
+- bottles
+- bottles-unwrapped
+- cartero
+- cartridges
+- cassette
+- cavalier
+- chance
+- clapgrep
+- cobang
+- commit
+- confy
+- decibels
+- denaro
+- design
+- devtoolbox
+- dialect
+- diebahn
+- door-knocker
+- dosage-tracker
+- dynamic-wallpaper
+- eartag
+- elastic
+- escambo
+- eyedropper
+- flare-signal
+- flowtime
+- folio
+- footage
+- forge-sparks
+- fretboard
+- gdm-settings
+- geopard
+- giara
+- gnome-extension-manager
+- gnome-feeds
+- gnome-frog
+- gnome-graphs
+- gnome-solanum
+- goldwarden
+- gradience
+- halftone
+- health
+- hydrapaper
+- identity
+- imaginer
+- impression
+- jogger
+- junction
+- keypunch
+- komikku
+- lact
+- letterpress
+- lock
+- memorado
+- mission-center
+- morphosis
+- multiplex
+- muzika
+- newsflash
+- notify-client
+- overskride
+- paper-plane
+- parabolic
+- passes
+- pinit
+- pipeline
+- pomodoro-gtk
+- raider
+- recordbox
+- refine
+- showtime
+- speedtest
+- spot
+- swaysettings
+- switcheroo
+- tagger
+- tangram
+- televido
+- textpieces
+- turnon
+- upscaler
+- valuta
+- video-trimmer
+- wayfarer
+- webfontkitgenerator
+- whatip
+- wildcard

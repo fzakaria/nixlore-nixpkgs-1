@@ -1,61 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cx-freeze: 8.0.0 -> 8.2.0
-Date: Thu, 24 Apr 2025 01:02:33 +0000
-Message-ID: <401270.c2825891965@nixpkgs.nixlore.dev>
-In-Reply-To: <401270@nixpkgs.nixlore.dev>
-References: <401270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.cargoSetupHook: remove references to build directory in binaries
+Date: Thu, 24 Apr 2025 01:04:15 +0000
+Message-ID: <401281.rc2057136757@nixpkgs.nixlore.dev>
+In-Reply-To: <401281.patch.ecc86b38f6da@nixpkgs.nixlore.dev>
+References: <401281@nixpkgs.nixlore.dev> <401281.patch.ecc86b38f6da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401270#issuecomment-2825891965
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#discussion_r2057136757
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+> @@ -36,6 +36,13 @@ cargoSetupPostUnpackHook() {
+> [...]
+>  EOF
+>  
+> +    local buildTop="/build-top"
+> +    if [ -n "$NIX_BUILD_TOP" ]; then
+> +      buildTop="$NIX_BUILD_TOP"
+> +    fi
+> +
+> +    substituteInPlace .cargo/config.toml --subst-var-by BUILD_TOP "$buildTop"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is bash, so this can be simplified to just using a variable substitution modifier
 
-Command: `nixpkgs-review pr 401270`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- easyabc
-- python312Packages.cx-freeze
-- python312Packages.cx-freeze.dist
-- python313Packages.cx-freeze
-- python313Packages.cx-freeze.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- easyabc
-- python312Packages.cx-freeze
-- python312Packages.cx-freeze.dist
-- python313Packages.cx-freeze
-- python313Packages.cx-freeze.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.cx-freeze
-- python312Packages.cx-freeze.dist
-- python313Packages.cx-freeze
-- python313Packages.cx-freeze.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.cx-freeze
-- python312Packages.cx-freeze.dist
-- python313Packages.cx-freeze
-- python313Packages.cx-freeze.dist
+```suggestion
+    substituteInPlace .cargo/config.toml --subst-var-by BUILD_TOP "${NIX_BUILD_TOP:-/build-top}"
+```

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schismtracker: 20250313 -> 20250415
-Date: Thu, 24 Apr 2025 22:33:38 +0000
-Message-ID: <401576.patch.b19e8eb4dfa3@nixpkgs.nixlore.dev>
-In-Reply-To: <401576@nixpkgs.nixlore.dev>
-References: <401576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] domination: add updateScript, 1.3.1 -> 1.3.3
+Date: Thu, 24 Apr 2025 22:35:56 +0000
+Message-ID: <401577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401576/commits/b19e8eb4dfa34dfbdfa9dc9b1a4a2c459ca69281
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401577
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/schismtracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #377627.
 
-diff --git a/pkgs/by-name/sc/schismtracker/package.nix b/pkgs/by-name/sc/schismtracker/package.nix
-index 738a85d9d2ac..0994fea35340 100644
---- a/pkgs/by-name/sc/schismtracker/package.nix
-+++ b/pkgs/by-name/sc/schismtracker/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "schismtracker";
--  version = "20250313";
-+  version = "20250415";
- 
-   src = fetchFromGitHub {
-     owner = "schismtracker";
-     repo = "schismtracker";
-     tag = version;
--    hash = "sha256-AiQ5+HTosVOR+Z5+uT6COMLvkGS3zvXtkCkg16MhVf4=";
-+    hash = "sha256-VK2XdixejaoG6P1X3XG8Ow4H6CF3sNwAveJ4cCxdLuQ=";
-   };
- 
-   # If we let it try to get the version from git, it will fail and fall back
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401577
+base-commit: 9204750b34cae1a8347ab4b5588115edfeebc6d7

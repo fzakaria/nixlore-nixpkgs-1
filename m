@@ -1,15 +1,15 @@
-From: "xgroleau" <xgroleau@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slint-lsp: 1.10.0 -> 1.11.0
-Date: Thu, 24 Apr 2025 14:23:52 +0000
-Message-ID: <401447.c2827843591@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 14:24:01 +0000
+Message-ID: <401447.merged.1745504641@nixpkgs.nixlore.dev>
 In-Reply-To: <401447@nixpkgs.nixlore.dev>
 References: <401447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401447#issuecomment-2827843591
-X-GitHub-Login: xgroleau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401447
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e7f582779cbca97f6fcfdfb9c20b5b162b3895d9.

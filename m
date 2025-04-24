@@ -1,17 +1,28 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1-psy: 2.3.0-B-unstable-2025-02-02 -> 3.0.2-unstable-2025-04-21
-Date: Thu, 24 Apr 2025 10:38:42 +0000
-Message-ID: <401379.c2827152340@nixpkgs.nixlore.dev>
-In-Reply-To: <401379@nixpkgs.nixlore.dev>
-References: <401379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-container-registry: Update maintainers
+Date: Thu, 24 Apr 2025 10:38:47 +0000
+Message-ID: <401350.rc2058078214@nixpkgs.nixlore.dev>
+In-Reply-To: <401350.patch.08a0cc126a24@nixpkgs.nixlore.dev>
+References: <401350@nixpkgs.nixlore.dev> <401350.patch.08a0cc126a24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401379#issuecomment-2827152340
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401350#discussion_r2058078214
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah looks like the repo got archived a few days ago. There's a fork that upstream recommends to use, which has not seen any new development, considering it is only 2 days old. Also CC @illdefined as you might be interested.
+> diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+> @@ -35,13 +35,7 @@ buildGoModule rec {
+> [...]
+> -    maintainers =
+> -      with maintainers;
+> -      [
+> -        leona
+> -        yayayayaka
+> -      ]
+> -      ++ teams.cyberus.members;
+> +    teams = with teams; [ gitlab cyberius ];
 
-That’s very unfortunate. Should we switch to the new repo or wait to see how things develop first?
+Eval error for some reason? Even though 
+ we are following https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#teams-var-meta-teams ?

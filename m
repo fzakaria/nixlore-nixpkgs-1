@@ -1,18 +1,24 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] beeper: fix post extract commands and prevent updates
-Date: Thu, 24 Apr 2025 22:38:45 +0000
-Message-ID: <401415.r2792650536@nixpkgs.nixlore.dev>
-In-Reply-To: <401415@nixpkgs.nixlore.dev>
-References: <401415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: use correct version of xercesc
+Date: Thu, 24 Apr 2025 22:39:00 +0000
+Message-ID: <401057.rc2059338801@nixpkgs.nixlore.dev>
+In-Reply-To: <401057.patch.f47d7861e24e@nixpkgs.nixlore.dev>
+References: <401057@nixpkgs.nixlore.dev> <401057.patch.f47d7861e24e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401415#pullrequestreview-2792650536
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401057#discussion_r2059338801
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ov/ovftool/package.nix b/pkgs/by-name/ov/ovftool/package.nix
+> @@ -85,6 +85,15 @@ let
+>    };
+>  
+>    ovftoolSystem = ovftoolSystems.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+> +
+> +  # Regrettably, we need to compile this version or else ovftool complains about unknown symbols.
+> +  ovftool-xercesc = xercesc.overrideAttrs (prev: rec {
 
-`wrap` issue Subject to more discussion in #399356 
-However the auto-update fix looks good
+lame

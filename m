@@ -1,22 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages.bolt: add experimental bolt hook
-Date: Thu, 24 Apr 2025 14:15:13 +0000
-Message-ID: <375435.rc2058555445@nixpkgs.nixlore.dev>
-In-Reply-To: <375435.rc2058218972@nixpkgs.nixlore.dev>
-References: <375435@nixpkgs.nixlore.dev> <375435.rc2058218972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
+Date: Thu, 24 Apr 2025 14:28:47 +0000
+Message-ID: <375330.c2827858295@nixpkgs.nixlore.dev>
+In-Reply-To: <375330@nixpkgs.nixlore.dev>
+References: <375330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375435#discussion_r2058555445
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2827858295
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/bolt/default.nix b/pkgs/development/compilers/llvm/common/bolt/default.nix
-> @@ -16,6 +16,7 @@
->    patches ? [ ],
->    devExtraCmakeFlags ? [ ],
->    fetchpatch,
-> +  substituteAll,
+I don’t have time to review this for 25.05, but copying initial impressions from https://github.com/NixOS/nixpkgs/pull/401317#issuecomment-2827854531:
 
-Done
+> it’s unclear to me why we want to override `libxml2`, `python3`, and `ninja` in the general LLVM bulld. Bootstrapping concerns like that are usually handled in `stdenv` stage overlays, such as in the Darwin `stdenv`. `python3.pkgs.pyyaml` instead of `python3Packages.pyyaml` likely breaks splicing.

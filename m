@@ -1,325 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.pygame{,-ce}: unbreak on darwin
-Date: Thu, 24 Apr 2025 09:58:21 +0000
-Message-ID: <401206.c2827040533@nixpkgs.nixlore.dev>
-In-Reply-To: <401206@nixpkgs.nixlore.dev>
-References: <401206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: 1.26.3 -> 1.28.0
+Date: Thu, 24 Apr 2025 09:58:36 +0000
+Message-ID: <401380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401206#issuecomment-2827040533
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401380
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+https://nginx.org/en/CHANGES-1.28
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 401206`
+Command: `nixpkgs-review pr 401380`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 9 packages built:
 
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 78 packages built:
-
-- SDL2_classic_image
-- SDL2_classic_mixer
-- SDL2_classic_mixer.dev
-- SDL2_classic_mixer_2_0
-- SDL2_classic_mixer_2_0.dev
-- SDL2_classic_ttf
-- _20kly
-- brutalmaze
-- brutalmaze.dist
-- drum-machine
-- easyabc
-- endgame-singularity
-- endgame-singularity.dist
-- frescobaldi
-- frescobaldi.dist
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
-- pysolfc
-- pysolfc.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.gym
-- python312Packages.gym.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pyautogui
-- python312Packages.pyautogui.dist
-- python312Packages.pygame
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
-- python312Packages.pygame.dist
-- python312Packages.pygetwindow
-- python312Packages.pygetwindow.dist
-- python312Packages.pyrect
-- python312Packages.pyrect.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.gym
-- python313Packages.gym.dist
-- python313Packages.open-interpreter
-- python313Packages.open-interpreter.dist
-- python313Packages.pyautogui
-- python313Packages.pyautogui.dist
-- python313Packages.pygame
-- python313Packages.pygame-ce
-- python313Packages.pygame-ce.dist
-- python313Packages.pygame-gui
-- python313Packages.pygame-gui.dist
-- python313Packages.pygame.dist
-- python313Packages.pygetwindow
-- python313Packages.pygetwindow.dist
-- python313Packages.pyrect
-- python313Packages.pyrect.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- video2midi
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+- nginx (nginxStable)
+- nginx.doc (nginxStable.doc)
+- nginxShibboleth
+- nginxShibboleth.doc
+- tests.testers.lycheeLinkCheck.network
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 78 packages built:
-
-- SDL2_classic_image
-- SDL2_classic_mixer
-- SDL2_classic_mixer.dev
-- SDL2_classic_mixer_2_0
-- SDL2_classic_mixer_2_0.dev
-- SDL2_classic_ttf
-- _20kly
-- brutalmaze
-- brutalmaze.dist
-- drum-machine
-- easyabc
-- endgame-singularity
-- endgame-singularity.dist
-- frescobaldi
-- frescobaldi.dist
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
-- pysolfc
-- pysolfc.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.gym
-- python312Packages.gym.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pyautogui
-- python312Packages.pyautogui.dist
-- python312Packages.pygame
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
-- python312Packages.pygame.dist
-- python312Packages.pygetwindow
-- python312Packages.pygetwindow.dist
-- python312Packages.pyrect
-- python312Packages.pyrect.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.gym
-- python313Packages.gym.dist
-- python313Packages.open-interpreter
-- python313Packages.open-interpreter.dist
-- python313Packages.pyautogui
-- python313Packages.pyautogui.dist
-- python313Packages.pygame
-- python313Packages.pygame-ce
-- python313Packages.pygame-ce.dist
-- python313Packages.pygame-gui
-- python313Packages.pygame-gui.dist
-- python313Packages.pygame.dist
-- python313Packages.pygetwindow
-- python313Packages.pygetwindow.dist
-- python313Packages.pyrect
-- python313Packages.pyrect.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- video2midi
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- frescobaldi
-- frescobaldi.dist
-
-  :white_check_mark: 51 packages built:
-
-- SDL2_classic_image
-- SDL2_classic_mixer
-- SDL2_classic_mixer.dev
-- SDL2_classic_mixer_2_0
-- SDL2_classic_mixer_2_0.dev
-- SDL2_classic_ttf
-- _20kly
-- endgame-singularity
-- endgame-singularity.dist
-- pysolfc
-- pysolfc.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.gym
-- python312Packages.gym.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pygame
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
-- python312Packages.pygame.dist
-- python312Packages.pygetwindow
-- python312Packages.pygetwindow.dist
-- python312Packages.pyrect
-- python312Packages.pyrect.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.gym
-- python313Packages.gym.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pygame
-- python313Packages.pygame-ce
-- python313Packages.pygame-ce.dist
-- python313Packages.pygame-gui
-- python313Packages.pygame-gui.dist
-- python313Packages.pygame.dist
-- python313Packages.pygetwindow
-- python313Packages.pygetwindow.dist
-- python313Packages.pyrect
-- python313Packages.pyrect.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- frescobaldi
-- frescobaldi.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-
-  :white_check_mark: 53 packages built:
-
-- SDL2_classic_image
-- SDL2_classic_mixer
-- SDL2_classic_mixer.dev
-- SDL2_classic_mixer_2_0
-- SDL2_classic_mixer_2_0.dev
-- SDL2_classic_ttf
-- _20kly
-- endgame-singularity
-- endgame-singularity.dist
-- pysolfc
-- pysolfc.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.gym
-- python312Packages.gym.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pygame
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
-- python312Packages.pygame.dist
-- python312Packages.pygetwindow
-- python312Packages.pygetwindow.dist
-- python312Packages.pyrect
-- python312Packages.pyrect.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.gym
-- python313Packages.gym.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pygame
-- python313Packages.pygame-ce
-- python313Packages.pygame-ce.dist
-- python313Packages.pygame-gui
-- python313Packages.pygame-gui.dist
-- python313Packages.pygame.dist
-- python313Packages.pygetwindow
-- python313Packages.pygetwindow.dist
-- python313Packages.pyrect
-- python313Packages.pyrect.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/401380
+base-commit: 30a7bc1176cd9cd066cd75b9339872fa985a6379

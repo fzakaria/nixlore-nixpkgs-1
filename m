@@ -1,33 +1,47 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-utils: init at 3.1.1
-Date: Thu, 24 Apr 2025 11:52:06 +0000
-Message-ID: <401219.rc2058203056@nixpkgs.nixlore.dev>
-In-Reply-To: <401219.patch.b9e4c667fd4f@nixpkgs.nixlore.dev>
-References: <401219@nixpkgs.nixlore.dev> <401219.patch.b9e4c667fd4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oama: wrap binary with libsecret and gpg optionally
+Date: Thu, 24 Apr 2025 11:52:19 +0000
+Message-ID: <401420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401219#discussion_r2058203056
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401420
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-utils/package.nix b/pkgs/by-name/gz/gz-utils/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    gz-cmake
-> +    spdlog
-> +  ];
-> +
-> +  meta = {
-> +    description = "General purpose utility classes and functions for the Gazebo libraries";
-> +    homepage = "${core_address}gazebosim.org/home";
-> +    changelog = "${core_address}github.com/gazebosim/${finalAttrs.pname}/blob/${tag_version}/Changelog.md";
+This PR patches binaries for `secret-tool`, `gpg`, and `uname`, which are used in oama.
 
-Creating an attr just for https makes the code unnecessary hard to read, also using `finalAttrs.src.tag` would be nicer so that `"gz-utils${lib.versions.major finalAttrs.version}_${finalAttrs.version}"` can still be used directly in the tag attr of fetchFromGitHub.
+## Things done
 
-Note: only https part is blocking for me.
-```suggestion
-    homepage = "https://gazebosim.org/home";
-    changelog = "https://github.com/gazebosim/${finalAttrs.pname}/blob/${finalAttrs.src.tag}/Changelog.md";
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401420
+base-commit: 4781f6b6c120a45b85325148dfa96c0b882485d5

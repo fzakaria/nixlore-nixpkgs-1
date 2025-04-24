@@ -1,39 +1,36 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] haskellPackages.brillo*: allow bytestring >= 0.12
-Date: Thu, 24 Apr 2025 19:01:19 +0000
-Message-ID: <401526.patch.34438325fe5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] haskellPackages.crucible-symio: provide missing test dep yices
+Date: Thu, 24 Apr 2025 19:01:20 +0000
+Message-ID: <401526.patch.3efab1b56758@nixpkgs.nixlore.dev>
 In-Reply-To: <401526@nixpkgs.nixlore.dev>
 References: <401526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/34438325fe5aa275f6393c2c9fc1857f80aa4050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/3efab1b56758ac3a996ac1e5a7ab3b43ff50a989
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The next version(s) of brillo* won't need these overrides as the
-dependency on bytestring has been removed in the upstream repository.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/haskell-modules/configuration-nix.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b16d1bd26562..20108c46d032 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3094,6 +3094,14 @@ self: super:
-     assert super.hw-bits.version == "0.7.2.2";
-     doJailbreak super.hw-bits;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index cc5b50fe65e8..6cf25e6ca3bd 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -818,6 +818,13 @@ builtins.intersectAttrs super {
+   # The test-suite requires a running PostgreSQL server.
+   Frames-beam = dontCheck super.Frames-beam;
  
-+  # 2025-04-23: jailbreak to allow bytestring >= 0.12
-+  brillo-rendering = lib.warnIf (
-+    super.brillo-rendering.version != "1.13.3"
-+  ) "haskellPackages.brillo-rendering override can be dropped" doJailbreak super.brillo-rendering;
-+  brillo = lib.warnIf (
-+    super.brillo.version != "1.13.3"
-+  ) "haskellPackages.brillo override can be dropped" doJailbreak super.brillo;
++  # Test suite requires yices to be in PATH
++  crucible-symio = overrideCabal (drv: {
++    testToolDepends = drv.testToolDepends or [ ] ++ [
++      pkgs.yices
++    ];
++  }) super.crucible-symio;
 +
-   # 2025-04-13: jailbreak to allow th-abstraction >= 0.7
-   crucible =
-     assert super.crucible.version == "0.7.2";
+   # Compile manpages (which are in RST and are compiled with Sphinx).
+   futhark =
+     overrideCabal

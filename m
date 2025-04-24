@@ -1,15 +1,18 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.5.16 -> 0.5.18
-Date: Thu, 24 Apr 2025 08:03:04 +0000
-Message-ID: <401309.c2826722177@nixpkgs.nixlore.dev>
-In-Reply-To: <401309@nixpkgs.nixlore.dev>
-References: <401309@nixpkgs.nixlore.dev>
+Subject: [Meta] Package request issue template missing (?)
+Date: Thu, 24 Apr 2025 08:04:44 +0000
+Message-ID: <401349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401309#issuecomment-2826722177
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401349
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I thought about creating a package request issue, but while I see older issues (apparently) following a template (like this one https://github.com/NixOS/nixpkgs/issues/400124), this kind of template seems to be missing from the template list.
+
+Am I getting something wrong? Was there a change the last week?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401349

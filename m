@@ -1,17 +1,52 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "habere-et-dispertire" <habere-et-dispertire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: fix tests in darwin sandbox
-Date: Thu, 24 Apr 2025 17:42:10 +0000
-Message-ID: <401214.c2828381968@nixpkgs.nixlore.dev>
-In-Reply-To: <401214@nixpkgs.nixlore.dev>
-References: <401214@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rakudo_2025.03_=E2=86=92_2025.04?=
+Date: Thu, 24 Apr 2025 17:42:57 +0000
+Message-ID: <401507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401214#issuecomment-2828381968
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401507
+X-GitHub-Login: habere-et-dispertire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's about the principle, @prusnak -- you didn't even give me time to respond, instead force-pushing and merging.
+### Nixpkgs version
 
-@n8henrie Yeah, I just looked at Console.app and iteratively added rules to the sandbox. There was actually a red herring that I added at first, but then removed as I went through and double checked everything. Let me know if you have any other questions (feel free to reply here, find me on Matrix or via email, or ping me in any sandbox-related issues -- happy to help).
+2.28.3
+
+### Package name
+
+rakudo
+
+### Upstream version
+
+2025.04
+
+### Nixpkgs version
+
+2025.03
+
+### Changelog
+
+https://github.com/rakudo/rakudo/blob/main/docs/ChangeLog
+
+### Additional context
+
+2025.03 just in and working fine -- thank you @stigtsp , @thoughtpolice for keeping raku current on nixos with 2025.04.
+
+_Merci encore !_ 💐 🍬
+
+### Notify maintainers
+
+@stigtsp , @thoughtpolice
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401507

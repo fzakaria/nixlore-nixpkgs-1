@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3-image: add option to disable stb and modernize
-Date: Wed, 23 Apr 2025 16:35:22 +0000
-Message-ID: <400078.c2824891004@nixpkgs.nixlore.dev>
-In-Reply-To: <400078@nixpkgs.nixlore.dev>
-References: <400078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] discord: 0.0.89 -> 0.0.91
+Date: Thu, 24 Apr 2025 12:12:17 +0000
+Message-ID: <400060.merged.1745496737@nixpkgs.nixlore.dev>
+In-Reply-To: <400060@nixpkgs.nixlore.dev>
+References: <400060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400078#issuecomment-2824891004
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400060
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good, just figured if anyone had an idea then you. If this is just spooky and accepted as spooky, thats fine by me too.
+Merged into release-24.11 as 9f8795c3564ce2ef314d1492000c2998c4c7ed5a.

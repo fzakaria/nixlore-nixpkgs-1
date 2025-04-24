@@ -1,17 +1,23 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosmic-packages: 1.0.0-alpha.6 -> 1.0.0-alpha.7
-Date: Thu, 24 Apr 2025 20:39:10 +0000
-Message-ID: <401497.c2828804675@nixpkgs.nixlore.dev>
-In-Reply-To: <401497@nixpkgs.nixlore.dev>
-References: <401497@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 20:39:58 +0000
+Message-ID: <401497.rc2059194530@nixpkgs.nixlore.dev>
+In-Reply-To: <401497.rc2059189913@nixpkgs.nixlore.dev>
+References: <401497@nixpkgs.nixlore.dev> <401497.rc2059189913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#issuecomment-2828804675
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#discussion_r2059194530
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be nice to have one commit per package, but failing that, should be squashed into a single commit, because the way it's structured at the moment, there's an intermediate state where things will be broken due to patches being removed before the update.
+> diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+> @@ -72,7 +72,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>      defaultCargoTestFlags="$cargoTestFlags"
+>  
+> -    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files"
+> +    cargoTestFlags="$defaultCargoTestFlags --package cosmic-files -- \
 
-I think we should also be adding the nixos-cosmic contributors who added some of these fixes as commit authors, and separate commits will make that easier.
+Ideally, we want to disable the `runtime` feature of the `compio` crate during tests.

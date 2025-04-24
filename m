@@ -1,63 +1,50 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdbm: backport upstream fix for musl
-Date: Thu, 24 Apr 2025 21:28:13 +0000
-Message-ID: <401563.patch.8cd77b42db60@nixpkgs.nixlore.dev>
-In-Reply-To: <401563@nixpkgs.nixlore.dev>
-References: <401563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dvr-scan: init at 1.8.2
+Date: Thu, 24 Apr 2025 21:29:39 +0000
+Message-ID: <401564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401563/commits/8cd77b42db60c055f7275744779564cab2216e8a
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401564
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdbm/package.nix              |  1 +
- .../gd/gdbm/upstream-musl-ssize_t-fix.patch   | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/gd/gdbm/upstream-musl-ssize_t-fix.patch
+Required PR:
+- [x] #401450
 
-diff --git a/pkgs/by-name/gd/gdbm/package.nix b/pkgs/by-name/gd/gdbm/package.nix
-index 8edf67ea8926..45707a5a4d4b 100644
---- a/pkgs/by-name/gd/gdbm/package.nix
-+++ b/pkgs/by-name/gd/gdbm/package.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Remove on next release.
-     ./upstream-darwin-clock-nanosleep-fix.patch
-     ./upstream-lockwait-test-fixes.patch
-+    ./upstream-musl-ssize_t-fix.patch
-   ];
- 
-   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
-diff --git a/pkgs/by-name/gd/gdbm/upstream-musl-ssize_t-fix.patch b/pkgs/by-name/gd/gdbm/upstream-musl-ssize_t-fix.patch
-new file mode 100644
-index 000000000000..79f5b3b16eef
---- /dev/null
-+++ b/pkgs/by-name/gd/gdbm/upstream-musl-ssize_t-fix.patch
-@@ -0,0 +1,25 @@
-+From 39ef0347f78ef691c9ad815360198f577043ce4c Mon Sep 17 00:00:00 2001
-+From: Sergey Poznyakoff <gray@gnu.org>
-+Date: Mon, 24 Mar 2025 07:56:00 +0200
-+Subject: Add missing include
-+
-+* tools/gdbmapp.h: Include sys/types.h
-+---
-+ tools/gdbmapp.h | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/tools/gdbmapp.h b/tools/gdbmapp.h
-+index 3ea826b..e20253a 100644
-+--- a/tools/gdbmapp.h
-++++ b/tools/gdbmapp.h
-+@@ -16,6 +16,7 @@
-+ 
-+ #include <stdlib.h>
-+ #include <stdarg.h>
-++#include <sys/types.h>
-+ #include "gettext.h"
-+ #ifdef HAVE_LOCALE_H
-+ # include <locale.h>
-+-- 
-+cgit v1.1
-+
+Note for testing: this package provides a CLI binary and a GUI binary. GUI is based on `tkinter` which is why it is added as dependency.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401564
+base-commit: 88e6d067973ce34d0bf5944c062a4c358ca4f883

@@ -1,12 +1,12 @@
 From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Thu, 24 Apr 2025 19:17:24 +0000
-Message-ID: <361571.rc2059083406@nixpkgs.nixlore.dev>
-In-Reply-To: <361571.rc2057513484@nixpkgs.nixlore.dev>
-References: <361571@nixpkgs.nixlore.dev> <361571.rc2057513484@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 19:18:09 +0000
+Message-ID: <361571.rc2059084195@nixpkgs.nixlore.dev>
+In-Reply-To: <361571.rc2057513922@nixpkgs.nixlore.dev>
+References: <361571@nixpkgs.nixlore.dev> <361571.rc2057513922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2059083406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2059084195
 X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
 > @@ -0,0 +1,433 @@
 > [...]
+> +    logDirectory = mkOption {
 > +      type = types.path;
-> +      default = "/etc/pihole";
-> +      internal = true;
+> +      default = "/var/log/pihole";
 > +      description = ''
-> +        Path for pihole configuration.
-> +        pihole does not currently support any path other than /etc/pihole.
+> +        Path for pihole log files.
+> +        pihole does not support any path other than /var/log/pihole.
 > +      '';
 > +    };
 
-Makes sense - I previously thought `internal` was the best method for that
+This path is now properly configurable in v6, so it can be set by users

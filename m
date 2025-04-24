@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-ppx_deriving_json: 5.9.1 -> 6.0.0
-Date: Sat, 19 Apr 2025 22:24:11 +0000
-Message-ID: <379239.closed.1745101451@nixpkgs.nixlore.dev>
-In-Reply-To: <379239@nixpkgs.nixlore.dev>
-References: <379239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk: 21.0.5+11 -> 21.0.6+7
+Date: Thu, 24 Apr 2025 20:53:06 +0000
+Message-ID: <379073.c2828834051@nixpkgs.nixlore.dev>
+In-Reply-To: <379073@nixpkgs.nixlore.dev>
+References: <379073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379239
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379073#issuecomment-2828834051
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This update was eventually done in #399380.

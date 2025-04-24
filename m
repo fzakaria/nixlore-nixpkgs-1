@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cargo-geiger: 0.11.7 -> 0.12.0, migrate to new apple sdk
-Date: Thu, 24 Apr 2025 19:39:48 +0000
-Message-ID: <397897.merged.1745523588@nixpkgs.nixlore.dev>
-In-Reply-To: <397897@nixpkgs.nixlore.dev>
-References: <397897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_33-bin: mark as insecure because it's EOL, electron-source.electron_33: remove as it's EOL
+Date: Thu, 24 Apr 2025 23:31:54 +0000
+Message-ID: <397918.c2829068548@nixpkgs.nixlore.dev>
+In-Reply-To: <397918@nixpkgs.nixlore.dev>
+References: <397918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397897
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397918#issuecomment-2829068548
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5297420bba350807d726457e7e45e1b57d774f9c.
+Semi-related, but https://github.com/NixOS/nixpkgs/pull/395977 is a PR that addresses the last leftover `electron_32` usage.

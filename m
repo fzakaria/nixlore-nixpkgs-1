@@ -1,27 +1,35 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dformat: init at 0.15.2
-Date: Thu, 24 Apr 2025 17:06:39 +0000
-Message-ID: <401429.rc2058887643@nixpkgs.nixlore.dev>
-In-Reply-To: <401429.patch.fc81f11cc158@nixpkgs.nixlore.dev>
-References: <401429@nixpkgs.nixlore.dev> <401429.patch.fc81f11cc158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinytag: 2.1.0 -> 2.1.1
+Date: Thu, 24 Apr 2025 17:07:08 +0000
+Message-ID: <401452.c2828302652@nixpkgs.nixlore.dev>
+In-Reply-To: <401452@nixpkgs.nixlore.dev>
+References: <401452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401429#discussion_r2058887643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401452#issuecomment-2828302652
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/df/dformat/package.nix b/pkgs/by-name/df/dformat/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    install -Dm755 bin/dfmt -t $out/bin
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Formatter for D source code";
-> +    homepage = "https://github.com/dlang-community/dfmt";
-> +    license = lib.licenses.boost;
+## `nixpkgs-review` result
 
-add yourself as a maintainer or find a willing adopter, please.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401452`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.podgen
+- python312Packages.podgen.dist
+- python312Packages.pyatv
+- python312Packages.pyatv.dist
+- python312Packages.tinytag
+- python312Packages.tinytag.dist
+- python313Packages.pyatv
+- python313Packages.pyatv.dist
+- python313Packages.tinytag
+- python313Packages.tinytag.dist

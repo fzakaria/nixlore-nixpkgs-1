@@ -1,47 +1,70 @@
-From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
+From: "Ilya Savitsky" <ilya.savitsky@codethink.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tact: init at 1.6.7
-Date: Thu, 24 Apr 2025 11:51:25 +0000
-Message-ID: <401419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tact: init at 1.6.7
+Date: Thu, 24 Apr 2025 11:51:26 +0000
+Message-ID: <401419.patch.c98ce2985f07@nixpkgs.nixlore.dev>
+In-Reply-To: <401419@nixpkgs.nixlore.dev>
+References: <401419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401419/commits/c98ce2985f077ba84683fffe11e3c991e0c9b320
 X-GitHub-Login: ipsavitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change adds a compiler for the tact language used widely in TON blockchain
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/tact/package.nix | 45 ++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tact/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401419
-base-commit: cea2ae6d021864957940aede166b0bc01aa8607c
+diff --git a/pkgs/by-name/ta/tact/package.nix b/pkgs/by-name/ta/tact/package.nix
+new file mode 100644
+index 000000000000..5d57f473bad3
+--- /dev/null
++++ b/pkgs/by-name/ta/tact/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  pkgs,
++  stdenv,
++  nodejs,
++  fetchYarnDeps,
++  yarnConfigHook,
++  yarnBuildHook,
++  yarnInstallHook,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tact";
++  version = "1.6.7";
++  src = fetchFromGitHub {
++    owner = "tact-lang";
++    repo = "tact";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-U1ZRob6lE/kAEVZ5XnXgeimrXPvdccUhxdCNIzP6Rj0=";
++  };
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/yarn.lock";
++    hash = "sha256-7uQOXoFHAnZe+8KUgoHPMDkiOKUzQsj8ppHX3CR7RLI=";
++  };
++
++  yarnBuildScript = "build:fast";
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    nodejs
++  ];
++
++  meta = {
++    description = "Tact compiler for TON blockchain";
++    changelog = "https://github.com/tact-lang/tact/releases/tag/v${finalAttrs.version}";
++    homepage = "https://tact-lang.org/";
++    maintainers = with lib.maintainers; [ ipsavitsky ];
++    mainProgram = "tact"; # but also contains tact-fmt and unboc
++    license = lib.licenses.mit;
++  };
++})

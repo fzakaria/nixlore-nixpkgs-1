@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-rq: 2.10.1 -> 3.0
-Date: Sat, 19 Apr 2025 21:12:32 +0000
-Message-ID: <360463.closed.1745097152@nixpkgs.nixlore.dev>
-In-Reply-To: <360463@nixpkgs.nixlore.dev>
-References: <360463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] angr-management: init at 9.2.130
+Date: Thu, 24 Apr 2025 18:50:25 +0000
+Message-ID: <360310.c2828574443@nixpkgs.nixlore.dev>
+In-Reply-To: <360310@nixpkgs.nixlore.dev>
+References: <360310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360463
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360310#issuecomment-2828574443
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@fabaff Just following up, what can we do to get this merged?

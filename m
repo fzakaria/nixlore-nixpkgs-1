@@ -1,47 +1,57 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gfn-electron: 2.1.3 -> 2.2.0
-Date: Thu, 24 Apr 2025 16:27:46 +0000
-Message-ID: <401490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gfn-electron: 2.1.3 -> 2.2.0
+Date: Thu, 24 Apr 2025 16:27:47 +0000
+Message-ID: <401490.patch.3910beead2d2@nixpkgs.nixlore.dev>
+In-Reply-To: <401490@nixpkgs.nixlore.dev>
+References: <401490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401490/commits/3910beead2d2735e7e60385ddcf08815539b3a15
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/hmlendea/gfn-electron/compare/refs/tags/v2.1.3...refs/tags/v2.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gf/gfn-electron/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401490
-base-commit: acd6de32b94ba222f49c34d9db57a32b7da8e9c7
+diff --git a/pkgs/by-name/gf/gfn-electron/package.nix b/pkgs/by-name/gf/gfn-electron/package.nix
+index 37eb0397f94f..576a87024575 100644
+--- a/pkgs/by-name/gf/gfn-electron/package.nix
++++ b/pkgs/by-name/gf/gfn-electron/package.nix
+@@ -5,9 +5,10 @@
+   electron,
+   nix-update-script,
+   makeBinaryWrapper,
++  python3,
+ }:
+ let
+-  version = "2.1.3";
++  version = "2.2.0";
+ in
+ buildNpmPackage {
+   pname = "gfn-electron";
+@@ -17,12 +18,18 @@ buildNpmPackage {
+     owner = "hmlendea";
+     repo = "gfn-electron";
+     tag = "v${version}";
+-    hash = "sha256-o5p7INuyrs4Fw0uoP9f3UpqpmJzHIFSBCBTTU2NfUMQ=";
++    hash = "sha256-DwrNCgBp0CD+HYXRMDsu0aKEKzG7k/tk7oATJc30DlE=";
+   };
+ 
+-  npmDepsHash = "sha256-xp9uZAMrsPut91tQD3XfeENr7fXFg2bE89xShG1AcZk=";
++  npmDepsHash = "sha256-2v5qTTGhdG1EEK8v50LLYz5jE/36lBm1PKQl6HfqhCU=";
+ 
+-  nativeBuildInputs = [ makeBinaryWrapper ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    # node_modules/node-gyp/gyp/pylib/gyp/input.py
++    #   from distutils.version import StrictVersion
++    # ModuleNotFoundError: No module named 'distutils'
++    (python3.withPackages (ps: with ps; [ setuptools ]))
++  ];
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+ 

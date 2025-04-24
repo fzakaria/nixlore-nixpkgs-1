@@ -1,95 +1,84 @@
-From: "DataHearth" <dev@antoine-langlois.net>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dvr-scan: init at 1.8.2
-Date: Thu, 24 Apr 2025 21:29:40 +0000
-Message-ID: <401564.patch.90c987c15c1a@nixpkgs.nixlore.dev>
-In-Reply-To: <401564@nixpkgs.nixlore.dev>
-References: <401564@nixpkgs.nixlore.dev>
+Subject: Add `libconfuse` support to `pkgs.formats`
+Date: Thu, 24 Apr 2025 21:34:45 +0000
+Message-ID: <401565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401564/commits/90c987c15c1a24301d299fe3b1d38d202d54e8a0
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401565
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dv/dvr-scan/package.nix | 70 ++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/dv/dvr-scan/package.nix
+`libconfuse `is a C library for reading config files. It defines its own config DSL, which is lightly documented [in this tutorial](https://www.nongnu.org/confuse/tutorial-html/index.html), but to see the complete set of features, you need to read [cfgtest.c](https://github.com/libconfuse/libconfuse/blob/v3.3/examples/cfgtest.c), which shows off everything it can do.
 
-diff --git a/pkgs/by-name/dv/dvr-scan/package.nix b/pkgs/by-name/dv/dvr-scan/package.nix
-new file mode 100644
-index 000000000000..5dde8095b105
---- /dev/null
-+++ b/pkgs/by-name/dv/dvr-scan/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  writableTmpDirAsHomeHook,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "dvr-scan";
-+  version = "1.8.2";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Breakthrough";
-+    repo = "DVR-Scan";
-+    tag = "v${version}-release";
-+    hash = "sha256-+1liOZu8360aQlNwWaJXJQS/0POT9bTcIUkDg/v4lxU=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    numpy
-+    opencv-contrib-python
-+    pillow
-+    platformdirs
-+    scenedetect
-+    screeninfo
-+    tqdm
-+
-+    # GUI application
-+    tkinter
-+  ];
-+
-+  nativeBuildInputs = with python3Packages; [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "opencv-contrib-python"
-+  ];
-+
-+  disabledTests = [
-+    # frame number mismatches with opencv 4.13+ (upstream issue #257)
-+    "test_pre_event_shift_with_frame_skip"
-+    "test_start_end_time"
-+    "test_start_duration"
-+    "test_default"
-+    "test_concatenate"
-+    "test_scan_only"
-+    "test_quiet_mode"
-+    "test_config_file"
-+  ];
-+
-+  meta = {
-+    description = "Find and extract motion events in videos";
-+    longDescription = ''
-+      Command-line application that automatically detects motion events in video files (e.g. security camera footage). DVR-Scan looks for areas in footage containing motion, and saves each event to a separate video clip. DVR-Scan is free and open-source software, and works on Windows, Linux, and Mac.
-+    '';
-+    homepage = "https://www.dvr-scan.com";
-+    changelog = "https://github.com/Breakthrough/DVR-Scan/releases/tag/v${version}-release";
-+    mainProgram = "dvr-scan";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ DataHearth ];
-+  };
-+}
+[I asked about this in discourse](https://discourse.nixos.org/t/is-there-a-way-to-use-pkgs-formats-with-libconfuse/62836/3). @aanderse pointed me to watchdogd, which has support for a simple subset of libconfig [(bool, int, float, str)](https://github.com/NixOS/nixpkgs/blob/26d499fc9f1d567283d5d56fcf367edd815dba1d/nixos/modules/services/monitoring/watchdogd.nix#L55-L58).
+
+Missing features include:
+
+- lists: https://www.nongnu.org/confuse/tutorial-html/ar01s03.html
+  ```
+  delays = {145.12345, .6,42, 4.987e2}
+  ```
+- [sections](https://github.com/libconfuse/libconfuse/blob/v3.3/examples/test.conf#L42-L49) (and [nested sections](https://github.com/libconfuse/libconfuse/blob/v3.3/examples/test.conf#L46-L48))
+  - Note that sections must have a "name", but need not have a "title". For example:
+    ```
+    bookmark ftp.du.se {
+      // I am a section! My name is "bookmark", my title is "ftp.du.se"
+    }
+
+    bookmark {
+      // I am a section! My name is "bookmark" and I have no title.
+    }
+    ```
+- Function calls:
+  ```
+  /* functions can be called with variable number of arguments
+   */
+  func( "one", "two", 'three',four )
+  func( 1, 2 )
+  ```
+- Multiline strings, strings with quotes, etc. I'm pretty sure this is somewhat broken in watchdogd right now:
+  ```
+  multiline-value = "line1
+  line2"
+
+  value-with-quote = "this is a double quote: \", isn't it nice?"
+  ```
+
+- TBD (see this discussion: https://github.com/NixOS/nixpkgs/pull/397316#discussion_r2061269753) if we should escape env var references like this:
+
+  ```
+  conf-dir = "${HOME}/.config"
+  ```
+
+  I fear if we don't, users will be surprised when they try to set string
+  options to literal values that happen to look like `${...}`. It would also be
+  nice to have some mechanism for people to truly include env var references,
+  though. Hopefully there's prior art in `pkgs.formats` we can pattern off of here.
+
+There are other features that I don't think nixpkgs needs to support:
+
+- Including other conf files. Justification: the nixpkgs module system already gives us a good mechanism for modular configuration.
+  ```
+  include(inc.conf)
+  ```
+- Appending to lists. Justification: the nixpkgs module system already gives us a good mechanism for modular configuration.
+  ```
+  delays = {145.12345, .6,42, 4.987e2}
+  delays += {0.1, 0.2, 0.3}
+  ```
+- Optional quoting of strings. Justification: we can always quote strings.
+  ```
+  string-value = look-ma-no-quotes!
+  ```
+- Newline continuation characters. Justification: we can always continue long strings on a single line.
+  ```
+  directory = '/pub/dir with spaces/\
+  more'       # continued on next line
+  ```
+- Various forms of commenting. Justification: we can put comments in our nix code that generates the libconfig instead.
+- Various forms of representing integers: hex, octal, etc. Justification: we can always use the same (base 10) format for numbers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401565

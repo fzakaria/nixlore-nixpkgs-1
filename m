@@ -1,17 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools: passthru postExtract option to wrapType2
-Date: Thu, 24 Apr 2025 22:05:52 +0000
-Message-ID: <399356.c2828968108@nixpkgs.nixlore.dev>
-In-Reply-To: <399356@nixpkgs.nixlore.dev>
-References: <399356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-du: 1.2.2 -> 1.2.3
+Date: Thu, 24 Apr 2025 22:11:22 +0000
+Message-ID: <399294.merged.1745532682@nixpkgs.nixlore.dev>
+In-Reply-To: <399294@nixpkgs.nixlore.dev>
+References: <399294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399356#issuecomment-2828968108
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399294
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, `./beepertexts.desktop` should work (at least I would guess that, since `src` is set to the extracted contents)
-
-Wow, that would make much more sense! Let me give it a try. @timon-schelling in that case I think we would still want the `postExtract` in `wrapType2` so we can collapse everything into `wrapType2` and make it much easier to follow.
+Merged into master as 72d0e3c03f1b5f0e59bb92744d6dcfc3bc5a2843.

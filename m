@@ -1,19 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unshieldv3: init at 0.2.2
-Date: Thu, 24 Apr 2025 13:45:23 +0000
-Message-ID: <401312.r2791273644@nixpkgs.nixlore.dev>
-In-Reply-To: <401312@nixpkgs.nixlore.dev>
-References: <401312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yay: 12.4.2 -> 12.5.0
+Date: Thu, 24 Apr 2025 13:46:36 +0000
+Message-ID: <401438.merged.1745502396@nixpkgs.nixlore.dev>
+In-Reply-To: <401438@nixpkgs.nixlore.dev>
+References: <401438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312#pullrequestreview-2791273644
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401438
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you!
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Merged into master as 17b85183a0d1664cabc8d735d0af947dc145a28f.

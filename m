@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
-Date: Thu, 24 Apr 2025 11:35:46 +0000
-Message-ID: <394610.rc2058177557@nixpkgs.nixlore.dev>
-In-Reply-To: <394610.rc2049560863@nixpkgs.nixlore.dev>
-References: <394610@nixpkgs.nixlore.dev> <394610.rc2049560863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.trino-python-client: 0.322.0 -> 0.323.0
+Date: Thu, 24 Apr 2025 16:03:31 +0000
+Message-ID: <394971.merged.1745510611@nixpkgs.nixlore.dev>
+In-Reply-To: <394971@nixpkgs.nixlore.dev>
+References: <394971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#discussion_r2058177557
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1004,6 +1004,36 @@ with pkgs;
-> [...]
-> +      }
-> +      (
-> +        writeScript "patch-pc.sh" ''
-> +          fixupOutputHooks+=(autoPatchPcHook)
-> +
-> +          autoPatchPcHook() (
-> +              # Some packages list their own libraries as deps, they should be searched first in case of cyclic deps
-> +              export PKG_CONFIG_PATH_${pkgconf.suffixSalt}="$prefix/lib/pkgconfig:$prefix/share/pkgconfig:$PKG_CONFIG_PATH"
-
-It's the package variable override environment variables that don't work with pkgconf.
+Merged into master as b3bf48212efe6a3ae8da4853f9e3932357c0e27d.

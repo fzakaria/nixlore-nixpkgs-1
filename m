@@ -1,24 +1,28 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
-Date: Thu, 24 Apr 2025 13:54:28 +0000
-Message-ID: <400351.rc2058509809@nixpkgs.nixlore.dev>
-In-Reply-To: <400351.rc2058199803@nixpkgs.nixlore.dev>
-References: <400351@nixpkgs.nixlore.dev> <400351.rc2058199803@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 14:04:21 +0000
+Message-ID: <400351.c2827749881@nixpkgs.nixlore.dev>
+In-Reply-To: <400351@nixpkgs.nixlore.dev>
+References: <400351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#discussion_r2058509809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#issuecomment-2827749881
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-> @@ -336,6 +336,9 @@
->    There is also a breaking change in the handling of CUDA. Instead of using a CUDA compatible jaxlib
->    as before, you can use plugins like `python3Packages.jax-cuda12-plugin`.
->  
-> +- `allowAliases` being disabled now throws an error, added `allowVariants` to hold things like
-> +  `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc.
-> +
+> OK, I tried it. I need:
+> 
+>     * `pkgsBolt`: `nix-build --arg crossSystem '{ system="x86_64-linux"; useBolt=true; }' -A hello`
+> 
+>     * `pkgsLLVM`: `nix-build --arg crossSystem '{ system="x86_64-linux"; useLLVM=true; linker="lld"; }' -A hello`
+> 
+> 
+> Really annoying that I have to pass my own system as well. Doing `nix-build -A pkgsBolt.hello`... is so much easier.
 
-I've adjusted it.
+I feel like this kinda answers itself. Plus, once #365057 is merged and we stop supporting `useLLVM` it'll be even more complicated since you will have to supply each attribute specifically.
+
+> Maybe we can introduce some kind of attribute-based-config system for CLI UX?
+
+I agree but I think we should stick to the variants approach until we're able to design a better system. It'll also likely be some amount of time we want both for compatibility.

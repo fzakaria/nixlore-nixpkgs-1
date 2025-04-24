@@ -1,79 +1,39 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.11] fcgi: 2.4.2 -> 2.4.5
-Date: Thu, 24 Apr 2025 10:15:14 +0000
-Message-ID: <401385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fcgi: 2.4.2 -> 2.4.3
+Date: Thu, 24 Apr 2025 10:15:15 +0000
+Message-ID: <401385.patch.99f1c2465023@nixpkgs.nixlore.dev>
+In-Reply-To: <401385@nixpkgs.nixlore.dev>
+References: <401385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401385/commits/99f1c24650236225e52ed21e616fdb5c9a8556e7
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-23016.
-
-Backports of #398682, #365118 and #372031.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401385`
-
+(cherry picked from commit c66232084acb7077cd8730b03e471e2dbac28821)
 ---
-### `x86_64-linux`
+ pkgs/by-name/fc/fcgi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :fast_forward: 1 package marked as broken and skipped:
-
-- valum
-
-  :white_check_mark: 14 packages built:
-
-- fcgi
-- fcgiwrap
-- fileshelter
-- haskellPackages.fastcgi
-- haskellPackages.fastcgi.doc
-- haskellPackages.happstack-fastcgi
-- haskellPackages.happstack-fastcgi.doc
-- lms
-- mapcache
-- mapserver
-- qgis
-- qgis-ltr
-- shibboleth-sp
-- wt (wt4)
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401385
-base-commit: 5630cf13cceac06cefe9fc607e8dfa8fb342dde3
+diff --git a/pkgs/by-name/fc/fcgi/package.nix b/pkgs/by-name/fc/fcgi/package.nix
+index 95ab22961ce4..9096aa413c93 100644
+--- a/pkgs/by-name/fc/fcgi/package.nix
++++ b/pkgs/by-name/fc/fcgi/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fcgi";
+-  version = "2.4.2";
++  version = "2.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "FastCGI-Archives";
+     repo = "fcgi2";
+     rev = finalAttrs.version;
+-    hash = "sha256-4U/Mc2U7tK/fo4B9NBwYKzDuLApvSzWR4mqWzZ00H8o=";
++    hash = "sha256-P8wkiURBc5gV0PxwemkIIpTPOpug6YIZE//3j5U76K0=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];

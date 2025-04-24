@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-staging: 0.81.1 -> 0.82.1
-Date: Thu, 24 Apr 2025 20:19:26 +0000
-Message-ID: <400173.merged.1745525966@nixpkgs.nixlore.dev>
-In-Reply-To: <400173@nixpkgs.nixlore.dev>
-References: <400173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dscanner: init at 0.15.2
+Date: Thu, 24 Apr 2025 20:19:49 +0000
+Message-ID: <400353.rc2059165373@nixpkgs.nixlore.dev>
+In-Reply-To: <400353.rc2059105682@nixpkgs.nixlore.dev>
+References: <400353@nixpkgs.nixlore.dev> <400353.rc2059105682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400173
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400353#discussion_r2059165373
+X-GitHub-Login: ipsavitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f45558b5055b72e4c19d5944da2ce3adbcb8471.
+> diff --git a/pkgs/by-name/ds/dscanner/package.nix b/pkgs/by-name/ds/dscanner/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    runHook preInstall
+> +    install -Dm755 bin/dscanner -t $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Swiss-army knife for D source code";
+> +    changelog = "https://github.com/dlang-community/D-Scanner/releases/tag/${src.rev}";
+
+Thank you, fixed

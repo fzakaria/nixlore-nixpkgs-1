@@ -1,15 +1,30 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: CAGE
-Date: Thu, 24 Apr 2025 10:24:05 +0000
-Message-ID: <401332.c2827106884@nixpkgs.nixlore.dev>
-In-Reply-To: <401332@nixpkgs.nixlore.dev>
-References: <401332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomekit: 3.2.13 -> 3.2.14
+Date: Thu, 24 Apr 2025 10:24:14 +0000
+Message-ID: <401357.c2827107511@nixpkgs.nixlore.dev>
+In-Reply-To: <401357@nixpkgs.nixlore.dev>
+References: <401357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401332#issuecomment-2827106884
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401357#issuecomment-2827107511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking back at it now, it is in dire need of clarification on where things are and where they should be, but I am not maintaining anything of import, so forgive the mess
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401357`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.homekit_controller
+- python312Packages.aiohomekit
+- python312Packages.aiohomekit.dist
+- python313Packages.aiohomekit
+- python313Packages.aiohomekit.dist

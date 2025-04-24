@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.meraki: 2.0.1 -> 2.0.2
-Date: Thu, 24 Apr 2025 16:19:49 +0000
-Message-ID: <401488.patch.836183d9bdca@nixpkgs.nixlore.dev>
-In-Reply-To: <401488@nixpkgs.nixlore.dev>
-References: <401488@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: COSMIC tests failing on `aarch64-linux`
+Date: Thu, 24 Apr 2025 16:21:58 +0000
+Message-ID: <401485.c2828196192@nixpkgs.nixlore.dev>
+In-Reply-To: <401485@nixpkgs.nixlore.dev>
+References: <401485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401488/commits/836183d9bdca31a00fd21a62d451fefa02e1ee04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401485#issuecomment-2828196192
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meraki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
-index ccf53702e4f1..522b854245f3 100644
---- a/pkgs/development/python-modules/meraki/default.nix
-+++ b/pkgs/development/python-modules/meraki/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "meraki";
--  version = "2.0.1";
-+  version = "2.0.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "meraki";
-     repo = "dashboard-api-python";
-     tag = version;
--    hash = "sha256-/zRPwPIpKQ56kjBA+zaQefVek51nd+3jlvm5jIz/Ekg=";
-+    hash = "sha256-n2iSnxdjMZvYTG/GWU4NnaoA4+A0JIhHj49j4+T10sU=";
-   };
- 
-   pythonRelaxDeps = [
+What's surprising here is that the same tests, without enabling 3D acceleration run just fine on `x86_64-linux`. Now, one variable between this is that my x86 system has a dGPU while none of my aarch64 systems have one. While this is a variable, I don't think a GPU needs to be dedicated. Mainly because COSMIC works just fine on my aforementioned Rock 5 Model B with GPU acceleration using the Panthor driver from Mesa.

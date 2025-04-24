@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kargo: 1.4.1 -> 1.4.3
-Date: Thu, 24 Apr 2025 04:33:56 +0000
-Message-ID: <401320.patch.3901e62af367@nixpkgs.nixlore.dev>
-In-Reply-To: <401320@nixpkgs.nixlore.dev>
-References: <401320@nixpkgs.nixlore.dev>
+Subject: Re: pgadmin4-desktopmode: runs in flask app despite SERVER_MODE=False
+Date: Thu, 24 Apr 2025 04:37:26 +0000
+Message-ID: <401204.c2826361481@nixpkgs.nixlore.dev>
+In-Reply-To: <401204@nixpkgs.nixlore.dev>
+References: <401204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401320/commits/3901e62af36717973d9550cd6793df49b3503940
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401204#issuecomment-2826361481
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kargo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ka/kargo/package.nix b/pkgs/by-name/ka/kargo/package.nix
-index 674b81ec60dc..398c38e263e6 100644
---- a/pkgs/by-name/ka/kargo/package.nix
-+++ b/pkgs/by-name/ka/kargo/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "kargo";
--  version = "1.4.1";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "akuity";
-     repo = "kargo";
-     tag = "v${version}";
--    hash = "sha256-yLBq3zc9GcuLaS/Muup+15vpj99bHV2ImGvL4UuMuj4=";
-+    hash = "sha256-qrMvEVKOUsRjIfnY/u7o56oPxCWXZbj+XU6c8/7fugQ=";
-   };
- 
-   vendorHash = "sha256-1J/9AXKU6jLZh6B5jWCoQeStborTOGjxFkZ1Vk2Yw+8=";
+You are absolutely right. This would require to package `electron` as well. Currently, the `desktop-mode` only applies the config for a personal installation for single-user, but still runs in the normal webbrowser. I never thought of this as a problem and the work to make electron work seems like quite a hassle.
+Do you have a specific work case which requires `pgadmin` to not run in the browser? I'm open about suggestions and/or PRs to implement an electron-based desktop mode 👍

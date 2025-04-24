@@ -1,13 +1,13 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Thu, 24 Apr 2025 19:23:20 +0000
-Message-ID: <361571.rc2059090489@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 19:48:44 +0000
+Message-ID: <361571.rc2059123202@nixpkgs.nixlore.dev>
 In-Reply-To: <361571.rc2057528780@nixpkgs.nixlore.dev>
 References: <361571@nixpkgs.nixlore.dev> <361571.rc2057528780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2059090489
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2059123202
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +            types.port
 > +            types.str
 
-The whole option submodule stuff? I thought providing a structured value was an improvement over the obscure suffix system they use, but I don't feel too strongly about it
+Oh wait, I just didn't read it correctly. For some reason I though you were parsing the strings, but it's a pihole thing.
+Maybe put a link to the documentation for the suffix system stuff.

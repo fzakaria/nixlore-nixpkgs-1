@@ -1,33 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unshieldv3: init at 0.2.2
-Date: Thu, 24 Apr 2025 11:41:51 +0000
-Message-ID: <401312.c2827317980@nixpkgs.nixlore.dev>
-In-Reply-To: <401312@nixpkgs.nixlore.dev>
-References: <401312@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pngout
+Date: Thu, 24 Apr 2025 11:44:34 +0000
+Message-ID: <401076.c2827324209@nixpkgs.nixlore.dev>
+In-Reply-To: <401076@nixpkgs.nixlore.dev>
+References: <401076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312#issuecomment-2827317980
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401076#issuecomment-2827324209
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401312`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
+This got fixed in unstable a couple of months ago: #377269 but I guess it hasn't been backported yet...

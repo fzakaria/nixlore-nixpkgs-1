@@ -1,52 +1,48 @@
-From: "Stefan Wiehler" <me@sephalon.net>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.sun2: init at 3.3.5
-Date: Thu, 24 Apr 2025 21:20:51 +0000
-Message-ID: <401561.patch.16c02b918569@nixpkgs.nixlore.dev>
-In-Reply-To: <401561@nixpkgs.nixlore.dev>
-References: <401561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] n26: init at unstable-2025-04-24
+Date: Thu, 24 Apr 2025 21:24:20 +0000
+Message-ID: <401558.rc2059258177@nixpkgs.nixlore.dev>
+In-Reply-To: <401558.patch.4a2d572e28a7@nixpkgs.nixlore.dev>
+References: <401558@nixpkgs.nixlore.dev> <401558.patch.4a2d572e28a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401561/commits/16c02b918569a95766e692f42852f98853b35817
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401558#discussion_r2059258177
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5e2ecd1196af2795f278d34ff294cf3b87b431b)
----
- .../custom-components/sun2/package.nix        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/sun2/package.nix
+> diff --git a/pkgs/by-name/n2/n26/package.nix b/pkgs/by-name/n2/n26/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-diff --git a/pkgs/servers/home-assistant/custom-components/sun2/package.nix b/pkgs/servers/home-assistant/custom-components/sun2/package.nix
-new file mode 100644
-index 000000000000..b707d666ee26
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/sun2/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "pnbruckner";
-+  domain = "sun2";
-+  version = "3.3.5";
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = "ha-sun2";
-+    tag = version;
-+    hash = "sha256-aR9tQw1d64RWuwc9QLhTP0z4TdaKeRfN0p7lMdWUpgw=";
-+  };
-+
-+  meta = rec {
-+    description = "Home Assistant Sun2 sensor";
-+    homepage = "https://github.com/pnbruckner/ha-sun2";
-+    changelog = "${homepage}/releases/tag/${version}";
-+    maintainers = with lib.maintainers; [ sephalon ];
-+    license = lib.licenses.unlicense;
-+  };
-+}
+I think we should use the `finalAttrs` pattern here.
+
+The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
+
+Why is this pattern preferred to `rec` ?
+
+Let's take this simple code example:
+
+```nix
+mkDerivation rec {
+   foo = 1;
+   bar = foo + 1;
+}
+```
+
+and then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
+
+Let me share a couple of useful links regarding the `finalAttrs` pattern:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+
+Feel free to reach out if you need some assistance.

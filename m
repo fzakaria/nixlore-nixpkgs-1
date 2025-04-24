@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omniorb: 4.3.2 -> 4.3.3
-Date: Thu, 24 Apr 2025 07:20:24 +0000
-Message-ID: <395050.merged.1745479224@nixpkgs.nixlore.dev>
-In-Reply-To: <395050@nixpkgs.nixlore.dev>
-References: <395050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
+Date: Thu, 24 Apr 2025 09:04:06 +0000
+Message-ID: <394720.c2826897840@nixpkgs.nixlore.dev>
+In-Reply-To: <394720@nixpkgs.nixlore.dev>
+References: <394720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395050
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2826897840
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55df8f4b08da846dff42ec8ee7bb4d8b5b9a1a27.
+@happysalada quickwit currently targets 1.86, so I think things will work as expected; at least the test affected by the change in IpAddr Hashing will pass.
+https://github.com/quickwit-oss/quickwit/blob/main/quickwit/rust-toolchain.toml

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.githubkit: 0.12.10 -> 0.12.11
-Date: Thu, 24 Apr 2025 10:49:03 +0000
-Message-ID: <401371.c2827177313@nixpkgs.nixlore.dev>
-In-Reply-To: <401371@nixpkgs.nixlore.dev>
-References: <401371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.getjump: 2.7.2 -> 2.7.3
+Date: Thu, 24 Apr 2025 10:49:33 +0000
+Message-ID: <401389.c2827178390@nixpkgs.nixlore.dev>
+In-Reply-To: <401389@nixpkgs.nixlore.dev>
+References: <401389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401371#issuecomment-2827177313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401389#issuecomment-2827178390
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 401371`
+Command: `nixpkgs-review pr 401389`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.githubkit
-- python312Packages.githubkit.dist
-- python313Packages.githubkit
-- python313Packages.githubkit.dist
+- python312Packages.getjump
+- python312Packages.getjump.dist
+- python313Packages.getjump
+- python313Packages.getjump.dist

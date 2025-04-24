@@ -1,133 +1,79 @@
-From: "Neyts Zupan" <zupo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paretosecurity: 0.1.9 -> 0.2.12
-Date: Thu, 24 Apr 2025 10:15:07 +0000
-Message-ID: <401384.patch.f07205812cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <401384@nixpkgs.nixlore.dev>
-References: <401384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [24.11] fcgi: 2.4.2 -> 2.4.5
+Date: Thu, 24 Apr 2025 10:15:14 +0000
+Message-ID: <401385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401384/commits/f07205812cc90d15bea0b06a313b1c6720416bb5
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401385
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-* enable tray icon by default when nixos module is enabled
-* install desktop entry
-* install paretosecurity:// URL handler
-* install app icon
----
- .../services/security/paretosecurity.nix      |  6 ++++-
- nixos/tests/paretosecurity.nix                | 16 +++++++++---
- pkgs/by-name/pa/paretosecurity/package.nix    | 26 ++++++++++++++-----
- 3 files changed, 36 insertions(+), 12 deletions(-)
+Fixes CVE-2025-23016.
 
-diff --git a/nixos/modules/services/security/paretosecurity.nix b/nixos/modules/services/security/paretosecurity.nix
-index 822fe76ec6af..d942fe67c62a 100644
---- a/nixos/modules/services/security/paretosecurity.nix
-+++ b/nixos/modules/services/security/paretosecurity.nix
-@@ -12,7 +12,11 @@ in
-   options.services.paretosecurity = {
-     enable = lib.mkEnableOption "[ParetoSecurity](https://paretosecurity.com) [agent](https://github.com/ParetoSecurity/agent) and its root helper";
-     package = lib.mkPackageOption pkgs "paretosecurity" { };
--    trayIcon = lib.mkEnableOption "tray icon for ParetoSecurity";
-+    trayIcon = lib.mkOption {
-+      type = lib.types.bool;
-+      default = true;
-+      description = "Set to false to disable the tray icon and run as a CLI tool only.";
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-diff --git a/nixos/tests/paretosecurity.nix b/nixos/tests/paretosecurity.nix
-index 051903696119..bafdffaddecb 100644
---- a/nixos/tests/paretosecurity.nix
-+++ b/nixos/tests/paretosecurity.nix
-@@ -46,10 +46,7 @@
-     {
-       imports = [ ./common/user-account.nix ];
- 
--      services.paretosecurity = {
--        enable = true;
--        trayIcon = true;
--      };
-+      services.paretosecurity.enable = true;
- 
-       services.xserver.enable = true;
-       services.xserver.displayManager.lightdm.enable = true;
-@@ -119,5 +116,16 @@
-     xfce.wait_for_text("Pareto Security")
-     xfce.succeed("xdotool click 1")
-     xfce.wait_for_text("Run Checks")
-+
-+    # Test 5: paretosecurity:// URL handler is registered
-+    xfce.succeed("su - alice -c 'xdg-open paretosecurity://foo'")
-+
-+    # Test 6: Desktop entry
-+    xfce.succeed("xdotool mousemove 10 10")
-+    xfce.succeed("xdotool click 1")  # hide the tray icon window
-+    xfce.succeed("xdotool click 1")  # show the Applications menu
-+    xfce.succeed("xdotool mousemove 10 200")
-+    xfce.succeed("xdotool click 1")
-+    xfce.wait_for_text("Pareto Security")
-   '';
- }
-diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
-index 65101cc442fd..ae4d21ec133e 100644
---- a/pkgs/by-name/pa/paretosecurity/package.nix
-+++ b/pkgs/by-name/pa/paretosecurity/package.nix
-@@ -17,16 +17,16 @@ buildGoModule (finalAttrs: {
-     webkitgtk_4_1
-   ];
-   pname = "paretosecurity";
--  version = "0.1.9";
-+  version = "0.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "ParetoSecurity";
-     repo = "agent";
-     rev = finalAttrs.version;
--    hash = "sha256-KJs4xC3EtGG4116UE+oIEwAMcuDWIm9gqgZY+Bv14ac=";
-+    hash = "sha256-skBxDPC+C8JU1CW6g3SA2C4IawaoPzVi8pdl5BCutUY=";
-   };
- 
--  vendorHash = "sha256-3plpvwLe32AsGuVzdM2fSmTPkKwRFmhi651NEIRdOxw=";
-+  vendorHash = "sha256-YnyACP/hJYxi4AWMwr0We4YUTbWwahKAIYN6RnHmzls=";
-   proxyVendor = true;
- 
-   ldflags = [
-@@ -51,6 +51,17 @@ buildGoModule (finalAttrs: {
-     install -Dm444 ${finalAttrs.src}/apt/paretosecurity-trayicon.service $out/lib/systemd/user/paretosecurity-trayicon.service
-     substituteInPlace $out/lib/systemd/user/paretosecurity-trayicon.service \
-         --replace-fail "/usr/bin/paretosecurity" "$out/bin/paretosecurity"
-+
-+    # Install .desktop files
-+    install -Dm444 ${finalAttrs.src}/apt/ParetoSecurity.desktop $out/share/applications/ParetoSecurity.desktop
-+    substituteInPlace $out/share/applications/ParetoSecurity.desktop \
-+        --replace-fail "/usr/bin/paretosecurity" "$out/bin/paretosecurity"
-+    install -Dm444 ${finalAttrs.src}/apt/ParetoSecurityLink.desktop $out/share/applications/ParetoSecurityLink.desktop
-+    substituteInPlace $out/share/applications/ParetoSecurityLink.desktop \
-+        --replace-fail "/usr/bin/paretosecurity" "$out/bin/paretosecurity"
-+
-+    # Install icon
-+    install -Dm444 ${finalAttrs.src}/assets/icon.png $out/share/icons/hicolor/512x512/apps/ParetoSecurity.png
-   '';
- 
-   passthru.tests = {
-@@ -74,10 +85,11 @@ buildGoModule (finalAttrs: {
-       root helper that allows you to run the checker in userspace. Some checks
-       require root permissions, and the checker asks the helper to run those.
- 
--      Additionally, if you enable `services.paretosecurity.trayIcon`, you get a
--      little Vilfredo Pareto living in your systray showing your the current
--      status of checks. This will also enable a systemd timer to update the
--      status of checks once per hour.
-+      Additionally, using the NixOS module gets you a little Vilfredo Pareto
-+      living in your systray showing your the current status of checks. The
-+      NixOS Module also installs a systemd timer to update the status of checks
-+      once per hour. If you want to use just the CLI mode, set
-+      `services.paretosecurity.trayIcon` to `false`.
- 
-       Finally, you can run `paretosecurity link` to configure the agent
-       to send the status of checks to https://dash.paretosecurity.com to make
+Backports of #398682, #365118 and #372031.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401385`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- valum
+
+  :white_check_mark: 14 packages built:
+
+- fcgi
+- fcgiwrap
+- fileshelter
+- haskellPackages.fastcgi
+- haskellPackages.fastcgi.doc
+- haskellPackages.happstack-fastcgi
+- haskellPackages.happstack-fastcgi.doc
+- lms
+- mapcache
+- mapserver
+- qgis
+- qgis-ltr
+- shibboleth-sp
+- wt (wt4)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401385
+base-commit: 5630cf13cceac06cefe9fc607e8dfa8fb342dde3

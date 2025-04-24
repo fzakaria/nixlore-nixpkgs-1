@@ -1,69 +1,20 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SnowboardTechie" <SnowboardTechie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unshieldv3: init at 0.2.2
-Date: Thu, 24 Apr 2025 04:59:27 +0000
-Message-ID: <401312.c2826387743@nixpkgs.nixlore.dev>
-In-Reply-To: <401312@nixpkgs.nixlore.dev>
-References: <401312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.23.3 -> 0.23.4
+Date: Thu, 24 Apr 2025 04:59:51 +0000
+Message-ID: <401289.r2789716083@nixpkgs.nixlore.dev>
+In-Reply-To: <401289@nixpkgs.nixlore.dev>
+References: <401289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312#issuecomment-2826387743
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401289#pullrequestreview-2789716083
+X-GitHub-Login: SnowboardTechie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
+Approved.
 
-**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14633571868
+Tested on NixOS 25.05 (Warbler), this update for 0.23.4 resolves the issues I was experiencing with playing videos on 0.23.3 w/ freetube functioning as expected.
+Thank you!
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401312`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401312`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401312`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401312`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
+Reviewed-by: SnowboardTechie <SnowboardTechie@users.noreply.github.com>

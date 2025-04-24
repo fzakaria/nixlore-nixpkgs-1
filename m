@@ -1,53 +1,68 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "Timon Schelling" <me@timon.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] beeper: fix post extract commands and prevent updates
-Date: Thu, 24 Apr 2025 11:46:17 +0000
-Message-ID: <401415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] beeper: fix post extract commands
+Date: Thu, 24 Apr 2025 11:46:18 +0000
+Message-ID: <401415.patch.58e2807066fc@nixpkgs.nixlore.dev>
+In-Reply-To: <401415@nixpkgs.nixlore.dev>
+References: <401415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401415/commits/58e2807066fc66923904fbeacecb3e9d9b2ecc33
 X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix usage of `postExtract` inside `appimageTools.wrapType2` args - commit 1
-  - `appimageTools.wrapType2` dose not accept `postExtract` arg
-  - I propose using `appimageTools.extract` directly
-- Add substitution that disables auto update and prevents beeper from downloading updates - commit 2 - fixes #401086
-  - disabling auto updates is not enough, when opening the about page a download gets started anyway
-  - therefore the second substitution prevents all update downloads
-  - ~~a error is visible on the about page (see image below)~~ error hidden in commit 3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/be/beeper/package.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401415
-base-commit: 5525a6aace0211d2873c9fb03109e399eecf71a7
+diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+index eba68ca2380e..0dc6a9ddf55e 100644
+--- a/pkgs/by-name/be/beeper/package.nix
++++ b/pkgs/by-name/be/beeper/package.nix
+@@ -15,19 +15,21 @@ let
+     hash = "sha256-K043RQ5BoS1ysnmY+LpRixBmMx2XCbRzhWnWsxg26dg=";
+   };
+   appimageContents = appimageTools.extract {
+-    inherit version pname src;
++    inherit pname version src;
++
++    postExtract = ''
++      # disable creating a desktop file and icon in the home folder during runtime
++      linuxConfigFilename=$out/resources/app/build/main/linux-*.mjs
++      echo "export function registerLinuxConfig() {}" > $linuxConfigFilename
++    '';
+   };
+ in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
++appimageTools.wrapAppImage {
++  inherit pname version;
+ 
+-  extraPkgs = pkgs: [ pkgs.libsecret ];
++  src = appimageContents;
+ 
+-  postExtract = ''
+-    # disable creating a desktop file and icon in the home folder during runtime
+-    linuxConfigFilename=$out/resources/app/build/main/linux-*.mjs
+-    echo "export function registerLinuxConfig() {}" > $linuxConfigFilename
+-  '';
++  extraPkgs = pkgs: [ pkgs.libsecret ];
+ 
+   extraInstallCommands = ''
+     install -Dm 644 ${appimageContents}/beepertexts.png $out/share/icons/hicolor/512x512/apps/beepertexts.png
+@@ -50,10 +52,13 @@ appimageTools.wrapType2 {
+       text = ''
+         set -o errexit
+         latestLinux="$(curl --silent --output /dev/null --write-out "%{redirect_url}\n" https://api.beeper.com/desktop/download/linux/x64/stable/com.automattic.beeper.desktop)"
+-        version="$(echo "$latestLinux" |  grep --only-matching --extended-regexp '[0-9]+\.[0-9]+\.[0-9]+')"
++        version="$(echo "$latestLinux" | grep --only-matching --extended-regexp '[0-9]+\.[0-9]+\.[0-9]+')"
+         update-source-version beeper "$version"
+       '';
+     });
++
++    # needed for nix-update
++    inherit src;
+   };
+ 
+   meta = with lib; {

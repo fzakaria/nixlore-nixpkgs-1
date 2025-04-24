@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmk-studio: init at 0.3.1
-Date: Thu, 24 Apr 2025 20:52:58 +0000
-Message-ID: <400653.c2828833789@nixpkgs.nixlore.dev>
-In-Reply-To: <400653@nixpkgs.nixlore.dev>
-References: <400653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic: bump electron version
+Date: Thu, 24 Apr 2025 21:29:46 +0000
+Message-ID: <400790.c2828904257@nixpkgs.nixlore.dev>
+In-Reply-To: <400790@nixpkgs.nixlore.dev>
+References: <400790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400653#issuecomment-2828833789
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400790#issuecomment-2828904257
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > LGTM. Thanks!
-> 
-> @ethancedwards8 were you able to test this with actual hardware?
-
-No. But the Diff LGTM. The derivation makes sense. Unfortunately, I do not have access to this hardware.
+@TomaSajt Thanks!  I've committed and pushed that change.

@@ -1,15 +1,17 @@
-From: "BogdanFloris" <BogdanFloris@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools: Auto-resizing / auto-adjusting the guest resolution to VMware window size does not work
-Date: Thu, 24 Apr 2025 06:45:19 +0000
-Message-ID: <396378.c2826551075@nixpkgs.nixlore.dev>
-In-Reply-To: <396378@nixpkgs.nixlore.dev>
-References: <396378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.33.1 -> 5.34.0
+Date: Thu, 24 Apr 2025 12:20:58 +0000
+Message-ID: <396056.r2790898329@nixpkgs.nixlore.dev>
+In-Reply-To: <396056@nixpkgs.nixlore.dev>
+References: <396056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396378#issuecomment-2826551075
-X-GitHub-Login: BogdanFloris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396056#pullrequestreview-2790898329
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm I have the same issue. I can also manually set it using `xrandr -o <resolution>` but I would prefer if this was done automatically.
+Approved.
+
+Reviewed-by: vringar <vringar@users.noreply.github.com>

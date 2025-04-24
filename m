@@ -1,32 +1,17 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uv-build: switch homepage to reference docs
-Date: Thu, 24 Apr 2025 12:26:56 +0000
-Message-ID: <401431.patch.5807686d8fa4@nixpkgs.nixlore.dev>
-In-Reply-To: <401431@nixpkgs.nixlore.dev>
-References: <401431@nixpkgs.nixlore.dev>
+Subject: Re: [Meta] Package request issue template missing (?)
+Date: Thu, 24 Apr 2025 12:28:59 +0000
+Message-ID: <401349.c2827440069@nixpkgs.nixlore.dev>
+In-Reply-To: <401349@nixpkgs.nixlore.dev>
+References: <401349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401431/commits/5807686d8fa442f3ce9a2051b36ebd5139f39b06
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401349#issuecomment-2827440069
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uv-build/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+In order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions. This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus.
 
-diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
-index 851ce18c0f08..9f327097992d 100644
---- a/pkgs/development/python-modules/uv-build/default.nix
-+++ b/pkgs/development/python-modules/uv-build/default.nix
-@@ -37,7 +37,8 @@ buildPythonPackage {
- 
-   meta = {
-     description = "A minimal build backend for uv";
--    inherit (pkgs.uv.meta) homepage changelog license;
-+    homepage = "https://docs.astral.sh/uv/reference/settings/#build-backend";
-+    inherit (pkgs.uv.meta) changelog license;
-     maintainers = with lib.maintainers; [ bengsparks ];
-   };
- }
+That said, we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) any packages you want to see in Nixpkgs yourself - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.

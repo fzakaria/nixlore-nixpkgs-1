@@ -1,96 +1,29 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] equalx: init at 0.7.1-unstable-2020-02-26
-Date: Thu, 24 Apr 2025 09:40:08 +0000
-Message-ID: <401374.patch.d8e98aec7fab@nixpkgs.nixlore.dev>
-In-Reply-To: <401374@nixpkgs.nixlore.dev>
-References: <401374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libblake3: fix FreeBSD cross-compile builds
+Date: Thu, 24 Apr 2025 09:40:41 +0000
+Message-ID: <401250.rc2057983631@nixpkgs.nixlore.dev>
+In-Reply-To: <401250.rc2057384585@nixpkgs.nixlore.dev>
+References: <401250@nixpkgs.nixlore.dev> <401250.rc2057384585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401374/commits/d8e98aec7fab3cb57d3d2c7f93078dd0646fe89a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401250#discussion_r2057983631
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eq/equalx/package.nix | 71 ++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/eq/equalx/package.nix
+> diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
+> @@ -28,6 +29,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      hash = "sha256-9qABZTDI3D+m6Tn3I2Zz4qEWEC6pcCZEOpSvLCnbt04=";
+> +    })
+> +  ];
+> +
+> +  patchPhase = ''
+> +    pushd ..
+> +    patchPhase
+> +    popd
 
-diff --git a/pkgs/by-name/eq/equalx/package.nix b/pkgs/by-name/eq/equalx/package.nix
-new file mode 100644
-index 000000000000..8783f6d4e08b
---- /dev/null
-+++ b/pkgs/by-name/eq/equalx/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+
-+  # nativeBuildInputs
-+  protobuf,
-+  qt5,
-+  libsForQt5,
-+  pkg-config,
-+  installShellFiles,
-+
-+  # buildInputs
-+  ghostscript,
-+  poppler-utils,
-+  exempi,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "equalx";
-+  version = "0.7.1-unstable-2020-02-26";
-+
-+  src = fetchFromGitLab {
-+    owner = "q-quark";
-+    repo = "equalx";
-+    rev = "b7175a574379d86c43cabbdb6071f0b6d40d8e79";
-+    hash = "sha256-3KIJk5bTmFjaojjHDurJjEgyvuIf0LHcSi+MrmsRPcg=";
-+  };
-+  postPatch = ''
-+    substituteInPlace equalx.pro \
-+      --replace-fail 'git describe --abbrev=0 --tags' 'echo ${finalAttrs.version}'
-+  '';
-+
-+  nativeBuildInputs = [
-+    protobuf
-+    qt5.qmake
-+    qt5.wrapQtAppsHook
-+    pkg-config
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    qt5.qtbase
-+    qt5.qtmultimedia
-+    libsForQt5.poppler
-+    ghostscript
-+    poppler-utils
-+    exempi
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    installBin equalx
-+    installManPage equalx.1
-+    install -Dm644 equalx.appdata.xml $out/share/metainfo/eqaulx.appdata.xml
-+    install -Dm644 resources/equalx.ico $out/share/icons/hicolor/256x256/apps/equalx.ico
-+    install -Dm644 resources/equalx.desktop $out/share/applications/equalx.desktop
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Graphical interface to latex and a bunch of conversion programs";
-+    homepage = "https://equalx.sourceforge.io/";
-+    mainProgram = "equalx";
-+    downloadPage = "https://gitlab.com/q-quark/equalx";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+  };
-+})
+Yes :)
+
+However, `patch` has builtin support for this, so I suggest replacing it with `patchFlags = [ "-d" ".." ];` so we don't have to mess with phases

@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smbclient-ng: relax rich
-Date: Thu, 24 Apr 2025 09:19:43 +0000
-Message-ID: <401363.patch.4322dfdbac97@nixpkgs.nixlore.dev>
-In-Reply-To: <401363@nixpkgs.nixlore.dev>
-References: <401363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduvpn-client: symlink share folder into package root
+Date: Thu, 24 Apr 2025 09:22:28 +0000
+Message-ID: <401237.c2826945056@nixpkgs.nixlore.dev>
+In-Reply-To: <401237@nixpkgs.nixlore.dev>
+References: <401237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401363/commits/4322dfdbac97abd48a4d9f7ad033cd58dbdafb24
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401237#issuecomment-2826945056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smbclient-ng/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/sm/smbclient-ng/package.nix b/pkgs/by-name/sm/smbclient-ng/package.nix
-index 75446d790a61..eb79e6f28a16 100644
---- a/pkgs/by-name/sm/smbclient-ng/package.nix
-+++ b/pkgs/by-name/sm/smbclient-ng/package.nix
-@@ -19,6 +19,7 @@ python3.pkgs.buildPythonApplication rec {
-   pythonRelaxDeps = [
-     "impacket"
-     "pefile"
-+    "rich"
-   ];
- 
-   build-system = with python3.pkgs; [ poetry-core ];
-@@ -30,6 +31,9 @@ python3.pkgs.buildPythonApplication rec {
-     rich
-   ];
- 
-+  # Project has no unit tests
-+  doCheck = false;
-+
-   pythonImportsCheck = [ "smbclientng" ];
- 
-   meta = {
+We could separate the resource files from the wheel and install them mentally or via a make target. Python itself does not really have an answer to this.

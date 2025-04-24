@@ -1,47 +1,82 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bootdev-cli: init at 1.19.0
-Date: Thu, 24 Apr 2025 07:15:43 +0000
-Message-ID: <401340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bootdev-cli: init at 1.19.0
+Date: Thu, 24 Apr 2025 07:15:44 +0000
+Message-ID: <401340.patch.26a949d2699e@nixpkgs.nixlore.dev>
+In-Reply-To: <401340@nixpkgs.nixlore.dev>
+References: <401340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401340/commits/26a949d2699ee70bbd60528527469ffe34ff207e
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the [bootdev](https://github.com/bootdotdev/bootdev) CLI tool, used for completing the coding challenges that go with the [boot.dev](https://boot.dev) courses
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bo/bootdev-cli/package.nix | 57 +++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/bo/bootdev-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401340
-base-commit: feac4383af2f3c2ae3972f0fa580880e008a6e84
+diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
+new file mode 100644
+index 000000000000..a798a8854916
+--- /dev/null
++++ b/pkgs/by-name/bo/bootdev-cli/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  nix-update-script,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++buildGoModule rec {
++  pname = "bootdev-cli";
++  version = "1.19.0";
++
++  src = fetchFromGitHub {
++    owner = "bootdotdev";
++    repo = "bootdev";
++    tag = "v${version}";
++    hash = "sha256-5S4XjqajX1Y9XKxfWFDeFVC2d14/C9fo6zytbwXuW7E=";
++  };
++
++  vendorHash = "sha256-jhRoPXgfntDauInD+F7koCaJlX4XDj+jQSe/uEEYIMM=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    writableTmpDirAsHomeHook
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd bootdev \
++      --bash <($out/bin/bootdev completion bash) \
++      --zsh <($out/bin/bootdev completion zsh) \
++      --fish <($out/bin/bootdev completion fish)
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/bootdev";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI used to complete coding challenges and lessons on Boot.dev";
++    homepage = "https://github.com/bootdotdev/bootdev";
++    changelog = "https://github.com/bootdotdev/bootdev/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ vinnymeller ];
++    mainProgram = "bootdev";
++  };
++}

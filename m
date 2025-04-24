@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudatext: 1.202.1 -> 1.223.6.0
-Date: Tue, 15 Apr 2025 18:07:30 +0000
-Message-ID: <273518.c2807063206@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 23:23:15 +0000
+Message-ID: <273518.c2829060505@nixpkgs.nixlore.dev>
 In-Reply-To: <273518@nixpkgs.nixlore.dev>
 References: <273518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273518#issuecomment-2807063206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273518#issuecomment-2829060505
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +25,9 @@ meta.changelog for cudatext is: https://cudatext.github.io/history.txt
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/Alexey-T/CudaText/releases/tag/1.223.0.3)
+- [Release on GitHub](https://github.com/Alexey-T/CudaText/releases/tag/1.223.5.1)
 
-- [Compare changes on GitHub](https://github.com/Alexey-T/CudaText/compare/1.202.1...1.223.0.3)
+- [Compare changes on GitHub](https://github.com/Alexey-T/CudaText/compare/1.202.1...1.223.5.1)
 
 ###### Impact
 
@@ -37,8 +37,8 @@ meta.changelog for cudatext is: https://cudatext.github.io/history.txt
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.223.0.3 with grep in /nix/store/k4gx2lj8xs3zp5a8m7zzdkkpdasni8gc-cudatext-1.223.0.3
-- found 1.223.0.3 in filename of file in /nix/store/k4gx2lj8xs3zp5a8m7zzdkkpdasni8gc-cudatext-1.223.0.3
+- found 1.223.5.1 with grep in /nix/store/2ypwjcyvvvnima9ri9m658nbsqvwgivp-cudatext-1.223.5.1
+- found 1.223.5.1 in filename of file in /nix/store/2ypwjcyvvvnima9ri9m658nbsqvwgivp-cudatext-1.223.5.1
 
 ---
 
@@ -59,7 +59,7 @@ cudatext-qt
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/k4gx2lj8xs3zp5a8m7zzdkkpdasni8gc-cudatext-1.223.0.3 \
+nix-store -r /nix/store/2ypwjcyvvvnima9ri9m658nbsqvwgivp-cudatext-1.223.5.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -71,16 +71,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A cudatext https://github.com/r-ryantm/nixpkgs/archive/7ffef9a7f050673c20ee47155c5ba53bb0bb1c69.tar.gz
+nix-build -A cudatext https://github.com/r-ryantm/nixpkgs/archive/eccbaa9f17e1086ab18164f5ff6647c84052152f.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/7ffef9a7f050673c20ee47155c5ba53bb0bb1c69#cudatext
+nix build github:r-ryantm/nixpkgs/eccbaa9f17e1086ab18164f5ff6647c84052152f#cudatext
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/k4gx2lj8xs3zp5a8m7zzdkkpdasni8gc-cudatext-1.223.0.3
-ls -la /nix/store/k4gx2lj8xs3zp5a8m7zzdkkpdasni8gc-cudatext-1.223.0.3/bin
+ls -la /nix/store/2ypwjcyvvvnima9ri9m658nbsqvwgivp-cudatext-1.223.5.1
+ls -la /nix/store/2ypwjcyvvvnima9ri9m658nbsqvwgivp-cudatext-1.223.5.1/bin
 ```
 ---
 

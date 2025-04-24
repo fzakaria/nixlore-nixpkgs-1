@@ -1,12 +1,12 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rPackages.bandle: fix build
-Date: Thu, 24 Apr 2025 19:55:07 +0000
-Message-ID: <401545.patch.efcd75030648@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rPackages.methylKit: fix build
+Date: Thu, 24 Apr 2025 19:55:08 +0000
+Message-ID: <401545.patch.81079a9ebc04@nixpkgs.nixlore.dev>
 In-Reply-To: <401545@nixpkgs.nixlore.dev>
 References: <401545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401545/commits/efcd75030648116bcb84a2ca90f4b6a6e5e5baf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401545/commits/81079a9ebc0497f7f5b50253fe077623a95b9947
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 revert unneeded backport fix
 ---
- pkgs/development/r-modules/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/r-modules/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 0874de40781b..d8773979e01f 100644
+index d8773979e01f..b8a51f48c204 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1900,14 +1900,6 @@ let
-       postPatch = "patchShebangs configure";
+@@ -2509,16 +2509,6 @@ let
+       RGL_USE_NULL = "true";
      });
  
--    bandle = old.bandle.overrideAttrs (attrs: {
--      postPatch = ''
--        # https://code.bioconductor.org/browse/bandle/commit/e8f7aaa29c1ba772cee5d51e09b1f500bfee44b8
--        substituteInPlace "src/Makevars" \
--          --replace-fail "CXX_STD = CXX11" "CXX_STD = CXX14"
--      '';
+-    methylKit = old.methylKit.overrideAttrs (attrs: {
+-      # resolve missing function from data.table
+-      patches = [
+-        (pkgs.fetchpatch {
+-          url = "https://github.com/al2na/methylKit/commit/5c30347630bc064d7aefc918923f723671f35253.patch";
+-          sha256 = "sha256-hwtybBmSYwVInMIEZ7i7zudJWjiRJmrD0/tU7v78pPc=";
+-        })
+-      ];
 -    });
 -
-     graper = old.graper.overrideAttrs (attrs: {
-       postPatch = ''
-         substituteInPlace "src/Makevars" \
+     Rrdrand = old.Rrdrand.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
+ 
+     symengine = old.symengine.overrideAttrs (_: {

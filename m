@@ -1,29 +1,19 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scenedetect: init at 0.6.6
-Date: Thu, 24 Apr 2025 13:25:10 +0000
-Message-ID: <401450.c2827627716@nixpkgs.nixlore.dev>
-In-Reply-To: <401450@nixpkgs.nixlore.dev>
-References: <401450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck: 5.10 -> 5.11.1
+Date: Thu, 24 Apr 2025 13:25:37 +0000
+Message-ID: <401358.c2827629113@nixpkgs.nixlore.dev>
+In-Reply-To: <401358@nixpkgs.nixlore.dev>
+References: <401358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401450#issuecomment-2827627716
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401358#issuecomment-2827629113
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+If this PR can by backport to 24.11.
 
-Command: `nixpkgs-review pr 401450`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.scenedetect
-- python312Packages.scenedetect.dist
-- python313Packages.scenedetect
-- python313Packages.scenedetect.dist
+Best Regards

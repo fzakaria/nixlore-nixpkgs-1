@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-04-14 -> 2025-04-21
-Date: Thu, 24 Apr 2025 20:44:10 +0000
-Message-ID: <401330.merged.1745527450@nixpkgs.nixlore.dev>
-In-Reply-To: <401330@nixpkgs.nixlore.dev>
-References: <401330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: 1.0.0-alpha.6 -> 1.0.0-alpha.7
+Date: Thu, 24 Apr 2025 20:44:33 +0000
+Message-ID: <401497.c2828816255@nixpkgs.nixlore.dev>
+In-Reply-To: <401497@nixpkgs.nixlore.dev>
+References: <401497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401330
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#issuecomment-2828816255
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4e6b683868ce616d9f596b731d55fc53e710611.
+Please hold off on running `nixpkgs-review` until the PR is marked as ready for review. It's 2 AM here and I'll review my work tomorrow morning.

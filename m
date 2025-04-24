@@ -1,18 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "armadilloT" <armadilloT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.4.1 -> 2025.4.11
-Date: Thu, 24 Apr 2025 07:28:43 +0000
-Message-ID: <400397.c2826641946@nixpkgs.nixlore.dev>
-In-Reply-To: <400397@nixpkgs.nixlore.dev>
-References: <400397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kraken2: init at 2.1.5
+Date: Thu, 24 Apr 2025 07:40:15 +0000
+Message-ID: <400460.c2826668043@nixpkgs.nixlore.dev>
+In-Reply-To: <400460@nixpkgs.nixlore.dev>
+References: <400460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400397#issuecomment-2826641946
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400460#issuecomment-2826668043
+X-GitHub-Login: armadilloT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is your sandbox setting the same on x86 as aarch64?
-
-I don't have aarch64, only x86_64. I see it works on aarch64 only through PR checks.
-Locally I'm able to reproduce this failure on x86_64, my sandbox is 'relaxed'.
+Will do! Thank you very much. Having technical problems but will ASAP.

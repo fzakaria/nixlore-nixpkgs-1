@@ -1,48 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivy: 0.61.0 -> 0.61.1
-Date: Thu, 24 Apr 2025 10:21:50 +0000
-Message-ID: <401392.patch.c249979afde2@nixpkgs.nixlore.dev>
-In-Reply-To: <401392@nixpkgs.nixlore.dev>
-References: <401392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.mypy-boto3-*: updates
+Date: Thu, 24 Apr 2025 10:22:16 +0000
+Message-ID: <401359.c2827101188@nixpkgs.nixlore.dev>
+In-Reply-To: <401359@nixpkgs.nixlore.dev>
+References: <401359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401392/commits/c249979afde25dfd420dc36f4e0768b3c7b63910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401359#issuecomment-2827101188
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aquasecurity/trivy/compare/refs/tags/v0.61.0...refs/tags/v0.61.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/aquasecurity/trivy/releases/tag/v0.61.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401359`
+
 ---
- pkgs/by-name/tr/trivy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/tr/trivy/package.nix b/pkgs/by-name/tr/trivy/package.nix
-index 00edf3cf211d..d1cba3695ebd 100644
---- a/pkgs/by-name/tr/trivy/package.nix
-+++ b/pkgs/by-name/tr/trivy/package.nix
-@@ -11,19 +11,19 @@
- 
- buildGo124Module rec {
-   pname = "trivy";
--  version = "0.61.0";
-+  version = "0.61.1";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = "trivy";
-     tag = "v${version}";
--    hash = "sha256-SC/EYozsPdqummWBCrQi852rHk6TAMnzxyn0FzwjJ6w=";
-+    hash = "sha256-T9CjvRmqUAOpDLidYGDyE5L36yPJ3OfZGhvyVuZe5n8=";
-   };
- 
-   # Hash mismatch on across Linux and Darwin
-   proxyVendor = true;
- 
--  vendorHash = "sha256-cQPfZnLDNqMfunBr0xa45H/Trh9+EvdDdiYrjZsOyF0=";
-+  vendorHash = "sha256-Qs+E/PtV5hQnfTwBWMkuLTjfWQLAo8ASFHEfFZ9H7AQ=";
- 
-   subPackages = [ "cmd/trivy" ];
- 
+  :white_check_mark: 30 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-codebuild
+- python312Packages.mypy-boto3-codebuild.dist
+- python312Packages.mypy-boto3-ecs
+- python312Packages.mypy-boto3-ecs.dist
+- python312Packages.mypy-boto3-imagebuilder
+- python312Packages.mypy-boto3-imagebuilder.dist
+- python312Packages.mypy-boto3-resource-explorer-2
+- python312Packages.mypy-boto3-resource-explorer-2.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-codebuild
+- python313Packages.mypy-boto3-codebuild.dist
+- python313Packages.mypy-boto3-ecs
+- python313Packages.mypy-boto3-ecs.dist
+- python313Packages.mypy-boto3-imagebuilder
+- python313Packages.mypy-boto3-imagebuilder.dist
+- python313Packages.mypy-boto3-resource-explorer-2
+- python313Packages.mypy-boto3-resource-explorer-2.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

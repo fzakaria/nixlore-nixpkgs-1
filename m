@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.langgraph: 0.3.24 -> 0.3.31
-Date: Thu, 24 Apr 2025 08:02:13 +0000
-Message-ID: <400620.merged.1745481733@nixpkgs.nixlore.dev>
-In-Reply-To: <400620@nixpkgs.nixlore.dev>
-References: <400620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [24.11] electron{-source,-bin,-chromedriver}: updates
+Date: Thu, 24 Apr 2025 08:15:57 +0000
+Message-ID: <400842.merged.1745482557@nixpkgs.nixlore.dev>
+In-Reply-To: <400842@nixpkgs.nixlore.dev>
+References: <400842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400620
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400842
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b5031d89649f6fcc8d3ea95524e20d945419406.
+Merged into release-24.11 as 315b187c36f6ff532a71401af179ef99eaf981d7.

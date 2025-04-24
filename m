@@ -1,66 +1,138 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/users: respect `users.users.<name>.subuid/subgid`without `update-users-groups.pl`
-Date: Thu, 24 Apr 2025 14:55:46 +0000
-Message-ID: <401470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono: 6.12.0.182 -> 6.14.1
+Date: Thu, 24 Apr 2025 14:59:07 +0000
+Message-ID: <401409.c2827953211@nixpkgs.nixlore.dev>
+In-Reply-To: <401409@nixpkgs.nixlore.dev>
+References: <401409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401470
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401409#issuecomment-2827953211
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Currently, only `update-users-groups.pl` reads  `users.users.<name>.subuid/subgid`.  It seems that no module uses a such option and user have to use `environment.etc` or create these files manually, in other cases, such as userborn,.
-
-### Steps to reproduce
-
-...
-
-### Expected behaviour
-
-Make a module or another generic method to create subuid and subgid.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.1, NixOS, 25.05 (Warbler), 25.05.20250409.f675531`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.1`
- - nixpkgs: `/nix/store/zd0x43g1jcav0xy0k6q9pdhy3bvif77n-source`
-
-### Notify maintainers
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [ ] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 401409`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/401470
+### `aarch64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- dbus-sharp-2_0
+- dbus-sharp-glib-2_0
+- eddie
+- mono-addins
+- mono4
+- mono5
+- msbuild
+- networkminer
+- roslyn
+- spotlight-downloader
+
+  :x: 19 packages failed to build:
+
+- foundationdb (foundationdb73)
+- foundationdb.debug (foundationdb73.debug)
+- foundationdb.dev (foundationdb73.dev)
+- foundationdb.lib (foundationdb73.lib)
+- foundationdb.pythonsrc (foundationdb73.pythonsrc)
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- python312Packages.foundationdb73
+- python312Packages.foundationdb73.dist
+- python313Packages.foundationdb73
+- python313Packages.foundationdb73.dist
+- stalwart-mail
+
+  :white_check_mark: 78 packages built:
+
+- appindicator-sharp
+- avrdudess
+- bicep
+- ckan
+- convchain
+- dbus-sharp-1_0
+- dbus-sharp-glib-1_0
+- dotnetPackages.FuzzyLogicLibrary
+- dotnetPackages.MaxMindDb
+- dotnetPackages.MaxMindGeoIP2
+- dotnetPackages.MonoAddins
+- dotnetPackages.MonoNat
+- dotnetPackages.NUnit (dotnetPackages.NUnit2)
+- dotnetPackages.NUnit3
+- dotnetPackages.NUnitConsole
+- dotnetPackages.NUnitRunners
+- dotnetPackages.NewtonsoftJson
+- nuget (dotnetPackages.Nuget)
+- dotnetPackages.OpenNAT
+- dotnetPackages.Paket
+- dotnetPackages.RestSharp
+- dotnetPackages.SharpFont
+- dotnetPackages.SharpZipLib
+- dotnetPackages.SmartIrc4net
+- dotnetPackages.StyleCopMSBuild
+- dotnetPackages.StyleCopPlusMSBuild
+- dotnetbuildhelpers
+- duplicati
+- edopro
+- fsharp
+- gio-sharp
+- gtk-sharp-2_0
+- gtk-sharp-3_0
+- gtk-sharp-beans
+- haxePackages.hxcs
+- hyena
+- jackett
+- keepass
+- keepass-charactercopy
+- keepass-keeagent
+- keepass-keepasshttp
+- keepass-keetraytotp
+- keepass-otpkeyprov
+- keepass-qrcodeview
+- midisheetmusic
+- mission-planner
+- mono (mono6)
+- natural-docs
+- notify-sharp
+- openraPackages_2019.engines.bleed
+- openraPackages_2019.engines.playtest
+- openra_2019 (openraPackages_2019.engines.release)
+- openraPackages_2019.mods.ca
+- openraPackages_2019.mods.d2
+- openraPackages_2019.mods.dr
+- openraPackages_2019.mods.gen
+- openraPackages_2019.mods.kknd
+- openraPackages_2019.mods.mw
+- openraPackages_2019.mods.ra2
+- openraPackages_2019.mods.raclassic
+- openraPackages_2019.mods.rv
+- openraPackages_2019.mods.sp
+- openraPackages_2019.mods.ss
+- openraPackages_2019.mods.ura
+- openraPackages_2019.mods.yr
+- owmods-cli
+- owmods-gui
+- prowlarr
+- radarr
+- slskd
+- smuxi
+- sparkleshare
+- subtitleedit
+- syntex
+- taglib-sharp
+- wavefunctioncollapse
+- webkit2-sharp
+- whisparr

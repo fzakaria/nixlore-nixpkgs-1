@@ -1,77 +1,47 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.flax: 0.10.5 -> 0.10.6
-Date: Thu, 24 Apr 2025 08:52:49 +0000
-Message-ID: <401226.c2826852718@nixpkgs.nixlore.dev>
-In-Reply-To: <401226@nixpkgs.nixlore.dev>
-References: <401226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-admin-sortable2: add missing JS file
+Date: Thu, 24 Apr 2025 08:52:55 +0000
+Message-ID: <401356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401226#issuecomment-2826852718
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401356
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
+django-admin-sortable2 has stopped shipping precompiled JS assets.
 
-**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14634119721
+## Things done
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401226`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-- python313Packages.flaxlib
-- python313Packages.flaxlib.dist
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401226`
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :x: 2 packages failed to build:
-
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.flaxlib
-- python313Packages.flaxlib.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/401356
+base-commit: b32b0e868ada999e0da6035a626f9b96e9a8d786

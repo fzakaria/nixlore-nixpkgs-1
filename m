@@ -1,20 +1,27 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Thu, 24 Apr 2025 05:02:03 +0000
-Message-ID: <361571.r2789660732@nixpkgs.nixlore.dev>
-In-Reply-To: <361571@nixpkgs.nixlore.dev>
-References: <361571@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 19:17:24 +0000
+Message-ID: <361571.rc2059083406@nixpkgs.nixlore.dev>
+In-Reply-To: <361571.rc2057513484@nixpkgs.nixlore.dev>
+References: <361571@nixpkgs.nixlore.dev> <361571.rc2057513484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#pullrequestreview-2789660732
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#discussion_r2059083406
+X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
+> @@ -0,0 +1,433 @@
+> [...]
+> +      type = types.path;
+> +      default = "/etc/pihole";
+> +      internal = true;
+> +      description = ''
+> +        Path for pihole configuration.
+> +        pihole does not currently support any path other than /etc/pihole.
+> +      '';
+> +    };
 
-Just some small comments.
-I'm not very familiar with resholve so I can't exactly review that part of the package definition, but otherwise the package definition looks fine.
-
-The comments are not huge, but some of them would affect the api, so better to decide before merging
+Makes sense - I previously thought `internal` was the best method for that

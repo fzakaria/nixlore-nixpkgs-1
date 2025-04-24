@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
-Date: Wed, 23 Apr 2025 05:38:31 +0000
-Message-ID: <386604.merged.1745386711@nixpkgs.nixlore.dev>
-In-Reply-To: <386604@nixpkgs.nixlore.dev>
-References: <386604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libtmux: 0.40.1 -> 0.46.1; tmuxp: 1.50.1 -> 1.55.0
+Date: Thu, 24 Apr 2025 09:12:22 +0000
+Message-ID: <386576.r2790363285@nixpkgs.nixlore.dev>
+In-Reply-To: <386576@nixpkgs.nixlore.dev>
+References: <386576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386576#pullrequestreview-2790363285
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5afe0138d0069fd4c7697bc14aba35e9982e0df.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

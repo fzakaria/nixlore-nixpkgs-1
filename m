@@ -1,34 +1,148 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-manual: add release note for `buildGoModule` supporting `finalAttrs` pattern
-Date: Thu, 24 Apr 2025 17:08:21 +0000
-Message-ID: <401495.patch.ea1eb484f032@nixpkgs.nixlore.dev>
-In-Reply-To: <401495@nixpkgs.nixlore.dev>
-References: <401495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono: 6.12.0.182 -> 6.14.1
+Date: Thu, 24 Apr 2025 17:10:08 +0000
+Message-ID: <401409.c2828308970@nixpkgs.nixlore.dev>
+In-Reply-To: <401409@nixpkgs.nixlore.dev>
+References: <401409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401495/commits/ea1eb484f03246e7bee264c0631fbd6efdf1370d
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401409#issuecomment-2828308970
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2505.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 680d3ffb55be..e595f7fb19b0 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -571,6 +571,11 @@
- 
-   Note that all provided plugins must have versions/tags (string after `@`), even if upstream repo does not tag each release. For untagged plugins, you can either create an empty Go project and run `go get <plugin>` and see changes in `go.mod` to get the pseudo-version number, or provide a commit hash in place of version/tag for the first run, and update the plugin string based on the error output.
- 
-+- `buildGoModule` now supports a self-referencing `finalAttrs:` parameter
-+  containing the final arguments including overrides.
-+  This allows packaging configuration to be overridden in a consistent manner by
-+  providing an alternative to `rec {}` syntax.
-+
- - KDE Partition Manager `partitionmanager`'s support for ReiserFS is removed.
-   ReiserFS has not been actively maintained for many years. It has been marked as obsolete since Linux 6.6, and
-   [is removed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=c01f664e4ca210823b7594b50669bbd9b0a3c3b0)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401409`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 11 packages marked as broken and skipped:
+
+- dbus-sharp-2_0
+- dbus-sharp-glib-2_0
+- eddie
+- eventstore
+- mono-addins
+- mono4
+- mono5
+- msbuild
+- networkminer
+- roslyn
+- spotlight-downloader
+
+  :x: 10 packages failed to build:
+
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- snapdragon-profiler
+
+  :white_check_mark: 96 packages built:
+
+- appindicator-sharp
+- avrdudess
+- bicep
+- ckan
+- convchain
+- dbus-sharp-1_0
+- dbus-sharp-glib-1_0
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- dotnetPackages.FuzzyLogicLibrary
+- dotnetPackages.MaxMindDb
+- dotnetPackages.MaxMindGeoIP2
+- dotnetPackages.MonoAddins
+- dotnetPackages.MonoNat
+- dotnetPackages.NUnit (dotnetPackages.NUnit2)
+- dotnetPackages.NUnit3
+- dotnetPackages.NUnitConsole
+- dotnetPackages.NUnitRunners
+- dotnetPackages.NewtonsoftJson
+- nuget (dotnetPackages.Nuget)
+- dotnetPackages.OpenNAT
+- dotnetPackages.Paket
+- dotnetPackages.RestSharp
+- dotnetPackages.SharpFont
+- dotnetPackages.SharpZipLib
+- dotnetPackages.SmartIrc4net
+- dotnetPackages.StyleCopMSBuild
+- dotnetPackages.StyleCopPlusMSBuild
+- dotnetbuildhelpers
+- duplicati
+- edopro
+- foundationdb (foundationdb73)
+- foundationdb.debug (foundationdb73.debug)
+- foundationdb.dev (foundationdb73.dev)
+- foundationdb.lib (foundationdb73.lib)
+- foundationdb.pythonsrc (foundationdb73.pythonsrc)
+- fsharp
+- gio-sharp
+- gtk-sharp-2_0
+- gtk-sharp-3_0
+- gtk-sharp-beans
+- haxePackages.hxcs
+- hyena
+- jackett
+- keepass
+- keepass-charactercopy
+- keepass-keeagent
+- keepass-keepasshttp
+- keepass-keepassrpc
+- keepass-keetraytotp
+- keepass-otpkeyprov
+- keepass-qrcodeview
+- midisheetmusic
+- mission-planner
+- mono (mono6)
+- natural-docs
+- notify-sharp
+- openraPackages_2019.engines.bleed
+- openraPackages_2019.engines.playtest
+- openra_2019 (openraPackages_2019.engines.release)
+- openraPackages_2019.mods.ca
+- openraPackages_2019.mods.d2
+- openraPackages_2019.mods.dr
+- openraPackages_2019.mods.gen
+- openraPackages_2019.mods.kknd
+- openraPackages_2019.mods.mw
+- openraPackages_2019.mods.ra2
+- openraPackages_2019.mods.raclassic
+- openraPackages_2019.mods.rv
+- openraPackages_2019.mods.sp
+- openraPackages_2019.mods.ss
+- openraPackages_2019.mods.ura
+- openraPackages_2019.mods.yr
+- owmods-cli
+- owmods-gui
+- picoscope
+- prowlarr
+- python312Packages.foundationdb73
+- python312Packages.foundationdb73.dist
+- python313Packages.foundationdb73
+- python313Packages.foundationdb73.dist
+- radarr
+- renode
+- renode-unstable
+- slskd
+- smuxi
+- sparkleshare
+- stalwart-mail
+- subtitleedit
+- syntex
+- taglib-sharp
+- vscode-extensions.ms-azuretools.vscode-bicep
+- wavefunctioncollapse
+- webkit2-sharp
+- whisparr

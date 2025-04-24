@@ -1,71 +1,15 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: fix CVE-2025-32728 in 9.x
-Date: Thu, 24 Apr 2025 17:40:00 +0000
-Message-ID: <401506.patch.5efe263ecd6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] openssh: fix CVE-2025-32728 in 9.x
+Date: Thu, 24 Apr 2025 17:41:14 +0000
+Message-ID: <401506.c2828379984@nixpkgs.nixlore.dev>
 In-Reply-To: <401506@nixpkgs.nixlore.dev>
 References: <401506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401506/commits/5efe263ecd6a0b8ee875357880ff8b77a38dfe6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401506#issuecomment-2828379984
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the OpenSSH 10 relnotes:
-
-* sshd(8): fix the DisableForwarding directive, which was failing
-  to disable X11 forwarding and agent forwarding as documented.
-  X11 forwarding is disabled by default in the server and agent
-  forwarding is off by default in the client.
----
- pkgs/tools/networking/openssh/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index d8237cae7a3c..1a803057aa7b 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -7,6 +7,14 @@
- }:
- let
-   common = opts: callPackage (import ./common.nix opts) { };
-+
-+  # https://github.com/advisories/GHSA-26mg-p594-q328
-+  fix-cve-2025-32738 = fetchpatch {
-+    name = "fix-cve-2025-32738.patch";
-+    url = "https://ftp.openbsd.org/pub/OpenBSD/patches/7.6/common/013_ssh.patch.sig";
-+    hash = "sha256-YF8tda2lYrSeKEp0KPqu/QHcR1rMKRnhu+Tpb8DeX9I=";
-+    stripLen = 1;
-+  };
- in
- {
-   openssh = common rec {
-@@ -18,7 +26,10 @@ in
-       hash = "sha256-karbYD4IzChe3fll4RmdAlhfqU2ZTWyuW0Hhch4hVnM=";
-     };
- 
--    extraPatches = [ ./ssh-keysign-8.5.patch ];
-+    extraPatches = [
-+      ./ssh-keysign-8.5.patch
-+      fix-cve-2025-32738
-+    ];
-     extraMeta.maintainers = lib.teams.helsinki-systems.members;
-   };
- 
-@@ -38,6 +49,7 @@ in
-       in
-       [
-         ./ssh-keysign-8.5.patch
-+        fix-cve-2025-32738
- 
-         # HPN Patch from FreeBSD ports
-         (fetchpatch {
-@@ -77,6 +89,7 @@ in
- 
-     extraPatches = [
-       ./ssh-keysign-8.5.patch
-+      fix-cve-2025-32738
- 
-       (fetchpatch {
-         name = "openssh-gssapi.patch";
+openssh{,_hpn,_gssapi} compile and work fine with this patch.

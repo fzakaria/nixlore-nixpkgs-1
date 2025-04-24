@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chunkfs: 0.7 -> 0.8
-Date: Thu, 24 Apr 2025 20:03:33 +0000
-Message-ID: <399880.merged.1745525013@nixpkgs.nixlore.dev>
-In-Reply-To: <399880@nixpkgs.nixlore.dev>
-References: <399880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickup: 3.3.79 -> 3.5.87
+Date: Thu, 24 Apr 2025 20:07:37 +0000
+Message-ID: <399926.c2828739177@nixpkgs.nixlore.dev>
+In-Reply-To: <399926@nixpkgs.nixlore.dev>
+References: <399926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399880
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399926#issuecomment-2828739177
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea684c1fffb11354bf7a854f0dca7309a8c62856.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399926`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clickup

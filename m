@@ -1,17 +1,15 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nh: change `FLAKE` variable to `NH_FLAKE`; improve option docs
-Date: Thu, 24 Apr 2025 06:53:57 +0000
-Message-ID: <401255.r2789929006@nixpkgs.nixlore.dev>
-In-Reply-To: <401255@nixpkgs.nixlore.dev>
-References: <401255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zswap: init module
+Date: Thu, 24 Apr 2025 06:54:57 +0000
+Message-ID: <401335.r2789928294@nixpkgs.nixlore.dev>
+In-Reply-To: <401335@nixpkgs.nixlore.dev>
+References: <401335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401255#pullrequestreview-2789929006
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401335#pullrequestreview-2789928294
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: viperML <viperML@users.noreply.github.com>
+And in the end: why making this a systemd script instead of kernel parameters (to start on boot) + activation scripts (to start and stop on rebuild)?

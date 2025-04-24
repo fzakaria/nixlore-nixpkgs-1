@@ -1,17 +1,19 @@
-From: "ilarvne" <ilarvne@users.noreply.github.com>
+From: "outfoxxed" <outfoxxed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dscanner: init at 0.15.2
-Date: Thu, 24 Apr 2025 19:28:33 +0000
-Message-ID: <400353.c2828654207@nixpkgs.nixlore.dev>
-In-Reply-To: <400353@nixpkgs.nixlore.dev>
-References: <400353@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.merkuro: calendar segfaults on launch
+Date: Thu, 24 Apr 2025 19:33:18 +0000
+Message-ID: <400230.c2828663949@nixpkgs.nixlore.dev>
+In-Reply-To: <400230@nixpkgs.nixlore.dev>
+References: <400230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400353#issuecomment-2828654207
-X-GitHub-Login: ilarvne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400230#issuecomment-2828663949
+X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ipsavitsky, thanks for contribution! 
+Those look like traces through AOT compiled QML. IIRC the qml engine does not generate symbols for jitted bytecode.
 
-Please add yourself to `maintainers/maintainer-list.nix` in a separate commit (`maintainers: add ipsavitsky`)
+@typedrat can you rename your qml cache folder temporarily and see if it fixes it?
+
+I personally can't reproduce (slightly outdated nixpkgs though)

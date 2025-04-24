@@ -1,50 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rerun: 0.22.1 -> 0.23.0
-Date: Thu, 24 Apr 2025 12:32:27 +0000
-Message-ID: <401433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rerun: 0.22.1 -> 0.23.0
+Date: Thu, 24 Apr 2025 12:32:28 +0000
+Message-ID: <401433.patch.9212500cef51@nixpkgs.nixlore.dev>
+In-Reply-To: <401433@nixpkgs.nixlore.dev>
+References: <401433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401433/commits/9212500cef5131fc11f5dc5ae018ef4966b166b1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/rerun-io/rerun/compare/refs/tags/0.22.1...refs/tags/0.23.0
+
 Changelog: https://github.com/rerun-io/rerun/blob/0.23.0/CHANGELOG.md
-
-cc @SomeoneSerge @robwalt
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/rerun/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401433
-base-commit: f771eb401a46846c1aebd20552521b233dd7e18b
+diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+index 2dc6e54c8bf0..1f99ae9cae86 100644
+--- a/pkgs/by-name/re/rerun/package.nix
++++ b/pkgs/by-name/re/rerun/package.nix
+@@ -28,20 +28,19 @@
+   # More information can be found in there README:
+   # https://raw.githubusercontent.com/rerun-io/rerun/5a9794990c4903c088ad77174e65eb2573162d97/crates/utils/re_analytics/README.md
+   buildWebViewerFeatures ? [
+-    "grpc"
+     "map_view"
+   ],
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rerun";
+-  version = "0.22.1";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rerun-io";
+     repo = "rerun";
+-    tag = version;
+-    hash = "sha256-J9Iy/KiDajDavL95qLcQBfUWpZ6OiUtldk+ZAGpSNWA=";
++    tag = finalAttrs.version;
++    hash = "sha256-ZMvX/9kz+tEiQ01GO7B+/wdxxkFkuExR9jA2KROIbgw=";
+   };
+ 
+   # The path in `build.rs` is wrong for some reason, so we patch it to make the passthru tests work
+@@ -51,7 +50,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-cGg8yi/jYKyle8dudHSNLPMnOtcgqlBQmu83h4B26NI=";
++  cargoHash = "sha256-2BMBfEunRRMX4++w0Fg9wTAeEmODtOTcruXCO9JKreo=";
+ 
+   cargoBuildFlags = [ "--package rerun-cli" ];
+   cargoTestFlags = [ "--package rerun-cli" ];
+@@ -153,7 +152,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Visualize streams of multimodal data. Fast, easy to use, and simple to integrate.  Built in Rust using egui";
+     homepage = "https://github.com/rerun-io/rerun";
+-    changelog = "https://github.com/rerun-io/rerun/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/rerun-io/rerun/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [
+       asl20
+       mit
+@@ -164,4 +163,4 @@ rustPlatform.buildRustPackage rec {
+     ];
+     mainProgram = "rerun";
+   };
+-}
++})

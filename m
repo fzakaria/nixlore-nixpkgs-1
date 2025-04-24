@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl-language-server: init 0.11.2
-Date: Thu, 24 Apr 2025 17:49:07 +0000
-Message-ID: <401491.closed.1745516947@nixpkgs.nixlore.dev>
-In-Reply-To: <401491@nixpkgs.nixlore.dev>
-References: <401491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: fix tests in darwin sandbox
+Date: Thu, 24 Apr 2025 17:53:03 +0000
+Message-ID: <401214.c2828423202@nixpkgs.nixlore.dev>
+In-Reply-To: <401214@nixpkgs.nixlore.dev>
+References: <401214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401491
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401214#issuecomment-2828423202
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You also changed my commit message and rebased the branch, neither of which was necessary.

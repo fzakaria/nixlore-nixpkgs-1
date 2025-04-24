@@ -1,47 +1,141 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "pkgs/top-level/stage.nix: add pkgsLLVMLibc"
-Date: Thu, 24 Apr 2025 04:14:05 +0000
-Message-ID: <401317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "pkgs/top-level/stage.nix: add pkgsLLVMLibc"
+Date: Thu, 24 Apr 2025 04:14:06 +0000
+Message-ID: <401317.patch.0931f4e86184@nixpkgs.nixlore.dev>
+In-Reply-To: <401317@nixpkgs.nixlore.dev>
+References: <401317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401317/commits/0931f4e8618417869bb2cbfddfcb4baecfa20f56
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit 41b14024d24bd7488b58d7a252f8f16b194d57f9.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/systems/default.nix                       |  4 +---
+ lib/systems/inspect.nix                       |  1 -
+ lib/systems/parse.nix                         |  3 ---
+ pkgs/top-level/release-attrpaths-superset.nix |  1 -
+ pkgs/top-level/release.nix                    |  4 ----
+ pkgs/top-level/stage.nix                      | 24 -------------------
+ 6 files changed, 1 insertion(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401317
-base-commit: 46b1bc1d5ea0a35b6b91f9a974e22585025cf67c
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index a19972326195..ce257d5307b6 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -121,8 +121,6 @@ let
+               "uclibc"
+             else if final.isAndroid then
+               "bionic"
+-            else if final.isLLVMLibc then
+-              "llvm"
+             else if
+               final.isLinux # default
+             then
+@@ -248,7 +246,7 @@ let
+           # don't support dynamic linking, but don't get the `staticMarker`.
+           # `pkgsStatic` sets `isStatic=true`, so `pkgsStatic.hostPlatform` always
+           # has the `staticMarker`.
+-          isStatic = final.isWasi || final.isRedox || final.isLLVMLibc;
++          isStatic = final.isWasi || final.isRedox;
+ 
+           # Just a guess, based on `system`
+           inherit
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index c330d5473bc5..58654a49e008 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -386,7 +386,6 @@ rec {
+         uclibceabi
+         uclibceabihf
+       ];
+-    isLLVMLibc = [ { abi = abis.llvm; } ];
+ 
+     isEfi = [
+       {
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index ec773c824def..0dfd91b7bb76 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -740,9 +740,6 @@ rec {
+     };
+     uclibc = { };
+ 
+-    # LLVM libc
+-    llvm = { };
+-
+     unknown = { };
+   };
+ 
+diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
+index 09cdc734c78d..968ca142ecf7 100644
+--- a/pkgs/top-level/release-attrpaths-superset.nix
++++ b/pkgs/top-level/release-attrpaths-superset.nix
+@@ -50,7 +50,6 @@ let
+ 
+     # cross packagesets
+     pkgsLLVM = true;
+-    pkgsLLVMLibc = true;
+     pkgsMusl = true;
+     pkgsStatic = true;
+     pkgsCross = true;
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index c33ef2405f33..be79f78d0d94 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -382,10 +382,6 @@ let
+           "x86_64-linux"
+           "aarch64-linux"
+         ];
+-        pkgsLLVMLibc.stdenv = [
+-          "x86_64-linux"
+-          "aarch64-linux"
+-        ];
+         pkgsArocc.stdenv = [
+           "x86_64-linux"
+           "aarch64-linux"
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index bd0dcf9e0473..96725dd966bf 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -115,15 +115,6 @@ let
+       }
+     );
+ 
+-  makeLLVMParsedPlatform =
+-    parsed:
+-    (
+-      parsed
+-      // {
+-        abi = lib.systems.parse.abis.llvm;
+-      }
+-    );
+-
+   stdenvAdapters =
+     self: super:
+     let
+@@ -246,21 +237,6 @@ let
+       };
+     };
+ 
+-    pkgsLLVMLibc = nixpkgsFun {
+-      overlays = [
+-        (self': super': {
+-          pkgsLLVMLibc = super';
+-        })
+-      ] ++ overlays;
+-      # Bootstrap a cross stdenv using LLVM libc.
+-      # This is currently not possible when compiling natively,
+-      # so we don't need to check hostPlatform != buildPlatform.
+-      crossSystem = stdenv.hostPlatform // {
+-        config = lib.systems.parse.tripleFromSystem (makeLLVMParsedPlatform stdenv.hostPlatform.parsed);
+-        libc = "llvm";
+-      };
+-    };
+-
+     pkgsArocc = nixpkgsFun {
+       overlays = [
+         (self': super': {

@@ -1,91 +1,33 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geoip2: remove unused mocket dependency
-Date: Thu, 24 Apr 2025 03:35:05 +0000
-Message-ID: <398203.c2826239218@nixpkgs.nixlore.dev>
-In-Reply-To: <398203@nixpkgs.nixlore.dev>
-References: <398203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] postgresqlPackages: add "asserts" option to postgresqlTestExtensions
+Date: Thu, 24 Apr 2025 05:34:59 +0000
+Message-ID: <398205.c2826438078@nixpkgs.nixlore.dev>
+In-Reply-To: <398205@nixpkgs.nixlore.dev>
+References: <398205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398203#issuecomment-2826239218
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398205#issuecomment-2826438078
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bisect says e06b22b25468c790815aa3e6d897e2a4b6047c1f `postgresqlPackages.timescaledb: move test from VM to postgresqlTestExtension` broke tests eval in `master` as:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix-instantiate -A postgresqlPackages.timescaledb_toolkit.tests
+error:
+       … while evaluating the attribute 'postgresql.timescaledb.passthru.override'
+         at nixos/tests/all-tests.nix:1083:3:
+         1082|   postgres-websockets = runTest ./postgres-websockets.nix;
+         1083|   postgresql = handleTest ./postgresql { };
+             |   ^
+         1084|   postgrest = runTest ./postgrest.nix;
 
-Command: `nixpkgs-review pr 398203`
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 10 packages marked as broken and skipped:
-
-- froide
-- froide-govplan
-- froide-govplan.dist
-- froide.dist
-- python312Packages.froide
-- python312Packages.froide.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-- python313Packages.parsedmarc
-- python313Packages.parsedmarc.dist
-
-  :white_check_mark: 53 packages built:
-
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- napalm
-- napalm.dist
-- odoo
-- odoo.dist
-- parsedmarc
-- parsedmarc.dist
-- python312Packages.ansible
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.ansible.dist
-- python312Packages.geoip2
-- python312Packages.geoip2.dist
-- python312Packages.msticpy
-- python312Packages.msticpy.dist
-- python312Packages.napalm
-- python312Packages.napalm-hp-procurve
-- python312Packages.napalm-hp-procurve.dist
-- python312Packages.napalm.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- python312Packages.sopel
-- python312Packages.sopel.dist
-- ttp (python312Packages.ttp)
-- ttp.dist (python312Packages.ttp.dist)
-- python313Packages.geoip2
-- python313Packages.geoip2.dist
-- python313Packages.msticpy
-- python313Packages.msticpy.dist
-- python313Packages.sopel
-- python313Packages.sopel.dist
-- tests.devShellTools.nixos
+       error: attribute 'timescaledb' missing
+       at pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix:30:13:
+           29|     updateScript = nix-update-script { };
+           30|     tests = nixosTests.postgresql.timescaledb.passthru.override postgresql;
+             |             ^
+           31|   };
+```

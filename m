@@ -1,19 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
-Date: Thu, 24 Apr 2025 08:39:12 +0000
-Message-ID: <399404.c2826815167@nixpkgs.nixlore.dev>
-In-Reply-To: <399404@nixpkgs.nixlore.dev>
-References: <399404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 17.10.4 -> 17.11.1
+Date: Thu, 24 Apr 2025 08:40:47 +0000
+Message-ID: <399105.c2826819272@nixpkgs.nixlore.dev>
+In-Reply-To: <399105@nixpkgs.nixlore.dev>
+References: <399105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#issuecomment-2826815167
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399105#issuecomment-2826819272
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador mostly to give this time to stabilize before the stable branchoff. I definitely think we need good berry V3/v4 tooling in the upcoming stable release, the amount of software needing it won't get smaller.
+## `nixpkgs-review` result
 
-I also had a chat with @winterqt about whether to land this in the Nix/NixOS Matrix channel yesterday, and didn't read @Ma27's review on wanting to do a deeper review and wishing to block until then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Happy to react on any requested changes / issues that might surface, but I see little reason to block this PR in the meantime.
+Command: `nixpkgs-review pr 399105`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gitaly
+- gitlab
+- gitlab-ee
+- gitlab-elasticsearch-indexer
+- gitlab-pages
+- gitlab-workhorse

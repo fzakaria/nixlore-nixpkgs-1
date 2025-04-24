@@ -1,17 +1,18 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services: thinkfan: run with realtime priority
-Date: Thu, 24 Apr 2025 07:19:22 +0000
-Message-ID: <400282.c2826621225@nixpkgs.nixlore.dev>
-In-Reply-To: <400282@nixpkgs.nixlore.dev>
-References: <400282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.4.1 -> 2025.4.11
+Date: Thu, 24 Apr 2025 07:28:43 +0000
+Message-ID: <400397.c2826641946@nixpkgs.nixlore.dev>
+In-Reply-To: <400397@nixpkgs.nixlore.dev>
+References: <400397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400282#issuecomment-2826621225
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400397#issuecomment-2826641946
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paepckehh I have incorporated your suggestions with comments.
+> Is your sandbox setting the same on x86 as aarch64?
 
-According to the manpages, I believe you meant `OOMScoreAdjust = -1000`.
+I don't have aarch64, only x86_64. I see it works on aarch64 only through PR checks.
+Locally I'm able to reproduce this failure on x86_64, my sandbox is 'relaxed'.

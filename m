@@ -1,41 +1,33 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] haskell.packages.{ghc981,ghc982,ghc983}.ghc-lib-parser: fix build
-Date: Thu, 24 Apr 2025 19:01:01 +0000
-Message-ID: <401526.patch.1205d5ae6a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] haskellPackages.aeson-extra: allow newer tasty dependencies
+Date: Thu, 24 Apr 2025 19:01:02 +0000
+Message-ID: <401526.patch.6a09d33c5566@nixpkgs.nixlore.dev>
 In-Reply-To: <401526@nixpkgs.nixlore.dev>
 References: <401526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/1205d5ae6a26b28a395f1a7fd2d2315672e3fca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401526/commits/6a09d33c5566afcd01faf326532fb0f978e153e0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
- .../haskell-modules/configuration-ghc-9.8.x.nix       | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 9a9136e58123..f13b1e866f57 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -87,6 +87,17 @@ self: super:
-   # 2023-12-23: It needs this to build under ghc-9.6.3.
-   #   A factor of 100 is insufficient, 200 seems seems to work.
-   hip = appendConfigureFlag "--ghc-options=-fsimpl-tick-factor=200" super.hip;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c4fd3b1a5ad0..2f449a86977c 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2597,6 +2597,10 @@ self: super:
+   # https://github.com/haskellari/lattices/issues/132
+   lattices = doJailbreak super.lattices;
+ 
++  # Too strict bounds on tasty <1.5 and tasty-quickcheck <0.11
++  # https://github.com/phadej/aeson-extra/issues/62
++  aeson-extra = doJailbreak super.aeson-extra;
 +
-+  # 2025-04-21: "flavor" for GHC 9.8.5 is missing a fix introduced for 9.8.4. See:
-+  # https://github.com/digital-asset/ghc-lib/pull/571#discussion_r2052684630
-+  ghc-lib-parser =
-+    assert super.ghc-lib-parser.version == "9.8.5.20250214";
-+    overrideCabal {
-+      postPatch = ''
-+        substituteInPlace compiler/cbits/genSym.c \
-+          --replace-fail "HsWord64 u = atomic_inc64" "HsWord64 u = atomic_inc"
-+      '';
-+    } super.ghc-lib-parser;
- }
- // lib.optionalAttrs (lib.versionAtLeast super.ghc.version "9.8.3") {
-   # Breakage related to GHC 9.8.3 / deepseq 1.5.1.0
+   # Support tasty-quickcheck 0.11: https://github.com/Bodigrim/mod/pull/26
+   mod = appendPatch (fetchpatch {
+     url = "https://github.com/Bodigrim/mod/commit/30596fb9d85b69ec23ecb05ef9a7c91d67901cfd.patch";

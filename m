@@ -1,60 +1,15 @@
-From: "TYTheBeast" <TYTheBeast@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_quantframe_1.3.4_=E2=86=92_1.4.3?=
-Date: Thu, 24 Apr 2025 12:49:56 +0000
-Message-ID: <401441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "pkgs/top-level/stage.nix: add pkgsLLVMLibc"
+Date: Thu, 24 Apr 2025 12:50:39 +0000
+Message-ID: <401317.c2827506593@nixpkgs.nixlore.dev>
+In-Reply-To: <401317@nixpkgs.nixlore.dev>
+References: <401317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401441
-X-GitHub-Login: TYTheBeast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401317#issuecomment-2827506593
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (24.11)
-
-### Package name
-
-quantframe
-
-### Upstream version
-
-1.4.3
-
-### Nixpkgs version
-
-1.3.4
-
-### Changelog
-
-https://github.com/Kenya-DK/quantframe-react/releases/tag/v1.4.3
-
-### Additional context
-
-Tried to give it a go myself, but didn't get very far. If anyone's got quicker guides to contributing to nixpkgs that isn't reading the entirety of Nix lore, please do send them my way, my brain's not smart enough for Nix lore!
-
-### Notify maintainers
-
-@nyukuru 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/401441
+Merging since the issue has been present since January, the fix in https://github.com/NixOS/nixpkgs/pull/375330 seems complicated to verify, and it doesn’t make sense to ship something broken in 25.05. Can always revert the revert if a more targeted adjustment is PR’d.

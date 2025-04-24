@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] func: 1.10.0 -> 1.16.2
-Date: Thu, 24 Apr 2025 00:00:30 +0000
-Message-ID: <401272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] func: 1.10.0 -> 1.16.2
+Date: Thu, 24 Apr 2025 00:00:31 +0000
+Message-ID: <401272.patch.1b98d9de85ec@nixpkgs.nixlore.dev>
+In-Reply-To: <401272@nixpkgs.nixlore.dev>
+References: <401272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401272/commits/1b98d9de85ecee4f1b143e6c758379046ee20561
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,67 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/knative/func/compare/knative-v1.10.0...knative-v1.16.2
 
 Changelog: https://github.com/knative/func/releases/tag/knative-v1.16.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fu/func/package.nix | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401272
-base-commit: dc2bfd8f77f0d64066fbea349f77cd4c19e6be36
+diff --git a/pkgs/by-name/fu/func/package.nix b/pkgs/by-name/fu/func/package.nix
+index 0d6f02a69548..4388fe81487a 100644
+--- a/pkgs/by-name/fu/func/package.nix
++++ b/pkgs/by-name/fu/func/package.nix
+@@ -7,25 +7,26 @@
+   func,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "func";
+-  version = "1.10.0";
++  version = "1.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "knative";
+     repo = "func";
+-    rev = "knative-v${version}";
+-    hash = "sha256-x/SrRkgeLvjcd9LNgMGOf5TLU1GXpjY2Z2MyxrBZckc=";
++    tag = "knative-v${finalAttrs.version}";
++    hash = "sha256-nbS7X5WPu+WBtPUKShE5aWve5m2gw2naQQzNeG7pbGM=";
+   };
+ 
+-  vendorHash = null;
++  vendorHash = "sha256-Gn+nyck/VOwf8iKPeyLvsPWOpfdN/maUcQOLFAU0oic=";
+ 
+   subPackages = [ "cmd/func" ];
+ 
+   ldflags = [
+-    "-X main.vers=v${version}"
++    "-X knative.dev/func/pkg/app.vers=v${finalAttrs.version}"
+     "-X main.date=19700101T000000Z"
+-    "-X main.hash=${version}"
++    "-X knative.dev/func/pkg/app.hash=${finalAttrs.version}"
++    "-X knative.dev/func/pkg/app.kver=${finalAttrs.src.tag}"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -39,15 +40,15 @@ buildGoModule rec {
+   passthru.tests.version = testers.testVersion {
+     package = func;
+     command = "func version";
+-    version = "v${version}";
++    version = "v${finalAttrs.version}";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Knative client library and CLI for creating, building, and deploying Knative Functions";
+     mainProgram = "func";
+     homepage = "https://github.com/knative/func";
+-    changelog = "https://github.com/knative/func/releases/tag/knative-v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ maxwell-lt ];
++    changelog = "https://github.com/knative/func/releases/tag/knative-v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ maxwell-lt ];
+   };
+-}
++})

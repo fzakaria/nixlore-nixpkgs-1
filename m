@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "philpennock" <philpennock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.tensorflow-datasets: 4.9.7 -> 4.9.8
-Date: Wed, 23 Apr 2025 18:57:26 +0000
-Message-ID: <376040.merged.1745434646@nixpkgs.nixlore.dev>
-In-Reply-To: <376040@nixpkgs.nixlore.dev>
-References: <376040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nats: fix config validation to avoid check at build time
+Date: Thu, 24 Apr 2025 05:30:23 +0000
+Message-ID: <375886.c2826431249@nixpkgs.nixlore.dev>
+In-Reply-To: <375886@nixpkgs.nixlore.dev>
+References: <375886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376040
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375886#issuecomment-2826431249
+X-GitHub-Login: philpennock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c679116a4260de3d0a0add76ca844df5a6afde8.
+I think that thanks to #387048 this PR can be closed as being superseded?

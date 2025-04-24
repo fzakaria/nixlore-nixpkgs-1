@@ -1,15 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hypseus-singe: 2.11.3 -> 2.11.4
-Date: Thu, 24 Apr 2025 19:19:17 +0000
-Message-ID: <401158.merged.1745522357@nixpkgs.nixlore.dev>
-In-Reply-To: <401158@nixpkgs.nixlore.dev>
-References: <401158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.osc-sdk-python: 0.31.0 -> 0.33.0
+Date: Thu, 24 Apr 2025 19:19:51 +0000
+Message-ID: <401516.r2792260682@nixpkgs.nixlore.dev>
+In-Reply-To: <401516@nixpkgs.nixlore.dev>
+References: <401516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401158
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401516#pullrequestreview-2792260682
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f14a18019ff278392b200de7e86aff358810dd1.
+Approved.
+
+LGTM, however I can't test it as I don't work anymore on the project which required it.
+
+Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>

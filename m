@@ -1,37 +1,45 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hardened: disable io_uring
-Date: Thu, 24 Apr 2025 21:05:27 +0000
-Message-ID: <401557.patch.2a9f1bf0be36@nixpkgs.nixlore.dev>
-In-Reply-To: <401557@nixpkgs.nixlore.dev>
-References: <401557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] n26: init at unstable-2025-04-24
+Date: Thu, 24 Apr 2025 21:09:34 +0000
+Message-ID: <401558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401557/commits/2a9f1bf0be369bf103b781e73e4c23110e2c6346
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401558
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Google disables it in production[^1] due to being a major source of
-vulnerabilities; maybe we should too.
+## Things done
 
-[^1]: https://www.phoronix.com/news/Google-Restricting-IO_uring
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/profiles/hardened.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-index dc3bf597cd4b..ae0b5d348279 100644
---- a/nixos/modules/profiles/hardened.nix
-+++ b/nixos/modules/profiles/hardened.nix
-@@ -110,6 +110,10 @@ in
-     # Disable ftrace debugging
-     boot.kernel.sysctl."kernel.ftrace_enabled" = mkDefault false;
- 
-+    # Disable io_uring, a large source of security vulnerabilities
-+    # https://security.googleblog.com/2023/06/learnings-from-kctf-vrps-42-linux.html
-+    boot.kernel.sysctl."kernel.io_uring_disabled" = mkDefault 2;
-+
-     # Enable strict reverse path filtering (that is, do not attempt to route
-     # packets that "obviously" do not belong to the iface's network; dropped
-     # packets are logged as martians).
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401558
+base-commit: 0147702cf5513300634a6f50412726f47d0dfefe

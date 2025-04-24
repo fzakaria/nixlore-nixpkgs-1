@@ -1,36 +1,60 @@
-From: "Twingate Build Bot" <build-bot@twingate.com>
+From: "TYTheBeast" <TYTheBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twingate: 2025.72.142645 -> 2025.114.149890
-Date: Thu, 24 Apr 2025 12:49:14 +0000
-Message-ID: <401440.patch.32dba7af3048@nixpkgs.nixlore.dev>
-In-Reply-To: <401440@nixpkgs.nixlore.dev>
-References: <401440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_quantframe_1.3.4_=E2=86=92_1.4.3?=
+Date: Thu, 24 Apr 2025 12:49:56 +0000
+Message-ID: <401441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401440/commits/32dba7af3048a4a877fed2f19de59f199afa32f5
-X-GitHub-Login: twingate-build-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401441
+X-GitHub-Login: TYTheBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twingate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tw/twingate/package.nix b/pkgs/by-name/tw/twingate/package.nix
-index 02003ad40937..60756975e8e4 100644
---- a/pkgs/by-name/tw/twingate/package.nix
-+++ b/pkgs/by-name/tw/twingate/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "twingate";
--  version = "2025.72.142645";
-+  version = "2025.114.149850";
- 
-   src = fetchurl {
-     url = "https://binaries.twingate.com/client/linux/DEB/x86_64/${version}/twingate-amd64.deb";
--    hash = "sha256-8NIaPj6q2wPq908ZQt4Dihb0ffcc/pccrQD6lonsehc=";
-+    hash = "sha256-rsV05HuGPrY6sNWP8JRaniwaj8Bn2V2Dk7yXX7gibFs=";
-   };
- 
-   buildInputs = [
+- Stable (24.11)
+
+### Package name
+
+quantframe
+
+### Upstream version
+
+1.4.3
+
+### Nixpkgs version
+
+1.3.4
+
+### Changelog
+
+https://github.com/Kenya-DK/quantframe-react/releases/tag/v1.4.3
+
+### Additional context
+
+Tried to give it a go myself, but didn't get very far. If anyone's got quicker guides to contributing to nixpkgs that isn't reading the entirety of Nix lore, please do send them my way, my brain's not smart enough for Nix lore!
+
+### Notify maintainers
+
+@nyukuru 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401441

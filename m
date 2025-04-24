@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: add goSum attribute to make goModules rebuild
-Date: Thu, 24 Apr 2025 06:18:33 +0000
-Message-ID: <399532.c2826502888@nixpkgs.nixlore.dev>
-In-Reply-To: <399532@nixpkgs.nixlore.dev>
-References: <399532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
+Date: Thu, 24 Apr 2025 06:27:28 +0000
+Message-ID: <399404.c2826517341@nixpkgs.nixlore.dev>
+In-Reply-To: <399404@nixpkgs.nixlore.dev>
+References: <399404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399532#issuecomment-2826502888
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#issuecomment-2826517341
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/401225 only adds a changelog entry, this still must be documented in the Go section of the manual.
+@flokli why the rush with the merge? At least you could have waited for @Ma27 to finish the review. Also it may have been a good idea to ask for @doronbehar and @winterqt review on this

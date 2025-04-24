@@ -1,47 +1,96 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mangohud: fix cross build
-Date: Thu, 24 Apr 2025 20:42:25 +0000
-Message-ID: <401554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mangohud: fix cross build
+Date: Thu, 24 Apr 2025 20:42:26 +0000
+Message-ID: <401554.patch.a9129be240bc@nixpkgs.nixlore.dev>
+In-Reply-To: <401554@nixpkgs.nixlore.dev>
+References: <401554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554/commits/a9129be240bc307ad8a4985ad6f6ae13e6bd72c6
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a couple issues with the build that were preventing from compiling mangohud via cross.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/mangohud/default.nix | 33 ++++++++++++------------
+ pkgs/top-level/all-packages.nix          |  1 -
+ 2 files changed, 16 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401554
-base-commit: 44e1cb428936e39591bcd49ff0040b3182200e11
+diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+index 379e3cb22a07..cba3c24f70d8 100644
+--- a/pkgs/tools/graphics/mangohud/default.nix
++++ b/pkgs/tools/graphics/mangohud/default.nix
+@@ -15,7 +15,7 @@
+   addDriverRunpath,
+   appstream,
+   glslang,
+-  mako,
++  python3Packages,
+   meson,
+   ninja,
+   pkg-config,
+@@ -31,7 +31,7 @@
+   libXrandr,
+   x11Support ? true,
+   waylandSupport ? true,
+-  nvidiaSupport ? true,
++  nvidiaSupport ? lib.meta.availableOn stdenv.hostPlatform libXNVCtrl,
+   gamescopeSupport ? true,
+   mangoappSupport ? gamescopeSupport,
+   mangohudctlSupport ? gamescopeSupport,
+@@ -173,21 +173,17 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "mangohudctl" mangohudctlSupport)
+   ];
+ 
+-  nativeBuildInputs =
+-    [
+-      addDriverRunpath
+-      glslang
+-      mako
+-      meson
+-      ninja
+-      pkg-config
+-      unzip
+-    ]
+-    # Only the headers are used from these packages
+-    # The corresponding libraries are loaded at runtime from the app's runpath
+-    ++ lib.optional x11Support libX11
+-    ++ lib.optional waylandSupport wayland
+-    ++ lib.optional nvidiaSupport libXNVCtrl;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    addDriverRunpath
++    glslang
++    python3Packages.mako
++    meson
++    ninja
++    pkg-config
++    unzip
++  ];
+ 
+   buildInputs =
+     [
+@@ -195,6 +191,9 @@ stdenv.mkDerivation (finalAttrs: {
+       nlohmann_json
+       spdlog
+     ]
++    ++ lib.optional waylandSupport wayland
++    ++ lib.optional x11Support libX11
++    ++ lib.optional nvidiaSupport libXNVCtrl
+     ++ lib.optional (x11Support || waylandSupport) libxkbcommon
+     ++ lib.optionals mangoappSupport [
+       glew
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 54857d8162aa..6bd775b57139 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4332,7 +4332,6 @@ with pkgs;
+   mangohud = callPackage ../tools/graphics/mangohud {
+     libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
+     mangohud32 = pkgsi686Linux.mangohud;
+-    inherit (python3Packages) mako;
+   };
+ 
+   marimo = with python3Packages; toPythonApplication marimo;

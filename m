@@ -1,31 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitlab: 17.10.4 -> 17.11.1
-Date: Thu, 24 Apr 2025 08:40:47 +0000
-Message-ID: <399105.c2826819272@nixpkgs.nixlore.dev>
-In-Reply-To: <399105@nixpkgs.nixlore.dev>
-References: <399105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
+Date: Thu, 24 Apr 2025 08:48:18 +0000
+Message-ID: <399404.c2826840647@nixpkgs.nixlore.dev>
+In-Reply-To: <399404@nixpkgs.nixlore.dev>
+References: <399404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399105#issuecomment-2826819272
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#issuecomment-2826840647
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399105`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-elasticsearch-indexer
-- gitlab-pages
-- gitlab-workhorse
+@flokli thanks for your feedback. I agree about the V3/V4 tooling. Lets see how this will work in the coming month!

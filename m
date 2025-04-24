@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: v9.18.28 -> v9.20.1
-Date: Sat, 19 Apr 2025 20:51:13 +0000
-Message-ID: <341592.closed.1745095873@nixpkgs.nixlore.dev>
-In-Reply-To: <341592@nixpkgs.nixlore.dev>
-References: <341592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devpod-desktop: refactor; devpod{,-desktop}: 0.5.20 -> 0.6.15
+Date: Thu, 24 Apr 2025 11:34:00 +0000
+Message-ID: <341884.c2827299007@nixpkgs.nixlore.dev>
+In-Reply-To: <341884@nixpkgs.nixlore.dev>
+References: <341884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341592
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341884#issuecomment-2827299007
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nyabinary anything in particular you think I should be looking at here?

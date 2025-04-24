@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtnbdbackup: 2.26 -> 2.28
-Date: Thu, 24 Apr 2025 08:59:08 +0000
-Message-ID: <401331.c2826884005@nixpkgs.nixlore.dev>
-In-Reply-To: <401331@nixpkgs.nixlore.dev>
-References: <401331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_oc: 0.1.19 -> 0.1.20
+Date: Thu, 24 Apr 2025 09:01:01 +0000
+Message-ID: <401302.c2826889275@nixpkgs.nixlore.dev>
+In-Reply-To: <401302@nixpkgs.nixlore.dev>
+References: <401302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401331#issuecomment-2826884005
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401302#issuecomment-2826889275
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

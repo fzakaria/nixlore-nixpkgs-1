@@ -1,31 +1,69 @@
-From: "Caleb Norton" <n0603919@outlook.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mqtt-explorer: fix macos architecture specific build
-Date: Thu, 24 Apr 2025 04:59:24 +0000
-Message-ID: <401324.patch.684ae3f7d0cd@nixpkgs.nixlore.dev>
-In-Reply-To: <401324@nixpkgs.nixlore.dev>
-References: <401324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unshieldv3: init at 0.2.2
+Date: Thu, 24 Apr 2025 04:59:27 +0000
+Message-ID: <401312.c2826387743@nixpkgs.nixlore.dev>
+In-Reply-To: <401312@nixpkgs.nixlore.dev>
+References: <401312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401324/commits/684ae3f7d0cdc067b09e22a0bf7b1306e2a67990
-X-GitHub-Login: gigamonster256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312#issuecomment-2826387743
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mq/mqtt-explorer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
 
-diff --git a/pkgs/by-name/mq/mqtt-explorer/package.nix b/pkgs/by-name/mq/mqtt-explorer/package.nix
-index 0d8e05f9b4b0..75ff2b1b798a 100644
---- a/pkgs/by-name/mq/mqtt-explorer/package.nix
-+++ b/pkgs/by-name/mq/mqtt-explorer/package.nix
-@@ -130,7 +130,7 @@ stdenv.mkDerivation rec {
- 
-     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-       mkdir -p $out/{Applications,bin}
--      mv "build/mac/MQTT Explorer.app" $out/Applications
-+      mv build/mac*/MQTT\ Explorer.app $out/Applications
- 
-       makeWrapper "$out/Applications/MQTT Explorer.app/Contents/MacOS/MQTT Explorer" \
-         $out/bin/mqtt-explorer
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14633571868
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401312`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- unshieldv3
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401312`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unshieldv3
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401312`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unshieldv3
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401312`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- unshieldv3

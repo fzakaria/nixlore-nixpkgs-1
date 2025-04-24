@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ham: 2023-10-06 -> 2025-02-25
-Date: Thu, 24 Apr 2025 19:45:32 +0000
-Message-ID: <391092.merged.1745523932@nixpkgs.nixlore.dev>
-In-Reply-To: <391092@nixpkgs.nixlore.dev>
-References: <391092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davmail: 6.2.2 -> 6.3.0
+Date: Thu, 24 Apr 2025 19:55:02 +0000
+Message-ID: <391271.r2792337936@nixpkgs.nixlore.dev>
+In-Reply-To: <391271@nixpkgs.nixlore.dev>
+References: <391271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391092
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391271#pullrequestreview-2792337936
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ca17b66c13bc6182e1bffb50ff50c7144525578.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

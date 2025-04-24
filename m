@@ -1,12 +1,12 @@
 From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dformat: init at 0.15.2
-Date: Thu, 24 Apr 2025 18:53:43 +0000
-Message-ID: <401429.rc2059052752@nixpkgs.nixlore.dev>
-In-Reply-To: <401429.rc2058888992@nixpkgs.nixlore.dev>
-References: <401429@nixpkgs.nixlore.dev> <401429.rc2058888992@nixpkgs.nixlore.dev>
+Date: Thu, 24 Apr 2025 18:53:56 +0000
+Message-ID: <401429.rc2059053005@nixpkgs.nixlore.dev>
+In-Reply-To: <401429.rc2058887643@nixpkgs.nixlore.dev>
+References: <401429@nixpkgs.nixlore.dev> <401429.rc2058887643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401429#discussion_r2059052752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401429#discussion_r2059053005
 X-GitHub-Login: ipsavitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/df/dformat/package.nix b/pkgs/by-name/df/dformat/package.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +    runHook preInstall
 > +    install -Dm755 bin/dfmt -t $out/bin
 > +    runHook postInstall
 > +  '';
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "Formatter for D source code";
 > +    homepage = "https://github.com/dlang-community/dfmt";
+> +    license = lib.licenses.boost;
 
-Fixed
+Done, added myself

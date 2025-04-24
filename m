@@ -1,17 +1,31 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1-psy: 2.3.0-B-unstable-2025-02-02 -> 3.0.2-unstable-2025-04-21
-Date: Thu, 24 Apr 2025 11:22:31 +0000
-Message-ID: <401379.c2827256246@nixpkgs.nixlore.dev>
-In-Reply-To: <401379@nixpkgs.nixlore.dev>
-References: <401379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-graphics-compiler: 2.8.3 -> 2.10.8
+Date: Thu, 24 Apr 2025 11:23:01 +0000
+Message-ID: <401140.c2827257334@nixpkgs.nixlore.dev>
+In-Reply-To: <401140@nixpkgs.nixlore.dev>
+References: <401140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401379#issuecomment-2827256246
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401140#issuecomment-2827257334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well it's just been a few days. I am gonna go ahead and merge this.
+## `nixpkgs-review` result
 
-No objection.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401140`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- intel-compute-runtime
+- intel-compute-runtime-legacy1
+- intel-compute-runtime-legacy1.drivers
+- intel-compute-runtime.drivers
+- intel-graphics-compiler
+- opencl-clang

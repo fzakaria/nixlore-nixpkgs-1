@@ -1,57 +1,22 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: 8.0.3 -> 8.1.2
-Date: Thu, 24 Apr 2025 06:35:34 +0000
-Message-ID: <401336.patch.e9fb5f87ea42@nixpkgs.nixlore.dev>
-In-Reply-To: <401336@nixpkgs.nixlore.dev>
-References: <401336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/rl2505: mention addition of `goSum` to `buildGoModule`
+Date: Thu, 24 Apr 2025 06:44:10 +0000
+Message-ID: <401225.rc2057660357@nixpkgs.nixlore.dev>
+In-Reply-To: <401225.rc2057621726@nixpkgs.nixlore.dev>
+References: <401225@nixpkgs.nixlore.dev> <401225.rc2057621726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401336/commits/e9fb5f87ea4241d51cd798c712d90ab7da383be6
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401225#discussion_r2057660357
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/valkey-io/valkey/releases/tag/8.1.0
-https://github.com/valkey-io/valkey/releases/tag/8.1.1
-https://github.com/valkey-io/valkey/releases/tag/8.1.2
----
- pkgs/by-name/va/valkey/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -149,6 +149,8 @@
+>  
+>  - `buildGoPackage` has been removed. Use `buildGoModule` instead. See the [Go section in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#sec-language-go) for details.
+>  
+> +- `buildGoModule` now supports a `goSum` attribute (`null` by default) to optionally provide a path to `go.sum` and enabling rebuilds when the file changes for better reproducibility
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 381aeaf25cf4..faeb28220760 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "8.0.3";
-+  version = "8.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-IzerctJUc478dJu2AH20s/A3psiAZWDjQG3USQWqpos=";
-+    hash = "sha256-5wSUDNFQ6GWT9aGO3Msm+GFSXpNcty8L8UdGw4R0GDw=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
-@@ -85,12 +85,14 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i '/^proc wait_load_handlers_disconnected/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
-       tests/support/util.tcl
- 
--    # skip some more flaky tests
-+    # Skip some more flaky tests.
-+    # Skip test requiring custom jemalloc (unit/memefficiency).
-     ./runtest \
-       --no-latency \
-       --timeout 2000 \
-       --clients $NIX_BUILD_CORES \
-       --tags -leaks \
-+      --skipunit unit/memefficiency \
-       --skipunit integration/failover \
-       --skipunit integration/aof-multi-part
- 
+"Reproducibility" might've been a little too generic. What I had in mind wad probably something along the lines of "better dependency tracking." I'll revise the wording later today.

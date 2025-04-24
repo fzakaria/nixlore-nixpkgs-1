@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.awa: 0.5.0 -> 0.5.1
+Subject: [PATCH 1/1] ocamlPackages.awa-mirage: 0.5.0 -> 0.5.1
 Date: Thu, 24 Apr 2025 19:35:17 +0000
-Message-ID: <401535.patch.e3594e86af6f@nixpkgs.nixlore.dev>
-In-Reply-To: <401535@nixpkgs.nixlore.dev>
-References: <401535@nixpkgs.nixlore.dev>
+Message-ID: <401536.patch.54e32d513a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <401536@nixpkgs.nixlore.dev>
+References: <401536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401535/commits/e3594e86af6f2abc803f0c8a58035f0f2a08b6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401536/commits/54e32d513a1e47d5c73717aff842a838de5e7f80
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

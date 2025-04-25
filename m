@@ -1,36 +1,81 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: expose built platforms as passthru
-Date: Fri, 25 Apr 2025 14:44:56 +0000
-Message-ID: <401779.patch.0ed30b0f6ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <401779@nixpkgs.nixlore.dev>
-References: <401779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weblate: 5.11 -> 5.11.1
+Date: Fri, 25 Apr 2025 14:53:41 +0000
+Message-ID: <401768.c2830659803@nixpkgs.nixlore.dev>
+In-Reply-To: <401768@nixpkgs.nixlore.dev>
+References: <401768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401779/commits/0ed30b0f6ea6069f331ec6b1dc21ce8c89d756b0
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401768#issuecomment-2830659803
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful when overriding mesa to remove or add specific platforms to the existing set
----
- pkgs/development/libraries/mesa/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 255cda5a7423..f691f2d3bf8c 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -396,6 +396,12 @@ stdenv.mkDerivation {
-   passthru = {
-     inherit (libglvnd) driverLink;
-     inherit llvmPackages;
-+    inherit
-+      eglPlatforms
-+      galliumDrivers
-+      vulkanDrivers
-+      vulkanLayers
-+      ;
- 
-     # for compatibility
-     drivers = lib.warn "`mesa.drivers` is deprecated, use `mesa` instead" mesa;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401768`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- python312Packages.translation-finder
+- python312Packages.translation-finder.dist
+- python312Packages.weblate-language-data
+- python312Packages.weblate-language-data.dist
+- python313Packages.translation-finder
+- python313Packages.translation-finder.dist
+- python313Packages.weblate-language-data
+- python313Packages.weblate-language-data.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- python312Packages.translation-finder
+- python312Packages.translation-finder.dist
+- python312Packages.weblate-language-data
+- python312Packages.weblate-language-data.dist
+- python313Packages.translation-finder
+- python313Packages.translation-finder.dist
+- python313Packages.weblate-language-data
+- python313Packages.weblate-language-data.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `x86_64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.translation-finder
+- python312Packages.translation-finder.dist
+- python312Packages.weblate-language-data
+- python312Packages.weblate-language-data.dist
+- python313Packages.translation-finder
+- python313Packages.translation-finder.dist
+- python313Packages.weblate-language-data
+- python313Packages.weblate-language-data.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.translation-finder
+- python312Packages.translation-finder.dist
+- python312Packages.weblate-language-data
+- python312Packages.weblate-language-data.dist
+- python313Packages.translation-finder
+- python313Packages.translation-finder.dist
+- python313Packages.weblate-language-data
+- python313Packages.weblate-language-data.dist

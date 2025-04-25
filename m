@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "snpschaaf" <snpschaaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.pygame{,-ce}: unbreak on darwin
-Date: Fri, 25 Apr 2025 06:43:31 +0000
-Message-ID: <401206.merged.1745563411@nixpkgs.nixlore.dev>
-In-Reply-To: <401206@nixpkgs.nixlore.dev>
-References: <401206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocs-drawio-exporter: 0.10.1 -> 0.10.2
+Date: Fri, 25 Apr 2025 06:44:50 +0000
+Message-ID: <401483.c2829515219@nixpkgs.nixlore.dev>
+In-Reply-To: <401483@nixpkgs.nixlore.dev>
+References: <401483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401206
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401483#issuecomment-2829515219
+X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a1bb03b354fc049d36ff86208075c19ed8c4d50.
+@NixOS/nixpkgs-merge-bot merge

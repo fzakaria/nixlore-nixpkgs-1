@@ -1,45 +1,81 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] titanion: fix build and cleanup
-Date: Fri, 25 Apr 2025 17:01:29 +0000
-Message-ID: <401812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] titanion: fix build and cleanup
+Date: Fri, 25 Apr 2025 17:01:30 +0000
+Message-ID: <401812.patch.e587e2d66016@nixpkgs.nixlore.dev>
+In-Reply-To: <401812@nixpkgs.nixlore.dev>
+References: <401812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401812/commits/e587e2d6601654b5287aa2583fb4a0845a9ea9ad
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ti/titanion/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401812
-base-commit: 0fb8c1fb471cad678aeffb14fd835719593673d3
+diff --git a/pkgs/by-name/ti/titanion/package.nix b/pkgs/by-name/ti/titanion/package.nix
+index 2235d32c5148..93a7a9269a1f 100644
+--- a/pkgs/by-name/ti/titanion/package.nix
++++ b/pkgs/by-name/ti/titanion/package.nix
+@@ -5,6 +5,8 @@
+   fetchurl,
+   unzip,
+   gdc,
++  libGL,
++  libGLU,
+   SDL,
+   SDL_mixer,
+   bulletml,
+@@ -16,7 +18,7 @@ let
+     fetchpatch {
+       name = "${patchname}.patch";
+       url = "https://sources.debian.org/data/main/t/titanion/0.3.dfsg1-7/debian/patches/${patchname}";
+-      sha256 = hash;
++      inherit hash;
+     };
+ 
+ in
+@@ -28,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url = "http://abagames.sakura.ne.jp/windows/ttn${
+       lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+     }.zip";
+-    sha256 = "sha256-fR0cufi6dU898wP8KGl/vxbfQJzMmMxlYZ3QNGLajfM=";
++    hash = "sha256-fR0cufi6dU898wP8KGl/vxbfQJzMmMxlYZ3QNGLajfM=";
+   };
+ 
+   patches = [
+@@ -58,23 +60,27 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    libGL
++    libGLU
+     SDL
+     SDL_mixer
+     bulletml
+   ];
+ 
+   installPhase = ''
++    runHook preInstall
+     install -Dm755 titanion $out/bin/titanion
+     mkdir -p $out/share/games/titanion
+     cp -r sounds images $out/share/games/titanion/
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "http://www.asahi-net.or.jp/~cs8k-cyu/windows/ttn_e.html";
+     description = "Strike down super high-velocity swooping insects";
+     mainProgram = "titanion";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ fgaz ];
+-    platforms = platforms.all;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ fgaz ];
++    platforms = lib.platforms.all;
+   };
+ })

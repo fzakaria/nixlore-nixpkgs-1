@@ -1,15 +1,20 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod, linux_xanmod_latest: add update script
-Date: Fri, 25 Apr 2025 08:56:17 +0000
-Message-ID: <401636.c2829793127@nixpkgs.nixlore.dev>
-In-Reply-To: <401636@nixpkgs.nixlore.dev>
-References: <401636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] koreader: 2024.11 -> 2025.04
+Date: Fri, 25 Apr 2025 09:00:56 +0000
+Message-ID: <401678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401636#issuecomment-2829793127
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that the filename is sometimes `<variant>/<version>-xanmod**2**`？(it's relatively rare)
+Bot-based backport to `release-24.11`, triggered by a label in #399269.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401678
+base-commit: b99d19e262fb140565beb76014848f1983561caf

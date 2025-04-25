@@ -1,50 +1,105 @@
-From: "dvaerum" <dvaerum@users.noreply.github.com>
+From: =?utf-8?q?Dennis_Vestergaard_V=C3=A6rum?= <github@varum.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zenmap: init at 7.95
-Date: Fri, 25 Apr 2025 15:23:24 +0000
-Message-ID: <401785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zenmap: init at 7.95
+Date: Fri, 25 Apr 2025 15:23:25 +0000
+Message-ID: <401785.patch.391e077808a7@nixpkgs.nixlore.dev>
+In-Reply-To: <401785@nixpkgs.nixlore.dev>
+References: <401785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401785/commits/391e077808a7253a7442f4d7b8de29c4d3ede073
 X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description: GUI for `nmap`, a free and open-source utility for network discovery and security auditing
-Homepage: https://nmap.org/zenmap/
-
-I use the source of the `nmap` package to keep `zenmap` in sync with `nmap` and because the source of `nmap` contains the source code to build `zenmap` (GUI frontend for `nmap` cli)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ze/zenmap/package.nix | 80 ++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zenmap/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401785
-base-commit: b5b509cb597e960249fbf8331a19848bc9f4bfce
+diff --git a/pkgs/by-name/ze/zenmap/package.nix b/pkgs/by-name/ze/zenmap/package.nix
+new file mode 100644
+index 000000000000..891c46982585
+--- /dev/null
++++ b/pkgs/by-name/ze/zenmap/package.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  python3Packages,
++  nmap,
++  xterm,
++  gtk3,
++  wrapGAppsHook3,
++  gobject-introspection,
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "zenmap";
++  version = nmap.version;
++  src = nmap.src;
++  sourceRoot = "${nmap.name}/zenmap";
++
++  format = "pyproject";
++
++  buildInputs = [
++    nmap
++    xterm
++    gtk3
++  ];
++
++  nativeBuildInputs = [
++    wrapGAppsHook3
++    gobject-introspection
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    setuptools
++    pygobject3
++  ];
++
++  postInstall = ''
++    wrapProgram "$out/bin/zenmap" \
++      --prefix PATH : ${lib.makeBinPath [ nmap ]}
++
++    # Icons
++    install -Dm 644 "zenmapCore/data/pixmaps/zenmap.png" -t "$out/share/pixmaps/"
++
++    # Desktop-files for application
++    install -Dm 644 "install_scripts/unix/zenmap.desktop" -t "$out/share/applications/"
++    substituteInPlace "$out/share/applications/zenmap.desktop" \
++        --replace-fail "Exec=zenmap %F" \
++                      "Exec=$out/bin/zenmap %F"
++
++    install -Dm 644 "install_scripts/unix/zenmap-root.desktop" -t "$out/share/applications/"
++    substituteInPlace "$out/share/applications/zenmap-root.desktop" \
++        --replace-fail "TryExec=su-to-zenmap.sh" \
++                      "TryExec=$out/bin/su-to-zenmap.sh" \
++        --replace-fail "Exec=su-to-zenmap.sh %F" \
++                      "Exec=$out/bin/su-to-zenmap.sh %F"
++
++    install -Dm 755 "install_scripts/unix/su-to-zenmap.sh" -t "$out/bin/"
++    substituteInPlace "$out/bin/su-to-zenmap.sh" \
++        --replace-fail 'COMMAND="zenmap"' \
++                      'COMMAND="'"$out/bin/zenmap"'"' \
++        --replace-fail 'xterm' \
++                      '"${xterm}/bin/xterm"'
++  '';
++
++  checkPhase = ''
++    cd test
++    ${python3Packages.python.interpreter} run_tests.py
++  '';
++
++  meta = nmap.meta // {
++    description = "GUI for nmap, a free and open source utility for network discovery and security auditing";
++
++    homepage = "https://nmap.org/zenmap/";
++
++    # I believe that will work on all platforms,
++    # but I have only able to tested it on Linux (x86_64 & aarch64)
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      dvaerum
++    ];
++  };
++}

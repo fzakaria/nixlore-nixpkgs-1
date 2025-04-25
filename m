@@ -1,62 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/69] wordpress: 6.7.2 -> 6.8
-Date: Fri, 25 Apr 2025 19:07:40 +0000
-Message-ID: <401848.patch.33730e48b8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/69] moon: add shell completions
+Date: Fri, 25 Apr 2025 19:07:41 +0000
+Message-ID: <401848.patch.0790ac9ce71f@nixpkgs.nixlore.dev>
 In-Reply-To: <401848@nixpkgs.nixlore.dev>
 References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/33730e48b8dc9466da323fac7c1d968446fcf134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/0790ac9ce71f2ecab724d1c086da69b028ba81c5
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/wordpress.nix                   | 1 +
- pkgs/servers/web-apps/wordpress/default.nix | 6 +++++-
- pkgs/top-level/all-packages.nix             | 1 +
- 3 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/mo/moon/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
-index d639b3d6dfa2..0d789a4ac425 100644
---- a/nixos/tests/wordpress.nix
-+++ b/nixos/tests/wordpress.nix
-@@ -89,6 +89,7 @@ rec {
-       { }
-       [
-         "6_7"
-+        "6_8"
-       ];
+diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
+index fb03e24b85e5..7dcaa8428fa2 100644
+--- a/pkgs/by-name/mo/moon/package.nix
++++ b/pkgs/by-name/mo/moon/package.nix
+@@ -1,11 +1,14 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   openssl,
+   pkg-config,
+   versionCheckHook,
+   nix-update-script,
++  installShellFiles,
++  buildPackages,
+ }:
  
-   testScript = ''
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index cb8cce6a97a7..0b275d67b683 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -1,8 +1,12 @@
- { callPackage }:
- builtins.mapAttrs (_: callPackage ./generic.nix) rec {
--  wordpress = wordpress_6_7;
-+  wordpress = wordpress_6_8;
-   wordpress_6_7 = {
-     version = "6.7.2";
-     hash = "sha256-z9nIPPqd2gNRiY6ptz9YmVyBeZSlQkvhh3f4PohqPPY=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -27,7 +30,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
    };
-+  wordpress_6_8 = {
-+    version = "6.8";
-+    hash = "sha256-99vtxCPds/Lz6Y6RQPFyC/1tSo9Ic8hdouYvageN4Qo=";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c61658d858f..44ec2590ad42 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18997,6 +18997,7 @@ with pkgs;
-   inherit (callPackage ../servers/web-apps/wordpress { })
-     wordpress
-     wordpress_6_7
-+    wordpress_6_8
-     ;
  
-   wordpressPackages = recurseIntoAttrs (
+   buildInputs = [ openssl ];
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
++    let
++      emulator = stdenv.hostPlatform.emulator buildPackages;
++    in
++    ''
++      installShellCompletion --cmd moon \
++        --bash <(${emulator} $out/bin/moon completions --shell bash) \
++        --fish <(${emulator} $out/bin/moon completions --shell fish) \
++        --zsh <(${emulator} $out/bin/moon completions --shell zsh)
++    ''
++  );
+ 
+   # Some tests fail, because test using internet connection and install NodeJS by example
+   doCheck = false;

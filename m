@@ -1,37 +1,20 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tact: init at 1.6.7
-Date: Fri, 25 Apr 2025 15:34:47 +0000
-Message-ID: <401419.rc2060469481@nixpkgs.nixlore.dev>
-In-Reply-To: <401419.patch.c98ce2985f07@nixpkgs.nixlore.dev>
-References: <401419@nixpkgs.nixlore.dev> <401419.patch.c98ce2985f07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pymiele: 0.2.0 -> 0.3.6
+Date: Fri, 25 Apr 2025 15:34:59 +0000
+Message-ID: <401406.c2830758324@nixpkgs.nixlore.dev>
+In-Reply-To: <401406@nixpkgs.nixlore.dev>
+References: <401406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401419#discussion_r2060469481
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401406#issuecomment-2830758324
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tact/package.nix b/pkgs/by-name/ta/tact/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "tact";
-> +  version = "1.6.7";
-> +  src = fetchFromGitHub {
-> +    owner = "tact-lang";
-> +    repo = "tact";
-> +    tag = "v${version}";
+This version doesn't work with the existing `home-assistant-custom-components.miele` integration. It was designed for the new core integration. See:
 
-using finalAttrs is preferred when supported 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-  pname = "tact";
-  version = "1.6.7";
-  
-  src = fetchFromGitHub {
-    owner = "tact-lang";
-    repo = "tact";
-    tag = "v${finalAttrs.version}";
-```
+- https://github.com/astrandb/miele/pull/662#pullrequestreview-2761528567
+- https://github.com/home-assistant/core/pull/142498
+
+I think we may want to hold off on this update for now, and perform it alongside the Home Assistant 2025.5 update.

@@ -1,51 +1,25 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/69] python3Packages.anyio: disable unreliable darwin tests
-Date: Fri, 25 Apr 2025 19:08:32 +0000
-Message-ID: <401848.patch.1846ecc5372a@nixpkgs.nixlore.dev>
-In-Reply-To: <401848@nixpkgs.nixlore.dev>
-References: <401848@nixpkgs.nixlore.dev>
+Subject: Re: Intune-portal: daemon fails to bind to socket
+Date: Fri, 25 Apr 2025 19:08:38 +0000
+Message-ID: <401783.c2831221490@nixpkgs.nixlore.dev>
+In-Reply-To: <401783@nixpkgs.nixlore.dev>
+References: <401783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/1846ecc5372afc4d4feaf964705fbdbe2c85b29b
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401783#issuecomment-2831221490
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anyio/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+The daemon process expects the `/run/intune` directory to already exist with appropriate permissions when it starts, which is done if you enable the service:
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 6cf2120f1ae3..9a6fac31c3e8 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -82,6 +82,11 @@ buildPythonPackage rec {
-     "'not network'"
-   ];
- 
-+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Work around "OSError: AF_UNIX path too long"
-+    export TMPDIR="/tmp"
-+  '';
-+
-   disabledTests =
-     [
-       # TypeError: __subprocess_run() got an unexpected keyword argument 'umask'
-@@ -94,6 +99,16 @@ buildPythonPackage rec {
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
-       "test_is_block_device"
-+
-+      # These tests become flaky under heavy load
-+      "test_asyncio_run_sync_called"
-+      "test_handshake_fail"
-+      "test_run_in_custom_limiter"
-+      "test_cancel_from_shielded_scope"
-+      "test_start_task_soon_cancel_later"
-+
-+      # AssertionError: assert 'wheel' == 'nixbld'
-+      "test_group"
-     ];
- 
-   disabledTestPaths = [
+```nix
+services.intune.enable = true;
+```
+
+If you are doing something unusual and don't want to do that, you could cherry-pick the part of the service configuration which instructs systemd-tmpfiles to create the directory (but you'll be missing the identity broker and appropriate PAM configuration to make intune run correctly):
+
+```nix
+systemd.tmpfiles.packages = [ pkgs.intune-portal ];
+```

@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwertone: init at 0.5.0
-Date: Wed, 23 Apr 2025 08:05:55 +0000
-Message-ID: <388974.merged.1745395555@nixpkgs.nixlore.dev>
-In-Reply-To: <388974@nixpkgs.nixlore.dev>
-References: <388974@nixpkgs.nixlore.dev>
+Subject: Re: cc-wrapper: spurious and repeated `--target` warnings when building packages with ghc on macOS
+Date: Fri, 25 Apr 2025 17:24:09 +0000
+Message-ID: <389038.c2831002812@nixpkgs.nixlore.dev>
+In-Reply-To: <389038@nixpkgs.nixlore.dev>
+References: <389038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388974
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389038#issuecomment-2831002812
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f02b802e8807a35241f5bbb2df51dbad14593eff.
+Thanks for the patience, we've been able to test #393213 in our setup now that it's in `nixos-unstable` and it does appear to fix this issue! Let's close this! Thanks everyone for all the work!

@@ -1,65 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/69] immich: 1.131.3 -> 1.132.1
-Date: Fri, 25 Apr 2025 19:07:49 +0000
-Message-ID: <401848.patch.6fc3febc6921@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/69] xan: 0.49.0 -> 0.49.3
+Date: Fri, 25 Apr 2025 19:07:50 +0000
+Message-ID: <401848.patch.7fcec2a2b8ed@nixpkgs.nixlore.dev>
 In-Reply-To: <401848@nixpkgs.nixlore.dev>
 References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/6fc3febc692102875cb588cca0b8ede4f6c38e52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/7fcec2a2b8ed5b144c7308dc4522ed6304dac14f
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/immich-app/immich/compare/refs/tags/v1.131.3...refs/tags/v1.132.1
-
-Changelog: https://github.com/immich-app/immich/releases/tag/v1.132.0
-           https://github.com/immich-app/immich/releases/tag/v1.132.1
 ---
- pkgs/by-name/im/immich/sources.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/by-name/xa/xan/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index c93d6b0b35d5..cf237afa0a06 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -1,26 +1,26 @@
- {
--  "version": "1.131.3",
--  "hash": "sha256-ZSi9DfyGzkEOiCVEdLu16xzjbmwuMIodD9zMwW72Ppo=",
-+  "version": "1.132.1",
-+  "hash": "sha256-nZ7kG60TTOVB4yGUsRrcHuWwIamsWlJ7zBvJCP9d4zQ=",
-   "components": {
-     "cli": {
--      "npmDepsHash": "sha256-FNIrVdEvibIWq7yeHU76PNoolwJPPuCtcL3X6OeZ67U=",
--      "version": "2.2.61"
-+      "npmDepsHash": "sha256-PZOYCJ5FQboy5uVZCqJ4CfxDVSHburP4kxhi01HrKns=",
-+      "version": "2.2.63"
-     },
-     "server": {
--      "npmDepsHash": "sha256-3557g6XH/FLXwZQ27IxgM55bzKrF+TLUBLI26PNjKec=",
--      "version": "1.131.3"
-+      "npmDepsHash": "sha256-p46OKwRpk9n15201ImLMlDokezJPXD+GXUWtSHduGfU=",
-+      "version": "1.132.1"
-     },
-     "web": {
--      "npmDepsHash": "sha256-DIsWAfkEhIYnomC1AFpl2vLFxREhe0ofWs6ntFk9qXA=",
--      "version": "1.131.3"
-+      "npmDepsHash": "sha256-HEwmwn1DP+9WnqYSOcR2AoOLU7tTjwi2fN17Vq9cZVE=",
-+      "version": "1.132.1"
-     },
-     "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-q0cg1yCZVM6DmvGYrI5fyGcA1fOyDhYZYvBsIPV05A8=",
--      "version": "1.131.3"
-+      "npmDepsHash": "sha256-Mdn7pmYJmdizQlVINCme6wv6ocqyrBO6U4F5x2xJonc=",
-+      "version": "1.132.1"
-     },
-     "geonames": {
--      "timestamp": "20250331194635",
--      "hash": "sha256-1YAHhoIH0xJvs9qYNekQF02NQROKlDZTa5bAQlUdE3s="
-+      "timestamp": "20250424184923",
-+      "hash": "sha256-f0IMmEEyw0JSm+u3zgcE4dtTfPpAKvhDFhlqA9F8cVg="
-     }
-   }
- }
+diff --git a/pkgs/by-name/xa/xan/package.nix b/pkgs/by-name/xa/xan/package.nix
+index f74086e64433..f029cb82fea7 100644
+--- a/pkgs/by-name/xa/xan/package.nix
++++ b/pkgs/by-name/xa/xan/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "xan";
+-  version = "0.49.0";
++  version = "0.49.3";
+ 
+   src = fetchFromGitHub {
+     owner = "medialab";
+     repo = "xan";
+     tag = version;
+-    hash = "sha256-tzbHIXmTyP7MQeIMVLV4soGg9oRL7bM73+kFqD5zIi0=";
++    hash = "sha256-2BEwMpI9vmhyZFZiEj8sHnVqCYGBULFORGxZgxdmr7M=";
+   };
+ 
+-  cargoHash = "sha256-kqgmfdRfuNhi8X5/oljrBTf4cg+tXuO5Uh7MtBsTtqg=";
++  cargoHash = "sha256-spKgZ8T94zhLIDhym5wQrhnW74KPgCMy5Y+3m/pX9/o=";
+   useFetchCargoVendor = true;
+ 
+   # FIXME: tests fail and I do not have the time to investigate. Temporarily disable

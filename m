@@ -1,32 +1,81 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.gluonts: init at 0.16.1
-Date: Fri, 25 Apr 2025 23:03:20 +0000
-Message-ID: <397419.rc2060988555@nixpkgs.nixlore.dev>
-In-Reply-To: <397419.patch.dabd1a06c16e@nixpkgs.nixlore.dev>
-References: <397419@nixpkgs.nixlore.dev> <397419.patch.dabd1a06c16e@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 23:03:22 +0000
+Message-ID: <397419.c2831575954@nixpkgs.nixlore.dev>
+In-Reply-To: <397419@nixpkgs.nixlore.dev>
+References: <397419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397419#discussion_r2060988555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397419#issuecomment-2831575954
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gluonts/default.nix b/pkgs/development/python-modules/gluonts/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    # requires `cpflows`, not in Nixpkgs
-> +    "test/torch/model"
-> +  ];
-> +
-> +  disabledTests = [
-> +    # tries to access network
-> +    "test_against_former_evaluator"
-> +  ];
+## `nixpkgs-review` result
 
-```suggestion
-  ];
-  
-  __darwinAllowLocalNetworking = true;
-```
-Can you give this a try please? Some tests fail on darwin?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397419`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.gluonts
+- python312Packages.gluonts.dist
+- python313Packages.gluonts
+- python313Packages.gluonts.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.lightning
+- python312Packages.lightning.dist
+- python313Packages.lightning
+- python313Packages.lightning.dist

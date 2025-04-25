@@ -1,56 +1,51 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oxker: modernize
-Date: Fri, 25 Apr 2025 17:31:48 +0000
-Message-ID: <401820.patch.73d9450a13fc@nixpkgs.nixlore.dev>
-In-Reply-To: <401820@nixpkgs.nixlore.dev>
-References: <401820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: update platform support
+Date: Fri, 25 Apr 2025 17:37:02 +0000
+Message-ID: <401821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401820/commits/73d9450a13fcb14bb6957054f17a66ed19b0f3cc
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxker/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/issues/297777
 
-diff --git a/pkgs/by-name/ox/oxker/package.nix b/pkgs/by-name/ox/oxker/package.nix
-index 5cc670c37689..1dc3cb54219e 100644
---- a/pkgs/by-name/ox/oxker/package.nix
-+++ b/pkgs/by-name/ox/oxker/package.nix
-@@ -5,12 +5,12 @@
-   nix-update-script,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxker";
-   version = "0.10.3";
- 
-   src = fetchCrate {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-2xLTR5+0xtyYhc5+gYG78EMP/B5Vk6ZqEGsZwM2bAok=";
-   };
- 
-@@ -19,12 +19,12 @@ rustPlatform.buildRustPackage rec {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
--    description = "Simple tui to view & control docker containers";
-+  meta = {
-+    description = "Simple TUI to view & control docker containers";
-     homepage = "https://github.com/mrjackwills/oxker";
--    changelog = "https://github.com/mrjackwills/oxker/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ siph ];
-+    changelog = "https://github.com/mrjackwills/oxker/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ siph ];
-     mainProgram = "oxker";
-   };
--}
-+})
+## Things done
+
+Based on the original RFC & https://pad.lassul.us/9yYTVp73QBul7dCm6tCWsw?view# which has been discussed. Let's update things to reflect the current state.
+
+CC @NixOS/stdenv
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401821
+base-commit: af83593900fe7fe339b1fb0af65ab3cebaad15dd

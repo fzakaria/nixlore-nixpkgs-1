@@ -1,54 +1,38 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/69] weblate: 5.11 -> 5.11.1
-Date: Fri, 25 Apr 2025 19:07:55 +0000
-Message-ID: <401848.patch.67edeb8bb142@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/69] python312Packages.weblate-language-data: 2025.3 -> 2025.5
+Date: Fri, 25 Apr 2025 19:07:56 +0000
+Message-ID: <401848.patch.63c26aaad4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <401848@nixpkgs.nixlore.dev>
 References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/67edeb8bb14235679c034a964e17ccca7087c211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/63c26aaad4fe6594774351c288055c1035be2646
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.11.1
 ---
- pkgs/by-name/we/weblate/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../python-modules/weblate-language-data/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index cbf965f8d0bc..aab867872bfa 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -26,7 +26,7 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "weblate";
--  version = "5.11";
-+  version = "5.11.1";
+diff --git a/pkgs/development/python-modules/weblate-language-data/default.nix b/pkgs/development/python-modules/weblate-language-data/default.nix
+index bf8f780f29cc..466b6cc4e708 100644
+--- a/pkgs/development/python-modules/weblate-language-data/default.nix
++++ b/pkgs/development/python-modules/weblate-language-data/default.nix
+@@ -8,13 +8,13 @@
  
+ buildPythonPackage rec {
+   pname = "weblate-language-data";
+-  version = "2025.3";
++  version = "2025.5";
    pyproject = true;
  
-@@ -39,7 +39,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "WeblateOrg";
-     repo = "weblate";
-     tag = "weblate-${version}";
--    hash = "sha256-A1XnXr97DhAZpDlttsMTBjOgdSO/bEN5jfOgZrzcxQo=";
-+    hash = "sha256-RUyJ/QbSbxl1A7Z+sFMSz9GwTDoV3fA5w27NCJO7bRI=";
+   src = fetchPypi {
+     pname = "weblate_language_data";
+     inherit version;
+-    hash = "sha256-1uZqqwJds+Q2yL2OP2dEEbp4sJmJN28gOYDDJ3fhBRA=";
++    hash = "sha256-+gT1630GfTd2lHD6dvrETaURwZY9RfS08HsYxMLVWko=";
    };
  
-   patches = [
-@@ -152,12 +152,6 @@ python.pkgs.buildPythonApplication rec {
-     postgres = with python.pkgs; [ psycopg ];
-   };
- 
--  pythonRelaxDeps = [
--    "celery"
--    "rapidfuzz"
--    "weblate-schemas"
--  ];
--
-   # We don't just use wrapGAppsNoGuiHook because we need to expose GI_TYPELIB_PATH
-   GI_TYPELIB_PATH = lib.makeSearchPathOutput "out" "lib/girepository-1.0" [
-     pango
+   build-system = [ setuptools ];

@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ada: 3.2.2 -> 3.2.3
-Date: Fri, 25 Apr 2025 01:33:13 +0000
-Message-ID: <401599.patch.05305bf09311@nixpkgs.nixlore.dev>
-In-Reply-To: <401599@nixpkgs.nixlore.dev>
-References: <401599@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gtk4_4.16.12_=E2=86=92_4.19.0?=
+Date: Fri, 25 Apr 2025 01:40:07 +0000
+Message-ID: <401600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401599/commits/05305bf0931160e0e8b0ed442fa257c049d43489
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401600
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/ada/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-index dd0cf99a7831..2b6d226dacf0 100644
---- a/pkgs/by-name/ad/ada/package.nix
-+++ b/pkgs/by-name/ad/ada/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ada";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "ada-url";
-     repo = "ada";
-     tag = "v${version}";
--    hash = "sha256-Qag6cWybRxbQC7LvQmxLVcCw4RtMJ5TOSDwCmNs2XFA=";
-+    hash = "sha256-35vw/hGlOPhpjY43jWTrWxqazaYzhdviXxBe53cKEzg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+- Unstable (25.05)
+
+### Package name
+
+gtk4
+
+### Upstream version
+
+4.19.0
+
+### Nixpkgs version
+
+4.16.12
+
+### Changelog
+
+https://gitlab.gnome.org/GNOME/gtk/-/raw/4.19.0/NEWS
+
+### Additional context
+
+Mouse cursor size bug in gtk was supposed to be fixed in 4.18.x versions. I need more consistent cursor size accross all applications. I love all of you. Thanks for maintaining. <3
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401600

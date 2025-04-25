@@ -1,47 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apery: init at 2.1.0-unstable-2024-06-23
-Date: Fri, 25 Apr 2025 17:09:12 +0000
-Message-ID: <401810.c2830974665@nixpkgs.nixlore.dev>
-In-Reply-To: <401810@nixpkgs.nixlore.dev>
-References: <401810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-04-14 -> latest-unstable-2025-04-16
+Date: Fri, 25 Apr 2025 17:09:25 +0000
+Message-ID: <401808.c2830975073@nixpkgs.nixlore.dev>
+In-Reply-To: <401808@nixpkgs.nixlore.dev>
+References: <401808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401810#issuecomment-2830974665
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401808#issuecomment-2830975073
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401810`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apery
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apery
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- apery
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- apery
+@NixOS/nixpkgs-merge-bot merge

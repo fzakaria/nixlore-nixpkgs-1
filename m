@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/73] snac2: 2.74 -> 2.75
-Date: Fri, 25 Apr 2025 18:55:29 +0000
-Message-ID: <401842.patch.88b9e17776ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/73] libretro-shaders-slang: 0-unstable-2025-04-14 -> 0-unstable-2025-04-22
+Date: Fri, 25 Apr 2025 18:55:30 +0000
+Message-ID: <401842.patch.2a41fcabc1ba@nixpkgs.nixlore.dev>
 In-Reply-To: <401842@nixpkgs.nixlore.dev>
 References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/88b9e17776ae119d01846cb8837cb973ad9a4c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/2a41fcabc1ba38f5ef220f362c52bb83bf331e95
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snac2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libretro-shaders-slang/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snac2/package.nix b/pkgs/by-name/sn/snac2/package.nix
-index 27921a048117..25071e37eb37 100644
---- a/pkgs/by-name/sn/snac2/package.nix
-+++ b/pkgs/by-name/sn/snac2/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/li/libretro-shaders-slang/package.nix b/pkgs/by-name/li/libretro-shaders-slang/package.nix
+index 7546283c2732..7eccf72e5e6d 100644
+--- a/pkgs/by-name/li/libretro-shaders-slang/package.nix
++++ b/pkgs/by-name/li/libretro-shaders-slang/package.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snac2";
--  version = "2.74";
-+  version = "2.75";
+ stdenvNoCC.mkDerivation {
+   pname = "libretro-shaders-slang";
+-  version = "0-unstable-2025-04-14";
++  version = "0-unstable-2025-04-22";
  
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "grunfink";
-     repo = "snac2";
-     tag = finalAttrs.version;
--    hash = "sha256-jFII9MP+jmtguqE+QMQLbDQ6tSuhie0FhXeSyf42AaQ=";
-+    hash = "sha256-xy608ks9Z3eCjpE1M4U5r/Xi3ou8BuA4ljUDWgfTtoU=";
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "slang-shaders";
+-    rev = "cacb61c9a3022c84057331063e31304933b61bdf";
+-    hash = "sha256-dpqru8Qu1xZkHNKv6oF/T61/k6X2CWljUSVeJqxMvso=";
++    rev = "69e9e55679cd087e891a8536e45dc38134965822";
++    hash = "sha256-rDIqPtesPfehsZHgroEbpA3v3dt1zn9w6DqVb4iDUdA=";
    };
  
-   buildInputs = [
+   dontConfigure = true;

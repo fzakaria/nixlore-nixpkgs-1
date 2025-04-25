@@ -1,47 +1,71 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.peek-nvim: init at 2024-04-09
-Date: Fri, 25 Apr 2025 06:58:41 +0000
-Message-ID: <401651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.peek-nvim: init at 2024-04-09
+Date: Fri, 25 Apr 2025 06:58:42 +0000
+Message-ID: <401651.patch.2cf7982a22ef@nixpkgs.nixlore.dev>
+In-Reply-To: <401651@nixpkgs.nixlore.dev>
+References: <401651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401651/commits/2cf7982a22efa633d1220ba95fb4ab7083ca04b3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [peek.nvim](https://github.com/toppair/peek.nvim), a Markdown preview plugin for Neovim.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401651
-base-commit: 8a1bb03b354fc049d36ff86208075c19ed8c4d50
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 970459b3cc99..d888c32436d7 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11844,6 +11844,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  peek-nvim = buildVimPlugin {
++    pname = "peek.nvim";
++    version = "2024-04-09";
++    src = fetchFromGitHub {
++      owner = "toppair";
++      repo = "peek.nvim";
++      rev = "5820d937d5414baea5f586dc2a3d912a74636e5b";
++      sha256 = "01bdrk1h1xaq2bbbgwsrb2h2cc9j2d88kjcx2k3p8j8kgk20yql4";
++    };
++    meta.homepage = "https://github.com/toppair/peek.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   persisted-nvim = buildVimPlugin {
+     pname = "persisted.nvim";
+     version = "2025-03-30";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 4b1dfa5ae8ce..48db101cb795 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2744,6 +2744,10 @@ in
+     ];
+   };
+ 
++  peek-nvim = super.peek-nvim.overrideAttrs {
++    runtimeDeps = [ deno ];
++  };
++
+   persisted-nvim = super.persisted-nvim.overrideAttrs {
+     nvimSkipModules = [
+       # /lua/persisted/init.lua:44: attempt to index upvalue 'config' (a nil value)
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 1401e2d6fad8..d6ac74a9881c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -909,6 +909,7 @@ https://github.com/frankroeder/parrot.nvim/,HEAD,
+ https://github.com/lewis6991/pckr.nvim/,HEAD,
+ https://github.com/tmsvg/pear-tree/,,
+ https://github.com/steelsojka/pears.nvim/,,
++https://github.com/toppair/peek.nvim/,HEAD,
+ https://github.com/olimorris/persisted.nvim/,HEAD,
+ https://github.com/folke/persistence.nvim/,,
+ https://github.com/Weissle/persistent-breakpoints.nvim/,,

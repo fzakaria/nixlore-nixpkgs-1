@@ -1,35 +1,99 @@
 From: "Katja (ctucx)" <git@ctu.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ctucx
-Date: Fri, 25 Apr 2025 19:31:33 +0000
-Message-ID: <401856.patch.7afbfc0ec028@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
+Date: Fri, 25 Apr 2025 19:31:34 +0000
+Message-ID: <401856.patch.c757cf785a50@nixpkgs.nixlore.dev>
 In-Reply-To: <401856@nixpkgs.nixlore.dev>
 References: <401856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856/commits/7afbfc0ec0280b63128e19a0cf7a11b43df9f5e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856/commits/c757cf785a507b9f818ef311fd4d7227fdfa2d61
 X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/go/gomuks-web/package.nix | 74 ++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/go/gomuks-web/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6a66e59be234..3acbeb6aa1d6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5172,6 +5172,12 @@
-     githubId = 202474;
-     name = "Jens Reimann";
-   };
-+  ctucx = {
-+    email = "katja@ctu.cx";
-+    github = "katjakwast";
-+    githubId = 176372446;
-+    name = "Katja Kwast";
+diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
+new file mode 100644
+index 000000000000..487b90b5d8e4
+--- /dev/null
++++ b/pkgs/by-name/go/gomuks-web/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  buildNpmPackage,
++  stdenv,
++  olm,
++  unstableGitUpdater,
++  withGoolm ? false,
++}:
++
++let
++  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
++
++in
++buildGoModule (finalAttrs: {
++  pname = "gomuks-web";
++  version = "0.4.0-unstable-2025-04-22";
++
++  src = fetchFromGitHub {
++    owner = "tulir";
++    repo = "gomuks";
++    rev = "fd257ed74c9df42e5b6d14d3c6a283f557f61666";
++    hash = "sha256-jMDLfiwkUme2bxE+ZEtUoNMwZ7GuGGzCV2dH1V87YtQ=";
 +  };
-   curran = {
-     email = "curran@mercury.com";
-     github = "curranosaurus";
++
++  frontend = buildNpmPackage {
++    name = "${finalAttrs.pname}_${finalAttrs.version}-frontend";
++    src = "${finalAttrs.src}/web";
++    inherit (finalAttrs) version;
++
++    npmDepsHash = "sha256-Mt2gJ1lLT3oQ3RKr3XTVFXkS/Xmjy0gahbdaxxrO+6g=";
++
++    installPhase = ''
++      cp -r dist $out
++    '';
++  };
++
++  vendorHash = "sha256-qeSxxd9ml2ENAYSPkdd1OWqy2DULnwLUVkKje47uT/I=";
++
++  buildInputs = [
++    (if withGoolm then stdenv.cc.cc.lib else olm)
++  ];
++
++  CGO_LDFLAGS = lib.optional withGoolm cppStdLib;
++
++  tags = lib.optional withGoolm "goolm";
++
++  subPackages = [ "cmd/gomuks" ];
++
++  preBuild = ''
++    cp -r ${finalAttrs.frontend} ./web/dist
++  '';
++
++  postInstall = ''
++    mv $out/bin/gomuks $out/bin/gomuks-web
++  '';
++
++  passthru.updateScript = {
++    inherit (finalAttrs) frontend;
++    updateScript = unstableGitUpdater {
++      branch = "main";
++    };
++  };
++
++  meta = {
++    mainProgram = "gomuks-web";
++    description = "Matrix client written in Go";
++    homepage = "https://github.com/tulir/gomuks";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ ctucx ];
++    platforms = lib.platforms.unix;
++  };
++})

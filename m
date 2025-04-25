@@ -1,22 +1,14 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yarn-berry.yarn-berry-fetcher: 1.0.1 -> 1.2.1
+Subject: [PATCH 0/1] llvm: print output when running tests
 Date: Fri, 25 Apr 2025 17:06:19 +0000
-Message-ID: <401813@nixpkgs.nixlore.dev>
+Message-ID: <401814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401813
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401814
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://cyberchaos.dev/yuka/yarn-berry-fetcher/-/compare/1.0.1...1.2.1?w=1
-
-- Implemented support for __archiveUrl bindings
-- Solved performance issues with many small files
-- Improved help output (By @euank)
-
-Also split the "yarn install" in yarnBerryConfigHook in two parts, and added a patchShebangs in between, similar to how npmConfigHook does it.
 
 ## Things done
 
@@ -39,7 +31,7 @@ Also split the "yarn install" in yarnBerryConfigHook in two parts, and added a p
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -49,5 +41,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/401813
-base-commit: 09d1d8ad157c2e1e50e0c2cee7a80a85d011fe3a
+GitHub: https://github.com/NixOS/nixpkgs/pull/401814
+base-commit: fae6d56f62893bd36e7022031b46b6e1d2427752

@@ -1,13 +1,13 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
-Date: Fri, 25 Apr 2025 22:02:10 +0000
-Message-ID: <401584.rc2060946460@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 22:03:16 +0000
+Message-ID: <401584.rc2060947219@nixpkgs.nixlore.dev>
 In-Reply-To: <401584.rc2060940670@nixpkgs.nixlore.dev>
 References: <401584@nixpkgs.nixlore.dev> <401584.rc2060940670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2060946460
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2060947219
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [
 
-yeah I think you are right, the runtimeDeps should be the kdePackages and the stuff I have in the nativeBuildInputs, im going to push with the change thanks!
+adding `strictDeps = true` might help you debug this

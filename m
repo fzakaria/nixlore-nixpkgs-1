@@ -1,33 +1,28 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opensta: init at 0-unstable-2025-04-24
-Date: Fri, 25 Apr 2025 15:14:53 +0000
-Message-ID: <401446.c2830713651@nixpkgs.nixlore.dev>
-In-Reply-To: <401446@nixpkgs.nixlore.dev>
-References: <401446@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 15:25:44 +0000
+Message-ID: <401446.rc2060454859@nixpkgs.nixlore.dev>
+In-Reply-To: <401446.patch.505b0253a1de@nixpkgs.nixlore.dev>
+References: <401446@nixpkgs.nixlore.dev> <401446.patch.505b0253a1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401446#issuecomment-2830713651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401446#discussion_r2060454859
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opensta/package.nix b/pkgs/by-name/op/opensta/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  cmake,
+> +  tcl,
+> +  swig,
+> +  bison,
+> +  flex,
+> +  git,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401446`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opensta
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opensta
+```suggestion
+```

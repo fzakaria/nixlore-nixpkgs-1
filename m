@@ -1,48 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.wgpu-py: 0.21.1 -> 0.22.1
-Date: Fri, 25 Apr 2025 03:00:39 +0000
-Message-ID: <401617.patch.15a219a31786@nixpkgs.nixlore.dev>
-In-Reply-To: <401617@nixpkgs.nixlore.dev>
-References: <401617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome-podcasts: 0.7.2 -> 25.2
+Date: Fri, 25 Apr 2025 03:05:01 +0000
+Message-ID: <401618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401617/commits/15a219a317868cc09270be69c33d11f999f4c7d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401618
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wgpu-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://gitlab.gnome.org/World/podcasts/-/compare/0.7.2..25.2
 
-diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-index eab8ceb8a1dc..edf4cb6dc1a9 100644
---- a/pkgs/development/python-modules/wgpu-py/default.nix
-+++ b/pkgs/development/python-modules/wgpu-py/default.nix
-@@ -37,14 +37,14 @@
- }:
- buildPythonPackage rec {
-   pname = "wgpu-py";
--  version = "0.21.1";
-+  version = "0.22.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "wgpu-py";
-     tag = "v${version}";
--    hash = "sha256-XlV0ovIF3w/u6f65+3c4zAfisCoQDbzMiINJJTR/I6o=";
-+    hash = "sha256-sjpTTOYv5FXMieUJvCQ2nJ1I0zaguyd7//vdLlt8Bmk=";
-   };
- 
-   # `requests` is only used to fetch a copy of `wgpu-native` via `tools/hatch_build.py`.
-@@ -155,7 +155,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "WebGPU for Python";
-     homepage = "https://github.com/pygfx/wgpu-py";
--    changelog = "https://github.com/pygfx/wgpu-py/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/pygfx/wgpu-py/blob/${src.tag}/CHANGELOG.md";
- 
-     platforms = lib.platforms.all;
-     license = lib.licenses.bsd2;
+Changelog: https://gitlab.gnome.org/World/podcasts/-/releases/25.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401618
+base-commit: e406066f94d2cb4a17d708f99bcb892ec2934e12

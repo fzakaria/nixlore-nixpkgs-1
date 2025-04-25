@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix-ld: Support 32-bit portability
-Date: Thu, 24 Apr 2025 19:12:39 +0000
-Message-ID: <326948.c2828620945@nixpkgs.nixlore.dev>
-In-Reply-To: <326948@nixpkgs.nixlore.dev>
-References: <326948@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 08:44:20 +0000
+Message-ID: <326948.rc2059824769@nixpkgs.nixlore.dev>
+In-Reply-To: <326948.patch.2c9b9ae88a3a@nixpkgs.nixlore.dev>
+References: <326948@nixpkgs.nixlore.dev> <326948.patch.2c9b9ae88a3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#issuecomment-2828620945
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#discussion_r2059824769
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
+> @@ -5,62 +5,146 @@
+> [...]
+> -  config = lib.mkIf config.programs.nix-ld.enable {
+> -    environment.ldso = "${cfg.package}/libexec/nix-ld";
+> +  imports =
+> +    let
+> +      system = pkgs.system or ''''${pkgs.system}'';
+> +    in
+> +    [
+> +      (mkRenamedOptionModule
 
-https://discourse.nixos.org/t/nix-ld-32bit-merging-defaults-to-generated-attrsets/63433/1
+I would prefer to make `"programs" "nix-ld" "enable"` an alias instead of deprecating it, because it makes it easier to enable nix-ld across architectures.

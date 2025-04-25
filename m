@@ -1,50 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] presenterm: 0.12.0 -> 0.13.0
-Date: Fri, 25 Apr 2025 13:20:36 +0000
-Message-ID: <401758.patch.dad2742590d6@nixpkgs.nixlore.dev>
-In-Reply-To: <401758@nixpkgs.nixlore.dev>
-References: <401758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Add functions.escapeSystemdExecArg[s]
+Date: Fri, 25 Apr 2025 13:22:01 +0000
+Message-ID: <401680.rc2060235215@nixpkgs.nixlore.dev>
+In-Reply-To: <401680.rc2059941930@nixpkgs.nixlore.dev>
+References: <401680@nixpkgs.nixlore.dev> <401680.rc2059941930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401758/commits/dad2742590d6f8cdd81cb65f239238a694954f9d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401680#discussion_r2060235215
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mfontanini/presenterm/compare/refs/tags/v0.12.0...refs/tags/v0.13.0
+> diff --git a/pkgs/os-specific/linux/systemd/functions/default.nix b/pkgs/os-specific/linux/systemd/functions/default.nix
 
-Changelog: https://github.com/mfontanini/presenterm/releases/tag/v0.13.0
----
- pkgs/by-name/pr/presenterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+there is `systemd-escape` that implements this function as a binary that ships with systemd. But the whole point of these functions was to have a pure alternative to this IIRC.
 
-diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-index 84765cad4394..bd6c01303a95 100644
---- a/pkgs/by-name/pr/presenterm/package.nix
-+++ b/pkgs/by-name/pr/presenterm/package.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "presenterm";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "mfontanini";
-     repo = "presenterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2k1YCzRoXt5Nmn+HH2qkdpP3S3+PJ5OVSVx29nYSdF8=";
-+    hash = "sha256-5eDGoY4Yb27ATgBhNjlee6tSgwAKiLuuDMrL96cBpko=";
-   };
- 
-   buildInputs = [
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-M9VcwfG6NwUIvOkZKdoh97GVJEivkEmXhlApGQ1Hqds=";
-+  cargoHash = "sha256-MOX5QWxN7uEnvm9JU9jRW8Z2D2LMle+H1rOmfMxz100=";
- 
-   checkFlags = [
-     # failed to load .tmpEeeeaQ: No such file or directory (os error 2)
+People can just call the `systemd-escape` binary in a derivation if they need it during build time instead of run time

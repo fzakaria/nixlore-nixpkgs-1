@@ -1,17 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytmdesktop: build from source
-Date: Fri, 25 Apr 2025 04:59:51 +0000
-Message-ID: <397639.c2829376267@nixpkgs.nixlore.dev>
-In-Reply-To: <397639@nixpkgs.nixlore.dev>
-References: <397639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] peertube: 7.0.1 -> 7.2.1
+Date: Fri, 25 Apr 2025 07:55:50 +0000
+Message-ID: <397648.c2829652620@nixpkgs.nixlore.dev>
+In-Reply-To: <397648@nixpkgs.nixlore.dev>
+References: <397648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397639#issuecomment-2829376267
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648#issuecomment-2829652620
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for that problem is now included in #401631
+> This one fails to build the player component for me. It's the same error message as in #377362 Thanks for putting in the effort, btw.
 
-Can I push a version that works on your branch?
+I will try to fix this issue as well as soon as I have some time.

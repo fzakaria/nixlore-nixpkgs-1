@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kamid: unbreak on gcc 14, modernize
-Date: Thu, 24 Apr 2025 22:44:45 +0000
-Message-ID: <395860.merged.1745534685@nixpkgs.nixlore.dev>
-In-Reply-To: <395860@nixpkgs.nixlore.dev>
-References: <395860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 2.66.2 -> 2.68.21
+Date: Fri, 25 Apr 2025 01:03:16 +0000
+Message-ID: <395659.c2829156598@nixpkgs.nixlore.dev>
+In-Reply-To: <395659@nixpkgs.nixlore.dev>
+References: <395659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395860
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395659#issuecomment-2829156598
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8236f4a9497ad7579cac16a6af3100115cf66d98.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395659`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- trealla

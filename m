@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbench-pro: unstable-2024-10-05 -> unstable-2025-01-01
-Date: Fri, 25 Apr 2025 23:29:13 +0000
-Message-ID: <401908.c2831601909@nixpkgs.nixlore.dev>
-In-Reply-To: <401908@nixpkgs.nixlore.dev>
-References: <401908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: 2.1.1 -> 2.2.0
+Date: Fri, 25 Apr 2025 23:29:54 +0000
+Message-ID: <401887.merged.1745623794@nixpkgs.nixlore.dev>
+In-Reply-To: <401887@nixpkgs.nixlore.dev>
+References: <401887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401908#issuecomment-2831601909
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401887
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5415
+Merged into master as 8062dd972148e942291d9df07f4f550a6c1f8165.

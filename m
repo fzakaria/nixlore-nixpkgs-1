@@ -1,49 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/73] faiss: 1.10.0 -> 1.11.0
-Date: Fri, 25 Apr 2025 18:55:40 +0000
-Message-ID: <401842.patch.dc03df7ed404@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_40/73]_vimPlugins.nvim-spectre:_0-unstable-2025-01-13_->?= =?utf-8?q?_0-unstable-2025-04-=E2=80=A6?=
+Date: Fri, 25 Apr 2025 18:55:41 +0000
+Message-ID: <401842.patch.395fe1a76178@nixpkgs.nixlore.dev>
 In-Reply-To: <401842@nixpkgs.nixlore.dev>
 References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/dc03df7ed4048bc86566257c5077851fd07727ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/395fe1a76178cebaa9a58e98a13e1939b2d089fb
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebookresearch/faiss/compare/refs/tags/v1.10.0...refs/tags/v1.11.0
----
- pkgs/by-name/fa/faiss/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fa/faiss/package.nix b/pkgs/by-name/fa/faiss/package.nix
-index 5d6dfa5ad4be..940dff5185dc 100644
---- a/pkgs/by-name/fa/faiss/package.nix
-+++ b/pkgs/by-name/fa/faiss/package.nix
-@@ -25,7 +25,7 @@
- 
- let
-   pname = "faiss";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   inherit (cudaPackages) flags backendStdenv;
- 
-@@ -50,7 +50,7 @@ stdenv.mkDerivation {
-     owner = "facebookresearch";
-     repo = "faiss";
-     tag = "v${version}";
--    hash = "sha256-TeoM8fKSZuV+2XnkwSz7dJh4piGU8mP1vQfCbRxJ3/Q=";
-+    hash = "sha256-N8UkL+KS9Da6RtaHI9pY5gAzFtTSMJ9R5h4RSX9b1Ro=";
-   };
- 
-   nativeBuildInputs =
-@@ -106,6 +106,7 @@ stdenv.mkDerivation {
-     description = "Library for efficient similarity search and clustering of dense vectors by Facebook Research";
-     mainProgram = "demo_ivfpq_indexing";
-     homepage = "https://github.com/facebookresearch/faiss";
-+    changelog = "https://github.com/facebookresearch/faiss/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ SomeoneSerge ];
+[nixlore: commit 395fe1a76178cebaa9a58e98a13e1939b2d089fb is a merge and has no patch of its own.]

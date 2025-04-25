@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint-plugins: getPluginList helper
-Date: Fri, 25 Apr 2025 07:00:42 +0000
-Message-ID: <398815.rc2059672962@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 07:01:50 +0000
+Message-ID: <398815.rc2059674311@nixpkgs.nixlore.dev>
 In-Reply-To: <398815.rc2059659441@nixpkgs.nixlore.dev>
 References: <398815@nixpkgs.nixlore.dev> <398815.rc2059659441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059672962
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059674311
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +      builtins.filter isDerivation (if builtins.isFunction cb then cb plugins else cb)
 > +    );
 
-> With this change if I were to maintain a dprint plugin out of tree, outside nixpkgs, I need to reimplement `getPluginList` if I wish to use `mkDprintPlugin`
+>filtering isDervation
 
-Can you explain why this is the case? You are not forced to use values from `ps`, if I am not mistaken.
+so I can use this
+
+```nix
+pkgs.dprint-plugins.getPluginList (builtins.attrValues pkgs.dprint-plugins)
+```
+
+while filtering out `getPluginList, mkDprintPlugin, override, overrideDerivation, recurseForDerivations`.
+
+But I don' think it is needed anymore. will remove.

@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtorganizer-mkcal: 0-unstable-2025-02-19 -> 0-unstable-2025-04-24
+Subject: Re: [PATCH 00/73] python3Packages.{geoip2,pyasynchat,requests-futures,smtpdfix,blockbuster}: fix darwin sandbox builds
 Date: Fri, 25 Apr 2025 20:26:14 +0000
-Message-ID: <401571.merged.1745612774@nixpkgs.nixlore.dev>
-In-Reply-To: <401571@nixpkgs.nixlore.dev>
-References: <401571@nixpkgs.nixlore.dev>
+Message-ID: <401842.c2831368385@nixpkgs.nixlore.dev>
+In-Reply-To: <401842@nixpkgs.nixlore.dev>
+References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401571
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842#issuecomment-2831368385
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb3e8dc11d5b81cdfa415a110af03421acdcfa02.
+The PR's base branch is set to staging, but 68 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 5525a6aace0211d2873c9fb03109e399eecf71a7 d2c13800de422f04221b68b430b27b6a2df9099d
+  git push --force-with-lease
+  ```

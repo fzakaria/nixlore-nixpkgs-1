@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.11] jdk: 21.0.5+11 -> 21.0.7+6
-Date: Fri, 25 Apr 2025 17:01:26 +0000
-Message-ID: <401811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdk: 21.0.5+11 -> 21.0.7+6
+Date: Fri, 25 Apr 2025 17:01:27 +0000
+Message-ID: <401811.patch.5c714e6594c8@nixpkgs.nixlore.dev>
+In-Reply-To: <401811@nixpkgs.nixlore.dev>
+References: <401811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401811/commits/5c714e6594c839f713d518f82ac92d150facde2a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.11`, triggered by a label in #399380.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4707d86879a371b1661f844889b01b9d4d398d29)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/401811
-base-commit: 41023eac4b0d4fbdf8585817493b1f81ab96491f
+ pkgs/development/compilers/openjdk/21/source.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
+index 9808423ccff1..88dca693a01a 100644
+--- a/pkgs/development/compilers/openjdk/21/source.json
++++ b/pkgs/development/compilers/openjdk/21/source.json
+@@ -1,6 +1,6 @@
+ {
+-  "hash": "sha256-H28Hp1SzANkrgnC6xdkiSEcRK6bm8BcT/lbJDEUvRYY=",
++  "hash": "sha256-H2ed09+1qafIDsHYDYRIcE9nyWwQagVyE563ROlNTtk=",
+   "owner": "openjdk",
+   "repo": "jdk21u",
+-  "rev": "refs/tags/jdk-21.0.5+11"
++  "rev": "refs/tags/jdk-21.0.7+6"
+ }

@@ -1,15 +1,38 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/69] gopass-summon-provider: 1.15.15 -> 1.15.16 (#401772)
-Date: Fri, 25 Apr 2025 19:08:00 +0000
-Message-ID: <401848.patch.beac1996fad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/69] vimPlugins.nvim-spectre: 0-unstable-2025-01-13 -> 0-unstable-2025-04-24
+Date: Fri, 25 Apr 2025 19:08:01 +0000
+Message-ID: <401848.patch.b9cdfd696cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <401848@nixpkgs.nixlore.dev>
 References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/beac1996fad9988a2755d27c9a20dd07d51cd600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/b9cdfd696cc171b07abb0dde4ed732f96b09466c
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit beac1996fad9988a2755d27c9a20dd07d51cd600 is a merge and has no patch of its own.]
+---
+ .../vim/plugins/non-generated/nvim-spectre/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/nvim-spectre/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/nvim-spectre/default.nix
+index 047c08161334..6a01f22fe21e 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/nvim-spectre/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/nvim-spectre/default.nix
+@@ -7,12 +7,12 @@
+   vimUtils,
+ }:
+ let
+-  version = "0-unstable-2025-01-13";
++  version = "0-unstable-2025-04-24";
+   src = fetchFromGitHub {
+     owner = "nvim-pack";
+     repo = "nvim-spectre";
+-    rev = "ddd7383e856a7c939cb4f5143278fe041bbb8cb9";
+-    sha256 = "sha256-pZ7AH1U95IWMmhk/uBO0Lsxx78H5H9ygPxk/HIqFFlY=";
++    rev = "4497feffb18db4bab6e698bcb695228c19421282";
++    hash = "sha256-pWSHOvV0VEouCyhrtn63k7+Lvs6reS81YJJCR3Ygnwg=";
+   };
+ 
+   spectre_oxi = rustPlatform.buildRustPackage {

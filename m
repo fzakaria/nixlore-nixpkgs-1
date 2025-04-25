@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint-plugins: getPluginList helper
-Date: Fri, 25 Apr 2025 07:02:57 +0000
-Message-ID: <398815.rc2059675822@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 07:05:51 +0000
+Message-ID: <398815.rc2059679493@nixpkgs.nixlore.dev>
 In-Reply-To: <398815.rc2059661241@nixpkgs.nixlore.dev>
 References: <398815@nixpkgs.nixlore.dev> <398815.rc2059661241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059675822
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059679493
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    ) files;
 > +  # cb arg: can pass a callback to filter out plugins from nixpkgs or a list of plugins
 
-@phanirithvij this still works for your usecase of custom plugins, no?
+
+
+I guess so, I maybe wrong when I said it doesn't. Will verify once.

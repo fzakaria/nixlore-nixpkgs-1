@@ -1,33 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskellPackages: remove non-applying patches
-Date: Fri, 25 Apr 2025 18:40:50 +0000
-Message-ID: <401839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages.aeson-better-errors: fix build
+Date: Fri, 25 Apr 2025 18:40:51 +0000
+Message-ID: <401839.patch.60af548e3ccd@nixpkgs.nixlore.dev>
+In-Reply-To: <401839@nixpkgs.nixlore.dev>
+References: <401839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401839/commits/60af548e3ccdbf69313cbd650e08698323dc9215
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes some patches which don't apply anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix       | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401839
-base-commit: c9d5b1e595f22305f7ae29db11715417dc53fcf1
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3c8ec462fe65..9d96d82849b4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -248,20 +248,6 @@ self: super:
+     sha256 = "10zkvclyir3zf21v41zdsvg68vrkq89n64kv9k54742am2i4aygf";
+   }) super.weeder;
+ 
+-  # Allow aeson == 2.1.*
+-  # https://github.com/hdgarrood/aeson-better-errors/issues/23
+-  aeson-better-errors = lib.pipe super.aeson-better-errors [
+-    doJailbreak
+-    (appendPatches [
+-      # https://github.com/hdgarrood/aeson-better-errors/pull/25
+-      (fetchpatch {
+-        name = "mtl-2-3.patch";
+-        url = "https://github.com/hdgarrood/aeson-better-errors/commit/1ec49ab7d1472046b680b5a64ae2930515b47714.patch";
+-        hash = "sha256-xuuocWxSoBDclVp0bJ9UrDamVcDVOAFgJIi/un1xBvk=";
+-      })
+-    ])
+-  ];
+-
+   # Version 2.1.1 is deprecated, but part of Stackage LTS at the moment.
+   # https://github.com/commercialhaskell/stackage/issues/7500
+   # https://github.com/yesodweb/shakespeare/issues/280

@@ -1,25 +1,23 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intune-portal: daemon fails to bind to socket
-Date: Fri, 25 Apr 2025 19:08:38 +0000
-Message-ID: <401783.c2831221490@nixpkgs.nixlore.dev>
-In-Reply-To: <401783@nixpkgs.nixlore.dev>
-References: <401783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
+Date: Fri, 25 Apr 2025 19:11:05 +0000
+Message-ID: <401723.rc2060762099@nixpkgs.nixlore.dev>
+In-Reply-To: <401723.patch.6dbec0e85435@nixpkgs.nixlore.dev>
+References: <401723@nixpkgs.nixlore.dev> <401723.patch.6dbec0e85435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401783#issuecomment-2831221490
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#discussion_r2060762099
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The daemon process expects the `/run/intune` directory to already exist with appropriate permissions when it starts, which is done if you enable the service:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11922,7 +11922,7 @@ with pkgs;
+>    };
+>  
+>    clickhouse = callPackage ../servers/clickhouse {
+> -    llvmPackages = llvmPackages_16;
+> +    llvmPackages = llvmPackages_19;
 
-```nix
-services.intune.enable = true;
-```
-
-If you are doing something unusual and don't want to do that, you could cherry-pick the part of the service configuration which instructs systemd-tmpfiles to create the directory (but you'll be missing the identity broker and appropriate PAM configuration to make intune run correctly):
-
-```nix
-systemd.tmpfiles.packages = [ pkgs.intune-portal ];
-```
+would be best to just get the llvmPackages version in the args of the package so it can be moved to by-name

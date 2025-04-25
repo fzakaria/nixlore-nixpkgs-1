@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: 0.7.5 -> 0.7.6
-Date: Fri, 25 Apr 2025 01:36:40 +0000
-Message-ID: <401472.c2829186549@nixpkgs.nixlore.dev>
-In-Reply-To: <401472@nixpkgs.nixlore.dev>
-References: <401472@nixpkgs.nixlore.dev>
+Subject: Re: nixos/users: respect `users.users.<name>.subuid/subgid`without `update-users-groups.pl`
+Date: Fri, 25 Apr 2025 01:37:52 +0000
+Message-ID: <401470.c2829187600@nixpkgs.nixlore.dev>
+In-Reply-To: <401470@nixpkgs.nixlore.dev>
+References: <401470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401472#issuecomment-2829186549
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401470#issuecomment-2829187600
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have tests?
+may relate: nikstur/userborn#7

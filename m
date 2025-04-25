@@ -1,27 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
-Date: Fri, 25 Apr 2025 22:16:08 +0000
-Message-ID: <401584.rc2060954472@nixpkgs.nixlore.dev>
-In-Reply-To: <401584.patch.cfc0080deeeb@nixpkgs.nixlore.dev>
-References: <401584@nixpkgs.nixlore.dev> <401584.patch.cfc0080deeeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonia: 2.0.1 -> 2.1.0
+Date: Fri, 25 Apr 2025 22:18:51 +0000
+Message-ID: <401793.r2795413681@nixpkgs.nixlore.dev>
+In-Reply-To: <401793@nixpkgs.nixlore.dev>
+References: <401793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2060954472
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401793#pullrequestreview-2795413681
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    kdePackages.qt6ct
-> +    kdePackages.qttools
-> +    kdePackages.qtgraphs
-> +    kdePackages.qtnetworkauth
-> +    kdePackages.qtkeychain
-> +    kdePackages.qtwebengine
-> +    kdePackages.extra-cmake-modules
-> +    kdePackages.wrapQtAppsHook
+Approved.
 
-this should be in nativeBuildInputs
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

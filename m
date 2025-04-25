@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/73] python313Packages.pyoverkiz: 1.17.0 -> 1.17.1
-Date: Fri, 25 Apr 2025 18:55:23 +0000
-Message-ID: <401842.patch.6dbd555f0626@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/73] python313Packages.pyswitchbot: 0.60.0 -> 0.60.1
+Date: Fri, 25 Apr 2025 18:55:24 +0000
+Message-ID: <401842.patch.3d9679d45827@nixpkgs.nixlore.dev>
 In-Reply-To: <401842@nixpkgs.nixlore.dev>
 References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/6dbd555f06266c98bc09fcae923a0124e57e7a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/3d9679d45827fc18061e48803e4a1186f3153c0b
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.17.0...refs/tags/v1.17.1
+Diff: https://github.com/Danielhiversen/pySwitchbot/compare/refs/tags/0.60.0...refs/tags/0.60.1
 
-Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.17.1
+Changelog: https://github.com/Danielhiversen/pySwitchbot/releases/tag/0.60.1
 ---
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
+ pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index 44c1beab99bc..7166e055faa3 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
+index 1ddc28bd2748..510e3b618d50 100644
+--- a/pkgs/development/python-modules/pyswitchbot/default.nix
++++ b/pkgs/development/python-modules/pyswitchbot/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "pyoverkiz";
--  version = "1.17.0";
-+  version = "1.17.1";
+   pname = "pyswitchbot";
+-  version = "0.60.0";
++  version = "0.60.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     tag = "v${version}";
--    hash = "sha256-z7d6tQZX0F39O0hC7QuGBx3mKsL3Ga+2QaBVYdRkwNo=";
-+    hash = "sha256-6M+bYpopcyOSV/lM8YR1bazoSsFpiXaHPYSCJReBmJ8=";
+   disabled = pythonOlder "3.8";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pySwitchbot";
+     tag = version;
+-    hash = "sha256-wXf2uqIlzRQ+6vecT0Xk9pWqypRsHefFYMlijc5h1dg=";
++    hash = "sha256-ZOs/vWN0cfcx99kmAZixxFn9GpPZYvHkVJSkluBRwgk=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [ setuptools ];

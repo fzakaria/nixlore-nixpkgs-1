@@ -1,43 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ch4og" <ch4og@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lalrpop: 0.20.2 -> 0.22.1
-Date: Fri, 25 Apr 2025 12:47:50 +0000
-Message-ID: <401741.patch.e9cb1f2ce074@nixpkgs.nixlore.dev>
-In-Reply-To: <401741@nixpkgs.nixlore.dev>
-References: <401741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alloy: use bash variable to fix overriding
+Date: Fri, 25 Apr 2025 12:48:23 +0000
+Message-ID: <401731.c2830339416@nixpkgs.nixlore.dev>
+In-Reply-To: <401731@nixpkgs.nixlore.dev>
+References: <401731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401741/commits/e9cb1f2ce074bf26748663b0c80909be28ddf28a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401731#issuecomment-2830339416
+X-GitHub-Login: ch4og
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lalrpop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Example:
 
-diff --git a/pkgs/by-name/la/lalrpop/package.nix b/pkgs/by-name/la/lalrpop/package.nix
-index 35c040efdf89..210049c4da98 100644
---- a/pkgs/by-name/la/lalrpop/package.nix
-+++ b/pkgs/by-name/la/lalrpop/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lalrpop";
--  version = "0.20.2";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "lalrpop";
-     repo = "lalrpop";
-     rev = version;
--    hash = "sha256-cFwBck+bdOjhF6rQQj03MOO+XCsrII5c4Xvhsw12ETA=";
-+    hash = "sha256-RvKJ3PKOKJbY0/WBpUwbau9LyCzb/peD73Ey9stECeg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-c0xota0APLm/xQSH2Orn0PgCKuhUVhXEtzNge/GeYo0=";
-+  cargoHash = "sha256-KqG8AqYK1sslZyqCMKesxuyy9+IenXW56edoxygKj4k=";
- 
-   patches = [
-     (replaceVars ./use-correct-binary-path-in-tests.patch {
+shell.nix:
+```nix
+{
+  pkgs ? import <nixpkgs> { },
+}:
+let
+  alloy6 = pkgs.alloy6.overrideAttrs (old: {
+    version = "6.2.0";
+    src = pkgs.fetchurl {
+      url = "https://github.com/AlloyTools/org.alloytools.alloy/releases/download/v6.2.0/org.alloytools.alloy.dist.jar";
+      sha256 = "13dpxl0ri6ldcaaa60n75lj8ls3fmghw8d8lqv3xzglkpjsir33b";
+    };
+  });
+in
+pkgs.mkShell {
+  buildInputs = [
+    alloy6
+  ];
+  shellHook = ''
+    alloy6 --version
+  '';
+  # for 6.2.0 replace shellHook with `alloy6 version` because of new syntax
+}
+
+```
+Current master:
+```sh
+$ nix-shell
+6.1.0.202111031525
+```
+With this PR:
+```sh
+$ nix-shell
+6.2.0
+```
+Note: syntax for getting version on alloy 6.2.0 changed from `alloy6 --version` to `alloy6 version`, that's why shellHook should be a bit different in second example shell.

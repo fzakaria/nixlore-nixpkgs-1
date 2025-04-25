@@ -1,32 +1,20 @@
-From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emilua: fix hash
-Date: Fri, 25 Apr 2025 01:14:03 +0000
-Message-ID: <401593.patch.86e9dfb865d4@nixpkgs.nixlore.dev>
-In-Reply-To: <401593@nixpkgs.nixlore.dev>
-References: <401593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] refine: 0.5.6 -> 0.5.7
+Date: Fri, 25 Apr 2025 01:18:50 +0000
+Message-ID: <401594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401593/commits/86e9dfb865d4c0da9e5a6af696d70e27935959ad
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Lucas Eduardo <lucas59356@gmail.com>
----
- pkgs/development/interpreters/emilua/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #400101.
 
-diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index 0a80f9f9f645..c9101377e91d 100644
---- a/pkgs/development/interpreters/emilua/default.nix
-+++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "emilua";
-     repo = "emilua";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0mv3z7zbpl7z7amcak0f0w7hg4w39fap2wvw33chj0pw1929zxdg=";
-+    hash = "sha256-r/WfRAr8AgnZGHxzcZVLg5MHDwcOTMWqOv/Qu/75Y1c=";
-   };
- 
-   propagatedBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401594
+base-commit: b220c045f683bb1fad10e80cb6b44b890e1315f9

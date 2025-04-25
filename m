@@ -1,28 +1,38 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensta: init at 0-unstable-2025-04-24
-Date: Fri, 25 Apr 2025 15:25:44 +0000
-Message-ID: <401446.rc2060454859@nixpkgs.nixlore.dev>
-In-Reply-To: <401446.patch.505b0253a1de@nixpkgs.nixlore.dev>
-References: <401446@nixpkgs.nixlore.dev> <401446.patch.505b0253a1de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrome-pak-customizer: init at 2.0-unstable-2021-06-24
+Date: Fri, 25 Apr 2025 15:29:35 +0000
+Message-ID: <401482.rc2060461193@nixpkgs.nixlore.dev>
+In-Reply-To: <401482.patch.58d181d4235b@nixpkgs.nixlore.dev>
+References: <401482@nixpkgs.nixlore.dev> <401482.patch.58d181d4235b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401446#discussion_r2060454859
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401482#discussion_r2060461193
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensta/package.nix b/pkgs/by-name/op/opensta/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/by-name/ch/chrome-pak-customizer/package.nix b/pkgs/by-name/ch/chrome-pak-customizer/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  cmake,
-> +  tcl,
-> +  swig,
-> +  bison,
-> +  flex,
-> +  git,
+> +  ];
+> +
+> +  cmakeFlags = [ (lib.cmakeBool "LGPL" false) ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 pak $out/bin/pak
 
 ```suggestion
+    ninja
+    installShellFiles
+  ];
+
+  cmakeFlags = [ (lib.cmakeBool "LGPL" false) ];
+
+  installPhase = ''
+    runHook preInstall
+
+    installBin pak
 ```

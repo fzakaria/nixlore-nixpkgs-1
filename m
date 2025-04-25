@@ -1,17 +1,61 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2025-04-15 -> 0-unstable-2025-04-24
+Subject: [PATCH 18/73] moon: add shell completions
 Date: Fri, 25 Apr 2025 18:55:19 +0000
-Message-ID: <401702.r2795017857@nixpkgs.nixlore.dev>
-In-Reply-To: <401702@nixpkgs.nixlore.dev>
-References: <401702@nixpkgs.nixlore.dev>
+Message-ID: <401842.patch.0790ac9ce71f@nixpkgs.nixlore.dev>
+In-Reply-To: <401842@nixpkgs.nixlore.dev>
+References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401702#pullrequestreview-2795017857
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/0790ac9ce71f2ecab724d1c086da69b028ba81c5
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/by-name/mo/moon/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
+index fb03e24b85e5..7dcaa8428fa2 100644
+--- a/pkgs/by-name/mo/moon/package.nix
++++ b/pkgs/by-name/mo/moon/package.nix
+@@ -1,11 +1,14 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   openssl,
+   pkg-config,
+   versionCheckHook,
+   nix-update-script,
++  installShellFiles,
++  buildPackages,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -27,7 +30,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   buildInputs = [ openssl ];
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
++    let
++      emulator = stdenv.hostPlatform.emulator buildPackages;
++    in
++    ''
++      installShellCompletion --cmd moon \
++        --bash <(${emulator} $out/bin/moon completions --shell bash) \
++        --fish <(${emulator} $out/bin/moon completions --shell fish) \
++        --zsh <(${emulator} $out/bin/moon completions --shell zsh)
++    ''
++  );
+ 
+   # Some tests fail, because test using internet connection and install NodeJS by example
+   doCheck = false;

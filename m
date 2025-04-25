@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty-theme: 0-unstable-2025-03-20 -> 0-unstable-2025-04-30
-Date: Fri, 25 Apr 2025 21:45:12 +0000
-Message-ID: <401898.patch.007afb833f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <401898@nixpkgs.nixlore.dev>
-References: <401898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
+Date: Fri, 25 Apr 2025 21:45:36 +0000
+Message-ID: <401856.c2831485405@nixpkgs.nixlore.dev>
+In-Reply-To: <401856@nixpkgs.nixlore.dev>
+References: <401856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401898/commits/007afb833f9ca390082a59a350628ede653048dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#issuecomment-2831485405
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alacritty-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/al/alacritty-theme/package.nix b/pkgs/by-name/al/alacritty-theme/package.nix
-index 5df6dc00cd65..67e81be125bf 100644
---- a/pkgs/by-name/al/alacritty-theme/package.nix
-+++ b/pkgs/by-name/al/alacritty-theme/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (self: {
-   pname = "alacritty-theme";
--  version = "0-unstable-2025-03-20";
-+  version = "0-unstable-2025-04-30";
- 
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "86c578469e2bf784faf6f916883bf48349ff4f6d";
--    hash = "sha256-0phAQvPPiwE7MneaN7XoLZKPgAIDGYf3fYvYUjhbts8=";
-+    rev = "2f97742d8d7c65f5b0562d124c1efd5e28294a97";
-+    hash = "sha256-zc/saPCspfLA9mddnRmFiqYfdmBs/o5bgnQlD5lm7Ls=";
-     sparseCheckout = [ "themes" ];
-   };
- 
+Binary works, even when cross built! I am impressed :3

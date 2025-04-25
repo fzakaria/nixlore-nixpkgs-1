@@ -1,19 +1,27 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ubi_reader: 0.8.9 -> 0.8.10
-Date: Thu, 24 Apr 2025 08:52:30 +0000
-Message-ID: <381211.c2826851859@nixpkgs.nixlore.dev>
-In-Reply-To: <381211@nixpkgs.nixlore.dev>
-References: <381211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dump1090-fa: init
+Date: Fri, 25 Apr 2025 13:07:43 +0000
+Message-ID: <381375.rc2060208898@nixpkgs.nixlore.dev>
+In-Reply-To: <381375.rc1979823570@nixpkgs.nixlore.dev>
+References: <381375@nixpkgs.nixlore.dev> <381375.rc1979823570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211#issuecomment-2826851859
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381375#discussion_r2060208898
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unblob build failure is unrelated to this upgrade
-```
-       > Checking runtime dependencies for unblob-25.1.8-py3-none-any.whl
-       >   - rich<14.0.0,>=13.3.5 not satisfied by version 14.0.0
-```
+> diff --git a/nixos/modules/services/misc/dump1090-fa.nix b/nixos/modules/services/misc/dump1090-fa.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +            "net"
+> +            "mnt"
+> +            "pid"
+> +            "user"
+> +            "uts"
+> +          ]);
+> +        CapabilityBoundingSet = [
+> +          "~CAP_AUDIT_CONTROL"
+
+Kindly pinging you :)

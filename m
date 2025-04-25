@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermostLatest: 10.7.0 -> 10.7.1
-Date: Fri, 25 Apr 2025 07:24:00 +0000
-Message-ID: <401262.c2829585614@nixpkgs.nixlore.dev>
-In-Reply-To: <401262@nixpkgs.nixlore.dev>
-References: <401262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: fix cross build
+Date: Fri, 25 Apr 2025 07:32:48 +0000
+Message-ID: <401554.rc2059715936@nixpkgs.nixlore.dev>
+In-Reply-To: <401554.rc2059518856@nixpkgs.nixlore.dev>
+References: <401554@nixpkgs.nixlore.dev> <401554.rc2059518856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401262#issuecomment-2829585614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554#discussion_r2059715936
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #401661
+> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+> @@ -31,7 +31,7 @@
+>    libXrandr,
+>    x11Support ? true,
+>    waylandSupport ? true,
+> -  nvidiaSupport ? true,
+> +  nvidiaSupport ? stdenv.hostPlatform == stdenv.buildPlatform,
+
+Maybe both conditions in an `&&` might make sense though

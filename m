@@ -1,27 +1,29 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
-Date: Fri, 25 Apr 2025 21:53:01 +0000
-Message-ID: <401584.rc2060936080@nixpkgs.nixlore.dev>
-In-Reply-To: <401584.rc2060902385@nixpkgs.nixlore.dev>
-References: <401584@nixpkgs.nixlore.dev> <401584.rc2060902385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
+Date: Fri, 25 Apr 2025 21:53:40 +0000
+Message-ID: <401856.rc2060937329@nixpkgs.nixlore.dev>
+In-Reply-To: <401856.patch.c757cf785a50@nixpkgs.nixlore.dev>
+References: <401856@nixpkgs.nixlore.dev> <401856.patch.c757cf785a50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2060936080
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#discussion_r2060937329
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "opencloud-desktop";
-> +  version = "1.0.0";
-> +  src = fetchFromGitHub {
-> +    owner = "opencloud-eu";
-> +    repo = "desktop";
-> +    tag = "v${version}";
+> +    cp -r ${finalAttrs.frontend} ./web/dist
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp $GOPATH/bin/gomuks $out/bin/gomuks-web
+> +  '';
+> +
 
-there is a slight performance hit, but it is still preferred because it only introduces `finalAttrs` into the scope instead of the entire contents of the attrset and it functions better when overridden.
+```suggestion
+passthru.updateScript = unstableGitUpdater { };
+```

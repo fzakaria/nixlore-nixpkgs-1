@@ -1,30 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.transmogR: fix build
-Date: Fri, 25 Apr 2025 08:54:12 +0000
-Message-ID: <401677.patch.464cb8c0a903@nixpkgs.nixlore.dev>
-In-Reply-To: <401677@nixpkgs.nixlore.dev>
-References: <401677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.peek-nvim: init at 2024-04-09
+Date: Fri, 25 Apr 2025 08:54:40 +0000
+Message-ID: <401651.r2793442784@nixpkgs.nixlore.dev>
+In-Reply-To: <401651@nixpkgs.nixlore.dev>
+References: <401651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401677/commits/464cb8c0a903eff83784bfb9f90cbb64df446fb7
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401651#pullrequestreview-2793442784
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 57f222fa658d..f707f9bc3b8d 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1001,6 +1001,7 @@ let
-     ];
-     island = [ pkgs.gsl.dev ];
-     svKomodo = [ pkgs.which ];
-+    transmogR = [ pkgs.zlib.dev ];
-     ulid = [ pkgs.zlib.dev ];
-     unrtf = with pkgs; [
-       xz.dev
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

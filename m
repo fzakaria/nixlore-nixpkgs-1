@@ -1,19 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/openbao: init, 2.2.0 -> 2.2.1
-Date: Fri, 25 Apr 2025 10:30:32 +0000
-Message-ID: <394995.c2830037678@nixpkgs.nixlore.dev>
-In-Reply-To: <394995@nixpkgs.nixlore.dev>
-References: <394995@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 12:36:54 +0000
+Message-ID: <394995.rc2060163235@nixpkgs.nixlore.dev>
+In-Reply-To: <394995.patch.7da9ff9fabf1@nixpkgs.nixlore.dev>
+References: <394995@nixpkgs.nixlore.dev> <394995.patch.7da9ff9fabf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394995#issuecomment-2830037678
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394995#discussion_r2060163235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A HSM variant by default on x86_64-linux would be great.
+> diff --git a/nixos/tests/openbao.nix b/nixos/tests/openbao.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +          };
+> +
+> +          cluster_addr = "https://127.0.0.1:8201";
+> +          api_addr = "https://${domain}:8200";
+> +
+> +          storage.raft = {
+> +            path = "/var/lib/openbao";
+> +            node_id = config.networking.hostName;
 
-> For parity maybe consider only enabling hsm by default for x86_64-linux, not any Linux?
-
-Done.
+Should we set this as a default?

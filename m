@@ -1,17 +1,26 @@
-From: "dubyatp" <dubyatp@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lolcat: `Source locally installed gems is ignoring because it is missing extensions`
-Date: Fri, 25 Apr 2025 13:35:48 +0000
-Message-ID: <400243.c2830457182@nixpkgs.nixlore.dev>
-In-Reply-To: <400243@nixpkgs.nixlore.dev>
-References: <400243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt: 1.47 -> 1.48
+Date: Fri, 25 Apr 2025 14:24:08 +0000
+Message-ID: <400193.c2830580422@nixpkgs.nixlore.dev>
+In-Reply-To: <400193@nixpkgs.nixlore.dev>
+References: <400193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400243#issuecomment-2830457182
-X-GitHub-Login: dubyatp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400193#issuecomment-2830580422
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed this as well after updating my flake to the latest nixos-unstable -- seems to be an effect of ruby being updated to 3.4.3
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/commit/fb4390604f89825e423bd82c9e3d60b2ae1c7e08 https://github.com/NixOS/nixpkgs/pull/398804
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400193`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- picocrypt

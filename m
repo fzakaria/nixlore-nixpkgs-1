@@ -1,15 +1,15 @@
-From: "jasper-war" <jasper-war@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intune-portal: daemon fails to bind to socket
-Date: Fri, 25 Apr 2025 19:39:53 +0000
-Message-ID: <401783.closed.1745609993@nixpkgs.nixlore.dev>
-In-Reply-To: <401783@nixpkgs.nixlore.dev>
-References: <401783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmaddy-markdown: 1.4.0 -> 1.5.0
+Date: Fri, 25 Apr 2025 19:41:02 +0000
+Message-ID: <401794.c2831293673@nixpkgs.nixlore.dev>
+In-Reply-To: <401794@nixpkgs.nixlore.dev>
+References: <401794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401783
-X-GitHub-Login: jasper-war
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401794#issuecomment-2831293673
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,37 +1,43 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/73] unifi: 9.0.114 -> 9.1.119
-Date: Fri, 25 Apr 2025 18:55:25 +0000
-Message-ID: <401842.patch.50dae1449f8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/73] vips: 8.16.0 -> 8.16.1
+Date: Fri, 25 Apr 2025 18:55:26 +0000
+Message-ID: <401842.patch.a1b46954839f@nixpkgs.nixlore.dev>
 In-Reply-To: <401842@nixpkgs.nixlore.dev>
 References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/50dae1449f8d047403061425c75f78231507b1e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/a1b46954839fdbfffaaf62ebccfde8dffbdad71b
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/libvips/libvips/compare/refs/tags/v8.16.0...refs/tags/v8.16.1
+
+Changelog: https://github.com/libvips/libvips/blob/refs/tags/v8.16.1/ChangeLog
 ---
- pkgs/by-name/un/unifi/package.nix | 4 ++--
+ pkgs/by-name/vi/vips/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-index 26e8be2b802e..072d537e080d 100644
---- a/pkgs/by-name/un/unifi/package.nix
-+++ b/pkgs/by-name/un/unifi/package.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+index 0c1785e560a6..1effb0c3042b 100644
+--- a/pkgs/by-name/vi/vips/package.nix
++++ b/pkgs/by-name/vi/vips/package.nix
+@@ -54,7 +54,7 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "unifi-controller";
--  version = "9.0.114";
-+  version = "9.1.119";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vips";
+-  version = "8.16.0";
++  version = "8.16.1";
  
-   # see https://community.ui.com/releases / https://www.ui.com/download/unifi
-   src = fetchurl {
-     url = "https://dl.ui.com/unifi/${finalAttrs.version}/unifi_sysvinit_all.deb";
--    hash = "sha256-3xumIIzr+tx60kPhPfSs2Kz2iJ39Kt5934Vca/MpUu4=";
-+    hash = "sha256-YKioJZG8lnVCIh1hrMxFElBKLPHurxWiGJMHKDlX1yE=";
-   };
- 
-   nativeBuildInputs = [
+   outputs = [
+     "bin"
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libvips";
+     repo = "libvips";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Cx657BEZecPeB9rCeVym3C/d+/u+YLJn9vwxfe8b0dM=";
++    hash = "sha256-F2ymfvqwuCtNtFIOLgXvqRWATSMaeV7EQKYyQalCNfc=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''

@@ -1,38 +1,466 @@
 From: "Konstantin Bogdanov" <konstantin@clickhouse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add thevar1able
-Date: Fri, 25 Apr 2025 11:47:03 +0000
-Message-ID: <401723.patch.457438810ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clickhouse: 24.3.7.30 -> 25.3.3.42
+Date: Fri, 25 Apr 2025 11:47:04 +0000
+Message-ID: <401723.patch.6dbec0e85435@nixpkgs.nixlore.dev>
 In-Reply-To: <401723@nixpkgs.nixlore.dev>
 References: <401723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723/commits/457438810ccc0875fdda2e99b233d80350ae3a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723/commits/6dbec0e85435c98ac19dc23b05e5e6f7d7e5e30e
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/cl/clickhouse/package.nix | 167 +++++++++++++++++
+ pkgs/servers/clickhouse/default.nix    | 250 -------------------------
+ pkgs/top-level/all-packages.nix        |   4 -
+ 3 files changed, 167 insertions(+), 254 deletions(-)
+ create mode 100644 pkgs/by-name/cl/clickhouse/package.nix
+ delete mode 100644 pkgs/servers/clickhouse/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index de2af1f94e3a..54813fc30f55 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24614,6 +24614,15 @@
-     githubId = 1220572;
-     name = "Christian Theune";
-   };
-+  thevar1able = {
-+    email = "var1able+nixpkgs@var1able.network";
-+    github = "thevar1able";
-+    githubId = 875885;
-+    name = "Konstantin Bogdanov";
-+    keys = [
-+      { fingerprint = "3221 7A73 EB95 0E9E E550  36A3 DB39 9448 D9FE 52F1"; }
-+    ];
+diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
+new file mode 100644
+index 000000000000..cb8903eae19c
+--- /dev/null
++++ b/pkgs/by-name/cl/clickhouse/package.nix
+@@ -0,0 +1,167 @@
++{
++  lib,
++  stdenv,
++  llvmPackages_19,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  python3,
++  perl,
++  nasm,
++  yasm,
++  nixosTests,
++  darwin,
++  findutils,
++  libiconv,
++  rustSupport ? true,
++  rustc,
++  cargo,
++  rustPlatform,
++}:
++
++llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
++  pname = "clickhouse";
++  version = "25.3.3.42";
++
++  src = fetchFromGitHub rec {
++    owner = "ClickHouse";
++    repo = "ClickHouse";
++    tag = "v${finalAttrs.version}-lts";
++    fetchSubmodules = true;
++    name = "clickhouse-${tag}.tar.gz";
++    hash = "sha256-VYT6Rnq7LaV9fZc4LJ9YtbWQDgEARYok8MjVfg8itIg=";
++    postFetch = ''
++      # delete files that make the source too big
++      rm -rf $out/contrib/llvm-project/llvm/test
++      rm -rf $out/contrib/llvm-project/clang/test
++      rm -rf $out/contrib/croaring/benchmarks
++
++      # fix case insensitivity on macos https://github.com/NixOS/nixpkgs/issues/39308
++      rm -rf $out/contrib/sysroot/linux-*
++      rm -rf $out/contrib/liburing/man
++
++      # compress to not exceed the 2GB output limit
++      # try to make a deterministic tarball
++      tar -I 'gzip -n' \
++        --sort=name \
++        --mtime=1970-01-01 \
++        --owner=0 --group=0 \
++        --numeric-owner --mode=go=rX,u+rw,a-s \
++        --transform='s@^@source/@S' \
++        -cf temp  -C "$out" .
++      rm -r "$out"
++      mv temp "$out"
++    '';
 +  };
-   theverygaming = {
-     name = "theverygaming";
-     github = "theverygaming";
++
++  strictDeps = true;
++  nativeBuildInputs =
++    [
++      cmake
++      ninja
++      python3
++      perl
++      llvmPackages_19.lld
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++      nasm
++      yasm
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      llvmPackages_19.bintools
++      findutils
++      darwin.bootstrap_cmds
++    ]
++    ++ lib.optionals rustSupport [
++      rustc
++      cargo
++      rustPlatform.cargoSetupHook
++    ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++
++  dontCargoSetupPostUnpack = true;
++
++  postPatch =
++    ''
++      patchShebangs src/
++      patchShebangs utils/
++
++      sed -i 's|/usr/bin/env perl|"${lib.getExe perl}"|' contrib/openssl-cmake/CMakeLists.txt
++
++      substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
++        --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
++      substituteInPlace utils/check-style/check-ungrouped-includes.sh \
++        --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
++      substituteInPlace utils/list-licenses/list-licenses.sh \
++        --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      sed -i 's|gfind|find|' cmake/tools.cmake
++      sed -i 's|ggrep|grep|' cmake/tools.cmake
++
++      # Make sure Darwin invokes lld.ld64 not lld.
++      substituteInPlace cmake/tools.cmake \
++        --replace '--ld-path=''${LLD_PATH}' '-fuse-ld=lld'
++    ''
++    + lib.optionalString rustSupport ''
++      cargoSetupPostPatchHook() { true; }
++    '';
++
++  cmakeFlags =
++    [
++      "-DENABLE_TESTS=OFF"
++      "-DENABLE_DELTA_KERNEL_RS=0"
++      "-DCOMPILER_CACHE=disabled"
++      "-DENABLE_EMBEDDED_COMPILER=ON"
++    ]
++    ++ lib.optional (
++      stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64
++    ) "-DNO_ARMV81_OR_HIGHER=1";
++
++  env = {
++    CARGO_HOME = "$PWD/../.cargo/";
++    NIX_CFLAGS_COMPILE =
++      # undefined reference to '__sync_val_compare_and_swap_16'
++      lib.optionalString stdenv.hostPlatform.isx86_64 " -mcx16"
++      +
++        # Silence ``-Wimplicit-const-int-float-conversion` error in MemoryTracker.cpp and
++        # ``-Wno-unneeded-internal-declaration` TreeOptimizer.cpp.
++        lib.optionalString stdenv.hostPlatform.isDarwin
++          " -Wno-implicit-const-int-float-conversion -Wno-unneeded-internal-declaration";
++  };
++
++  # https://github.com/ClickHouse/ClickHouse/issues/49988
++  hardeningDisable = [ "fortify" ];
++
++  postInstall = ''
++    rm -rf $out/share/clickhouse-test
++
++    sed -i -e '\!<log>/var/log/clickhouse-server/clickhouse-server\.log</log>!d' \
++      $out/etc/clickhouse-server/config.xml
++    substituteInPlace $out/etc/clickhouse-server/config.xml \
++      --replace-fail "<errorlog>/var/log/clickhouse-server/clickhouse-server.err.log</errorlog>" "<console>1</console>"
++    substituteInPlace $out/etc/clickhouse-server/config.xml \
++      --replace-fail "<level>trace</level>" "<level>warning</level>"
++  '';
++
++  # Builds in 7+h with 2 cores, and ~20m with a big-parallel builder.
++  requiredSystemFeatures = [ "big-parallel" ];
++
++  passthru.tests.clickhouse = nixosTests.clickhouse;
++
++  meta = with lib; {
++    homepage = "https://clickhouse.com";
++    description = "Column-oriented database management system";
++    license = licenses.asl20;
++    maintainers = with maintainers; [
++      orivej
++      mbalatsko
++      thevar1able
++    ];
++
++    # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
++    platforms = lib.filter (x: (lib.systems.elaborate x).is64bit) (platforms.linux ++ platforms.darwin);
++    broken = stdenv.buildPlatform != stdenv.hostPlatform;
++  };
++})
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+deleted file mode 100644
+index 3e97c23b1a2a..000000000000
+--- a/pkgs/servers/clickhouse/default.nix
++++ /dev/null
+@@ -1,250 +0,0 @@
+-{
+-  lib,
+-  llvmPackages,
+-  llvmPackages_16,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  cmake,
+-  ninja,
+-  python3,
+-  perl,
+-  nasm,
+-  yasm,
+-  nixosTests,
+-  darwin,
+-  findutils,
+-  libiconv,
+-
+-  rustSupport ? true,
+-
+-  rustc,
+-  cargo,
+-  rustPlatform,
+-}:
+-
+-let
+-  inherit (llvmPackages) stdenv;
+-  mkDerivation =
+-    (if stdenv.hostPlatform.isDarwin then llvmPackages_16.stdenv else llvmPackages.stdenv).mkDerivation;
+-in
+-mkDerivation rec {
+-  pname = "clickhouse";
+-  version = "24.3.7.30";
+-
+-  src = fetchFromGitHub rec {
+-    owner = "ClickHouse";
+-    repo = "ClickHouse";
+-    rev = "v${version}-lts";
+-    fetchSubmodules = true;
+-    name = "clickhouse-${rev}.tar.gz";
+-    hash = "sha256-xIqn1cRbuD3NpUC2c7ZzvC8EAmg+XOXCkp+g/HTdIc0=";
+-    postFetch = ''
+-      # delete files that make the source too big
+-      rm -rf $out/contrib/llvm-project/llvm/test
+-      rm -rf $out/contrib/llvm-project/clang/test
+-      rm -rf $out/contrib/croaring/benchmarks
+-
+-      # fix case insensitivity on macos https://github.com/NixOS/nixpkgs/issues/39308
+-      rm -rf $out/contrib/sysroot/linux-*
+-      rm -rf $out/contrib/liburing/man
+-
+-      # compress to not exceed the 2GB output limit
+-      # try to make a deterministic tarball
+-      tar -I 'gzip -n' \
+-        --sort=name \
+-        --mtime=1970-01-01 \
+-        --owner=0 --group=0 \
+-        --numeric-owner --mode=go=rX,u+rw,a-s \
+-        --transform='s@^@source/@S' \
+-        -cf temp  -C "$out" .
+-      rm -r "$out"
+-      mv temp "$out"
+-    '';
+-  };
+-
+-  patches = [
+-    # They updated the Cargo.toml without updating the Cargo.lock :/
+-    (fetchpatch {
+-      url = "https://github.com/ClickHouse/ClickHouse/commit/bccd33932b5fe17ced2dc2f27813da0b1c034afa.patch";
+-      revert = true;
+-      hash = "sha256-4idwr+G8WGuT/VILKtDIJIvbCvi6pZokJFze4dP6ExE=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/ClickHouse/ClickHouse/commit/b6bd5ecb199ef8a10e3008a4ea3d96087db8a8c1.patch";
+-      revert = true;
+-      hash = "sha256-nbb/GV2qWEZ+BEfT6/9//yZf4VWdhOdJCI3PLeh6o0M=";
+-    })
+-  ];
+-
+-  strictDeps = true;
+-  nativeBuildInputs =
+-    [
+-      cmake
+-      ninja
+-      python3
+-      perl
+-      llvmPackages.lld
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+-      nasm
+-      yasm
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      llvmPackages.bintools
+-      findutils
+-      darwin.bootstrap_cmds
+-    ]
+-    ++ lib.optionals rustSupport [
+-      rustc
+-      cargo
+-      rustPlatform.cargoSetupHook
+-    ];
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-
+-  # their vendored version is too old and missing this patch: https://github.com/corrosion-rs/corrosion/pull/205
+-  corrosionSrc =
+-    if rustSupport then
+-      fetchFromGitHub {
+-        owner = "corrosion-rs";
+-        repo = "corrosion";
+-        rev = "v0.3.5";
+-        hash = "sha256-r/jrck4RiQynH1+Hx4GyIHpw/Kkr8dHe1+vTHg+fdRs=";
+-      }
+-    else
+-      null;
+-  corrosionDeps =
+-    if rustSupport then
+-      rustPlatform.fetchCargoVendor {
+-        src = corrosionSrc;
+-        name = "corrosion-deps";
+-        preBuild = "cd generator";
+-        hash = "sha256-ok1QLobiGBccmbEEWQxHz3ivvuT6FrOgG6wLK4gIbgU=";
+-      }
+-    else
+-      null;
+-  rustDeps =
+-    if rustSupport then
+-      rustPlatform.fetchCargoVendor {
+-        inherit src;
+-        name = "rust-deps";
+-        preBuild = "cd rust";
+-        hash = "sha256-nX5wBM8rVMbaf/IrPsqkdT2KQklQbBIGomeWSTjclR4=";
+-      }
+-    else
+-      null;
+-
+-  dontCargoSetupPostUnpack = true;
+-  postUnpack = lib.optionalString rustSupport ''
+-    pushd source
+-
+-    rm -rf contrib/corrosion
+-    cp -r --no-preserve=mode $corrosionSrc contrib/corrosion
+-
+-    pushd contrib/corrosion/generator
+-    cargoDeps="$corrosionDeps" cargoSetupPostUnpackHook
+-    corrosionDepsCopy="$cargoDepsCopy"
+-    popd
+-
+-    pushd rust
+-    cargoDeps="$rustDeps" cargoSetupPostUnpackHook
+-    rustDepsCopy="$cargoDepsCopy"
+-    cat .cargo/config.toml >> .cargo/config.toml.in
+-    cat .cargo/config.toml >> skim/.cargo/config.toml.in
+-    rm .cargo/config.toml
+-    popd
+-
+-    popd
+-  '';
+-
+-  postPatch =
+-    ''
+-      patchShebangs src/
+-
+-      substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
+-        --replace 'git rev-parse --show-toplevel' '$src'
+-      substituteInPlace utils/check-style/check-duplicate-includes.sh \
+-        --replace 'git rev-parse --show-toplevel' '$src'
+-      substituteInPlace utils/check-style/check-ungrouped-includes.sh \
+-        --replace 'git rev-parse --show-toplevel' '$src'
+-      substituteInPlace utils/list-licenses/list-licenses.sh \
+-        --replace 'git rev-parse --show-toplevel' '$src'
+-      substituteInPlace utils/check-style/check-style \
+-        --replace 'git rev-parse --show-toplevel' '$src'
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      sed -i 's|gfind|find|' cmake/tools.cmake
+-      sed -i 's|ggrep|grep|' cmake/tools.cmake
+-    ''
+-    + lib.optionalString rustSupport ''
+-
+-      pushd contrib/corrosion/generator
+-      cargoDepsCopy="$corrosionDepsCopy" cargoSetupPostPatchHook
+-      popd
+-
+-      pushd rust
+-      cargoDepsCopy="$rustDepsCopy" cargoSetupPostPatchHook
+-      popd
+-
+-      cargoSetupPostPatchHook() { true; }
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      # Make sure Darwin invokes lld.ld64 not lld.
+-      substituteInPlace cmake/tools.cmake \
+-        --replace '--ld-path=''${LLD_PATH}' '-fuse-ld=lld'
+-    '';
+-
+-  cmakeFlags =
+-    [
+-      "-DENABLE_TESTS=OFF"
+-      "-DCOMPILER_CACHE=disabled"
+-      "-DENABLE_EMBEDDED_COMPILER=ON"
+-    ]
+-    ++ lib.optional (
+-      stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64
+-    ) "-DNO_ARMV81_OR_HIGHER=1";
+-
+-  env = {
+-    NIX_CFLAGS_COMPILE =
+-      # undefined reference to '__sync_val_compare_and_swap_16'
+-      lib.optionalString stdenv.hostPlatform.isx86_64 " -mcx16"
+-      +
+-        # Silence ``-Wimplicit-const-int-float-conversion` error in MemoryTracker.cpp and
+-        # ``-Wno-unneeded-internal-declaration` TreeOptimizer.cpp.
+-        lib.optionalString stdenv.hostPlatform.isDarwin
+-          " -Wno-implicit-const-int-float-conversion -Wno-unneeded-internal-declaration";
+-  };
+-
+-  # https://github.com/ClickHouse/ClickHouse/issues/49988
+-  hardeningDisable = [ "fortify" ];
+-
+-  postInstall = ''
+-    rm -rf $out/share/clickhouse-test
+-
+-    sed -i -e '\!<log>/var/log/clickhouse-server/clickhouse-server\.log</log>!d' \
+-      $out/etc/clickhouse-server/config.xml
+-    substituteInPlace $out/etc/clickhouse-server/config.xml \
+-      --replace "<errorlog>/var/log/clickhouse-server/clickhouse-server.err.log</errorlog>" "<console>1</console>"
+-    substituteInPlace $out/etc/clickhouse-server/config.xml \
+-      --replace "<level>trace</level>" "<level>warning</level>"
+-  '';
+-
+-  # Builds in 7+h with 2 cores, and ~20m with a big-parallel builder.
+-  requiredSystemFeatures = [ "big-parallel" ];
+-
+-  passthru.tests.clickhouse = nixosTests.clickhouse;
+-
+-  meta = with lib; {
+-    homepage = "https://clickhouse.com";
+-    description = "Column-oriented database management system";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      orivej
+-      mbalatsko
+-    ];
+-
+-    # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
+-    platforms = lib.filter (x: (lib.systems.elaborate x).is64bit) (platforms.linux ++ platforms.darwin);
+-    broken = stdenv.buildPlatform != stdenv.hostPlatform;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43c0e54c3637..d33792a3b425 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10278,10 +10278,6 @@ with pkgs;
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
+ 
+-  clickhouse = callPackage ../servers/clickhouse {
+-    llvmPackages = llvmPackages_16;
+-  };
+-
+   clickhouse-cli = with python3Packages; toPythonApplication clickhouse-cli;
+ 
+   couchdb3 = callPackage ../servers/http/couchdb/3.nix { };

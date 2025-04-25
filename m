@@ -1,15 +1,26 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.66.2 -> 2.68.21
-Date: Fri, 25 Apr 2025 01:05:50 +0000
-Message-ID: <395659.merged.1745543150@nixpkgs.nixlore.dev>
-In-Reply-To: <395659@nixpkgs.nixlore.dev>
-References: <395659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.xcode: add 16.3
+Date: Fri, 25 Apr 2025 08:17:27 +0000
+Message-ID: <395740.c2829701284@nixpkgs.nixlore.dev>
+In-Reply-To: <395740@nixpkgs.nixlore.dev>
+References: <395740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395659
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395740#issuecomment-2829701284
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71847c0e346f2813a475f3297567cab3ed9dcf26.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395740`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- darwin.xcode_16_3

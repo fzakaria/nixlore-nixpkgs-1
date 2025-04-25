@@ -1,50 +1,27 @@
-From: "cy" <cy@cy7.sh>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki-bin: 25.02 -> 25.02.4
-Date: Fri, 25 Apr 2025 21:35:27 +0000
-Message-ID: <401895.patch.9ac1fb84a6be@nixpkgs.nixlore.dev>
-In-Reply-To: <401895@nixpkgs.nixlore.dev>
-References: <401895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
+Date: Fri, 25 Apr 2025 21:35:39 +0000
+Message-ID: <401584.rc2060907348@nixpkgs.nixlore.dev>
+In-Reply-To: <401584.rc2060902385@nixpkgs.nixlore.dev>
+References: <401584@nixpkgs.nixlore.dev> <401584.rc2060902385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401895/commits/9ac1fb84a6be0cdd4433a7588bbaebdfd1e2f3ef
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2060907348
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/ankitects/anki/releases/tag/25.02.4
----
- pkgs/games/anki/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "opencloud-desktop";
+> +  version = "1.0.0";
+> +  src = fetchFromGitHub {
+> +    owner = "opencloud-eu";
+> +    repo = "desktop";
+> +    tag = "v${version}";
 
-diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index 7ccafd81b6f9..8ed1a8e05f7e 100644
---- a/pkgs/games/anki/bin.nix
-+++ b/pkgs/games/anki/bin.nix
-@@ -15,22 +15,22 @@
- let
-   pname = "anki-bin";
-   # Update hashes for both Linux and Darwin!
--  version = "25.02";
-+  version = "25.02.4";
- 
-   sources = {
-     linux = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-qt6.tar.zst";
--      hash = "sha256-9g9ktEME4P8wQYv8i8TzIXThpsTi4QuJNTdGdA+YqNA=";
-+      hash = "sha256-vMEmrPrqaasHYQI362mm3/dxCZ6gxan+rPjZrhECYEE=";
-     };
- 
-     # For some reason anki distributes completely separate dmg-files for the aarch64 version and the x86_64 version
-     darwin-x86_64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-intel-qt6.dmg";
--      hash = "sha256-5soE9JZugwuEIUdzU+ki7PoXluvmG9bnlaV5EAmlIOs=";
-+      hash = "sha256-2C4AEy18kP4l2uORqFz7pQvi4wmLqYFyKBJJM26DIzI=";
-     };
-     darwin-aarch64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-apple-qt6.dmg";
--      hash = "sha256-4N6ukTOxJ2FprmtSxUCxmathKf5J6oXNCJyqLZ39ysk=";
-+      hash = "sha256-5cwcoKxpbeGoBWM/462loI9hwUKg6iQX6VjswI8nA7U=";
-     };
-   };
- 
+oh thank you! is there like a performance hit when its making the evaluations using rec vs finalAttrs?

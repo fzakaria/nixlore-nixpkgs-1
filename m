@@ -1,30 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Fri, 25 Apr 2025 19:11:43 +0000
-Message-ID: <401723.rc2060762751@nixpkgs.nixlore.dev>
-In-Reply-To: <401723.patch.6dbec0e85435@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev> <401723.patch.6dbec0e85435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] jdk17: 17.0.13+11 -> 17.0.14+7
+Date: Fri, 25 Apr 2025 19:12:58 +0000
+Message-ID: <401818.merged.1745608378@nixpkgs.nixlore.dev>
+In-Reply-To: <401818@nixpkgs.nixlore.dev>
+References: <401818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#discussion_r2060762751
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401818
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-> @@ -13,36 +12,27 @@
-> [...]
-> -      if stdenv.hostPlatform.isDarwin then
-> -        darwin.apple_sdk_11_0.llvmPackages_16.stdenv
-> -      else
-> -        llvmPackages.stdenv
-> -    ).mkDerivation;
-> +  mkDerivation = llvmPackages.stdenv.mkDerivation;
->  in
->  mkDerivation rec {
-
-```suggestion
-in
-stdenv.mkDerivation rec {
-```
+Merged into release-24.11 as 7c61fc7e963c0197a7f216d4a8293020b3a387c3.

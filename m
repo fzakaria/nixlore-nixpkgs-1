@@ -1,176 +1,566 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lasuite-docs-collaboration-server: init at 3.3.0
-Date: Fri, 25 Apr 2025 16:20:23 +0000
-Message-ID: <401798.patch.5d737e24b07f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/lasuite-docs: init
+Date: Fri, 25 Apr 2025 16:20:24 +0000
+Message-ID: <401798.patch.f3120f071074@nixpkgs.nixlore.dev>
 In-Reply-To: <401798@nixpkgs.nixlore.dev>
 References: <401798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798/commits/5d737e24b07f81ce92190649d2f68f8a70d47ed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798/commits/f3120f071074397fe4b45414c2733f756887d027
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../environment_variables.patch               |  43 ++++++++
- .../package.nix                               | 100 ++++++++++++++++++
- 2 files changed, 143 insertions(+)
- create mode 100644 pkgs/by-name/la/lasuite-docs-collaboration-server/environment_variables.patch
- create mode 100644 pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+ .../manual/release-notes/rl-2511.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/lasuite-docs.nix        | 514 ++++++++++++++++++
+ 3 files changed, 517 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/lasuite-docs.nix
 
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/environment_variables.patch b/pkgs/by-name/la/lasuite-docs-collaboration-server/environment_variables.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 65bac7327ed9..d86c9b80de3a 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -12,6 +12,8 @@
+ 
+ - [gtklock](https://github.com/jovanlanik/gtklock), a GTK-based lockscreen for Wayland. Available as [programs.gtklock](#opt-programs.gtklock.enable).
+ 
++- [SuiteNumérique Docs](https://github.com/suitenumerique/docs), a collaborative note taking, wiki and documentation web platform and alternative to Notion or Outline. Available as [services.lasuite-docs](#opt-services.lasuite-docs.enable).
++
+ ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ff65ce2125f1..eefc4480e586 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1579,6 +1579,7 @@
+   ./services/web-apps/kimai.nix
+   ./services/web-apps/komga.nix
+   ./services/web-apps/lanraragi.nix
++  ./services/web-apps/lasuite-docs.nix
+   ./services/web-apps/lemmy.nix
+   ./services/web-apps/limesurvey.nix
+   ./services/web-apps/mainsail.nix
+diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
 new file mode 100644
-index 000000000000..e84fcb2ccc34
+index 000000000000..eb1c44c2e87b
 --- /dev/null
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/environment_variables.patch
-@@ -0,0 +1,43 @@
-+From ab1de49ad9c23e73cddc4dd82a9fede4f56d28d0 Mon Sep 17 00:00:00 2001
-+From: soyouzpanda <soyouzpanda@soyouzpanda.fr>
-+Date: Tue, 29 Apr 2025 17:09:51 +0200
-+Subject: [PATCH 2/2] =?UTF-8?q?=E2=9C=A8(frontend)=20support=20`=5FFILE`?=
-+ =?UTF-8?q?=20envuronment=20variables=20for=20secrets?=
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Allow configuration variables that handles secrets to be read from a
-+file given in an environment variable.
-+---
-+ src/frontend/servers/y-provider/src/env.ts | 13 +++++++++----
-+ 1 files changed, 9 insertions(+), 4 deletions(-)
-+
-+diff --git a/servers/y-provider/src/env.ts b/servers/y-provider/src/env.ts
-+index fe281930..e0e02cf5 100644
-+--- a/servers/y-provider/src/env.ts
-++++ b/servers/y-provider/src/env.ts
-+@@ -1,11 +1,16 @@
-++import { readFileSync } from 'fs';
-++
-+ export const COLLABORATION_LOGGING =
-+   process.env.COLLABORATION_LOGGING || 'false';
-+ export const COLLABORATION_SERVER_ORIGIN =
-+   process.env.COLLABORATION_SERVER_ORIGIN || 'http://localhost:3000';
-+-export const COLLABORATION_SERVER_SECRET =
-+-  process.env.COLLABORATION_SERVER_SECRET || 'secret-api-key';
-+-export const Y_PROVIDER_API_KEY =
-+-  process.env.Y_PROVIDER_API_KEY || 'yprovider-api-key';
-++export const COLLABORATION_SERVER_SECRET = process.env
-++  .COLLABORATION_SERVER_SECRET_FILE
-++  ? readFileSync(process.env.COLLABORATION_SERVER_SECRET_FILE, 'utf-8')
-++  : process.env.COLLABORATION_SERVER_SECRET || 'secret-api-key';
-++export const Y_PROVIDER_API_KEY = process.env.Y_PROVIDER_API_KEY_FILE
-++  ? readFileSync(process.env.Y_PROVIDER_API_KEY_FILE, 'utf-8')
-++  : process.env.Y_PROVIDER_API_KEY || 'yprovider-api-key';
-+ export const PORT = Number(process.env.PORT || 4444);
-+ export const SENTRY_DSN = process.env.SENTRY_DSN || '';
-+ export const COLLABORATION_BACKEND_BASE_URL =
-+-- 
-+2.47.2
-+
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-new file mode 100644
-index 000000000000..1173bc7e8247
---- /dev/null
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -0,0 +1,100 @@
++++ b/nixos/modules/services/web-apps/lasuite-docs.nix
+@@ -0,0 +1,514 @@
 +{
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  fetchYarnDeps,
-+  nodejs,
-+  fixup-yarn-lock,
-+  yarn,
-+  makeWrapper,
++  pkgs,
++  utils,
++  ...
 +}:
++let
++  inherit (lib)
++    getExe
++    mapAttrs
++    mkEnableOption
++    mkIf
++    mkPackageOption
++    mkOption
++    types
++    optional
++    optionalString
++    ;
 +
-+stdenv.mkDerivation rec {
-+  pname = "lasuite-docs-collaboration-server";
-+  version = "3.3.0";
++  cfg = config.services.lasuite-docs;
 +
-+  src = fetchFromGitHub {
-+    owner = "suitenumerique";
-+    repo = "docs";
-+    tag = "v${version}";
-+    hash = "sha256-SLTNkK578YhsDtVBS4vH0E/rXx+rXZIyXMhqwr95QEA=";
++  pythonEnvironment = mapAttrs (
++    _: value:
++    if value == null then
++      "None"
++    else if value == true then
++      "True"
++    else if value == false then
++      "False"
++    else
++      toString value
++  ) cfg.settings;
++
++  commonServiceConfig = {
++    RuntimeDirectory = "lasuite-docs";
++    StateDirectory = "lasuite-docs";
++    WorkingDirectory = "/var/lib/lasuite-docs";
++
++    User = "lasuite-docs";
++    DynamicUser = true;
++    SupplementaryGroups = mkIf cfg.redis.createLocally [
++      config.services.redis.servers.lasuite-docs.group
++    ];
++    # hardening
++    AmbientCapabilities = "";
++    CapabilityBoundingSet = [ "" ];
++    DevicePolicy = "closed";
++    LockPersonality = true;
++    NoNewPrivileges = true;
++    PrivateDevices = true;
++    PrivateTmp = true;
++    PrivateUsers = true;
++    ProcSubset = "pid";
++    ProtectClock = true;
++    ProtectControlGroups = true;
++    ProtectHome = true;
++    ProtectHostname = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectProc = "invisible";
++    ProtectSystem = "strict";
++    RemoveIPC = true;
++    RestrictAddressFamilies = [
++      "AF_INET"
++      "AF_INET6"
++      "AF_UNIX"
++    ];
++    RestrictNamespaces = true;
++    RestrictRealtime = true;
++    RestrictSUIDSGID = true;
++    SystemCallArchitectures = "native";
++    UMask = "0077";
++  };
++in
++{
++  options.services.lasuite-docs = {
++    enable = mkEnableOption "SuiteNumérique Docs";
++
++    backendPackage = mkPackageOption pkgs "lasuite-docs" { };
++
++    frontendPackage = mkPackageOption pkgs "lasuite-docs-frontend" { };
++
++    bind = mkOption {
++      type = types.str;
++      default = "unix:/run/lasuite-docs/gunicorn.sock";
++      example = "127.0.0.1:8000";
++      description = ''
++        The path, host/port or file descriptior to bind the gunicorn socket to.
++
++        See  <https://docs.gunicorn.org/en/stable/settings.html#bind> for possible options.
++      '';
++    };
++
++    enableNginx = mkEnableOption "enable and configure Nginx for reverse proxying" // {
++      default = true;
++    };
++
++    secretKeyPath = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = ''
++        Path to the Django secret key.
++
++        The key can be generated using:
++        ```
++        python3 -c 'import secrets; print(secrets.token_hex())'
++        ```
++
++        If not set, the secret key will be automatically generated.
++      '';
++    };
++
++    s3Url = mkOption {
++      type = types.str;
++      description = ''
++        URL of the S3 bucket.
++      '';
++    };
++
++    postgresql = {
++      createLocally = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Configure local PostgreSQL database server for docs.
++        '';
++      };
++    };
++
++    redis = {
++      createLocally = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Configure local Redis cache server for docs.
++        '';
++      };
++    };
++
++    collaborationServer = {
++      package = mkPackageOption pkgs "lasuite-docs-collaboration-server" { };
++
++      port = mkOption {
++        type = types.port;
++        default = 4444;
++        description = ''
++          Port used by the collaboration server to listen.
++        '';
++      };
++
++      settings = mkOption {
++        type = types.submodule {
++          freeformType = types.attrsOf (
++            types.oneOf [
++              types.str
++              types.bool
++            ]
++          );
++
++          options = {
++            PORT = mkOption {
++              type = types.str;
++              default = toString cfg.collaborationServer.port;
++              readOnly = true;
++              description = "Port used by collaboration server to listen to";
++            };
++
++            COLLABORATION_BACKEND_BASE_URL = mkOption {
++              type = types.str;
++              default = "https://${cfg.domain}";
++              defaultText = lib.literalExpression "https://\${cfg.domain}";
++              description = "URL to the backend server base";
++            };
++          };
++        };
++        default = { };
++        example = ''
++          {
++            COLLABORATION_LOGGING = true;
++          }
++        '';
++        description = ''
++          Configuration options of collaboration server.
++
++          See https://github.com/suitenumerique/docs/blob/v${cfg.collaborationServer.package.version}/docs/env.md
++        '';
++      };
++    };
++
++    gunicorn = {
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [
++          "--name=impress"
++          "--workers=3"
++        ];
++        description = ''
++          Extra arguments to pass to the gunicorn process.
++        '';
++      };
++    };
++
++    celery = {
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = ''
++          Extra arguments to pass to the celery process.
++        '';
++      };
++    };
++
++    domain = mkOption {
++      type = types.str;
++      description = ''
++        Domain name of the docs instance.
++      '';
++    };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = types.attrsOf (
++          types.nullOr (
++            types.oneOf [
++              types.str
++              types.bool
++              types.path
++              types.int
++            ]
++          )
++        );
++
++        options = {
++          DJANGO_CONFIGURATION = mkOption {
++            type = types.str;
++            internal = true;
++            default = "Production";
++            description = "The configuration that Django will use";
++          };
++
++          DJANGO_SETTINGS_MODULE = mkOption {
++            type = types.str;
++            internal = true;
++            default = "impress.settings";
++            description = "The configuration module that Django will use";
++          };
++
++          DJANGO_SECRET_KEY_FILE = mkOption {
++            type = types.path;
++            default =
++              if cfg.secretKeyPath == null then "/var/lib/lasuite-docs/django_secret_key" else cfg.secretKeyPath;
++            description = "The path to the file containing Django's secret key";
++          };
++
++          DATA_DIR = mkOption {
++            type = types.path;
++            default = "/var/lib/lasuite-docs";
++            description = "Path to the data directory";
++          };
++
++          DJANGO_ALLOWED_HOSTS = mkOption {
++            type = types.str;
++            default = if cfg.enableNginx then "localhost,127.0.0.1,${cfg.domain}" else "";
++            defaultText = lib.literalExpression ''
++              if cfg.enableNginx then "localhost,127.0.0.1,$${cfg.domain}" else ""
++            '';
++            description = "Comma-separated list of hosts that are able to connect to the server";
++          };
++
++          DB_NAME = mkOption {
++            type = types.str;
++            default = "lasuite-docs";
++            description = "Name of the database";
++          };
++
++          DB_USER = mkOption {
++            type = types.str;
++            default = "lasuite-docs";
++            description = "User of the database";
++          };
++
++          DB_HOST = mkOption {
++            type = types.nullOr types.str;
++            default = if cfg.postgresql.createLocally then "/run/postgresql" else null;
++            description = "Host of the database";
++          };
++
++          REDIS_URL = mkOption {
++            type = types.nullOr types.str;
++            default =
++              if cfg.redis.createLocally then
++                "unix://${config.services.redis.servers.lasuite-docs.unixSocket}?db=0"
++              else
++                null;
++            description = "URL of the redis backend";
++          };
++
++          CELERY_BROKER_URL = mkOption {
++            type = types.nullOr types.str;
++            default =
++              if cfg.redis.createLocally then
++                "redis+socket://${config.services.redis.servers.lasuite-docs.unixSocket}?db=1"
++              else
++                null;
++            description = "URL of the redis backend for celery";
++          };
++        };
++      };
++      default = { };
++      example = ''
++        {
++          DJANGO_ALLOWED_HOSTS = "*";
++        }
++      '';
++      description = ''
++        Configuration options of docs.
++
++        See https://github.com/suitenumerique/docs/blob/v${cfg.backendPackage.version}/docs/env.md
++
++        `REDIS_URL` and `CELERY_BROKER_URL` are set if `services.lasuite-docs.redis.createLocally` is true.
++        `DB_HOST` is set if `services.lasuite-docs.postgresql.createLocally` is true.
++      '';
++    };
++
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = ''
++        Path to environment file.
++
++        This can be useful to pass secrets to docs via tools like `agenix` or `sops`.
++      '';
++    };
 +  };
 +
-+  sourceRoot = "source/src/frontend";
++  config = mkIf cfg.enable {
++    systemd.services.lasuite-docs = {
++      description = "Docs from SuiteNumérique";
++      after =
++        [ "network.target" ]
++        ++ (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-docs.service");
++      wants =
++        (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-docs.service");
++      wantedBy = [ "multi-user.target" ];
 +
-+  patches = [
-+    # Support for $ENVIRONMENT_VARIABLE_FILE to be able to pass secret file
-+    # See: https://github.com/suitenumerique/docs/pull/912
-+    ./environment_variables.patch
-+  ];
++      preStart = ''
++        ln -sfT ${cfg.backendPackage}/share/static /var/lib/lasuite-docs/static
 +
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = "${src}/src/frontend/yarn.lock";
-+    hash = "sha256-ei4xj+W2j5O675cpMAG4yCB3cPLeYwMhqKTacPWFjoo=";
++        if [ ! -f .version ]; then
++          touch .version
++        fi
++
++        if [ "${cfg.backendPackage.version}" != "$(cat .version)" ]; then
++          ${getExe cfg.backendPackage} migrate
++          echo -n "${cfg.backendPackage.version}" > .version
++        fi
++        ${optionalString (cfg.secretKeyPath == null) ''
++          if [[ ! -f /var/lib/lasuite-docs/django_secret_key ]]; then
++            (
++              umask 0377
++              tr -dc A-Za-z0-9 < /dev/urandom | head -c64 | ${pkgs.moreutils}/bin/sponge /var/lib/lasuite-docs/django_secret_key
++            )
++          fi
++        ''}
++      '';
++
++      environment = pythonEnvironment;
++
++      serviceConfig = {
++        ExecStart = utils.escapeSystemdExecArgs (
++          [
++            (lib.getExe' cfg.backendPackage "gunicorn")
++            "--bind=${cfg.bind}"
++          ]
++          ++ cfg.gunicorn.extraArgs
++          ++ [ "impress.wsgi:application" ]
++        );
++        EnvironmentFile = optional (cfg.environmentFile != null) cfg.environmentFile;
++        MemoryDenyWriteExecute = true;
++      } // commonServiceConfig;
++    };
++
++    systemd.services.lasuite-docs-celery = {
++      description = "Docs Celery broker from SuiteNumérique";
++      after =
++        [ "network.target" ]
++        ++ (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-docs.service");
++      wants =
++        (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-docs.service");
++      wantedBy = [ "multi-user.target" ];
++
++      environment = pythonEnvironment;
++
++      serviceConfig = {
++        ExecStart = utils.escapeSystemdExecArgs (
++          [
++            (lib.getExe' cfg.backendPackage "celery")
++          ]
++          ++ cfg.celery.extraArgs
++          ++ [
++            "--app=impress.celery_app"
++            "worker"
++          ]
++        );
++        EnvironmentFile = optional (cfg.environmentFile != null) cfg.environmentFile;
++        MemoryDenyWriteExecute = true;
++      } // commonServiceConfig;
++    };
++
++    systemd.services.lasuite-docs-collaboration-server = {
++      description = "Docs Collaboration Server from SuiteNumérique";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      environment = cfg.collaborationServer.settings;
++
++      serviceConfig = {
++        ExecStart = getExe cfg.collaborationServer.package;
++      } // commonServiceConfig;
++    };
++
++    services.postgresql = mkIf cfg.postgresql.createLocally {
++      enable = true;
++      ensureDatabases = [ "lasuite-docs" ];
++      ensureUsers = [
++        {
++          name = "lasuite-docs";
++          ensureDBOwnership = true;
++        }
++      ];
++    };
++
++    services.redis.servers.lasuite-docs = mkIf cfg.redis.createLocally { enable = true; };
++
++    services.nginx = mkIf cfg.enableNginx {
++      enable = true;
++
++      virtualHosts.${cfg.domain} = {
++        extraConfig = ''
++          error_page 401 /401;
++          error_page 403 /403;
++          error_page 404 /404;
++        '';
++
++        root = cfg.frontendPackage;
++
++        locations."~ '^/docs/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/?$'" = {
++          tryFiles = "$uri /docs/[id]/index.html";
++        };
++
++        locations."/api" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++        };
++
++        locations."/admin" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++        };
++
++        locations."/collaboration/ws/" = {
++          proxyPass = "http://localhost:${toString cfg.collaborationServer.port}";
++          recommendedProxySettings = true;
++          proxyWebsockets = true;
++        };
++
++        locations."/collaboration/api/" = {
++          proxyPass = "http://localhost:${toString cfg.collaborationServer.port}";
++          recommendedProxySettings = true;
++        };
++
++        locations."/media-auth" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++          extraConfig = ''
++            rewrite $/(.*)^ /api/v1.0/documents/$1 break;
++            proxy_set_header X-Original-URL $request_uri;
++            proxy_pass_request_body off;
++            proxy_set_header Content-Length "";
++            proxy_set_header X-Original-Method $request_method;
++          '';
++        };
++
++        locations."/media/" = {
++          proxyPass = cfg.s3Url;
++          recommendedProxySettings = true;
++          extraConfig = ''
++            auth_request /media-auth;
++            auth_request_set $authHeader $upstream_http_authorization;
++            auth_request_set $authDate $upstream_http_x_amz_date;
++            auth_request_set $authContentSha256 $upstream_http_x_amz_content_sha256;
++
++            proxy_set_header Authorization $authHeader;
++            proxy_set_header X-Amz-Date $authDate;
++            proxy_set_header X-Amz-Content-SHA256 $authContentSha256;
++
++            add_header Content-Security-Policy "default-src 'none'" always;
++          '';
++        };
++      };
++    };
 +  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    fixup-yarn-lock
-+    yarn
-+    makeWrapper
-+  ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    export HOME=$(mktemp -d)
-+    yarn config --offline set yarn-offline-mirror "$offlineCache"
-+    fixup-yarn-lock yarn.lock
-+
-+    # Fixup what fixup-yarn-lock does not fix. Result in error if not fixed.
-+    substituteInPlace yarn.lock \
-+      --replace-fail '"@fastify/otel@https://codeload.github.com/getsentry/fastify-otel/tar.gz/ae3088d65e286bdc94ac5d722573537d6a6671bb"' '"@fastify/otel@^0.8.0"'
-+
-+    yarn install \
-+        --frozen-lockfile \
-+        --force \
-+        --production=false \
-+        --ignore-engines \
-+        --ignore-platform \
-+        --ignore-scripts \
-+        --no-progress \
-+        --non-interactive \
-+        --offline
-+
-+    patchShebangs node_modules
-+
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn --offline COLLABORATION_SERVER run build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{lib,bin}
-+    cp -r {apps,node_modules,packages,servers} $out/lib
-+
-+    makeWrapper ${lib.getExe nodejs} "$out/bin/docs-collaboration-server" \
-+      --add-flags "$out/lib/servers/y-provider/dist/start-server.js" \
-+      --set NODE_PATH "$out/lib/node_modules"
-+
-+    runHook postInstall
-+  '';
 +
 +  meta = {
-+    description = "A collaborative note taking, wiki and documentation platform that scales. Built with Django and React. Opensource alternative to Notion or Outline";
-+    homepage = "https://github.com/suitenumerique/docs";
-+    changelog = "https://github.com/suitenumerique/docs/blob/${src.tag}/CHANGELOG.md";
-+    mainProgram = "docs-collaboration-server";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ soyouzpanda ];
-+    platforms = lib.platforms.all;
++    buildDocsInSandbox = false;
++    maintainers = [ lib.maintainers.soyouzpanda ];
 +  };
 +}

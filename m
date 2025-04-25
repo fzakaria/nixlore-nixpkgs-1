@@ -1,47 +1,38 @@
-From: "Emily" <vcs@emily.moe>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm: print output when running tests
-Date: Fri, 25 Apr 2025 17:06:20 +0000
-Message-ID: <401814.patch.4e8b25a6ff9b@nixpkgs.nixlore.dev>
-In-Reply-To: <401814@nixpkgs.nixlore.dev>
-References: <401814@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yarn-berry.yarnBerryConfigHook: Add patchShebangs and separate rebuild step
+Date: Fri, 25 Apr 2025 17:06:21 +0000
+Message-ID: <401813.patch.1184732a2744@nixpkgs.nixlore.dev>
+In-Reply-To: <401813@nixpkgs.nixlore.dev>
+References: <401813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401814/commits/4e8b25a6ff9b8ef89879303444c104660e8ceca5
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401813/commits/1184732a2744912849265e2f4084dfa642832e1c
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/common/llvm/default.nix     | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ .../ya/yarn-berry/fetcher/yarn-berry-config-hook.sh      | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index d2f9e711f653..d0c4f9b5da72 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -548,19 +548,11 @@ stdenv.mkDerivation (
-         ));
+diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
+index 65c4e3e689ad..0fda1c6e1c1a 100644
+--- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
++++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
+@@ -75,7 +75,14 @@ yarnBerryConfigHook() {
+     export npm_config_nodedir="@nodeSrc@"
+     export npm_config_node_gyp="@nodeGyp@"
  
-     # Workaround for configure flags that need to have spaces
--    preConfigure =
--      if lib.versionAtLeast release_version "15" then
--        ''
--          cmakeFlagsArray+=(
--            -DLLVM_LIT_ARGS="-svj''${NIX_BUILD_CORES} --no-progress-bar"
--          )
--        ''
--      else
--        ''
--          cmakeFlagsArray+=(
--            -DLLVM_LIT_ARGS='-svj''${NIX_BUILD_CORES} --no-progress-bar'
--          )
--        '';
-+    preConfigure = ''
-+      cmakeFlagsArray+=(
-+        -DLLVM_LIT_ARGS="--verbose -j''${NIX_BUILD_CORES}"
-+      )
-+    '';
+-    YARN_IGNORE_PATH=1 @yarn_offline@ install --inline-builds
++    YARN_IGNORE_PATH=1 @yarn_offline@ install --mode=skip-build
++    if [[ -z "${dontYarnBerryPatchShebangs-}" ]]; then
++      echo "Running patchShebangs in between the Link and the Build step..."
++      patchShebangs node_modules
++    fi
++    if ! [[ "$YARN_ENABLE_SCRIPTS" == "0" || "$YARN_ENABLE_SCRIPTS" == "false" ]]; then
++      YARN_IGNORE_PATH=1 @yarn_offline@ install --inline-builds
++    fi
  
-     # E.g. Mesa uses the build-id as a cache key (see #93946):
-     LDFLAGS = optionalString (
+     echo "finished yarnBerryConfigHook"
+ }

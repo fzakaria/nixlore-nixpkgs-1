@@ -1,12 +1,12 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zapret: set cflags
-Date: Fri, 25 Apr 2025 19:24:11 +0000
-Message-ID: <389287.rc2060776217@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 19:31:42 +0000
+Message-ID: <389287.rc2060784206@nixpkgs.nixlore.dev>
 In-Reply-To: <389287.patch.b58ef718f995@nixpkgs.nixlore.dev>
 References: <389287@nixpkgs.nixlore.dev> <389287.patch.b58ef718f995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389287#discussion_r2060776217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389287#discussion_r2060784206
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,13 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  env.NIX_CFLAGS_COMPILE = "-DZAPRET_GH_VER=${finalAttrs.src.tag} -DZAPRET_GH_HASH=0000000";
 
-This project supports settings cflags via Makefile variable, you can do it like this:
+You can utilize the `leaveDotGit = true;` argument to `fetchFromGitHub` to set the correct commit hash. For example, adding this
 ```nix
-  preBuild = ''
-    makeFlagsArray+=("CFLAGS=-DZAPRET_GH_VER=${finalAttrs.src.tag} -DZAPRET_GH_HASH=0000000")
-  '';
+    leaveDotGit = true;
+    postFetch = ''
+      cd "$out"
+      git rev-parse --short HEAD > $out/COMMIT
+      find "$out" -name .git -print0 | xargs -0 rm -rf
+    '';
 ```
+lets you then pass it via `` -DZAPRET_GH_HASH=`cat COMMIT` ``

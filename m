@@ -1,86 +1,45 @@
-From: "NullCube" <nullcub3@gmail.com>
+From: "Chan-Siu-Man" <Chan-Siu-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/anubis: add testing for anubis botPolicy option
-Date: Fri, 25 Apr 2025 03:19:49 +0000
-Message-ID: <401622.patch.8dd9c9197acd@nixpkgs.nixlore.dev>
-In-Reply-To: <401622@nixpkgs.nixlore.dev>
-References: <401622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nickel: 1.10.0 -> 1.11.0
+Date: Fri, 25 Apr 2025 03:19:57 +0000
+Message-ID: <401623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401622/commits/8dd9c9197acde02ee76ebd0b426e8d1ecaf5127e
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401623
+X-GitHub-Login: Chan-Siu-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/anubis.nix | 40 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 36 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/nixos/tests/anubis.nix b/nixos/tests/anubis.nix
-index 973c1b3f369f..761c31d6b8c6 100644
---- a/nixos/tests/anubis.nix
-+++ b/nixos/tests/anubis.nix
-@@ -11,9 +11,13 @@
-     { config, pkgs, ... }:
-     {
-       services.anubis = {
--        defaultOptions.settings = {
--          DIFFICULTY = 3;
--          USER_DEFINED_DEFAULT = true;
-+        defaultOptions = {
-+          # Get default botPolicy
-+          botPolicy = lib.importJSON "${config.services.anubis.package.src}/data/botPolicies.json";
-+          settings = {
-+            DIFFICULTY = 3;
-+            USER_DEFINED_DEFAULT = true;
-+          };
-         };
-         instances = {
-           "".settings = {
-@@ -38,11 +42,34 @@
-             group = "nginx";
-             settings.TARGET = "unix:///run/nginx/nginx.sock";
-           };
-+
-+          "botPolicy-default" = {
-+            botPolicy = null;
-+            settings.TARGET = "http://localhost:8080";
-+          };
-+
-+          "botPolicy-file" = {
-+            settings = {
-+              TARGET = "http://localhost:8080";
-+              POLICY_FNAME = "/etc/anubis-botPolicy.json";
-+            };
-+          };
-         };
-       };
- 
-+      # Empty json for testing
-+      environment.etc."anubis-botPolicy.json".text = lib.generators.toJSON { } {
-+        bots = [
-+          {
-+            name = "allow-all";
-+            user_agent_regex = ".*";
-+            action = "ALLOW";
-+          }
-+        ];
-+      };
-+
-       # support
--      users.users.nginx.extraGroups = [ config.users.groups.anubis.name ];
-+      users.users.nginx.extraGroups = [ config.services.anubis.defaultOptions.group ];
-       services.nginx = {
-         enable = true;
-         recommendedProxySettings = true;
-@@ -115,5 +142,10 @@
-     # Make sure defaults don't overwrite themselves
-     machine.succeed('cat /run/current-system/etc/systemd/system/anubis.service | grep "DIFFICULTY=5"')
-     machine.succeed('cat /run/current-system/etc/systemd/system/anubis-tcp.service | grep "DIFFICULTY=3"')
-+
-+    # Check correct BotPolicy settings are applied
-+    machine.succeed('cat /run/current-system/etc/systemd/system/anubis.service | grep "POLICY_FNAME=/nix/store"')
-+    machine.fail('cat /run/current-system/etc/systemd/system/anubis-botPolicy-default.service | grep "POLICY_FNAME="')
-+    machine.succeed('cat /run/current-system/etc/systemd/system/anubis-botPolicy-file.service | grep "POLICY_FNAME=/etc/anubis-botPolicy.json"')
-   '';
- }
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401623
+base-commit: b6e8a54407e9402a04553ffc12a83b0f6be9a346

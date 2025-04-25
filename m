@@ -1,33 +1,20 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.rq: remove unneeded PATH export
-Date: Fri, 25 Apr 2025 07:13:23 +0000
-Message-ID: <401660.patch.8ade728ee9a1@nixpkgs.nixlore.dev>
-In-Reply-To: <401660@nixpkgs.nixlore.dev>
-References: <401660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] mattermostLatest: 10.7.0 -> 10.7.1
+Date: Fri, 25 Apr 2025 07:23:59 +0000
+Message-ID: <401661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401660/commits/8ade728ee9a10ebe32670ed337ac4167e4305601
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rq/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #401262.
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index a0f150e473f0..18aa20f64cf6 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -49,10 +49,6 @@ buildPythonPackage rec {
-   ];
-   versionCheckProgramArg = "--version";
- 
--  preCheck = ''
--    export PATH=$out/bin:$PATH
--  '';
--
-   __darwinAllowLocalNetworking = true;
- 
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401661
+base-commit: 86fdcd6ab8e6abe99bb6c6ae980a71474470f13f

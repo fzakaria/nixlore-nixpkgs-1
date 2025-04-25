@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.71.0 -> 2.71.2
-Date: Fri, 25 Apr 2025 07:45:47 +0000
-Message-ID: <401663.merged.1745567147@nixpkgs.nixlore.dev>
-In-Reply-To: <401663@nixpkgs.nixlore.dev>
-References: <401663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 0.48.0 -> 0.49.0
+Date: Fri, 25 Apr 2025 07:49:09 +0000
+Message-ID: <401614.r2793278692@nixpkgs.nixlore.dev>
+In-Reply-To: <401614@nixpkgs.nixlore.dev>
+References: <401614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401663
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401614#pullrequestreview-2793278692
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fd34012cb6fb62a07c480e519d15166628559ab.
+Approved.
+
+Changes LGTM
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

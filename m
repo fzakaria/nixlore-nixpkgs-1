@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fp16: init at 0-unstable-2024-20-06
-Date: Fri, 25 Apr 2025 09:55:29 +0000
-Message-ID: <393036.c2829948936@nixpkgs.nixlore.dev>
-In-Reply-To: <393036@nixpkgs.nixlore.dev>
-References: <393036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neargye-semver: init at 0.3.1
+Date: Fri, 25 Apr 2025 09:58:52 +0000
+Message-ID: <393018.rc2059940993@nixpkgs.nixlore.dev>
+In-Reply-To: <393018.r2793619454@nixpkgs.nixlore.dev>
+References: <393018@nixpkgs.nixlore.dev> <393018.r2793619454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393036#issuecomment-2829948936
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393018#discussion_r2059940993
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/neargye-semver/002-remove-hunter.patch b/pkgs/by-name/ne/neargye-semver/002-remove-hunter.patch
+> @@ -0,0 +1,66 @@
+> [...]
+> + endif()
+> +@@ -19,7 +20,8 @@ if(XLINK_ENABLE_LIBUSB)
+> +     if(XLINK_LIBUSB_LOCAL)
+> +         add_subdirectory("${XLINK_LIBUSB_LOCAL}" "${CMAKE_CURRENT_BINARY_DIR}/libusb" EXCLUDE_FROM_ALL)
+> +     elseif(NOT XLINK_LIBUSB_SYSTEM)
+> +-        find_package(usb-1.0 ${_QUIET} CONFIG REQUIRED HINTS "${CMAKE_CURRENT_LIST_DIR}/libusb")
+> ++            find_package(PkgConfig REQUIRED)
+> ++            pkg_check_modules(libusb REQUIRED libusb-1.0)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393036`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fp16
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fp16
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- fp16
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- fp16
+Where is libusb required?

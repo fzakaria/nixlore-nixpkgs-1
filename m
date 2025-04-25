@@ -1,15 +1,33 @@
-From: "ozkutuk" <ozkutuk@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rockbox-utility: 1.4.1 -> 1.5.1
-Date: Fri, 25 Apr 2025 18:39:30 +0000
-Message-ID: <401835.c2831157672@nixpkgs.nixlore.dev>
-In-Reply-To: <401835@nixpkgs.nixlore.dev>
-References: <401835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] haskellPackages: remove non-applying patches
+Date: Fri, 25 Apr 2025 18:40:50 +0000
+Message-ID: <401839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401835#issuecomment-2831157672
-X-GitHub-Login: ozkutuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401839
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I have just realized https://github.com/NixOS/nixpkgs/pull/352122 exists. Feel free to close this if that one is to be merged (though that PR seems to have stalled).
+Removes some patches which don't apply anymore.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401839
+base-commit: c9d5b1e595f22305f7ae29db11715417dc53fcf1

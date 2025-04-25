@@ -1,97 +1,47 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "ch4og" <ch4og@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.rospkg: init at 1.6.0
-Date: Fri, 25 Apr 2025 12:16:00 +0000
-Message-ID: <401730.patch.2b0fb592f10e@nixpkgs.nixlore.dev>
-In-Reply-To: <401730@nixpkgs.nixlore.dev>
-References: <401730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alloy: use bash variable to fix overriding
+Date: Fri, 25 Apr 2025 12:18:13 +0000
+Message-ID: <401731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401730/commits/2b0fb592f10efe58179119efcbe538bd94a64fc4
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401731
+X-GitHub-Login: ch4og
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rospkg/default.nix         | 49 +++++++++++++++++++
- .../python-modules/rospkg/setup-hook.sh       |  1 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/rospkg/default.nix
- create mode 100644 pkgs/development/python-modules/rospkg/setup-hook.sh
+Since package was using ${src} syntax, buildCommand was set before package is overridden. If using $src syntax, bash loads it dynamically
 
-diff --git a/pkgs/development/python-modules/rospkg/default.nix b/pkgs/development/python-modules/rospkg/default.nix
-new file mode 100644
-index 000000000000..5445aa1023dc
---- /dev/null
-+++ b/pkgs/development/python-modules/rospkg/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  catkin-pkg,
-+  distro,
-+  distutils,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pyyaml,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rospkg";
-+  version = "1.6.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ros-infrastructure";
-+    repo = "rospkg";
-+    tag = version;
-+    hash = "sha256-6nfdY+p3P3iGuj+7Lo7ybsZ+1x104m7WzGgxr8dDDuw=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  setupHook = ./setup-hook.sh;
-+
-+  dependencies = [
-+    catkin-pkg
-+    distro
-+    distutils
-+    pyyaml
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportCheck = [ "rospkg" ];
-+
-+  meta = {
-+    description = "ROS package library for Python";
-+    homepage = "http://wiki.ros.org/rospkg";
-+    changelog = "https://github.com/ros-infrastructure/rospkg/blob/${version}/CHANGELOG.rst";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ guelakais ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/rospkg/setup-hook.sh b/pkgs/development/python-modules/rospkg/setup-hook.sh
-new file mode 100644
-index 000000000000..cb4a79899a71
---- /dev/null
-+++ b/pkgs/development/python-modules/rospkg/setup-hook.sh
-@@ -0,0 +1 @@
-+export ROS_OS_OVERRIDE=nixos
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71da13207798..2378512f6376 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16212,6 +16212,8 @@ self: super: with self; {
- 
-   rosbags = callPackage ../development/python-modules/rosbags { };
- 
-+  rospkg = callPackage ../development/python-modules/rospkg { };
-+
-   rotary-embedding-torch = callPackage ../development/python-modules/rotary-embedding-torch { };
- 
-   rouge-score = callPackage ../development/python-modules/rouge-score { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401731
+base-commit: acd6de32b94ba222f49c34d9db57a32b7da8e9c7

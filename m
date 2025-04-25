@@ -1,15 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unshieldv3: init at 0.2.2
-Date: Fri, 25 Apr 2025 20:23:58 +0000
-Message-ID: <401312.merged.1745612638@nixpkgs.nixlore.dev>
-In-Reply-To: <401312@nixpkgs.nixlore.dev>
-References: <401312@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: yandex-music
+Date: Fri, 25 Apr 2025 20:37:11 +0000
+Message-ID: <401199.c2831385943@nixpkgs.nixlore.dev>
+In-Reply-To: <401199@nixpkgs.nixlore.dev>
+References: <401199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401199#issuecomment-2831385943
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db6806c897083ed016b46d3cc33dcc36ab1348c4.
+Was ostensibly caused by stale/broken flake.lock
+
+`nix flake update` didn't resolve the issue
+
+Deleting `rm -f /etc/nixos/flake.lock` and regenerating the lock via `nixos-rebuild` made the package build without error.

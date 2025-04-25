@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apksigner: 34.0.5-unstable-2024-03-06 -> 35.0.6-unstable-2024-11-15
-Date: Fri, 25 Apr 2025 10:29:13 +0000
-Message-ID: <401142.c2830035017@nixpkgs.nixlore.dev>
-In-Reply-To: <401142@nixpkgs.nixlore.dev>
-References: <401142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduvpn-client: symlink share folder into package root
+Date: Fri, 25 Apr 2025 10:29:19 +0000
+Message-ID: <401237.merged.1745576959@nixpkgs.nixlore.dev>
+In-Reply-To: <401237@nixpkgs.nixlore.dev>
+References: <401237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401142#issuecomment-2830035017
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems apksigner always report 0.9
-
-This would be an issue, as hooks like `versionCheckHook` won't work with this.
+Merged into master as 648e074406f09863e1a7319e0e322cd6cb4aa3a8.

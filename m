@@ -1,19 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Windsurf 1.6.5 -> 1.7.0
-Date: Fri, 25 Apr 2025 03:24:55 +0000
-Message-ID: <400744.r2792913835@nixpkgs.nixlore.dev>
-In-Reply-To: <400744@nixpkgs.nixlore.dev>
-References: <400744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
+Date: Fri, 25 Apr 2025 03:42:39 +0000
+Message-ID: <400649.rc2059517218@nixpkgs.nixlore.dev>
+In-Reply-To: <400649.rc2058161890@nixpkgs.nixlore.dev>
+References: <400649@nixpkgs.nixlore.dev> <400649.rc2058161890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400744#pullrequestreview-2792913835
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649#discussion_r2059517218
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/test/make-wrapper/default.nix b/pkgs/test/make-wrapper/default.nix
+> @@ -46,6 +46,25 @@ let
+> [...]
+> +        for i in ${cmd}; do
+> +          if [[ $i =~ ^test- ]]; then
+> +            cat $(which $i)
+> +          fi
+> +        done
+> +        exit 1
+> +      fi
+> +    '';
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+apparently lib.concatLines adds a newline at the end as well so I used builtins.concatStringsSep but otherwise this worked!

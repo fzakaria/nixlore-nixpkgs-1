@@ -1,42 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/73] python312Packages.uproot: 5.6.0 -> 5.6.1
-Date: Fri, 25 Apr 2025 18:55:31 +0000
-Message-ID: <401842.patch.a3428ff60599@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/73] gopass-summon-provider: 1.15.15 -> 1.15.16
+Date: Fri, 25 Apr 2025 18:55:32 +0000
+Message-ID: <401842.patch.7c066860bf8b@nixpkgs.nixlore.dev>
 In-Reply-To: <401842@nixpkgs.nixlore.dev>
 References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/a3428ff60599656dc97446b3b37eed9210825a9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/7c066860bf8be3e3a2601d39afd6c8c7a7477bb6
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/uproot5/compare/refs/tags/v5.6.0...refs/tags/v5.6.1
-
-Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.6.1
 ---
- pkgs/development/python-modules/uproot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/gopass/summon.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 239de084d40a..008c4a08ba78 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/tools/security/gopass/summon.nix b/pkgs/tools/security/gopass/summon.nix
+index 4d0116b22b50..8af6a90fe964 100644
+--- a/pkgs/tools/security/gopass/summon.nix
++++ b/pkgs/tools/security/gopass/summon.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "5.6.0";
-+  version = "5.6.1";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "gopass-summon-provider";
+-  version = "1.15.15";
++  version = "1.15.16";
  
    src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     tag = "v${version}";
--    hash = "sha256-9DObKSMGx6fgU6DHafqynd7XC36zdjzp24iyaugobw8=";
-+    hash = "sha256-45u6Jky5NRrRVCEazte1gzAZfmFR9B/AYR2DHK85Rz0=";
+     owner = "gopasspw";
+     repo = "gopass-summon-provider";
+     rev = "v${version}";
+-    hash = "sha256-yMua3BSl4u/1axLMmLIzjqj8wYvMMPTqmRgcuH1tqN0=";
++    hash = "sha256-ULt4sQwK7SbXXDafVQ/coEf6+tzqO6Cy6YKJIMl0Vzc=";
    };
  
-   build-system = [
+-  vendorHash = "sha256-onpg0CRm5HSfMEejhn2ycnV1GuukX1SK4FZN/KjEiR4=";
++  vendorHash = "sha256-FE4ZZjXOWx4swj5FMNN7keZjK2BHkGF0deegbZaBak0=";
+ 
+   subPackages = [ "." ];
+ 

@@ -1,48 +1,29 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fretboard: 8.0 -> 9.1
-Date: Fri, 25 Apr 2025 02:35:56 +0000
-Message-ID: <401609.patch.02b5e7737243@nixpkgs.nixlore.dev>
-In-Reply-To: <401609@nixpkgs.nixlore.dev>
-References: <401609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emilua: 0.11.4 -> 0.11.6
+Date: Fri, 25 Apr 2025 02:37:43 +0000
+Message-ID: <401593.rc2059481518@nixpkgs.nixlore.dev>
+In-Reply-To: <401593.patch.86e9dfb865d4@nixpkgs.nixlore.dev>
+References: <401593@nixpkgs.nixlore.dev> <401593.patch.86e9dfb865d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401609/commits/02b5e7737243de81d870e37891475240b725fa8f
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401593#discussion_r2059481518
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bragefuglseth/fretboard/compare/v8.0...v9.1
+> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+> @@ -28,39 +27,15 @@
+> [...]
+> +  version = "0.11.6";
+> 
+>    src = fetchFromGitLab {
+>      owner = "emilua";
+>      repo = "emilua";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-CVEBFySsGT0f16Dim1Pw1GdDM0fWUKieRZyxHaDH3O4=";
+> +    hash = "sha256-0mv3z7zbpl7z7amcak0f0w7hg4w39fap2wvw33chj0pw1929zxdg=";
 
-Changelog: https://github.com/bragefuglseth/fretboard/releases/tag/v9.1
----
- pkgs/by-name/fr/fretboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fr/fretboard/package.nix b/pkgs/by-name/fr/fretboard/package.nix
-index ba4ed09bac00..d5d107ab6f38 100644
---- a/pkgs/by-name/fr/fretboard/package.nix
-+++ b/pkgs/by-name/fr/fretboard/package.nix
-@@ -20,19 +20,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fretboard";
--  version = "8.0";
-+  version = "9.1";
- 
-   src = fetchFromGitHub {
-     owner = "bragefuglseth";
-     repo = "fretboard";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-8xINlVhWgg73DrRi8S5rhNc1sbG4DbWOsiEBjU8NSXo=";
-+    hash = "sha256-LTUZPOecX1OiLcfdiY/P2ffq91QcnFjW6knM9H/Z+Lc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     src = finalAttrs.src;
-     name = "${finalAttrs.pname}-${finalAttrs.version}";
--    hash = "sha256-wYDlJ5n878Apv+ywnHnDy1Rgn+WJtcuePsGYEWSNvs4=";
-+    hash = "sha256-Gl78z9FR/sB14uFDLKgnfN4B5yOi6A6MH64gDXcLiWA=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    hash = "sha256-r/WfRAr8AgnZGHxzcZVLg5MHDwcOTMWqOv/Qu/75Y1c=";
+```

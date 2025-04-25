@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2025-04-15 -> 0-unstable-2025-04-24
+Subject: [PATCH 48/73] python3Packages.textual-image: enable tests (#398460)
 Date: Fri, 25 Apr 2025 18:55:49 +0000
-Message-ID: <401702.merged.1745607349@nixpkgs.nixlore.dev>
-In-Reply-To: <401702@nixpkgs.nixlore.dev>
-References: <401702@nixpkgs.nixlore.dev>
+Message-ID: <401842.patch.b89b4f9aca28@nixpkgs.nixlore.dev>
+In-Reply-To: <401842@nixpkgs.nixlore.dev>
+References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401702
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/b89b4f9aca287df3a69bbb968a6f83e91da2a269
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b805fa1e5d5fc15d2bcc111cc9c03d7f258d2052.
+[nixlore: commit b89b4f9aca287df3a69bbb968a6f83e91da2a269 is a merge and has no patch of its own.]

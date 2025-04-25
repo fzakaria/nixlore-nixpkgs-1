@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ada: 3.2.2 -> 3.2.3
-Date: Fri, 25 Apr 2025 20:23:55 +0000
-Message-ID: <401599.r2795209930@nixpkgs.nixlore.dev>
-In-Reply-To: <401599@nixpkgs.nixlore.dev>
-References: <401599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/69] python3Packages.anyio: disable unreliable darwin tests
+Date: Fri, 25 Apr 2025 20:23:58 +0000
+Message-ID: <401848.closed.1745612638@nixpkgs.nixlore.dev>
+In-Reply-To: <401848@nixpkgs.nixlore.dev>
+References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401599#pullrequestreview-2795209930
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Closed without merging.

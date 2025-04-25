@@ -1,15 +1,27 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: CAGE
-Date: Fri, 25 Apr 2025 04:39:10 +0000
-Message-ID: <401332.c2829354834@nixpkgs.nixlore.dev>
-In-Reply-To: <401332@nixpkgs.nixlore.dev>
-References: <401332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfn-electron: 2.1.3 -> 2.2.0
+Date: Fri, 25 Apr 2025 05:29:24 +0000
+Message-ID: <401490.rc2059583580@nixpkgs.nixlore.dev>
+In-Reply-To: <401490.patch.3910beead2d2@nixpkgs.nixlore.dev>
+References: <401490@nixpkgs.nixlore.dev> <401490.patch.3910beead2d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401332#issuecomment-2829354834
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401490#discussion_r2059583580
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems this was due to nixpkgs-wayland actually as an overlay, I think it might be fixed now, I see the problems with overlays as well now
+> diff --git a/pkgs/by-name/gf/gfn-electron/package.nix b/pkgs/by-name/gf/gfn-electron/package.nix
+> @@ -17,12 +18,15 @@ buildNpmPackage {
+> [...]
+>  
+> -  npmDepsHash = "sha256-xp9uZAMrsPut91tQD3XfeENr7fXFg2bE89xShG1AcZk=";
+> +  npmDepsHash = "sha256-2v5qTTGhdG1EEK8v50LLYz5jE/36lBm1PKQl6HfqhCU=";
+>  
+> -  nativeBuildInputs = [ makeBinaryWrapper ];
+> +  nativeBuildInputs = [
+> +    makeBinaryWrapper
+> +    (python3.withPackages (ps: with ps; [ setuptools ]))
+
+From the changelog I don't see anything regarding Python. Why is this added?

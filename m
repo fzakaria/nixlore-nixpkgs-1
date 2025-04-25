@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.6.8 -> 3.6.9
-Date: Fri, 25 Apr 2025 18:37:44 +0000
-Message-ID: <401449.merged.1745606264@nixpkgs.nixlore.dev>
-In-Reply-To: <401449@nixpkgs.nixlore.dev>
-References: <401449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mainsail: 2.13.2 -> 2.14.0
+Date: Fri, 25 Apr 2025 18:46:07 +0000
+Message-ID: <401301.merged.1745606767@nixpkgs.nixlore.dev>
+In-Reply-To: <401301@nixpkgs.nixlore.dev>
+References: <401301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401449
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401301
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ed17635e9cde6298e2207b6394ac12484d63874.
+Merged into master as 6174daac64fd98b3bad9031fe142e7de46a113f3.

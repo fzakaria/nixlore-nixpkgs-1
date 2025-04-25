@@ -1,45 +1,525 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.django-lasuite: init at 0.0.9
-Date: Fri, 25 Apr 2025 13:59:34 +0000
-Message-ID: <401770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.django_5_2: init at 5.2.1
+Date: Fri, 25 Apr 2025 13:59:35 +0000
+Message-ID: <401770.patch.b3ad82595583@nixpkgs.nixlore.dev>
+In-Reply-To: <401770@nixpkgs.nixlore.dev>
+References: <401770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770/commits/b3ad82595583b1a4d1f7536551bf8338ba2ae513
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://docs.djangoproject.com/en/5.2/releases/5.2/
+https://docs.djangoproject.com/en/5.2/releases/5.2.1/
 ---
+ pkgs/development/python-modules/django/5.nix  | 157 ------------------
+ .../development/python-modules/django/5_1.nix | 157 ++++++++++++++++++
+ .../development/python-modules/django/5_2.nix | 150 +++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   6 +-
+ 4 files changed, 312 insertions(+), 158 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django/5.nix
+ create mode 100644 pkgs/development/python-modules/django/5_1.nix
+ create mode 100644 pkgs/development/python-modules/django/5_2.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401770
-base-commit: c14a422804372ad96dd130daa2860f68d2c75185
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+deleted file mode 100644
+index e65c39cf0549..000000000000
+--- a/pkgs/development/python-modules/django/5.nix
++++ /dev/null
+@@ -1,157 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  pythonOlder,
+-  replaceVars,
+-
+-  # build-system
+-  setuptools,
+-
+-  # patched in
+-  geos,
+-  gdal,
+-  withGdal ? false,
+-
+-  # dependencies
+-  asgiref,
+-  sqlparse,
+-
+-  # optional-dependencies
+-  argon2-cffi,
+-  bcrypt,
+-
+-  # tests
+-  aiosmtpd,
+-  docutils,
+-  geoip2,
+-  jinja2,
+-  numpy,
+-  pillow,
+-  pylibmc,
+-  pymemcache,
+-  python,
+-  pywatchman,
+-  pyyaml,
+-  pytz,
+-  redis,
+-  selenium,
+-  tblib,
+-  tzdata,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "django";
+-  version = "5.1.9";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "django";
+-    repo = "django";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-uBP6MoVjPUtNu6KxLjaYmKTN42JIUCTJSuSnQWSxyQU=";
+-  };
+-
+-  patches =
+-    [
+-      (replaceVars ./django_5_set_zoneinfo_dir.patch {
+-        zoneinfo = tzdata + "/share/zoneinfo";
+-      })
+-      # prevent tests from messing with our pythonpath
+-      ./django_5_tests_pythonpath.patch
+-      # disable test that expects timezone issues
+-      ./django_5_disable_failing_tests.patch
+-
+-      # fix filename length limit tests on bcachefs
+-      # FIXME: remove in 5.2
+-      (fetchpatch {
+-        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
+-        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
+-      })
+-    ]
+-    ++ lib.optionals withGdal [
+-      (replaceVars ./django_5_set_geos_gdal_lib.patch {
+-        geos = geos;
+-        gdal = gdal;
+-        extension = stdenv.hostPlatform.extensions.sharedLibrary;
+-      })
+-    ];
+-
+-  postPatch = ''
+-    substituteInPlace tests/utils_tests/test_autoreload.py \
+-      --replace-fail "/usr/bin/python" "${python.interpreter}"
+-  '';
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    asgiref
+-    sqlparse
+-  ];
+-
+-  optional-dependencies = {
+-    argon2 = [ argon2-cffi ];
+-    bcrypt = [ bcrypt ];
+-  };
+-
+-  nativeCheckInputs = [
+-    # tests/requirements/py3.txt
+-    aiosmtpd
+-    docutils
+-    geoip2
+-    jinja2
+-    numpy
+-    pillow
+-    pylibmc
+-    pymemcache
+-    pywatchman
+-    pyyaml
+-    pytz
+-    redis
+-    selenium
+-    tblib
+-    tzdata
+-  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+-
+-  doCheck =
+-    !stdenv.hostPlatform.isDarwin
+-    # pywatchman depends on folly which does not support 32bits
+-    && !stdenv.hostPlatform.is32bit;
+-
+-  preCheck = ''
+-    # make sure the installed library gets imported
+-    rm -rf django
+-
+-    # fails to import github_links from docs/_ext/github_links.py
+-    rm tests/sphinx/test_github_links.py
+-
+-    # provide timezone data, works only on linux
+-    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
+-
+-    export PYTHONPATH=$PWD/docs/_ext:$PYTHONPATH
+-  '';
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    pushd tests
+-    ${python.interpreter} runtests.py --settings=test_sqlite
+-    popd
+-
+-    runHook postCheck
+-  '';
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  meta = with lib; {
+-    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
+-    description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
+-    homepage = "https://www.djangoproject.com";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ hexa ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/django/5_1.nix b/pkgs/development/python-modules/django/5_1.nix
+new file mode 100644
+index 000000000000..e65c39cf0549
+--- /dev/null
++++ b/pkgs/development/python-modules/django/5_1.nix
+@@ -0,0 +1,157 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  pythonOlder,
++  replaceVars,
++
++  # build-system
++  setuptools,
++
++  # patched in
++  geos,
++  gdal,
++  withGdal ? false,
++
++  # dependencies
++  asgiref,
++  sqlparse,
++
++  # optional-dependencies
++  argon2-cffi,
++  bcrypt,
++
++  # tests
++  aiosmtpd,
++  docutils,
++  geoip2,
++  jinja2,
++  numpy,
++  pillow,
++  pylibmc,
++  pymemcache,
++  python,
++  pywatchman,
++  pyyaml,
++  pytz,
++  redis,
++  selenium,
++  tblib,
++  tzdata,
++}:
++
++buildPythonPackage rec {
++  pname = "django";
++  version = "5.1.9";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "django";
++    repo = "django";
++    rev = "refs/tags/${version}";
++    hash = "sha256-uBP6MoVjPUtNu6KxLjaYmKTN42JIUCTJSuSnQWSxyQU=";
++  };
++
++  patches =
++    [
++      (replaceVars ./django_5_set_zoneinfo_dir.patch {
++        zoneinfo = tzdata + "/share/zoneinfo";
++      })
++      # prevent tests from messing with our pythonpath
++      ./django_5_tests_pythonpath.patch
++      # disable test that expects timezone issues
++      ./django_5_disable_failing_tests.patch
++
++      # fix filename length limit tests on bcachefs
++      # FIXME: remove in 5.2
++      (fetchpatch {
++        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
++        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
++      })
++    ]
++    ++ lib.optionals withGdal [
++      (replaceVars ./django_5_set_geos_gdal_lib.patch {
++        geos = geos;
++        gdal = gdal;
++        extension = stdenv.hostPlatform.extensions.sharedLibrary;
++      })
++    ];
++
++  postPatch = ''
++    substituteInPlace tests/utils_tests/test_autoreload.py \
++      --replace-fail "/usr/bin/python" "${python.interpreter}"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    asgiref
++    sqlparse
++  ];
++
++  optional-dependencies = {
++    argon2 = [ argon2-cffi ];
++    bcrypt = [ bcrypt ];
++  };
++
++  nativeCheckInputs = [
++    # tests/requirements/py3.txt
++    aiosmtpd
++    docutils
++    geoip2
++    jinja2
++    numpy
++    pillow
++    pylibmc
++    pymemcache
++    pywatchman
++    pyyaml
++    pytz
++    redis
++    selenium
++    tblib
++    tzdata
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  doCheck =
++    !stdenv.hostPlatform.isDarwin
++    # pywatchman depends on folly which does not support 32bits
++    && !stdenv.hostPlatform.is32bit;
++
++  preCheck = ''
++    # make sure the installed library gets imported
++    rm -rf django
++
++    # fails to import github_links from docs/_ext/github_links.py
++    rm tests/sphinx/test_github_links.py
++
++    # provide timezone data, works only on linux
++    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
++
++    export PYTHONPATH=$PWD/docs/_ext:$PYTHONPATH
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    pushd tests
++    ${python.interpreter} runtests.py --settings=test_sqlite
++    popd
++
++    runHook postCheck
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = with lib; {
++    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
++    description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
++    homepage = "https://www.djangoproject.com";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/development/python-modules/django/5_2.nix b/pkgs/development/python-modules/django/5_2.nix
+new file mode 100644
+index 000000000000..384a7040ea95
+--- /dev/null
++++ b/pkgs/development/python-modules/django/5_2.nix
+@@ -0,0 +1,150 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  pythonOlder,
++  replaceVars,
++
++  # build-system
++  setuptools,
++
++  # patched in
++  geos,
++  gdal,
++  withGdal ? false,
++
++  # dependencies
++  asgiref,
++  sqlparse,
++
++  # optional-dependencies
++  argon2-cffi,
++  bcrypt,
++
++  # tests
++  aiosmtpd,
++  docutils,
++  geoip2,
++  jinja2,
++  numpy,
++  pillow,
++  pylibmc,
++  pymemcache,
++  python,
++  pywatchman,
++  pyyaml,
++  pytz,
++  redis,
++  selenium,
++  tblib,
++  tzdata,
++}:
++
++buildPythonPackage rec {
++  pname = "django";
++  version = "5.2.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "django";
++    repo = "django";
++    rev = "refs/tags/${version}";
++    hash = "sha256-JmO2IEWrpA7/FXOwESLvIIuHmi2HQgvg28LVNmBXgLA=";
++  };
++
++  patches =
++    [
++      (replaceVars ./django_5_set_zoneinfo_dir.patch {
++        zoneinfo = tzdata + "/share/zoneinfo";
++      })
++      # prevent tests from messing with our pythonpath
++      ./django_5_tests_pythonpath.patch
++      # disable test that expects timezone issues
++      ./django_5_disable_failing_tests.patch
++    ]
++    ++ lib.optionals withGdal [
++      (replaceVars ./django_5_set_geos_gdal_lib.patch {
++        geos = geos;
++        gdal = gdal;
++        extension = stdenv.hostPlatform.extensions.sharedLibrary;
++      })
++    ];
++
++  postPatch = ''
++    substituteInPlace tests/utils_tests/test_autoreload.py \
++      --replace-fail "/usr/bin/python" "${python.interpreter}"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    asgiref
++    sqlparse
++  ];
++
++  optional-dependencies = {
++    argon2 = [ argon2-cffi ];
++    bcrypt = [ bcrypt ];
++  };
++
++  nativeCheckInputs = [
++    # tests/requirements/py3.txt
++    aiosmtpd
++    docutils
++    geoip2
++    jinja2
++    numpy
++    pillow
++    pylibmc
++    pymemcache
++    pywatchman
++    pyyaml
++    pytz
++    redis
++    selenium
++    tblib
++    tzdata
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  doCheck =
++    !stdenv.hostPlatform.isDarwin
++    # pywatchman depends on folly which does not support 32bits
++    && !stdenv.hostPlatform.is32bit;
++
++  preCheck = ''
++    # make sure the installed library gets imported
++    rm -rf django
++
++    # fails to import github_links from docs/_ext/github_links.py
++    rm tests/sphinx/test_github_links.py
++
++    # provide timezone data, works only on linux
++    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
++
++    export PYTHONPATH=$PWD/docs/_ext:$PYTHONPATH
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    pushd tests
++    ${python.interpreter} runtests.py --settings=test_sqlite
++    popd
++
++    runHook postCheck
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = with lib; {
++    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
++    description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
++    homepage = "https://www.djangoproject.com";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index edb7b4e06ed4..208530067842 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3953,7 +3953,11 @@ self: super: with self; {
+   django_4 = callPackage ../development/python-modules/django/4.nix { };
+ 
+   # Pre-release
+-  django_5 = callPackage ../development/python-modules/django/5.nix { };
++  django_5 = self.django_5_1;
++
++  django_5_1 = callPackage ../development/python-modules/django/5_1.nix { };
++
++  django_5_2 = callPackage ../development/python-modules/django/5_2.nix { };
+ 
+   djangocms-admin-style = callPackage ../development/python-modules/djangocms-admin-style { };
+ 

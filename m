@@ -1,15 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfn-electron: 2.1.3 -> 2.2.0
-Date: Fri, 25 Apr 2025 05:29:33 +0000
-Message-ID: <401490.r2793028675@nixpkgs.nixlore.dev>
-In-Reply-To: <401490@nixpkgs.nixlore.dev>
-References: <401490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 2.1.4 -> 3.0.0
+Date: Fri, 25 Apr 2025 05:37:43 +0000
+Message-ID: <401290.r2793043367@nixpkgs.nixlore.dev>
+In-Reply-To: <401290@nixpkgs.nixlore.dev>
+References: <401290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401490#pullrequestreview-2793028675
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401290#pullrequestreview-2793043367
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Reviewed-by: igsha <igsha@users.noreply.github.com>

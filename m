@@ -1,33 +1,58 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python312Packages.torch: mark ROCm support as broken
-Date: Fri, 25 Apr 2025 16:44:41 +0000
-Message-ID: <401807.patch.2e85a80f8096@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] rocmPackages.aotriton: 0.8.2b -> 0.9.2b
+Date: Fri, 25 Apr 2025 16:44:42 +0000
+Message-ID: <401807.patch.9810b7ac3ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <401807@nixpkgs.nixlore.dev>
 References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807/commits/2e85a80f80965229dc4dfe84c27a72d1fa2e2b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807/commits/9810b7ac3ac9daad973632cbfc0c7f13f0e95cdf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torch/source/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/rocm-modules/6/aotriton/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 3c9574ff87a4..59c5eef62d5c 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -241,6 +241,10 @@ let
-     "Magma cudaPackages does not match cudaPackages" =
-       cudaSupport
-       && (effectiveMagma.cudaPackages.cudaMajorMinorVersion != cudaPackages.cudaMajorMinorVersion);
-+    # ... fatal error: 'ck/config.h' file not found
-+    # 6 | #include "ck/config.h"
-+    #   |          ^~~~~~~~~~~~~
-+    "ROCm is failing to compile" = rocmSupport;
-   };
+diff --git a/pkgs/development/rocm-modules/6/aotriton/default.nix b/pkgs/development/rocm-modules/6/aotriton/default.nix
+index b6b543084e77..a7e58f2952c0 100644
+--- a/pkgs/development/rocm-modules/6/aotriton/default.nix
++++ b/pkgs/development/rocm-modules/6/aotriton/default.nix
+@@ -57,17 +57,18 @@ stdenv.mkDerivation (
+     gpuTargets' = lib.concatStringsSep ";" gpuTargets;
+     compiler = "amdclang++";
+     cFlags = "-O3 -DNDEBUG";
++    cxxFlags = "${cFlags} -Wno-c++11-narrowing";
+     triton-llvm' = triton-llvm;
+   in
+   {
+     pname = "aotriton";
+-    version = "0.8.2b";
++    version = "0.9.2b";
  
-   unroll-src = writeShellScript "unroll-src" ''
+     src = fetchFromGitHub {
+       owner = "ROCm";
+       repo = "aotriton";
+       rev = "${finalAttrs.version}";
+-      hash = "sha256-gSzGYWfyUNLyzqpu3BM8rjFFL7cRVZ+w9L5pnh9QGz4=";
++      hash = "sha256-1Cf0olD3zRg9JESD6s/WaGifm3kfD12VUvjTZHpmGAE=";
+       fetchSubmodules = true;
+     };
+     env.CXX = compiler;
+@@ -152,10 +153,13 @@ stdenv.mkDerivation (
+       substituteInPlace third_party/triton/python/setup.py \
+         --replace-fail "from distutils.command.clean import clean" "import setuptools;from distutils.command.clean import clean" \
+         --replace-fail 'system == "Linux"' 'False'
++      # Fix 'ld: error: unable to insert .comment after .comment'
++      substituteInPlace v2python/ld_script.py \
++        --replace-fail 'INSERT AFTER .comment;' ""
+ 
+       cmakeFlagsArray+=(
+         '-DCMAKE_C_FLAGS_RELEASE=${cFlags}'
+-        '-DCMAKE_CXX_FLAGS_RELEASE=${cFlags}'
++        '-DCMAKE_CXX_FLAGS_RELEASE=${cxxFlags}'
+       )
+       prependToVar cmakeFlags "-GNinja"
+       mkdir -p /build/tmp-home

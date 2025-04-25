@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint-plugins: getPluginList helper
-Date: Fri, 25 Apr 2025 06:52:55 +0000
-Message-ID: <398815.rc2059663303@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 06:53:08 +0000
+Message-ID: <398815.rc2059663540@nixpkgs.nixlore.dev>
 In-Reply-To: <398815.rc2059659441@nixpkgs.nixlore.dev>
 References: <398815@nixpkgs.nixlore.dev> <398815.rc2059659441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059663303
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059663540
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      builtins.filter isDerivation (if builtins.isFunction cb then cb plugins else cb)
 > +    );
 
-With this change if I were to maintain a dprint plugin out of tree, outside nixpkgs, I need to reimplement `getPluginList` if I wish to use `mkDprintPlugin`
+Why do we actually filter out derivations btw? It feels a bit like silently over user input? It should either throw an error if there is unexpected data or just accept it.

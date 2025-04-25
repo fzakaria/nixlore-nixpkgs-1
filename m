@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250417 -> 1.0.2.20250423
-Date: Fri, 25 Apr 2025 15:31:31 +0000
-Message-ID: <401043.merged.1745595091@nixpkgs.nixlore.dev>
-In-Reply-To: <401043@nixpkgs.nixlore.dev>
-References: <401043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endgame-singularity: 1.00 -> 1.00-unstable-2025-03-18
+Date: Fri, 25 Apr 2025 17:10:13 +0000
+Message-ID: <400962.r2794798111@nixpkgs.nixlore.dev>
+In-Reply-To: <400962@nixpkgs.nixlore.dev>
+References: <400962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401043
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400962#pullrequestreview-2794798111
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0113027968a1c488d3401eaa76bdc48fac574fad.
+Approved.
+
+Thanks! ^_^
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

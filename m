@@ -1,50 +1,44 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typst: Inherit meta attributes from package, add maintainer
-Date: Fri, 25 Apr 2025 18:54:22 +0000
-Message-ID: <401841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typst: Inherit meta attributes from package, add maintainer
+Date: Fri, 25 Apr 2025 18:54:23 +0000
+Message-ID: <401841.patch.b41a1c5a5631@nixpkgs.nixlore.dev>
+In-Reply-To: <401841@nixpkgs.nixlore.dev>
+References: <401841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401841/commits/b41a1c5a563159e05cdef20305aa9278fe38e523
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main motivation for this is allowing `lib.getExe (typst.withPackages _: [])` to execute without a warning about the `meta.mainProgram` attribute not being set.
-
-## Things done
-
-1. Inherit meta attrset from the main Typst pacakge
-2. Add myself as a maintainer
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Main motivation is lib.getExe working without a warning.
 ---
+ pkgs/by-name/ty/typst/package.nix       | 1 +
+ pkgs/by-name/ty/typst/with-packages.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401841
-base-commit: ce4e05f54cf917dfd10cb11e26eb166371c957e3
+diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
+index cc22026c7462..7efdd3424d2d 100644
+--- a/pkgs/by-name/ty/typst/package.nix
++++ b/pkgs/by-name/ty/typst/package.nix
+@@ -73,6 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       drupol
+       figsoda
+       kanashimia
++      RossSmyth
+     ];
+   };
+ })
+diff --git a/pkgs/by-name/ty/typst/with-packages.nix b/pkgs/by-name/ty/typst/with-packages.nix
+index b142a0cbbe99..f2eac5743969 100644
+--- a/pkgs/by-name/ty/typst/with-packages.nix
++++ b/pkgs/by-name/ty/typst/with-packages.nix
+@@ -10,6 +10,7 @@ lib.makeOverridable (
+   { ... }@typstPkgs:
+   f:
+   buildEnv {
++    inherit (typst) meta;
+     name = "${typst.name}-env";
+ 
+     paths = lib.foldl' (acc: p: acc ++ lib.singleton p ++ p.propagatedBuildInputs) [ ] (f typstPkgs);

@@ -1,39 +1,33 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nyonson" <nyonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffutils: 3.11 -> 3.12
-Date: Fri, 25 Apr 2025 13:01:29 +0000
-Message-ID: <397374.c2830369998@nixpkgs.nixlore.dev>
-In-Reply-To: <397374@nixpkgs.nixlore.dev>
-References: <397374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.27.1 -> 1.28.2
+Date: Fri, 25 Apr 2025 17:17:51 +0000
+Message-ID: <397177.c2830990607@nixpkgs.nixlore.dev>
+In-Reply-To: <397177@nixpkgs.nixlore.dev>
+References: <397177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397374#issuecomment-2830369998
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397177#issuecomment-2830990607
+X-GitHub-Login: nyonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross compilation is broken (staging-next)
+I believe the `0001-dynamically-patchelf-binaries.patch` needs to be updated for 1.28.1 as well. rustup no longer has a globally defined `debug!` macro, I think they switched to the `tracing` crate. I am not sure the best direction to go in the patch, but it currently uses `debug!` which no longer exits in the namespace.
+
+Maybe something like this?
+
+```diff
+diff --git a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+        index dfccc661..85233f3b 100644
+        --- a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+        +++ b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+        @@ -8,7 +8,7 @@ diff --git a/src/dist/component/package.rs b/src/dist/component/package.rs
+         
+          use anyhow::{Context, Result, anyhow, bail};
+          use tar::EntryType;
+        -use tracing::warn;
+        +use tracing::{debug, warn};
+         
+          use crate::diskio::{CompletedIo, Executor, FileBuffer, IO_CHUNK_SIZE, Item, Kind, get_executor};
+          use crate::dist::component::components::*;
 ```
-% nix-build . -A pkgsCross.aarch64-multiplatform.diffutils
-<........>
-checking for struct sigaction.sa_sigaction... yes
-checking for sigprocmask... (cached) yes
-checking for stack direction... grows down
-checking for stack_t... yes
-checking for working sigaltstack... guessing yes
-checking for correct stack_t interpretation... guessing yes
-checking for ssize_t... yes
-checking whether stat handles trailing slashes on files... guessing yes
-checking for struct stat.st_atim.tv_nsec... yes
-checking whether struct stat.st_atim is of type struct timespec... yes
-checking for struct stat.st_birthtimespec.tv_nsec... no
-checking for struct stat.st_birthtimensec... no
-checking for struct stat.st_birthtim.tv_nsec... no
-checking for va_copy... yes
-checking for stpcpy... yes
-checking for strcasecmp... yes
-checking whether strcasecmp works... configure: error: in '/build/diffutils-3.12':
-configure: error: cannot run test program while cross compiling
-See 'config.log' for more details
-```
-It works with 1cced96c8d718c0c9b601b3a97958699a8c521f3 reverted

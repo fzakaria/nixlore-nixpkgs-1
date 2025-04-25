@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-cli: 4.9 -> 4.10
-Date: Fri, 25 Apr 2025 18:53:38 +0000
-Message-ID: <401113.c2831186277@nixpkgs.nixlore.dev>
-In-Reply-To: <401113@nixpkgs.nixlore.dev>
-References: <401113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oama: wrap binary with libsecret and gpg optionally
+Date: Fri, 25 Apr 2025 18:55:45 +0000
+Message-ID: <401420.c2831190126@nixpkgs.nixlore.dev>
+In-Reply-To: <401420@nixpkgs.nixlore.dev>
+References: <401420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401113#issuecomment-2831186277
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401420#issuecomment-2831190126
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> I agree in principle, but it's not the case that they're _both_ optional. `encryption.tag` in the config has to be set to either `KEYRING` or `GPG`, the former being the default. So the package is in fact broken without either of them.
+
+Ah, I had forgotten about that.  Let's go with package options, then.

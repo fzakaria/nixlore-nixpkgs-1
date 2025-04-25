@@ -1,51 +1,36 @@
-From: "kranich" <kranich@users.noreply.github.com>
+From: "Stefan Kranich" <mail@stefankranich.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmuxPlugins.vim-tmux-navigator: unstable-2022-08-21 -> unstable-2025-04-25
-Date: Fri, 25 Apr 2025 13:06:03 +0000
-Message-ID: <401748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmuxPlugins.vim-tmux-navigator: unstable-2022-08-21 -> unstable-2025-04-25
+Date: Fri, 25 Apr 2025 13:06:04 +0000
+Message-ID: <401748.patch.4aca7fda1d31@nixpkgs.nixlore.dev>
+In-Reply-To: <401748@nixpkgs.nixlore.dev>
+References: <401748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401748/commits/4aca7fda1d310311527a3ceef58af08eb5f58d95
 X-GitHub-Login: kranich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade `tmuxPlugins.vim-tmux-navigator` to version `unstable-2025-04-25`. In this version, upstream finally supports NixOS with the default `is_vim`, i.e. without requiring aditional adaptions to `tmux.conf`.
-
-See also
-* https://github.com/christoomey/vim-tmux-navigator/pull/368
-* https://github.com/christoomey/vim-tmux-navigator/issues/264
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401748
-base-commit: 55ba1baf961a0806f3939eeaab3ed071846eb088
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 8cc8f8200cd5..dd437cc3f75b 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -995,11 +995,11 @@ in
+   vim-tmux-navigator = mkTmuxPlugin {
+     pluginName = "vim-tmux-navigator";
+     rtpFilePath = "vim-tmux-navigator.tmux";
+-    version = "unstable-2022-08-21";
++    version = "unstable-2025-04-25";
+     src = fetchFromGitHub {
+       owner = "christoomey";
+       repo = "vim-tmux-navigator";
+-      rev = "afb45a55b452b9238159047ce7c6e161bd4a9907";
++      rev = "33afa80db65113561dc53fa732b7f5e53d5ecfd0";
+       hash = "sha256-8A+Yt9uhhAP76EiqUopE8vl7/UXkgU2x000EOcF7pl0=";
+     };
+   };

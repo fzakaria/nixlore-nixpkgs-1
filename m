@@ -1,64 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskell.packages.ghc912.generic-arbitrary: fix build
-Date: Fri, 25 Apr 2025 18:40:54 +0000
-Message-ID: <401839.patch.4b22f304b826@nixpkgs.nixlore.dev>
-In-Reply-To: <401839@nixpkgs.nixlore.dev>
-References: <401839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyme: 2.1.3 -> 2.2.0
+Date: Fri, 25 Apr 2025 18:40:57 +0000
+Message-ID: <401608.merged.1745606457@nixpkgs.nixlore.dev>
+In-Reply-To: <401608@nixpkgs.nixlore.dev>
+References: <401608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401839/commits/4b22f304b826f5a09b482f18bc6f81ede84f843d
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401608
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-ghc-9.12.x.nix      | 11 -----------
- .../haskell-modules/configuration-ghc-9.8.x.nix       |  8 +-------
- 2 files changed, 1 insertion(+), 18 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index f758eb0d53c4..cb32463d3ce6 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -147,17 +147,6 @@ with haskellLib;
-     ];
-   }) super.doctest_0_24_0;
- 
--  # https://github.com/typeable/generic-arbitrary/issues/18
--  generic-arbitrary = overrideCabal (drv: {
--    patches = drv.patches or [ ] ++ [
--      (pkgs.fetchpatch {
--        name = "hellwolf:fix-recursive-test-hidding-unit";
--        url = "https://github.com/typeable/generic-arbitrary/commit/133b80be93e6744f21e0e5ed4180a24c589f92e4.patch";
--        sha256 = "sha256-z9EVcD1uNAYUOVTwmCCnrEFFOvFB7lD94Y6BwGVwVRQ=";
--      })
--    ];
--  }) super.generic-arbitrary;
--
-   # https://gitlab.haskell.org/ghc/ghc/-/issues/25930
-   generic-lens = dontCheck super.generic-lens;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index f13b1e866f57..fc4fe254d1e8 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -7,8 +7,7 @@ let
-   inherit (pkgs) lib;
- in
- 
--self: super:
--{
-+self: super: {
- 
-   llvmPackages = pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
- 
-@@ -99,8 +98,3 @@ self: super:
-       '';
-     } super.ghc-lib-parser;
- }
--// lib.optionalAttrs (lib.versionAtLeast super.ghc.version "9.8.3") {
--  # Breakage related to GHC 9.8.3 / deepseq 1.5.1.0
--  # https://github.com/typeable/generic-arbitrary/issues/18
--  generic-arbitrary = dontCheck super.generic-arbitrary;
--}
+Merged into master as 10bf2b70b4687a3d46cf0891b7c3652de81834c7.

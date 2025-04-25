@@ -1,19 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod, linux_xanmod_latest: add update script
-Date: Fri, 25 Apr 2025 06:02:39 +0000
-Message-ID: <401636.c2829451789@nixpkgs.nixlore.dev>
-In-Reply-To: <401636@nixpkgs.nixlore.dev>
-References: <401636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.4.2 -> 1.5.0
+Date: Fri, 25 Apr 2025 06:05:05 +0000
+Message-ID: <401639.r2793079379@nixpkgs.nixlore.dev>
+In-Reply-To: <401639@nixpkgs.nixlore.dev>
+References: <401639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401636#issuecomment-2829451789
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401639#pullrequestreview-2793079379
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed that `passthru.updateScript` doesn't propagate to `linux_xanmod` and `linux_xanmod_latest`, but this is the case for all kernels, not just Xanmod (which needs to be added to [manual-config.nix](https://github.com/NixOS/nixpkgs/blob/f6b308c2f2fa73649a21d7a56e97138c8c205505/pkgs/os-specific/linux/kernel/manual-config.nix#L185-L205) and I already had some success doing so).
+Approved.
 
-So to test this, one would just need to run:
-- `./update-xanmod.sh <VARIANT>`  from the same directory as the file, or
--  `pkgs/os-specific/linux/kernel/update-xanmod.sh <VARIANT>`
+Reviewed-by: drupol <drupol@users.noreply.github.com>

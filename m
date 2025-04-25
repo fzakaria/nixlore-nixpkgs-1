@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/69] xan: 0.49.0 -> 0.49.3
-Date: Fri, 25 Apr 2025 19:07:50 +0000
-Message-ID: <401848.patch.7fcec2a2b8ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/69] snac2: 2.74 -> 2.75
+Date: Fri, 25 Apr 2025 19:07:51 +0000
+Message-ID: <401848.patch.88b9e17776ae@nixpkgs.nixlore.dev>
 In-Reply-To: <401848@nixpkgs.nixlore.dev>
 References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/7fcec2a2b8ed5b144c7308dc4522ed6304dac14f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/88b9e17776ae119d01846cb8837cb973ad9a4c07
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xa/xan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sn/snac2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xa/xan/package.nix b/pkgs/by-name/xa/xan/package.nix
-index f74086e64433..f029cb82fea7 100644
---- a/pkgs/by-name/xa/xan/package.nix
-+++ b/pkgs/by-name/xa/xan/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "xan";
--  version = "0.49.0";
-+  version = "0.49.3";
+diff --git a/pkgs/by-name/sn/snac2/package.nix b/pkgs/by-name/sn/snac2/package.nix
+index 27921a048117..25071e37eb37 100644
+--- a/pkgs/by-name/sn/snac2/package.nix
++++ b/pkgs/by-name/sn/snac2/package.nix
+@@ -10,14 +10,14 @@
  
-   src = fetchFromGitHub {
-     owner = "medialab";
-     repo = "xan";
-     tag = version;
--    hash = "sha256-tzbHIXmTyP7MQeIMVLV4soGg9oRL7bM73+kFqD5zIi0=";
-+    hash = "sha256-2BEwMpI9vmhyZFZiEj8sHnVqCYGBULFORGxZgxdmr7M=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "snac2";
+-  version = "2.74";
++  version = "2.75";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "grunfink";
+     repo = "snac2";
+     tag = finalAttrs.version;
+-    hash = "sha256-jFII9MP+jmtguqE+QMQLbDQ6tSuhie0FhXeSyf42AaQ=";
++    hash = "sha256-xy608ks9Z3eCjpE1M4U5r/Xi3ou8BuA4ljUDWgfTtoU=";
    };
  
--  cargoHash = "sha256-kqgmfdRfuNhi8X5/oljrBTf4cg+tXuO5Uh7MtBsTtqg=";
-+  cargoHash = "sha256-spKgZ8T94zhLIDhym5wQrhnW74KPgCMy5Y+3m/pX9/o=";
-   useFetchCargoVendor = true;
- 
-   # FIXME: tests fail and I do not have the time to investigate. Temporarily disable
+   buildInputs = [

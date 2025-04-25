@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gawk: fix build on darwin
-Date: Fri, 25 Apr 2025 14:20:02 +0000
-Message-ID: <401467.merged.1745590802@nixpkgs.nixlore.dev>
-In-Reply-To: <401467@nixpkgs.nixlore.dev>
-References: <401467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pay-respects: 0.7.5 -> 0.7.6
+Date: Fri, 25 Apr 2025 14:34:11 +0000
+Message-ID: <401472.c2830610021@nixpkgs.nixlore.dev>
+In-Reply-To: <401472@nixpkgs.nixlore.dev>
+References: <401472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401467
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401472#issuecomment-2830610021
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as ee8311b13af59d5d95078ccb15e5a077e97ab33f.
+My bad, meant checks :-)

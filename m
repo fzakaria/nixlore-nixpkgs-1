@@ -1,34 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.SynExtend: fix build
-Date: Fri, 25 Apr 2025 10:18:24 +0000
-Message-ID: <401696.patch.37d8d75e8809@nixpkgs.nixlore.dev>
-In-Reply-To: <401696@nixpkgs.nixlore.dev>
-References: <401696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] amazon-q-cli: 1.7.3 -> 1.8.0
+Date: Fri, 25 Apr 2025 10:19:20 +0000
+Message-ID: <401695.r2793667849@nixpkgs.nixlore.dev>
+In-Reply-To: <401695@nixpkgs.nixlore.dev>
+References: <401695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401696/commits/37d8d75e88099c84b19cad819091b178adeeee79
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401695#pullrequestreview-2793667849
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 1007345637f9..72049aec0ce4 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1742,6 +1742,11 @@ let
-       postPatch = "patchShebangs configure";
-     });
- 
-+    SynExtend = old.SynExtend.overrideAttrs (attrs: {
-+      # build might fail due to race condition
-+      enableParallelBuilding = false;
-+    });
-+
-     xml2 = old.xml2.overrideAttrs (attrs: {
-       preConfigure = ''
-         export LIBXML_INCDIR=${pkgs.libxml2.dev}/include/libxml2
+Reviewed-by: jamesward <jamesward@users.noreply.github.com>

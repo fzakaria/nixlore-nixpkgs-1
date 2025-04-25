@@ -1,15 +1,27 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "fayalalebrun" <fayalalebrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: 0.7.5 -> 0.7.6
-Date: Fri, 25 Apr 2025 14:34:11 +0000
-Message-ID: <401472.c2830610021@nixpkgs.nixlore.dev>
-In-Reply-To: <401472@nixpkgs.nixlore.dev>
-References: <401472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensta: init at 0-unstable-2025-04-24
+Date: Fri, 25 Apr 2025 14:57:37 +0000
+Message-ID: <401446.rc2060406689@nixpkgs.nixlore.dev>
+In-Reply-To: <401446.rc2059962353@nixpkgs.nixlore.dev>
+References: <401446@nixpkgs.nixlore.dev> <401446.rc2059962353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401472#issuecomment-2830610021
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401446#discussion_r2060406689
+X-GitHub-Login: fayalalebrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, meant checks :-)
+> diff --git a/pkgs/by-name/op/opensta/package.nix b/pkgs/by-name/op/opensta/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    sha256 = "1v8xicv5syp3x6gn5f2rdn9rdg9pj6x60qdkdik8izzc25s2cjac";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    bison
+> +    flex
+> +    git
+
+It seems like the git revision was not being fetched correctly anyways. `sta --version` shows `OpenSTA 2.6.2 GITDIR-NOT`. So I got rid of the git dependency. Or is the rev important to have in the version line?

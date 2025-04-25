@@ -1,17 +1,19 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] beeper: fix post extract commands and prevent updates
-Date: Fri, 25 Apr 2025 14:14:06 +0000
-Message-ID: <401415.c2830555012@nixpkgs.nixlore.dev>
-In-Reply-To: <401415@nixpkgs.nixlore.dev>
-References: <401415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawk: fix build on darwin
+Date: Fri, 25 Apr 2025 14:16:27 +0000
+Message-ID: <401467.r2794282148@nixpkgs.nixlore.dev>
+In-Reply-To: <401467@nixpkgs.nixlore.dev>
+References: <401467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401415#issuecomment-2830555012
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401467#pullrequestreview-2794282148
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I found a easy way to hide the version status element.
+Approved.
 
-![image](https://github.com/user-attachments/assets/f35b7360-bba4-4b5f-a399-ac867975dae5)
+Builds and works in a quick test, thanks. No time to pester upstream about this right now sadly.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

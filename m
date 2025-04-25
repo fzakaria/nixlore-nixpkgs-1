@@ -1,15 +1,19 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Fri, 25 Apr 2025 17:46:38 +0000
-Message-ID: <361571.c2831050457@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 18:10:45 +0000
+Message-ID: <361571.r2794913902@nixpkgs.nixlore.dev>
 In-Reply-To: <361571@nixpkgs.nixlore.dev>
 References: <361571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2831050457
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#pullrequestreview-2794913902
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, addressed the open comments, collapsed some threads
+Approved.
+
+LGTM
+
+Reviewed-by: purepani <purepani@users.noreply.github.com>

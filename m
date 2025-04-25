@@ -1,15 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] garnet: 1.0.61 -> 1.0.63
-Date: Fri, 25 Apr 2025 01:11:54 +0000
-Message-ID: <399557.merged.1745543514@nixpkgs.nixlore.dev>
-In-Reply-To: <399557@nixpkgs.nixlore.dev>
-References: <399557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 2.4.1 -> 2.5.0
+Date: Fri, 25 Apr 2025 01:40:16 +0000
+Message-ID: <399617.c2829189803@nixpkgs.nixlore.dev>
+In-Reply-To: <399617@nixpkgs.nixlore.dev>
+References: <399617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399557
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399617#issuecomment-2829189803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b220c045f683bb1fad10e80cb6b44b890e1315f9.
+Successfully created backport PR for `release-24.11`:
+- #401601

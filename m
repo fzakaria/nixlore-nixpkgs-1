@@ -1,49 +1,137 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <jolars@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.benchopt: init at 1.6.0
-Date: Fri, 25 Apr 2025 18:36:27 +0000
-Message-ID: <401838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3packages.benchopt: init at 1.6.0
+Date: Fri, 25 Apr 2025 18:36:28 +0000
+Message-ID: <401838.patch.5de616177140@nixpkgs.nixlore.dev>
+In-Reply-To: <401838@nixpkgs.nixlore.dev>
+References: <401838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401838/commits/5de6161771406355875e5899d827d4cfa0c108c3
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds benchopt (https://benchopt.github.io/), a cli tool and python library for benchmarking ML algorithms.
-
-This PR also disables a test in ubelt, which was failing for unrelated reasons (https://github.com/Erotemic/ubelt/issues/157).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add benchopt, a python cli tool and library for benchmarking in machine
+learning applications.
 ---
+ .../python-modules/benchopt/default.nix       | 96 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/development/python-modules/benchopt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401838
-base-commit: 51b7b4bc1c577f5d0ada12f8d54e291b99e7a530
+diff --git a/pkgs/development/python-modules/benchopt/default.nix b/pkgs/development/python-modules/benchopt/default.nix
+new file mode 100644
+index 000000000000..ed86724b6eb7
+--- /dev/null
++++ b/pkgs/development/python-modules/benchopt/default.nix
+@@ -0,0 +1,96 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++
++  # build system
++  setuptools,
++  setuptools-scm,
++
++  # python package dependencies
++  click,
++  joblib,
++  line-profiler,
++  mako,
++  matplotlib,
++  numpy,
++  pandas,
++  plotly,
++  psutil,
++  pyarrow,
++  pygithub,
++  pytest,
++  pyyaml,
++  scipy,
++
++  # optional dependencies
++  submitit,
++  rich,
++
++  # hooks
++  pytestCheckHook,
++}:
++
++buildPythonPackage {
++  pname = "benchopt";
++  version = "1.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "benchopt";
++    repo = "benchopt";
++    rev = "5d2a17399beac44775807c59ec8c16d9996997d2";
++    hash = "sha256-WfvVdgTFrbwdZy7f451GtnEHo0K7KFaxXrCkcahuDpw=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    click
++    joblib
++    line-profiler
++    mako
++    matplotlib
++    numpy
++    pandas
++    plotly
++    psutil
++    pyarrow
++    pygithub
++    pytest
++    pyyaml
++    scipy
++  ];
++
++  optional-dependencies = {
++    slurm = [
++      rich
++      submitit
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "benchopt" ];
++
++  disabledTests = [
++    # Skip tests requiring installations via conda or pip
++    "InstallCmd"
++    "RunCmd"
++    "invalid_install_cmd"
++    "solver_install"
++  ];
++
++  meta = {
++    description = "Making your ML and optimization benchmarks simple and open";
++    changelog = "https://benchopt.github.io/whats_new.html";
++    homepage = "https://benchopt.github.io/";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ jolars ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbd80431a5b1..b34e599f3909 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1758,6 +1758,8 @@ self: super: with self; {
+ 
+   bellows = callPackage ../development/python-modules/bellows { };
+ 
++  benchopt = callPackage ../development/python-modules/benchopt { };
++
+   bencode-py = callPackage ../development/python-modules/bencode-py { };
+ 
+   bencoder = callPackage ../development/python-modules/bencoder { };

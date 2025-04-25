@@ -1,42 +1,153 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lf: 34 -> 35
-Date: Fri, 25 Apr 2025 07:40:38 +0000
-Message-ID: <401664.patch.698f7ad61090@nixpkgs.nixlore.dev>
-In-Reply-To: <401664@nixpkgs.nixlore.dev>
-References: <401664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rq: remove unneeded PATH export
+Date: Fri, 25 Apr 2025 07:42:24 +0000
+Message-ID: <401660.c2829623487@nixpkgs.nixlore.dev>
+In-Reply-To: <401660@nixpkgs.nixlore.dev>
+References: <401660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401664/commits/698f7ad610902e992c18c38f4ba802164266f38b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401660#issuecomment-2829623487
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lf/lf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lf/lf/package.nix b/pkgs/by-name/lf/lf/package.nix
-index 2109b49807d3..10c678e7604d 100644
---- a/pkgs/by-name/lf/lf/package.nix
-+++ b/pkgs/by-name/lf/lf/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "lf";
--  version = "34";
-+  version = "35";
- 
-   src = fetchFromGitHub {
-     owner = "gokcehan";
-     repo = "lf";
-     rev = "r${version}";
--    hash = "sha256-LUlNwzTusp3Deg01K0HOtR5VXI6Ujnb1Dq6p88gFxAU=";
-+    hash = "sha256-0ZyIbEKiQ9l30gqHlpW7l/6/TzqVRvnKk9c2FiQ6E6Y=";
-   };
- 
--  vendorHash = "sha256-CwsHhFVdC+OCv0LWEahJYu33fE0/isNlHKG3rtEw0Ic=";
-+  vendorHash = "sha256-QPsIZ4TRfsYt/bLLQ+1D2X4H+ol3gU8biJIktUv8DYQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401660`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- netbox_3_7
+
+  :white_check_mark: 57 packages built:
+
+- litellm
+- litellm.dist
+- netbox (netbox_4_2)
+- netbox_4_1
+- peering-manager
+- python312Packages.django-rq
+- python312Packages.django-rq.dist
+- python312Packages.netbox-attachments
+- python312Packages.netbox-attachments.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-contract
+- python312Packages.netbox-contract.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-routing
+- python312Packages.netbox-routing.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python312Packages.rq
+- python312Packages.rq.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python313Packages.django-rq
+- python313Packages.django-rq.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.rq
+- python313Packages.rq.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- recon-ng
+- recon-ng.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- netbox_3_7
+
+  :white_check_mark: 57 packages built:
+
+- litellm
+- litellm.dist
+- netbox (netbox_4_2)
+- netbox_4_1
+- peering-manager
+- python312Packages.django-rq
+- python312Packages.django-rq.dist
+- python312Packages.netbox-attachments
+- python312Packages.netbox-attachments.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-contract
+- python312Packages.netbox-contract.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-routing
+- python312Packages.netbox-routing.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python312Packages.rq
+- python312Packages.rq.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python313Packages.django-rq
+- python313Packages.django-rq.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.rq
+- python313Packages.rq.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- recon-ng
+- recon-ng.dist

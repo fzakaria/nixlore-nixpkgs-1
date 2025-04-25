@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pytest-docker-tools: 3.1.3 -> 3.1.9
-Date: Fri, 25 Apr 2025 19:23:23 +0000
-Message-ID: <392386.merged.1745609003@nixpkgs.nixlore.dev>
-In-Reply-To: <392386@nixpkgs.nixlore.dev>
-References: <392386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nlopt: fix build, python3Packages.nlopt: init, nlopt: 2.7.1 -> 2.10.0
+Date: Fri, 25 Apr 2025 21:47:56 +0000
+Message-ID: <392544.rc2060925171@nixpkgs.nixlore.dev>
+In-Reply-To: <392544.patch.43a09052f125@nixpkgs.nixlore.dev>
+References: <392544@nixpkgs.nixlore.dev> <392544.patch.43a09052f125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392386
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392544#discussion_r2060925171
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59435481e8428c78fbb95c28db4e6fced91058f6.
+> diff --git a/pkgs/development/libraries/nlopt/default.nix b/pkgs/development/libraries/nlopt/default.nix
+> @@ -2,50 +2,149 @@
+> [...]
+> +  withoutLuksanSolvers ? false,
+> +  # Build static on-demand
+> +  withStatic ? stdenv.hostPlatform.isStatic,
+>  
+> -stdenv.mkDerivation rec {
+> +  # v2.8.0 introduced a regression where testing on Linux platforms fails with a buffer overflow
+> +  # when compiled with -D_FORTIFY_SOURCE=3.
+> +  # This was deemed to be a compiler false positive by the library's author in https://github.com/stevengj/nlopt/issues/563.
+
+The linked issue references a [fix included in 2.10.0](https://github.com/stevengj/nlopt/commit/487b87fc428c7c9c32c1cf1150b2dcc4e4d446f5), so is this still needed?

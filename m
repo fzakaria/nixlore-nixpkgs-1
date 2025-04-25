@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junction: 1.8 -> 1.9
-Date: Fri, 25 Apr 2025 01:28:31 +0000
-Message-ID: <401306.c2829179094@nixpkgs.nixlore.dev>
-In-Reply-To: <401306@nixpkgs.nixlore.dev>
-References: <401306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deja-dup: 47.0 -> 48.1
+Date: Fri, 25 Apr 2025 01:29:49 +0000
+Message-ID: <401308.r2792808905@nixpkgs.nixlore.dev>
+In-Reply-To: <401308@nixpkgs.nixlore.dev>
+References: <401308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401306#issuecomment-2829179094
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401308#pullrequestreview-2792808905
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #401597
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

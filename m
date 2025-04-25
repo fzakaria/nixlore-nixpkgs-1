@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Move weylus
-Date: Fri, 25 Apr 2025 15:51:10 +0000
-Message-ID: <398910.merged.1745596270@nixpkgs.nixlore.dev>
-In-Reply-To: <398910@nixpkgs.nixlore.dev>
-References: <398910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.weblate-language-data: 2025.3 -> 2025.5
+Date: Fri, 25 Apr 2025 16:40:43 +0000
+Message-ID: <398822.closed.1745599243@nixpkgs.nixlore.dev>
+In-Reply-To: <398822@nixpkgs.nixlore.dev>
+References: <398822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398910
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398822
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67f56220e9b9723d2551414df2456d4ffde39cb8.
+Closed without merging.

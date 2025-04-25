@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcio: 1.7.0 -> 1.7.1
-Date: Fri, 25 Apr 2025 09:22:27 +0000
-Message-ID: <401549.merged.1745572947@nixpkgs.nixlore.dev>
-In-Reply-To: <401549@nixpkgs.nixlore.dev>
-References: <401549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oama: wrap binary with libsecret and gpg optionally
+Date: Fri, 25 Apr 2025 09:43:17 +0000
+Message-ID: <401420.c2829914960@nixpkgs.nixlore.dev>
+In-Reply-To: <401420@nixpkgs.nixlore.dev>
+References: <401420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401549
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401420#issuecomment-2829914960
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc8abd26e0318ff5d72b89f767e1bc0091d799e2.
+Would it perhaps make sense to enable these dependencies through package options?
+
+We could even go as far as separating the wrapper from the unwrapped package to avoid rebuilding.

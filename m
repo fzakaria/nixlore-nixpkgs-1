@@ -1,17 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scenedetect: init at 0.6.6
-Date: Fri, 25 Apr 2025 10:37:51 +0000
-Message-ID: <401450.r2793705455@nixpkgs.nixlore.dev>
-In-Reply-To: <401450@nixpkgs.nixlore.dev>
-References: <401450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apksigner: 34.0.5-unstable-2024-03-06 -> 35.0.6-unstable-2024-11-15
+Date: Fri, 25 Apr 2025 10:42:18 +0000
+Message-ID: <401142.c2830061285@nixpkgs.nixlore.dev>
+In-Reply-To: <401142@nixpkgs.nixlore.dev>
+References: <401142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401450#pullrequestreview-2793705455
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401142#issuecomment-2830061285
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > It seems apksigner always report 0.9
+> 
+> This would be an issue, as hooks like `versionCheckHook` won't work with this.
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+At least Debian used to specify version 0.8, but changed to the other version scheme after some time: https://repology.org/project/apksigner/versions

@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint-plugins: getPluginList helper
-Date: Fri, 25 Apr 2025 06:59:33 +0000
-Message-ID: <398815.rc2059671550@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 07:00:42 +0000
+Message-ID: <398815.rc2059672962@nixpkgs.nixlore.dev>
 In-Reply-To: <398815.rc2059659441@nixpkgs.nixlore.dev>
 References: <398815@nixpkgs.nixlore.dev> <398815.rc2059659441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059671550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2059672962
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,17 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      builtins.filter isDerivation (if builtins.isFunction cb then cb plugins else cb)
 > +    );
 
-Or this:
+> With this change if I were to maintain a dprint plugin out of tree, outside nixpkgs, I need to reimplement `getPluginList` if I wish to use `mkDprintPlugin`
 
-```suggestion
-  getPluginList =
-    cb:
-    let
-      plugins' = cb plugins;
-    in
-    map (p: "${builtins.toString p}/plugin.wasm") (
-      builtins.filter isDerivation plugins'
-    ) ++ builtins.filter (!isDerivation) plugins';
-```
-
-But I think I actually prefer the simpler version.
+Can you explain why this is the case? You are not forced to use values from `ps`, if I am not mistaken.

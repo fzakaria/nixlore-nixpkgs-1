@@ -1,34 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] budgie-gsettings-overrides: Remove duplicated edge-tiling override
-Date: Fri, 25 Apr 2025 15:48:19 +0000
-Message-ID: <401792.patch.fb0fe514bf77@nixpkgs.nixlore.dev>
-In-Reply-To: <401792@nixpkgs.nixlore.dev>
-References: <401792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gancio: fix cli not passing all args
+Date: Fri, 25 Apr 2025 15:49:56 +0000
+Message-ID: <401581.c2830791619@nixpkgs.nixlore.dev>
+In-Reply-To: <401581@nixpkgs.nixlore.dev>
+References: <401581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401792/commits/fb0fe514bf774f953a12ba4902ab1bd7c752b64b
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401581#issuecomment-2830791619
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already overridden in 20_solus-project.budgie.wm.gschema.override,
-which will be copied here.
----
- pkgs/by-name/bu/budgie-gsettings-overrides/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix b/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
-index 02bd605ee3cf..ca3def9789ff 100644
---- a/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
-+++ b/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
-@@ -35,9 +35,6 @@ let
-     [org.gnome.desktop.wm.preferences:Budgie]
-     titlebar-font="Noto Sans Bold 10"
- 
--    [org.gnome.mutter:Budgie]
--    edge-tiling=true
--
-     [com.solus-project.budgie-menu:Budgie]
-     use-default-menu-icon=true
- 
+@SuperSandro2000 thanks for accepting my suggestion, but could you change the email address in Co-authored-by line in the commit message to the one that I have public on my github profile? thanks

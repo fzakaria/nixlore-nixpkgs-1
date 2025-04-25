@@ -1,63 +1,33 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python312Packages.torchaudio: 2.6.0 -> 2.7.0
-Date: Fri, 25 Apr 2025 16:44:37 +0000
-Message-ID: <401807.patch.1e4afa82d1bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python312Packages.torchaudio: add GaetanLepage to maintainers
+Date: Fri, 25 Apr 2025 16:44:38 +0000
+Message-ID: <401807.patch.b16d4aafb733@nixpkgs.nixlore.dev>
 In-Reply-To: <401807@nixpkgs.nixlore.dev>
 References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807/commits/1e4afa82d1bc3750e6baec35c97e28f950131349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807/commits/b16d4aafb7334bbf2634b0aaaaf0d59976b89f8f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pavol Rusnak <pavol@rusnak.io>
-
-Diff:
-https://github.com/pytorch/audio/compare/refs/tags/v2.6.0...refs/tags/v2.7.0
-
-Changelog: https://github.com/pytorch/audio/releases/tag/v2.7.0
 ---
- pkgs/development/python-modules/torchaudio/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/torchaudio/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-index cf815f685435..62e2a881e5e6 100644
+index 62e2a881e5e6..b68d1e982e2a 100644
 --- a/pkgs/development/python-modules/torchaudio/default.nix
 +++ b/pkgs/development/python-modules/torchaudio/default.nix
-@@ -15,6 +15,7 @@
-   pybind11,
-   sox,
-   torch,
-+  llvmPackages,
- 
-   cudaSupport ? torch.cudaSupport,
-   cudaPackages,
-@@ -76,7 +77,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "torchaudio";
--  version = "2.6.0";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   stdenv = torch.stdenv;
-@@ -85,7 +86,7 @@ buildPythonPackage rec {
-     owner = "pytorch";
-     repo = "audio";
-     tag = "v${version}";
--    hash = "sha256-WNdDBB2nShbPPW7GU5cMij00u5PUdN+j5pm41yrKnCA=";
-+    hash = "sha256-/5XIVj0jLE7+A1LZxA3bFH3mdwNIcrV4XMOa4xznr/w=";
+@@ -162,6 +162,9 @@ buildPythonPackage rec {
+     platforms =
+       lib.platforms.linux
+       ++ lib.optionals (!cudaSupport && !rocmSupport) lib.platforms.darwin;
+-    maintainers = with lib.maintainers; [ junjihashimoto ];
++    maintainers = with lib.maintainers; [
++      GaetanLepage
++      junjihashimoto
++    ];
    };
- 
-   patches = [
-@@ -133,7 +134,7 @@ buildPythonPackage rec {
-     pybind11
-     sox
-     torch.cxxdev
--  ];
-+  ] ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
- 
-   dependencies = [ torch ];
- 
+ }

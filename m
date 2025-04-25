@@ -1,17 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix typo in build-image with -A given
-Date: Fri, 25 Apr 2025 13:07:19 +0000
-Message-ID: <401728.c2830384241@nixpkgs.nixlore.dev>
-In-Reply-To: <401728@nixpkgs.nixlore.dev>
-References: <401728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] lockbook-desktop: 0.9.21 -> 0.9.22
+Date: Fri, 25 Apr 2025 13:07:30 +0000
+Message-ID: <401750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401728#issuecomment-2830384241
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I - and seemingly reviewers as well - only tested the other two options: flakes and a plain configuration.nix, but not a custom attrPath. The two concurrent python and shell implementations, nixos-rebuild and nixos-rebuild-ng, times 3 options to specify a nixos configuration means 6 code paths to test and we don't have automated tests yet.
+Bot-based backport to `release-24.11`, triggered by a label in #401284.
 
-To be completely honest we should just deprecate `nixos-rebuild`. I am waiting for the release cut for 25.05 to happen so I can switch `nixos-rebuild-ng` as the default and mark `nixos-rebuild` as deprecated.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401750
+base-commit: 5ac2dcef2a0908e54c65a5442c46dafb4e13a94f

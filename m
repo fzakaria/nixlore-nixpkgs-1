@@ -1,17 +1,37 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
-Date: Fri, 25 Apr 2025 21:24:33 +0000
-Message-ID: <401856.r2795284699@nixpkgs.nixlore.dev>
-In-Reply-To: <401856@nixpkgs.nixlore.dev>
-References: <401856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzf-rs: init at 1.0.0
+Date: Fri, 25 Apr 2025 21:24:46 +0000
+Message-ID: <401638.rc2060899152@nixpkgs.nixlore.dev>
+In-Reply-To: <401638.patch.6071c86c0081@nixpkgs.nixlore.dev>
+References: <401638@nixpkgs.nixlore.dev> <401638.patch.6071c86c0081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#pullrequestreview-2795284699
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401638#discussion_r2060899152
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/tz/tzf-rs/package.nix b/pkgs/by-name/tz/tzf-rs/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "tzf-rs";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ringsaturn";
+> +    repo = "tzf-rs";
+> +    rev = "v${version}";
 
-First pass, not tested execution or cross yet.
+using finalAttrs would be better here
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "tzf-rs";
+  version = "1.0.0";
+
+  src = fetchFromGitHub {
+    owner = "ringsaturn";
+    repo = "tzf-rs";
+    rev = "v${finalAttrs.version}";
+```

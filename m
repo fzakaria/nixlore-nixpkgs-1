@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camunda-modeler: 5.33.1 -> 5.34.0
-Date: Fri, 25 Apr 2025 01:04:54 +0000
-Message-ID: <396056.merged.1745543094@nixpkgs.nixlore.dev>
-In-Reply-To: <396056@nixpkgs.nixlore.dev>
-References: <396056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: fix build for armv7
+Date: Fri, 25 Apr 2025 08:01:32 +0000
+Message-ID: <396473.merged.1745568092@nixpkgs.nixlore.dev>
+In-Reply-To: <396473@nixpkgs.nixlore.dev>
+References: <396473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396056
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396473
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f269ac2be3de59e8fd70e6b0573f4b1f0ecc74.
+Merged into master as 6dea4b52f32a7de7632b6c120f179db54076efae.

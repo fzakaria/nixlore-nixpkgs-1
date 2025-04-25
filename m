@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
-Date: Fri, 25 Apr 2025 21:16:10 +0000
-Message-ID: <401856.rc2060891529@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 21:18:07 +0000
+Message-ID: <401856.rc2060893471@nixpkgs.nixlore.dev>
 In-Reply-To: <401856.patch.c757cf785a50@nixpkgs.nixlore.dev>
 References: <401856@nixpkgs.nixlore.dev> <401856.patch.c757cf785a50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#discussion_r2060891529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#discussion_r2060893471
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
 > @@ -0,0 +1,68 @@
 > [...]
-> +    '';
-> +  };
 > +
-> +  vendorHash = "sha256-qeSxxd9ml2ENAYSPkdd1OWqy2DULnwLUVkKje47uT/I=";
+> +  preBuild = ''
+> +    cp -r ${frontend} ./web/dist;
+> +  '';
 > +
-> +  buildInputs = (lib.optional (!withGoolm) olm) ++ (lib.optional withGoolm stdenv.cc.cc.lib);
-> +
-> +  CGO_LDFLAGS = lib.optional withGoolm [ cppStdLib ];
+> +  installPhase = ''
+> +    mkdir -p $out/bin;
+> +    cp $GOPATH/bin/gomuks $out/bin/gomuks-web;
 
 ```suggestion
-  CGO_LDFLAGS = lib.optional withGoolm cppStdLib;
+    mkdir -p $out/bin
+    cp $GOPATH/bin/gomuks $out/bin/gomuks-web
 ```
 
-or:
-```suggestion
-  CGO_LDFLAGS = lib.optionals withGoolm [ cppStdLib ];
-```
-
-Current: builds list of lists, probably not what you want.
+Why `;` everywhere????

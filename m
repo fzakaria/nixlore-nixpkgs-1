@@ -1,27 +1,23 @@
-From: "dragospe" <dragospe@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.accelerate: overrideCabal from GH
-Date: Fri, 25 Apr 2025 09:09:53 +0000
-Message-ID: <401552.rc2059863377@nixpkgs.nixlore.dev>
-In-Reply-To: <401552.rc2059776377@nixpkgs.nixlore.dev>
-References: <401552@nixpkgs.nixlore.dev> <401552.rc2059776377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: fix version string
+Date: Fri, 25 Apr 2025 09:17:42 +0000
+Message-ID: <401443.rc2059875942@nixpkgs.nixlore.dev>
+In-Reply-To: <401443.rc2058671989@nixpkgs.nixlore.dev>
+References: <401443@nixpkgs.nixlore.dev> <401443.rc2058671989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401552#discussion_r2059863377
-X-GitHub-Login: dragospe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401443#discussion_r2059875942
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -20,6 +20,30 @@ with haskellLib;
-> [...]
-> +      (addBuildDepends [
-> +        self.double-conversion
-> +        self.formatting
-> +        self.microlens
-> +      ])
-> +
-> +      (overrideCabal (drv: {
-> +        version = "unstable-1.3.0.0";
+> diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
+> @@ -103,7 +103,7 @@ buildGoModule (finalAttrs: {
+>        Buildah.
+>      '';
+>      homepage = "https://werf.io";
+> -    changelog = "https://github.com/werf/werf/releases/tag/${finalAttrs.src.rev}";
+> +    changelog = "https://github.com/werf/werf/releases/tag/${finalAttrs.src.tag}";
 
-Done.
+I don't think that makes sense in here. The changelog is only accessible via GitHub releases on a specific tag. If a user overrides a version to something custom this link won't be useful anyway.

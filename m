@@ -1,27 +1,16 @@
-From: "pigsinablanket" <pigsinablanket@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zswap: init module
-Date: Fri, 25 Apr 2025 06:23:07 +0000
-Message-ID: <401335.rc2059631315@nixpkgs.nixlore.dev>
-In-Reply-To: <401335.rc2057670485@nixpkgs.nixlore.dev>
-References: <401335@nixpkgs.nixlore.dev> <401335.rc2057670485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: fix system/user registries
+Date: Fri, 25 Apr 2025 06:25:11 +0000
+Message-ID: <401428.c2829484372@nixpkgs.nixlore.dev>
+In-Reply-To: <401428@nixpkgs.nixlore.dev>
+References: <401428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401335#discussion_r2059631315
-X-GitHub-Login: pigsinablanket
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401428#issuecomment-2829484372
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/zswap.nix b/nixos/modules/config/zswap.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +    # systemd service to configure zswap parameters dynamically
-> +    systemd.services.zswap-activate = lib.mkIf cfg.enable {
-> +      description = "Configure zswap parameters via sysfs";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "local-fs.target" ];
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        ExecStart = "${pkgs.writeShellScript "zswap-enable" ''
-
-updated with suggestion.
+We have a better fix coming up in https://github.com/NixOS/nix/pull/13082
+But I haven't tested this yet. So I think applying this patch is the current best course of action. We will have another patch release with the other fix.

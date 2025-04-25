@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] louvre: 2.16.2-1 -> 2.16.3-1
-Date: Fri, 25 Apr 2025 15:30:19 +0000
-Message-ID: <401789.patch.a1dbc34bc04d@nixpkgs.nixlore.dev>
-In-Reply-To: <401789@nixpkgs.nixlore.dev>
-References: <401789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gz-utils: correct dependencies, run tests, build docs
+Date: Fri, 25 Apr 2025 15:37:59 +0000
+Message-ID: <401787.c2830766541@nixpkgs.nixlore.dev>
+In-Reply-To: <401787@nixpkgs.nixlore.dev>
+References: <401787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401789/commits/a1dbc34bc04d065aab4ed92e8c59607210e31c00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401787#issuecomment-2830766541
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/louvre/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/louvre/package.nix b/pkgs/by-name/lo/louvre/package.nix
-index 2a874f42a756..41304b7038da 100644
---- a/pkgs/by-name/lo/louvre/package.nix
-+++ b/pkgs/by-name/lo/louvre/package.nix
-@@ -24,13 +24,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "louvre";
--  version = "2.16.2-1";
-+  version = "2.16.3-1";
- 
-   src = fetchFromGitHub {
-     owner = "CuarzoSoftware";
-     repo = "Louvre";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-E6g9BqP8KniCBfYC1xOMqLA5RiAacsslgWAkvTop3CA=";
-+    hash = "sha256-ZdV/KvYnPN4IKU6kbjDhCgcC3TdWqZbNJzDt39ZQ2x8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401787`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gz-utils
+- gz-utils.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gz-utils
+- gz-utils.doc

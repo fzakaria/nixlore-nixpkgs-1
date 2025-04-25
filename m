@@ -1,27 +1,86 @@
-From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dformat: init at 0.15.2
-Date: Fri, 25 Apr 2025 19:13:26 +0000
-Message-ID: <401429.rc2060764538@nixpkgs.nixlore.dev>
-In-Reply-To: <401429.rc2060467310@nixpkgs.nixlore.dev>
-References: <401429@nixpkgs.nixlore.dev> <401429.rc2060467310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 1.131.3 -> 1.132.1
+Date: Fri, 25 Apr 2025 19:13:40 +0000
+Message-ID: <401191.c2831230405@nixpkgs.nixlore.dev>
+In-Reply-To: <401191@nixpkgs.nixlore.dev>
+References: <401191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401429#discussion_r2060764538
-X-GitHub-Login: ipsavitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401191#issuecomment-2831230405
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/df/dformat/package.nix b/pkgs/by-name/df/dformat/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 bin/dfmt -t $out/bin
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
+## `nixpkgs-review` result
 
-Fixed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401191`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- btc-rpc-explorer
+- python313Packages.pyvista
+- python313Packages.pyvista.dist
+
+  :white_check_mark: 55 packages built:
+
+- chatd
+- ente-desktop
+- factoriolab
+- faircamp
+- gancio
+- haskellPackages.gi-vips
+- haskellPackages.gi-vips.doc
+- imaginary
+- imgproxy
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+- joplin
+- lemmy-ui
+- librechat
+- mastodon
+- netlify-cli
+- nip2
+- pds
+- photoprism
+- pingvin-share.backend
+- pingvin-share.frontend
+- pleroma
+- previewqt
+- psitransfer
+- python312Packages.pyvips
+- python312Packages.pyvips.dist
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.scooby
+- python312Packages.scooby.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python313Packages.pyvips
+- python313Packages.pyvips.dist
+- python313Packages.scooby
+- python313Packages.scooby.dist
+- qq
+- rubyPackages.ruby-vips (rubyPackages_3_3.ruby-vips)
+- rubyPackages_3_1.ruby-vips
+- rubyPackages_3_2.ruby-vips
+- rubyPackages_3_4.ruby-vips
+- snapweb
+- ueberzugpp
+- vips
+- vips.bin
+- vips.dev
+- vips.devdoc
+- vips.man
+- vipsdisp
+- walker
+- waveterm
+- ytfzf
+- zipline

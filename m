@@ -1,35 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Modular services
-Date: Thu, 24 Apr 2025 07:59:05 +0000
-Message-ID: <372170.c2826712177@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 09:08:18 +0000
+Message-ID: <372170.rc2059860905@nixpkgs.nixlore.dev>
+In-Reply-To: <372170.rc1941876900@nixpkgs.nixlore.dev>
+References: <372170@nixpkgs.nixlore.dev> <372170.rc1941876900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2826712177
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r2059860905
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried modularizing an existing service and found a case where I needed the value of `config.security.wrapperDir`. The simple solution was to add a `securityWrapperDir` option to the interface of my module and explicity pass it through, but do we have a better way of doing? Are the specifics of adding `fusermount3` to my `PATH` an artifact of using NixOS and not within the scope of the portable module?
+> diff --git a/nixos/modules/system/service/systemd/service.nix b/nixos/modules/system/service/systemd/service.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      # TODO description;
+> +      wantedBy = lib.mkDefault [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = lib.mkDefault "simple";
+> +        Restart = lib.mkDefault "always";
+> +        RestartSec = lib.mkDefault "5";
+> +        ExecStart = [
+> +          (lib.escapeShellArgs ([ config.process.executable ] ++ config.process.args))
 
-I see this PR as a first step. It includes the minimal feature-set which happen to be systemd units.
-If additional features are needed. Such as:
-
-@ehmry 
-
-> securityWrapperDir
-
-or 
-
-@anderse
-
-> create system users
-> place files under /etc
-> set runtime parameters of the linux kernel, as set by sysctl
-> add packages to the global system environment
-> open ports in the system firewall
-
-We could add these options in future PRs.
-Although there should be some limit about the forwarded options, because it could get confusing rather quickly, how these things are mapped under the hood. Good documentation would help a lot.
+I'd like to avoid making this code more NixOS-specific than necessary, so I've opted to expose this function as `systemd.functions.escapeShellArgs`, so that I can bring in `systemdPackage` instead of a broad `utils`, which would then be (ab)used by service modules.

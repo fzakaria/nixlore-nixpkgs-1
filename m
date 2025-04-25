@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime-cli: 1.112.1 -> 1.115.1
-Date: Fri, 25 Apr 2025 18:09:50 +0000
-Message-ID: <400730.r2794912302@nixpkgs.nixlore.dev>
-In-Reply-To: <400730@nixpkgs.nixlore.dev>
-References: <400730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarif-converter: init at 0.9.4
+Date: Fri, 25 Apr 2025 18:16:18 +0000
+Message-ID: <400882.c2831105946@nixpkgs.nixlore.dev>
+In-Reply-To: <400882@nixpkgs.nixlore.dev>
+References: <400882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400730#pullrequestreview-2794912302
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400882#issuecomment-2831105946
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@mweinelt why the testers.testVersion instead of versionCheckHook? Afaik the pass thru isn't ran by hydra whereas versionCheckHook is

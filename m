@@ -1,45 +1,38 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "Konstantin Bogdanov" <konstantin@clickhouse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Fri, 25 Apr 2025 11:47:02 +0000
-Message-ID: <401723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add thevar1able
+Date: Fri, 25 Apr 2025 11:47:03 +0000
+Message-ID: <401723.patch.457438810ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <401723@nixpkgs.nixlore.dev>
+References: <401723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723/commits/457438810ccc0875fdda2e99b233d80350ae3a28
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401723
-base-commit: caafc4dd97e81a9e4c15f11f23077165ba3a0cdc
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index de2af1f94e3a..54813fc30f55 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24614,6 +24614,15 @@
+     githubId = 1220572;
+     name = "Christian Theune";
+   };
++  thevar1able = {
++    email = "var1able+nixpkgs@var1able.network";
++    github = "thevar1able";
++    githubId = 875885;
++    name = "Konstantin Bogdanov";
++    keys = [
++      { fingerprint = "3221 7A73 EB95 0E9E E550  36A3 DB39 9448 D9FE 52F1"; }
++    ];
++  };
+   theverygaming = {
+     name = "theverygaming";
+     github = "theverygaming";

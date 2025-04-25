@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmstream: disable CELT support on non-x86_64
-Date: Thu, 24 Apr 2025 20:20:58 +0000
-Message-ID: <399984.merged.1745526058@nixpkgs.nixlore.dev>
-In-Reply-To: <399984@nixpkgs.nixlore.dev>
-References: <399984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-go: 0.25.2 -> 0.25.3
+Date: Fri, 25 Apr 2025 01:26:51 +0000
+Message-ID: <400039.r2792806525@nixpkgs.nixlore.dev>
+In-Reply-To: <400039@nixpkgs.nixlore.dev>
+References: <400039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399984
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400039#pullrequestreview-2792806525
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f771eb401a46846c1aebd20552521b233dd7e18b.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

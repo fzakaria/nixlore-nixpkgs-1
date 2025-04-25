@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytorch-lightning: 2.5.1 -> 2.5.1.post0
-Date: Fri, 25 Apr 2025 22:23:16 +0000
-Message-ID: <401885.r2795418851@nixpkgs.nixlore.dev>
-In-Reply-To: <401885@nixpkgs.nixlore.dev>
-References: <401885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sscg: 3.0.6 -> 3.0.7
+Date: Fri, 25 Apr 2025 22:24:49 +0000
+Message-ID: <401902.c2831536246@nixpkgs.nixlore.dev>
+In-Reply-To: <401902@nixpkgs.nixlore.dev>
+References: <401902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401885#pullrequestreview-2795418851
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401902#issuecomment-2831536246
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+The release is bugfix only

@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.dask: 2025.7.0 -> 2025.9.0, python3Packages.distributed: 2025.7.0 -> 2025.9.0
-Date: Fri, 25 Apr 2025 13:58:20 +0000
-Message-ID: <401045.c2830516433@nixpkgs.nixlore.dev>
-In-Reply-To: <401045@nixpkgs.nixlore.dev>
-References: <401045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250417 -> 1.0.2.20250423
+Date: Fri, 25 Apr 2025 15:31:31 +0000
+Message-ID: <401043.merged.1745595091@nixpkgs.nixlore.dev>
+In-Reply-To: <401043@nixpkgs.nixlore.dev>
+References: <401043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401045#issuecomment-2830516433
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `dask-awkward` tests hang indefinitely.
-
-Upstream devs are already aware of it: https://github.com/dask/dask/pull/11859#issuecomment-2828709361
+Merged into master as 0113027968a1c488d3401eaa76bdc48fac574fad.

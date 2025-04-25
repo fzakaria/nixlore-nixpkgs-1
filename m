@@ -1,47 +1,52 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windsurf: 1.7.0 -> 1.7.1
-Date: Fri, 25 Apr 2025 20:08:00 +0000
-Message-ID: <401868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windsurf: 1.7.0 -> 1.7.1
+Date: Fri, 25 Apr 2025 20:08:01 +0000
+Message-ID: <401868.patch.81d59f45e233@nixpkgs.nixlore.dev>
+In-Reply-To: <401868@nixpkgs.nixlore.dev>
+References: <401868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401868/commits/81d59f45e233e7340bfc0a774b89cc0f32f6ae49
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump (patch release) via update script
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401868
-base-commit: cf42103e2bb87d3cd057200bebe54a76f5169722
+diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
+index f1c364695582..d1664abfb599 100644
+--- a/pkgs/by-name/wi/windsurf/info.json
++++ b/pkgs/by-name/wi/windsurf/info.json
+@@ -1,20 +1,20 @@
+ {
+   "aarch64-darwin": {
+-    "version": "1.7.0",
++    "version": "1.7.1",
+     "vscodeVersion": "1.97.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/69a900001328c5e276063fc33dcff89076073a54/Windsurf-darwin-arm64-1.7.0.zip",
+-    "sha256": "06bbc970a2e69891469ece36d435e8e1da91bcf688beeeff189321455154c523"
++    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/b21eedafd0e27ae3d0a6e454346f7b02178f0949/Windsurf-darwin-arm64-1.7.1.zip",
++    "sha256": "e1d027b245e33fb7b58810f0cfc81678e2523a031e72727656493f3b494d43f4"
+   },
+   "x86_64-darwin": {
+-    "version": "1.7.0",
++    "version": "1.7.1",
+     "vscodeVersion": "1.97.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/69a900001328c5e276063fc33dcff89076073a54/Windsurf-darwin-x64-1.7.0.zip",
+-    "sha256": "772947281470ec2f4feea93781c99b7b0d17f46e2aec891f9775f52f9fe83f23"
++    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/b21eedafd0e27ae3d0a6e454346f7b02178f0949/Windsurf-darwin-x64-1.7.1.zip",
++    "sha256": "83da485cfb75051b2f2b843319845d1a9a11930c9bad46676ea42efc425211cb"
+   },
+   "x86_64-linux": {
+-    "version": "1.7.0",
++    "version": "1.7.1",
+     "vscodeVersion": "1.97.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/69a900001328c5e276063fc33dcff89076073a54/Windsurf-linux-x64-1.7.0.tar.gz",
+-    "sha256": "d871d33417409c418abf5947fdc57123aea2d85d2993593ad1029ec9423b0b4c"
++    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/b21eedafd0e27ae3d0a6e454346f7b02178f0949/Windsurf-linux-x64-1.7.1.tar.gz",
++    "sha256": "f868e2cc5fc8908eab8fd478058f5ac212215630d8932d0099e3e137cad0c8a5"
+   }
+ }

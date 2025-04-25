@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonia: 2.0.1 -> 2.1.0
-Date: Fri, 25 Apr 2025 22:01:02 +0000
-Message-ID: <401793.c2831510676@nixpkgs.nixlore.dev>
-In-Reply-To: <401793@nixpkgs.nixlore.dev>
-References: <401793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
+Date: Fri, 25 Apr 2025 22:02:10 +0000
+Message-ID: <401584.rc2060946460@nixpkgs.nixlore.dev>
+In-Reply-To: <401584.rc2060940670@nixpkgs.nixlore.dev>
+References: <401584@nixpkgs.nixlore.dev> <401584.rc2060940670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401793#issuecomment-2831510676
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2060946460
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    hash = "sha256-sGbjFPidPncCu9LqaeClrXoKQUzhbR1XbX8RoLuz+N8=";
+> +  };
+> +
+> +  buildInputs = [
+> +    cmake
+> +  ];
+> +
+> +  nativeBuildInputs = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401793`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- harmonia
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- harmonia
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- harmonia
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- harmonia
+yeah I think you are right, the runtimeDeps should be the kdePackages and the stuff I have in the nativeBuildInputs, im going to push with the change thanks!

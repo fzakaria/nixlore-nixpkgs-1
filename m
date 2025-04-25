@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: taskbook
-Date: Fri, 25 Apr 2025 01:43:44 +0000
-Message-ID: <401580.c2829192837@nixpkgs.nixlore.dev>
-In-Reply-To: <401580@nixpkgs.nixlore.dev>
-References: <401580@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Faugus-Launcher
+Date: Fri, 25 Apr 2025 01:44:10 +0000
+Message-ID: <401569.c2829193214@nixpkgs.nixlore.dev>
+In-Reply-To: <401569@nixpkgs.nixlore.dev>
+References: <401569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401580#issuecomment-2829192837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401569#issuecomment-2829193214
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

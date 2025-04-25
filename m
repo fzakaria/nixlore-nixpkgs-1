@@ -1,80 +1,32 @@
 From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emilua: 0.11.4 -> 0.11.6
-Date: Fri, 25 Apr 2025 01:14:02 +0000
-Message-ID: <401593.patch.ce715d80becf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emilua: fix hash
+Date: Fri, 25 Apr 2025 01:14:03 +0000
+Message-ID: <401593.patch.86e9dfb865d4@nixpkgs.nixlore.dev>
 In-Reply-To: <401593@nixpkgs.nixlore.dev>
 References: <401593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401593/commits/ce715d80becfb1c954b43a28a5d836fc9a278a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401593/commits/86e9dfb865d4c0da9e5a6af696d70e27935959ad
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Lucas Eduardo <lucas59356@gmail.com>
 ---
- .../interpreters/emilua/default.nix           | 30 ++-----------------
- 1 file changed, 2 insertions(+), 28 deletions(-)
+ pkgs/development/interpreters/emilua/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index 9610d3fc7a1a..0a80f9f9f645 100644
+index 0a80f9f9f645..c9101377e91d 100644
 --- a/pkgs/development/interpreters/emilua/default.nix
 +++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   meson,
-   ninja,
--  fetchFromGitHub,
-   fetchFromGitLab,
-   re2c,
-   gperf,
-@@ -28,39 +27,15 @@
-   emilua, # this package
- }:
- 
--let
--  trial-protocol-wrap = fetchFromGitHub {
--    owner = "breese";
--    repo = "trial.protocol";
--    rev = "79149f604a49b8dfec57857ca28aaf508069b669";
--    sparseCheckout = [
--      "include"
--    ];
--    hash = "sha256-QpQ70KDcJyR67PtOowAF6w48GitMJ700B8HiEwDA5sU=";
--    postFetch = ''
--      rm $out/*.*
--      mkdir -p $out/lib/pkgconfig
--      cat > $out/lib/pkgconfig/trial-protocol.pc << EOF
--        Name: trial.protocol
--        Version: 0-unstable-2023-02-10
--        Description:  C++ header-only library with parsers and generators for network wire protocols
--        Requires:
--        Libs:
--        Cflags:
--      EOF
--    '';
--  };
--in
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "emilua";
--  version = "0.11.4";
-+  version = "0.11.6";
- 
-   src = fetchFromGitLab {
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "emilua";
      repo = "emilua";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-CVEBFySsGT0f16Dim1Pw1GdDM0fWUKieRZyxHaDH3O4=";
-+    hash = "sha256-0mv3z7zbpl7z7amcak0f0w7hg4w39fap2wvw33chj0pw1929zxdg=";
+-    hash = "sha256-0mv3z7zbpl7z7amcak0f0w7hg4w39fap2wvw33chj0pw1929zxdg=";
++    hash = "sha256-r/WfRAr8AgnZGHxzcZVLg5MHDwcOTMWqOv/Qu/75Y1c=";
    };
  
    propagatedBuildInputs = [
-@@ -74,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
-     liburing
-     openssl
-     cereal
--    trial-protocol-wrap
-   ];
- 
-   nativeBuildInputs = [

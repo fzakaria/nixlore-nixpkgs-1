@@ -1,15 +1,16 @@
-From: "kranich" <kranich@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.vim-tmux-navigator: unstable-2022-08-21 -> unstable-2025-04-25
-Date: Fri, 25 Apr 2025 13:30:00 +0000
-Message-ID: <401748.c2830442342@nixpkgs.nixlore.dev>
-In-Reply-To: <401748@nixpkgs.nixlore.dev>
-References: <401748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox: fix cross
+Date: Fri, 25 Apr 2025 13:32:24 +0000
+Message-ID: <401687.c2830448604@nixpkgs.nixlore.dev>
+In-Reply-To: <401687@nixpkgs.nixlore.dev>
+References: <401687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401748#issuecomment-2830442342
-X-GitHub-Login: kranich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401687#issuecomment-2830448604
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had forgotten to update the checksum. Superseded by https://github.com/NixOS/nixpkgs/pull/401761.
+![image](https://github.com/user-attachments/assets/f5339c4c-e0b0-42d5-9864-de944a553c40)
+aarch64linux build machine, build artifact running on x86_64-linux

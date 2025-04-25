@@ -1,35 +1,15 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unshieldv3: init at 0.2.2
-Date: Fri, 25 Apr 2025 13:29:49 +0000
-Message-ID: <401312.c2830441947@nixpkgs.nixlore.dev>
-In-Reply-To: <401312@nixpkgs.nixlore.dev>
-References: <401312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scenedetect: init at 0.6.6
+Date: Fri, 25 Apr 2025 13:47:29 +0000
+Message-ID: <401450.merged.1745588849@nixpkgs.nixlore.dev>
+In-Reply-To: <401450@nixpkgs.nixlore.dev>
+References: <401450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401312#issuecomment-2830441947
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401450
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to v0.2.2 which integrates the patch. Dropped the patch. Re-tested the execution, appears to be good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401312`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- unshieldv3
+Merged into master as 45f3a118d07f7d8fbeef7293861fcc5cbe6e7037.

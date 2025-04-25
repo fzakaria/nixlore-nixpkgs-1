@@ -1,38 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/69] buildkit: 0.20.2 -> 0.21.0
-Date: Fri, 25 Apr 2025 19:07:31 +0000
-Message-ID: <401848.patch.1491c478345b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/69] picocrypt: 1.47 -> 1.48
+Date: Fri, 25 Apr 2025 19:07:32 +0000
+Message-ID: <401848.patch.9c5857356fe7@nixpkgs.nixlore.dev>
 In-Reply-To: <401848@nixpkgs.nixlore.dev>
 References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/1491c478345b794123c6310d91329325a5144d3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/9c5857356fe7087c636a6f6d0a55891d0dbaf7bb
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buildkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pi/picocrypt/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
-index 210e4d6f61cb..abd9b401f6ba 100644
---- a/pkgs/by-name/bu/buildkit/package.nix
-+++ b/pkgs/by-name/bu/buildkit/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/pi/picocrypt/package.nix b/pkgs/by-name/pi/picocrypt/package.nix
+index 82400038c397..3700983f5760 100644
+--- a/pkgs/by-name/pi/picocrypt/package.nix
++++ b/pkgs/by-name/pi/picocrypt/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGo124Module,
++  buildGoModule,
+   fetchFromGitHub,
+   stdenv,
+   copyDesktopItems,
+@@ -13,20 +13,20 @@
+   wrapGAppsHook3,
+ }:
  
- buildGoModule rec {
-   pname = "buildkit";
--  version = "0.20.2";
-+  version = "0.21.0";
+-buildGo124Module rec {
++buildGoModule (finalAttrs: {
+   pname = "picocrypt";
+-  version = "1.47";
++  version = "1.48";
  
    src = fetchFromGitHub {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${version}";
--    hash = "sha256-2zLXkiouPLmjxveoggsr+WUmdcZEN+FzeiVR1Dk6EA8=";
-+    hash = "sha256-0QzbRswTPfO2U6lrClpAsH2QbTfE7JcMjv1Qt033UZs=";
+     owner = "Picocrypt";
+     repo = "Picocrypt";
+-    tag = version;
+-    hash = "sha256-O/n9dJz8cdJwldOXnsG8W8OZU5WeSmNys746HxRHvdc=";
++    tag = finalAttrs.version;
++    hash = "sha256-Gvh6t/jFRBCX+I9CYkXV265PiRSSvH6qAgkU0fA/v4A=";
    };
  
-   vendorHash = null;
+-  sourceRoot = "${src.name}/src";
++  sourceRoot = "${finalAttrs.src.name}/src";
+ 
+-  vendorHash = "sha256-9xB0D5Og/eiWUZGMog6lBoze4GrdvBOtNAKcMc3AdIE=";
++  vendorHash = "sha256-HvtQFoAK4+DX2Mwzf5f39tTnxJcH7Dox/otlvPVczeA=";
+ 
+   ldflags = [
+     "-s"
+@@ -60,7 +60,7 @@ buildGo124Module rec {
+       name = "Picocrypt";
+       exec = "picocrypt-gui";
+       icon = "picocrypt";
+-      comment = meta.description;
++      comment = finalAttrs.meta.description;
+       desktopName = "Picocrypt";
+       categories = [ "Utility" ];
+     })
+@@ -69,9 +69,9 @@ buildGo124Module rec {
+   meta = {
+     description = "Very small, very simple, yet very secure encryption tool, written in Go";
+     homepage = "https://github.com/Picocrypt/Picocrypt";
+-    changelog = "https://github.com/Picocrypt/Picocrypt/blob/${version}/Changelog.md";
++    changelog = "https://github.com/Picocrypt/Picocrypt/blob/${finalAttrs.version}/Changelog.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ ryand56 ];
+     mainProgram = "picocrypt-gui";
+   };
+-}
++})

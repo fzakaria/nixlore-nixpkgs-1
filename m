@@ -1,21 +1,15 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] ixgbe: 6.0.6
-Date: Fri, 25 Apr 2025 11:11:24 +0000
-Message-ID: <401348.r2793750748@nixpkgs.nixlore.dev>
-In-Reply-To: <401348@nixpkgs.nixlore.dev>
-References: <401348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] fedifetcher: 7.1.15 -> 7.1.16
+Date: Fri, 25 Apr 2025 11:26:33 +0000
+Message-ID: <401362.merged.1745580393@nixpkgs.nixlore.dev>
+In-Reply-To: <401362@nixpkgs.nixlore.dev>
+References: <401362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401348#pullrequestreview-2793750748
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401362
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for your contribution, however as it stands now, it doesn't meet [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), included but not limited to: commit message, pull request name. Additionally, it `linuxPackages.ixgbe` and `linuxPackages_latest.ixgbe` fail to build.
-
-If you want to add package to nixpkgs, you should aslo become its maintainer.
-
-Consider adding [update script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates) to the package.
+Merged into release-24.11 as 5ac2dcef2a0908e54c65a5442c46dafb4e13a94f.

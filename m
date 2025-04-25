@@ -1,91 +1,43 @@
-From: "Matt Field" <matt@mild.systems>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/73] fluxcd-operator: init at 0.19.0
-Date: Fri, 25 Apr 2025 18:55:22 +0000
-Message-ID: <401842.patch.869aae7927e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/73] python313Packages.pyoverkiz: 1.17.0 -> 1.17.1
+Date: Fri, 25 Apr 2025 18:55:23 +0000
+Message-ID: <401842.patch.6dbd555f0626@nixpkgs.nixlore.dev>
 In-Reply-To: <401842@nixpkgs.nixlore.dev>
 References: <401842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/869aae7927e42045befaa1bd91fb001c80781835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401842/commits/6dbd555f06266c98bc09fcae923a0124e57e7a68
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxcd-operator/package.nix | 66 +++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/fl/fluxcd-operator/package.nix
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.17.0...refs/tags/v1.17.1
 
-diff --git a/pkgs/by-name/fl/fluxcd-operator/package.nix b/pkgs/by-name/fl/fluxcd-operator/package.nix
-new file mode 100644
-index 000000000000..dac5909a448f
---- /dev/null
-+++ b/pkgs/by-name/fl/fluxcd-operator/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  buildGo124Module,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
-+  stdenv,
-+}:
-+buildGo124Module (finalAttrs: {
-+  pname = "fluxcd-operator";
-+  version = "0.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "controlplaneio-fluxcd";
-+    repo = "fluxcd-operator";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2AkO8nie2ep3ASy0hkM9JEryv0ekyRNPkCoZ3WgBQwU=";
-+  };
-+
-+  vendorHash = "sha256-sQhp89AzICeu3oRVh3ys93PyeU5A24T36QwQsHxMSaY=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.VERSION=${finalAttrs.version}"
-+  ];
-+
-+  subPackages = [ "cmd/cli" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/flux-operator";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  env.CGO_ENABLED = 0;
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    mv $out/bin/cli $out/bin/flux-operator
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd flux-operator \
-+        --$shell <($out/bin/flux-operator completion $shell)
-+    done
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Kubernetes controller for managing the lifecycle of Flux CD";
-+    homepage = "https://fluxcd.control-plane.io/operator/";
-+    downloadPage = "https://github.com/controlplaneio-fluxcd/flux-operator";
-+    longDescription = ''
-+      The Flux Operator is a Kubernetes CRD controller that manages the lifecycle of CNCF Flux CD
-+      and the ControlPlane enterprise distribution. The operator extends Flux with self-service
-+      capabilities and preview environments for GitLab and GitHub pull requests testing.
-+    '';
-+    changelog = "https://github.com/controlplaneio-fluxcd/flux-operator/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      mattfield
-+    ];
-+    mainProgram = "flux-operator";
-+  };
-+})
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.17.1
+---
+ pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index 44c1beab99bc..7166e055faa3 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyoverkiz";
+-  version = "1.17.0";
++  version = "1.17.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "iMicknl";
+     repo = "python-overkiz-api";
+     tag = "v${version}";
+-    hash = "sha256-z7d6tQZX0F39O0hC7QuGBx3mKsL3Ga+2QaBVYdRkwNo=";
++    hash = "sha256-6M+bYpopcyOSV/lM8YR1bazoSsFpiXaHPYSCJReBmJ8=";
+   };
+ 
+   build-system = [ poetry-core ];

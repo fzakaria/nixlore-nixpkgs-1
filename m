@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 2.5.16.0 -> 3.0.5.0
-Date: Fri, 25 Apr 2025 12:43:18 +0000
-Message-ID: <363100.closed.1745584998@nixpkgs.nixlore.dev>
-In-Reply-To: <363100@nixpkgs.nixlore.dev>
-References: <363100@nixpkgs.nixlore.dev>
+Subject: Re: hardware.nvidia-container-toolkit.enable works not as intended
+Date: Fri, 25 Apr 2025 13:39:29 +0000
+Message-ID: <363505.c2830466456@nixpkgs.nixlore.dev>
+In-Reply-To: <363505@nixpkgs.nixlore.dev>
+References: <363505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363100
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363505#issuecomment-2830466456
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing, as https://github.com/NixOS/nixpkgs/issues/363505#issuecomment-2665190781 is correct, the argument changes with CDI.

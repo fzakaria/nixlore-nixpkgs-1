@@ -1,27 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scenedetect: init at 0.6.6
-Date: Fri, 25 Apr 2025 09:05:45 +0000
-Message-ID: <401450.rc2059857411@nixpkgs.nixlore.dev>
-In-Reply-To: <401450.rc2059362741@nixpkgs.nixlore.dev>
-References: <401450@nixpkgs.nixlore.dev> <401450.rc2059362741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] telepathy-logger: revert drop
+Date: Fri, 25 Apr 2025 09:09:38 +0000
+Message-ID: <401149.c2829824352@nixpkgs.nixlore.dev>
+In-Reply-To: <401149@nixpkgs.nixlore.dev>
+References: <401149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401450#discussion_r2059857411
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401149#issuecomment-2829824352
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scenedetect/default.nix b/pkgs/development/python-modules/scenedetect/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Python and OpenCV-based scene cut/transition detection program & library";
-> +    homepage = "https://www.scenedetect.com";
-> +    changelog = "https://github.com/Breakthrough/PySceneDetect/releases/tag/v${version}-release";
-> +    mainProgram = "scenedetect";
-> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> Is this ready for review?
 
-Afaik building from source is already the default in nixpkgs, so I assume this only needs to be specified if you deviate from that. Also, looking at other packages, specifiying `sourceProvenance = [ fromSource ]` explicitly doesn't seem to be too common. Anyway, I definitely wouldn't consider this a blocker, so feel free to just mark this as resolved.
+https://github.com/NixOS/nixpkgs/pull/400308#issuecomment-2824672109
+https://github.com/NixOS/nixpkgs/pull/400308#issuecomment-2824686720
+
+As pointed out by @jtojnar , the uses that i seemingly missed (= loaded dynamically without a specifically declared package dependency) are in fact not actually present anymore. Therefore it is questionable whether this is actually needed. Until anyone has an actual declared need for `telepathy-logger` it should stay gone. If anyone has an actual need, i'll undraft this.

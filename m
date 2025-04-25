@@ -1,25 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
-Date: Fri, 25 Apr 2025 11:25:44 +0000
-Message-ID: <399404.c2830151398@nixpkgs.nixlore.dev>
-In-Reply-To: <399404@nixpkgs.nixlore.dev>
-References: <399404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-slice: init at 1.4.2
+Date: Fri, 25 Apr 2025 12:20:15 +0000
+Message-ID: <399375.rc2060139949@nixpkgs.nixlore.dev>
+In-Reply-To: <399375.patch.aad059a6f6b9@nixpkgs.nixlore.dev>
+References: <399375@nixpkgs.nixlore.dev> <399375.patch.aad059a6f6b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#issuecomment-2830151398
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399375#discussion_r2060139949
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, another thing I found:
+> diff --git a/pkgs/by-name/ku/kubectl-slice/package.nix b/pkgs/by-name/ku/kubectl-slice/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +buildGo124Module rec {
+> +  pname = "kubectl-slice";
+> +  version = "1.4.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "patrickdappollonio";
+> +    repo = pname;
 
-Try using the fetcher on `mx-puppet-discord`'s lockfile.
-(do note that it has been marked as broken because it wanted to use the now removed nodejs_18)
-
-The lockfile has some lines with the following resolution value:
-```
-  resolution: "@mx-puppet/better-discord.js@npm:12.5.1::__archiveUrl=https%3A%2F%2Fgitlab.com%2Fapi%2Fv4%2Fprojects%2F35796068%2Fpackages%2Fnpm%2F%40mx-puppet%2Fbetter-discord.js%2F-%2F%40mx-puppet%2Fbetter-discord.js-12.5.1.tgz"
-```
-
-which the fetcher cannot handle
+Use of pname like this is an anti pattern and discouraged.

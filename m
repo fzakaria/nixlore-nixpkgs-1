@@ -1,40 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-greeter: Explicitly add gala
-Date: Fri, 25 Apr 2025 13:47:13 +0000
-Message-ID: <401767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-greeter: Explicitly add gala
+Date: Fri, 25 Apr 2025 13:47:14 +0000
+Message-ID: <401767.patch.ed850f9a2092@nixpkgs.nixlore.dev>
+In-Reply-To: <401767@nixpkgs.nixlore.dev>
+References: <401767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401767/commits/ed850f9a2092d68563a1482a2c1d9b98a683c5e0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is for the io.elementary.desktop.background schema, so this in-theory works without the Pantheon desktop.
+This is for the io.elementary.desktop.background schema, so this
+in-theory works without the Pantheon desktop.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes https://github.com/NixOS/nixpkgs/issues/399648.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/401767
-base-commit: 9fa3b2ff2b3d4619aba38b8dfd5300cff74be37c
+ pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+index c76592c322c6..7297f513c8e6 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+@@ -15,6 +15,7 @@
+   granite,
+   libgee,
+   libhandy,
++  gala,
+   gnome-desktop,
+   gnome-settings-daemon,
+   mutter,
+@@ -64,6 +65,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     accountsservice
+     elementary-icon-theme
++    gala # for io.elementary.desktop.background
+     gnome-desktop
+     gnome-settings-daemon
+     gdk-pixbuf

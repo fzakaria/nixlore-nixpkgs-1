@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eduvpn-client: symlink share folder into package root
-Date: Fri, 25 Apr 2025 10:29:19 +0000
-Message-ID: <401237.merged.1745576959@nixpkgs.nixlore.dev>
-In-Reply-To: <401237@nixpkgs.nixlore.dev>
-References: <401237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apksigner: 34.0.5-unstable-2024-03-06 -> 35.0.6-unstable-2024-11-15
+Date: Fri, 25 Apr 2025 10:29:26 +0000
+Message-ID: <401142.rc2059985925@nixpkgs.nixlore.dev>
+In-Reply-To: <401142.patch.24c8842a24aa@nixpkgs.nixlore.dev>
+References: <401142@nixpkgs.nixlore.dev> <401142.patch.24c8842a24aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401237
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401142#discussion_r2059985925
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648e074406f09863e1a7319e0e322cd6cb4aa3a8.
+> diff --git a/pkgs/by-name/ap/apksigner/package.nix b/pkgs/by-name/ap/apksigner/package.nix
+> @@ -56,18 +37,37 @@ stdenv.mkDerivation rec {
+> [...]
+> -    maintainers = with maintainers; [ linsui ] ++ lib.teams.android.members;
+> +    maintainers =
+> +      with maintainers;
+> +      [
+> +        linsui
+> +        fliegendewurst
+> +      ]
+> +      ++ lib.teams.android.members;
+
+Use the new teams attribute here.

@@ -1,23 +1,16 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: fix cross build
-Date: Fri, 25 Apr 2025 07:32:48 +0000
-Message-ID: <401554.rc2059715936@nixpkgs.nixlore.dev>
-In-Reply-To: <401554.rc2059518856@nixpkgs.nixlore.dev>
-References: <401554@nixpkgs.nixlore.dev> <401554.rc2059518856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] openimageio: 2.5.16.0 -> 3.0.5.0
+Date: Fri, 25 Apr 2025 07:33:37 +0000
+Message-ID: <401089.c2829605132@nixpkgs.nixlore.dev>
+In-Reply-To: <401089@nixpkgs.nixlore.dev>
+References: <401089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554#discussion_r2059715936
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401089#issuecomment-2829605132
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-> @@ -31,7 +31,7 @@
->    libXrandr,
->    x11Support ? true,
->    waylandSupport ? true,
-> -  nvidiaSupport ? true,
-> +  nvidiaSupport ? stdenv.hostPlatform == stdenv.buildPlatform,
-
-Maybe both conditions in an `&&` might make sense though
+@gador Thanks for your review! The tag itself wasn’t changed. However, a subtle mistake was made when I changed
+`openimageio.overrideAttrs(finalAttrs: prevAttrs: { ... })` to `openimageio.overrideAttrs (finalAttrs: { ... })`. In this case, `finalAttrs` is actually bound to `prevAttrs`, which caused us to reference the wrong version. To avoid this, I’ve switched to using the `let ... in` pattern.

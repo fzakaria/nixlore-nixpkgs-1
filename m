@@ -1,19 +1,27 @@
-From: "snpschaaf" <snpschaaf@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mkdocs-drawio-exporter: 0.10.1 -> 0.10.2
-Date: Fri, 25 Apr 2025 06:45:46 +0000
-Message-ID: <401483.r2793145691@nixpkgs.nixlore.dev>
-In-Reply-To: <401483@nixpkgs.nixlore.dev>
-References: <401483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] beeper: fix post extract commands and prevent updates
+Date: Fri, 25 Apr 2025 06:47:28 +0000
+Message-ID: <401415.rc2059657037@nixpkgs.nixlore.dev>
+In-Reply-To: <401415.rc2059325123@nixpkgs.nixlore.dev>
+References: <401415@nixpkgs.nixlore.dev> <401415.rc2059325123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401483#pullrequestreview-2793145691
-X-GitHub-Login: snpschaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401415#discussion_r2059657037
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+> @@ -15,19 +15,27 @@ let
+> [...]
+> +      # prevent updates
+> +      sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $out/resources/app/build/main/main-entry-*.mjs
+> +    '';
+>    };
+>  in
+> -appimageTools.wrapType2 {
+> -  inherit pname version src;
+> +appimageTools.wrapAppImage {
 
-LGTM
-
-Reviewed-by: snpschaaf <snpschaaf@users.noreply.github.com>
+Another option would be to avoid using nix-update in the update script, since it's not that difficult to replace version and hash by other means. See for example https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/tr/trilium-next-desktop/update.sh

@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Modular services
-Date: Fri, 25 Apr 2025 09:08:18 +0000
-Message-ID: <372170.rc2059860905@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 09:12:57 +0000
+Message-ID: <372170.rc2059868438@nixpkgs.nixlore.dev>
 In-Reply-To: <372170.rc1941876900@nixpkgs.nixlore.dev>
 References: <372170@nixpkgs.nixlore.dev> <372170.rc1941876900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r2059860905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r2059868438
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStart = [
 > +          (lib.escapeShellArgs ([ config.process.executable ] ++ config.process.args))
 
-I'd like to avoid making this code more NixOS-specific than necessary, so I've opted to expose this function as `systemd.functions.escapeShellArgs`, so that I can bring in `systemdPackage` instead of a broad `utils`, which would then be (ab)used by service modules.
+- Opened https://github.com/NixOS/nixpkgs/pull/401680,
+  hope that's ok

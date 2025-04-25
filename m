@@ -1,22 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: fix cross build
-Date: Fri, 25 Apr 2025 10:17:50 +0000
-Message-ID: <401554.rc2059970911@nixpkgs.nixlore.dev>
-In-Reply-To: <401554.patch.a9129be240bc@nixpkgs.nixlore.dev>
-References: <401554@nixpkgs.nixlore.dev> <401554.patch.a9129be240bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensta: init at 0-unstable-2025-04-24
+Date: Fri, 25 Apr 2025 10:25:12 +0000
+Message-ID: <401446.rc2059980597@nixpkgs.nixlore.dev>
+In-Reply-To: <401446.patch.505b0253a1de@nixpkgs.nixlore.dev>
+References: <401446@nixpkgs.nixlore.dev> <401446.patch.505b0253a1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554#discussion_r2059970911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401446#discussion_r2059980597
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-> @@ -186,7 +186,6 @@ stdenv.mkDerivation (finalAttrs: {
->      # Only the headers are used from these packages
->      # The corresponding libraries are loaded at runtime from the app's runpath
->      ++ lib.optional x11Support libX11
-> -    ++ lib.optional waylandSupport wayland
+> diff --git a/pkgs/by-name/op/opensta/package.nix b/pkgs/by-name/op/opensta/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    flex
+> +    git
+> +    eigen
+> +    cudd
+> +    swig
+> +  ];
+> +
+> +  buildInputs = lib.optional stdenv.isLinux libzip ++ [ tcl ];
 
-Should we set strictDeps?
+I fear you may have mixed up a few build and run‐time dependencies. This often works for native builds because the default `stdenv` is very lax, but it will probably break cross builds. Enabling `strictDeps` is very helpful to diagnose the issues.
+
+```suggestion
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    cmake
+    bison
+    flex
+    git
+    swig
+    tcl
+  ];
+
+  buildInputs = lib.optional stdenv.isLinux libzip ++ [
+    cudd
+    eigen
+    flex
+    tcl
+  ];
+```

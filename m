@@ -1,50 +1,47 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yarn-berry.yarn-berry-fetcher: 1.0.1 -> 1.1.0
+Subject: [PATCH 1/1] llvm: print output when running tests
 Date: Fri, 25 Apr 2025 17:06:20 +0000
-Message-ID: <401813.patch.a95222960026@nixpkgs.nixlore.dev>
-In-Reply-To: <401813@nixpkgs.nixlore.dev>
-References: <401813@nixpkgs.nixlore.dev>
+Message-ID: <401814.patch.4e8b25a6ff9b@nixpkgs.nixlore.dev>
+In-Reply-To: <401814@nixpkgs.nixlore.dev>
+References: <401814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401813/commits/a95222960026c7eb36d36d5d07308366f0c6ebdd
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401814/commits/4e8b25a6ff9b8ef89879303444c104660e8ceca5
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://cyberchaos.dev/yuka/yarn-berry-fetcher/-/compare/1.0.1...1.2.1?w=1
-
-- Implemented support for __archiveUrl bindings
-- Solved performance issues with many small files
-- Improved help output (By @euank)
 ---
- pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../compilers/llvm/common/llvm/default.nix     | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-index aced36b9b700..df15e691d95f 100644
---- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-@@ -13,18 +13,18 @@
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index d2f9e711f653..d0c4f9b5da72 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -548,19 +548,11 @@ stdenv.mkDerivation (
+         ));
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yarn-berry-${toString berryVersion}-fetcher";
--  version = "1.0.1";
-+  version = "1.2.1";
+     # Workaround for configure flags that need to have spaces
+-    preConfigure =
+-      if lib.versionAtLeast release_version "15" then
+-        ''
+-          cmakeFlagsArray+=(
+-            -DLLVM_LIT_ARGS="-svj''${NIX_BUILD_CORES} --no-progress-bar"
+-          )
+-        ''
+-      else
+-        ''
+-          cmakeFlagsArray+=(
+-            -DLLVM_LIT_ARGS='-svj''${NIX_BUILD_CORES} --no-progress-bar'
+-          )
+-        '';
++    preConfigure = ''
++      cmakeFlagsArray+=(
++        -DLLVM_LIT_ARGS="--verbose -j''${NIX_BUILD_CORES}"
++      )
++    '';
  
-   src = fetchFromGitLab {
-     domain = "cyberchaos.dev";
-     owner = "yuka";
-     repo = "yarn-berry-fetcher";
--    tag = "1.0.1";
--    hash = "sha256-v92+aeGmT151TvcW7FvuooF3g+opdZw7QHY+CcLweJE=";
-+    tag = "1.2.1";
-+    hash = "sha256-gBre1LGyDVhikigWoWWW5qZyDCHp4lDONPqg1CRtaFM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-TR9FT95WAaiRvoYBXeT0U6agF94BAdMswNncYysESKo=";
-+  cargoHash = "sha256-KNVfwv+qaJEu3TqhCKpiTfuRvFIFcHstcpjre/QXDso=";
- 
-   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
-   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
+     # E.g. Mesa uses the build-id as a cache key (see #93946):
+     LDFLAGS = optionalString (

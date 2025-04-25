@@ -1,33 +1,69 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python312Packages.torchaudio: add GaetanLepage to maintainers
-Date: Fri, 25 Apr 2025 16:44:38 +0000
-Message-ID: <401807.patch.b16d4aafb733@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python312Packages.torchvision: 0.21.0 -> 0.22.0
+Date: Fri, 25 Apr 2025 16:44:39 +0000
+Message-ID: <401807.patch.6b2e25201ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <401807@nixpkgs.nixlore.dev>
 References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807/commits/b16d4aafb7334bbf2634b0aaaaf0d59976b89f8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807/commits/6b2e25201ddc2d9105e0a1cc409708c7139b8acc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchaudio/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Diff:
+https://github.com/pytorch/vision/compare/refs/tags/v0.21.0...refs/tags/v0.22.0
 
-diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-index 62e2a881e5e6..b68d1e982e2a 100644
---- a/pkgs/development/python-modules/torchaudio/default.nix
-+++ b/pkgs/development/python-modules/torchaudio/default.nix
-@@ -162,6 +162,9 @@ buildPythonPackage rec {
-     platforms =
-       lib.platforms.linux
-       ++ lib.optionals (!cudaSupport && !rocmSupport) lib.platforms.darwin;
--    maintainers = with lib.maintainers; [ junjihashimoto ];
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      junjihashimoto
-+    ];
+Changelog: https://github.com/pytorch/vision/releases/tag/v0.22.0
+---
+ .../python-modules/torchvision/default.nix    | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+index c7af5d89b760..6c2dc697492c 100644
+--- a/pkgs/development/python-modules/torchvision/default.nix
++++ b/pkgs/development/python-modules/torchvision/default.nix
+@@ -29,7 +29,7 @@ let
+   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+ 
+   pname = "torchvision";
+-  version = "0.21.0";
++  version = "0.22.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -40,7 +40,7 @@ buildPythonPackage {
+     owner = "pytorch";
+     repo = "vision";
+     tag = "v${version}";
+-    hash = "sha256-eDWw1Lt/sUc2Xt6cqOM5xaOfmsm+NEL5lZO+cIJKMtU=";
++    hash = "sha256-+70Rhfma4dM5tRlYNz0cuuTIxRbYf6dsnAhvkw7a5kM=";
    };
- }
+ 
+   nativeBuildInputs = [
+@@ -71,15 +71,15 @@ buildPythonPackage {
+     scipy
+   ];
+ 
+-  preConfigure =
+-    ''
+-      export TORCHVISION_INCLUDE="${libjpeg_turbo.dev}/include/"
+-      export TORCHVISION_LIBRARY="${libjpeg_turbo}/lib/"
+-    ''
+-    + lib.optionalString cudaSupport ''
+-      export TORCH_CUDA_ARCH_LIST="${lib.concatStringsSep ";" cudaCapabilities}"
+-      export FORCE_CUDA=1
+-    '';
++  env =
++    {
++      TORCHVISION_INCLUDE = "${libjpeg_turbo.dev}/include/";
++      TORCHVISION_LIBRARY = "${libjpeg_turbo}/lib/";
++    }
++    // lib.optionalAttrs cudaSupport {
++      TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" cudaCapabilities}";
++      FORCE_CUDA = 1;
++    };
+ 
+   # tests download big datasets, models, require internet connection, etc.
+   doCheck = false;

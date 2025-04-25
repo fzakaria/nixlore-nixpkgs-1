@@ -1,48 +1,44 @@
-From: "Jairo Llopis" <yajo.sk8@gmail.com>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/69] joplin-desktop: 3.1.24 -> 3.2.13
-Date: Fri, 25 Apr 2025 19:07:27 +0000
-Message-ID: <401848.patch.c252ce32740d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/69] python12Packages.textual-image: enable tests
+Date: Fri, 25 Apr 2025 19:07:28 +0000
+Message-ID: <401848.patch.7688f425bab8@nixpkgs.nixlore.dev>
 In-Reply-To: <401848@nixpkgs.nixlore.dev>
 References: <401848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/c252ce32740d1efe70e617d8f4c061bdab8bf6b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401848/commits/7688f425bab8bd99b91dbaf9afae5b6f88a89f39
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: HHR2020 <76608828+HHR2020@users.noreply.github.com>
 ---
- pkgs/by-name/jo/joplin-desktop/release-data.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/textual-image/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index 0416b67a8273..3d0d7593ee53 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "3.1.24",
-+  "version": "3.2.13",
-   "x86_64-linux": {
--    "url": "https://github.com/laurent22/joplin/releases/download/v3.1.24/Joplin-3.1.24.AppImage",
--    "sha256": "089drwwzxc2vysr74scripx5s6i1cw3jq6wmnl3z1zh9mkh42q92"
-+    "url": "https://github.com/laurent22/joplin/releases/download/v3.2.13/Joplin-3.2.13.AppImage",
-+    "sha256": "06xmm2annf3i8qfi8hclac3lgfssb2f3sx06vgabgsn67i8gid20"
-   },
-   "x86_64-darwin": {
--    "url": "https://github.com/laurent22/joplin/releases/download/v3.1.24/Joplin-3.1.24.dmg",
--    "sha256": "0mpi0ly4ivyr3q9vppngrvzndri896xyidlbzan2id1lgrfrbzir"
-+    "url": "https://github.com/laurent22/joplin/releases/download/v3.2.13/Joplin-3.2.13.dmg",
-+    "sha256": "1z9lp07z85jf1g2rwzn4q5kssfqqb921lfqgkjkjnz12padf3kpf"
-   },
-   "aarch64-darwin": {
--    "url": "https://github.com/laurent22/joplin/releases/download/v3.1.24/Joplin-3.1.24-arm64.dmg",
--    "sha256": "12wic91lab0j2n4z7x1yxf27a0scirqgchdq38y254j811jyxl8y"
-+    "url": "https://github.com/laurent22/joplin/releases/download/v3.2.13/Joplin-3.2.13-arm64.dmg",
-+    "sha256": "0r7rfka60vrynwxdfk71mbhdwxv2rivxqc2qpzrhmz26h8vksm3h"
-   }
--}
-\ No newline at end of file
-+}
+diff --git a/pkgs/development/python-modules/textual-image/default.nix b/pkgs/development/python-modules/textual-image/default.nix
+index 9449d2295752..90e866c8ad0c 100644
+--- a/pkgs/development/python-modules/textual-image/default.nix
++++ b/pkgs/development/python-modules/textual-image/default.nix
+@@ -9,6 +9,7 @@
+   # tests
+   pillow,
+   pytestCheckHook,
++  syrupy,
+ 
+   setuptools,
+ }:
+@@ -34,11 +35,12 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    syrupy
+   ];
+ 
+   pythonImportsCheck = [ "textual_image" ];
+ 
+-  doCheck = false; # tests require [syrupy](https://github.com/syrupy-project/syrupy)
++  doCheck = true;
+ 
+   meta = {
+     description = "Render images in the terminal with Textual and rich";

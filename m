@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrock: init at 1.1.2
-Date: Fri, 25 Apr 2025 20:45:24 +0000
-Message-ID: <393275.r2795246040@nixpkgs.nixlore.dev>
-In-Reply-To: <393275@nixpkgs.nixlore.dev>
-References: <393275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warehouse: init at 2.0.2
+Date: Fri, 25 Apr 2025 22:00:35 +0000
+Message-ID: <393407.merged.1745618435@nixpkgs.nixlore.dev>
+In-Reply-To: <393407@nixpkgs.nixlore.dev>
+References: <393407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393275#pullrequestreview-2795246040
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393407
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as f2178d9e42ea5ab1e1780d9f52c7cd2c12b5fa76.

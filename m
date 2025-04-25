@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiremock: 3.12.1 -> 3.13.0
-Date: Fri, 25 Apr 2025 21:47:03 +0000
-Message-ID: <401899.patch.a8ad7b31491b@nixpkgs.nixlore.dev>
-In-Reply-To: <401899@nixpkgs.nixlore.dev>
-References: <401899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
+Date: Fri, 25 Apr 2025 21:50:33 +0000
+Message-ID: <401856.r2795362449@nixpkgs.nixlore.dev>
+In-Reply-To: <401856@nixpkgs.nixlore.dev>
+References: <401856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401899/commits/a8ad7b31491bfc91c06ac3809ac5996251e7ffd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#pullrequestreview-2795362449
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiremock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wi/wiremock/package.nix b/pkgs/by-name/wi/wiremock/package.nix
-index b796e66c4164..c2d61c32f735 100644
---- a/pkgs/by-name/wi/wiremock/package.nix
-+++ b/pkgs/by-name/wi/wiremock/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "wiremock";
--  version = "3.12.1";
-+  version = "3.13.0";
- 
-   src = fetchurl {
-     url = "mirror://maven/org/wiremock/wiremock-standalone/${finalAttrs.version}/wiremock-standalone-${finalAttrs.version}.jar";
--    hash = "sha256-OoyH8wqvMQvLHPi4bTRodINMpqzZAdsvixm5qmqAZuI=";
-+    hash = "sha256-3Qqxrv6sf1Ch2JmSpaal1qtaJgtmD5UTcxWBblOAv5w=";
-   };
- 
-   dontUnpack = true;
+Builds, runs (even the cross build!), allows login and room encryption, complaints have been addressed. Lgtm.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>

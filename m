@@ -1,17 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyscf: 2.8.0 -> 2.9.0
-Date: Fri, 25 Apr 2025 11:36:23 +0000
-Message-ID: <400829.r2793838138@nixpkgs.nixlore.dev>
-In-Reply-To: <400829@nixpkgs.nixlore.dev>
-References: <400829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarif-converter: init at 0.9.4
+Date: Fri, 25 Apr 2025 13:10:56 +0000
+Message-ID: <400882.rc2060213859@nixpkgs.nixlore.dev>
+In-Reply-To: <400882.rc2057430447@nixpkgs.nixlore.dev>
+References: <400882@nixpkgs.nixlore.dev> <400882.rc2057430447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400829#pullrequestreview-2793838138
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400882#discussion_r2060213859
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sa/sarif-converter/package.nix b/pkgs/by-name/sa/sarif-converter/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/main $out/bin/sarif-converter
+> +  '';
+> +
+> +  doCheck = true;
+> +
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Added testers.testVersion and nix-update-script.

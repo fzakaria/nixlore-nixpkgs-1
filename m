@@ -1,99 +1,134 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.cwcwidth: fix on darwin, cleanup
-Date: Fri, 25 Apr 2025 15:05:57 +0000
-Message-ID: <401781.patch.214336134a5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.translate-toolkit: 3.15.1 -> 3.15.2
+Date: Fri, 25 Apr 2025 15:05:58 +0000
+Message-ID: <401781.patch.b1d4b4b53e32@nixpkgs.nixlore.dev>
 In-Reply-To: <401781@nixpkgs.nixlore.dev>
 References: <401781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401781/commits/214336134a5e2eb9af4e027a9d06e4d6f59113c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401781/commits/b1d4b4b53e325b883b5148667319d165407eb59e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/3.15.2.html
 ---
- .../python-modules/cwcwidth/default.nix       | 47 +++++++++++--------
- 1 file changed, 27 insertions(+), 20 deletions(-)
+ .../translate-toolkit/default.nix             | 63 +++++++++++--------
+ 1 file changed, 37 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cwcwidth/default.nix b/pkgs/development/python-modules/cwcwidth/default.nix
-index 757cfba7874c..c75afbef5cfa 100644
---- a/pkgs/development/python-modules/cwcwidth/default.nix
-+++ b/pkgs/development/python-modules/cwcwidth/default.nix
-@@ -1,49 +1,56 @@
+diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
+index 91d65d77ee00..3bbc202e25c5 100644
+--- a/pkgs/development/python-modules/translate-toolkit/default.nix
++++ b/pkgs/development/python-modules/translate-toolkit/default.nix
+@@ -1,73 +1,84 @@
  {
    lib,
-+  stdenv,
-   buildPythonPackage,
 -  fetchPypi,
+   buildPythonPackage,
 +  fetchFromGitHub,
-   cython,
++
++  # build-system
+   setuptools-scm,
+-  lxml,
++
++  # dependencies
+   cwcwidth,
 -  pytestCheckHook,
-   setuptools,
++  lxml,
++
++  # tests
++  aeidon,
++  charset-normalizer,
++  cheroot,
++  fluent-syntax,
++  gettext,
+   iniparse,
+-  vobject,
+   mistletoe,
+   phply,
+   pyparsing,
 +  pytestCheckHook,
+   ruamel-yaml,
+-  cheroot,
+-  fluent-syntax,
+-  aeidon,
+-  charset-normalizer,
+   syrupy,
+-  gettext,
++  vobject,
  }:
  
  buildPythonPackage rec {
-   pname = "cwcwidth";
-   version = "0.1.10";
--  format = "pyproject";
-+  pyproject = true;
+   pname = "translate-toolkit";
+-  version = "3.15.1";
++  version = "3.15.2";
+ 
+   pyproject = true;
+-  build-system = [ setuptools-scm ];
  
 -  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-dGh2D3LB9BB74bKyhUvAAEAeo2pp2u02+5ZqHhmnoSQ=";
+-    pname = "translate_toolkit";
+-    inherit version;
+-    hash = "sha256-Omapbrcv6+A5fGb34xLdlmoh3QAXN1+5VxoCRdyX9mM=";
 +  src = fetchFromGitHub {
-+    owner = "sebastinas";
-+    repo = "cwcwidth";
-+    tag = "v${version}";
-+    hash = "sha256-JrzItV+nCpQCz9MM1pcq5FtGZOsWNbgAra6i5WT4Mcg=";
++    owner = "translate";
++    repo = "translate";
++    tag = version;
++    hash = "sha256-HZ00ds3MUrtLb6WjxpCch8CPvOuadHJXZsJRQdqge0M=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     cython
-     setuptools
++  build-system = [ setuptools-scm ];
++
+   dependencies = [
+-    lxml
+     cwcwidth
++    lxml
    ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
+   nativeCheckInputs = [
+-    pytestCheckHook
++    aeidon
++    charset-normalizer
++    cheroot
++    fluent-syntax
++    gettext
+     iniparse
+-    vobject
+     mistletoe
+     phply
+     pyparsing
 +    pytestCheckHook
-+  ];
-+
-   preCheck = ''
--    # Hack needed to make pytest + cython work
--    # https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-827186298
--    export HOME=$(mktemp -d)
--    cp -r $TMP/$sourceRoot/tests $HOME
--    pushd $HOME
--
--    # locale settings used by upstream, has the effect of skipping
--    # otherwise-failing tests on darwin
-+    # prevent import shadow
-+    rm -rf cwcwidth
-+
-+    # locale settings used by upstream, has the effect of skipping otherwise-failing tests on darwin
-     export LC_ALL='C.UTF-8'
-     export LANG='C.UTF-8'
-   '';
--  postCheck = "popd";
-+
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Despite setting the locales above, this test fails with:
-+    # AssertionError: Tuples differ: (1, 1, 1, 1) != (1, 1, 1, 0)
-+    "test_combining_spacing"
-+  ];
+     ruamel-yaml
+-    cheroot
+-    fluent-syntax
+-    aeidon
+-    charset-normalizer
+     syrupy
+-    gettext
++    vobject
+   ];
  
-   pythonImportsCheck = [ "cwcwidth" ];
+   disabledTests = [
+     # Probably breaks because of nix sandbox
+     "test_timezones"
++
+     # Requires network
+     "test_xliff_conformance"
+   ];
+ 
+   pythonImportsCheck = [ "translate" ];
  
 -  meta = with lib; {
++  __darwinAllowLocalNetworking = true;
++
 +  meta = {
-     description = "Python bindings for wc(s)width";
-     homepage = "https://github.com/sebastinas/cwcwidth";
--    changelog = "https://github.com/sebastinas/cwcwidth/blob/main/CHANGELOG.md";
--    license = licenses.mit;
-+    changelog = "https://github.com/sebastinas/cwcwidth/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-     maintainers = [ ];
+     description = "Useful localization tools for building localization & translation systems";
+     homepage = "https://toolkit.translatehouse.org/";
+     changelog = "https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/${version}.html";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ erictapen ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ erictapen ];
    };
  }

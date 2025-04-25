@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix-ld: Support 32-bit portability
-Date: Fri, 25 Apr 2025 08:44:20 +0000
-Message-ID: <326948.rc2059824769@nixpkgs.nixlore.dev>
-In-Reply-To: <326948.patch.2c9b9ae88a3a@nixpkgs.nixlore.dev>
-References: <326948@nixpkgs.nixlore.dev> <326948.patch.2c9b9ae88a3a@nixpkgs.nixlore.dev>
+Date: Fri, 25 Apr 2025 08:44:49 +0000
+Message-ID: <326948.rc2059825508@nixpkgs.nixlore.dev>
+In-Reply-To: <326948.rc2059824769@nixpkgs.nixlore.dev>
+References: <326948@nixpkgs.nixlore.dev> <326948.rc2059824769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#discussion_r2059824769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#discussion_r2059825508
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    [
 > +      (mkRenamedOptionModule
 
-I would prefer to make `"programs" "nix-ld" "enable"` an alias instead of deprecating it, because it makes it easier to enable nix-ld across architectures.
+I believe this is `mkAliasOptionModuleMD`. Same for the other options.

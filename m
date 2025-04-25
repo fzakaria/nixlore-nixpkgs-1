@@ -1,15 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/stdenv/linux: add loongarch64-unknown-linux-gnu bootstrap-files
-Date: Fri, 25 Apr 2025 03:40:36 +0000
-Message-ID: <401137.c2829303413@nixpkgs.nixlore.dev>
-In-Reply-To: <401137@nixpkgs.nixlore.dev>
-References: <401137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: fix cross build
+Date: Fri, 25 Apr 2025 03:45:48 +0000
+Message-ID: <401554.rc2059518687@nixpkgs.nixlore.dev>
+In-Reply-To: <401554.patch.a9129be240bc@nixpkgs.nixlore.dev>
+References: <401554@nixpkgs.nixlore.dev> <401554.patch.a9129be240bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401137#issuecomment-2829303413
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554#discussion_r2059518687
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per the discussion in https://github.com/NixOS/nixpkgs/pull/334334, other infra team members can upload the tarball as well. Judging from [issue](https://github.com/NixOS/nixpkgs/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20commenter%3Alovesegfault) and [pull request](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+reviewed-by%3Alovesegfault+is%3Aclosed) activity, @lovesegfault has been inactive in last three months. I hope any other infra team members can pick this up.
+> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+> @@ -177,7 +177,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      [
+>        addDriverRunpath
+>        glslang
+> -      mako
+> +      buildPackages.python3Packages.mako
+
+```suggestion
+      python3Packages.mako
+```

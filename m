@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl-language-server: init 0.11.2
-Date: Fri, 25 Apr 2025 12:59:16 +0000
-Message-ID: <401491.reopened.1745585956@nixpkgs.nixlore.dev>
-In-Reply-To: <401491@nixpkgs.nixlore.dev>
-References: <401491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: fix cross build
+Date: Fri, 25 Apr 2025 13:04:39 +0000
+Message-ID: <401554.c2830377866@nixpkgs.nixlore.dev>
+In-Reply-To: <401554@nixpkgs.nixlore.dev>
+References: <401554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401491
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554#issuecomment-2830377866
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Ah shit, running with `DRI_PRIME=1` just crashes, needs some more work it seems

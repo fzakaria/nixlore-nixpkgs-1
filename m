@@ -1,26 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2025.02.20 -> 2025.04.07
-Date: Sat, 26 Apr 2025 22:31:13 +0000
-Message-ID: <396963.c2832669683@nixpkgs.nixlore.dev>
-In-Reply-To: <396963@nixpkgs.nixlore.dev>
-References: <396963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
+Date: Sat, 26 Apr 2025 22:42:05 +0000
+Message-ID: <396940.rc2061694764@nixpkgs.nixlore.dev>
+In-Reply-To: <396940.rc2061624575@nixpkgs.nixlore.dev>
+References: <396940@nixpkgs.nixlore.dev> <396940.rc2061624575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396963#issuecomment-2832669683
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2061694764
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
+> @@ -109,7 +113,12 @@ in
+> [...]
+>        systemPackages = [ cfg.package ];
+>        etc = {
+> -        "openvpn3/netcfg.json".source = json.generate "netcfg.json" cfg.netcfg.settings;
+> +        "openvpn3/netcfg.json".source = json.generate "netcfg.json" (
+> +          let
+> +            netcfg = cfg.netcfg.settings;
+> +          in
+> +          if netcfg.systemd_resolved then netcfg else builtins.removeAttrs netcfg [ "systemd_resolved" ]
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396963`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- clj-kondo
+Thanks, updated

@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyscf: 2.8.0 -> 2.9.0
-Date: Sat, 26 Apr 2025 13:05:21 +0000
-Message-ID: <400829.merged.1745672721@nixpkgs.nixlore.dev>
-In-Reply-To: <400829@nixpkgs.nixlore.dev>
-References: <400829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-studio: 2024.3.1.14 -> 2024.3.1.15
+Date: Sat, 26 Apr 2025 13:16:24 +0000
+Message-ID: <400867.c2832153161@nixpkgs.nixlore.dev>
+In-Reply-To: <400867@nixpkgs.nixlore.dev>
+References: <400867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400829
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400867#issuecomment-2832153161
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a587f9b3e64a76eef37fa365e5b1eb73209bce13.
+Thanks, I didn't have a chance to look into adding it.

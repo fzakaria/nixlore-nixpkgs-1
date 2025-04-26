@@ -1,23 +1,37 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix epson-201401w to be built
-Date: Sat, 26 Apr 2025 06:32:06 +0000
-Message-ID: <401896.rc2061194301@nixpkgs.nixlore.dev>
-In-Reply-To: <401896.rc2061111380@nixpkgs.nixlore.dev>
-References: <401896@nixpkgs.nixlore.dev> <401896.rc2061111380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.restview: fix typo
+Date: Sat, 26 Apr 2025 06:32:24 +0000
+Message-ID: <401850.c2831901912@nixpkgs.nixlore.dev>
+In-Reply-To: <401850@nixpkgs.nixlore.dev>
+References: <401850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401896#discussion_r2061194301
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401850#issuecomment-2831901912
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epson-201401w/package.nix b/pkgs/by-name/ep/epson-201401w/package.nix
-> @@ -25,7 +25,7 @@ stdenv.mkDerivation {
->      ];
->      sha256 = "0c60m1sd59s4sda38dc5nniwa7dh1b0kv1maajr0x9d38gqlyk3x";
->    };
-> -  patches = [ ./fixbuild.patch ];
-> +  # patches = [ ./fixbuild.patch ];
+## `nixpkgs-review` result
 
-Thank you for the heads up! I will restructure my pull request accordingly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401850`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.mkdocs-rss-plugin
+- python312Packages.mkdocs-rss-plugin.dist
+- python312Packages.restview
+- python312Packages.restview.dist
+- python312Packages.validator-collection
+- python312Packages.validator-collection.dist
+- python313Packages.mkdocs-rss-plugin
+- python313Packages.mkdocs-rss-plugin.dist
+- python313Packages.restview
+- python313Packages.restview.dist
+- python313Packages.validator-collection
+- python313Packages.validator-collection.dist

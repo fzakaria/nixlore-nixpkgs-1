@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vivaldi: 7.3.3635.7 -> 7.3.3635.11
-Date: Sat, 26 Apr 2025 19:03:30 +0000
-Message-ID: <401229.merged.1745694210@nixpkgs.nixlore.dev>
-In-Reply-To: <401229@nixpkgs.nixlore.dev>
-References: <401229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: clarify what enableStrictShellChecks checks
+Date: Sat, 26 Apr 2025 19:05:58 +0000
+Message-ID: <401460.r2796359204@nixpkgs.nixlore.dev>
+In-Reply-To: <401460@nixpkgs.nixlore.dev>
+References: <401460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401229
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401460#pullrequestreview-2796359204
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 88c17fd0a4a114f0edc32226c97f4dda37a308cf.
+Approved.
+
+Thank you!
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

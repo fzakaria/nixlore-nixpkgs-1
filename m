@@ -1,15 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
-Date: Sat, 26 Apr 2025 06:21:34 +0000
-Message-ID: <392804.c2831896867@nixpkgs.nixlore.dev>
-In-Reply-To: <392804@nixpkgs.nixlore.dev>
-References: <392804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fp16: init at 0-unstable-2024-20-06
+Date: Sat, 26 Apr 2025 09:43:24 +0000
+Message-ID: <393036.c2831998371@nixpkgs.nixlore.dev>
+In-Reply-To: <393036@nixpkgs.nixlore.dev>
+References: <393036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2831896867
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393036#issuecomment-2831998371
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-two more conflicts, and github won't show me.. could someone help?
+Thanks for review @GaetanLepage , fixed the comments.

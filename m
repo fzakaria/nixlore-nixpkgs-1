@@ -1,51 +1,187 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] bdftopcf: refactor and move to pkgs/by-name from xorg namespace
-Date: Sat, 26 Apr 2025 22:50:43 +0000
-Message-ID: <402162.patch.406f137eb3bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] imake: refactor and move to pkgs/by-name from xorg namespace
+Date: Sat, 26 Apr 2025 22:50:44 +0000
+Message-ID: <402162.patch.42885c8e842a@nixpkgs.nixlore.dev>
 In-Reply-To: <402162@nixpkgs.nixlore.dev>
 References: <402162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/406f137eb3bcc04da75248ebc7300f04335c9d95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/42885c8e842a3b79da4e4545e04cc5bff3cd9aa4
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bd/bdftopcf/package.nix          | 42 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 34 +--------------
+ .../im/imake/imake-cc-wrapper-uberhack.patch  | 13 ++++
+ pkgs/by-name/im/imake/imake-setup-hook.sh     | 19 ++++++
+ pkgs/by-name/im/imake/imake.patch             | 41 ++++++++++++
+ pkgs/by-name/im/imake/imake.sh                |  6 ++
+ pkgs/by-name/im/imake/package.nix             | 62 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 34 +---------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  7 ----
+ .../x11/xorg/imake-cc-wrapper-uberhack.patch  | 13 ----
+ pkgs/servers/x11/xorg/imake-setup-hook.sh     | 19 ------
+ pkgs/servers/x11/xorg/imake.patch             | 41 ------------
+ pkgs/servers/x11/xorg/imake.sh                |  6 --
+ pkgs/servers/x11/xorg/overrides.nix           | 23 -------
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 46 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/bd/bdftopcf/package.nix
+ 13 files changed, 145 insertions(+), 135 deletions(-)
+ create mode 100644 pkgs/by-name/im/imake/imake-cc-wrapper-uberhack.patch
+ create mode 100644 pkgs/by-name/im/imake/imake-setup-hook.sh
+ create mode 100644 pkgs/by-name/im/imake/imake.patch
+ create mode 100644 pkgs/by-name/im/imake/imake.sh
+ create mode 100644 pkgs/by-name/im/imake/package.nix
+ delete mode 100644 pkgs/servers/x11/xorg/imake-cc-wrapper-uberhack.patch
+ delete mode 100644 pkgs/servers/x11/xorg/imake-setup-hook.sh
+ delete mode 100644 pkgs/servers/x11/xorg/imake.patch
+ delete mode 100644 pkgs/servers/x11/xorg/imake.sh
 
-diff --git a/pkgs/by-name/bd/bdftopcf/package.nix b/pkgs/by-name/bd/bdftopcf/package.nix
+diff --git a/pkgs/by-name/im/imake/imake-cc-wrapper-uberhack.patch b/pkgs/by-name/im/imake/imake-cc-wrapper-uberhack.patch
 new file mode 100644
-index 000000000000..0798ca5e6e7e
+index 000000000000..fe079eeb42a7
 --- /dev/null
-+++ b/pkgs/by-name/bd/bdftopcf/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/im/imake/imake-cc-wrapper-uberhack.patch
+@@ -0,0 +1,13 @@
++diff --git a/imake.c b/imake.c
++index c20cd4a..ec2589b 100644
++--- a/imake.c
+++++ b/imake.c
++@@ -959,7 +959,7 @@ get_libc_version(FILE *inFile)
++ {
++   char aout[4096], *tmpdir;
++   FILE *fp;
++-  const char *format = "%s -o %s -x c -";
+++  const char *format = "f=$(mktemp imakeXXXXXX.c); cat > $f; %s $f -o %s";
++   char *cc;
++   int len;
++   char *command;
+diff --git a/pkgs/by-name/im/imake/imake-setup-hook.sh b/pkgs/by-name/im/imake/imake-setup-hook.sh
+new file mode 100644
+index 000000000000..351ffab34d0f
+--- /dev/null
++++ b/pkgs/by-name/im/imake/imake-setup-hook.sh
+@@ -0,0 +1,19 @@
++export IMAKECPP="@tradcpp@/bin/tradcpp"
++
++imakeConfigurePhase() {
++    runHook preConfigure
++
++    echoCmd 'configuring with imake'
++
++    if [ -z "${imakefile:-}" -a ! -e Imakefile ]; then
++        echo "no Imakefile, doing nothing"
++    else
++        xmkmf -a
++    fi
++
++    runHook postConfigure
++}
++
++if [ -z "${dontUseImakeConfigure-}" -a -z "${configurePhase-}" ]; then
++    configurePhase=imakeConfigurePhase
++fi
+diff --git a/pkgs/by-name/im/imake/imake.patch b/pkgs/by-name/im/imake/imake.patch
+new file mode 100644
+index 000000000000..e8ce66cdee00
+--- /dev/null
++++ b/pkgs/by-name/im/imake/imake.patch
+@@ -0,0 +1,41 @@
++Disable imake autodetection for:
++- LinuxDistribution to avoid injection of /usr paths
++- gcc to avoid use uf /usr/bin/gcc
++
++https://github.com/NixOS/nixpkgs/issues/135337
++--- a/imake.c
+++++ b/imake.c
++@@ -1065,6 +1065,7 @@ get_distrib(FILE *inFile)
++   fprintf (inFile, "%s\n", "#define LinuxWare       11");
++   fprintf (inFile, "%s\n", "#define LinuxYggdrasil  12");
++ 
+++#if 0 /* disable system autodetection. Fall through to LinuxUnknown. */
++ # ifdef CROSSCOMPILE
++   if (CrossCompiling) {
++       fprintf (inFile, "%s\n",
++@@ -1090,6 +1091,7 @@ get_distrib(FILE *inFile)
++      * at the content of /etc/debian_version */
++     return;
++   }
+++#endif
++   /* what's the definitive way to tell what any particular distribution is? */
++ 
++   fprintf (inFile, "%s\n", "#define DefaultLinuxDistribution LinuxUnknown");
++@@ -1337,6 +1339,7 @@ get_gcc_version(FILE *inFile, char *name)
++ static boolean
++ get_gcc(char *cmd)
++ {
+++#if 0 /* disable gcc autodetection. Fall through to explicitly set. */
++   struct stat sb;
++     static const char* gcc_path[] = {
++ #if defined(linux) || \
++@@ -1385,6 +1388,9 @@ get_gcc(char *cmd)
++ 	}
++       }
++     return FALSE;
+++#endif
+++    strcpy (cmd, IMAKE_COMPILETIME_CPP);
+++    return TRUE;
++ }
++ 
++ #ifdef CROSSCOMPILE
+diff --git a/pkgs/by-name/im/imake/imake.sh b/pkgs/by-name/im/imake/imake.sh
+new file mode 100644
+index 000000000000..4ab5e2ae160b
+--- /dev/null
++++ b/pkgs/by-name/im/imake/imake.sh
+@@ -0,0 +1,6 @@
++preInstall() {
++    mkdir -p $out/lib/X11/config
++    ln -s $xorgcffiles/lib/X11/config/* $out/lib/X11/config
++    #touch $out/lib/X11/config/host.def # !!! hack
++    #touch $out/lib/X11/config/date.def # !!! hack
++}
+diff --git a/pkgs/by-name/im/imake/package.nix b/pkgs/by-name/im/imake/package.nix
+new file mode 100644
+index 000000000000..203f127bcca1
+--- /dev/null
++++ b/pkgs/by-name/im/imake/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  tradcpp,
++  xorg-cf-files,
 +  pkg-config,
 +  xorgproto,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "bdftopcf";
-+  version = "1.1.2";
++  pname = "imake";
++  version = "1.0.10";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/util/bdftopcf-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-vGC+WQQzD6qj3dKu14dL7i8p5Dh8JF1nh1UvBn6wUjo=";
++    url = "mirror://xorg/individual/util/imake-${finalAttrs.version}.tar.xz";
++    hash = "sha256-dd7LzqjXs1TPNq3JZ15TxHkO495WoUvYe0LI6KrS7PU=";
 +  };
++
++  patches = [
++    ./imake.patch
++    ./imake-cc-wrapper-uberhack.patch
++  ];
 +
 +  strictDeps = true;
 +
++  inherit tradcpp xorg-cf-files;
++  setupHook = ./imake-setup-hook.sh;
++  x11BuildHook = ./imake.sh;
++
++  configureFlags = [
++    "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp"
++  ];
++  CFLAGS = "-DIMAKE_COMPILETIME_CPP='\"${
++    if stdenv.hostPlatform.isDarwin then "${tradcpp}/bin/cpp" else "gcc"
++  }\"'";
 +  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [ xorgproto ];
 +
@@ -61,40 +197,43 @@ index 000000000000..0798ca5e6e7e
 +  };
 +
 +  meta = {
-+    description = "Converts X font from Bitmap Distribution Format to Portable Compiled Format";
-+    homepage = "https://gitlab.freedesktop.org/xorg/util/bdftopcf";
-+    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "bdftopcf";
++    description = "Obsolete C preprocessor interface to the make utility";
++    homepage = "https://gitlab.freedesktop.org/xorg/util/imake";
++    license = with lib.licenses; [
++      mitOpenGroup
++      x11
++    ];
++    mainProgram = "imake";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 003206cfdb1a..1e1b156ea35a 100644
+index 1e1b156ea35a..597f8e91cec9 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1,6 +1,7 @@
- # THIS IS A GENERATED FILE.  DO NOT EDIT!
- {
-   lib,
-+  bdftopcf,
+@@ -5,6 +5,7 @@
    font-alias,
    font-util,
    gccmakedep,
-@@ -25,6 +26,7 @@
- self: with self; {
- 
++  imake,
+   libpciaccess,
+   libpthread-stubs,
+   libxcvt,
+@@ -28,6 +29,7 @@ self: with self; {
    inherit
-+    bdftopcf
+     bdftopcf
      gccmakedep
++    imake
      libpciaccess
      libxcvt
-@@ -84,38 +86,6 @@ self: with self; {
+     lndir
+@@ -1719,38 +1721,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  bdftopcf = callPackage (
+-  imake = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -103,12 +242,12 @@ index 003206cfdb1a..1e1b156ea35a 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "bdftopcf";
--      version = "1.1.2";
+-      pname = "imake";
+-      version = "1.0.10";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz";
--        sha256 = "0fjjn1z0cbsmhxkms93w73j2jbzf9f3xgbnjvnisl3rk0icvwq5w";
+-        url = "mirror://xorg/individual/util/imake-1.0.10.tar.xz";
+-        sha256 = "1xgcsamfij22ggc4p8anvvihwyf4adg6gjdd6v7m9cypm37cppkm";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -126,54 +265,172 @@ index 003206cfdb1a..1e1b156ea35a 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   bitmap = callPackage (
+   libAppleWM = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 1367a000c954..b7ae83e34097 100755
+index b7ae83e34097..a72116bbbca9 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -275,6 +275,7 @@ print OUT <<EOF;
- # THIS IS A GENERATED FILE.  DO NOT EDIT!
- {
-   lib,
-+  bdftopcf,
+@@ -279,6 +279,7 @@ print OUT <<EOF;
    font-alias,
    font-util,
    gccmakedep,
-@@ -299,6 +300,7 @@ print OUT <<EOF;
- self: with self; {
- 
++  imake,
+   libpciaccess,
+   libpthread-stubs,
+   libxcvt,
+@@ -302,6 +303,7 @@ self: with self; {
    inherit
-+    bdftopcf
+     bdftopcf
      gccmakedep
++    imake
      libpciaccess
      libxcvt
+     lndir
+diff --git a/pkgs/servers/x11/xorg/imake-cc-wrapper-uberhack.patch b/pkgs/servers/x11/xorg/imake-cc-wrapper-uberhack.patch
+deleted file mode 100644
+index fe079eeb42a7..000000000000
+--- a/pkgs/servers/x11/xorg/imake-cc-wrapper-uberhack.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/imake.c b/imake.c
+-index c20cd4a..ec2589b 100644
+---- a/imake.c
+-+++ b/imake.c
+-@@ -959,7 +959,7 @@ get_libc_version(FILE *inFile)
+- {
+-   char aout[4096], *tmpdir;
+-   FILE *fp;
+--  const char *format = "%s -o %s -x c -";
+-+  const char *format = "f=$(mktemp imakeXXXXXX.c); cat > $f; %s $f -o %s";
+-   char *cc;
+-   int len;
+-   char *command;
+diff --git a/pkgs/servers/x11/xorg/imake-setup-hook.sh b/pkgs/servers/x11/xorg/imake-setup-hook.sh
+deleted file mode 100644
+index 351ffab34d0f..000000000000
+--- a/pkgs/servers/x11/xorg/imake-setup-hook.sh
++++ /dev/null
+@@ -1,19 +0,0 @@
+-export IMAKECPP="@tradcpp@/bin/tradcpp"
+-
+-imakeConfigurePhase() {
+-    runHook preConfigure
+-
+-    echoCmd 'configuring with imake'
+-
+-    if [ -z "${imakefile:-}" -a ! -e Imakefile ]; then
+-        echo "no Imakefile, doing nothing"
+-    else
+-        xmkmf -a
+-    fi
+-
+-    runHook postConfigure
+-}
+-
+-if [ -z "${dontUseImakeConfigure-}" -a -z "${configurePhase-}" ]; then
+-    configurePhase=imakeConfigurePhase
+-fi
+diff --git a/pkgs/servers/x11/xorg/imake.patch b/pkgs/servers/x11/xorg/imake.patch
+deleted file mode 100644
+index e8ce66cdee00..000000000000
+--- a/pkgs/servers/x11/xorg/imake.patch
++++ /dev/null
+@@ -1,41 +0,0 @@
+-Disable imake autodetection for:
+-- LinuxDistribution to avoid injection of /usr paths
+-- gcc to avoid use uf /usr/bin/gcc
+-
+-https://github.com/NixOS/nixpkgs/issues/135337
+---- a/imake.c
+-+++ b/imake.c
+-@@ -1065,6 +1065,7 @@ get_distrib(FILE *inFile)
+-   fprintf (inFile, "%s\n", "#define LinuxWare       11");
+-   fprintf (inFile, "%s\n", "#define LinuxYggdrasil  12");
+- 
+-+#if 0 /* disable system autodetection. Fall through to LinuxUnknown. */
+- # ifdef CROSSCOMPILE
+-   if (CrossCompiling) {
+-       fprintf (inFile, "%s\n",
+-@@ -1090,6 +1091,7 @@ get_distrib(FILE *inFile)
+-      * at the content of /etc/debian_version */
+-     return;
+-   }
+-+#endif
+-   /* what's the definitive way to tell what any particular distribution is? */
+- 
+-   fprintf (inFile, "%s\n", "#define DefaultLinuxDistribution LinuxUnknown");
+-@@ -1337,6 +1339,7 @@ get_gcc_version(FILE *inFile, char *name)
+- static boolean
+- get_gcc(char *cmd)
+- {
+-+#if 0 /* disable gcc autodetection. Fall through to explicitly set. */
+-   struct stat sb;
+-     static const char* gcc_path[] = {
+- #if defined(linux) || \
+-@@ -1385,6 +1388,9 @@ get_gcc(char *cmd)
+- 	}
+-       }
+-     return FALSE;
+-+#endif
+-+    strcpy (cmd, IMAKE_COMPILETIME_CPP);
+-+    return TRUE;
+- }
+- 
+- #ifdef CROSSCOMPILE
+diff --git a/pkgs/servers/x11/xorg/imake.sh b/pkgs/servers/x11/xorg/imake.sh
+deleted file mode 100644
+index 4ab5e2ae160b..000000000000
+--- a/pkgs/servers/x11/xorg/imake.sh
++++ /dev/null
+@@ -1,6 +0,0 @@
+-preInstall() {
+-    mkdir -p $out/lib/X11/config
+-    ln -s $xorgcffiles/lib/X11/config/* $out/lib/X11/config
+-    #touch $out/lib/X11/config/host.def # !!! hack
+-    #touch $out/lib/X11/config/date.def # !!! hack
+-}
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 5593c179fbb9..8579de2a9bf1 100644
+index 8579de2a9bf1..133cfc30081e 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -122,13 +122,6 @@ self: super:
-     };
-   });
+@@ -149,29 +149,6 @@ self: super:
+   iceauth = addMainProgram super.iceauth { };
+   ico = addMainProgram super.ico { };
  
--  bdftopcf = super.bdftopcf.overrideAttrs (attrs: {
--    buildInputs = attrs.buildInputs ++ [ xorg.xorgproto ];
+-  imake = super.imake.overrideAttrs (attrs: {
+-    inherit (xorg) xorgcffiles;
+-    x11BuildHook = ./imake.sh;
+-    patches = [
+-      ./imake.patch
+-      ./imake-cc-wrapper-uberhack.patch
+-    ];
+-    setupHook = ./imake-setup-hook.sh;
+-    CFLAGS = "-DIMAKE_COMPILETIME_CPP='\"${
+-      if stdenv.hostPlatform.isDarwin then "${tradcpp}/bin/cpp" else "gcc"
+-    }\"'";
+-
+-    configureFlags = attrs.configureFlags or [ ] ++ [
+-      "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp"
+-    ];
+-
+-    inherit tradcpp;
+-
 -    meta = attrs.meta // {
--      mainProgram = "bdftopcf";
+-      mainProgram = "imake";
 -    };
 -  });
 -
-   bitmap = addMainProgram super.bitmap { };
+   mkfontdir = xorg.mkfontscale;
  
-   editres = super.editres.overrideAttrs (attrs: {
+   libxcb = super.libxcb.overrideAttrs (attrs: {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index a1a0724fce88..24c1c8ece14f 100644
+index 24c1c8ece14f..d216a381b406 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -198,6 +198,5 @@ mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
+@@ -198,5 +198,4 @@ mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
  mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
  mirror://xorg/individual/lib/libXxf86vm-1.1.6.tar.xz
  mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
--mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
- mirror://xorg/individual/util/imake-1.0.10.tar.xz
+-mirror://xorg/individual/util/imake-1.0.10.tar.xz
  mirror://xorg/individual/xserver/xorg-server-21.1.16.tar.xz

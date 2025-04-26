@@ -1,44 +1,15 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] rPackages.fio: fixed build
-Date: Sat, 26 Apr 2025 20:18:14 +0000
-Message-ID: <402118.patch.bd5144b6ff7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] rPackages.rshift: fixed build (#399449)
+Date: Sat, 26 Apr 2025 20:18:15 +0000
+Message-ID: <402118.patch.07c1677f1c51@nixpkgs.nixlore.dev>
 In-Reply-To: <402118@nixpkgs.nixlore.dev>
 References: <402118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402118/commits/bd5144b6ff7e3eaf9e497448d4c48a7b5bfe42ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402118/commits/07c1677f1c51af760ca657b74bfb0cbadf806bbd
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 07f6d034f795..b477517fd01b 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -787,6 +787,10 @@ let
-       libtiff
-       curl
-     ];
-+    fio = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     strawr = with pkgs; [ curl.dev ];
-     string2path = [ pkgs.cargo ];
-     terra = with pkgs; [
-@@ -1733,6 +1737,10 @@ let
-       '';
-     });
- 
-+    fio = old.fio.overrideAttrs (attrs: {
-+      postPatch = "patchShebangs configure";
-+    });
-+
-     alcyon = old.alcyon.overrideAttrs (attrs: {
-       configureFlags = [
-         "--enable-force-openmp"
+[nixlore: commit 07c1677f1c51af760ca657b74bfb0cbadf806bbd is a merge and has no patch of its own.]

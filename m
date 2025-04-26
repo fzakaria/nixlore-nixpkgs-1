@@ -1,32 +1,55 @@
-From: "polyfloyd" <floyd@polyfloyd.net>
+From: "jeanlucthumm" <jeanlucthumm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.NetMQTTSimple: Add IO::Socket::SSL
-Date: Sat, 26 Apr 2025 18:23:05 +0000
-Message-ID: <402090.patch.a8fd6871bc7f@nixpkgs.nixlore.dev>
-In-Reply-To: <402090@nixpkgs.nixlore.dev>
-References: <402090@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.spacy: Broken compilation
+Date: Sat, 26 Apr 2025 18:23:39 +0000
+Message-ID: <402089.c2832506924@nixpkgs.nixlore.dev>
+In-Reply-To: <402089@nixpkgs.nixlore.dev>
+References: <402089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402090/commits/a8fd6871bc7fcd2f7c641c46dfe9de0c16108602
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402089#issuecomment-2832506924
+X-GitHub-Login: jeanlucthumm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@taha-yassine Tagging you since this is also relevant to `aider-chat-full`:
+```sh
+nix-shell -p aider-chat-full
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4590a9b3fd36..0a34c8806577 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -25708,6 +25708,9 @@ with self;
-       url = "mirror://cpan/authors/id/J/JU/JUERD/Net-MQTT-Simple-1.28.tar.gz";
-       hash = "sha256-Sp6hB+a8IuJrUzZ4oKPMbEI7N4TsP8ROjjM5t8Vr7gM=";
-     };
-+    propagatedBuildInputs = [
-+      IOSocketSSL
-+    ];
-     meta = {
-       description = "Minimal MQTT version 3 interface";
-       license = with lib.licenses; [
+       … while evaluating derivation 'shell'
+         whose name attribute is located at /nix/store/2ab9ljvsgkmn3zizflwf61207a23q6q1-source/pkgs/stdenv/generic/make-derivation.nix:438:13
+
+       … while evaluating attribute 'buildInputs' of derivation 'shell'
+         at /nix/store/2ab9ljvsgkmn3zizflwf61207a23q6q1-source/pkgs/stdenv/generic/make-derivation.nix:493:13:
+          492|             depsHostHost = elemAt (elemAt dependencies 1) 0;
+          493|             buildInputs = elemAt (elemAt dependencies 1) 1;
+             |             ^
+          494|             depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘python3.12-spacy-3.8.5’ in /nix/store/2ab9ljvsgkmn3zizflwf61207a23q6q1-source/pkgs/development/python-modules/spacy/default.nix:141 is marked as broken, refusing to evaluate.
+
+       a) To temporarily allow broken packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_BROKEN=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowBroken = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowBroken = true; }
+       to ~/.config/nixpkgs/config.nix.
+```

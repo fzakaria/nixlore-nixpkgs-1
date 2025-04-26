@@ -1,28 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squirreldisk: Fix displaying of results
-Date: Fri, 25 Apr 2025 21:18:09 +0000
-Message-ID: <392876.r2795295862@nixpkgs.nixlore.dev>
-In-Reply-To: <392876@nixpkgs.nixlore.dev>
-References: <392876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ws-protocol: init at 1.4.0
+Date: Sat, 26 Apr 2025 01:11:30 +0000
+Message-ID: <393027.rc2061091497@nixpkgs.nixlore.dev>
+In-Reply-To: <393027.patch.e197d380de40@nixpkgs.nixlore.dev>
+References: <393027@nixpkgs.nixlore.dev> <393027.patch.e197d380de40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392876#pullrequestreview-2795295862
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393027#discussion_r2061091497
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ws/ws-protocol/package.nix b/pkgs/by-name/ws/ws-protocol/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    else()
+> +      set(PACKAGE_VERSION_COMPATIBLE TRUE)
+> +      if("\''${PACKAGE_VERSION}" VERSION_EQUAL "\''${PACKAGE_FIND_VERSION}")
+> +        set(PACKAGE_VERSION_EXACT TRUE)
+> +      endif()
+> +    endif()
+> +    EOF
+> +  '';
 
-The json change was just field rename, I've opened PR upstream that fixes this: https://github.com/adileo/squirreldisk/pull/47. ~You can add it as a patch to `frontent-build` to fix it with~
-
-EDIT: Please vendor it instead, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#vendoring-patches
-
-```nix
-    patches = [
-      (fetchpatch {
-        url = "https://github.com/adileo/squirreldisk/commit/cacf3fca9a2e4b5b56b983a4a08ee0ecd2d79645.patch";
-        hash = "sha256-ft7Ym6bWmmMvtwUjFkcQZA1JgoRshV9a38JdQodnq2c=";
-      })
-    ];
-```
+Any chance that this can be upstreamed? Adding entirely new files to the derivation output is generally a pretty bad idea.

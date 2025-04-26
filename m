@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pyngrok: 7.2.4 -> 7.2.5
-Date: Sat, 26 Apr 2025 15:09:40 +0000
-Message-ID: <401987.c2832306917@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 15:09:51 +0000
+Message-ID: <401987.merged.1745680191@nixpkgs.nixlore.dev>
 In-Reply-To: <401987@nixpkgs.nixlore.dev>
 References: <401987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401987#issuecomment-2832306917
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401987
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank merge not permitted (#305350): 
-pkgs/development/python-modules/pyngrok/default.nix is not in pkgs/by-name/
+Merged into master as 91565be2bd1bc1a4821cc2b3604089c228296c86.

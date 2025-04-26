@@ -1,21 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] beeper: fix post extract commands and prevent updates
-Date: Sat, 26 Apr 2025 00:00:47 +0000
-Message-ID: <401415.r2795550883@nixpkgs.nixlore.dev>
-In-Reply-To: <401415@nixpkgs.nixlore.dev>
-References: <401415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-gazelle: 0.40.0 -> 0.43.0
+Date: Sat, 26 Apr 2025 02:39:18 +0000
+Message-ID: <401341.merged.1745635158@nixpkgs.nixlore.dev>
+In-Reply-To: <401341@nixpkgs.nixlore.dev>
+References: <401341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401415#pullrequestreview-2795550883
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401341
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:+1: generally LGTM
-
-Q for others - do you think `passthru` or `inherit` is better in this case?
-
-Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
+Merged into master as 2d64d17b747edca5055c1ba81da4beec2e71d9a9.

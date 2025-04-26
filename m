@@ -1,23 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint: add phanirithvij to maintainers
-Date: Sat, 26 Apr 2025 14:08:26 +0000
-Message-ID: <402023.rc2061329925@nixpkgs.nixlore.dev>
-In-Reply-To: <402023.rc2061312373@nixpkgs.nixlore.dev>
-References: <402023@nixpkgs.nixlore.dev> <402023.rc2061312373@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 14:09:44 +0000
+Message-ID: <402023.r2796040101@nixpkgs.nixlore.dev>
+In-Reply-To: <402023@nixpkgs.nixlore.dev>
+References: <402023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402023#discussion_r2061329925
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402023#pullrequestreview-2796040101
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dp/dprint/plugins/default.nix b/pkgs/by-name/dp/dprint/plugins/default.nix
-> @@ -14,7 +15,7 @@ let
->        initConfig,
->        updateUrl,
->        license ? lib.licenses.mit,
-> -      maintainers ? [ lib.maintainers.phanirithvij ],
-> +      maintainers ? dprint.meta.maintainers,
+Approved.
 
-reverted
+:tada:
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint-plugins: add installCheckPhase
-Date: Sat, 26 Apr 2025 16:55:18 +0000
-Message-ID: <402056.rc2061490628@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 17:01:01 +0000
+Message-ID: <402056.rc2061491834@nixpkgs.nixlore.dev>
 In-Reply-To: <402056.rc2061483315@nixpkgs.nixlore.dev>
 References: <402056@nixpkgs.nixlore.dev> <402056.rc2061483315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402056#discussion_r2061490628
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402056#discussion_r2061491834
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        cd "$tmpDir"
 > +      '';
 
-It only works from the [/files](https://github.com/NixOS/nixpkgs/pull/402056/files) tab. I think it tells you that if you try to click it.
+Thanks! Applied in https://github.com/NixOS/nixpkgs/pull/402056/commits/075e17a90a114be54f67e7efae1c829b4cd027a9

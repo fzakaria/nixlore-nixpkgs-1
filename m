@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtdeclarative: fix code-signing on Darwin
-Date: Sat, 26 Apr 2025 20:59:17 +0000
-Message-ID: <398849.c2832612995@nixpkgs.nixlore.dev>
-In-Reply-To: <398849@nixpkgs.nixlore.dev>
-References: <398849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spike-spiffe: init at 0.3.24
+Date: Sat, 26 Apr 2025 21:33:38 +0000
+Message-ID: <399021.c2832633432@nixpkgs.nixlore.dev>
+In-Reply-To: <399021@nixpkgs.nixlore.dev>
+References: <399021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398849#issuecomment-2832612995
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399021#issuecomment-2832633432
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any idea why this fix doesn't seem to work on 24.11?
-https://hydra.nixos.org/build/295884712
-https://hydra.nixos.org/build/295885088
+i dont spiffe no more 🤙

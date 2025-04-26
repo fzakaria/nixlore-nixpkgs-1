@@ -1,15 +1,17 @@
-From: "JBassett" <JBassett@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-studio: 2024.3.1.14 -> 2024.3.1.15
-Date: Sat, 26 Apr 2025 13:16:24 +0000
-Message-ID: <400867.c2832153161@nixpkgs.nixlore.dev>
-In-Reply-To: <400867@nixpkgs.nixlore.dev>
-References: <400867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: add meta.changelog, modernize
+Date: Sat, 26 Apr 2025 13:37:28 +0000
+Message-ID: <400618.c2832205561@nixpkgs.nixlore.dev>
+In-Reply-To: <400618@nixpkgs.nixlore.dev>
+References: <400618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400867#issuecomment-2832153161
-X-GitHub-Login: JBassett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400618#issuecomment-2832205561
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I didn't have a chance to look into adding it.
+> This will now create a trivial merge conflict on staging, but it should be okay.
+
+I didn't know sorry :sweat_smile:

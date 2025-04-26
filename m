@@ -1,183 +1,101 @@
-From: "Zitrone" <general@dev.quantenzitrone.eu>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sessreg: refactor and move to pkgs/by-name from xorg namespace
-Date: Sat, 26 Apr 2025 18:53:48 +0000
-Message-ID: <402102.patch.8acfa50cd0ce@nixpkgs.nixlore.dev>
-In-Reply-To: <402102@nixpkgs.nixlore.dev>
-References: <402102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] libx{dmcp,au,cb,11,ext}: refactor and move to pkgs/by-name from xorg namespace
+Date: Sat, 26 Apr 2025 19:02:56 +0000
+Message-ID: <402103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402102/commits/8acfa50cd0ce4a618d906ce0e02ecd6b1a3a483a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sessreg/package.nix           | 45 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 34 +-------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  7 ---
- pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 49 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/se/sessreg/package.nix
+After this pr is merged i will be able to make several small chunk PRs that can be merged independently without merge conflicts.
 
-diff --git a/pkgs/by-name/se/sessreg/package.nix b/pkgs/by-name/se/sessreg/package.nix
-new file mode 100644
-index 000000000000..1cbad96cd6e3
---- /dev/null
-+++ b/pkgs/by-name/se/sessreg/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  pkg-config,
-+  xorgproto,
-+  writeScript,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sessreg";
-+  version = "1.1.3";
-+
-+  src = fetchurl {
-+    url = "mirror://xorg/individual/app/sessreg-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-AirNXegHfd3E+RmWH3nhAuzV8yKKMzaBr1zQ5zRPrMI=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ xorgproto ];
-+
-+  passthru = {
-+    updateScript = writeScript "update-${finalAttrs.pname}" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/app/ \
-+        | sort -V | tail -n1)"
-+      update-source-version ${finalAttrs.pname} "$version"
-+    '';
-+  };
-+
-+  meta = {
-+    description = "Utility to manage utmp & wtmp entries for X sessions";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/sessreg";
-+    license = with lib.licenses; [
-+      mitOpenGroup
-+      mit
-+    ];
-+    mainProgram = "sessreg";
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index aae4f93e2d49..ad5c413764ac 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -13,6 +13,7 @@
-   luit,
-   makedepend,
-   pixman,
-+  sessreg,
-   util-macros,
-   xbitmaps,
-   xcb-proto,
-@@ -36,6 +37,7 @@ self: with self; {
-     luit
-     makedepend
-     pixman
-+    sessreg
-     xbitmaps
-     xorgproto
-     xtrans
-@@ -3435,38 +3437,6 @@ self: with self; {
-     })
-   ) { };
- 
--  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  sessreg = callPackage (
--    {
--      stdenv,
--      pkg-config,
--      fetchurl,
--      xorgproto,
--      testers,
--    }:
--    stdenv.mkDerivation (finalAttrs: {
--      pname = "sessreg";
--      version = "1.1.3";
--      builder = ./builder.sh;
--      src = fetchurl {
--        url = "mirror://xorg/individual/app/sessreg-1.1.3.tar.xz";
--        sha256 = "1hmc9wsfgl2wmy0kccwa4brxbv02w5wiz5hrz72dsz87x1fwsah2";
--      };
--      hardeningDisable = [
--        "bindnow"
--        "relro"
--      ];
--      strictDeps = true;
--      nativeBuildInputs = [ pkg-config ];
--      buildInputs = [ xorgproto ];
--      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--      meta = {
--        pkgConfigModules = [ ];
--        platforms = lib.platforms.unix;
--      };
--    })
--  ) { };
--
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   setxkbmap = callPackage (
-     {
-diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index a72116bbbca9..025c6e9e253d 100755
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -287,6 +287,7 @@ print OUT <<EOF;
-   luit,
-   makedepend,
-   pixman,
-+  sessreg,
-   util-macros,
-   xbitmaps,
-   xcb-proto,
-@@ -310,6 +311,7 @@ self: with self; {
-     luit
-     makedepend
-     pixman
-+    sessreg
-     xbitmaps
-     xorgproto
-     xtrans
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 133cfc30081e..1e8e0caac9b0 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1354,13 +1354,6 @@ self: super:
-     };
-   });
- 
--  sessreg = super.sessreg.overrideAttrs (attrs: {
--    preBuild = "sed -i 's|gcc -E|gcc -E -P|' man/Makefile";
--    meta = attrs.meta // {
--      mainProgram = "sessreg";
--    };
--  });
--
-   xrandr = super.xrandr.overrideAttrs (attrs: {
-     postInstall = ''
-       rm $out/bin/xkeystone
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 11da6ec0fdc5..afbf7c57568b 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -13,7 +13,6 @@ mirror://xorg/individual/app/ico-1.0.6.tar.xz
- mirror://xorg/individual/app/listres-1.0.6.tar.xz
- mirror://xorg/individual/app/mkfontscale-1.2.3.tar.xz
- mirror://xorg/individual/app/oclock-1.0.5.tar.xz
--mirror://xorg/individual/app/sessreg-1.1.3.tar.xz
- mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
- mirror://xorg/individual/app/smproxy-1.0.7.tar.xz
- mirror://xorg/individual/app/transset-1.0.3.tar.xz
+my plan is to migrate all packages from xorg to pkgs/by-name
+it looks like chunks of 5 packages seem ok small chunks
+
+this is the script i use to get the packages that don't depend on other xorg packages:
+```nix
+let
+  inherit (import <nixpkgs> { }) lib;
+
+  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
+
+  pkgs =
+    (import ./default.nix { }).xorg
+    |> lib.filterAttrs (
+      n: v:
+      lib.isAttrs v
+      && v ? pname
+      && !lib.elem n done
+      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem v.pname done
+      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem (lib.toLower n) done
+      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !v.meta.unfree
+      && !v.meta.broken
+      && !v.meta.unsupported
+    );
+
+  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
+in
+pkgs
+# get deps
+|> lib.mapAttrs (
+  _: v:
+  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
+)
+# filter deps for xorg packages
+|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
+# map deps to list and count
+|> lib.mapAttrsToList (
+  name: value: {
+    inherit name;
+    deps = map (x: x.pname or "error") value |> lib.unique;
+    count = lib.length value;
+  }
+)
+# sort
+|> lib.sort (x: y: x.count > y.count)
+# represent as string
+|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
+```
+you can call it like this to get a nice output:
+```sh
+nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402103
+base-commit: 443c8d2f056d0341b174ca385c641c848ef5edd6

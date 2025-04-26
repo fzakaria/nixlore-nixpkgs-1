@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresqlPackages: `override` is not supported
-Date: Sat, 26 Apr 2025 10:59:42 +0000
-Message-ID: <401819.c2832034584@nixpkgs.nixlore.dev>
-In-Reply-To: <401819@nixpkgs.nixlore.dev>
-References: <401819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.1.43 -> 1.1.44
+Date: Sat, 26 Apr 2025 10:59:43 +0000
+Message-ID: <401574.r2795927335@nixpkgs.nixlore.dev>
+In-Reply-To: <401574@nixpkgs.nixlore.dev>
+References: <401574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401819#issuecomment-2832034584
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401574#pullrequestreview-2795927335
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, currently all nixpkgs built-in PostgreSQL extensions do not depend on other extensions
+Approved.
 
-Not entirely correct. For example `timescaledb_toolkit` depends on `timescale`. We have not encoded these dependencies, though.
-
-We discussed a dependency mechanism in https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2010452374.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

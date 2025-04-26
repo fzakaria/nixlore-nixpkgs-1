@@ -1,38 +1,33 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/27] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5918 -> 1.0.5948
-Date: Sat, 26 Apr 2025 21:42:29 +0000
-Message-ID: <402141.patch.ec73d50212b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/27] vscode-extensions.redhat.ansible: 25.3.1 -> 25.4.0
+Date: Sat, 26 Apr 2025 21:42:30 +0000
+Message-ID: <402141.patch.76c39b8827fb@nixpkgs.nixlore.dev>
 In-Reply-To: <402141@nixpkgs.nixlore.dev>
 References: <402141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/ec73d50212b47d92efbd22baeab3f097e54b64b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/76c39b8827fb45a4a485923cff5beb42f335e69d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extensions/ms-vsliveshare.vsliveshare/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix
-index 180490e60a65..9fa2297a6f13 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-vsliveshare.vsliveshare/default.nix
-@@ -8,12 +8,12 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "vsliveshare";
-     publisher = "ms-vsliveshare";
--    version = "1.0.5918";
--    hash = "sha256-Tk0mKydUF8M7l7NC9wEA7t2rzJWy/mq4/HvIHI2/ldQ=";
-+    version = "1.0.5948";
-+    hash = "sha256-KOu9zF5l6MTLU8z/l4xBwRl2X3uIE15YgHEZJrKSHGY=";
-   };
- 
-   postPatch = ''
--    substituteInPlace extension.js \
-+    substituteInPlace vendor.js \
-       --replace-fail '"xsel"' '"${xsel}/bin/xsel"'
-   '';
- 
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 9f40ad5c561f..0971a10e65ef 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4065,8 +4065,8 @@ let
+         mktplcRef = {
+           name = "ansible";
+           publisher = "redhat";
+-          version = "25.3.1";
+-          hash = "sha256-1w4B5+WHDJzU4Fz5x2pXDAssRWjZPl79ykTNbk2rQXo=";
++          version = "25.4.0";
++          hash = "sha256-E/BogNtax4dkv6hlYcaRinTxr4jnVyV9hVCdkIkul9s=";
+         };
+         meta = {
+           description = "Ansible language support";

@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-protocols: 1.42 -> 1.43
-Date: Fri, 25 Apr 2025 17:46:29 +0000
-Message-ID: <397497.merged.1745603189@nixpkgs.nixlore.dev>
-In-Reply-To: <397497@nixpkgs.nixlore.dev>
-References: <397497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyrange: init at 0.3.2
+Date: Sat, 26 Apr 2025 10:28:19 +0000
+Message-ID: <397534.rc2061255984@nixpkgs.nixlore.dev>
+In-Reply-To: <397534.patch.8a3723817b26@nixpkgs.nixlore.dev>
+References: <397534@nixpkgs.nixlore.dev> <397534.patch.8a3723817b26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397497
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397534#discussion_r2061255984
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3bc042754eba66e60a433c9cfeee8b1fb18f0e4a.
+> diff --git a/pkgs/by-name/ti/tinyrange/package.nix b/pkgs/by-name/ti/tinyrange/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  # Remove the experimental directory; it messes with the build
+> +  postPatch = ''
+> +    rm -rf experimental
+> +  '';
+> +
+> +  subPackages = [
+> +    "cmd/tinyrange_qemu"
+> +    ""
+
+Is this empty string intended?

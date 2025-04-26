@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: switch instances of lib.teams.*.members to the new meta.teams attribute
-Date: Sat, 26 Apr 2025 05:24:35 +0000
-Message-ID: <400458.merged.1745645075@nixpkgs.nixlore.dev>
-In-Reply-To: <400458@nixpkgs.nixlore.dev>
-References: <400458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/starship: add transientPrompt option set for starship on fish shells
+Date: Sat, 26 Apr 2025 06:50:41 +0000
+Message-ID: <400431.merged.1745650241@nixpkgs.nixlore.dev>
+In-Reply-To: <400431@nixpkgs.nixlore.dev>
+References: <400431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400458
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400431
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dac36fa94c427cbdb6351488fc23350ab38b08d1.
+Merged into master as 740d16c45a4914751fc51902e224f5a01fb65831.

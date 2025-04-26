@@ -1,26 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Sat, 26 Apr 2025 22:01:35 +0000
-Message-ID: <396553.rc2061633398@nixpkgs.nixlore.dev>
-In-Reply-To: <396553.patch.fd47d5d6b204@nixpkgs.nixlore.dev>
-References: <396553@nixpkgs.nixlore.dev> <396553.patch.fd47d5d6b204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticity: 24.2.6 -> 25.1.8
+Date: Sat, 26 Apr 2025 22:33:03 +0000
+Message-ID: <396182.merged.1745706783@nixpkgs.nixlore.dev>
+In-Reply-To: <396182@nixpkgs.nixlore.dev>
+References: <396182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2061633398
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396182
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6799,10 +6799,7 @@ with pkgs;
->    open-watcom-bin-unwrapped = callPackage ../development/compilers/open-watcom/bin.nix { };
->    open-watcom-bin = wrapWatcom open-watcom-bin-unwrapped { };
->  
-> -  ponyc = callPackage ../development/compilers/ponyc {
-> -    # Upstream pony no longer supports GCC
-> -    stdenv = llvmPackages.stdenv;
-> -  };
-> +  ponyc = callPackage ../development/compilers/ponyc { };
-
-This would seem like a candidate for a move to by-name.
+Merged into master as d786be59c60540b7532021f9fda0cecb92a5b564.

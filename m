@@ -1,95 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] depotdownloader: 3.1.0 -> 3.4.0
-Date: Sat, 26 Apr 2025 07:24:39 +0000
-Message-ID: <401961.patch.bdb1270f92e3@nixpkgs.nixlore.dev>
-In-Reply-To: <401961@nixpkgs.nixlore.dev>
-References: <401961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.greenlet: 3.1.1 -> 3.2.1
+Date: Sat, 26 Apr 2025 07:39:02 +0000
+Message-ID: <401962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401961/commits/bdb1270f92e3ad2e8c2c454b15df47f4df7fe430
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401962
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/depotdownloader/deps.json   | 26 ++++++++++-----------
- pkgs/by-name/de/depotdownloader/package.nix |  4 ++--
- 2 files changed, 15 insertions(+), 15 deletions(-)
+Diff: https://github.com/python-greenlet/greenlet/compare/3.1.1...3.2.1
 
-diff --git a/pkgs/by-name/de/depotdownloader/deps.json b/pkgs/by-name/de/depotdownloader/deps.json
-index 6ac76472752e..1eaf8335e93a 100644
---- a/pkgs/by-name/de/depotdownloader/deps.json
-+++ b/pkgs/by-name/de/depotdownloader/deps.json
-@@ -31,13 +31,13 @@
-   },
-   {
-     "pname": "protobuf-net",
--    "version": "3.2.46",
--    "hash": "sha256-NirxAUXEIUQz0HHLS+KS4fgOZwJy1zJZYGcjPa5ujTs="
-+    "version": "3.2.52",
-+    "hash": "sha256-phXeroBt5KbHYkApkkMa0mRCVkDY+dtOOXXNY+i50Ek="
-   },
-   {
-     "pname": "protobuf-net.Core",
--    "version": "3.2.46",
--    "hash": "sha256-Srg7pP7rleL462idLPFUxgXBLrywWeHFyEvSV+keA4E="
-+    "version": "3.2.52",
-+    "hash": "sha256-/9Jj26tuSKeYJb9udwew5i5EVvaoeNu/vBCKS0VhSQQ="
-   },
-   {
-     "pname": "QRCoder",
-@@ -46,18 +46,13 @@
-   },
-   {
-     "pname": "SteamKit2",
--    "version": "3.0.2",
--    "hash": "sha256-bRiLFaq/hsr+7BKtSKoD2+pf0VCGhBYe/rO3DgqMZpo="
--  },
--  {
--    "pname": "System.Collections.Immutable",
--    "version": "7.0.0",
--    "hash": "sha256-9an2wbxue2qrtugYES9awshQg+KfJqajhnhs45kQIdk="
-+    "version": "3.2.0",
-+    "hash": "sha256-hB/36fP9kf+1mIx+hTELUMHe8ZkmSKxOK41ZzOaBa3E="
-   },
-   {
-     "pname": "System.IO.Hashing",
--    "version": "9.0.1",
--    "hash": "sha256-IJru9BdFNsNs7FbG+F9djJdkkWdpoz2IxQ+GgvKvUOs="
-+    "version": "9.0.4",
-+    "hash": "sha256-rbcQzEncB3VuUZIcsE1tq30suf5rvRE4HkE+0lR/skU="
-   },
-   {
-     "pname": "System.Security.AccessControl",
-@@ -68,5 +63,10 @@
-     "pname": "System.Security.Principal.Windows",
-     "version": "5.0.0",
-     "hash": "sha256-CBOQwl9veFkrKK2oU8JFFEiKIh/p+aJO+q9Tc2Q/89Y="
-+  },
-+  {
-+    "pname": "ZstdSharp.Port",
-+    "version": "0.8.5",
-+    "hash": "sha256-+UQFeU64md0LlSf9nMXif6hHnfYEKm+WRyYd0Vo2QvI="
-   }
- ]
-diff --git a/pkgs/by-name/de/depotdownloader/package.nix b/pkgs/by-name/de/depotdownloader/package.nix
-index 35b2e3a254e9..4d9c6020eac8 100644
---- a/pkgs/by-name/de/depotdownloader/package.nix
-+++ b/pkgs/by-name/de/depotdownloader/package.nix
-@@ -7,13 +7,13 @@
- 
- buildDotnetModule rec {
-   pname = "depotdownloader";
--  version = "3.1.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "SteamRE";
-     repo = "DepotDownloader";
-     rev = "DepotDownloader_${version}";
--    hash = "sha256-xqy2SNyvJjisaPUyPsnXs6cVbT9SGdeVegVub+cs/LQ=";
-+    hash = "sha256-zduNWIQi+ItNSh9RfRfY0giIw/tMQIMRh9woUzQ5pJw=";
-   };
- 
-   projectFile = "DepotDownloader.sln";
+Changelog: https://github.com/python-greenlet/greenlet/blob/3.2.1/CHANGES.rst
+
+greenlet 3.2.0 includes support for Python 3.14.0a7, and considering future backports, we should update it before the 25.05 release.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401962
+base-commit: d12267ab0a12c85a331850fdb4c88abc6a1e526d

@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] pdm: fix AGPL issues
-Date: Sat, 26 Apr 2025 16:06:59 +0000
-Message-ID: <398545.merged.1745683619@nixpkgs.nixlore.dev>
-In-Reply-To: <398545@nixpkgs.nixlore.dev>
-References: <398545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.uvloop: patch for broken tests
+Date: Sat, 26 Apr 2025 16:18:01 +0000
+Message-ID: <398352.merged.1745684281@nixpkgs.nixlore.dev>
+In-Reply-To: <398352@nixpkgs.nixlore.dev>
+References: <398352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398352
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d55738888230574cbbb3601fb0aa437fd2ae73f6.
+Merged into staging-next as b95451b3446345e661163ba351a0b901ed8a0eb1.

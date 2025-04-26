@@ -1,27 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xnviewmp: init at 1.8.8
-Date: Sat, 26 Apr 2025 08:08:57 +0000
-Message-ID: <399297.rc2061220177@nixpkgs.nixlore.dev>
-In-Reply-To: <399297.rc2048006866@nixpkgs.nixlore.dev>
-References: <399297@nixpkgs.nixlore.dev> <399297.rc2048006866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passt: 2025_03_20.32f6212 -> 2025_04_15.2340bbf
+Date: Sat, 26 Apr 2025 08:29:18 +0000
+Message-ID: <399379.merged.1745656158@nixpkgs.nixlore.dev>
+In-Reply-To: <399379@nixpkgs.nixlore.dev>
+References: <399379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399297#discussion_r2061220177
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399379
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xn/xnviewmp/package.nix b/pkgs/by-name/xn/xnviewmp/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  };
-> +
-> +  extraPkgs = pkgs: [
-> +    pkgs.qt5.qtbase
-> +  ];
-> +
-> +  extraInstallCommands = ''
-> +    install -m 444 -D ${desktopEntry}/share/applications/xnviewmp.desktop $out/share/applications/xnviewmp.desktop
-
-This doesn't work here, this is not a normal mkDerivation but a wrapped fhsenv - the hooks from nativeBuildInputs will not be executed.
+Merged into master as 09d1d8ad157c2e1e50e0c2cee7a80a85d011fe3a.

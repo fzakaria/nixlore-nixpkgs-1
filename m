@@ -1,15 +1,19 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-{,jre-}bin-24: init at 24.0.0
-Date: Sat, 26 Apr 2025 12:36:19 +0000
-Message-ID: <397042.c2832117677@nixpkgs.nixlore.dev>
-In-Reply-To: <397042@nixpkgs.nixlore.dev>
-References: <397042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] zoom-us: use `buildFHSEnv`, update, `xdg-desktop-portal`, minor improvements
+Date: Sat, 26 Apr 2025 14:19:07 +0000
+Message-ID: <397036.r2796049805@nixpkgs.nixlore.dev>
+In-Reply-To: <397036@nixpkgs.nixlore.dev>
+References: <397036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397042#issuecomment-2832117677
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397036#pullrequestreview-2796049805
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there! Are there any blockers on this PR? Would be happy to try to help if there are some :)
+Approved.
+
+I lost hope in the Zoom team supporting Nix anytime soon, so I think this is the way forward. Thanks for putting up the work to do this!
+
+Reviewed-by: gvolpe <gvolpe@users.noreply.github.com>

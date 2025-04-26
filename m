@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ch4og" <ch4og@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.manga-reader: 0-unstable-2025-04-16 -> 0-unstable-2025-05-01
-Date: Sat, 26 Apr 2025 13:22:31 +0000
-Message-ID: <402025.patch.3bb8c5d8ec9c@nixpkgs.nixlore.dev>
-In-Reply-To: <402025@nixpkgs.nixlore.dev>
-References: <402025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vban: init at unstable-2024-02-04
+Date: Sat, 26 Apr 2025 13:27:10 +0000
+Message-ID: <402026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402025/commits/3bb8c5d8ec9c740959d5640d84be2b5710cad00c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402026
+X-GitHub-Login: ch4og
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/manga-reader.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added vban, which is an open-source implementation of VBAN protocol proposed by VB-Audio.
 
-diff --git a/pkgs/applications/video/mpv/scripts/manga-reader.nix b/pkgs/applications/video/mpv/scripts/manga-reader.nix
-index 078dbee89617..fa0288f7a1fb 100644
---- a/pkgs/applications/video/mpv/scripts/manga-reader.nix
-+++ b/pkgs/applications/video/mpv/scripts/manga-reader.nix
-@@ -8,12 +8,12 @@
- buildLua {
-   pname = "manga-reader";
- 
--  version = "0-unstable-2025-04-16";
-+  version = "0-unstable-2025-05-01";
-   src = fetchFromGitHub {
-     owner = "Dudemanguy";
-     repo = "mpv-manga-reader";
--    rev = "41c4be078fe6250b87eea21545c74d649719f8e4";
--    hash = "sha256-uUaKqPtONuoRuVqtP0FwcUdhG2WlPRfizuZIzDPPjac=";
-+    rev = "01312a1bf84ff2de48483760b7c9d638ebe08e20";
-+    hash = "sha256-j2uLB2pZiCKvMJBebXoXom9J5jJYMCA2Gz0QUI2yCQQ=";
-   };
-   passthru.updateScript = unstableGitUpdater { };
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402026
+base-commit: 11c401a64d6e5288ebff8f0490db011cc821c5a3

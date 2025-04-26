@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ctestCheckHook: init, {pdal,gifticlib,zynaddsubfx}: migrate to ctestCheckHook
-Date: Sat, 26 Apr 2025 15:40:25 +0000
-Message-ID: <379426.rc2061406868@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 15:41:55 +0000
+Message-ID: <379426.rc2061409818@nixpkgs.nixlore.dev>
 In-Reply-To: <379426.rc2061325750@nixpkgs.nixlore.dev>
 References: <379426@nixpkgs.nixlore.dev> <379426.rc2061325750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426#discussion_r2061406868
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426#discussion_r2061409818
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if [ ${#disabledTestsArray[@]} -ne 0 ]; then
 > +        local ctestExcludedTestsFile=.ctest-excluded-tests
 
-A file in NIX_BUILD_TOP would also be fine — we're more in control there.
+Yup, that makes more sense. Thanks, will do!

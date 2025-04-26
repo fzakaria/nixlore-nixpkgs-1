@@ -1,15 +1,15 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: interface should be up prior to service finish
-Date: Sat, 26 Apr 2025 05:55:31 +0000
-Message-ID: <396399.c2831883147@nixpkgs.nixlore.dev>
-In-Reply-To: <396399@nixpkgs.nixlore.dev>
-References: <396399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
+Date: Sat, 26 Apr 2025 15:29:32 +0000
+Message-ID: <396553.c2832318846@nixpkgs.nixlore.dev>
+In-Reply-To: <396553@nixpkgs.nixlore.dev>
+References: <396553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396399#issuecomment-2831883147
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#issuecomment-2832318846
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been working well for me ordering my tailscale bound services with `.after` and `.wants` `network-online.target`.
+FYI - 0.59.0 is in the process of being released.  It contains the change that was requested.

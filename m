@@ -1,40 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python313Packages.boto3-stubs: 1.38.1 -> 1.38.3
-Date: Sat, 26 Apr 2025 06:28:45 +0000
-Message-ID: <401953.patch.4f0b5fbdbc7c@nixpkgs.nixlore.dev>
-In-Reply-To: <401953@nixpkgs.nixlore.dev>
-References: <401953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix epson-201401w to be built
+Date: Sat, 26 Apr 2025 06:32:06 +0000
+Message-ID: <401896.rc2061194301@nixpkgs.nixlore.dev>
+In-Reply-To: <401896.rc2061111380@nixpkgs.nixlore.dev>
+References: <401896@nixpkgs.nixlore.dev> <401896.rc2061111380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401953/commits/4f0b5fbdbc7c3c3e532c0921cf63149c69271d8b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401896#discussion_r2061194301
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ep/epson-201401w/package.nix b/pkgs/by-name/ep/epson-201401w/package.nix
+> @@ -25,7 +25,7 @@ stdenv.mkDerivation {
+>      ];
+>      sha256 = "0c60m1sd59s4sda38dc5nniwa7dh1b0kv1maajr0x9d38gqlyk3x";
+>    };
+> -  patches = [ ./fixbuild.patch ];
+> +  # patches = [ ./fixbuild.patch ];
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index ac76c4814e8a..90a655b487a7 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.38.1";
-+  version = "1.38.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-JbA/29oojBV2++AC7PQAiOn11s3wUY3oqEp0Z6qJgJI=";
-+    hash = "sha256-5AZibeja9TeYRng1WtDjLYOIZcTqPSIyaJZNTm+0RTQ=";
-   };
- 
-   build-system = [ setuptools ];
+Thank you for the heads up! I will restructure my pull request accordingly.

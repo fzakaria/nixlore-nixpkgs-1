@@ -1,30 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysmartthings: 3.0.4 -> 3.0.5
-Date: Sat, 26 Apr 2025 07:16:26 +0000
-Message-ID: <401956.c2831923941@nixpkgs.nixlore.dev>
-In-Reply-To: <401956@nixpkgs.nixlore.dev>
-References: <401956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1363 -> 3.0.1364
+Date: Sat, 26 Apr 2025 07:16:52 +0000
+Message-ID: <401955.merged.1745651812@nixpkgs.nixlore.dev>
+In-Reply-To: <401955@nixpkgs.nixlore.dev>
+References: <401955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401956#issuecomment-2831923941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401955
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401956`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.smartthings
-- python312Packages.pysmartthings
-- python312Packages.pysmartthings.dist
-- python313Packages.pysmartthings
-- python313Packages.pysmartthings.dist
+Merged into master as 25fd17fa07227ba889a9c74180062e47189b3ae8.

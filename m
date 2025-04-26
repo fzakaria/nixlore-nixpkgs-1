@@ -1,26 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "axelf4" <axelf4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Videos don't play - hardware video decoding using libva fails on nvidia
-Date: Sat, 26 Apr 2025 16:28:39 +0000
-Message-ID: <401985.c2832414616@nixpkgs.nixlore.dev>
-In-Reply-To: <401985@nixpkgs.nixlore.dev>
-References: <401985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc15, gccgo15, gfortran15, gnat15: init at 15.1.0
+Date: Sat, 26 Apr 2025 16:30:24 +0000
+Message-ID: <401948.r2796260512@nixpkgs.nixlore.dev>
+In-Reply-To: <401948@nixpkgs.nixlore.dev>
+References: <401948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401985#issuecomment-2832414616
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401948#pullrequestreview-2796260512
+X-GitHub-Login: axelf4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The relevant section is this:
+Approved.
 
-```
-libva info: VA-API version 1.22.0
-libva info: Trying to open /run/opengl-driver/lib/dri/nvidia_drv_video.so
-libva info: Found init function __vaDriverInit_1_0
-libva error: /run/opengl-driver/lib/dri/nvidia_drv_video.so init failed
-libva info: va_openDriver() returns 1
-[RDD 37216: MediaSupervisor #1]: D/PlatformDecoderModule FFMPEG:   vaInitialize failed.
-```
+:+1: Tested `gcc15` on `x86_64-linux`.
 
-What are your settings below  `hardware.graphics` and `hardware.nvidia`? Does that `/run/opengl-driver/lib/dri/nvidia_drv_video.so` exist?
+Reviewed-by: axelf4 <axelf4@users.noreply.github.com>

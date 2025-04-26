@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endgame-singularity: 1.00 -> 1.00-unstable-2025-03-18
-Date: Fri, 25 Apr 2025 17:10:35 +0000
-Message-ID: <400962.merged.1745601035@nixpkgs.nixlore.dev>
-In-Reply-To: <400962@nixpkgs.nixlore.dev>
-References: <400962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana-loki,promtail: 3.4.3 -> 3.5.1
+Date: Sat, 26 Apr 2025 13:28:09 +0000
+Message-ID: <401011.c2832191103@nixpkgs.nixlore.dev>
+In-Reply-To: <401011@nixpkgs.nixlore.dev>
+References: <401011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400962
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401011#issuecomment-2832191103
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0e1b3d462c6741833a884dbd38bc6ea9a882b1.
+This technically has breaking changes. One affecting kubernetes users, and another removing a deprecated configs. Are we waiting until after fork off to merge because of these? or should we proceed now?

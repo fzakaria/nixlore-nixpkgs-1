@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Sat, 26 Apr 2025 17:56:24 +0000
-Message-ID: <399627.rc2061520010@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 17:57:06 +0000
+Message-ID: <399627.rc2061520296@nixpkgs.nixlore.dev>
 In-Reply-To: <399627.rc2061497051@nixpkgs.nixlore.dev>
 References: <399627@nixpkgs.nixlore.dev> <399627.rc2061497051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2061520010
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2061520296
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    machine.succeed("curl 127.0.0.1:8000 -L --fail")
 > +  '';
 
-> Interesting, it works locally on my machine.
-
-race condition?
+I guess so.

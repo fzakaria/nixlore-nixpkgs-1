@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] linux_6_12: 6.12.24 -> 6.12.25
-Date: Sat, 26 Apr 2025 04:58:35 +0000
-Message-ID: <401945.patch.127973da529d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] linux_6_6: 6.6.87 -> 6.6.88
+Date: Sat, 26 Apr 2025 04:58:36 +0000
+Message-ID: <401945.patch.2e44b49239a3@nixpkgs.nixlore.dev>
 In-Reply-To: <401945@nixpkgs.nixlore.dev>
 References: <401945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401945/commits/127973da529d9ea0b302685cb90cf9d88126bf4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401945/commits/2e44b49239a3531816340187e9b97f32b9ba7134
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d7dc217ac21c069dbef07660bc72f9f6abb5ed6)
+(cherry picked from commit 5b046b29b3efd38ff16189cd4e8ede2023fdc907)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index e80200534c1d..b8458b8f7466 100644
+index b8458b8f7466..d849867bc37b 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:1iks6msk4cajyy0khyhrwsdl123hr81n67xzdnhlgg6dvb1famw9"
+@@ -20,8 +20,8 @@
+         "hash": "sha256:11dy6zvxnripwr4lfg357wdl70kcg5ljs3wxhz2klqpas60gbjqb"
+     },
+     "6.6": {
+-        "version": "6.6.87",
+-        "hash": "sha256:1iks6msk4cajyy0khyhrwsdl123hr81n67xzdnhlgg6dvb1famw9"
++        "version": "6.6.88",
++        "hash": "sha256:0l0697dcfdjkl80c7x1nfvw3n6390nnbznlpfbg51sgp7sv8kpqr"
      },
      "6.12": {
--        "version": "6.12.24",
--        "hash": "sha256:078c2gs7f4gzxhc1jr42bfwrfi4yq5f84l7r2bfn05crnp0l4cb4"
-+        "version": "6.12.25",
-+        "hash": "sha256:141visdf85iw011ncp77csmkahvn598lqvhi493a4g31dw7piby8"
-     },
-     "6.13": {
-         "version": "6.13.12",
+         "version": "6.12.25",

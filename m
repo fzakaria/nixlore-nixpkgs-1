@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tekumara.typos-vscode: 0.1.35 -> 0.1.36
-Date: Sat, 26 Apr 2025 21:26:19 +0000
-Message-ID: <402136.r2796450420@nixpkgs.nixlore.dev>
-In-Reply-To: <402136@nixpkgs.nixlore.dev>
-References: <402136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neomodern-nvim: init at 2025-04-19
+Date: Sat, 26 Apr 2025 21:28:05 +0000
+Message-ID: <402131.r2796451089@nixpkgs.nixlore.dev>
+In-Reply-To: <402131@nixpkgs.nixlore.dev>
+References: <402131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402136#pullrequestreview-2796450420
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402131#pullrequestreview-2796451089
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

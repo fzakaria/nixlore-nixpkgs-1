@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.grpc-stubs: init at 1.53.0.5
-Date: Sat, 26 Apr 2025 15:57:59 +0000
-Message-ID: <401836.r2796182352@nixpkgs.nixlore.dev>
-In-Reply-To: <401836@nixpkgs.nixlore.dev>
-References: <401836@nixpkgs.nixlore.dev>
+Subject: Re: postgresqlPackages: `override` is not supported
+Date: Sat, 26 Apr 2025 15:58:20 +0000
+Message-ID: <401819.c2832352059@nixpkgs.nixlore.dev>
+In-Reply-To: <401819@nixpkgs.nixlore.dev>
+References: <401819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401836#pullrequestreview-2796182352
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401819#issuecomment-2832352059
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+fwiw I'm also fine with leaving it as-is, at least until we end up with consistent APIs for package-sets like pythonPackages/perlPackages/... .

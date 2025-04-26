@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python312Packages.mypy-boto3-rds: 1.38.0 -> 1.38.2
-Date: Sat, 26 Apr 2025 06:28:43 +0000
-Message-ID: <401953.patch.1c4131b95139@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python313Packages.botocore-stubs: 1.38.1 -> 1.38.3
+Date: Sat, 26 Apr 2025 06:28:44 +0000
+Message-ID: <401953.patch.aea95dc69c8c@nixpkgs.nixlore.dev>
 In-Reply-To: <401953@nixpkgs.nixlore.dev>
 References: <401953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401953/commits/1c4131b9513900110b73a23ac9a97e26a4d80f59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401953/commits/aea95dc69c8c46eb2b914247f617557e9e322d80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 66dc535310a3..cb5c167b2f4e 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1086,8 +1086,8 @@ rec {
-       "sha256-ZgecmO3dz66i2COSXzBjyUCtTkGGi9gnvb/HNNEq1AE=";
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index 70c43426d92a..2843733dd102 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -10,7 +10,7 @@
  
-   mypy-boto3-rds =
--    buildMypyBoto3Package "rds" "1.38.0"
--      "sha256-wBXC44MgXIDaifqw/8BYKUkKToTF0ooWwLdTOy61z/U=";
-+    buildMypyBoto3Package "rds" "1.38.2"
-+      "sha256-vfZRgJZfcaPrd3hwb4exziyfE0DPOrE28ZA6YAdOScw=";
+ buildPythonPackage rec {
+   pname = "botocore-stubs";
+-  version = "1.38.1";
++  version = "1.38.3";
+   pyproject = true;
  
-   mypy-boto3-rds-data =
-     buildMypyBoto3Package "rds-data" "1.38.0"
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit version;
+-    hash = "sha256-4vxGO1mB62a2qAmwhoI4PfEN+utwPMu94fEEJGWawhk=";
++    hash = "sha256-gMeuJTZuL9OclTkGwBHQOsCA41aC/QzbZP6BBW4b+ak=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];

@@ -1,80 +1,63 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] libxext: refactor, move to pkgs/by-name and rename from xorg.libXext
-Date: Sat, 26 Apr 2025 22:50:50 +0000
-Message-ID: <402162.patch.2a2b08368ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] libfontenc: refactor and move to pkgs/by-name from xorg namespace
+Date: Sat, 26 Apr 2025 22:50:51 +0000
+Message-ID: <402162.patch.21c011f3e861@nixpkgs.nixlore.dev>
 In-Reply-To: <402162@nixpkgs.nixlore.dev>
 References: <402162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/2a2b08368ce596f30afaa236b10b9434c0c15207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/21c011f3e86144174d7eae40f3e92f213b9b446c
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxext/package.nix           | 73 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 38 +---------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           | 14 ----
+ pkgs/by-name/li/libfontenc/package.nix        | 48 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +--------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 ++
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 78 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/li/libxext/package.nix
+ 4 files changed, 53 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/li/libfontenc/package.nix
 
-diff --git a/pkgs/by-name/li/libxext/package.nix b/pkgs/by-name/li/libxext/package.nix
+diff --git a/pkgs/by-name/li/libfontenc/package.nix b/pkgs/by-name/li/libfontenc/package.nix
 new file mode 100644
-index 000000000000..ed45cf1de36c
+index 000000000000..aa6293a9882f
 --- /dev/null
-+++ b/pkgs/by-name/li/libxext/package.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/by-name/li/libfontenc/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  libX11,
 +  xorgproto,
-+  libxau,
++  zlib,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxext";
-+  version = "1.3.6";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+    "doc"
-+  ];
++  pname = "libfontenc";
++  version = "1.1.8";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libXext-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-7bWfojmU5AX9xbQAr99YIK5hYLlPNePcPaRFehbol1M=";
++    url = "mirror://xorg/individual/lib/libfontenc-${finalAttrs.version}.tar.xz";
++    hash = "sha256-ewLD1AUjbg2GgGsd6daGj+YMMTYos4NQsDKRSqT9FMY=";
 +  };
 +
 +  strictDeps = true;
 +
-+  configureFlags = lib.optional (
-+    stdenv.hostPlatform != stdenv.buildPlatform
-+  ) "--enable-malloc0returnsnull";
-+
 +  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [
-+    libX11
 +    xorgproto
-+  ];
-+  propagatedBuildInputs = [
-+    xorgproto
-+    libxau
++    zlib
 +  ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libXext \
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -83,64 +66,55 @@ index 000000000000..ed45cf1de36c
 +  };
 +
 +  meta = {
-+    description = "Xlib-based library for common extensions to the X11 protocol";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxext";
-+    license = with lib.licenses; [
-+      mitOpenGroup
-+      x11
-+      hpnd
-+      hpndSellVariant
-+      hpndDocSell
-+      hpndDoc
-+      mit
-+      isc
-+    ];
++    description = "X font encoding library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libfontenc";
++    license = lib.licenses.mit;
 +    maintainers = [ ];
-+    pkgConfigModules = [ "xext" ];
++    pkgConfigModules = [ "fontenc" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 001364b60610..c439311592eb 100644
+index c439311592eb..d1057693182b 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -13,6 +13,7 @@
-   libxcb,
-   libxcvt,
-   libxdmcp,
-+  libxext,
-   lndir,
-   luit,
-   makedepend,
-@@ -53,6 +54,7 @@ self: with self; {
-   libX11 = libx11;
-   libXau = libxau;
-   libXdmcp = libxdmcp;
-+  libXext = libxext;
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
-   xkeyboardconfig = xkeyboard-config;
-@@ -2160,42 +2162,6 @@ self: with self; {
+@@ -6,6 +6,7 @@
+   font-util,
+   gccmakedep,
+   imake,
++  libfontenc,
+   libpciaccess,
+   libpthread-stubs,
+   libx11,
+@@ -36,6 +37,7 @@ self: with self; {
+     bdftopcf
+     gccmakedep
+     imake
++    libfontenc
+     libpciaccess
+     libxcb
+     libxcvt
+@@ -2998,42 +3000,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libXext = callPackage (
+-  libfontenc = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libX11,
 -      xorgproto,
+-      zlib,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libXext";
--      version = "1.3.6";
+-      pname = "libfontenc";
+-      version = "1.1.8";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libXext-1.3.6.tar.xz";
--        sha256 = "0lwpx0b7lid47pff6dagp5h63bi0b3gsy05lqpyhbr4l76i9zdgd";
+-        url = "mirror://xorg/individual/lib/libfontenc-1.1.8.tar.xz";
+-        sha256 = "1ihlznj4m49jn1887cr86qqhrrlghvbfj7bbh230svi30pac60kv";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -149,82 +123,57 @@ index 001364b60610..c439311592eb 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libX11
 -        xorgproto
+-        zlib
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "xext" ];
+-        pkgConfigModules = [ "fontenc" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libXfixes = callPackage (
+   libxkbfile = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 583c6edfbb35..2515d4bd7e24 100755
+index 2515d4bd7e24..741b06ede42b 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -45,6 +45,7 @@ $pcMap{"xau"} = "libXau";
- $pcMap{"xbitmaps"} = "xbitmaps";
- $pcMap{"xcb-proto"} = "xcbproto";
- $pcMap{"xdmcp"} = "libXdmcp";
-+$pcMap{"xext"} = "libXext";
- $pcMap{"xtrans"} = "xtrans";
- $pcMap{"\$PIXMAN"} = "pixman";
- $pcMap{"\$RENDERPROTO"} = "xorgproto";
-@@ -297,6 +298,7 @@ print OUT <<EOF;
-   libxcb,
-   libxcvt,
-   libxdmcp,
-+  libxext,
-   lndir,
-   luit,
-   makedepend,
-@@ -337,6 +339,7 @@ self: with self; {
-   libX11 = libx11;
-   libXau = libxau;
-   libXdmcp = libxdmcp;
-+  libXext = libxext;
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
-   xkeyboardconfig = xkeyboard-config;
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 2df10b0c01ae..1a44b2b9703d 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -316,20 +316,6 @@ self: super:
-     };
-   });
- 
--  libXext = super.libXext.overrideAttrs (attrs: {
--    outputs = [
--      "out"
--      "dev"
--      "man"
--      "doc"
--    ];
--    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [
--      xorg.xorgproto
--      xorg.libXau
--    ];
--    configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
--  });
--
-   libXfixes = super.libXfixes.overrideAttrs (attrs: {
-     outputs = [
-       "out"
+@@ -36,6 +36,7 @@ $pcMap{"gl"} = "libGL";
+ $pcMap{"GL"} = "libGL";
+ $pcMap{"gbm"} = "libgbm";
+ $pcMap{"hwdata"} = "hwdata";
++$pcMap{"fontenc"} = "libfontenc";
+ $pcMap{"fontutil"} = "fontutil";
+ $pcMap{"pciaccess"} = "libpciaccess";
+ $pcMap{"pthread-stubs"} = "libpthreadstubs";
+@@ -291,6 +292,7 @@ print OUT <<EOF;
+   font-util,
+   gccmakedep,
+   imake,
++  libfontenc,
+   libpciaccess,
+   libpthread-stubs,
+   libx11,
+@@ -321,6 +323,7 @@ self: with self; {
+     bdftopcf
+     gccmakedep
+     imake
++    libfontenc
+     libpciaccess
+     libxcb
+     libxcvt
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 161f48319630..75e4f4f38e0c 100644
+index 75e4f4f38e0c..27ed2b2c90dc 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -167,7 +167,6 @@ mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
- mirror://xorg/individual/lib/libXcomposite-0.4.6.tar.xz
- mirror://xorg/individual/lib/libXcursor-1.2.3.tar.xz
- mirror://xorg/individual/lib/libXdamage-1.1.6.tar.xz
--mirror://xorg/individual/lib/libXext-1.3.6.tar.xz
- mirror://xorg/individual/lib/libXfixes-6.0.1.tar.xz
- mirror://xorg/individual/lib/libXfont-1.5.4.tar.bz2
- mirror://xorg/individual/lib/libXfont2-2.0.7.tar.xz
+@@ -158,7 +158,6 @@ mirror://xorg/individual/font/font-winitzki-cyrillic-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-xfree86-type1-1.0.5.tar.xz
+ https://gitlab.freedesktop.org/xorg/lib/libAppleWM/-/archive/be972ebc3a97292e7d2b2350eff55ae12df99a42/libAppleWM-be972ebc3a97292e7d2b2350eff55ae12df99a42.tar.bz2
+ mirror://xorg/individual/lib/libdmx-1.1.5.tar.xz
+-mirror://xorg/individual/lib/libfontenc-1.1.8.tar.xz
+ mirror://xorg/individual/lib/libFS-1.0.10.tar.xz
+ mirror://xorg/individual/lib/libICE-1.1.2.tar.xz
+ mirror://xorg/individual/lib/libSM-1.2.5.tar.xz

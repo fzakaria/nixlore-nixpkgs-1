@@ -1,27 +1,34 @@
-From: "katjakwast" <katjakwast@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
-Date: Sat, 26 Apr 2025 14:59:38 +0000
-Message-ID: <401856.rc2061393224@nixpkgs.nixlore.dev>
-In-Reply-To: <401856.rc2061117320@nixpkgs.nixlore.dev>
-References: <401856@nixpkgs.nixlore.dev> <401856.rc2061117320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpupad: 2.4.0 -> 2.5.5
+Date: Sat, 26 Apr 2025 14:59:57 +0000
+Message-ID: <402039.c2832300562@nixpkgs.nixlore.dev>
+In-Reply-To: <402039@nixpkgs.nixlore.dev>
+References: <402039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#discussion_r2061393224
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402039#issuecomment-2832300562
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  preBuild = ''
-> +    cp -r ${finalAttrs.frontend} ./web/dist
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp $GOPATH/bin/gomuks $out/bin/gomuks-web
-> +  '';
 
-Fair point!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402039`
+
+Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/14682236419
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpupad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpupad

@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "PixelSergey" <PixelSergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: add toolchains and llvm
-Date: Sat, 26 Apr 2025 13:32:12 +0000
-Message-ID: <398741.rc2061313866@nixpkgs.nixlore.dev>
-In-Reply-To: <398741.rc2061260201@nixpkgs.nixlore.dev>
-References: <398741@nixpkgs.nixlore.dev> <398741.rc2061260201@nixpkgs.nixlore.dev>
+Subject: Re: vmware-workstation: network not working due to vmnet module failing to load
+Date: Sat, 26 Apr 2025 14:25:34 +0000
+Message-ID: <398956.c2832243960@nixpkgs.nixlore.dev>
+In-Reply-To: <398956@nixpkgs.nixlore.dev>
+References: <398956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#discussion_r2061313866
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398956#issuecomment-2832243960
+X-GitHub-Login: PixelSergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/toolchains/llvm.chapter.md b/doc/toolchains/llvm.chapter.md
-> @@ -0,0 +1,35 @@
-> [...]
-> +nix-build -A pkgsLLVM.hello
-> +```
-> +
-> +This will compile the GNU hello package with LLVM and the lld linker like previously mentioned.
-> +
-> +#### Using `clangStdenv` {#sec-building-packages-with-llvm-using-clang-stdenv}
-> +
-> +Another simple way is to override the stdenv with `clangStdenv`. This causes a single package to be built with Clang. However, this `stdenv` does not provide compiler-rt, libc++, and libunwind. It will use the platform's default. This is the preferred way to make something use Clang in nixpkgs when packaging a piece of software. There are cases where providing just Clang isn't enough, this is where the `libcxxStdenv` comes in. `libcxxStdenv` uses Clang with libc++ and compiler-rt.
-
-Done
+Same issue here. Unable to connect any VMs to the internet because VMWare Networks fails to start.

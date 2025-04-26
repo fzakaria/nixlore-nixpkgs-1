@@ -1,90 +1,117 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] libxcb: refactor and move to pkgs/by-name from xorg namespace
-Date: Sat, 26 Apr 2025 22:50:48 +0000
-Message-ID: <402162.patch.7996dfc33f2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] libx11: refactor, move to pkgs/by-name and rename from xorg.libX11
+Date: Sat, 26 Apr 2025 22:50:49 +0000
+Message-ID: <402162.patch.2bb95a5fdad9@nixpkgs.nixlore.dev>
 In-Reply-To: <402162@nixpkgs.nixlore.dev>
 References: <402162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/7996dfc33f2fe99b29974111ae7180d1a5ccc007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/2bb95a5fdad9d044d3c7358b58ce3d2df799c799
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxcb/package.nix            | 100 ++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             |  78 +-------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |   8 ++
- pkgs/servers/x11/xorg/overrides.nix           |  46 --------
+ lib/licenses.nix                              |  10 ++
+ pkgs/by-name/li/libx11/package.nix            | 100 ++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             |  45 +-------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |   4 +
+ pkgs/servers/x11/xorg/overrides.nix           |  28 -----
  pkgs/servers/x11/xorg/tarballs.list           |   1 -
- 5 files changed, 110 insertions(+), 123 deletions(-)
- create mode 100644 pkgs/by-name/li/libxcb/package.nix
+ 6 files changed, 116 insertions(+), 72 deletions(-)
+ create mode 100644 pkgs/by-name/li/libx11/package.nix
 
-diff --git a/pkgs/by-name/li/libxcb/package.nix b/pkgs/by-name/li/libxcb/package.nix
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index b295ba15e0f8..c25c0b8f087d 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -702,6 +702,16 @@ lib.mapAttrs mkLicense (
+       spdxId = "HPND-sell-variant";
+     };
+ 
++    hpndDoc = {
++      fullName = "Historical Permission Notice and Disclaimer - documentation variant";
++      spdxId = "HPND-doc";
++    };
++
++    hpndDocSell = {
++      fullName = "Historical Permission Notice and Disclaimer - documentation sell variant";
++      spdxId = "HPND-doc-sell";
++    };
++
+     hpndUc = {
+       spdxId = "HPND-UC";
+       fullName = "Historical Permission Notice and Disclaimer - University of California variant";
+diff --git a/pkgs/by-name/li/libx11/package.nix b/pkgs/by-name/li/libx11/package.nix
 new file mode 100644
-index 000000000000..8f09a5efd528
+index 000000000000..37a91f24fc30
 --- /dev/null
-+++ b/pkgs/by-name/li/libxcb/package.nix
++++ b/pkgs/by-name/li/libx11/package.nix
 @@ -0,0 +1,100 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  buildPackages,
 +  pkg-config,
-+  libxslt,
++  xorgproto,
 +  libpthread-stubs,
-+  libxau,
-+  xcb-proto,
-+  libxdmcp,
-+  python3,
-+  windows,
++  libxcb,
++  xtrans,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxcb";
-+  version = "1.17.0";
++  pname = "libx11";
++  version = "1.8.12";
 +
 +  outputs = [
 +    "out"
 +    "dev"
 +    "man"
-+    "doc"
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libxcb-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-WZ6/mZZxD+pxYi5uGE86itW0PQ5fqMTkBxI8iKWabVU=";
++    url = "mirror://xorg/individual/lib/libX11-${finalAttrs.version}.tar.xz";
++    hash = "sha256-+gJvm7AST01sgI+a70BXqtZeezXY/0OVHO8Kvga7mpo=";
 +  };
 +
 +  strictDeps = true;
 +
-+  # $dev/include/xcb/xcb.h includes pthread.h
-+  configureFlags = [
-+    "--enable-xkb"
-+    "--enable-xinput"
-+  ] ++ lib.optional stdenv.hostPlatform.isStatic "--disable-shared";
++  CPP = lib.optionalString stdenv.hostPlatform.isDarwin "clang -E -";
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    python3
-+  ];
++  preConfigure = ''
++    sed 's/^as_dummy.*/as_dummy="\$PATH"/' -i configure
++  '';
++  configureFlags =
++    lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--enable-malloc0returnsnull"
++    ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
++
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++  ] ++ lib.optional stdenv.hostPlatform.isStatic (buildPackages.stdenv.cc.libc.static or null);
++
++  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
-+    libxslt
++    xorgproto
 +    libpthread-stubs
-+    libxau
-+    xcb-proto
-+    libxdmcp
++    libxcb
++    xtrans
 +  ];
-+  propagatedBuildInputs = lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64_pthreads;
++  propagatedBuildInputs = [ xorgproto ];
++
++  postInstall = ''
++    # Remove useless DocBook XML files.
++    rm -rf $out/share/doc
++  '';
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++      version="$(list-directory-versions --pname libX11 \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -93,134 +120,96 @@ index 000000000000..8f09a5efd528
 +  };
 +
 +  meta = {
-+    description = "C interface to the X Window System protocol";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcb";
-+    # gitlab wrongly says X11 Distribute Modifications
-+    license = lib.licenses.x11;
++    description = "Core X11 protocol client library (aka \"Xlib\")";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libx11";
++    license = with lib.licenses; [
++      mit
++      mitOpenGroup
++      x11
++      hpndDoc
++      hpndSellVariant
++      hpndDocSell
++      hpnd
++      bsd1
++      isc
++      # multiple:
++      # - custom mit-like license by Tektronix specific to their TekHVC Color Space thingy
++      #
++      free
++      # The "source code modified by FUJITSU LIMITED under the Joint Development Agreement for the
++      # CDE/Motif PST" is possibly unfree.
++      # upstream issue: https://gitlab.freedesktop.org/xorg/lib/libx11/-/issues/217
++      # unfree
++    ];
 +    maintainers = [ ];
 +    pkgConfigModules = [
-+      "xcb"
-+      "xcb-composite"
-+      "xcb-damage"
-+      "xcb-dpms"
-+      "xcb-dri2"
-+      "xcb-dri3"
-+      "xcb-glx"
-+      "xcb-present"
-+      "xcb-randr"
-+      "xcb-record"
-+      "xcb-render"
-+      "xcb-res"
-+      "xcb-screensaver"
-+      "xcb-shape"
-+      "xcb-shm"
-+      "xcb-sync"
-+      "xcb-xf86dri"
-+      "xcb-xfixes"
-+      "xcb-xinerama"
-+      "xcb-xinput"
-+      "xcb-xkb"
-+      "xcb-xtest"
-+      "xcb-xv"
-+      "xcb-xvmc"
++      "x11"
++      "x11-xcb"
 +    ];
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
++    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 703b538ca4dd..5bcafda15ddd 100644
+index 5bcafda15ddd..001364b60610 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -9,6 +9,7 @@
+@@ -8,6 +8,7 @@
+   imake,
    libpciaccess,
    libpthread-stubs,
++  libx11,
    libxau,
-+  libxcb,
+   libxcb,
    libxcvt,
-   libxdmcp,
-   lndir,
-@@ -34,6 +35,7 @@ self: with self; {
-     gccmakedep
-     imake
-     libpciaccess
-+    libxcb
-     libxcvt
-     lndir
-     luit
-@@ -3107,82 +3109,6 @@ self: with self; {
+@@ -49,6 +50,7 @@ self: with self; {
+   fontalias = font-alias;
+   fontutil = font-util;
+   libpthreadstubs = libpthread-stubs;
++  libX11 = libx11;
+   libXau = libxau;
+   libXdmcp = libxdmcp;
+   utilmacros = util-macros;
+@@ -1917,49 +1919,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libxcb = callPackage (
+-  libX11 = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libxslt,
+-      xorgproto,
 -      libpthreadstubs,
--      libXau,
--      xcbproto,
--      libXdmcp,
--      python3,
+-      libxcb,
+-      xtrans,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libxcb";
--      version = "1.17.0";
+-      pname = "libX11";
+-      version = "1.8.12";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz";
--        sha256 = "0mbdkajqhg0j0zjc9a2z1qyv9mca797ihvifc9qyl3vijscvz7jr";
+-        url = "mirror://xorg/individual/lib/libX11-1.8.12.tar.xz";
+-        sha256 = "16lspc3bw2pg3jal7zyq6mxmxmmaax0fz6lgh1n4skqjn2dny0ps";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
 -        "relro"
 -      ];
 -      strictDeps = true;
--      nativeBuildInputs = [
--        pkg-config
--        python3
--      ];
+-      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libxslt
+-        xorgproto
 -        libpthreadstubs
--        libXau
--        xcbproto
--        libXdmcp
+-        libxcb
+-        xtrans
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
 -        pkgConfigModules = [
--          "xcb"
--          "xcb-composite"
--          "xcb-damage"
--          "xcb-dbe"
--          "xcb-dpms"
--          "xcb-dri2"
--          "xcb-dri3"
--          "xcb-ge"
--          "xcb-glx"
--          "xcb-present"
--          "xcb-randr"
--          "xcb-record"
--          "xcb-render"
--          "xcb-res"
--          "xcb-screensaver"
--          "xcb-shape"
--          "xcb-shm"
--          "xcb-sync"
--          "xcb-xevie"
--          "xcb-xf86dri"
--          "xcb-xfixes"
--          "xcb-xinerama"
--          "xcb-xinput"
--          "xcb-xkb"
--          "xcb-xprint"
--          "xcb-xselinux"
--          "xcb-xtest"
--          "xcb-xv"
--          "xcb-xvmc"
+-          "x11"
+-          "x11-xcb"
 -        ];
 -        platforms = lib.platforms.unix;
 -      };
@@ -228,107 +217,85 @@ index 703b538ca4dd..5bcafda15ddd 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libxkbfile = callPackage (
+   libXScrnSaver = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index ecb8522beda5..b33959252afb 100755
+index b33959252afb..583c6edfbb35 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -49,6 +49,12 @@ $pcMap{"\$RENDERPROTO"} = "xorgproto";
- $pcMap{"\$DRI3PROTO"} = "xorgproto";
- $pcMap{"\$DRI2PROTO"} = "xorgproto";
- $pcMap{"\${XKBMODULE}"} = "libxkbfile";
-+foreach my $mod ("xcb", "xcb-composite", "xcb-damage", "xcb-dpms", "xcb-dri2", "xcb-dri3",
-+    "xcb-glx", "xcb-present", "xcb-randr", "xcb-record", "xcb-render", "xcb-res", "xcb-screensaver",
-+    "xcb-shape", "xcb-shm", "xcb-sync", "xcb-xf86dri", "xcb-xfixes", "xcb-xinerama", "xcb-xinput",
-+    "xcb-xkb", "xcb-xtest", "xcb-xv", "xcb-xvmc") {
-+    $pcMap{$mod} = "libxcb";
-+}
- foreach my $mod ("applewmproto", "bigreqsproto", "compositeproto", "damageproto", "dmxproto",
-     "dpmsproto", "dri2proto", "dri3proto", "evieproto", "fixesproto", "fontcacheproto",
-     "fontsproto", "glproto", "inputproto", "kbproto", "lg3dproto", "presentproto",
-@@ -285,6 +291,7 @@ print OUT <<EOF;
+@@ -39,6 +39,8 @@ $pcMap{"hwdata"} = "hwdata";
+ $pcMap{"fontutil"} = "fontutil";
+ $pcMap{"pciaccess"} = "libpciaccess";
+ $pcMap{"pthread-stubs"} = "libpthreadstubs";
++$pcMap{"x11"} = "libX11";
++$pcMap{"x11-xcb"} = "libX11";
+ $pcMap{"xau"} = "libXau";
+ $pcMap{"xbitmaps"} = "xbitmaps";
+ $pcMap{"xcb-proto"} = "xcbproto";
+@@ -290,6 +292,7 @@ print OUT <<EOF;
+   imake,
    libpciaccess,
    libpthread-stubs,
++  libx11,
    libxau,
-+  libxcb,
+   libxcb,
    libxcvt,
-   libxdmcp,
-   lndir,
-@@ -310,6 +317,7 @@ self: with self; {
-     gccmakedep
-     imake
-     libpciaccess
-+    libxcb
-     libxcvt
-     lndir
-     luit
+@@ -331,6 +334,7 @@ self: with self; {
+   fontalias = font-alias;
+   fontutil = font-util;
+   libpthreadstubs = libpthread-stubs;
++  libX11 = libx11;
+   libXau = libxau;
+   libXdmcp = libxdmcp;
+   utilmacros = util-macros;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index c139bdc95e5f..97b379056c26 100644
+index 97b379056c26..2df10b0c01ae 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -151,52 +151,6 @@ self: super:
+@@ -151,34 +151,6 @@ self: super:
  
    mkfontdir = xorg.mkfontscale;
  
--  libxcb = super.libxcb.overrideAttrs (attrs: {
--    # $dev/include/xcb/xcb.h includes pthread.h
--    propagatedBuildInputs =
--      attrs.propagatedBuildInputs or [ ]
--      ++ lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64_pthreads;
--    configureFlags = [
--      "--enable-xkb"
--      "--enable-xinput"
--    ] ++ lib.optional stdenv.hostPlatform.isStatic "--disable-shared";
+-  libX11 = super.libX11.overrideAttrs (attrs: {
 -    outputs = [
 -      "out"
 -      "dev"
 -      "man"
--      "doc"
 -    ];
--    meta = attrs.meta // {
--      pkgConfigModules = [
--        "xcb-composite"
--        "xcb-damage"
--        "xcb-dpms"
--        "xcb-dri2"
--        "xcb-dri3"
--        "xcb-glx"
--        "xcb-present"
--        "xcb-randr"
--        "xcb-record"
--        "xcb-render"
--        "xcb-res"
--        "xcb-screensaver"
--        "xcb-shape"
--        "xcb-shm"
--        "xcb-sync"
--        "xcb-xf86dri"
--        "xcb-xfixes"
--        "xcb-xinerama"
--        "xcb-xinput"
--        "xcb-xkb"
--        "xcb-xtest"
--        "xcb-xv"
--        "xcb-xvmc"
--        "xcb"
+-    configureFlags =
+-      attrs.configureFlags or [ ]
+-      ++ malloc0ReturnsNullCrossFlag
+-      ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
+-    depsBuildBuild =
+-      [
+-        buildPackages.stdenv.cc
+-      ]
+-      ++ lib.optionals stdenv.hostPlatform.isStatic [
+-        (xorg.buildPackages.stdenv.cc.libc.static or null)
 -      ];
--      platforms = lib.platforms.unix ++ lib.platforms.windows;
--    };
+-    preConfigure = ''
+-      sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure
+-    '';
+-    postInstall = ''
+-      # Remove useless DocBook XML files.
+-      rm -rf $out/share/doc
+-    '';
+-    CPP = lib.optionalString stdenv.hostPlatform.isDarwin "clang -E -";
+-    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ xorg.xorgproto ];
 -  });
 -
-   libX11 = super.libX11.overrideAttrs (attrs: {
-     outputs = [
-       "out"
+   libAppleWM = super.libAppleWM.overrideAttrs (attrs: {
+     nativeBuildInputs = attrs.nativeBuildInputs ++ [
+       autoreconfHook
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index b099da77efb2..521d227b77f2 100644
+index 521d227b77f2..161f48319630 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -165,7 +165,6 @@ mirror://xorg/individual/lib/libSM-1.2.5.tar.xz
+@@ -163,7 +163,6 @@ mirror://xorg/individual/lib/libFS-1.0.10.tar.xz
+ mirror://xorg/individual/lib/libICE-1.1.2.tar.xz
+ mirror://xorg/individual/lib/libSM-1.2.5.tar.xz
  mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
- mirror://xorg/individual/lib/libX11-1.8.12.tar.xz
+-mirror://xorg/individual/lib/libX11-1.8.12.tar.xz
  mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
--mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz
  mirror://xorg/individual/lib/libXcomposite-0.4.6.tar.xz
  mirror://xorg/individual/lib/libXcursor-1.2.3.tar.xz
- mirror://xorg/individual/lib/libXdamage-1.1.6.tar.xz

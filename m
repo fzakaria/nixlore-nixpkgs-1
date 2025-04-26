@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: update municorn
-Date: Sat, 26 Apr 2025 03:25:47 +0000
-Message-ID: <401935.c2831796923@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 03:25:54 +0000
+Message-ID: <401935.c2831797038@nixpkgs.nixlore.dev>
 In-Reply-To: <401935@nixpkgs.nixlore.dev>
 References: <401935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401935#issuecomment-2831796923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401935#issuecomment-2831797038
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

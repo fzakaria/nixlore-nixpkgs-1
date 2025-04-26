@@ -1,52 +1,69 @@
-From: "three" <three@users.noreply.github.com>
+From: "Eric Roberts" <eric@ericroberts.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncc: init at 0.38.3
-Date: Sat, 26 Apr 2025 18:47:12 +0000
-Message-ID: <402099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncc: init at 0.38.3
+Date: Sat, 26 Apr 2025 18:47:13 +0000
+Message-ID: <402099.patch.2f9dd99926e5@nixpkgs.nixlore.dev>
+In-Reply-To: <402099@nixpkgs.nixlore.dev>
+References: <402099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402099/commits/2f9dd99926e5941fcc80b5890e5cec171a945ab4
 X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package for ncc:
-
-> Simple CLI for compiling a Node.js module into a single file, together with all its dependencies, gcc-style.
-
-- https://github.com/vercel/ncc
-- https://www.npmjs.com/package/@vercel/ncc
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nc/ncc/package.nix | 44 +++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/nc/ncc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402099
-base-commit: 44e1cb428936e39591bcd49ff0040b3182200e11
+diff --git a/pkgs/by-name/nc/ncc/package.nix b/pkgs/by-name/nc/ncc/package.nix
+new file mode 100644
+index 000000000000..e6a55a3664e4
+--- /dev/null
++++ b/pkgs/by-name/nc/ncc/package.nix
+@@ -0,0 +1,44 @@
++{
++  fetchFromGitHub,
++  fetchYarnDeps,
++  lib,
++  nix-update-script,
++  nodejs,
++  stdenvNoCC,
++  yarnBuildHook,
++  yarnConfigHook,
++  yarnInstallHook,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "ncc";
++  version = "0.38.3";
++
++  src = fetchFromGitHub {
++    owner = "vercel";
++    repo = "ncc";
++    rev = finalAttrs.version;
++    hash = "sha256-NW9o0I+pzA9nCXY0S13OsB33adI+D76PX/cjGZ+Ju6Q=";
++  };
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/yarn.lock";
++    hash = "sha256-ZJOcWZH2h3Io6M5tzs8CUB4T1GZ5QQhjN4RbpHkJpZ4=";
++  };
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    nodejs
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://www.npmjs.com/package/@vercel/ncc";
++    description = "Simple CLI for compiling a Node.js module into a single file, together with all its dependencies, gcc-style";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.three ];
++    mainProgram = "ncc";
++  };
++})

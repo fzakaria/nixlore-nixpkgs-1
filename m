@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.uvloop: patch for broken tests
-Date: Sat, 26 Apr 2025 14:28:55 +0000
-Message-ID: <398352.c2832245920@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 15:26:45 +0000
+Message-ID: <398352.r2796161685@nixpkgs.nixlore.dev>
 In-Reply-To: <398352@nixpkgs.nixlore.dev>
 References: <398352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398352#issuecomment-2832245920
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398352#pullrequestreview-2796161685
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to use the linked patches, works
+Approved.
+
+Did not build, but LGTM.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

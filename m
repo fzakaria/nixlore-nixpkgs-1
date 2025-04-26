@@ -1,44 +1,47 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Enhancement] Better SCRIPT_DIRECTORY detection in Bash scripts
-Date: Sat, 26 Apr 2025 23:38:03 +0000
-Message-ID: <402168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldmud: move to pkgs/by-name
+Date: Sat, 26 Apr 2025 23:40:00 +0000
+Message-ID: <402169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402168
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402169
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bash is known for its [pitfalls](https://mywiki.wooledge.org/BashPitfalls).
-There is even a [Haskell-based linter](https://www.shellcheck.net/) for it.
+Also, removed the `...`
 
-Here I will focus on the infamous SCRIPT_DIRECTORY.
-In some sense, Bash knows the current location of the script it is executing, however there is no easy and clean way to do it.
+## Things done
 
-After seeking around Google and Stack Overflow, I found this very complete [blog post](https://www.binaryphile.com/bash/2020/01/12/determining-the-location-of-your-script-in-bash.html).
-
-TL;DR:
-
-```sh
-SCRIPT_DIRECTORY=$(cd $(dirname ${BASH_SOURCE[0]}); cd -P $(dirname $(readlink ${BASH_SOURCE[0]} || echo .)); pwd)
-```
-
-My proposal is to find all those SCRIPT_DIRECTORY instances around Bash code (not only Bash files, but custom phases too) and change them to the above "macro".
-
-edit:
-
-The motivations for this issue are:
-
-- Defensive programming.
-
-  I believe we should employ a more defensive approach while programming for Bash.  
-  In this sense, even if the current code does not fail, we should employ a more robust code.
-
-- Uniformization. 
- 
-  I have found at least three styles of "this script directory" codes spread around the repo. 
-  It would be good if one and only one implementation was used for all of them.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/402168
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402169
+base-commit: 147b721b7524c06a3ffe565a0a0429558998ec78

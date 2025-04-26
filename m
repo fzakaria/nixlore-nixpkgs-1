@@ -1,45 +1,84 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.tekumara.typos-vscode: 0.1.35 -> 0.1.36
-Date: Sat, 26 Apr 2025 21:16:45 +0000
-Message-ID: <402136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.tekumara.typos-vscode: 0.1.35 -> 0.1.36
+Date: Sat, 26 Apr 2025 21:16:46 +0000
+Message-ID: <402136.patch.2da10500fc5a@nixpkgs.nixlore.dev>
+In-Reply-To: <402136@nixpkgs.nixlore.dev>
+References: <402136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402136/commits/2da10500fc5a7cf60a129bef8919b30f03ae894a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tekumara.typos-vscode/default.nix         | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402136
-base-commit: 72fdc57552101c5bfcff8b9a7ee64e91802640e4
+diff --git a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
+index 1cca4d3cdd03..afb7b11be174 100644
+--- a/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
+@@ -5,6 +5,7 @@
+   moreutils,
+   typos-lsp,
+   vscode-utils,
++  vscode-extension-update-script,
+ }:
+ let
+   inherit (stdenv.hostPlatform) system;
+@@ -13,19 +14,19 @@ let
+     {
+       x86_64-linux = {
+         arch = "linux-x64";
+-        hash = "sha256-M3m3fFsz/LPSmghyKVuLVcMgxtUf3iNvHDLjOptfs6I=";
++        hash = "sha256-fn9cVi5fa+wv2LitNi4Bb4oFIDKFdl1mTrNPlK3Z0XE=";
+       };
+       aarch64-linux = {
+         arch = "linux-arm64";
+-        hash = "sha256-S3mMOtXYdVp5P8aKlzWyehVKCz7EjcNjYJqgSsNIS3g=";
++        hash = "sha256-B+oKdmNBZAydWfwZHdgVMc1eemrrrANnQyhIphKcDxg=";
+       };
+       x86_64-darwin = {
+         arch = "darwin-x64";
+-        hash = "sha256-lIUM5W+lKL7OgcJVWJTJYsZNqpZ3MhSk7YnKsfWDX4U=";
++        hash = "sha256-sJ4ZfdMytAOehcBQANl5X3Q2snbjd9/t7uUIb9QRMGw=";
+       };
+       aarch64-darwin = {
+         arch = "darwin-arm64";
+-        hash = "sha256-Lc2W1SNdn1rcxeKgv1YzKRr+DPN39C1J6O1KZBeELWc=";
++        hash = "sha256-xCs61aCeIUlICyVCu5sKoVakpVPr01FBxIlmA3SZnt0=";
+       };
+     }
+     .${system} or (throw "Unsupported system: ${system}");
+@@ -37,7 +38,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     # Please update the corresponding binary (typos-lsp)
+     # when updating this extension.
+     # See pkgs/by-name/ty/typos-lsp/package.nix
+-    version = "0.1.35";
++    version = "0.1.36";
+     inherit (extInfo) hash arch;
+   };
+ 
+@@ -53,12 +54,20 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     jq '.contributes.configuration.properties."typos.path".default = "${lib.getExe typos-lsp}"' package.json | sponge package.json
+   '';
+ 
++  passthru.updateScript = vscode-extension-update-script { };
++
+   meta = {
+     changelog = "https://marketplace.visualstudio.com/items/tekumara.typos-vscode/changelog";
+     description = "VSCode extension for providing a low false-positive source code spell checker";
+     downloadPage = "https://marketplace.visualstudio.com/items?itemName=tekumara.typos-vscode";
+     homepage = "https://github.com/tekumara/typos-lsp";
+     license = lib.licenses.mit;
++    platforms = [
++      "aarch64-linux"
++      "aarch64-darwin"
++      "x86_64-linux"
++      "x86_64-darwin"
++    ];
+     maintainers = [ lib.maintainers.drupol ];
+   };
+ }

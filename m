@@ -1,17 +1,26 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipmitool: 1.8.19-unstable-2023-01-12 -> 1.8.19-unstable-2025-02-18
-Date: Sat, 26 Apr 2025 17:20:40 +0000
-Message-ID: <402008.r2796287095@nixpkgs.nixlore.dev>
-In-Reply-To: <402008@nixpkgs.nixlore.dev>
-References: <402008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 0.8.3 -> 0.9.0
+Date: Sat, 26 Apr 2025 17:40:45 +0000
+Message-ID: <402013.c2832469904@nixpkgs.nixlore.dev>
+In-Reply-To: <402013@nixpkgs.nixlore.dev>
+References: <402013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402008#pullrequestreview-2796287095
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402013#issuecomment-2832469904
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402013`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qpwgraph

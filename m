@@ -1,51 +1,55 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtdeclarative: fix code-signing on Darwin
-Date: Sat, 26 Apr 2025 09:58:46 +0000
-Message-ID: <401989.patch.e2b10cdbc01b@nixpkgs.nixlore.dev>
-In-Reply-To: <401989@nixpkgs.nixlore.dev>
-References: <401989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-verge-rev: mark as insecure
+Date: Sat, 26 Apr 2025 10:00:46 +0000
+Message-ID: <401990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401989/commits/e2b10cdbc01bc9bb48fa64ac45d6e6665fc3e63d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401990
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build tries to sign qmltestrunner, but sometimes it’s already
-signed, causing the signing to fail due to an existing signature.
-Cherry-pick this patch from upstream to force sign it regardless.
+Maintainer asked for help to post this code change. See #401988
 
-(cherry picked from commit b403bd0b59f14a166a43e7ffda334dac7ac17305)
+- - -
+
+At the request of package maintainer @Bot-wxt1221.
+
+Package affected by an yet-undisclosed but credible LPE vulnerability, marking as insecure.
+
+See https://github.com/clash-verge-rev/clash-verge-rev/issues/3428
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/qt-6/modules/qtdeclarative/default.nix   | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
-index 66bda00fe566..b5f88766d125 100644
---- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
-@@ -7,6 +7,7 @@
-   stdenv,
-   lib,
-   pkgsBuildBuild,
-+  fetchpatch2,
- }:
- 
- qtModule {
-@@ -25,7 +26,14 @@ qtModule {
-     ./disable-disk-cache.patch
-     # add version specific QML import path
-     ./use-versioned-import-path.patch
--  ];
-+  ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # The build attempts to sign qmltestrunner, which may already be signed, causing it to fail unless forced.
-+      (fetchpatch2 {
-+        url = "https://invent.kde.org/qt/qt/qtdeclarative/-/commit/8effbbcefd8cae27cd5da07b4ffe3aa86dad83bf.diff";
-+        hash = "sha256-wKrKXdr1ddshpRVIZZ/dsn87wjPXSaoUvXT9edlPtzA=";
-+      })
-+    ];
- 
-   cmakeFlags =
-     [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401990
+base-commit: 572f3865251ee0f44db163d7e3b5d72f24cef30d

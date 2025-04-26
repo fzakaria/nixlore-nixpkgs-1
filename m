@@ -1,27 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
-Date: Sat, 26 Apr 2025 17:16:34 +0000
-Message-ID: <400351.rc2061495606@nixpkgs.nixlore.dev>
-In-Reply-To: <400351.rc2061412309@nixpkgs.nixlore.dev>
-References: <400351@nixpkgs.nixlore.dev> <400351.rc2061412309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightlight: init
+Date: Sat, 26 Apr 2025 17:17:01 +0000
+Message-ID: <400178.c2832449086@nixpkgs.nixlore.dev>
+In-Reply-To: <400178@nixpkgs.nixlore.dev>
+References: <400178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#discussion_r2061495606
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2832449086
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -137,6 +137,17 @@ let
-> [...]
->  
-> +    allowVariants = mkOption {
-> +      type = types.bool;
-> +      default = true;
-> +      description = ''
-> +        Whether to expose the nixpkgs variants.
-> +
-> +        Variants are subsets of the current nixpkgs instance with different options applied.
+I tested running `cargo update --verbose` on a fork of nightlight and it generally worked. You'll need to bump the `edition` field to `2024`. You could update `gio`, `time`, and `objc` to their latest versions, but you will need to make corresponding changes to the code.
 
-What's a better way to explaining it?
+@aspauldingcode I don't know what your time looks like these days, but if you have the time this could be a valuable learning project.

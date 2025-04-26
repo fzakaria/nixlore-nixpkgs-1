@@ -1,29 +1,24 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ws-protocol: init at 1.4.0
-Date: Sat, 26 Apr 2025 10:19:43 +0000
-Message-ID: <393027.rc2061251926@nixpkgs.nixlore.dev>
-In-Reply-To: <393027.rc2061091626@nixpkgs.nixlore.dev>
-References: <393027@nixpkgs.nixlore.dev> <393027.rc2061091626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
+Date: Sat, 26 Apr 2025 10:19:57 +0000
+Message-ID: <392804.c2832015769@nixpkgs.nixlore.dev>
+In-Reply-To: <392804@nixpkgs.nixlore.dev>
+References: <392804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393027#discussion_r2061251926
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2832015769
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ws/ws-protocol/package.nix b/pkgs/by-name/ws/ws-protocol/package.nix
-> @@ -0,0 +1,107 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  pkg-config,
-> +  boost186,
+> two more conflicts, and github won't show me.. could someone help?
 
-Hm, the `boost186` is used here as I'm attempting to package `depthai-core`.
+Rebases and merges fine locally, looks like GH is throwing a fit
 
-https://github.com/phodina/depthai-nix/
+try this (needs upstream remote)
 
-That's what actually needs that. Therefore this package should not have it pinned and the definition shall be then overridden in the dependent package.
+```bash
+git fetch --all
+git rebase upstream/master
+```

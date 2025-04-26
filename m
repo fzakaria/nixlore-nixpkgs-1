@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.94.0 -> 0.95.0
-Date: Sat, 26 Apr 2025 13:17:47 +0000
-Message-ID: <402014.merged.1745673467@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 13:17:48 +0000
+Message-ID: <402014.c2832154847@nixpkgs.nixlore.dev>
 In-Reply-To: <402014@nixpkgs.nixlore.dev>
 References: <402014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402014#issuecomment-2832154847
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c1d5a6b5e068a05f2584ad86eadf75462a728e7.
+Merge completed (#306934)

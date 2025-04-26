@@ -1,30 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2_pvgrub_image, grub: Refactor, add PVH support
-Date: Sat, 26 Apr 2025 01:52:18 +0000
-Message-ID: <374753.rc2061110645@nixpkgs.nixlore.dev>
-In-Reply-To: <374753.patch.47881f96c7ef@nixpkgs.nixlore.dev>
-References: <374753@nixpkgs.nixlore.dev> <374753.patch.47881f96c7ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shottr: init at 1.8.1
+Date: Sat, 26 Apr 2025 18:15:38 +0000
+Message-ID: <375010.rc2061530650@nixpkgs.nixlore.dev>
+In-Reply-To: <375010.patch.74dcbe1cee27@nixpkgs.nixlore.dev>
+References: <375010@nixpkgs.nixlore.dev> <375010.patch.74dcbe1cee27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#discussion_r2061110645
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375010#discussion_r2061530650
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grub2_pvhgrub_image/package.nix b/pkgs/by-name/gr/grub2_pvhgrub_image/package.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/by-name/sh/shottr/package.nix b/pkgs/by-name/sh/shottr/package.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +          to the Dom0.
 > +
-> +          You will need `pkgs.grub2_xen` to build a customized PvGrub2 image.
-> +          See [PvGrub2](https://wiki.xenproject.org/wiki/PvGrub2) for more
-> +          explanations.
-> +        '';
+> +  sourceRoot = ".";
 > +
-> +    maintainers = lib.teams.xen.members;
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/Applications"
+> +    cp -R Shottr.app "$out/Applications"
 
-```suggestion
-    teams = [ lib.teams.xen ];
-```
-This has been so long without being merged that there's a new `meta` attribute we should be using. 🙃
+would be better to use install here

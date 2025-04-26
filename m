@@ -1,45 +1,91 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theforceengine: modernize
-Date: Sat, 26 Apr 2025 12:53:42 +0000
-Message-ID: <402017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theforceengine: modernize
+Date: Sat, 26 Apr 2025 12:53:43 +0000
+Message-ID: <402017.patch.0567223d2d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <402017@nixpkgs.nixlore.dev>
+References: <402017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402017/commits/0567223d2d5c81fef663af8c93c244597a95cf38
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/th/theforceengine/package.nix | 27 ++++++++++------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402017
-base-commit: 707f5c1eb6de5e0437ff8e97d6bf0f45927a7e25
+diff --git a/pkgs/by-name/th/theforceengine/package.nix b/pkgs/by-name/th/theforceengine/package.nix
+index ef3e677bc65b..27ae223d3616 100644
+--- a/pkgs/by-name/th/theforceengine/package.nix
++++ b/pkgs/by-name/th/theforceengine/package.nix
+@@ -2,8 +2,9 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  SDL2_classic,
++  SDL2,
+   SDL2_image,
++  libX11,
+   rtaudio,
+   rtmidi,
+   glew,
+@@ -14,20 +15,14 @@
+   zenity,
+   withEditor ? true,
+ }:
+-let
+-  # package depends on SDL2main static library
+-  SDL2' = SDL2_classic.override {
+-    withStatic = true;
+-  };
+-in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "theforceengine";
+   version = "1.22.300";
+ 
+   src = fetchFromGitHub {
+     owner = "luciusDXL";
+     repo = "TheForceEngine";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-m/VNlcuvpJkcfTpL97gCUTQtdAWqimVrhU0qLj0Erck=";
+   };
+ 
+@@ -37,13 +32,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    SDL2'
++    SDL2
+     SDL2_image
++    libX11
+     rtaudio
+     rtmidi
+     glew
+     alsa-lib
+     angelscript
++    zenity
+   ];
+ 
+   hardeningDisable = [ "format" ];
+@@ -63,12 +60,12 @@ stdenv.mkDerivation rec {
+       --replace-fail "flags(flag::has_zenity) ? \"zenity\"" "flags(flag::has_zenity) ? \"${lib.getExe zenity}\""
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Modern \"Jedi Engine\" replacement supporting Dark Forces, mods, and in the future, Outlaws";
+     mainProgram = "theforceengine";
+     homepage = "https://theforceengine.github.io";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ devusb ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ devusb ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

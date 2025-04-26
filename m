@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra: 0-unstable-2025-04-16 -> 0-unstable-2025-04-23
-Date: Sat, 26 Apr 2025 17:30:13 +0000
-Message-ID: <402081.patch.ab5bbdad9ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <402081@nixpkgs.nixlore.dev>
-References: <402081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adding package `slimjet`
+Date: Sat, 26 Apr 2025 17:30:15 +0000
+Message-ID: <402060.rc2061500276@nixpkgs.nixlore.dev>
+In-Reply-To: <402060.patch.1199ca4dc731@nixpkgs.nixlore.dev>
+References: <402060@nixpkgs.nixlore.dev> <402060.patch.1199ca4dc731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402081/commits/ab5bbdad9ce7dea4e9495d156837dca97eca6c76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402060#discussion_r2061500276
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sl/slimjet/package.nix b/pkgs/by-name/sl/slimjet/package.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +      "amd64"
+> +    else if stdenv.isx86_32 then
+> +      "i386"
+> +    else
+> +      throw "Unsupported system: ${stdenv.hostPlatform.system}";
+> +  src = fetchurl {
+> +    url = "http://www.slimjetbrowser.com/release/archive/${version}/slimjet_${suffix}.deb";
+> +    hash = "sha256-RtDN2NXONfjHbnMC4Mk9fAwA4xrmfq3H9D/eFuazklY=";
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 84d326b54865..3c8422635c82 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -130,13 +130,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "0-unstable-2025-04-16";
-+  version = "0-unstable-2025-04-23";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "bdde73acbd66c569e8171b42b810adf92a56f76a";
--    hash = "sha256-1hj8JJ4ngqzJ8Xt3WvCBnQmwTnzzaZaQlCJcPWQvvM4=";
-+    rev = "455f1a0665c6ca55df2a17679f6103402a9e9431";
-+    hash = "sha256-rn9ZE4ERml8ZkT9ziDrqGEJfzr0rJlzYfu2PHL71oiI=";
-   };
- 
-   outputs = [
+It is very unlikely that slimjet_amd64.deb and slimjet_i386.deb have the same hash.
+
+I'd usually do something like this:
+
+```nix
+passthru.sources = {
+  "x86_64-linux" = fetchurl {
+    url = "...";
+    hash = "...";
+  };
+  "i686-linux" = fetchurl {
+    url = "...";
+    hash = "...";
+  };
+};
+
+src = passthru.sources.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+```

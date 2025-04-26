@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Sat, 26 Apr 2025 18:12:41 +0000
-Message-ID: <399627.rc2061529175@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2061497051@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2061497051@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Pencil2D Animation
+Date: Sat, 26 Apr 2025 19:04:16 +0000
+Message-ID: <399803.c2832535116@nixpkgs.nixlore.dev>
+In-Reply-To: <399803@nixpkgs.nixlore.dev>
+References: <399803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2061529175
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399803#issuecomment-2832535116
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking/livekit.nix b/nixos/tests/networking/livekit.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +      settings.port = 8000;
-> +    };
-> +  };
-> +
-> +  testScript = ''
-> +    machine.wait_for_unit("livekit.service")
-> +    machine.succeed("curl 127.0.0.1:8000 -L --fail")
-> +  '';
-
-KK will do this later thanks
+Sorry, but I think this is not for me, it would take me too long compared to someone who is familiar with packaging nix applications and more involved in the nix ecosystem.

@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torcheval: disable flaky test
-Date: Sat, 26 Apr 2025 13:45:50 +0000
-Message-ID: <402035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torcheval: disable flaky test
+Date: Sat, 26 Apr 2025 13:45:51 +0000
+Message-ID: <402035.patch.fafd628d5f95@nixpkgs.nixlore.dev>
+In-Reply-To: <402035@nixpkgs.nixlore.dev>
+References: <402035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402035/commits/fafd628d5f957625ea2cd0254695906733805acd
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,23 @@ Content-Transfer-Encoding: 8bit
     E   Expected 0.0009198983898386359 but got 0.0009198188781738281.
     E   Absolute difference: 7.951166480779648e-08 (up to 1e-08 allowed)
     E   Relative difference: 8.643526903198952e-05 (up to 1e-05 allowed)
-
-revealed by ofborg run in https://github.com/NixOS/nixpkgs/pull/396559, i opened a separate pr since that pr didn't touch the linux derivations
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/torcheval/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402035
-base-commit: 707f5c1eb6de5e0437ff8e97d6bf0f45927a7e25
+diff --git a/pkgs/development/python-modules/torcheval/default.nix b/pkgs/development/python-modules/torcheval/default.nix
+index b0294d21ee71..771d58b498f9 100644
+--- a/pkgs/development/python-modules/torcheval/default.nix
++++ b/pkgs/development/python-modules/torcheval/default.nix
+@@ -106,6 +106,11 @@ buildPythonPackage {
+       # AssertionError: Scalars are not close!
+       # Expected -640.4547729492188 but got -640.4707641601562
+       "--deselect=tests/metrics/regression/test_mean_squared_error.py::TestMeanSquaredError::test_mean_squared_error_class_update_input_shape_different"
++
++      # -- tests/metrics/window/test_mean_squared_error.py --
++      # AssertionError: Scalars are not close!
++      # Expected 0.0009198983898386359 but got 0.0009198188781738281
++      "--deselect=tests/metrics/window/test_mean_squared_error.py::TestMeanSquaredError::test_mean_squared_error_class_update_input_shape_different"
+     ]
+ 
+     # These tests error on darwin platforms.

@@ -1,17 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wyoming-piper: allow w+x for onnxruntime
-Date: Sat, 26 Apr 2025 19:54:41 +0000
-Message-ID: <402111.c2832572795@nixpkgs.nixlore.dev>
-In-Reply-To: <402111@nixpkgs.nixlore.dev>
-References: <402111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fleet: init at 4.67.1
+Date: Sat, 26 Apr 2025 19:56:29 +0000
+Message-ID: <402092.rc2061575573@nixpkgs.nixlore.dev>
+In-Reply-To: <402092.patch.774697c051c4@nixpkgs.nixlore.dev>
+References: <402092@nixpkgs.nixlore.dev> <402092.patch.774697c051c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402111#issuecomment-2832572795
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402092#discussion_r2061575573
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. In a recent update onnxruntime indeed made its stack w+x, which it was not on nixos-24.11.
+> diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    "-X github.com/fleetdm/fleet/v4/server/version.version=${finalAttrs.version}"
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    writableTmpDirAsHomeHook
+> +  ];
+> +
+> +  nativeInstallCheckInputs = [
 
-Please update the comment and we can proceed.
+doesn't do anything otherwise
+```suggestion
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [
+```

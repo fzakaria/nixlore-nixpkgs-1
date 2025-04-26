@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jupyterlab-git: 0.51.0 -> 0.51.1
-Date: Sat, 26 Apr 2025 03:19:40 +0000
-Message-ID: <399339.merged.1745637580@nixpkgs.nixlore.dev>
-In-Reply-To: <399339@nixpkgs.nixlore.dev>
-References: <399339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvdb_11: fix clang template erros
+Date: Sat, 26 Apr 2025 04:41:17 +0000
+Message-ID: <399141.c2831839758@nixpkgs.nixlore.dev>
+In-Reply-To: <399141@nixpkgs.nixlore.dev>
+References: <399141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399339
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399141#issuecomment-2831839758
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e72f4593c318f574e8b930f45813272a29e7892.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2352

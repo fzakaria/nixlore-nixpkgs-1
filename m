@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/lasuite-docs: init
-Date: Sat, 26 Apr 2025 00:59:17 +0000
-Message-ID: <401798.rc2061087219@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 00:59:48 +0000
+Message-ID: <401798.rc2061087348@nixpkgs.nixlore.dev>
 In-Reply-To: <401798.patch.f3120f071074@nixpkgs.nixlore.dev>
 References: <401798@nixpkgs.nixlore.dev> <401798.patch.f3120f071074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#discussion_r2061087219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#discussion_r2061087348
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
 > @@ -0,0 +1,473 @@
 > [...]
-> +            (
-> +              umask 0377
-> +              tr -dc A-Za-z0-9 < /dev/urandom | head -c64 | ${pkgs.moreutils}/bin/sponge /var/lib/lasuite-docs/django_secret_key
-> +            )
-> +          fi
-> +          export DJANGO_SECRET_KEY=$(cat /var/lib/lasuite-docs/django_secret_key)
-> +        ''
-> +    }
+> +    RestrictNamespaces = true;
+> +    RestrictRealtime = true;
+> +    RestrictSUIDSGID = true;
+> +    SystemCallArchitectures = "native";
+> +    UMask = "0077";
+> +  };
+> +
+> +  pythonPreloadSecrets = ''
 
-I think the django secret should only be passed to the python backend process.
+The secrets here are handed to all processes, so they're not python specific.

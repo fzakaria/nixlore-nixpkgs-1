@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix-ld: Support 32-bit portability
-Date: Fri, 25 Apr 2025 08:44:49 +0000
-Message-ID: <326948.rc2059825508@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 14:32:12 +0000
+Message-ID: <326948.rc2061340283@nixpkgs.nixlore.dev>
 In-Reply-To: <326948.rc2059824769@nixpkgs.nixlore.dev>
 References: <326948@nixpkgs.nixlore.dev> <326948.rc2059824769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#discussion_r2059825508
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#discussion_r2061340283
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    [
 > +      (mkRenamedOptionModule
 
-I believe this is `mkAliasOptionModuleMD`. Same for the other options.
+Done, apparently `mkAliasOptionModuleMD` is itself no longer needed and just an alias for `mkAliasOptionModule`

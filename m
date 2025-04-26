@@ -1,12 +1,12 @@
 From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix-ld: Support 32-bit portability
-Date: Sat, 26 Apr 2025 14:32:12 +0000
-Message-ID: <326948.rc2061340283@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 14:41:42 +0000
+Message-ID: <326948.rc2061357157@nixpkgs.nixlore.dev>
 In-Reply-To: <326948.rc2059824769@nixpkgs.nixlore.dev>
 References: <326948@nixpkgs.nixlore.dev> <326948.rc2059824769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#discussion_r2061340283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#discussion_r2061357157
 X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    [
 > +      (mkRenamedOptionModule
 
-Done, apparently `mkAliasOptionModuleMD` is itself no longer needed and just an alias for `mkAliasOptionModule`
+Thank you, this does resolve the issue about the deprecation warning, and I do agree it makes it more portable. Now the remaining question is about the defaults

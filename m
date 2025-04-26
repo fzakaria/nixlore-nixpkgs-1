@@ -1,27 +1,27 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doxide: init at version 0.9.0
-Date: Sat, 26 Apr 2025 10:20:52 +0000
-Message-ID: <398458.rc2061252171@nixpkgs.nixlore.dev>
-In-Reply-To: <398458.patch.8136edaec22e@nixpkgs.nixlore.dev>
-References: <398458@nixpkgs.nixlore.dev> <398458.patch.8136edaec22e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmotor: init at 0.6.0
+Date: Sat, 26 Apr 2025 10:22:05 +0000
+Message-ID: <398395.rc2061252424@nixpkgs.nixlore.dev>
+In-Reply-To: <398395.patch.7283e23f7c25@nixpkgs.nixlore.dev>
+References: <398395@nixpkgs.nixlore.dev> <398395.patch.7283e23f7c25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398458#discussion_r2061252171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398395#discussion_r2061252424
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doxide/package.nix b/pkgs/by-name/do/doxide/package.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/development/python-modules/pyqt-distutils/default.nix b/pkgs/development/python-modules/pyqt-distutils/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +  postUnpack = ''
-> +    mkdir -p contrib
-> +    rm -rf contrib/glob
-> +    ln -s ${glob} contrib/glob
-> +    rm -rf contrib/CLI11
-> +    ln -s ${cli11} contrib/CLI11
-> +    rm -rf contrib/tree-sitter
-> +    ln -s ${tree_sitter} contrib/tree-sitter
+> +in
+> +buildPythonPackage {
+> +  inherit pname version;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-7luMMNOwpHOlwj5DsqKc6OR/p7SNjckYFpU9o3vAU+g=";
+> +  };
+> +  meta = {
 
-Any way you could use [pkgs/development/tools/parsing/tree-sitter/grammars/default.nix](https://github.com/NixOS/nixpkgs/blob/572f3865251ee0f44db163d7e3b5d72f24cef30d/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix#L14)?
+Can you add `pythonImportsCheck`? Also add `doCheck = false; # no tests` if not tests are present

@@ -1,27 +1,27 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ws-protocol: init at 1.4.0
-Date: Sat, 26 Apr 2025 10:16:07 +0000
-Message-ID: <393027.rc2061251346@nixpkgs.nixlore.dev>
-In-Reply-To: <393027.rc2061091497@nixpkgs.nixlore.dev>
-References: <393027@nixpkgs.nixlore.dev> <393027.rc2061091497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnop: init at 0-unstable-2022-09-04
+Date: Sat, 26 Apr 2025 10:17:29 +0000
+Message-ID: <393017.rc2061251582@nixpkgs.nixlore.dev>
+In-Reply-To: <393017.rc2060002540@nixpkgs.nixlore.dev>
+References: <393017@nixpkgs.nixlore.dev> <393017.rc2060002540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393027#discussion_r2061251346
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393017#discussion_r2061251582
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ws/ws-protocol/package.nix b/pkgs/by-name/ws/ws-protocol/package.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/by-name/li/libnop/package.nix b/pkgs/by-name/li/libnop/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    else()
-> +      set(PACKAGE_VERSION_COMPATIBLE TRUE)
-> +      if("\''${PACKAGE_VERSION}" VERSION_EQUAL "\''${PACKAGE_FIND_VERSION}")
-> +        set(PACKAGE_VERSION_EXACT TRUE)
-> +      endif()
-> +    endif()
+> +
+> +    Name: libnop
+> +    Description: Header-only C++ serialization library
+> +    Version: ${finalAttrs.version}
+> +    Cflags: -I\$includedir
 > +    EOF
 > +  '';
+> +
 
-Sure I can create PR for that. Would be good to reduce the amount of code here as well.
+ah... looks like the package is only meant for development and has nothing in `out`. Okay, no need to split the outputs.

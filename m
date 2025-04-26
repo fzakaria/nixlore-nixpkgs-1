@@ -1,28 +1,28 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cd2netmd-gui: init at 2.1.4
-Date: Fri, 25 Apr 2025 19:50:31 +0000
-Message-ID: <398002.c2831309872@nixpkgs.nixlore.dev>
-In-Reply-To: <398002@nixpkgs.nixlore.dev>
-References: <398002@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 04:24:59 +0000
+Message-ID: <398002.rc2061154283@nixpkgs.nixlore.dev>
+In-Reply-To: <398002.rc2060802580@nixpkgs.nixlore.dev>
+References: <398002@nixpkgs.nixlore.dev> <398002.rc2060802580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002#issuecomment-2831309872
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002#discussion_r2061154283
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cd/cd2netmd-gui/package.nix b/pkgs/by-name/cd/cd2netmd-gui/package.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +      ];
+> +      terminal = false;
+> +    })
+> +  ];
+> +
+> +  meta = {
+> +    description = "Transfer audio from CD to NetMD";
+> +    license = lib.licenses.gpl3Plus;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398002`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- atracdenc
-- cd2netmd-gui
-- netmdplusplus
+The license statements in source code banner comments contain the "any later version" clause; see for example `main.cpp`:
+https://github.com/Jo2003/cd2netmd_gui/blob/v2.1.4/main.cpp

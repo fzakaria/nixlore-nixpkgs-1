@@ -1,27 +1,27 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libstemmer: Fix build without "pic" hardening
-Date: Sat, 26 Apr 2025 18:51:17 +0000
-Message-ID: <401632.c2832523910@nixpkgs.nixlore.dev>
-In-Reply-To: <401632@nixpkgs.nixlore.dev>
-References: <401632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
+Date: Sat, 26 Apr 2025 18:53:41 +0000
+Message-ID: <401584.rc2061544583@nixpkgs.nixlore.dev>
+In-Reply-To: <401584.patch.cfc0080deeeb@nixpkgs.nixlore.dev>
+References: <401584@nixpkgs.nixlore.dev> <401584.patch.cfc0080deeeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401632#issuecomment-2832523910
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2061544583
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was discovered with someone who disabled hardening on stdenv to help get cross working. With an overlay like this: https://git.outfoxxed.me/outfoxxed/jupiter-test/src/commit/6416e62afef6fa8e31b3482d905527c79d42a927/cpu.nix#L2
+> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  ];
+> +
+> +  strictDeps = true;
+> +  wrapGApps = false;
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/opencloudcmd";
+> +  versionCheckProgramArg = "--version";
 
-However, that's a lot of rebuild. Maybe something like this?
-
-```
-python3Packages.pystemmer.override {
-  libstemmer = libstemmer.overrideAttrs (old: {
-    hardeningDisable = [ "all" ];
-  });
-}
-```
-
-(note i'm not at a convenient place to test this so i haven't tried this)
+these are both the default and unnecessary, but you can keep them if you want

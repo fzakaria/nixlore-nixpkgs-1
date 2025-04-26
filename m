@@ -1,17 +1,27 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: fix `--version` showing date in the 80s
-Date: Sat, 26 Apr 2025 09:28:55 +0000
-Message-ID: <401974.c2831990441@nixpkgs.nixlore.dev>
-In-Reply-To: <401974@nixpkgs.nixlore.dev>
-References: <401974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mkspiffs: add Darwin support, modernize derivation
+Date: Sat, 26 Apr 2025 09:31:24 +0000
+Message-ID: <401924.rc2061241586@nixpkgs.nixlore.dev>
+In-Reply-To: <401924.patch.e681e6050a46@nixpkgs.nixlore.dev>
+References: <401924@nixpkgs.nixlore.dev> <401924.patch.e681e6050a46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401974#issuecomment-2831990441
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401924#discussion_r2061241586
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, I don't want to carry patches or any other changes for this package, it needs to be done upstream then we can use it here.
+> diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
+> @@ -7,36 +7,44 @@
+> [...]
+> -    "VERSION=${version}"
+> +    "VERSION=${finalAttrs.version}"
+>      "SPIFFS_VERSION=unknown"
+>    ];
+>  
+> +  checkPhase = ''
+> +    make test
+> +  '';
 
-I don't understand what are asking, how does `GH_VERSION` differs from passing a LD_FLAGS? What kind of upstream change would you like to see?
+Isn't this the default `checkPhase`?

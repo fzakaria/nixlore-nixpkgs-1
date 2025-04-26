@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: allow fetching unaccepted changes if the URL is stable
-Date: Sat, 26 Apr 2025 00:52:21 +0000
-Message-ID: <401863.c2831692469@nixpkgs.nixlore.dev>
-In-Reply-To: <401863@nixpkgs.nixlore.dev>
-References: <401863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/lasuite-docs: init
+Date: Sat, 26 Apr 2025 00:59:17 +0000
+Message-ID: <401798.rc2061087219@nixpkgs.nixlore.dev>
+In-Reply-To: <401798.patch.f3120f071074@nixpkgs.nixlore.dev>
+References: <401798@nixpkgs.nixlore.dev> <401798.patch.f3120f071074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401863#issuecomment-2831692469
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#discussion_r2061087219
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @alyssais
+> diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
+> @@ -0,0 +1,473 @@
+> [...]
+> +            (
+> +              umask 0377
+> +              tr -dc A-Za-z0-9 < /dev/urandom | head -c64 | ${pkgs.moreutils}/bin/sponge /var/lib/lasuite-docs/django_secret_key
+> +            )
+> +          fi
+> +          export DJANGO_SECRET_KEY=$(cat /var/lib/lasuite-docs/django_secret_key)
+> +        ''
+> +    }
 
-The common case (GitHub) does GC such commits, so this will probably nudge people in the wrong direction on average.
+I think the django secret should only be passed to the python backend process.

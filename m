@@ -1,47 +1,57 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nekoray: 4.2.12 -> 4.3.4
-Date: Sat, 26 Apr 2025 20:24:48 +0000
-Message-ID: <402122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nekoray: 4.2.12 -> 4.3.4
+Date: Sat, 26 Apr 2025 20:24:49 +0000
+Message-ID: <402122.patch.cf4d060f781b@nixpkgs.nixlore.dev>
+In-Reply-To: <402122@nixpkgs.nixlore.dev>
+References: <402122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402122/commits/cf4d060f781b422f5d9a65cd6e8cc7f4d7c91da3
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version bump also contains a compat fix for https://github.com/NixOS/nixpkgs/pull/373099, however it's still in staging-next, so I'm targeting this PR at staging-next as well.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/nekoray/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402122
-base-commit: 7ab7194186841045c3fb6cb97259198da9e7037e
+diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
+index d0e751d03f3c..fc524827a1d6 100644
+--- a/pkgs/by-name/ne/nekoray/package.nix
++++ b/pkgs/by-name/ne/nekoray/package.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nekoray";
+-  version = "4.2.12";
++  version = "4.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Mahdi-zarei";
+     repo = "nekoray";
+     tag = finalAttrs.version;
+-    hash = "sha256-5BXrfNPBZ+smpniA1jOPWE0X/be/C9MzswfbwmWEnyQ=";
++    hash = "sha256-h0LkH58+QQFeSwqhqOZDcFF0n98YJEHH/1tq72LdZpI=";
+   };
+ 
+   strictDeps = true;
+@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version src;
+     sourceRoot = "${finalAttrs.src.name}/core/server";
+ 
+-    vendorHash = "sha256-PDED6Haa3m2CZLij2A8Am7vSwep2YFrR984UNypduWo=";
++    vendorHash = "sha256-CTI9wDPJ9dYpUwvszY2nRfi+NW0nO8imt9lsQ7Nd1Q8=";
+ 
+     # ldflags and tags are taken from script/build_go.sh
+     ldflags = [
+@@ -116,6 +116,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+   };
+ 
++  # this tricks nix-update into also updating the vendorHash of nekobox-core
++  passthru.goModules = finalAttrs.passthru.nekobox-core.goModules;
++
+   meta = {
+     description = "Qt based cross-platform GUI proxy configuration manager";
+     homepage = "https://github.com/Mahdi-zarei/nekoray";

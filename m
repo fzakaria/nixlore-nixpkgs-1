@@ -1,27 +1,26 @@
-From: "TheOnlyMrCat" <TheOnlyMrCat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinyrange: init at 0.3.2
-Date: Sat, 26 Apr 2025 10:34:54 +0000
-Message-ID: <397534.rc2061257045@nixpkgs.nixlore.dev>
-In-Reply-To: <397534.rc2061255984@nixpkgs.nixlore.dev>
-References: <397534@nixpkgs.nixlore.dev> <397534.rc2061255984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdrant-web-ui: 0.1.38 -> 0.1.39
+Date: Sat, 26 Apr 2025 22:39:25 +0000
+Message-ID: <397533.c2832677326@nixpkgs.nixlore.dev>
+In-Reply-To: <397533@nixpkgs.nixlore.dev>
+References: <397533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397534#discussion_r2061257045
-X-GitHub-Login: TheOnlyMrCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397533#issuecomment-2832677326
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinyrange/package.nix b/pkgs/by-name/ti/tinyrange/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  # Remove the experimental directory; it messes with the build
-> +  postPatch = ''
-> +    rm -rf experimental
-> +  '';
-> +
-> +  subPackages = [
-> +    "cmd/tinyrange_qemu"
-> +    ""
+## `nixpkgs-review` result
 
-Yes, it otherwise doesn't build the "root" package
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397533`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qdrant-web-ui

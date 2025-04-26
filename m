@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-studio: 2024.3.1.14 -> 2024.3.1.15
-Date: Sat, 26 Apr 2025 06:27:05 +0000
-Message-ID: <400867.r2795785695@nixpkgs.nixlore.dev>
-In-Reply-To: <400867@nixpkgs.nixlore.dev>
-References: <400867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.11.97 -> 1.11.99
+Date: Sat, 26 Apr 2025 09:14:15 +0000
+Message-ID: <400929.merged.1745658855@nixpkgs.nixlore.dev>
+In-Reply-To: <400929@nixpkgs.nixlore.dev>
+References: <400929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400867#pullrequestreview-2795785695
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400929
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Merged into master as a9024d4364a1408fd9b93d808b5f54c7a76e90ba.

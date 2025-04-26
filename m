@@ -1,37 +1,46 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "Florian Engel" <engelflorian@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monetdb: 11.51.7 -> 11.53.3
-Date: Sat, 26 Apr 2025 16:40:56 +0000
-Message-ID: <402072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monetdb: 11.51.7 -> 11.53.3
+Date: Sat, 26 Apr 2025 16:40:57 +0000
+Message-ID: <402072.patch.8b0b4288928c@nixpkgs.nixlore.dev>
+In-Reply-To: <402072@nixpkgs.nixlore.dev>
+References: <402072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402072/commits/8b0b4288928c89205176ac3aa830c948ad520fd4
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/monetdb/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402072
-base-commit: dab7ae6c0729d752ed5527af3715f21380d0e9be
+diff --git a/pkgs/by-name/mo/monetdb/package.nix b/pkgs/by-name/mo/monetdb/package.nix
+index e05dc1777367..02ac4a2f166f 100644
+--- a/pkgs/by-name/mo/monetdb/package.nix
++++ b/pkgs/by-name/mo/monetdb/package.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "monetdb";
+-  version = "11.51.7";
++  version = "11.53.3";
+ 
+   src = fetchurl {
+     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-lWURVG+5NSWBTxXC5slYSedMZC1Z/HGfzZ43tR7z4dE=";
++    hash = "sha256-8q8Q3b7D6BR+UMmcu4T5y+Xtwmr1URHc0Cq97tfDD6I=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,8 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+       $out/bin/Mz.py \
+       $out/bin/Mtest.py \
+       $out/bin/sqlsample.pl \
+-      $out/bin/malsample.pl \
+-      $out/bin/Mconvert.py
++      $out/bin/malsample.pl
+   '';
+ 
+   passthru.tests = { inherit (nixosTests) monetdb; };

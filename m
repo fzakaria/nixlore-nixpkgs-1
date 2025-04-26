@@ -1,17 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/test-driver: add backdoor based on systemd-ssh-proxy & AF_VSOCK
-Date: Sat, 26 Apr 2025 09:47:29 +0000
-Message-ID: <392030.c2832000320@nixpkgs.nixlore.dev>
-In-Reply-To: <392030@nixpkgs.nixlore.dev>
-References: <392030@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 10:05:19 +0000
+Message-ID: <392030.rc2061249784@nixpkgs.nixlore.dev>
+In-Reply-To: <392030.patch.8869265f93c6@nixpkgs.nixlore.dev>
+References: <392030@nixpkgs.nixlore.dev> <392030.patch.8869265f93c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392030#issuecomment-2832000320
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392030#discussion_r2061249784
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc this would be the next one in line: it essentially adds an optional SSH backdoor that can be used on interactive runs, based on AF_VSOCK (so you can skip key management and don't need to modify the networking for the test which is probably useful on networking-related testcases).
+> diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+> @@ -77,6 +78,14 @@ in
+>  {
+>  
+>    options = {
+> +    sshBackdoor = {
+> +      enable = mkOption {
+> +        default = false;
+> +        type = types.bool;
+> +        description = "Whether to turn on the vsock-based SSH backdoor for all VMs.";
 
-I don't really know Darwin, so I can't say how easy/hard it'd be to get it to run there.
+```suggestion
+        description = "Whether to turn on the VSOCK-based access to all VMs. This provides an unauthenticated access intended for debugging.";
+```

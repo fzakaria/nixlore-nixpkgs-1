@@ -1,32 +1,17 @@
-From: "wxt" <3264117476@qq.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-verge: mark as insecure
-Date: Sat, 26 Apr 2025 13:41:09 +0000
-Message-ID: <402033.patch.0b72d8acef12@nixpkgs.nixlore.dev>
-In-Reply-To: <402033@nixpkgs.nixlore.dev>
-References: <402033@nixpkgs.nixlore.dev>
+Subject: Re: basedmypy: hangs on build
+Date: Sat, 26 Apr 2025 13:42:54 +0000
+Message-ID: <401867.c2832209131@nixpkgs.nixlore.dev>
+In-Reply-To: <401867@nixpkgs.nixlore.dev>
+References: <401867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402033/commits/0b72d8acef12879487f57a7c7127cc817462ab5a
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401867#issuecomment-2832209131
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clash-verge-rev/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+No problem. I recommend you to **manually** build a tree of dependencies for basedmypy and look what changed in those instead. It is much more involved work, but you will get the results much much quicker 
 
-diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-index 86cb3cfe303c..70ff15a73817 100644
---- a/pkgs/by-name/cl/clash-verge-rev/package.nix
-+++ b/pkgs/by-name/cl/clash-verge-rev/package.nix
-@@ -87,6 +87,9 @@ let
-       Guanran928
-       bot-wxt1221
-     ];
-+    knownVulnerabilities = [
-+      "https://github.com/clash-verge-rev/clash-verge-rev/issues/3428"
-+    ];
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
+Note that manually is bold, because of you try to automatize it, you *will* go insane (speaking from personal experience)

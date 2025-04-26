@@ -1,49 +1,85 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oobicpl: drop
-Date: Sat, 26 Apr 2025 08:15:08 +0000
-Message-ID: <401969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oobicpl: drop
+Date: Sat, 26 Apr 2025 08:15:09 +0000
+Message-ID: <401969.patch.cd2fa921ee88@nixpkgs.nixlore.dev>
+In-Reply-To: <401969@nixpkgs.nixlore.dev>
+References: <401969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401969/commits/cd2fa921ee8833071dba2b080cfc66ef52b980ec
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There hasn't been any [upstream](https://github.com/BIC-MNI/oobicpl) activity for 15 years.
-
-Found this while working on https://github.com/NixOS/nixpkgs/issues/356387
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There hasn't been any upstream activity for 15 years.
 ---
+ pkgs/by-name/oo/oobicpl/package.nix | 46 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/by-name/oo/oobicpl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401969
-base-commit: 04addb2b35cfc854b430fd0c87388a2795c1ee59
+diff --git a/pkgs/by-name/oo/oobicpl/package.nix b/pkgs/by-name/oo/oobicpl/package.nix
+deleted file mode 100644
+index c8d5a85b860e..000000000000
+--- a/pkgs/by-name/oo/oobicpl/package.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  libminc,
+-  bicpl,
+-  arguments,
+-  pcre-cpp,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "oobicpl";
+-  version = "unstable-2020-08-12";
+-
+-  src = fetchFromGitHub {
+-    owner = "BIC-MNI";
+-    repo = pname;
+-    rev = "a9409da8a5bb4925438f32aff577b6333faec28b";
+-    sha256 = "0b4chjhr32wbb1sash8cq1jfnr7rzdq84hif8anlrjqd3l0gw357";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [
+-    libminc
+-    bicpl
+-    arguments
+-    pcre-cpp
+-  ];
+-
+-  cmakeFlags = [
+-    "-DLIBMINC_DIR=${libminc}/lib/cmake"
+-    "-DBICPL_DIR=${bicpl}/lib"
+-    "-DARGUMENTS_DIR=${arguments}/lib"
+-    "-DOOBICPL_BUILD_SHARED_LIBS=TRUE"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/BIC-MNI/oobicpl";
+-    description = "Brain Imaging Centre object-oriented programming library (and tools)";
+-    maintainers = with maintainers; [ bcdarwin ];
+-    platforms = platforms.unix;
+-    license = licenses.free;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ebad76789d55..e3f54761c1d0 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1341,6 +1341,7 @@ mapAliases {
+   openjdk22_headless = throw "OpenJDK 22 was removed as it has reached its end of life"; # Added 2024-09-24
+   jdk22 = throw "OpenJDK 22 was removed as it has reached its end of life"; # Added 2024-09-24
+   jdk22_headless = throw "OpenJDK 22 was removed as it has reached its end of life"; # Added 2024-09-24
++  oobicpl = throw "oobicpl was removed as it is unmaintained upstream"; # Added 2025-04-26
+   openjfx11 = throw "OpenJFX 11 was removed as it has reached its end of life"; # Added 2024-10-07
+   openjfx19 = throw "OpenJFX 19 was removed as it has reached its end of life"; # Added 2024-08-01
+   openjfx20 = throw "OpenJFX 20 was removed as it has reached its end of life"; # Added 2024-08-01

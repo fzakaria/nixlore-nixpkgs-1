@@ -1,34 +1,25 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Sat, 26 Apr 2025 23:52:45 +0000
-Message-ID: <401723.rc2061846329@nixpkgs.nixlore.dev>
-In-Reply-To: <401723.rc2061589174@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev> <401723.rc2061589174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Partially revert: "treewide: support NIX_SSL_CERT_FILE as an impureEnvVar"
+Date: Sat, 26 Apr 2025 23:54:08 +0000
+Message-ID: <401917.c2832793456@nixpkgs.nixlore.dev>
+In-Reply-To: <401917@nixpkgs.nixlore.dev>
+References: <401917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#discussion_r2061846329
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401917#issuecomment-2832793456
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
-> @@ -13,36 +13,23 @@
-> [...]
->    src = fetchFromGitHub rec {
->      owner = "ClickHouse";
->      repo = "ClickHouse";
->      rev = "v${version}-lts";
->      fetchSubmodules = true;
->      name = "clickhouse-${rev}.tar.gz";
-> -    hash = "sha256-xIqn1cRbuD3NpUC2c7ZzvC8EAmg+XOXCkp+g/HTdIc0=";
-> +    hash = "sha256-WajMKXrWv5oqhTuQLbY1tBDTtII5oeErNyB5fwkWKfs=";
+Oh, nice find.
 
-fails for me with
-```
-error: hash mismatch in fixed-output derivation '/nix/store/24ygmss1mxwcrygjcp8688hyd5jn1br0-clickhouse-v25.3.3.42-lts.tar.gz.drv':
-         specified: sha256-WajMKXrWv5oqhTuQLbY1tBDTtII5oeErNyB5fwkWKfs=
-            got:    sha256-VYT6Rnq7LaV9fZc4LJ9YtbWQDgEARYok8MjVfg8itIg=
-error: 1 dependencies of derivation '/nix/store/9z9bl60z5hpgqw9rs2d6gdh5rhqfzwif-clickhouse-25.3.3.42.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/hpjxc72qy3g4bdndvggkly60s1lwr04z-review-shell.drv' failed to build
-```
+> Let's assume we're on Linux, where this logic runs.
+> Then, even without using any impureEnvVars, we could set NIX_SSL_CERT_FILE to just be /etc/ssl/certs/ca-certificates.crt and it would function correctly.
+(Not saying we should do this, just an option)
+
+Yeah, I think that would work? In the sandbox on linux at least, although surely not with sandboxing disabled, and it sounds like not on OSX?
+
+I can't tell if it's possible from here, but a better solution would be if this same code path also exported NIX_SSL_CERT_FILE inside the builder environment. That way it's only activated _if_ the path is mounted at that location, and it would then be impossible (under this code path) for `NIX_SSL_CERT_FILE` to point to an unreadable path.
+
+If we're modifying the builder, it would also make sense to add a check that if `NIX_SSL_CERT_FILE` is set, and it _won't_ be readable inside the sandbox, then unset it. That should never be the case on linux, but might be the case on OSX?

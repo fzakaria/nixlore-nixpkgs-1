@@ -1,45 +1,53 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] devilutionx: modernize; move to by-name
-Date: Sat, 26 Apr 2025 00:18:13 +0000
-Message-ID: <401916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] SDL_audiolib: 0-unstable-2022-04-17 -> 0-unstable-2022-07-13
+Date: Sat, 26 Apr 2025 00:18:14 +0000
+Message-ID: <401916.patch.bc3ec03a24e5@nixpkgs.nixlore.dev>
+In-Reply-To: <401916@nixpkgs.nixlore.dev>
+References: <401916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401916/commits/bc3ec03a24e503e17f7136616f24d44f109d4d96
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sd/SDL_audiolib/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401916
-base-commit: 0587bb087781334c0881ef540b7d5f690ead86fa
+diff --git a/pkgs/by-name/sd/SDL_audiolib/package.nix b/pkgs/by-name/sd/SDL_audiolib/package.nix
+index 5e919d9ce3af..3ea39925863b 100644
+--- a/pkgs/by-name/sd/SDL_audiolib/package.nix
++++ b/pkgs/by-name/sd/SDL_audiolib/package.nix
+@@ -5,17 +5,19 @@
+   fetchFromGitHub,
+   pkg-config,
+   stdenv,
++  flac,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL_audiolib";
+-  version = "0-unstable-2022-04-17";
++  # don't update to latest master as it will break some sounds in devilutionx
++  version = "0-unstable-2022-07-13";
+ 
+   src = fetchFromGitHub {
+     owner = "realnc";
+     repo = "SDL_audiolib";
+-    rev = "908214606387ef8e49aeacf89ce848fb36f694fc";
+-    hash = "sha256-11KkwIhG1rX7yDFSj92NJRO9L2e7XZGq2gOJ54+sN/A=";
++    rev = "cc1bb6af8d4cf5e200259072bde1edd1c8c5137e";
++    hash = "sha256-xP7qlwwOkqVeTlCEZLinnvmx8LbU2co5+t//cf4n190=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -26,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     SDL2
++    flac
+   ];
+ 
+   strictDeps = true;

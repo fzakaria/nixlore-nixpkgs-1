@@ -1,26 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spiped: 1.6.3 -> 1.6.4
-Date: Sat, 26 Apr 2025 22:23:48 +0000
-Message-ID: <395641.c2832663255@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 22:28:25 +0000
+Message-ID: <395641.r2796498470@nixpkgs.nixlore.dev>
 In-Reply-To: <395641@nixpkgs.nixlore.dev>
 References: <395641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395641#issuecomment-2832663255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395641#pullrequestreview-2796498470
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/Tarsnap/spiped/compare/1.6.3...1.6.4
 
-Command: `nixpkgs-review pr 395641`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- spiped
+Reviewed-by: wegank <wegank@users.noreply.github.com>

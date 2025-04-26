@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/easytier: init module
-Date: Fri, 25 Apr 2025 16:03:47 +0000
-Message-ID: <398170.c2830823390@nixpkgs.nixlore.dev>
-In-Reply-To: <398170@nixpkgs.nixlore.dev>
-References: <398170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: make requested permissions explicit for create-github-app-token
+Date: Sat, 26 Apr 2025 09:26:39 +0000
+Message-ID: <398180.merged.1745659599@nixpkgs.nixlore.dev>
+In-Reply-To: <398180@nixpkgs.nixlore.dev>
+References: <398180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398170#issuecomment-2830823390
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398180
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5414
+Merged into master as b381a831c6665f28635b218fef7fa4d7852450c3.

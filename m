@@ -1,32 +1,49 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-cosmic,cosmic-*: disable automatic updates
-Date: Sat, 26 Apr 2025 10:16:00 +0000
-Message-ID: <401861.r2795883641@nixpkgs.nixlore.dev>
-In-Reply-To: <401861@nixpkgs.nixlore.dev>
-References: <401861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ucg: upgrade from pcre to pcre2
+Date: Sat, 26 Apr 2025 10:16:33 +0000
+Message-ID: <401994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401861#pullrequestreview-2795883641
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401994
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The revision this package uses contains pcre2 support. See: https://github.com/gvansickle/ucg/blob/cbb185e8adad6546b7e1c5e9ca59a81f98dca49f/configure.ac#L278
 
-I would request `cosmic-icons` to be exempt from this, as they haven't needed any manual intervention in quite a while now. 
+Relates to: https://github.com/NixOS/nixpkgs/issues/356387
 
-Also this doesn't seem to be the right approach for me - unless I missed something.
-Why do we manually opt in for automatic updates in every package:
-```
-updateScript = nix-update-script {
-     extraArgs = [
-       "--version"
-       "unstable"
-       "--version-regex"
-       "epoch-(.*)"
-     ];
-   };
-```
-Requesting that every unstable update should be updated and at the same time we mark them with `# nixpkgs-update: no auto update` skipping the update we requested.
-We could just remove the update script, could we not?
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401994
+base-commit: 42bb244ece82f27ccb8e9aa0e04ee7c48bcedd25

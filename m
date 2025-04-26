@@ -1,15 +1,79 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenvx: 1.39.1 -> 1.41.0
-Date: Sat, 26 Apr 2025 02:18:09 +0000
-Message-ID: <398873.merged.1745633889@nixpkgs.nixlore.dev>
-In-Reply-To: <398873@nixpkgs.nixlore.dev>
-References: <398873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.awscrt: refactor
+Date: Sat, 26 Apr 2025 04:32:42 +0000
+Message-ID: <398933.c2831833575@nixpkgs.nixlore.dev>
+In-Reply-To: <398933@nixpkgs.nixlore.dev>
+References: <398933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398933#issuecomment-2831833575
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2add6868907af587cd3f6f6ca9019dc1de3a3104.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398933`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- awscli2
+- bash-my-aws
+- home-assistant-component-tests.lg_thinq
+- liquidsoap
+- python312Packages.awscrt
+- python312Packages.awsiotsdk
+- python312Packages.thinqconnect
+- python313Packages.awscrt
+- python313Packages.awsiotsdk
+- python313Packages.thinqconnect
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- awscli2
+- bash-my-aws
+- home-assistant-component-tests.lg_thinq
+- liquidsoap
+- python312Packages.awscrt
+- python312Packages.awsiotsdk
+- python312Packages.thinqconnect
+- python313Packages.awscrt
+- python313Packages.awsiotsdk
+- python313Packages.thinqconnect
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- awscli2
+- bash-my-aws
+- python312Packages.awscrt
+- python312Packages.awsiotsdk
+- python312Packages.thinqconnect
+- python313Packages.awscrt
+- python313Packages.awsiotsdk
+- python313Packages.thinqconnect
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- awscli2
+- bash-my-aws
+- python312Packages.awscrt
+- python312Packages.awsiotsdk
+- python312Packages.thinqconnect
+- python313Packages.awscrt
+- python313Packages.awsiotsdk
+- python313Packages.thinqconnect

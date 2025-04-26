@@ -1,98 +1,70 @@
 From: "Stephen D" <webmaster@scd31.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] spandrel: init at 0.4.1
-Date: Sat, 26 Apr 2025 19:51:07 +0000
-Message-ID: <402112.patch.e3f278b98da3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] comfyui-frontend-package: init at 1.17.11
+Date: Sat, 26 Apr 2025 19:51:08 +0000
+Message-ID: <402112.patch.15d98ba484fb@nixpkgs.nixlore.dev>
 In-Reply-To: <402112@nixpkgs.nixlore.dev>
 References: <402112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112/commits/e3f278b98da3184ac420f0a22e5dbcbceeb9a12c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112/commits/15d98ba484fbcfc9535845e48fbbc1080fdd7998
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spandrel/default.nix       | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/spandrel/default.nix
+ .../comfyui-frontend-package/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/comfyui-frontend-package/default.nix
 
-diff --git a/pkgs/development/python-modules/spandrel/default.nix b/pkgs/development/python-modules/spandrel/default.nix
+diff --git a/pkgs/development/python-modules/comfyui-frontend-package/default.nix b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
 new file mode 100644
-index 000000000000..85766f081d2b
+index 000000000000..73db9457f79d
 --- /dev/null
-+++ b/pkgs/development/python-modules/spandrel/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchPypi,
++  buildPythonPackage,
 +  setuptools,
-+  torch,
-+  torchWithCuda,
-+  torchWithRocm,
-+  torchvision,
-+  safetensors,
-+  einops,
-+  config,
-+  gpuBackend ? (
-+    if config.cudaSupport then
-+      "cuda"
-+    else if config.rocmSupport then
-+      "rocm"
-+    else
-+      "none"
-+  ),
 +}:
-+let
-+  myTorch =
-+    if gpuBackend == "cuda" then
-+      torchWithCuda
-+    else if gpuBackend == "rocm" then
-+      torchWithRocm
-+    else
-+      torch;
-+in
 +buildPythonPackage rec {
-+  pname = "spandrel";
-+  version = "0.4.1";
++  pname = "comfyui-frontend-package";
++  version = "1.17.11";
 +  pyproject = true;
 +
 +  build-system = [ setuptools ];
 +
-+  buildInputs = [
-+    myTorch
-+    torchvision
-+    safetensors
-+    einops
-+  ];
-+
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ZG2YFqlC5Z1WqrLckENTlS5X3uSyyz9Z9+pNwPsRofI=";
++    inherit version;
++    pname = "comfyui_frontend_package";
++    hash = "sha256-v2Yfl730hvGEV+kFXva3lAJFDecVplvl+L5XY3PJdNU=";
 +  };
 +
-+  pythonImportsCheck = [ "spandrel" ];
++  pythonImportsCheck = [ "comfyui_frontend_package" ];
++
++  env.COMFYUI_FRONTEND_VERSION = version;
 +
 +  meta = {
-+    description = "Library for loading and running pre-trained PyTorch models";
-+    homepage = "https://github.com/chaiNNer-org/spandrel/";
-+    changelog = "https://github.com/chaiNNer-org/spandrel/releases/tag/v${version}";
-+    license = lib.licenses.mit;
++    description = "ComfyUI frontend package";
++    homepage = "https://github.com/Comfy-Org/ComfyUI_frontend";
++    changelog = "https://github.com/Comfy-Org/ComfyUI_frontend/releases/tag/v${version}";
++    license = lib.licenses.gpl3;
 +    maintainers = with lib.maintainers; [ scd31 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49a6f16aa5bb..4682b3a99838 100644
+index 4682b3a99838..cfd88427e975 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16288,6 +16288,8 @@ self: super: with self; {
+@@ -2731,6 +2731,8 @@ self: super: with self; {
  
-   spake2 = callPackage ../development/python-modules/spake2 { };
+   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
  
-+  spandrel = callPackage ../development/python-modules/spandrel { };
++  comfyui-frontend-package = callPackage ../development/python-modules/comfyui-frontend-package { };
 +
-   spark-parser = callPackage ../development/python-modules/spark-parser { };
+   comicapi = callPackage ../development/python-modules/comicapi { };
  
-   sparklines = callPackage ../development/python-modules/sparklines { };
+   comicon = callPackage ../development/python-modules/comicon { };

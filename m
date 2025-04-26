@@ -1,45 +1,227 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gkrellm: 2.3.11 -> 2.4.0
-Date: Sat, 26 Apr 2025 04:56:51 +0000
-Message-ID: <401944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gkrellm: 2.3.11 -> 2.4.0
+Date: Sat, 26 Apr 2025 04:56:52 +0000
+Message-ID: <401944.patch.81fb274f29b6@nixpkgs.nixlore.dev>
+In-Reply-To: <401944@nixpkgs.nixlore.dev>
+References: <401944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401944/commits/81fb274f29b68688b46d0fdf1355d1f8c5c3fb85
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gkrellm/default.nix | 90 ----------------------
+ pkgs/by-name/gk/gkrellm/package.nix        | 88 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 -
+ 3 files changed, 88 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/applications/misc/gkrellm/default.nix
+ create mode 100644 pkgs/by-name/gk/gkrellm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401944
-base-commit: 1b58ccc94b682b8f89fe070ba865ef57f6e087f8
+diff --git a/pkgs/applications/misc/gkrellm/default.nix b/pkgs/applications/misc/gkrellm/default.nix
+deleted file mode 100644
+index d99d9cf44b31..000000000000
+--- a/pkgs/applications/misc/gkrellm/default.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{
+-  lib,
+-  fetchurl,
+-  stdenv,
+-  gettext,
+-  pkg-config,
+-  glib,
+-  gtk2,
+-  libX11,
+-  libSM,
+-  libICE,
+-  which,
+-  IOKit,
+-  copyDesktopItems,
+-  makeDesktopItem,
+-  wrapGAppsHook3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gkrellm";
+-  version = "2.3.11";
+-
+-  src = fetchurl {
+-    url = "http://gkrellm.srcbox.net/releases/gkrellm-${version}.tar.bz2";
+-    sha256 = "01lccz4fga40isv09j8rjgr0qy10rff9vj042n6gi6gdv4z69q0y";
+-  };
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    pkg-config
+-    which
+-    wrapGAppsHook3
+-  ];
+-  buildInputs = [
+-    gettext
+-    glib
+-    gtk2
+-    libX11
+-    libSM
+-    libICE
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ IOKit ];
+-
+-  hardeningDisable = [ "format" ];
+-
+-  # Makefiles are patched to fix references to `/usr/X11R6' and to add
+-  # `-lX11' to make sure libX11's store path is in the RPATH.
+-  postPatch = ''
+-    echo "patching makefiles..."
+-    for i in Makefile src/Makefile server/Makefile
+-    do
+-      sed -i "$i" -e "s|/usr/X11R6|${libX11.dev}|g ; s|-lICE|-lX11 -lICE|g"
+-    done
+-  '';
+-
+-  makeFlags = [ "STRIP=-s" ];
+-  installFlags = [ "DESTDIR=$(out)" ];
+-
+-  # This icon is used by the desktop file.
+-  postInstall = ''
+-    install -Dm444 -T src/icon.xpm $out/share/pixmaps/gkrellm.xpm
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "gkrellm";
+-      exec = "gkrellm";
+-      icon = "gkrellm";
+-      desktopName = "GKrellM";
+-      genericName = "System monitor";
+-      comment = "The GNU Krell Monitors";
+-      categories = [
+-        "System"
+-        "Monitor"
+-      ];
+-    })
+-  ];
+-
+-  meta = with lib; {
+-    description = "Themeable process stack of system monitors";
+-    longDescription = ''
+-      GKrellM is a single process stack of system monitors which
+-      supports applying themes to match its appearance to your window
+-      manager, Gtk, or any other theme.
+-    '';
+-
+-    homepage = "http://gkrellm.srcbox.net";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/gk/gkrellm/package.nix b/pkgs/by-name/gk/gkrellm/package.nix
+new file mode 100644
+index 000000000000..aada0333d9d8
+--- /dev/null
++++ b/pkgs/by-name/gk/gkrellm/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gettext,
++  pkg-config,
++  glib,
++  gtk2,
++  libX11,
++  libSM,
++  libICE,
++  which,
++  copyDesktopItems,
++  makeDesktopItem,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gkrellm";
++  version = "2.4.0";
++
++  src = fetchurl {
++    url = "http://gkrellm.srcbox.net/releases/gkrellm-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-b4NmV2C5Nq1LVfkYKx7HYB+vOKDyXqHkvdyZZQiPAy0=";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    pkg-config
++    which
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gettext
++    glib
++    gtk2
++    libX11
++    libSM
++    libICE
++  ];
++
++  hardeningDisable = [ "format" ];
++
++  # Makefiles are patched to fix references to `/usr/X11R6' and to add
++  # `-lX11' to make sure libX11's store path is in the RPATH.
++  postPatch = ''
++    echo "patching makefiles..."
++    for i in Makefile src/Makefile server/Makefile
++    do
++      sed -i "$i" -e "s|/usr/X11R6|${libX11.dev}|g ; s|-lICE|-lX11 -lICE|g"
++    done
++  '';
++
++  makeFlags = [ "STRIP=-s" ];
++
++  installFlags = [
++    "DESTDIR=$(out)"
++    "PREFIX=''"
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "gkrellm";
++      exec = "gkrellm";
++      icon = "gkrellm";
++      desktopName = "GKrellM";
++      genericName = "System monitor";
++      comment = "The GNU Krell Monitors";
++      categories = [
++        "System"
++        "Monitor"
++      ];
++    })
++  ];
++
++  meta = {
++    description = "Themeable process stack of system monitors";
++    longDescription = ''
++      GKrellM is a single process stack of system monitors which
++      supports applying themes to match its appearance to your window
++      manager, Gtk, or any other theme.
++    '';
++    homepage = "http://gkrellm.srcbox.net";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87e9c90b0156..4ff99b3fe7bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14414,10 +14414,6 @@ with pkgs;
+     jdk = jdk.override { enableJavaFX = true; };
+   };
+ 
+-  gkrellm = callPackage ../applications/misc/gkrellm {
+-    inherit (darwin.apple_sdk.frameworks) IOKit;
+-  };
+-
+   gnunet = callPackage ../applications/networking/p2p/gnunet { };
+ 
+   gnunet-gtk = callPackage ../applications/networking/p2p/gnunet/gtk.nix { };

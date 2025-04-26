@@ -1,15 +1,22 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] grafana: 11.3.5 -> 11.3.6, fixes CVE-2025-3454 CVE-2025-2703
-Date: Sat, 26 Apr 2025 09:43:12 +0000
-Message-ID: <401106.merged.1745660592@nixpkgs.nixlore.dev>
-In-Reply-To: <401106@nixpkgs.nixlore.dev>
-References: <401106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.accelerate: overrideCabal from GH
+Date: Sat, 26 Apr 2025 10:28:20 +0000
+Message-ID: <401552.rc2061255989@nixpkgs.nixlore.dev>
+In-Reply-To: <401552.patch.02ecc1a41f05@nixpkgs.nixlore.dev>
+References: <401552@nixpkgs.nixlore.dev> <401552.patch.02ecc1a41f05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401106
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401552#discussion_r2061255989
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 37a64a3f622309e4c1a1b8e9ceb6378830fb7a60.
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+> @@ -13,7 +13,6 @@ broken-packages:
+>    - AbortT-transformers # failure in job https://hydra.nixos.org/build/233210345 at 2023-09-02
+>    - abt # failure in job https://hydra.nixos.org/build/233201301 at 2023-09-02
+>    - AC-BuildPlatform # failure in job https://hydra.nixos.org/build/233219130 at 2023-09-02
+> -  - accelerate # failure in job https://hydra.nixos.org/build/233198907 at 2023-09-02
+
+You'll need to run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` to actually unbreak it as well.

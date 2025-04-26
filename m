@@ -1,32 +1,20 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.ipython: update meta.homepage
-Date: Sat, 26 Apr 2025 09:12:28 +0000
-Message-ID: <401977.patch.b1c6aaf870d1@nixpkgs.nixlore.dev>
-In-Reply-To: <401977@nixpkgs.nixlore.dev>
-References: <401977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] element-{web,desktop}: 1.11.97 -> 1.11.99
+Date: Sat, 26 Apr 2025 09:14:49 +0000
+Message-ID: <401978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401977/commits/b1c6aaf870d184f1b828ddfc146048d8f12306ad
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401978
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous webpage hasn't been updated since v7.
----
- pkgs/development/python-modules/ipython/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #400929.
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 24b01c759570..a07ce0269f45 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -101,7 +101,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "IPython: Productive Interactive Computing";
-     downloadPage = "https://github.com/ipython/ipython/";
--    homepage = "https://ipython.org/";
-+    homepage = "https://ipython.readthedocs.io/en/stable/";
-     changelog = "https://github.com/ipython/ipython/blob/${version}/docs/source/whatsnew/version${lib.versions.major version}.rst";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ bjornfor ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401978
+base-commit: 7fde7112382763cd2dd50c7be72ce3ca1206abcf

@@ -1,55 +1,53 @@
-From: "jeanlucthumm" <jeanlucthumm@users.noreply.github.com>
+From: "noahfraiture" <noahfraiture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python312Packages.spacy: Broken compilation
-Date: Sat, 26 Apr 2025 18:23:39 +0000
-Message-ID: <402089.c2832506924@nixpkgs.nixlore.dev>
-In-Reply-To: <402089@nixpkgs.nixlore.dev>
-References: <402089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-task: 3.41.0 -> 3.43.2
+Date: Sat, 26 Apr 2025 18:25:43 +0000
+Message-ID: <402091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402089#issuecomment-2832506924
-X-GitHub-Login: jeanlucthumm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402091
+X-GitHub-Login: noahfraiture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taha-yassine Tagging you since this is also relevant to `aider-chat-full`:
-```sh
-nix-shell -p aider-chat-full
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+Update go-task to last version.
+Diff: https://github.com/go-task/task/compare/v3.41.0...v3.43.2
+Releases : https://github.com/go-task/task/releases
 
-       … while evaluating derivation 'shell'
-         whose name attribute is located at /nix/store/2ab9ljvsgkmn3zizflwf61207a23q6q1-source/pkgs/stdenv/generic/make-derivation.nix:438:13
+**Hello**,
 
-       … while evaluating attribute 'buildInputs' of derivation 'shell'
-         at /nix/store/2ab9ljvsgkmn3zizflwf61207a23q6q1-source/pkgs/stdenv/generic/make-derivation.nix:493:13:
-          492|             depsHostHost = elemAt (elemAt dependencies 1) 0;
-          493|             buildInputs = elemAt (elemAt dependencies 1) 1;
-             |             ^
-          494|             depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+I simply updated go-task/task which is "A task runner / simpler Make alternative written in Go".
+Last successful update in nixpkgs was https://github.com/NixOS/nixpkgs/pull/374858, and one PR has been open and closed since https://github.com/NixOS/nixpkgs/pull/397917.
+Since then the problem with versioning has been resolved and doesn't need a workaround anymore https://github.com/go-task/task/pull/2131.
+In 3.43.1 significant changes has been made regarding the watcher which now use fsnotify instead of watch. This way there's no need of polling anymore which save a lot of ressources.
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+## Things done
 
-       error: Package ‘python3.12-spacy-3.8.5’ in /nix/store/2ab9ljvsgkmn3zizflwf61207a23q6q1-source/pkgs/development/python-modules/spacy/default.nix:141 is marked as broken, refusing to evaluate.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       a) To temporarily allow broken packages, you can use an environment variable
-          for a single invocation of the nix tools.
+---
 
-            $ export NIXPKGS_ALLOW_BROKEN=1
+Add a :+1: [reaction] to [pull requests you find important].
 
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowBroken = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowBroken = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402091
+base-commit: 971c800f3aec70a0a0cbaf702e3b48d36ad26470

@@ -1,54 +1,33 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/27] vscode-extensions.visualjj.visualjj: 0.14.4 -> 0.14.5
-Date: Sat, 26 Apr 2025 21:42:38 +0000
-Message-ID: <402141.patch.eb8c869abcc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/27] vscode-extensions.vue.volar: 2.2.8 -> 2.2.10
+Date: Sat, 26 Apr 2025 21:42:39 +0000
+Message-ID: <402141.patch.e0888e96f6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <402141@nixpkgs.nixlore.dev>
 References: <402141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/eb8c869abcc4494223791362800ebe154f988b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/e0888e96f6ca4d8695bff4a10dcf3aed10699161
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/visualjj.visualjj/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-index a66e90adf7dd..c817cb726ffc 100644
---- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-@@ -11,26 +11,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-Sno0UnWnuOogT9DMEF+8dMZLqxAoHSsKORkHpre40dE=";
-+          hash = "sha256-70IC1Df7FxIbh9iFPqC7ej+NpAW8BKD30qYlhtC0QLo=";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 55eb08819f8e..48f5339c8bcd 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -5394,8 +5394,8 @@ let
+         mktplcRef = {
+           name = "volar";
+           publisher = "Vue";
+-          version = "2.2.8";
+-          hash = "sha256-efEeTq/y4al38Tdut3bHVdluf3tUYqc6CFPX+ch1gLg=";
++          version = "2.2.10";
++          hash = "sha256-cQxDoKDfzifcGTkhS8rC+JUQofbxMfXmkJF1CwiU1nc=";
          };
-         "x86_64-darwin" = {
-           arch = "darwin-x64";
--          hash = "sha256-GaqBiAs0G9h1p2itDITPFBkFD1uOmM0fEp4tKmYFCXY=";
-+          hash = "sha256-NA6QjtqtEWRHjs4s1F3tVnd+qwk3T7KAhZdNsCv2WXo=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-uDRhsAGw7mEI2ztC8QWDtrHAeMwk9IzU5Sln7HQl+1Y=";
-+          hash = "sha256-BIop7QBbJCRO5u81NMuRHcKtAHpPAWZFIApv7g/3pI8=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-/5VEFXlGORo9t5ehDmLcqb0cYvJ6Gb1yIootyqpMZM8=";
-+          hash = "sha256-mghcU1iyxlU1uY9tb4j5/qdy5TM+MFXN2ci95erzihg=";
-         };
-       };
-     in
-     {
-       name = "visualjj";
-       publisher = "visualjj";
--      version = "0.14.4";
-+      version = "0.14.5";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+         meta = {
+           changelog = "https://github.com/vuejs/language-tools/blob/master/CHANGELOG.md";

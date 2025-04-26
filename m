@@ -1,19 +1,15 @@
-From: "serpent213" <serpent213@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] maintainers: add serpent213
-Date: Sat, 26 Apr 2025 14:34:11 +0000
-Message-ID: <402050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libapparmor: fix build if doCheck = false (e.g. on cross)
+Date: Sat, 26 Apr 2025 14:35:31 +0000
+Message-ID: <402049.c2832262360@nixpkgs.nixlore.dev>
+In-Reply-To: <402049@nixpkgs.nixlore.dev>
+References: <402049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402050
-X-GitHub-Login: serpent213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402049#issuecomment-2832262360
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preparation for adding a little package/module.
-
-https://github.com/serpent213/pushlog
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402050
-base-commit: c632b25205a0bbfba298e76ba69010fea356045f
+Would be good to fix the commit message. I could also fix it by squash merge.

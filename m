@@ -1,101 +1,200 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libx{dmcp,au,cb,11,ext}: refactor and move to pkgs/by-name from xorg namespace
-Date: Sat, 26 Apr 2025 19:02:56 +0000
-Message-ID: <402103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libxdmcp: refactor, move to pkgs/by-name and rename from xorg.libXdmcp
+Date: Sat, 26 Apr 2025 19:02:57 +0000
+Message-ID: <402103.patch.df4ca2b38281@nixpkgs.nixlore.dev>
+In-Reply-To: <402103@nixpkgs.nixlore.dev>
+References: <402103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103/commits/df4ca2b382812048d3b67d32afde56b9810c688d
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this pr is merged i will be able to make several small chunk PRs that can be merged independently without merge conflicts.
-
-my plan is to migrate all packages from xorg to pkgs/by-name
-it looks like chunks of 5 packages seem ok small chunks
-
-this is the script i use to get the packages that don't depend on other xorg packages:
-```nix
-let
-  inherit (import <nixpkgs> { }) lib;
-
-  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
-
-  pkgs =
-    (import ./default.nix { }).xorg
-    |> lib.filterAttrs (
-      n: v:
-      lib.isAttrs v
-      && v ? pname
-      && !lib.elem n done
-      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem v.pname done
-      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem (lib.toLower n) done
-      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !v.meta.unfree
-      && !v.meta.broken
-      && !v.meta.unsupported
-    );
-
-  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
-in
-pkgs
-# get deps
-|> lib.mapAttrs (
-  _: v:
-  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
-)
-# filter deps for xorg packages
-|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
-# map deps to list and count
-|> lib.mapAttrsToList (
-  name: value: {
-    inherit name;
-    deps = map (x: x.pname or "error") value |> lib.unique;
-    count = lib.length value;
-  }
-)
-# sort
-|> lib.sort (x: y: x.count > y.count)
-# represent as string
-|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
-```
-you can call it like this to get a nice output:
-```sh
-nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libxdmcp/package.nix          | 50 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 34 +------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 ++
+ pkgs/servers/x11/xorg/overrides.nix           | 11 ----
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 55 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxdmcp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402103
-base-commit: 443c8d2f056d0341b174ca385c641c848ef5edd6
+diff --git a/pkgs/by-name/li/libxdmcp/package.nix b/pkgs/by-name/li/libxdmcp/package.nix
+new file mode 100644
+index 000000000000..974b02424756
+--- /dev/null
++++ b/pkgs/by-name/li/libxdmcp/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  xorgproto,
++  writeScript,
++  testers,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libxdmcp";
++  version = "1.1.5";
++
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++  ];
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/lib/libXdmcp-${finalAttrs.version}.tar.xz";
++    hash = "sha256-2KUiKCjDratwrfaaVYPx0y617OBDBPf4OStqNTqiIow=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ xorgproto ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname libXdmcp \
++        --url https://xorg.freedesktop.org/releases/individual/lib/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
++  meta = {
++    description = "X Display Manager Control Protocol library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxdmcp";
++    license = lib.licenses.mitOpenGroup;
++    maintainers = [ ];
++    pkgConfigModules = [ "xdmcp" ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 72fa8f20b1b5..8e1363d7c91e 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -9,6 +9,7 @@
+   libpciaccess,
+   libpthread-stubs,
+   libxcvt,
++  libxdmcp,
+   lndir,
+   luit,
+   makedepend,
+@@ -45,6 +46,7 @@ self: with self; {
+   fontalias = font-alias;
+   fontutil = font-util;
+   libpthreadstubs = libpthread-stubs;
++  libXdmcp = libxdmcp;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xkeyboardconfig = xkeyboard-config;
+@@ -2225,38 +2227,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  libXdmcp = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      xorgproto,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "libXdmcp";
+-      version = "1.1.5";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/lib/libXdmcp-1.1.5.tar.xz";
+-        sha256 = "1312l8x3asib77wgf123w3nbabnky61mb6pnmmqapbf350l259fq";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [ pkg-config ];
+-      buildInputs = [ xorgproto ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ "xdmcp" ];
+-        platforms = lib.platforms.unix;
+-      };
+-    })
+-  ) { };
+-
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libXext = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 025c6e9e253d..d21e0ec7b4a8 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -41,6 +41,7 @@ $pcMap{"pciaccess"} = "libpciaccess";
+ $pcMap{"pthread-stubs"} = "libpthreadstubs";
+ $pcMap{"xbitmaps"} = "xbitmaps";
+ $pcMap{"xcb-proto"} = "xcbproto";
++$pcMap{"xdmcp"} = "libXdmcp";
+ $pcMap{"xtrans"} = "xtrans";
+ $pcMap{"\$PIXMAN"} = "pixman";
+ $pcMap{"\$RENDERPROTO"} = "xorgproto";
+@@ -283,6 +284,7 @@ print OUT <<EOF;
+   libpciaccess,
+   libpthread-stubs,
+   libxcvt,
++  libxdmcp,
+   lndir,
+   luit,
+   makedepend,
+@@ -319,6 +321,7 @@ self: with self; {
+   fontalias = font-alias;
+   fontutil = font-util;
+   libpthreadstubs = libpthread-stubs;
++  libXdmcp = libxdmcp;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xkeyboardconfig = xkeyboard-config;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 7752afca8594..f67fe6a350d8 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -243,17 +243,6 @@ self: super:
+     propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ xorg.xorgproto ];
+   });
+ 
+-  libXdmcp = super.libXdmcp.overrideAttrs (attrs: {
+-    outputs = [
+-      "out"
+-      "dev"
+-      "doc"
+-    ];
+-    meta = attrs.meta // {
+-      pkgConfigModules = [ "xdmcp" ];
+-    };
+-  });
+-
+   libXtst = super.libXtst.overrideAttrs (attrs: {
+     meta = attrs.meta // {
+       pkgConfigModules = [ "xtst" ];
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index ab2622766043..167c03fda65b 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -168,7 +168,6 @@ mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz
+ mirror://xorg/individual/lib/libXcomposite-0.4.6.tar.xz
+ mirror://xorg/individual/lib/libXcursor-1.2.3.tar.xz
+ mirror://xorg/individual/lib/libXdamage-1.1.6.tar.xz
+-mirror://xorg/individual/lib/libXdmcp-1.1.5.tar.xz
+ mirror://xorg/individual/lib/libXext-1.3.6.tar.xz
+ mirror://xorg/individual/lib/libXfixes-6.0.1.tar.xz
+ mirror://xorg/individual/lib/libXfont-1.5.4.tar.bz2

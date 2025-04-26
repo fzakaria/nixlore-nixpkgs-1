@@ -1,22 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests: fix some eval errors and warnings
-Date: Sat, 26 Apr 2025 15:53:13 +0000
-Message-ID: <401553.rc2061412322@nixpkgs.nixlore.dev>
-In-Reply-To: <401553.patch.0e2009336725@nixpkgs.nixlore.dev>
-References: <401553@nixpkgs.nixlore.dev> <401553.patch.0e2009336725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 8.0.2 -> 8.0.3
+Date: Sat, 26 Apr 2025 16:06:13 +0000
+Message-ID: <401458.merged.1745683573@nixpkgs.nixlore.dev>
+In-Reply-To: <401458@nixpkgs.nixlore.dev>
+References: <401458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401553#discussion_r2061412322
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401458
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/vm-variant.nix b/nixos/tests/vm-variant.nix
-> @@ -6,12 +6,13 @@ let
->    evalConfig = import ../lib/eval-config.nix;
->  
->    nixos = evalConfig {
-> +    system = pkgs.stdenv.hostPlatform.system;
-
-Is this really needed?
+Merged into staging as 8dfd3e9e95298bb0230c3a523b3d7d20a139426b.

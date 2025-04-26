@@ -1,15 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport 24.11] teleport_17: 17.4.2 -> 17.4.5; teleport_16: 16.5.0 -> 16.5.3; teleport_15: 15.4.30 -> 15.4.33
-Date: Sat, 26 Apr 2025 17:36:21 +0000
-Message-ID: <401346.c2832463623@nixpkgs.nixlore.dev>
-In-Reply-To: <401346@nixpkgs.nixlore.dev>
-References: <401346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: fix cross build
+Date: Sat, 26 Apr 2025 18:04:51 +0000
+Message-ID: <401554.c2832492116@nixpkgs.nixlore.dev>
+In-Reply-To: <401554@nixpkgs.nixlore.dev>
+References: <401554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401346#issuecomment-2832463623
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554#issuecomment-2832492116
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I see what you mean. Yes, build is already (on `release-24.11`) currently failing. The last update was still built with a working version of nodejs_20 and thus is cached. So you vote for merging this?
+Ugh, that sounds frustrating :disappointed:.
+
+What's the second issue now? I'm reluctant adding hwloc without fully understanding why it fixes the first issue. How'd you determine that https://github.com/flightlessmango/MangoHud/blob/dc309505247e0cc18218c15e32f034131f96fe12/src/nvidia.cpp#L130-L138 calls a function from hwloc?
+
+From what I understand nvml is part of the nvidia drivers, and not hwloc. It looks like hwloc has a header file named nvml.h, but it doesn't declare the functions used by mangohud, and just looks like a hwloc-specific wrapper over nvml.

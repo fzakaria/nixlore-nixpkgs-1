@@ -1,33 +1,41 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/27] vscode-extensions.saoudrizwan.claude-dev: 3.12.3 -> 3.13.3
-Date: Sat, 26 Apr 2025 21:42:32 +0000
-Message-ID: <402141.patch.efd1d594c61a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/27] vscode-extensions.sourcery.sourcery: 1.28.0 -> 1.35.0
+Date: Sat, 26 Apr 2025 21:42:33 +0000
+Message-ID: <402141.patch.6d3e5dce5d1d@nixpkgs.nixlore.dev>
 In-Reply-To: <402141@nixpkgs.nixlore.dev>
 References: <402141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/efd1d594c61a0f98c63b560d716fd8cb5a9b748a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/6d3e5dce5d1d3305fa3c02bca3e94b94445e4bcb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/saoudrizwan.claude-dev/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../vscode/extensions/sourcery.sourcery/default.nix    | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-index 70705435b3fc..8b972e5241f7 100644
---- a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+diff --git a/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix b/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix
+index 979472c9232e..cadb4311e265 100644
+--- a/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix
+@@ -10,16 +10,10 @@ vscode-utils.buildVscodeMarketplaceExtension {
    mktplcRef = {
-     name = "claude-dev";
-     publisher = "saoudrizwan";
--    version = "3.12.3";
--    hash = "sha256-HluLBJe7v21vViI7NcbmrXpE/ZBserW4eAvab5swjyQ=";
-+    version = "3.13.3";
-+    hash = "sha256-N7y0+WeP0zgWRBD2LqLR++dQty9wbaqA+vWQYsaGo2k=";
+     name = "sourcery";
+     publisher = "sourcery";
+-    version = "1.28.0";
+-    hash = "sha256-wQt2T7RhQ5qU4P7J0vQwzc9mL40pDY5tS0HILhy4twg=";
++    version = "1.35.0";
++    hash = "sha256-3+8kzQ+DZVysv0wYc3uM+8Z6jACgxCKNcZVJ2LOlodo=";
    };
  
-   meta = {
+-  postPatch = ''
+-    pushd sourcery_binaries/install
+-    rm -r win ${if stdenv.hostPlatform.isLinux then "mac" else "linux"}
+-    popd
+-  '';
+-
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+ 
+   buildInputs = [

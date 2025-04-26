@@ -1,69 +1,170 @@
 From: "Stephen D" <webmaster@scd31.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] comfyui-workflow-templates: init at 0.1.3
-Date: Sat, 26 Apr 2025 19:51:09 +0000
-Message-ID: <402112.patch.ed3a5dd0f53a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] comfyui: init at 0-unstable-2025-04-26
+Date: Sat, 26 Apr 2025 19:51:10 +0000
+Message-ID: <402112.patch.6a0b8a54a725@nixpkgs.nixlore.dev>
 In-Reply-To: <402112@nixpkgs.nixlore.dev>
 References: <402112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112/commits/ed3a5dd0f53a13d82edcfe4d54111c4a2a784096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112/commits/6a0b8a54a7254ba851f93bd13166f0acf790f332
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../comfyui-workflow-templates/default.nix    | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/comfyui-workflow-templates/default.nix
+ pkgs/by-name/co/comfyui/package.nix | 145 ++++++++++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
+ create mode 100644 pkgs/by-name/co/comfyui/package.nix
 
-diff --git a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
+diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
 new file mode 100644
-index 000000000000..d37fa0689700
+index 000000000000..fd00ad5e1537
 --- /dev/null
-+++ b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/by-name/co/comfyui/package.nix
+@@ -0,0 +1,145 @@
 +{
 +  lib,
-+  fetchPypi,
-+  buildPythonPackage,
-+  setuptools,
++  python312,
++  linkFarm,
++  writeShellScriptBin,
++  writeTextFile,
++  fetchFromGitHub,
++  stdenv,
++  basePath ? "/var/lib/comfyui",
++  customNodes ? [ ],
 +}:
-+buildPythonPackage rec {
-+  pname = "comfyui-workflow-templates";
-+  version = "0.1.3";
-+  pyproject = true;
 +
-+  build-system = [ setuptools ];
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "comfyui_workflow_templates";
-+    hash = "sha256-Ivnf+xOOGzMJpu68RFH37vFPEsT9g/KxWUlMiE+Hglk=";
++let
++  modelsPath = "${basePath}/models";
++  inputPath = "${basePath}/input";
++  outputPath = "${basePath}/output";
++  tempPath = "${basePath}/temp";
++  userPath = "${basePath}/user";
++  config-data = {
++    comfyui = {
++      base_path = modelsPath;
++      checkpoints = "${modelsPath}/checkpoints";
++      clip = "${modelsPath}/clip";
++      clip_vision = "${modelsPath}/clip_vision";
++      configs = "${modelsPath}/configs";
++      controlnet = "${modelsPath}/controlnet";
++      diffusion_models = "${modelsPath}/diffusion_models";
++      embeddings = "${modelsPath}/embeddings";
++      loras = "${modelsPath}/loras";
++      style_models = "${modelsPath}/style_models";
++      text_encoders = "${modelsPath}/text_encoders";
++      upscale_models = "${modelsPath}/upscale_models";
++      vae = "${modelsPath}/vae";
++      vae_approx = "${modelsPath}/vae_approx";
++    };
 +  };
 +
-+  pythonImportsCheck = [ "comfyui_workflow_templates" ];
++  modelPathsFile = writeTextFile {
++    name = "extra_model_paths.yaml";
++    text = lib.generators.toYAML { } config-data;
++  };
++
++  pythonEnv = (
++    python312.withPackages (
++      ps:
++      with ps;
++      [
++        comfyui-frontend-package
++        comfyui-workflow-templates
++        torch
++        torchsde
++        torchvision
++        torchaudio
++        numpy
++        einops
++        transformers
++        tokenizers
++        sentencepiece
++        safetensors
++        aiohttp
++        yarl
++        pyyaml
++        pillow
++        scipy
++        tqdm
++        psutil
++
++        kornia
++        spandrel
++        av
++        pydantic
++      ]
++      ++ (builtins.concatMap (node: node.dependencies) customNodes)
++    )
++  );
++
++  executable = writeShellScriptBin "comfyui" ''
++    cd $out && \
++    ${pythonEnv}/bin/python comfyui \
++      --input-directory ${inputPath} \
++      --output-directory ${outputPath} \
++      --extra-model-paths-config ${modelPathsFile} \
++      --temp-directory ${tempPath} \
++      "$@"
++  '';
++
++  customNodesCollection = (
++    linkFarm "comfyui-custom-nodes" (
++      builtins.map (pkg: {
++        name = pkg.pname;
++        path = pkg;
++      }) customNodes
++    )
++  );
++in
++stdenv.mkDerivation rec {
++  pname = "comfyui";
++  version = "0-unstable-2025-04-26";
++
++  src = fetchFromGitHub {
++    owner = "comfyanonymous";
++    repo = "ComfyUI";
++    rev = "b685b8a4e098237919adae580eb29e8d861b738f";
++    hash = "sha256-OtTvyqiz2Ba7HViW2MxC1hFulSWPuQaCADeQflr80Ik=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin/
++    # These copies everything over but test/ci/github directories.  But it's not
++    # very future-proof.  This can lead to errors such as "ModuleNotFoundError:
++    # No module named 'app'" when new directories get added (which has happened
++    # at least once).  Investigate if we can just copy everything.
++    cp -r $src/app $out/
++    cp -r $src/api_server $out/
++    cp -r $src/comfy $out/
++    cp -r $src/comfy_api_nodes $out/
++    cp -r $src/comfy_extras $out/
++    cp -r $src/comfy_execution $out/
++    cp -r $src/utils $out/
++    cp $src/*.py $out/
++    mv $out/main.py $out/comfyui
++    cp ${modelPathsFile} $out/extra_model_paths.yaml
++    ln -s ${inputPath} $out/input
++    ln -s ${outputPath} $out/output
++    mkdir -p $out/${tempPath}
++    ln -snf ${customNodesCollection} $out/custom_nodes
++    cp ${executable}/bin/comfyui $out/bin/comfyui
++    substituteInPlace $out/bin/comfyui --replace "\$out" "$out"
++    substituteInPlace $out/folder_paths.py \
++      --replace 'os.path.join(base_path, "temp")' '"${tempPath}"' \
++      --replace 'os.path.join(base_path, "user")' '"${userPath}"'
++
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "ComfyUI workflow templates";
-+    homepage = "https://github.com/Comfy-Org/workflow_templates";
++    homepage = "https://github.com/comfyanonymous/ComfyUI";
++    description = "The most powerful and modular stable diffusion GUI with a graph/nodes interface.";
 +    license = lib.licenses.gpl3;
++    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ scd31 ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cfd88427e975..e33fb5882a65 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2733,6 +2733,10 @@ self: super: with self; {
- 
-   comfyui-frontend-package = callPackage ../development/python-modules/comfyui-frontend-package { };
- 
-+  comfyui-workflow-templates =
-+    callPackage ../development/python-modules/comfyui-workflow-templates
-+      { };
-+
-   comicapi = callPackage ../development/python-modules/comicapi { };
- 
-   comicon = callPackage ../development/python-modules/comicon { };

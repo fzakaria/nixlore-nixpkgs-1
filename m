@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anyio: disable unreliable darwin tests
-Date: Sat, 26 Apr 2025 01:45:12 +0000
-Message-ID: <401877.merged.1745631912@nixpkgs.nixlore.dev>
-In-Reply-To: <401877@nixpkgs.nixlore.dev>
-References: <401877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix epson-201401w to be built
+Date: Sat, 26 Apr 2025 01:54:14 +0000
+Message-ID: <401896.rc2061111380@nixpkgs.nixlore.dev>
+In-Reply-To: <401896.patch.bf3eaf7291c5@nixpkgs.nixlore.dev>
+References: <401896@nixpkgs.nixlore.dev> <401896.patch.bf3eaf7291c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401877
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401896#discussion_r2061111380
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3cea505d554d3122537b208d4008ac766c50ff7f.
+> diff --git a/pkgs/by-name/ep/epson-201401w/package.nix b/pkgs/by-name/ep/epson-201401w/package.nix
+> @@ -25,7 +25,7 @@ stdenv.mkDerivation {
+>      ];
+>      sha256 = "0c60m1sd59s4sda38dc5nniwa7dh1b0kv1maajr0x9d38gqlyk3x";
+>    };
+> -  patches = [ ./fixbuild.patch ];
+> +  # patches = [ ./fixbuild.patch ];
+
+Just delete the line, since you're deleting the patch.

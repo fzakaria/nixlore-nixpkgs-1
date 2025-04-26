@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
-Date: Sat, 26 Apr 2025 19:41:54 +0000
-Message-ID: <387173.rc2061563293@nixpkgs.nixlore.dev>
-In-Reply-To: <387173.patch.97e14a10acaf@nixpkgs.nixlore.dev>
-References: <387173@nixpkgs.nixlore.dev> <387173.patch.97e14a10acaf@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 19:54:10 +0000
+Message-ID: <387173.rc2061571905@nixpkgs.nixlore.dev>
+In-Reply-To: <387173.rc2061563293@nixpkgs.nixlore.dev>
+References: <387173@nixpkgs.nixlore.dev> <387173.rc2061563293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r2061563293
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r2061571905
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +::: {.warning}
 > +Deprecated in favor of `streamNixShellImage` + `writeImageStream`.
 
-Please link to the docs here and in the other warning, otherwise it will be cumbersome to find what this refers to.
+Linked.

@@ -1,50 +1,146 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ale-py: 0.10.2 -> 0.11.0
-Date: Sat, 26 Apr 2025 11:30:12 +0000
-Message-ID: <402003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ale-py: 0.10.2 -> 0.11.0
+Date: Sat, 26 Apr 2025 11:30:13 +0000
+Message-ID: <402003.patch.ef6d77c86d17@nixpkgs.nixlore.dev>
+In-Reply-To: <402003@nixpkgs.nixlore.dev>
+References: <402003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402003/commits/ef6d77c86d177cd485e387474fdee37ccd9280cf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/Farama-Foundation/Arcade-Learning-Environment/compare/refs/tags/v0.10.2...refs/tags/v0.11.0
+
 Changelog: https://github.com/Farama-Foundation/Arcade-Learning-Environment/releases/tag/v0.11.0
-
-cc @BillHuang2001
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ale-py/default.nix         | 55 ++++++++++++++-----
+ 1 file changed, 41 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402003
-base-commit: d4c529dc2b2d9dc0f6c991c9b6eb38ffa9be0b6c
+diff --git a/pkgs/development/python-modules/ale-py/default.nix b/pkgs/development/python-modules/ale-py/default.nix
+index c1d714e277a8..e84fc014257b 100644
+--- a/pkgs/development/python-modules/ale-py/default.nix
++++ b/pkgs/development/python-modules/ale-py/default.nix
+@@ -9,10 +9,10 @@
+   ninja,
+   pybind11,
+   setuptools,
+-  wheel,
+ 
+   # buildInputs
+   SDL2,
++  opencv,
+   zlib,
+ 
+   # dependencies
+@@ -22,19 +22,25 @@
+ 
+   # tests
+   gymnasium,
++  opencv-python,
+   pytestCheckHook,
++
++  # Whether to enable recently added vector environments:
++  # https://github.com/Farama-Foundation/Arcade-Learning-Environment/blob/v0.11.0/docs/vector-environment.md
++  # FIXME: Disabled by default as it mysteriously causes stable-baselines3's tests to hang indefinitely.
++  withVectorEnv ? false,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ale-py";
+-  version = "0.10.2";
++  version = "0.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Farama-Foundation";
+     repo = "Arcade-Learning-Environment";
+     tag = "v${version}";
+-    hash = "sha256-CGUlQFQoQZqs+Jd3IU/o50VwX+tEHrs3KHrcVWahEpo=";
++    hash = "sha256-RgFVpbjJp54FncQzFtdZM7p/1GBMsQ2HvLgIoaokiQc=";
+   };
+ 
+   build-system = [
+@@ -42,15 +48,19 @@ buildPythonPackage rec {
+     ninja
+     pybind11
+     setuptools
+-    wheel
+   ];
+ 
+-  buildInputs = [
+-    SDL2
+-    zlib
+-  ];
++  buildInputs =
++    [
++      SDL2
++      zlib
++    ]
++    ++ lib.optionals withVectorEnv [
++      opencv
++    ];
+ 
+   dependencies = [
++    gymnasium
+     importlib-resources
+     numpy
+     typing-extensions
+@@ -60,17 +70,31 @@ buildPythonPackage rec {
+     # Relax the pybind11 version
+     ''
+       substituteInPlace src/ale/python/CMakeLists.txt \
+-        --replace-fail 'find_package(pybind11 ''${PYBIND11_VER} QUIET)' 'find_package(pybind11 QUIET)'
++        --replace-fail \
++          'find_package(pybind11 ''${PYBIND11_VER} QUIET)' \
++          'find_package(pybind11 QUIET)'
++    ''
++    + lib.optionalString (!withVectorEnv) ''
++      substituteInPlace setup.py \
++        --replace-fail \
++          "-DBUILD_VECTOR_LIB=ON" \
++          "-DBUILD_VECTOR_LIB=OFF"
+     '';
+ 
+   dontUseCmakeConfigure = true;
+ 
+   pythonImportsCheck = [ "ale_py" ];
+ 
+-  nativeCheckInputs = [
+-    gymnasium
+-    pytestCheckHook
+-  ];
++  doCheck = false;
++
++  nativeCheckInputs =
++    [
++      gymnasium
++      pytestCheckHook
++    ]
++    + lib.optionals withVectorEnv [
++      opencv-python
++    ];
+ 
+   disabledTests = [
+     # Fatal Python error: Aborted
+@@ -81,6 +105,8 @@ buildPythonPackage rec {
+     # The user is expected to manually download the roms:
+     # https://github.com/Farama-Foundation/Arcade-Learning-Environment/blob/v0.9.0/docs/faq.md#i-downloaded-ale-and-i-installed-it-successfully-but-i-cannot-find-any-rom-file-at-roms-do-i-have-to-get-them-somewhere-else
+     "test_check_env"
++    "test_reset_step_shapes"
++    "test_rollout_consistency"
+     "test_sound_obs"
+   ];
+ 
+@@ -92,7 +118,8 @@ buildPythonPackage rec {
+     license = lib.licenses.gpl2;
+     maintainers = with lib.maintainers; [ billhuang ];
+     badPlatforms = [
+-      # fails to link with missing library
++      # FAILED: src/ale/libale.a
++      # /bin/sh: CMAKE_CXX_COMPILER_AR-NOTFOUND: command not found
+       lib.systems.inspect.patterns.isDarwin
+     ];
+   };

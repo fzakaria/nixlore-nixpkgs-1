@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] vscode-extensions.coder.coder-remote: 1.7.1 -> 1.8.0
-Date: Sat, 26 Apr 2025 21:42:19 +0000
-Message-ID: <402141.patch.7d138520d881@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] vscode-extensions.cweijan.vscode-database-client2: 8.2.5 -> 8.2.7
+Date: Sat, 26 Apr 2025 21:42:20 +0000
+Message-ID: <402141.patch.5d169e1d257b@nixpkgs.nixlore.dev>
 In-Reply-To: <402141@nixpkgs.nixlore.dev>
 References: <402141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/7d138520d881e0a702a54d92de6d1ab3eafd1872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402141/commits/5d169e1d257b3d8d34dc4bf5ddc9b00cc55800d7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 025c35bb55e8..bba1c503cc20 100644
+index bba1c503cc20..e6948096e5a4 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1015,8 +1015,8 @@ let
+@@ -1178,8 +1178,8 @@ let
          mktplcRef = {
-           name = "coder-remote";
-           publisher = "coder";
--          version = "1.7.1";
--          hash = "sha256-egtB8mF9bbGb5YJ2pS9uGMzLmJcHAZ7UTswrn6k2k3A=";
-+          version = "1.8.0";
-+          hash = "sha256-zAe2IFT69oZ/OLVSaaY5lGSiF/7FGiQngz/EXekwQtM=";
+           name = "vscode-database-client2";
+           publisher = "cweijan";
+-          version = "8.2.5";
+-          hash = "sha256-t6+LLLGuh67cuvGzv9+ic7AFqQU+bxDc6UByJM0OF7s=";
++          version = "8.2.7";
++          hash = "sha256-RH+nqLiT5atyTC9WMFpY5ARTolK8+d1VZJY8oHK1G7E=";
          };
          meta = {
-           description = "Extension for Visual Studio Code to open any Coder workspace in VS Code with a single click";
+           description = "Database Client For Visual Studio Code";

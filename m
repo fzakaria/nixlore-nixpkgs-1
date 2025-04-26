@@ -1,21 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adding package `slimjet`
-Date: Sat, 26 Apr 2025 17:42:26 +0000
-Message-ID: <402060.c2832471423@nixpkgs.nixlore.dev>
-In-Reply-To: <402060@nixpkgs.nixlore.dev>
-References: <402060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] qpwgraph: 0.8.3 -> 0.9.0
+Date: Sat, 26 Apr 2025 17:43:05 +0000
+Message-ID: <402083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402060#issuecomment-2832471423
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402083
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This browser's last update was on the 8th of March, almost 2 months ago.
-This is a Chromium-based browser.
-Chromium gets CVEs pretty quickly, so they can pile up after 2 months. 
+Bot-based backport to `release-24.11`, triggered by a label in #402013.
 
-Taking this into consideration, my personal opinion is that this package should not be part of nixpkgs. Outside of nixpkgs is fine.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-If anyone else has a different opinion, please do share it with us.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402083
+base-commit: 5e7746370084be6afa5d917d42ffb5fcd7d62d57

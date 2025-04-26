@@ -1,30 +1,26 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
-Date: Sat, 26 Apr 2025 21:23:18 +0000
-Message-ID: <396940.rc2061624575@nixpkgs.nixlore.dev>
-In-Reply-To: <396940.patch.9dba89a9d0c8@nixpkgs.nixlore.dev>
-References: <396940@nixpkgs.nixlore.dev> <396940.patch.9dba89a9d0c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnmic: 0.40.0 -> 0.41.0
+Date: Sat, 26 Apr 2025 21:25:35 +0000
+Message-ID: <396698.c2832630001@nixpkgs.nixlore.dev>
+In-Reply-To: <396698@nixpkgs.nixlore.dev>
+References: <396698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2061624575
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396698#issuecomment-2832630001
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
-> @@ -109,7 +113,12 @@ in
-> [...]
->        systemPackages = [ cfg.package ];
->        etc = {
-> -        "openvpn3/netcfg.json".source = json.generate "netcfg.json" cfg.netcfg.settings;
-> +        "openvpn3/netcfg.json".source = json.generate "netcfg.json" (
-> +          let
-> +            netcfg = cfg.netcfg.settings;
-> +          in
-> +          if netcfg.systemd_resolved then netcfg else builtins.removeAttrs netcfg [ "systemd_resolved" ]
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-          builtins.removeAttrs netcfg (optional !netcfg.systemd_resolved "systemd_resolved")
-```
+Command: `nixpkgs-review pr 396698`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnmic

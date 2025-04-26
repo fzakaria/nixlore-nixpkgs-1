@@ -1,64 +1,153 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "Petr Hodina" <petr.hodina@luxonis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Depthaiv3 alpha15
-Date: Sat, 26 Apr 2025 13:10:31 +0000
-Message-ID: <402019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] ws-protocol: init at 1.4.0
+Date: Sat, 26 Apr 2025 13:10:32 +0000
+Message-ID: <402019.patch.109983a4dd15@nixpkgs.nixlore.dev>
+In-Reply-To: <402019@nixpkgs.nixlore.dev>
+References: <402019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019/commits/109983a4dd15c1411a01ffd4868099a3c4d76670
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add DepthAI package which is basically OpenCV running on Edge devices made by Luxonis.
-
-Currently work in progress therefore marked as Draft, would like to decrease the amoutn of patches by upstreaming some of the changes like
-
-- https://github.com/luxonis/depthai-core/pull/1303
-
-[Package request](https://github.com/NixOS/nixpkgs/issues/292618) 
-
-[Github repo link](https://github.com/luxonis/depthai-core)
-
-Upstreaming the [flake environment](https://github.com/phodina/depthai-nix)
-
-WIP Dependencies:
-- https://github.com/NixOS/nixpkgs/pull/393017
-- https://github.com/NixOS/nixpkgs/pull/393027
-- https://github.com/NixOS/nixpkgs/pull/393020
-
-CC: @jayrahdevore @tmayoff @hacker1024 @Pandapip1 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin (don't have any around, might fail on install of the install of shared library)
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ws/ws-protocol/001-Add-missing-libs.patch |  13 +++
+ pkgs/by-name/ws/ws-protocol/package.nix       | 107 ++++++++++++++++++
+ 2 files changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/ws/ws-protocol/001-Add-missing-libs.patch
+ create mode 100644 pkgs/by-name/ws/ws-protocol/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402019
-base-commit: 7dfb68eb83163d786e4c22c24780821e84a51929
+diff --git a/pkgs/by-name/ws/ws-protocol/001-Add-missing-libs.patch b/pkgs/by-name/ws/ws-protocol/001-Add-missing-libs.patch
+new file mode 100644
+index 000000000000..08bc327ed24b
+--- /dev/null
++++ b/pkgs/by-name/ws/ws-protocol/001-Add-missing-libs.patch
+@@ -0,0 +1,13 @@
++diff --git a/cpp/foxglove-websocket/CMakeLists.txt b/cpp/foxglove-websocket/CMakeLists.txt
++index 1a8b393..7cb4870 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -11,7 +11,7 @@ target_include_directories(foxglove_websocket
++     ${nlohmann_json_INCLUDE_DIRS}
++     ${websocketpp_INCLUDE_DIRS}
++ )
++-target_link_libraries(foxglove_websocket nlohmann_json::nlohmann_json websocketpp::websocketpp)
+++target_link_libraries(foxglove_websocket nlohmann_json::nlohmann_json websocketpp::websocketpp ssl crypto z)
++ set_target_properties(foxglove_websocket PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
++ 
++ if (MSVC)
+diff --git a/pkgs/by-name/ws/ws-protocol/package.nix b/pkgs/by-name/ws/ws-protocol/package.nix
+new file mode 100644
+index 000000000000..e8d67232e77e
+--- /dev/null
++++ b/pkgs/by-name/ws/ws-protocol/package.nix
+@@ -0,0 +1,107 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  boost186,
++  libwebsockets,
++  nlohmann_json,
++  websocketpp,
++  openssl,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ws-protocol";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "foxglove";
++    repo = "ws-protocol";
++    tag = "releases/cpp/v${finalAttrs.version}";
++    hash = "sha256-JMCwxShOOv1PSrlKiPGtsCgKJVR+7ds9otKrlPHfIio=";
++  };
++
++  # On Darwin the `openssl` and `zlib` are not found during linking
++  patches = [ ./001-Add-missing-libs.patch ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost186
++    libwebsockets
++    websocketpp
++    nlohmann_json
++    openssl
++    zlib
++  ];
++
++  sourceRoot = "${finalAttrs.src.name}/cpp/foxglove-websocket";
++
++  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" true) ];
++
++  postInstall = ''
++        # Create pkgconfig directory if it doesn't exist
++        mkdir -p $out/lib/pkgconfig
++
++        # Create the .pc file
++        cat > $out/lib/pkgconfig/foxglove-websocket.pc << EOF
++    Name: foxglove-websocket
++    Description: Foxglove WebSocket Protocol Implementation
++    Version: ${finalAttrs.version}
++    Requires:
++    Libs: -L$out/lib -lfoxglove_websocket
++    Cflags: -I$out/include
++    EOF
++
++        # Create CMake config directories
++        mkdir -p $out/lib/cmake/foxglove-websocket
++
++        # Create foxglove-websocketConfig.cmake
++        cat > $out/lib/cmake/foxglove-websocket/foxglove-websocketConfig.cmake << EOF
++    # foxglove-websocket CMake configuration file
++
++    # Compute installation prefix relative to this file
++    get_filename_component(_IMPORT_PREFIX "\''${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
++
++    # Define the imported target
++    add_library(foxglove::websocket SHARED IMPORTED)
++
++    # Set target properties
++    set_target_properties(foxglove::websocket PROPERTIES
++      INTERFACE_INCLUDE_DIRECTORIES "\''${_IMPORT_PREFIX}/include"
++      IMPORTED_LOCATION "\''${_IMPORT_PREFIX}/lib/libfoxglove_websocket.so"
++    )
++
++    # Cleanup
++    unset(_IMPORT_PREFIX)
++    EOF
++
++        # Create foxglove-websocketConfigVersion.cmake
++        cat > $out/lib/cmake/foxglove-websocket/foxglove-websocketConfigVersion.cmake << EOF
++    set(PACKAGE_VERSION "${finalAttrs.version}")
++
++    # Check whether the requested version is compatible
++    if("\''${PACKAGE_VERSION}" VERSION_LESS "\''${PACKAGE_FIND_VERSION}")
++      set(PACKAGE_VERSION_COMPATIBLE FALSE)
++    else()
++      set(PACKAGE_VERSION_COMPATIBLE TRUE)
++      if("\''${PACKAGE_VERSION}" VERSION_EQUAL "\''${PACKAGE_FIND_VERSION}")
++        set(PACKAGE_VERSION_EXACT TRUE)
++      endif()
++    endif()
++    EOF
++  '';
++
++  meta = {
++    description = "WebSocket protocol implementation";
++    homepage = "https://github.com/foxglove/ws-protocol";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ phodina ];
++  };
++})

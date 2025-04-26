@@ -1,47 +1,49 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "krovuxdev" <62192487+krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skim: 0.16.1 -> 0.16.2
-Date: Sat, 26 Apr 2025 21:02:26 +0000
-Message-ID: <402133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skim: 0.16.1 -> 0.16.2
+Date: Sat, 26 Apr 2025 21:02:27 +0000
+Message-ID: <402133.patch.8dbd5b8a0bcd@nixpkgs.nixlore.dev>
+In-Reply-To: <402133@nixpkgs.nixlore.dev>
+References: <402133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402133/commits/8dbd5b8a0bcde118073df7fedfb77fd6f09057c2
 X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[here](https://github.com/skim-rs/skim/releases/tag/v0.16.2)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sk/skim/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402133
-base-commit: 76fcbbbfcb5ee4d4470fe9bd4316a53c48c4aa06
+diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
+index 044abb9c98c0..83e0b4bbd76b 100644
+--- a/pkgs/by-name/sk/skim/package.nix
++++ b/pkgs/by-name/sk/skim/package.nix
+@@ -12,7 +12,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "skim";
+-  version = "0.16.1";
++  version = "0.16.2";
+ 
+   outputs = [
+     "out"
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
+     owner = "skim-rs";
+     repo = "skim";
+     tag = "v${version}";
+-    hash = "sha256-lIVOML7UNR778RkmYvMvj4ynoOdMnb5lcsxFiO9BZAI=";
++    hash = "sha256-b0omzuBPBDHCyUqC8xy8IPOqhFfm3ufeutxheZS7U+E=";
+   };
+ 
+   postPatch = ''
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-llvVss7P9Bl9/6A4EtntXtmnFc5XbMvKms1lYNtaZaw=";
++  cargoHash = "sha256-wtZeXaBV9bLj7MiXJnJT7AjH2jq9crifTxeCWEtJY2o=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

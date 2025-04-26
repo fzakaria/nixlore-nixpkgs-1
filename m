@@ -1,15 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neargye-semver: init at 0.3.1
-Date: Sat, 26 Apr 2025 11:37:24 +0000
-Message-ID: <393018.merged.1745667444@nixpkgs.nixlore.dev>
-In-Reply-To: <393018@nixpkgs.nixlore.dev>
-References: <393018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ws-protocol: init at 1.4.0
+Date: Sat, 26 Apr 2025 11:37:58 +0000
+Message-ID: <393027.rc2061266653@nixpkgs.nixlore.dev>
+In-Reply-To: <393027.rc2061091626@nixpkgs.nixlore.dev>
+References: <393027@nixpkgs.nixlore.dev> <393027.rc2061091626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393018
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393027#discussion_r2061266653
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42622906235704ff416f0a5205af08cb046a49e9.
+> diff --git a/pkgs/by-name/ws/ws-protocol/package.nix b/pkgs/by-name/ws/ws-protocol/package.nix
+> @@ -0,0 +1,107 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  pkg-config,
+> +  boost186,
+
+Okay, it's `ws-protocol` itself that needs pinned `boost` otherwise it ends in C++ errors.

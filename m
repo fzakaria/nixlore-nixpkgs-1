@@ -1,17 +1,15 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.8.0 -> 3.8.1
-Date: Sat, 26 Apr 2025 22:27:21 +0000
-Message-ID: <401834.r2796496482@nixpkgs.nixlore.dev>
-In-Reply-To: <401834@nixpkgs.nixlore.dev>
-References: <401834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.9.0 -> 0.10.0
+Date: Sat, 26 Apr 2025 22:34:24 +0000
+Message-ID: <402024.c2832672668@nixpkgs.nixlore.dev>
+In-Reply-To: <402024@nixpkgs.nixlore.dev>
+References: <402024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401834#pullrequestreview-2796496482
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402024#issuecomment-2832672668
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xbe7a <0xbe7a@users.noreply.github.com>
+No, this is different. This is a git dependency trying to download something in the prepack phase.

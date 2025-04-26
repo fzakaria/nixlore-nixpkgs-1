@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.uvloop: patch for broken tests
-Date: Sat, 26 Apr 2025 12:05:54 +0000
-Message-ID: <398352.c2832067310@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 12:16:48 +0000
+Message-ID: <398352.c2832085959@nixpkgs.nixlore.dev>
 In-Reply-To: <398352@nixpkgs.nixlore.dev>
 References: <398352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398352#issuecomment-2832067310
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398352#issuecomment-2832085959
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could possibly go into staging-next.
+It would go in staging-next now, yes. I'll check out the patches you linked.

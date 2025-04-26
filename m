@@ -1,29 +1,27 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
-Date: Sat, 26 Apr 2025 21:45:39 +0000
-Message-ID: <396940.rc2061628699@nixpkgs.nixlore.dev>
-In-Reply-To: <396940.rc2061624575@nixpkgs.nixlore.dev>
-References: <396940@nixpkgs.nixlore.dev> <396940.rc2061624575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-firmware: 1.0.70 -> 1.0.71
+Date: Sat, 26 Apr 2025 22:23:44 +0000
+Message-ID: <396702.c2832663242@nixpkgs.nixlore.dev>
+In-Reply-To: <396702@nixpkgs.nixlore.dev>
+References: <396702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2061628699
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396702#issuecomment-2832663242
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
-> @@ -109,7 +113,12 @@ in
-> [...]
->        systemPackages = [ cfg.package ];
->        etc = {
-> -        "openvpn3/netcfg.json".source = json.generate "netcfg.json" cfg.netcfg.settings;
-> +        "openvpn3/netcfg.json".source = json.generate "netcfg.json" (
-> +          let
-> +            netcfg = cfg.netcfg.settings;
-> +          in
-> +          if netcfg.systemd_resolved then netcfg else builtins.removeAttrs netcfg [ "systemd_resolved" ]
+## `nixpkgs-review` result
 
-Not if you want systemd_resolved defined as an option, and not just freeform value.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Value removal can also be done using `mkOption` `apply` attr
+Command: `nixpkgs-review pr 396702`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gclient2nix
+- system76-firmware

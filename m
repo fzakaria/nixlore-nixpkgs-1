@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.copilot: 0.1.27->0.2.0
-Date: Sat, 26 Apr 2025 08:16:15 +0000
-Message-ID: <401943.c2831954007@nixpkgs.nixlore.dev>
-In-Reply-To: <401943@nixpkgs.nixlore.dev>
-References: <401943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] analyzeMFT: init at 3.0.7.1
+Date: Sat, 26 Apr 2025 08:16:33 +0000
+Message-ID: <401893.c2831954170@nixpkgs.nixlore.dev>
+In-Reply-To: <401893@nixpkgs.nixlore.dev>
+References: <401893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401943#issuecomment-2831954007
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401893#issuecomment-2831954170
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this bump contain breaking changes?  If so, we have to defer the merge.  See https://github.com/NixOS/nixpkgs/issues/390768
+Thanks @ethancedwards8. I apply your suggestions and add the ``rec`` keyword for the ```tag = "v${version}";```

@@ -1,51 +1,48 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tarts: init at 0.1.16-unstable-2025-05-04
-Date: Sat, 26 Apr 2025 18:35:05 +0000
-Message-ID: <402096.patch.e2b9a8d3269a@nixpkgs.nixlore.dev>
-In-Reply-To: <402096@nixpkgs.nixlore.dev>
-References: <402096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gallery-dl: 1.29.4 -> 1.29.5
+Date: Sat, 26 Apr 2025 18:40:29 +0000
+Message-ID: <402097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402096/commits/e2b9a8d3269aa8c80d64079ff8037f8f1b7bc36d
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402097
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tarts/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/ta/tarts/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ta/tarts/package.nix b/pkgs/by-name/ta/tarts/package.nix
-new file mode 100644
-index 000000000000..e6c8cbb5051b
---- /dev/null
-+++ b/pkgs/by-name/ta/tarts/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage {
-+  pname = "tarts";
-+  version = "0.1.16-unstable-2025-05-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "oiwn";
-+    repo = "tarts";
-+    rev = "8560a63dda8e5ffd5fdd96a1f7687f8f12d36022";
-+    hash = "sha256-d06FL0khcI2LUMbrUo3tmQn97pNFIVefPWlxWFSUJ+E=";
-+  };
-+
-+  cargoHash = "sha256-DLIBVl7CzhEYjAnkJmLHSlUoXCNos8YPHfSz9rs99/8=";
-+
-+  meta = {
-+    description = "Screen saves and visual effects for your terminal";
-+    homepage = "https://github.com/oiwn/tarts";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.awwpotato ];
-+    mainProgram = "tarts";
-+  };
-+}
+Changelog: https://github.com/mikf/gallery-dl/releases/tag/v1.29.5
+Diff: https://github.com/mikf/gallery-dl/compare/v1.29.4...v1.29.5
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402097
+base-commit: 44e1cb428936e39591bcd49ff0040b3182200e11

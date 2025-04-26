@@ -1,34 +1,26 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Partially revert: "treewide: support NIX_SSL_CERT_FILE as an impureEnvVar"
-Date: Sat, 26 Apr 2025 13:12:47 +0000
-Message-ID: <401917.c2832151120@nixpkgs.nixlore.dev>
-In-Reply-To: <401917@nixpkgs.nixlore.dev>
-References: <401917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.94.0 -> 0.95.0
+Date: Sat, 26 Apr 2025 13:17:39 +0000
+Message-ID: <402014.c2832154282@nixpkgs.nixlore.dev>
+In-Reply-To: <402014@nixpkgs.nixlore.dev>
+References: <402014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401917#issuecomment-2832151120
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402014#issuecomment-2832154282
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for clarifying.
-I see that it uses `/tmp/netproxrc-cert.pem` as the value for the env vars, e.g. for `NIX_SSL_CERT_FILE`.
-AIUI, this path is readable by all the builder users.
+https://github.com/NixOS/nixpkgs-merge-bot/blob/39c2c0eba1b6c0b0542481664ec1145f14cf127f/nixpkgs_merge_bot/merging_strategies/maintainer_update.py#L36
+https://github.com/NixOS/nixpkgs-merge-bot/blob/39c2c0eba1b6c0b0542481664ec1145f14cf127f/nixpkgs_merge_bot/nix/nix_utils.py#L48
 
-This is all fine and good.
+It looks like, only depends on the package.nix path
 
-However, not all people who set the `NIX_SSL_CERT_FILE` variable of the daemon set it to something readable from the builder.
+pkgs/by-name/dp/dprint/plugins/dprint-plugin-typescript.nix
 
-AFAICT some darwin setups configure the `NIX_SSL_CERT_FILE` env var of the daemon to be something like `/etc/ssl/certs/ca-certificates.crt`, I assume via nix-darwin.
+This is handled as `dprint` :cry: 
 
-I'm not sure why.
-They might just want to override the `ssl-cert-file` option of `nix.conf`.
+I'll send the command this time.
 
-I'm still in the process of figuring out the internals of `ssl-cert-file` and `NIX_SSL_CERT_FILE` in the nix codebase.
-
----
-
-Note: the default value of `ssl-cert-file` is `/etc/ssl/certs/ca-certificates.crt`, which is not readable from the builder...., but there's some relevant linux-only logic that might make it actually readable: https://github.com/NixOS/nix/blob/3f811c237312a91cfe9314a215ebb4b159bccb23/src/libstore/unix/build/derivation-builder.cc#L1947-L1950
-
-Not sure. As I said, still investigating
+@NixOS/nixpkgs-merge-bot merge

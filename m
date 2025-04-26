@@ -1,47 +1,43 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mkspiffs: add Darwin support, modernize derivation
-Date: Sat, 26 Apr 2025 01:14:11 +0000
-Message-ID: <401924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mkspiffs: fix Darwin build
+Date: Sat, 26 Apr 2025 01:14:12 +0000
+Message-ID: <401924.patch.1baac6e836f6@nixpkgs.nixlore.dev>
+In-Reply-To: <401924@nixpkgs.nixlore.dev>
+References: <401924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401924/commits/1baac6e836f637515e0c85bab5e128b0c7a0cf01
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a Darwin machine myself, but it works on a GitHub runner...
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/mkspiffs/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401924
-base-commit: 572f3865251ee0f44db163d7e3b5d72f24cef30d
+diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
+index 808b27dd687d..2a40ee19de95 100644
+--- a/pkgs/tools/filesystems/mkspiffs/default.nix
++++ b/pkgs/tools/filesystems/mkspiffs/default.nix
+@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
+     hash = "sha256-oa6Lmo2yb66IjtEKkZyJBgM/p7rdvmrKfgNd2rAM/Lk=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "-arch i386 -arch x86_64" ""
++  '';
++
+   buildFlags = [ "dist" ];
+ 
+   makeFlags = [
+@@ -36,7 +41,7 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     homepage = "https://github.com/igrr/mkspiffs";
+     maintainers = with maintainers; [ haslersn ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.all;
+     mainProgram = "mkspiffs";
+   };
+ }

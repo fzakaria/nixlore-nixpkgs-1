@@ -1,36 +1,15 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.hypeR: fix build
-Date: Sat, 26 Apr 2025 20:19:59 +0000
-Message-ID: <402119.patch.e7919a445f02@nixpkgs.nixlore.dev>
-In-Reply-To: <402119@nixpkgs.nixlore.dev>
-References: <402119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parca-agent: 0.38.0 -> 0.38.1
+Date: Sat, 26 Apr 2025 20:20:01 +0000
+Message-ID: <402076.merged.1745698801@nixpkgs.nixlore.dev>
+In-Reply-To: <402076@nixpkgs.nixlore.dev>
+References: <402076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402119/commits/e7919a445f022e37f65df273b34ff2a063cb5847
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402076
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 57f222fa658d..aea01f26cfad 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1753,6 +1753,13 @@ let
-       postPatch = "patchShebangs configure";
-     });
- 
-+    hypeR = old.hypeR.overrideAttrs (attrs: {
-+      postPatch = ''
-+        substituteInPlace NAMESPACE R/db_msig.R --replace-fail \
-+        "msigdbr_show_species" "msigdbr_species"
-+      '';
-+    });
-+
-     alcyon = old.alcyon.overrideAttrs (attrs: {
-       configureFlags = [
-         "--enable-force-openmp"
+Merged into master as efe9fdcfb19ba83e5038c8c9d215fa4346f95542.

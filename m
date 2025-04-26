@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: heavily refactor
-Date: Fri, 25 Apr 2025 22:34:37 +0000
-Message-ID: <379380.merged.1745620477@nixpkgs.nixlore.dev>
-In-Reply-To: <379380@nixpkgs.nixlore.dev>
-References: <379380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ctestCheckHook: init, {pdal,gifticlib,zynaddsubfx}: migrate to ctestCheckHook
+Date: Sat, 26 Apr 2025 13:21:04 +0000
+Message-ID: <379426.c2832169456@nixpkgs.nixlore.dev>
+In-Reply-To: <379426@nixpkgs.nixlore.dev>
+References: <379426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379380
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426#issuecomment-2832169456
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4daee6bac36bf778a7824448586eeb0e562b1f5.
+Rebased and added `--output-on-failure` to default flags. This is somewhat redundant  (see the comment) but I think it's less confusing to specify it explicitly, instead of relying only on `CTEST_OUTPUT_ON_FAILURE` env variable set by the CMake hook.

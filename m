@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
-Date: Sat, 26 Apr 2025 20:45:37 +0000
-Message-ID: <401856.merged.1745700337@nixpkgs.nixlore.dev>
-In-Reply-To: <401856@nixpkgs.nixlore.dev>
-References: <401856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord-vencord: bump electron version
+Date: Sat, 26 Apr 2025 20:50:20 +0000
+Message-ID: <402054.r2796429406@nixpkgs.nixlore.dev>
+In-Reply-To: <402054@nixpkgs.nixlore.dev>
+References: <402054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402054#pullrequestreview-2796429406
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25a49b82c54ae455180df0e3a0007b59cf035ed8.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402054`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- webcord-vencord
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

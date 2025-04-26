@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 138.0b8 -> 138.0b9
-Date: Sat, 26 Apr 2025 07:57:01 +0000
-Message-ID: <401966.r2795819228@nixpkgs.nixlore.dev>
-In-Reply-To: <401966@nixpkgs.nixlore.dev>
-References: <401966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.copilot: 0.1.27->0.2.0
+Date: Sat, 26 Apr 2025 08:05:39 +0000
+Message-ID: <401943.rc2061219573@nixpkgs.nixlore.dev>
+In-Reply-To: <401943.r2795820921@nixpkgs.nixlore.dev>
+References: <401943@nixpkgs.nixlore.dev> <401943.r2795820921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401966#pullrequestreview-2795819228
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401943#discussion_r2061219573
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/hardcode-dependencies.patch b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/hardcode-dependencies.patch
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+This patch can be replaced (simplified?) by [`substituteInPlace`](https://github.com/NixOS/nixpkgs/blob/6bbad3c5f78cac9bd718cdbf2b1065a17a9a2871/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix#L32-L36).

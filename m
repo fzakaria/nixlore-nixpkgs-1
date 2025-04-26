@@ -1,15 +1,15 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 19.1.4 -> 20 Beta 1
-Date: Fri, 25 Apr 2025 22:44:57 +0000
-Message-ID: <399570.closed.1745621097@nixpkgs.nixlore.dev>
-In-Reply-To: <399570@nixpkgs.nixlore.dev>
-References: <399570@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Pencil2D Animation
+Date: Sat, 26 Apr 2025 01:09:41 +0000
+Message-ID: <399803.c2831703543@nixpkgs.nixlore.dev>
+In-Reply-To: <399803@nixpkgs.nixlore.dev>
+References: <399803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399570
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399803#issuecomment-2831703543
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Check the [Quick Start to Adding a Package](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package).

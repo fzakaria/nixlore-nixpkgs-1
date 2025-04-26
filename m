@@ -1,12 +1,12 @@
 From: "three" <three@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.11.0 -> 0.11.1
-Date: Sat, 26 Apr 2025 19:07:37 +0000
-Message-ID: <402095.r2796359772@nixpkgs.nixlore.dev>
-In-Reply-To: <402095@nixpkgs.nixlore.dev>
-References: <402095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.41.0 -> 3.43.2
+Date: Sat, 26 Apr 2025 19:11:19 +0000
+Message-ID: <402091.r2796361335@nixpkgs.nixlore.dev>
+In-Reply-To: <402091@nixpkgs.nixlore.dev>
+References: <402091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402095#pullrequestreview-2796359772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402091#pullrequestreview-2796361335
 X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This works on my setup
+Basic functionality works for me
 
 Reviewed-by: three <three@users.noreply.github.com>

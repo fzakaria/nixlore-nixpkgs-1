@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texmacs: Apply patch to fix compile error with clang 19.5
-Date: Wed, 23 Apr 2025 06:07:51 +0000
-Message-ID: <373205.merged.1745388471@nixpkgs.nixlore.dev>
-In-Reply-To: <373205@nixpkgs.nixlore.dev>
-References: <373205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.29.1 -> 0.31.0
+Date: Sat, 26 Apr 2025 13:10:40 +0000
+Message-ID: <373410.c2832149373@nixpkgs.nixlore.dev>
+In-Reply-To: <373410@nixpkgs.nixlore.dev>
+References: <373410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373205
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373410#issuecomment-2832149373
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3890e8902afa5c7dacaa568e783d53d031b5ebc1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5417

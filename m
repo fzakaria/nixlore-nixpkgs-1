@@ -1,27 +1,15 @@
 From: "asauzeau" <asauzeau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fleet: init at 4.67.1
-Date: Sat, 26 Apr 2025 19:17:36 +0000
-Message-ID: <402092.rc2061552639@nixpkgs.nixlore.dev>
-In-Reply-To: <402092.rc2061541884@nixpkgs.nixlore.dev>
-References: <402092@nixpkgs.nixlore.dev> <402092.rc2061541884@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 19:21:18 +0000
+Message-ID: <402092.c2832544923@nixpkgs.nixlore.dev>
+In-Reply-To: <402092@nixpkgs.nixlore.dev>
+References: <402092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402092#discussion_r2061552639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402092#issuecomment-2832544923
 X-GitHub-Login: asauzeau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "fleet";
-> +  version = "4.67.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fleetdm";
-> +    repo = "fleet";
-> +    tag = "fleet-v${version}";
-
-Cleaner indeed
+Thanks for the review !

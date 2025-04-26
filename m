@@ -1,19 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: 4.3.2 -> 4.3.5
-Date: Sat, 26 Apr 2025 11:59:53 +0000
-Message-ID: <401904.r2795943335@nixpkgs.nixlore.dev>
-In-Reply-To: <401904@nixpkgs.nixlore.dev>
-References: <401904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.discourse: fix eval
+Date: Sat, 26 Apr 2025 12:00:07 +0000
+Message-ID: <401991.c2832062678@nixpkgs.nixlore.dev>
+In-Reply-To: <401991@nixpkgs.nixlore.dev>
+References: <401991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401904#pullrequestreview-2795943335
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401991#issuecomment-2832062678
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Marking as draft as it breaks discourse.passthru.tests:
+> 
+> https://github.com/NixOS/nixpkgs/blob/9d47e86d189f6f431560a4e6821b608ffea3120d/pkgs/servers/web-apps/discourse/default.nix#L436-L440
 
-Thanks a lot for figure it out!
-
-The app works well for me, besides that changes look good
+Yeah, this is why the `inherit package;` is needed back.

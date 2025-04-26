@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] qt6.qtdeclarative: fix code-signing on Darwin
-Date: Sat, 26 Apr 2025 10:16:38 +0000
-Message-ID: <401989.c2832014208@nixpkgs.nixlore.dev>
-In-Reply-To: <401989@nixpkgs.nixlore.dev>
-References: <401989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: fix `--version` showing date in the 80s
+Date: Sat, 26 Apr 2025 10:19:32 +0000
+Message-ID: <401974.merged.1745662772@nixpkgs.nixlore.dev>
+In-Reply-To: <401974@nixpkgs.nixlore.dev>
+References: <401974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401989#issuecomment-2832014208
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401974
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I built it locally and I still got the code-signing error 😢
+Merged into master as 5ca2c4b225e1074665b9098b005f737b13753e39.

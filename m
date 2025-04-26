@@ -1,116 +1,120 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] django-filingcabinet: 0.17-unstable-2024-11-15 -> 0.17-unstable-2025-04-10
-Date: Sat, 26 Apr 2025 15:16:19 +0000
-Message-ID: <402061.patch.3e428b78d5e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] froide: 0-unstabke-2024-11-12 -> 0-unstable-2025-04-25
+Date: Sat, 26 Apr 2025 15:16:20 +0000
+Message-ID: <402061.patch.793cc08c1ed2@nixpkgs.nixlore.dev>
 In-Reply-To: <402061@nixpkgs.nixlore.dev>
 References: <402061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402061/commits/3e428b78d5e30abb97f927f371bb212c25ba0e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402061/commits/793cc08c1ed2b7d1a367d8f568a89229eedfe71e
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-filingcabinet/default.nix          | 35 +++++++++++++------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ pkgs/by-name/fr/froide/package.nix | 41 ++++++++++++++++++------------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-filingcabinet/default.nix b/pkgs/development/python-modules/django-filingcabinet/default.nix
-index f2bb49b0d4e8..24289add7fce 100644
---- a/pkgs/development/python-modules/django-filingcabinet/default.nix
-+++ b/pkgs/development/python-modules/django-filingcabinet/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
+index 2c0927aca9b5..c6e120dafb69 100644
+--- a/pkgs/by-name/fr/froide/package.nix
++++ b/pkgs/by-name/fr/froide/package.nix
+@@ -1,11 +1,12 @@
  {
 +  stdenv,
    lib,
-   buildPythonPackage,
+   python3Packages,
    fetchFromGitHub,
-@@ -28,13 +29,15 @@
-   poppler-utils,
-   pytest-playwright,
-   playwright-driver,
+   makeWrapper,
+   gdal,
+   geos,
 -  pnpm_9,
 +  pnpm,
    nodejs,
-+  markdown,
-+  nh3,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-filingcabinet";
--  version = "0.17-unstable-2024-11-15";
-+  version = "0.17-unstable-2025-04-10";
+   postgresql,
+   postgresqlTestHook,
+@@ -20,20 +21,21 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "froide";
+-  version = "0-unstable-2024-11-22";
++  version = "0-unstable-2025-04-25";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -42,11 +45,13 @@ buildPythonPackage rec {
-     repo = "django-filingcabinet";
-     # No release tagged yet on GitHub
-     # https://github.com/okfde/django-filingcabinet/issues/69
--    rev = "33c88e1ca9fccd0ea70f8b609580eeec486bda5c";
--    hash = "sha256-p7VJUiO7dhTR+S3/4QrmrQeJO6xGj7D7I8W3CBF+jo8=";
-+    rev = "64b7b4ad804067e2f16e8a0f165c139e3ffe5fb5";
-+    hash = "sha256-48Peui/5N/GfzWS1EJ5uKeKEoPjX+fPEXzG2owxsDaE=";
+     owner = "okfde";
+     repo = "froide";
+-    rev = "a90f5c4d40b46a161111eefdc84e5214e85715b0";
+-    hash = "sha256-Q+iNI3yqxqAtDONHY+SaZeMyjY6hqTxwy7YmiiY94+0=";
++    rev = "9e4838fc5f17a0506af42ad5fd1ebc66cff4b92a";
++    hash = "sha256-0EC6oCaiK7gw5ikemskiK3qOlflGHzlG4giDQNj9tBQ=";
    };
  
-   postPatch = ''
-+    # zipstream is discontinued and outdated
-+    # https://github.com/okfde/django-filingcabinet/issues/90
-     substituteInPlace pyproject.toml \
-       --replace-fail "zipstream" "zipstream-ng"
-   '';
-@@ -55,7 +60,7 @@ buildPythonPackage rec {
+   patches = [ ./django_42_storages.patch ];
  
++  # Relax dependency pinning
++  # Channels: https://github.com/okfde/froide/issues/995
+   pythonRelaxDeps = [
+-    "pikepdf"
+     "channels"
+   ];
+ 
+@@ -42,7 +44,7 @@ python.pkgs.buildPythonApplication rec {
    nativeBuildInputs = [
+     makeWrapper
      nodejs
 -    pnpm_9.configHook
 +    pnpm.configHook
    ];
  
-   dependencies = [
-@@ -68,6 +73,8 @@ buildPythonPackage rec {
+   dependencies = with python.pkgs; [
+@@ -75,6 +77,7 @@ python.pkgs.buildPythonApplication rec {
      djangorestframework
-     feedgen
-     jsonschema
-+    markdown
-+    nh3
-     pikepdf
-     pycryptodome
-     pypdf
-@@ -85,9 +92,9 @@ buildPythonPackage rec {
-     #annotate = [ fcdocs-annotate ];
-   };
+     djangorestframework-csv
+     djangorestframework-jsonp
++    dogtail
+     drf-spectacular
+     drf-spectacular-sidecar
+     easy-thumbnails
+@@ -99,9 +102,9 @@ python.pkgs.buildPythonApplication rec {
+     websockets
+   ];
  
 -  pnpmDeps = pnpm_9.fetchDeps {
 +  pnpmDeps = pnpm.fetchDeps {
      inherit pname version src;
--    hash = "sha256-32kOhB2+37DD4hKXKep08iDxhXpasKPfcv9fkwISxeU=";
-+    hash = "sha256-uMO2iEOi9ACYdIM8Thf7+y1KpHQEqVxO3yxZ8RaGFXA=";
+-    hash = "sha256-DMoaXNm5S64XBERHFnFM6IKBkzXRGDEYWSTruccK9Hc=";
++    hash = "sha256-IeuQoiI/r9AKLZgKkZx0C+qE9ueWuC39Y77MB08zSAc=";
    };
  
    postBuild = ''
-@@ -117,13 +124,19 @@ buildPythonPackage rec {
-     "test_document_viewer"
+@@ -155,14 +158,20 @@ python.pkgs.buildPythonApplication rec {
+     "test_logfile_rotation"
    ];
  
 -  preCheck = ''
--    export DJANGO_SETTINGS_MODULE="test_project.settings"
+-    export PGUSER="froide"
+-    export postgresqlEnableTCP=1
+-    export postgresqlTestUserOptions="LOGIN SUPERUSER"
+-    export GDAL_LIBRARY_PATH="${gdal}/lib/libgdal.so"
+-    export GEOS_LIBRARY_PATH="${geos}/lib/libgeos_c.so"
 -    export PLAYWRIGHT_BROWSERS_PATH="${playwright-driver.browsers}"
 -  '';
 +  preCheck =
 +    ''
-+      export DJANGO_SETTINGS_MODULE="test_project.settings"
++      export PGUSER="froide"
++      export postgresqlEnableTCP=1
++      export postgresqlTestUserOptions="LOGIN SUPERUSER"
++      export GDAL_LIBRARY_PATH="${gdal}/lib/libgdal.so"
++      export GEOS_LIBRARY_PATH="${geos}/lib/libgeos_c.so"
 +    ''
 +    + lib.optionalString (!stdenv.hostPlatform.isRiscV) ''
 +      export PLAYWRIGHT_BROWSERS_PATH="${playwright-driver.browsers}"
 +    '';
- 
-   pythonImportsCheck = [ "filingcabinet" ];
- 
++
 +  # Playwright tests not supported on RiscV yet
 +  doCheck = lib.meta.availableOn stdenv.hostPlatform playwright-driver.browsers;
-+
+ 
    meta = {
-     description = "Django app that manages documents with pages, annotations and collections";
-     homepage = "https://github.com/okfde/django-filingcabinet";
+     description = "Freedom of Information Portal";

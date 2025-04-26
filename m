@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpeas2: 2.0.5 -> 2.0.7
-Date: Sat, 26 Apr 2025 18:49:11 +0000
-Message-ID: <402100.patch.5d1bb29fd54b@nixpkgs.nixlore.dev>
-In-Reply-To: <402100@nixpkgs.nixlore.dev>
-References: <402100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefly-iota-desktop: init at 2.0.12
+Date: Sat, 26 Apr 2025 18:49:21 +0000
+Message-ID: <402073.rc2061542193@nixpkgs.nixlore.dev>
+In-Reply-To: <402073.patch.7f09234dba82@nixpkgs.nixlore.dev>
+References: <402073@nixpkgs.nixlore.dev> <402073.patch.7f09234dba82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402100/commits/5d1bb29fd54b4602f9af4a147cef402bf6d04586
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402073#discussion_r2061542193
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpeas/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fi/firefly-iota-desktop/package.nix b/pkgs/by-name/fi/firefly-iota-desktop/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Firefly IOTA Wallet";
+> +    homepage = "https://firefly.iota.org";
+> +    changelog = "https://github.com/iotaledger/firefly/releases/tag/desktop-iota-${version}";
+> +    license = licenses.asl20;
+> +    maintainers = with lib.maintainers; [ mfcrizz ];
 
-diff --git a/pkgs/development/libraries/libpeas/2.x.nix b/pkgs/development/libraries/libpeas/2.x.nix
-index 6d892a148734..5ea842c86ce1 100644
---- a/pkgs/development/libraries/libpeas/2.x.nix
-+++ b/pkgs/development/libraries/libpeas/2.x.nix
-@@ -24,7 +24,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libpeas";
--  version = "2.0.5";
-+  version = "2.0.7";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-N28vc9cxtU4T3bqx2Rtjgs9qmAUk3vRN9irdFUid5t0=";
-+    hash = "sha256-HpqdaXYdIQnv9bfBHYyWtIZ8z6yiuSHt7UlAEZJ2nsk=";
-   };
- 
-   patches = [
+using with lib is discouraged 
+```suggestion
+  meta = {
+    description = "Firefly IOTA Wallet";
+    homepage = "https://firefly.iota.org";
+    changelog = "https://github.com/iotaledger/firefly/releases/tag/desktop-iota-${version}";
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ mfcrizz ];
+```

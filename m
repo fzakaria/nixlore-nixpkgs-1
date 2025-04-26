@@ -1,39 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyngrok: 7.2.4 -> 7.2.5
-Date: Sat, 26 Apr 2025 09:54:31 +0000
-Message-ID: <401987.patch.ec3be7a46d88@nixpkgs.nixlore.dev>
-In-Reply-To: <401987@nixpkgs.nixlore.dev>
-References: <401987@nixpkgs.nixlore.dev>
+Subject: nixos/clash-verge: security warning
+Date: Sat, 26 Apr 2025 09:55:18 +0000
+Message-ID: <401988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401987/commits/ec3be7a46d88073d16be222a253aaf4018cdc9db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401988
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyngrok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pyngrok/default.nix b/pkgs/development/python-modules/pyngrok/default.nix
-index 5cd5aec33986..3865eeb0ed59 100644
---- a/pkgs/development/python-modules/pyngrok/default.nix
-+++ b/pkgs/development/python-modules/pyngrok/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyngrok";
--  version = "7.2.4";
-+  version = "7.2.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-67LsgBVc5+AOv5JHv9mjZ75xSFezUO180iZ7NADuXS0=";
-+    hash = "sha256-mhKFLWP76iUaRj2FXVEO1QQBoC5ptKeinIbRtQxeOHU=";
-   };
- 
-   build-system = [
+- Unstable (25.05)
+
+### Describe the bug
+
+https://github.com/clash-verge-rev/clash-verge-rev/issues/3428
+
+I've seen that it was reported. So I'm here to warn that users should do something to prevent it because no patches are provided.
+
+By the way, I didn't reduce it at now.
+
+https://mxme.link/s/FXerr
+
+### Steps to reproduce
+
+No
+
+### Expected behaviour
+
+no
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+No
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/401988

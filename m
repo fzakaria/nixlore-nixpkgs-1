@@ -1,31 +1,31 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] ico: refactor and move to pkgs/by-name from xorg namespace
-Date: Sat, 26 Apr 2025 22:50:54 +0000
-Message-ID: <402162.patch.fac7a3109abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] transset: refactor and move to pkgs/by-name from xorg namespace
+Date: Sat, 26 Apr 2025 22:50:55 +0000
+Message-ID: <402162.patch.9187150d2726@nixpkgs.nixlore.dev>
 In-Reply-To: <402162@nixpkgs.nixlore.dev>
 References: <402162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/fac7a3109abe22701d463fddcdd68251dc3c3c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402162/commits/9187150d27261a980f0e0a0ecbd04c72f390128b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ic/ico/package.nix               | 49 +++++++++++++++++++
+ pkgs/by-name/tr/transset/package.nix          | 49 +++++++++++++++++++
  pkgs/servers/x11/xorg/default.nix             | 38 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
  5 files changed, 53 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/ic/ico/package.nix
+ create mode 100644 pkgs/by-name/tr/transset/package.nix
 
-diff --git a/pkgs/by-name/ic/ico/package.nix b/pkgs/by-name/ic/ico/package.nix
+diff --git a/pkgs/by-name/tr/transset/package.nix b/pkgs/by-name/tr/transset/package.nix
 new file mode 100644
-index 000000000000..85ac47e758b4
+index 000000000000..d85516c3c3da
 --- /dev/null
-+++ b/pkgs/by-name/ic/ico/package.nix
++++ b/pkgs/by-name/tr/transset/package.nix
 @@ -0,0 +1,49 @@
 +{
 +  lib,
@@ -37,12 +37,12 @@ index 000000000000..85ac47e758b4
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ico";
-+  version = "1.0.6";
++  pname = "transset";
++  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/ico-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-OPNp1DHnUygP3nD6SJzJTOIE+fjqvS9J/H0yr6afRAU=";
++    url = "mirror://xorg/individual/app/transset-${finalAttrs.version}.tar.xz";
++    hash = "sha256-gamrdK8TdzOqjLajf4KSlIUm/n7wa4WfwP8nLEN8Czg=";
 +  };
 +
 +  strictDeps = true;
@@ -64,44 +64,44 @@ index 000000000000..85ac47e758b4
 +  };
 +
 +  meta = {
-+    description = "Simple animation program that may be used for testing various X11 operations and extensions";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/ico";
++    description = "Utility for setting opacity/transparency property on a window";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/transset";
 +    license = with lib.licenses; [
-+      x11
-+      hpnd
++      mit
++      mitOpenGroup
 +      hpndSellVariant
 +    ];
-+    mainProgram = "ico";
++    mainProgram = "transset";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 97309505316c..8417d0062b68 100644
+index 8417d0062b68..d3cfd86b61fa 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -6,6 +6,7 @@
-   font-encodings,
-   font-util,
-   gccmakedep,
-+  ico,
-   imake,
-   libfontenc,
-   libpciaccess,
-@@ -38,6 +39,7 @@ self: with self; {
-   inherit
-     bdftopcf
-     gccmakedep
-+    ico
-     imake
-     libfontenc
-     libpciaccess
-@@ -1668,42 +1670,6 @@ self: with self; {
+@@ -23,6 +23,7 @@
+   mkfontscale,
+   pixman,
+   sessreg,
++  transset,
+   util-macros,
+   xbitmaps,
+   xcb-proto,
+@@ -51,6 +52,7 @@ self: with self; {
+     mkfontscale
+     pixman
+     sessreg
++    transset
+     xbitmaps
+     xorgproto
+     xtrans
+@@ -3167,42 +3169,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  ico = callPackage (
+-  transset = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -111,12 +111,12 @@ index 97309505316c..8417d0062b68 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "ico";
--      version = "1.0.6";
+-      pname = "transset";
+-      version = "1.0.3";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/ico-1.0.6.tar.xz";
--        sha256 = "01a4kykayckxzi4jzggaz3wh9qjcr6f4iykhvq7jhlz767a6kwrq";
+-        url = "mirror://xorg/individual/app/transset-1.0.3.tar.xz";
+-        sha256 = "1zp6ldxb3h2zsr4nmkb8aj8ia8v3qvjj3w85by5xh3fxvlq8zqqz";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -137,49 +137,49 @@ index 97309505316c..8417d0062b68 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libAppleWM = callPackage (
+   twm = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 6e986077c217..2b90eedebc1b 100755
+index 2b90eedebc1b..1bed77062d7a 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -292,6 +292,7 @@ print OUT <<EOF;
-   font-encodings,
-   font-util,
-   gccmakedep,
-+  ico,
-   imake,
-   libfontenc,
-   libpciaccess,
-@@ -324,6 +325,7 @@ self: with self; {
-   inherit
-     bdftopcf
-     gccmakedep
-+    ico
-     imake
-     libfontenc
-     libpciaccess
+@@ -309,6 +309,7 @@ print OUT <<EOF;
+   mkfontscale,
+   pixman,
+   sessreg,
++  transset,
+   util-macros,
+   xbitmaps,
+   xcb-proto,
+@@ -337,6 +338,7 @@ self: with self; {
+     mkfontscale
+     pixman
+     sessreg
++    transset
+     xbitmaps
+     xorgproto
+     xtrans
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 735ce36f0f70..0fb2d68b2d28 100644
+index 0fb2d68b2d28..22753e9cdefa 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -147,7 +147,6 @@ self: super:
-   });
+@@ -477,7 +477,6 @@ self: super:
  
-   iceauth = addMainProgram super.iceauth { };
--  ico = addMainProgram super.ico { };
+   oclock = addMainProgram super.oclock { };
+   smproxy = addMainProgram super.smproxy { };
+-  transset = addMainProgram super.transset { };
  
-   mkfontdir = xorg.mkfontscale;
+   viewres = addMainProgram super.viewres { };
  
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 4184da9f422b..86d80e269ebb 100644
+index 86d80e269ebb..fe3a525a8d40 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -9,7 +9,6 @@ mirror://xorg/individual/app/bitmap-1.1.1.tar.xz
- mirror://xorg/individual/app/editres-1.0.9.tar.xz
- mirror://xorg/individual/app/fonttosfnt-1.2.4.tar.xz
- mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
--mirror://xorg/individual/app/ico-1.0.6.tar.xz
- mirror://xorg/individual/app/listres-1.0.6.tar.xz
+@@ -13,7 +13,6 @@ mirror://xorg/individual/app/listres-1.0.6.tar.xz
  mirror://xorg/individual/app/oclock-1.0.5.tar.xz
  mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
+ mirror://xorg/individual/app/smproxy-1.0.7.tar.xz
+-mirror://xorg/individual/app/transset-1.0.3.tar.xz
+ mirror://xorg/individual/app/twm-1.0.12.tar.xz
+ mirror://xorg/individual/app/viewres-1.0.7.tar.xz
+ mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2

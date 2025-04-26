@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2025.02.10.00 -> 2025.04.21.00
-Date: Sat, 26 Apr 2025 09:33:22 +0000
-Message-ID: <395619.merged.1745660002@nixpkgs.nixlore.dev>
-In-Reply-To: <395619@nixpkgs.nixlore.dev>
-References: <395619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/evcc: allow avahi discovery of eebus devices
+Date: Sat, 26 Apr 2025 13:27:39 +0000
+Message-ID: <395686.merged.1745674059@nixpkgs.nixlore.dev>
+In-Reply-To: <395686@nixpkgs.nixlore.dev>
+References: <395686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395619
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395686
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 28bf55ebd0c35e8ec414c65865126b05cafd311c.
+Merged into master as b80382cf91eb874c33358b59e92afd62997e4934.

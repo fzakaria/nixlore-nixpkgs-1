@@ -1,27 +1,15 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ws-protocol: init at 1.4.0
-Date: Sat, 26 Apr 2025 11:37:06 +0000
-Message-ID: <393027.rc2061266535@nixpkgs.nixlore.dev>
-In-Reply-To: <393027.rc2020361109@nixpkgs.nixlore.dev>
-References: <393027@nixpkgs.nixlore.dev> <393027.rc2020361109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neargye-semver: init at 0.3.1
+Date: Sat, 26 Apr 2025 11:37:24 +0000
+Message-ID: <393018.merged.1745667444@nixpkgs.nixlore.dev>
+In-Reply-To: <393018@nixpkgs.nixlore.dev>
+References: <393018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393027#discussion_r2061266535
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393018
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ws/ws-protocol/package.nix b/pkgs/by-name/ws/ws-protocol/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "ws-protocol";
-> +  version = "1.4.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "foxglove";
-> +    repo = "ws-protocol";
-> +    tag = "releases/cpp/v${finalAttrs.version}";
-
-Unfortunately still needed. Otherwise the download link does not exist.
+Merged into master as 42622906235704ff416f0a5205af08cb046a49e9.

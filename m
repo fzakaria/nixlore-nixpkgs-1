@@ -1,57 +1,28 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postsrsd: 1.12 -> 2.0.10 + corresponding service changes
-Date: Sat, 26 Apr 2025 11:57:27 +0000
-Message-ID: <397316.rc2061269753@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 12:15:35 +0000
+Message-ID: <397316.rc2061273493@nixpkgs.nixlore.dev>
 In-Reply-To: <397316.patch.d1e920fc3778@nixpkgs.nixlore.dev>
 References: <397316@nixpkgs.nixlore.dev> <397316.patch.d1e920fc3778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397316#discussion_r2061269753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397316#discussion_r2061273493
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
-> @@ -7,6 +7,27 @@
-> [...]
-> +  # TODO: follow RFC 42, but we need a libconfuse format first:
-> +  #       https://github.com/NixOS/nixpkgs/issues/401565
-> +  # Arrays in `libconfuse` look like this: {"Life", "Universe", "Everything"}
-> +  # See https://www.nongnu.org/confuse/tutorial-html/ar01s03.html.
-> +  #
-> +  # Note: We're using `builtins.toJSON` to escape strings, but JSON strings
-> +  # don't have exactly the same semantics as libconfuse strings. For example,
-> +  # "${F}" gets treated as an env var reference, see above issue for details.
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -54,6 +54,10 @@
+>    The hook can be disabled by providing `dontCheckForBrokenSymlinks = true;` as an argument to `mkDerivation`.
+>    For more information, [check the docs](https://nixos.org/manual/nixpkgs/unstable/#no-broken-symlinks.sh) or [see this PR](https://github.com/NixOS/nixpkgs/pull/370750).
+>  
+> +- `postsrsd` upgraded to `>= 2.0.0`, with some different behaviors and
+> +  configuration settings. Notably, it now defaults to listening on a socket
+> +  rather than a port. See [Migrating from version 1.x](https://github.com/roehling/postsrsd?tab=readme-ov-file#migrating-from-version-1x) and [Postfix Setup](https://github.com/roehling/postsrsd?tab=readme-ov-file#postfix-setup) for details.
 
-Good to note whether `toJSON` is an imperfect solution :+1:
-
----
-
-That said; I'm not sure I follow why `"${F}"` is incorrect. My understanding is a) `toJSON` shouldn't have any effect on that and b) env vars would be resolved at runtime (i.e., by libconfuse, not by nix).
-
-Or are you saying that env-var references should be _un_quoted? If so, I wonder if the best way to do this is to a) serialise nix strings as quoted libconfuse strings (current behaviour) but also b) offer ways to "break out" of that behaviour; e.g., something similar to the `mkRaw` used in other `pkgs.formats` and/or something similar to `placeholder` that allows embedding env-var references within strings.
-
-Maybe we should treat this as a form of concatenation (`[ substr env-var substr ]`) and provide a combo of `mkStrConcat`, `mkEnv`, and/or `mkRaw`: `mkStrConcat [ "foo" (mkEnv "F") "bar" ]` => `"foo"${F}"bar"`?
-
-Although based on [this quote](https://github.com/NixOS/nixpkgs/pull/397316#discussion_r2061066206), I may be misinterpreting:
-
-> The way to represent this in libconfuse is either `'${F}'` or `"\${F}"`.
-
-If we need additional escaping, that may be possible with [`lib.strings.escape`](https://noogle.dev/f/lib/strings/escape).
-
----
-
-Above ideas aren't in scope here, of course. Just trying to understand the domain and how we might approach #401565.
-
----
-
-If I've understood correctly, maybe the wording of the comment could be clarified as:
+Nit: should this use a pinned version to prevent the links potentially breaking in future?
 
 ```suggestion
-  # Note: We're using `builtins.toJSON` to escape strings, but JSON strings
-  # don't have exactly the same semantics as libconfuse strings. For example,
-  # it is not possible to reference env vars within a quoted string,
-  # so libconfuse allows concatenating strings like `"foo"${F}"bar"`.
+  rather than a port. See [Migrating from version 1.x](https://github.com/roehling/postsrsd/blob/2.0.10/README.rst#migrating-from-version-1x) and [Postfix Setup](https://github.com/roehling/postsrsd/blob/2.0.10/README.rst#postfix-setup) for details.
 ```
-?

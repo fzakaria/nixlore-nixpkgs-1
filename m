@@ -1,15 +1,30 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] rPackages.rhdf5filters: updated patch (#399400)
-Date: Sat, 26 Apr 2025 20:18:11 +0000
-Message-ID: <402118.patch.8b1ad4979473@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] rPackages.rJava: make build deterministic
+Date: Sat, 26 Apr 2025 20:18:12 +0000
+Message-ID: <402118.patch.e3a839a6787d@nixpkgs.nixlore.dev>
 In-Reply-To: <402118@nixpkgs.nixlore.dev>
 References: <402118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402118/commits/8b1ad49794730b4ee876eeeabe3536cee6e35564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402118/commits/e3a839a6787d9084b4086eb781ba1dffa005bc74
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8b1ad49794730b4ee876eeeabe3536cee6e35564 is a merge and has no patch of its own.]
+---
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index ec73ca5602a5..b0cf3baf1350 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -693,6 +693,7 @@ let
+     ];
+     rjags = [ pkgs.jags ];
+     rJava = with pkgs; [
++      stripJavaArchivesHook
+       zlib
+       bzip2.dev
+       icu

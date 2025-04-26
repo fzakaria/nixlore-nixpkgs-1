@@ -1,15 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gradle: Improve toolchains test
-Date: Sat, 26 Apr 2025 11:42:52 +0000
-Message-ID: <395965.merged.1745667772@nixpkgs.nixlore.dev>
-In-Reply-To: <395965@nixpkgs.nixlore.dev>
-References: <395965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octodns-providers.transip: init at 0.0.4
+Date: Sat, 26 Apr 2025 16:10:51 +0000
+Message-ID: <396048.c2832382893@nixpkgs.nixlore.dev>
+In-Reply-To: <396048@nixpkgs.nixlore.dev>
+References: <396048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395965
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396048#issuecomment-2832382893
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5eb632fc603a3cc2b45d1b443a2cfac89064c31.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396048`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- octodns-providers.transip
+- octodns-providers.transip.dist
+- python312Packages.python-transip
+- python312Packages.python-transip.dist
+- python313Packages.python-transip
+- python313Packages.python-transip.dist

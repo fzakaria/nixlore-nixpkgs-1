@@ -1,305 +1,70 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] devilutionx: move to by-name
-Date: Sat, 26 Apr 2025 00:18:16 +0000
-Message-ID: <401916.patch.00647831e071@nixpkgs.nixlore.dev>
-In-Reply-To: <401916@nixpkgs.nixlore.dev>
-References: <401916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Partially revert: "treewide: support NIX_SSL_CERT_FILE as an impureEnvVar"
+Date: Sat, 26 Apr 2025 00:24:00 +0000
+Message-ID: <401917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401916/commits/00647831e071925bf4d49602b9782c8087452fe7
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401917
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../add-nix-share-path-to-mpq-search.patch    |  12 ++
- pkgs/by-name/de/devilutionx/package.nix       | 109 ++++++++++++++++++
- .../add-nix-share-path-to-mpq-search.patch    |  12 --
- pkgs/games/devilutionx/default.nix            | 109 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- 5 files changed, 121 insertions(+), 123 deletions(-)
- create mode 100644 pkgs/by-name/de/devilutionx/add-nix-share-path-to-mpq-search.patch
- create mode 100644 pkgs/by-name/de/devilutionx/package.nix
- delete mode 100644 pkgs/games/devilutionx/add-nix-share-path-to-mpq-search.patch
- delete mode 100644 pkgs/games/devilutionx/default.nix
+Partial revert of https://github.com/NixOS/nixpkgs/pull/303307
 
-diff --git a/pkgs/by-name/de/devilutionx/add-nix-share-path-to-mpq-search.patch b/pkgs/by-name/de/devilutionx/add-nix-share-path-to-mpq-search.patch
-new file mode 100644
-index 000000000000..ec8198fcc84e
---- /dev/null
-+++ b/pkgs/by-name/de/devilutionx/add-nix-share-path-to-mpq-search.patch
-@@ -0,0 +1,12 @@
-+diff --git a/Source/init.cpp b/Source/init.cpp
-+index 4e6fab1..ecd4ff9 100644
-+--- a/Source/init.cpp
-++++ b/Source/init.cpp
-+@@ -144,6 +144,7 @@ std::vector<std::string> GetMPQSearchPaths()
-+ 		paths.emplace_back("/usr/local/share/diasurgical/devilutionx/");
-+ 		paths.emplace_back("/usr/share/diasurgical/devilutionx/");
-+ 	}
-++	paths.emplace_back("@assets@");
-+ #elif defined(NXDK)
-+ 	paths.emplace_back("D:\\");
-+ #elif (defined(_WIN64) || defined(_WIN32)) && !defined(__UWP__) && !defined(NXDK)
-diff --git a/pkgs/by-name/de/devilutionx/package.nix b/pkgs/by-name/de/devilutionx/package.nix
-new file mode 100644
-index 000000000000..bf72f91e1285
---- /dev/null
-+++ b/pkgs/by-name/de/devilutionx/package.nix
-@@ -0,0 +1,109 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  bzip2,
-+  cmake,
-+  pkg-config,
-+  gettext,
-+  libsodium,
-+  SDL2,
-+  SDL2_image,
-+  SDL_audiolib,
-+  simpleini,
-+  fmt,
-+  libpng,
-+  libtiff,
-+  libwebp,
-+  smpq,
-+}:
-+
-+let
-+  # TODO: submit a PR upstream to allow system copies of these libraries where possible
-+
-+  # fork with patches, far behind upstream
-+  asio = fetchurl {
-+    url = "https://github.com/diasurgical/asio/archive/4bcf552fcea3e1ae555dde2ab33bc9fa6770da4d.tar.gz";
-+    sha256 = "sha256-AFBy5OFsAzxZsiI4DirIHh+VjFkdalEhN9OGqhC0Cvc=";
-+  };
-+
-+  # fork with patches, upstream seems to be dead
-+  libmpq = fetchurl {
-+    url = "https://github.com/diasurgical/libmpq/archive/b78d66c6fee6a501cc9b95d8556a129c68841b05.tar.gz";
-+    sha256 = "sha256-NIzZwr6cBn38uKLWzW+Uet5QiOFUPB5dsf3FsS22ruo=";
-+  };
-+
-+  # not "real" package with pkg-config or cmake file, just collection of source files
-+  libsmackerdec = fetchurl {
-+    url = "https://github.com/diasurgical/libsmackerdec/archive/91e732bb6953489077430572f43fc802bf2c75b2.tar.gz";
-+    sha256 = "sha256-5WXjfvGuT4hG2cnCS4YbxW/c4tek7OR95EjgCqkEi4c=";
-+  };
-+
-+  # fork with patches, far behind upstream
-+  libzt = fetchFromGitHub {
-+    owner = "diasurgical";
-+    repo = "libzt";
-+    fetchSubmodules = true;
-+    rev = "d6c6a069a5041a3e89594c447ced3f15d77618b8";
-+    sha256 = "sha256-ttRJLfaGHzhS4jd8db7BNPWROCti3ZxuRouqsL/M5ew=";
-+  };
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "devilutionx";
-+  version = "1.5.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "diasurgical";
-+    repo = "devilutionX";
-+    tag = finalAttrs.version;
-+    hash = "sha256-F23MTe7vMOgIBH6qm7X1+8gIMmN9E+d/GZnFsQZt2cM=";
-+  };
-+
-+  patches = [ ./add-nix-share-path-to-mpq-search.patch ];
-+
-+  postPatch = ''
-+    substituteInPlace 3rdParty/asio/CMakeLists.txt --replace-fail "${asio.url}" "${asio}"
-+    substituteInPlace 3rdParty/libmpq/CMakeLists.txt --replace-fail "${libmpq.url}" "${libmpq}"
-+    substituteInPlace 3rdParty/libsmackerdec/CMakeLists.txt --replace-fail "${libsmackerdec.url}" "${libsmackerdec}"
-+    substituteInPlace 3rdParty/libzt/CMakeLists.txt \
-+      --replace-fail "GIT_REPOSITORY https://github.com/diasurgical/libzt.git" "" \
-+      --replace-fail "GIT_TAG ${libzt.rev}" "SOURCE_DIR ${libzt}"
-+    substituteInPlace Source/init.cpp \
-+      --replace-fail "@assets@" "$out/share/diasurgical/devilutionx/"
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    gettext
-+    smpq # used to build devilutionx.mpq
-+  ];
-+
-+  buildInputs = [
-+    bzip2
-+    fmt
-+    libpng
-+    libtiff
-+    libwebp
-+    libsodium
-+    SDL2
-+    SDL2_image
-+    SDL_audiolib
-+    simpleini
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/diasurgical/devilutionX";
-+    description = "Diablo build for modern operating systems";
-+    mainProgram = "devilutionx";
-+    longDescription = "In order to play this game a copy of diabdat.mpq is required. Place a copy of diabdat.mpq in ~/.local/share/diasurgical/devilution before executing the game.";
-+    license = lib.licenses.sustainableUse;
-+    maintainers = with lib.maintainers; [
-+      karolchmist
-+      aanderse
-+    ];
-+    platforms = with lib.platforms; linux ++ windows;
-+  };
-+})
-diff --git a/pkgs/games/devilutionx/add-nix-share-path-to-mpq-search.patch b/pkgs/games/devilutionx/add-nix-share-path-to-mpq-search.patch
-deleted file mode 100644
-index ec8198fcc84e..000000000000
---- a/pkgs/games/devilutionx/add-nix-share-path-to-mpq-search.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/Source/init.cpp b/Source/init.cpp
--index 4e6fab1..ecd4ff9 100644
----- a/Source/init.cpp
--+++ b/Source/init.cpp
--@@ -144,6 +144,7 @@ std::vector<std::string> GetMPQSearchPaths()
-- 		paths.emplace_back("/usr/local/share/diasurgical/devilutionx/");
-- 		paths.emplace_back("/usr/share/diasurgical/devilutionx/");
-- 	}
--+	paths.emplace_back("@assets@");
-- #elif defined(NXDK)
-- 	paths.emplace_back("D:\\");
-- #elif (defined(_WIN64) || defined(_WIN32)) && !defined(__UWP__) && !defined(NXDK)
-diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
-deleted file mode 100644
-index bf72f91e1285..000000000000
---- a/pkgs/games/devilutionx/default.nix
-+++ /dev/null
-@@ -1,109 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchurl,
--  bzip2,
--  cmake,
--  pkg-config,
--  gettext,
--  libsodium,
--  SDL2,
--  SDL2_image,
--  SDL_audiolib,
--  simpleini,
--  fmt,
--  libpng,
--  libtiff,
--  libwebp,
--  smpq,
--}:
--
--let
--  # TODO: submit a PR upstream to allow system copies of these libraries where possible
--
--  # fork with patches, far behind upstream
--  asio = fetchurl {
--    url = "https://github.com/diasurgical/asio/archive/4bcf552fcea3e1ae555dde2ab33bc9fa6770da4d.tar.gz";
--    sha256 = "sha256-AFBy5OFsAzxZsiI4DirIHh+VjFkdalEhN9OGqhC0Cvc=";
--  };
--
--  # fork with patches, upstream seems to be dead
--  libmpq = fetchurl {
--    url = "https://github.com/diasurgical/libmpq/archive/b78d66c6fee6a501cc9b95d8556a129c68841b05.tar.gz";
--    sha256 = "sha256-NIzZwr6cBn38uKLWzW+Uet5QiOFUPB5dsf3FsS22ruo=";
--  };
--
--  # not "real" package with pkg-config or cmake file, just collection of source files
--  libsmackerdec = fetchurl {
--    url = "https://github.com/diasurgical/libsmackerdec/archive/91e732bb6953489077430572f43fc802bf2c75b2.tar.gz";
--    sha256 = "sha256-5WXjfvGuT4hG2cnCS4YbxW/c4tek7OR95EjgCqkEi4c=";
--  };
--
--  # fork with patches, far behind upstream
--  libzt = fetchFromGitHub {
--    owner = "diasurgical";
--    repo = "libzt";
--    fetchSubmodules = true;
--    rev = "d6c6a069a5041a3e89594c447ced3f15d77618b8";
--    sha256 = "sha256-ttRJLfaGHzhS4jd8db7BNPWROCti3ZxuRouqsL/M5ew=";
--  };
--in
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "devilutionx";
--  version = "1.5.4";
--
--  src = fetchFromGitHub {
--    owner = "diasurgical";
--    repo = "devilutionX";
--    tag = finalAttrs.version;
--    hash = "sha256-F23MTe7vMOgIBH6qm7X1+8gIMmN9E+d/GZnFsQZt2cM=";
--  };
--
--  patches = [ ./add-nix-share-path-to-mpq-search.patch ];
--
--  postPatch = ''
--    substituteInPlace 3rdParty/asio/CMakeLists.txt --replace-fail "${asio.url}" "${asio}"
--    substituteInPlace 3rdParty/libmpq/CMakeLists.txt --replace-fail "${libmpq.url}" "${libmpq}"
--    substituteInPlace 3rdParty/libsmackerdec/CMakeLists.txt --replace-fail "${libsmackerdec.url}" "${libsmackerdec}"
--    substituteInPlace 3rdParty/libzt/CMakeLists.txt \
--      --replace-fail "GIT_REPOSITORY https://github.com/diasurgical/libzt.git" "" \
--      --replace-fail "GIT_TAG ${libzt.rev}" "SOURCE_DIR ${libzt}"
--    substituteInPlace Source/init.cpp \
--      --replace-fail "@assets@" "$out/share/diasurgical/devilutionx/"
--  '';
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    gettext
--    smpq # used to build devilutionx.mpq
--  ];
--
--  buildInputs = [
--    bzip2
--    fmt
--    libpng
--    libtiff
--    libwebp
--    libsodium
--    SDL2
--    SDL2_image
--    SDL_audiolib
--    simpleini
--  ];
--
--  meta = {
--    homepage = "https://github.com/diasurgical/devilutionX";
--    description = "Diablo build for modern operating systems";
--    mainProgram = "devilutionx";
--    longDescription = "In order to play this game a copy of diabdat.mpq is required. Place a copy of diabdat.mpq in ~/.local/share/diasurgical/devilution before executing the game.";
--    license = lib.licenses.sustainableUse;
--    maintainers = with lib.maintainers; [
--      karolchmist
--      aanderse
--    ];
--    platforms = with lib.platforms; linux ++ windows;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c92f57c14875..58223c2033b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17020,8 +17020,6 @@ with pkgs;
- 
-   ddnet-server = ddnet.override { buildClient = false; };
- 
--  devilutionx = callPackage ../games/devilutionx { };
--
-   duckmarines = callPackage ../games/duckmarines { love = love_0_10; };
- 
-   dwarf-fortress-packages = recurseIntoAttrs (callPackage ../games/dwarf-fortress { });
+Possible less-radical alternative: https://github.com/NixOS/nixpkgs/pull/345322 / https://github.com/NixOS/nixpkgs/pull/401942
+
+CC: @timbertson
+
+The change in question caused too many issues.
+(Mostly on Darwin, though some Linux users also encountered issues with it)
+
+Some issues:
+- Tracking issue: https://github.com/NixOS/nixpkgs/issues/394972
+- https://github.com/NixOS/nixpkgs/issues/345226
+- basically anything else that doesn't explicitly set `NIX_SSL_CERT_FILE`, e.g. FOD fetchers that use the `cacert` setup hook
+
+People tried to solve it on the Nix side.
+- See Nix issue: https://github.com/NixOS/nix/issues/12698
+- See proposed fix for Lix https://gerrit.lix.systems/c/lix/+/2906
+  - I don't think Nix's behaviour regarding the `ssl-cert-file` config option is not consistent enough for a perfect Nix-side fix, but it's probably better anyways.
+  - related comment https://gerrit.lix.systems/c/lix/+/2906/7#message-26b2c1f961e50d401eb525329288675307a7acdb
+    - I may or may not have understood this comment correctly!
+
+---
+
+Note: this counts as a breaking change, and we have already entered the `25.05` breaking change restriction period.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/401917
+base-commit: dccf2e74c307cc9a16bb6e0f46eb9c99c41ac18d

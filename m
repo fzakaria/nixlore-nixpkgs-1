@@ -1,27 +1,34 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
-Date: Sat, 26 Apr 2025 22:42:05 +0000
-Message-ID: <396940.rc2061694764@nixpkgs.nixlore.dev>
-In-Reply-To: <396940.rc2061624575@nixpkgs.nixlore.dev>
-References: <396940@nixpkgs.nixlore.dev> <396940.rc2061624575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixieditor: init at 2.0.0.98-dev
+Date: Sat, 26 Apr 2025 23:17:15 +0000
+Message-ID: <396644.rc2061801951@nixpkgs.nixlore.dev>
+In-Reply-To: <396644.patch.efdf5467e293@nixpkgs.nixlore.dev>
+References: <396644@nixpkgs.nixlore.dev> <396644.patch.efdf5467e293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2061694764
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396644#discussion_r2061801951
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
-> @@ -109,7 +113,12 @@ in
+> diff --git a/pkgs/by-name/pi/pixieditor/package.nix b/pkgs/by-name/pi/pixieditor/package.nix
+> @@ -0,0 +1,105 @@
 > [...]
->        systemPackages = [ cfg.package ];
->        etc = {
-> -        "openvpn3/netcfg.json".source = json.generate "netcfg.json" cfg.netcfg.settings;
-> +        "openvpn3/netcfg.json".source = json.generate "netcfg.json" (
-> +          let
-> +            netcfg = cfg.netcfg.settings;
-> +          in
-> +          if netcfg.systemd_resolved then netcfg else builtins.removeAttrs netcfg [ "systemd_resolved" ]
+> +    fontconfig.lib
+> +    lttng-ust_2_12
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out/lib"
+> +    mv ./usr/{lib,share} "$out"
+> +  '';
 
-Thanks, updated
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    mkdir -p "$out/lib"
+    mv ./usr/{lib,share} "$out"
+    runHook postInstall
+  '';
+```

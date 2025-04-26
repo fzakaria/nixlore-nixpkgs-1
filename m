@@ -1,40 +1,38 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "libapparmor: fix build if doCheck = false (e.g. on cross)"
-Date: Sat, 26 Apr 2025 09:19:15 +0000
-Message-ID: <401980.patch.7c607cf90866@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libapparmor: fix cross properly
+Date: Sat, 26 Apr 2025 09:19:16 +0000
+Message-ID: <401980.patch.8326a9a0f541@nixpkgs.nixlore.dev>
 In-Reply-To: <401980@nixpkgs.nixlore.dev>
 References: <401980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401980/commits/7c607cf90866585af0fe5f6def90f85141c01d6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401980/commits/8326a9a0f54139dc5c75060aaaaed3f42cefe3f6
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 61857a983232bf6f0408ef442cc6f6ebdcc9afd3.
 ---
- pkgs/by-name/li/libapparmor/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/by-name/li/libapparmor/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
-index d9d27fdd6b79..500aa9b45d9c 100644
+index 500aa9b45d9c..8fa3af6bba87 100644
 --- a/pkgs/by-name/li/libapparmor/package.nix
 +++ b/pkgs/by-name/li/libapparmor/package.nix
-@@ -58,16 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -55,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ncurses
+       which
+       dejagnu
++      perl # podchecker
      ]
      ++ lib.optionals withPython [
        python3Packages.setuptools
--    ]
--    ++ lib.optionals (!finalAttrs.finalPackage.doCheck) [
--      # TODO FIXME This is a super ugly HACK.
--      # perl is required for podchecker.
--      # It is a native build input on native platform because checks are enabled there.
--      # Checks can't be enabled on cross, but moving perl to
--      # nativeCheckInputs causes rebuilds on native compile.
--      # Thus, hacks!
--      # This should just be made unconditional and removed from nativeCheckInputs.
--      perl
-     ];
+@@ -62,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
  
    nativeCheckInputs = [
+     python3Packages.pythonImportsCheckHook
+-    perl
+   ];
+ 
+   buildInputs =

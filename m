@@ -1,27 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] texinfoInteractive: fix tests
-Date: Sat, 26 Apr 2025 17:49:13 +0000
-Message-ID: <402055.rc2061514660@nixpkgs.nixlore.dev>
-In-Reply-To: <402055.rc2061417805@nixpkgs.nixlore.dev>
-References: <402055@nixpkgs.nixlore.dev> <402055.rc2061417805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxker: 0.10.2 -> 0.10.3
+Date: Sat, 26 Apr 2025 17:58:40 +0000
+Message-ID: <401820.r2796318975@nixpkgs.nixlore.dev>
+In-Reply-To: <401820@nixpkgs.nixlore.dev>
+References: <401820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402055#discussion_r2061514660
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401820#pullrequestreview-2796318975
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-> @@ -113,9 +114,19 @@ stdenv.mkDerivation {
-> [...]
->    nativeCheckInputs = [ procps ] ++ optionals stdenv.buildPlatform.isFreeBSD [ freebsd.locale ];
-> +  checkInputs = optionals (lib.versionAtLeast version "7.2") [ glibcLocales ];
->  
->    doCheck = interactive && !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isSunOS; # flaky
->  
-> +  # musl does not support locales.
-> +  preCheck =
-> +    if interactive && stdenv.hostPlatform.isMusl then
+Approved.
 
-Great forward thinking, @alyssais, looking forward to the clean up on staging
+Reviewed-by: siph <siph@users.noreply.github.com>

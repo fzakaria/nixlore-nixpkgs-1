@@ -1,27 +1,19 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/lasuite-docs: init
-Date: Sat, 26 Apr 2025 01:35:07 +0000
-Message-ID: <401798.rc2061100038@nixpkgs.nixlore.dev>
-In-Reply-To: <401798.patch.fd7cdab61f9f@nixpkgs.nixlore.dev>
-References: <401798@nixpkgs.nixlore.dev> <401798.patch.fd7cdab61f9f@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 01:36:34 +0000
+Message-ID: <401798.r2794771681@nixpkgs.nixlore.dev>
+In-Reply-To: <401798@nixpkgs.nixlore.dev>
+References: <401798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#discussion_r2061100038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#pullrequestreview-2794771681
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +        --prefix PYTHONPATH : "${pythonPath}:$out/lib/docs/src"
-> +      makeWrapper ${lib.getExe python.pkgs.gunicorn} $out/bin/gunicorn \
-> +        --prefix PYTHONPATH : "${pythonPath}:$out/lib/docs/src"
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +  passthru = { inherit python; };
+Changes requested.
 
-Unused
+First pass. 
+
+A few more steps are needed to meet nixpkgs standards. One is to provide escape hatches and make hardcoded settings discoverable, even if the module does not support setting them.

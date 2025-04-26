@@ -1,15 +1,21 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add default hash for autoDeployCharts
-Date: Sat, 26 Apr 2025 16:06:39 +0000
-Message-ID: <402005.merged.1745683599@nixpkgs.nixlore.dev>
-In-Reply-To: <402005@nixpkgs.nixlore.dev>
-References: <402005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] texinfoInteractive: fix tests
+Date: Sat, 26 Apr 2025 16:06:56 +0000
+Message-ID: <402055.r2796187390@nixpkgs.nixlore.dev>
+In-Reply-To: <402055@nixpkgs.nixlore.dev>
+References: <402055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402005
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402055#pullrequestreview-2796187390
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dab7ae6c0729d752ed5527af3715f21380d0e9be.
+Approved.
+
+Changes LGTM, although I did not run a build.
+
+Thanks for taking this on @alyssais, very much appreciated :100:
+
+Reviewed-by: afh <afh@users.noreply.github.com>

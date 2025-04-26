@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.github.copilot: 1.303.0 -> 1.309.0
-Date: Sat, 26 Apr 2025 13:20:59 +0000
-Message-ID: <402022.patch.099e4b01794c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.github.copilot-chat: 0.26.2025040204 -> 0.26.7
+Date: Sat, 26 Apr 2025 13:21:00 +0000
+Message-ID: <402022.patch.a2d8b912a321@nixpkgs.nixlore.dev>
 In-Reply-To: <402022@nixpkgs.nixlore.dev>
 References: <402022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402022/commits/099e4b01794c73a1fe65b1000d56dab7ec4b7b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402022/commits/a2d8b912a321c0f4e0e8f6b9c37e9ef53641dd2d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f681d3e44b21..12016fb1d1da 100644
+index 12016fb1d1da..9b90188c6406 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2109,8 +2109,8 @@ let
+@@ -2127,8 +2127,8 @@ let
            publisher = "github";
-           name = "copilot";
-           # Verify which version is available with nix run nixpkgs#vsce -- show github.copilot --json
--          version = "1.303.0";
--          hash = "sha256-xh1jdosoSdIdLbmKQJjIwqwC5aF6Ko7y+GC3Y+gBazI=";
-+          version = "1.309.0";
-+          hash = "sha256-i1PcbbOBgULd+inwypezE/ZsePrJaqM2z6qrDcNBLVA=";
+           name = "copilot-chat";
+           # Verify which version is available with nix run nixpkgs#vsce -- show github.copilot-chat --json
+-          version = "0.26.2025040204"; # latest compatible with vscode ^1.98
+-          hash = "sha256-grG/pn+R4paCqkSx6DGzKjyjQVZ2FINRxdpXynGF35g=";
++          version = "0.26.7"; # latest compatible with vscode ^1.98
++          hash = "sha256-aR6AGU/boDmYef0GWna5sUsyv9KYGCkugWpFIusDMNE=";
          };
- 
          meta = {
+           description = "GitHub Copilot Chat is a companion extension to GitHub Copilot that houses experimental chat features";

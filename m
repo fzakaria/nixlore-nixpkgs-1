@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.greenlet: 3.1.1 -> 3.2.1
-Date: Sat, 26 Apr 2025 07:39:02 +0000
-Message-ID: <401962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.greenlet: 3.1.1 -> 3.2.1
+Date: Sat, 26 Apr 2025 07:39:03 +0000
+Message-ID: <401962.patch.4ac319fc9306@nixpkgs.nixlore.dev>
+In-Reply-To: <401962@nixpkgs.nixlore.dev>
+References: <401962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401962/commits/4ac319fc930625806709bd7c4aa87e3591ccea26
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,26 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/python-greenlet/greenlet/compare/3.1.1...3.2.1
 
 Changelog: https://github.com/python-greenlet/greenlet/blob/3.2.1/CHANGES.rst
-
-greenlet 3.2.0 includes support for Python 3.14.0a7, and considering future backports, we should update it before the 25.05 release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/greenlet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/401962
-base-commit: d12267ab0a12c85a331850fdb4c88abc6a1e526d
+diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
+index 2dd2b9d8fa43..fafa97082a23 100644
+--- a/pkgs/development/python-modules/greenlet/default.nix
++++ b/pkgs/development/python-modules/greenlet/default.nix
+@@ -16,12 +16,12 @@
+ let
+   greenlet = buildPythonPackage rec {
+     pname = "greenlet";
+-    version = "3.1.1";
++    version = "3.2.1";
+     pyproject = true;
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      hash = "sha256-TOOsbNtq33lGR11+8xd3wm2UvMw3fgcKeYa9LVxRVGc=";
++      hash = "sha256-n03UtJRrFLs78Dj4Hh0uU1t9lPGypZ/boSk82cGgpNc=";
+     };
+ 
+     build-system = [ setuptools ];

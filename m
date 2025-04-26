@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mx-discord-puppet: use yarn-berry, unbreak with newer nodejs
-Date: Sat, 26 Apr 2025 09:28:15 +0000
-Message-ID: <401889.c2831990186@nixpkgs.nixlore.dev>
-In-Reply-To: <401889@nixpkgs.nixlore.dev>
-References: <401889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: fix `--version` showing date in the 80s
+Date: Sat, 26 Apr 2025 09:28:55 +0000
+Message-ID: <401974.c2831990441@nixpkgs.nixlore.dev>
+In-Reply-To: <401974@nixpkgs.nixlore.dev>
+References: <401974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401889#issuecomment-2831990186
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401974#issuecomment-2831990441
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no opinion on whether this should be merged or not, but nice that you got it to work
+> No, I don't want to carry patches or any other changes for this package, it needs to be done upstream then we can use it here.
+
+I don't understand what are asking, how does `GH_VERSION` differs from passing a LD_FLAGS? What kind of upstream change would you like to see?

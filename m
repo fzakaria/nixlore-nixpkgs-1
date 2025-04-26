@@ -1,15 +1,17 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Videos don't play - hardware video decoding using libva fails on nvidia
-Date: Sat, 26 Apr 2025 09:42:36 +0000
-Message-ID: <401985.c2831997735@nixpkgs.nixlore.dev>
-In-Reply-To: <401985@nixpkgs.nixlore.dev>
-References: <401985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-berry.yarn-berry-fetcher: 1.0.1 -> 1.2.1
+Date: Sat, 26 Apr 2025 09:45:12 +0000
+Message-ID: <401813.r2795871948@nixpkgs.nixlore.dev>
+In-Reply-To: <401813@nixpkgs.nixlore.dev>
+References: <401813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401985#issuecomment-2831997735
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401813#pullrequestreview-2795871948
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related; someone else reported hardware video decoding as broken in Brave too: #401907
+Approved.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>

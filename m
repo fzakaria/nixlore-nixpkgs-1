@@ -1,13 +1,13 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lixPackageSets.{lix_2_93,git}: init
-Date: Sat, 26 Apr 2025 17:45:59 +0000
-Message-ID: <398141.rc2061510783@nixpkgs.nixlore.dev>
-In-Reply-To: <398141.rc2061497215@nixpkgs.nixlore.dev>
-References: <398141@nixpkgs.nixlore.dev> <398141.rc2061497215@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 18:02:07 +0000
+Message-ID: <398141.rc2061521844@nixpkgs.nixlore.dev>
+In-Reply-To: <398141.rc2061497392@nixpkgs.nixlore.dev>
+References: <398141@nixpkgs.nixlore.dev> <398141.rc2061497392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398141#discussion_r2061510783
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398141#discussion_r2061521844
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,5 +18,6 @@ Content-Transfer-Encoding: 8bit
 >        doxygen
 >      ]
 > +    ++ lib.optionals (hasDtraceSupport && withDtrace) [ systemtap ]
+> +    ++ lib.optionals parseToYAML [ yq ]
 
-Thank you for making me aware that this exists now.
+ah that's a little bit silly of us since we probably should just use PyYAML instead which we already depend on but oh well.

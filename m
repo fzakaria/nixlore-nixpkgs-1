@@ -1,24 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion-app: 4.6.3 -> 4.9.1
-Date: Sat, 26 Apr 2025 09:46:26 +0000
-Message-ID: <397387.rc2061246805@nixpkgs.nixlore.dev>
-In-Reply-To: <397387.patch.3b12dc86c510@nixpkgs.nixlore.dev>
-References: <397387@nixpkgs.nixlore.dev> <397387.patch.3b12dc86c510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postsrsd: 1.12 -> 2.0.10 + corresponding service changes
+Date: Sat, 26 Apr 2025 10:59:56 +0000
+Message-ID: <397316.c2832034693@nixpkgs.nixlore.dev>
+In-Reply-To: <397316@nixpkgs.nixlore.dev>
+References: <397316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397387#discussion_r2061246805
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397316#issuecomment-2832034693
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/notion-app/package.nix b/pkgs/by-name/no/notion-app/package.nix
-> @@ -5,9 +5,7 @@
->    unzip,
->  }:
->  let
-> -  info =
-> -    (builtins.fromJSON (builtins.readFile ./info.json))."${stdenvNoCC.targetPlatform.system}"
-> -      or (throw "notion-app: unsupported system ${stdenvNoCC.targetPlatform.system}");
+https://github.com/NixOS/nixpkgs/actions/runs/14675819985/job/41191790744?pr=397316
 
-why this change?
+> GitHub Actions has encountered an internal error when running your job.
+
+Maybe the next rebase/push will trigger the job to run successfully?

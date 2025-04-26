@@ -1,176 +1,54 @@
-From: "Patrick" <patrick@failmail.dev>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/firefly-pico: add tests
-Date: Sat, 26 Apr 2025 13:46:01 +0000
-Message-ID: <402036.patch.5fbf901a5c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <402036@nixpkgs.nixlore.dev>
-References: <402036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: add phanirithvij to maintainers
+Date: Sat, 26 Apr 2025 13:46:43 +0000
+Message-ID: <402023.c2832211208@nixpkgs.nixlore.dev>
+In-Reply-To: <402023@nixpkgs.nixlore.dev>
+References: <402023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402036/commits/5fbf901a5c4d915c26d4a2cf22d8c3bdc039864b
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402023#issuecomment-2832211208
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                |   1 +
- nixos/tests/firefly-pico.nix             | 117 +++++++++++++++++++++++
- pkgs/by-name/fi/firefly-pico/package.nix |   2 +
- 3 files changed, 120 insertions(+)
- create mode 100644 nixos/tests/firefly-pico.nix
+# [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index fea34f717234..06f49c0875b1 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -655,6 +655,7 @@ in
-   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
-   firefly-iii = runTest ./firefly-iii.nix;
-   firefly-iii-data-importer = runTest ./firefly-iii-data-importer.nix;
-+  firefly-pico = runTest ./firefly-pico.nix;
-   firefox = runTest {
-     imports = [ ./firefox.nix ];
-     _module.args.firefoxPackage = pkgs.firefox;
-diff --git a/nixos/tests/firefly-pico.nix b/nixos/tests/firefly-pico.nix
-new file mode 100644
-index 000000000000..376938f3d818
---- /dev/null
-+++ b/nixos/tests/firefly-pico.nix
-@@ -0,0 +1,117 @@
-+{ lib, ... }:
-+
-+let
-+  db-pass = "Test2Test2";
-+  app-key = "TestTestTestTestTestTestTestTest";
-+in
-+{
-+  name = "firefly-pico";
-+  meta.maintainers = [ lib.maintainers.patrickdag ];
-+
-+  nodes.fireflySqlite =
-+    { config, ... }:
-+    {
-+      environment.etc = {
-+        "firefly-pico-appkey".text = app-key;
-+      };
-+      services.firefly-pico = {
-+        enable = true;
-+        enableNginx = true;
-+        settings = {
-+          APP_KEY_FILE = "/etc/firefly-iii-appkey";
-+          LOG_CHANNEL = "stdout";
-+          FIREFLY_URL = "localhost";
-+        };
-+      };
-+    };
-+
-+  nodes.fireflyPostgresql =
-+    { config, pkgs, ... }:
-+    {
-+      environment.etc = {
-+        "firefly-pico-appkey".text = app-key;
-+        "postgres-pass".text = db-pass;
-+      };
-+      services.firefly-pico = {
-+        enable = true;
-+        enableNginx = true;
-+        settings = {
-+          APP_KEY_FILE = "/etc/firefly-pico-appkey";
-+          LOG_CHANNEL = "stdout";
-+          SITE_OWNER = "mail@example.com";
-+          DB_CONNECTION = "pgsql";
-+          DB_DATABASE = "firefly";
-+          DB_USERNAME = "firefly";
-+          DB_PASSWORD_FILE = "/etc/postgres-pass";
-+          PGSQL_SCHEMA = "firefly";
-+          FIREFLY_URL = "localhost";
-+        };
-+      };
-+
-+      services.postgresql = {
-+        enable = true;
-+        package = pkgs.postgresql_16;
-+        authentication = ''
-+          local all postgres peer
-+          local firefly firefly password
-+        '';
-+        initialScript = pkgs.writeText "firefly-init.sql" ''
-+          CREATE USER "firefly" WITH LOGIN PASSWORD '${db-pass}';
-+          CREATE DATABASE "firefly" WITH OWNER "firefly";
-+          \c firefly
-+          CREATE SCHEMA AUTHORIZATION firefly;
-+        '';
-+      };
-+    };
-+
-+  nodes.fireflyMysql =
-+    { config, pkgs, ... }:
-+    {
-+      environment.etc = {
-+        "firefly-pico-appkey".text = app-key;
-+        "mysql-pass".text = db-pass;
-+      };
-+      services.firefly-pico = {
-+        enable = true;
-+        enableNginx = true;
-+        settings = {
-+          APP_KEY_FILE = "/etc/firefly-pico-appkey";
-+          LOG_CHANNEL = "stdout";
-+          DB_CONNECTION = "mysql";
-+          DB_DATABASE = "firefly";
-+          DB_USERNAME = "firefly";
-+          DB_PASSWORD_FILE = "/etc/mysql-pass";
-+          DB_SOCKET = "/run/mysqld/mysqld.sock";
-+          FIREFLY_URL = "localhost";
-+        };
-+      };
-+
-+      services.mysql = {
-+        enable = true;
-+        package = pkgs.mariadb;
-+        initialScript = pkgs.writeText "firefly-init.sql" ''
-+          create database firefly DEFAULT CHARACTER SET utf8mb4;
-+          create user 'firefly'@'localhost' identified by '${db-pass}';
-+          grant all on firefly.* to 'firefly'@'localhost';
-+        '';
-+        settings.mysqld.character-set-server = "utf8mb4";
-+      };
-+    };
-+
-+  testScript = ''
-+    fireflySqlite.wait_for_unit("phpfpm-firefly-pico.service")
-+    fireflySqlite.wait_for_unit("nginx.service")
-+    fireflySqlite.succeed("curl -fvvv -Ls http://localhost/ | grep 'Pico'")
-+    fireflySqlite.succeed("curl -fvvv -Ls http://localhost/api/test | grep 'Test!'")
-+    fireflyPostgresql.wait_for_unit("phpfpm-firefly-pico.service")
-+    fireflyPostgresql.wait_for_unit("nginx.service")
-+    fireflyPostgresql.wait_for_unit("postgresql.service")
-+    fireflyPostgresql.succeed("curl -fvvv -Ls http://localhost/ | grep 'Pico'")
-+    fireflyPostgresql.succeed("curl -fvvv -Ls http://localhost/api/test | grep 'Test!'")
-+    fireflyMysql.wait_for_unit("phpfpm-firefly-pico.service")
-+    fireflyMysql.wait_for_unit("nginx.service")
-+    fireflyMysql.wait_for_unit("mysql.service")
-+    fireflyMysql.succeed("curl -fvvv -Ls http://localhost/ | grep 'Pico'")
-+    fireflyMysql.succeed("curl -fvvv -Ls http://localhost/api/test | grep 'Test!'")
-+  '';
-+}
-diff --git a/pkgs/by-name/fi/firefly-pico/package.nix b/pkgs/by-name/fi/firefly-pico/package.nix
-index 89b1b2173f68..f02e9c00ceeb 100644
---- a/pkgs/by-name/fi/firefly-pico/package.nix
-+++ b/pkgs/by-name/fi/firefly-pico/package.nix
-@@ -5,6 +5,7 @@
-   nodejs,
-   callPackage,
-   php84,
-+  nixosTests,
-   nix-update-script,
-   dataDir ? "/var/lib/firefly-pico",
- }:
-@@ -45,6 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     phpPackage = php84;
-+    tests = nixosTests.firefly-pico;
-     updateScript = nix-update-script { };
-     frontend = callPackage ./frontend.nix {
-       inherit (finalAttrs)
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14681659436
+
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402023`
+
+---
+### `x86_64-darwin`
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402023`
+
+---
+### `aarch64-linux`
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402023`
+
+---
+### `x86_64-linux`
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402023`
+
+---
+### `aarch64-darwin`

@@ -1,47 +1,59 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: remove useFetchCargoVendor
-Date: Sat, 26 Apr 2025 22:27:22 +0000
-Message-ID: <402152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: remove useFetchCargoVendor
+Date: Sat, 26 Apr 2025 22:27:23 +0000
+Message-ID: <402152.patch.76c5b6cc002a@nixpkgs.nixlore.dev>
+In-Reply-To: <402152@nixpkgs.nixlore.dev>
+References: <402152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402152/commits/76c5b6cc002a96d9cc10bf9cf052357d5ef022d5
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removing it is often a nit on prs, so we shouldn't be encouraging it's usage in the docs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/hooks/tauri.section.md               | 1 -
+ doc/languages-frameworks/rust.section.md | 3 ---
+ 2 files changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402152
-base-commit: 6a0f76ac30fab9bf3682ce2f4bb54700d3a857f4
+diff --git a/doc/hooks/tauri.section.md b/doc/hooks/tauri.section.md
+index b46b738d5c88..8382d8c27316 100644
+--- a/doc/hooks/tauri.section.md
++++ b/doc/hooks/tauri.section.md
+@@ -26,7 +26,6 @@ In Nixpkgs, `cargo-tauri.hook` overrides the default build and install phases.
+ rustPlatform.buildRustPackage (finalAttrs: {
+   # ...
+ 
+-  useFetchCargoVendor = true;
+   cargoHash = "...";
+ 
+   # Assuming our app's frontend uses `npm` as a package manager
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 9f1f0603523a..5078de14d80f 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -39,7 +39,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-gyWnahj1A+iXUQlQ1O1H1u7K5euYQOld9qWm99Vjaeg=";
+   };
+ 
+-  useFetchCargoVendor = true;
+   cargoHash = "sha256-9atn5qyBDy4P6iUoHFhg+TV6Ur71fiah4oTJbBMeEy4=";
+ 
+   meta = {
+@@ -113,7 +112,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-aDQA4A5mScX9or3Lyiv/5GyAehidnpKKE0grhbP1Ctc=";
+   };
+ 
+-  useFetchCargoVendor = true;
+   cargoHash = "sha256-iDYh52rj1M5Uupvbx2WeDd/jvQZ+2A50V5rp5e2t7q4=";
+   cargoDepsName = finalAttrs.pname;
+ 
+@@ -1011,7 +1009,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-gyWnahj1A+iXUQlQ1O1H1u7K5euYQOld9qWm99Vjaeg=";
+   };
+ 
+-  useFetchCargoVendor = true;
+   cargoHash = "sha256-9atn5qyBDy4P6iUoHFhg+TV6Ur71fiah4oTJbBMeEy4=";
+ 
+   # Tests require network access. Skipping.

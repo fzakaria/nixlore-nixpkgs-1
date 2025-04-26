@@ -1,61 +1,60 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] SDL2_mixer: fix configure warnings
-Date: Sat, 26 Apr 2025 16:06:40 +0000
-Message-ID: <402066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] SDL2_mixer: fix configure warnings
+Date: Sat, 26 Apr 2025 16:06:41 +0000
+Message-ID: <402066.patch.40b9d94a3a92@nixpkgs.nixlore.dev>
+In-Reply-To: <402066@nixpkgs.nixlore.dev>
+References: <402066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402066/commits/40b9d94a3a92d9c33c1121b026b728a483d3afc8
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During configure phase of SDL2_mixer several warnings are reported:
-```
-configure: WARNING: *** Unable to find xmp library (http://xmp.sourceforge.net/)
-configure: WARNING: MOD support disabled
-...
-configure: WARNING: *** Unable to find GME library (https://github.com/libgme/game-music-emu)
-configure: WARNING: Game Music Emu support disabled.
-...
-configure: WARNING: *** Unable to find WavPack library (http://www.wavpack.com)
-configure: WARNING: WavPack support disabled
-...
-configure: WARNING: unrecognized options: --disable-music-ogg-shared, --disable-music-flac-shared, --enable-smpegtest
-```
-This results in reduced functionality and in particular `python3Packages.pygame-ce` relies on MOD and WavPack support.
-
-This allows us to drop `SDL2_mixer_2_0` and `SDL2_classic_mixer_2_0` but it will be done in a separate MR since breaking changes are restricted.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sd/SDL2_mixer/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402066
-base-commit: 0571e373ab39b6dd0564ac94b3b341f43dc4f4d7
+diff --git a/pkgs/by-name/sd/SDL2_mixer/package.nix b/pkgs/by-name/sd/SDL2_mixer/package.nix
+index a6e72607cc80..e3a8040a66de 100644
+--- a/pkgs/by-name/sd/SDL2_mixer/package.nix
++++ b/pkgs/by-name/sd/SDL2_mixer/package.nix
+@@ -14,9 +14,11 @@
+   smpeg2,
+   stdenv,
+   timidity,
++  wavpack,
++  libxmp,
++  game-music-emu,
+   # Boolean flags
+   enableSdltest ? (!stdenv.hostPlatform.isDarwin),
+-  enableSmpegtest ? (!stdenv.hostPlatform.isDarwin),
+ }:
+ 
+ let
+@@ -54,6 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
+     mpg123
+     opusfile
+     smpeg2
++    wavpack
++    libxmp
++    game-music-emu
+     # MIDI patterns
+     timidity
+   ];
+@@ -66,14 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   configureFlags = [
+-    (lib.enableFeature false "music-ogg-shared")
+-    (lib.enableFeature false "music-flac-shared")
+     (lib.enableFeature false "music-mod-modplug-shared")
+     (lib.enableFeature false "music-mp3-mpg123-shared")
+     (lib.enableFeature false "music-opus-shared")
+     (lib.enableFeature false "music-midi-fluidsynth-shared")
+     (lib.enableFeature enableSdltest "sdltest")
+-    (lib.enableFeature enableSmpegtest "smpegtest")
+     # override default path to allow MIDI files to be played
+     (lib.withFeatureAs true "timidity-cfg" "${timidity}/share/timidity/timidity.cfg")
+   ];

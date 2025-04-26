@@ -1,15 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openbao: init, 2.2.0 -> 2.2.1
-Date: Fri, 25 Apr 2025 18:26:25 +0000
-Message-ID: <394995.c2831130617@nixpkgs.nixlore.dev>
-In-Reply-To: <394995@nixpkgs.nixlore.dev>
-References: <394995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solana-agave: init at 2.1.21
+Date: Sat, 26 Apr 2025 06:47:55 +0000
+Message-ID: <394782.rc2061199325@nixpkgs.nixlore.dev>
+In-Reply-To: <394782.patch.51ccfe27916a@nixpkgs.nixlore.dev>
+References: <394782@nixpkgs.nixlore.dev> <394782.patch.51ccfe27916a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394995#issuecomment-2831130617
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394782#discussion_r2061199325
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cipherboy and I decided that we're gonna enable HSM support for all Linux builds (aarch64 too). I cannot think right now of a reason why it shouldn't work, and honestly, I'm eager to have it tested.
+> diff --git a/pkgs/by-name/so/solana-agave/package.nix b/pkgs/by-name/so/solana-agave/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "solana-agave";
+> +  version = "2.1.21";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "anza-xyz";
+> +    repo = "agave";
+> +    rev = "v${finalAttrs.version}";
+
+Use tag

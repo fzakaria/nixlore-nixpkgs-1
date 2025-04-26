@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-lasuite: init at 0.0.9
-Date: Sat, 26 Apr 2025 04:05:21 +0000
-Message-ID: <401770.r2795728546@nixpkgs.nixlore.dev>
-In-Reply-To: <401770@nixpkgs.nixlore.dev>
-References: <401770@nixpkgs.nixlore.dev>
+Subject: Re: fastfetch: reduce hard dependencies
+Date: Sat, 26 Apr 2025 04:06:01 +0000
+Message-ID: <401717.c2831818919@nixpkgs.nixlore.dev>
+In-Reply-To: <401717@nixpkgs.nixlore.dev>
+References: <401717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770#pullrequestreview-2795728546
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401717#issuecomment-2831818919
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+FYI python is a hard dep due to https://github.com/fastfetch-cli/fastfetch/blob/dev/completions/fastfetch.fish#L106. Still that's likely a non-issue, most systems will have python in the closure already.
 
-otherwise LGTM.
+However, I think the `postInstall` could be removed, saving a significant bit. It inexplicably sets `LD_LIBRARY_PATH` ever since the init PR (#241997) but this should never be necessary if correctly linked.

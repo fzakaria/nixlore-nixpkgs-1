@@ -1,56 +1,37 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport 401448 to release 24.11] stats: 2.11.21 -> 2.11.41
-Date: Sat, 26 Apr 2025 19:05:05 +0000
-Message-ID: <402105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] stats: 2.11.21 -> 2.11.22
+Date: Sat, 26 Apr 2025 19:05:06 +0000
+Message-ID: <402105.patch.297304449dc8@nixpkgs.nixlore.dev>
+In-Reply-To: <402105@nixpkgs.nixlore.dev>
+References: <402105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402105/commits/297304449dc84a094a1bc286ba4948b86077a8c2
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Backports of:
-https://github.com/NixOS/nixpkgs/pull/369001
-https://github.com/NixOS/nixpkgs/pull/371783
-https://github.com/NixOS/nixpkgs/pull/374860
-https://github.com/NixOS/nixpkgs/pull/379601
-https://github.com/NixOS/nixpkgs/pull/382591
-https://github.com/NixOS/nixpkgs/pull/386122
-https://github.com/NixOS/nixpkgs/pull/390440
-https://github.com/NixOS/nixpkgs/pull/392698
-https://github.com/NixOS/nixpkgs/pull/401448
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 1001f6561075b62e3d86fbb02147b3b6d69c055f)
 ---
+ pkgs/by-name/st/stats/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402105
-base-commit: 88c17fd0a4a114f0edc32226c97f4dda37a308cf
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index 01119fde15a4..e72dc577de30 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "stats";
+-  version = "2.11.21";
++  version = "2.11.22";
+ 
+   src = fetchurl {
+     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
+-    hash = "sha256-EqgWHxiSpMpzxQkogfMX8wTlzIhlfcUIlTARlihjwgw=";
++    hash = "sha256-b8Yj8YRoiE37cj4NDDdreoPH5BokBBTReFihUnHQ1wU=";
+   };
+ 
+   sourceRoot = ".";

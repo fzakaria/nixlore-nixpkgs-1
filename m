@@ -1,13 +1,13 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
-Date: Sat, 26 Apr 2025 19:52:08 +0000
-Message-ID: <400088.rc2061570695@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 19:54:48 +0000
+Message-ID: <400088.rc2061572712@nixpkgs.nixlore.dev>
 In-Reply-To: <400088.rc2061563612@nixpkgs.nixlore.dev>
 References: <400088@nixpkgs.nixlore.dev> <400088.rc2061563612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2061570695
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2061572712
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  pythonImportsCheck = [ "cusfpredict" ];
 > +
 
-I'm not a python developer. What do you want me to add here?
+I'm not a python developer either... but basically, each Python derivation explicitly mention a note when no tests are triggered (`doCheck = false;`).
+Can you please check if the Python project you're trying to add in here contains tests? And if yes, please have a look at other Python derivations to get some inspirations.

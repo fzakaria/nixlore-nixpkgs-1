@@ -1,115 +1,23 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libselinux: fix build for musl
-Date: Sat, 26 Apr 2025 13:28:00 +0000
-Message-ID: <402027.patch.a1d539f8eecf@nixpkgs.nixlore.dev>
-In-Reply-To: <402027@nixpkgs.nixlore.dev>
-References: <402027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: add phanirithvij to maintainers
+Date: Sat, 26 Apr 2025 13:29:43 +0000
+Message-ID: <402023.rc2061312373@nixpkgs.nixlore.dev>
+In-Reply-To: <402023@nixpkgs.nixlore.dev>
+References: <402023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402027/commits/a1d539f8eecffd258f3ed1ccc3a055aed56fbaa1
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402023#discussion_r2061312373
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 05494899af53 ("libselinux: fix build on 32-bit LFS platforms")
----
- .../li/libselinux/fix-build-32bit-lfs.patch   | 51 ++++---------------
- pkgs/by-name/li/libselinux/package.nix        |  4 +-
- 2 files changed, 13 insertions(+), 42 deletions(-)
+> diff --git a/pkgs/by-name/dp/dprint/plugins/default.nix b/pkgs/by-name/dp/dprint/plugins/default.nix
+> @@ -14,7 +15,7 @@ let
+>        initConfig,
+>        updateUrl,
+>        license ? lib.licenses.mit,
+> -      maintainers ? [ lib.maintainers.phanirithvij ],
+> +      maintainers ? dprint.meta.maintainers,
 
-diff --git a/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch b/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch
-index 2fed4f2cee8d..ad9e91e652c8 100644
---- a/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch
-+++ b/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch
-@@ -1,40 +1,3 @@
--From 86211534862622124d26e8570034efc1f5d78823 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?=D0=BD=D0=B0=D0=B1?= <nabijaczleweli@nabijaczleweli.xyz>
--Date: Sat, 22 Feb 2025 23:09:30 +0100
--Subject: [PATCH] Inject matchpathcon_filespec_add64() if
-- !defined(__INO_T_MATCHES_INO64_T) instead of using __BITS_PER_LONG < 64 as
-- proxy
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--The __INO_T_MATCHES_INO64_T is defined
--if ino_t would be the same size as ino64_t
--if -D_FILE_OFFSET_BITS=64 were not defined.
--
--This is /exactly/ what
--  /* ABI backwards-compatible shim for non-LFS 32-bit systems */
--  #if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && __BITS_PER_LONG < 64
--is trying to get at, but currently fails because x32/RV32 are "LFS"
--with 32-bit longs and 64-bit time_ts natively.
--
--Thus, the
--  static_assert(sizeof(unsigned long) == sizeof(__ino_t), "inode size mismatch");
--assertion fails (__ino_t is the "kernel ino_t" type,
--which generally corresponds to the kernel's ulong, which is u64 on x32).
--
--glibc headers allow us to check the condition we care about directly.
--
--Fixes: commit 9395cc0322 ("Always build for LFS mode on 32-bit archs.")
--Closes: #463
--Closes: Debian#1098481
--Signed-off-by: наб <nabijaczleweli@nabijaczleweli.xyz>
--Cc: Alba Mendez <me@alba.sh>
-----
-- libselinux/include/selinux/selinux.h | 2 +-
-- libselinux/src/matchpathcon.c        | 4 ++--
-- 2 files changed, 3 insertions(+), 3 deletions(-)
--
- diff --git libselinux/include/selinux/selinux.h libselinux/include/selinux/selinux.h
- index f3cf5a209..f64896b7a 100644
- --- libselinux/include/selinux/selinux.h
-@@ -44,7 +7,7 @@ index f3cf5a209..f64896b7a 100644
-     use the latter of the two specifications based on their order in the 
-     file contexts configuration.  Return the used specification index. */
- -#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && __BITS_PER_LONG < 64
--+#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && !defined(__INO_T_MATCHES_INO64_T)
-++#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && defined(__INO64_T_TYPE) && !defined(__INO_T_MATCHES_INO64_T)
-  #define matchpathcon_filespec_add matchpathcon_filespec_add64
-  #endif
-  extern int matchpathcon_filespec_add(ino_t ino, int specind, const char *file);
-@@ -57,16 +20,22 @@ index 51f0e4ff9..ab7c3090a 100644
-  }
-  
- -#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && __BITS_PER_LONG < 64
--+#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && !defined(__INO_T_MATCHES_INO64_T)
-++#if (defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64) && defined(__INO64_T_TYPE) && !defined(__INO_T_MATCHES_INO64_T)
-  /* alias defined in the public header but we undefine it here */
-  #undef matchpathcon_filespec_add
-  
--@@ -282,7 +282,7 @@ int matchpathcon_filespec_add(unsigned long ino, int specind,
-+@@ -280,9 +280,13 @@ int matchpathcon_filespec_add(unsigned long ino, int specind,
-+ {
-+ 	return matchpathcon_filespec_add64(ino, specind, file);
-  }
-++#elif (defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64) || defined(__INO_T_MATCHES_INO64_T)
-++
-++static_assert(sizeof(uint64_t) == sizeof(ino_t), "inode size mismatch");
-++
-  #else
-  
- -static_assert(sizeof(unsigned long) == sizeof(ino_t), "inode size mismatch");
--+static_assert(sizeof(uint64_t) == sizeof(ino_t), "inode size mismatch");
-++static_assert(sizeof(uint32_t) == sizeof(ino_t), "inode size mismatch");
-  
-  #endif
-  
-diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
-index 4aec113dc9fe..9c799e0199bc 100644
---- a/pkgs/by-name/li/libselinux/package.nix
-+++ b/pkgs/by-name/li/libselinux/package.nix
-@@ -57,7 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
-     })
- 
--    # PR: https://github.com/SELinuxProject/selinux/pull/464
-+    # commit 5c3fcbd931b7f9752b5ce29cec3b6813991d61c0 plus an additional
-+    # fix for a musl build regression caused by that commit:
-+    # https://lore.kernel.org/selinux/20250426151356.7116-2-hi@alyssa.is/
-     # Fix build on 32-bit LFS platforms
-     ./fix-build-32bit-lfs.patch
-   ];
+Personally, I’m not using dprint plugins from nixpkgs at the moment. Would it be possible to make the default empty? :bow:

@@ -1,40 +1,54 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pygame-ce: use latest SDL2_mixer
-Date: Sat, 26 Apr 2025 16:06:42 +0000
-Message-ID: <402066.patch.84388782b4a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] SDL2_mixer: drop darwin deps
+Date: Sat, 26 Apr 2025 16:06:43 +0000
+Message-ID: <402066.patch.a5e6bd6c14d4@nixpkgs.nixlore.dev>
 In-Reply-To: <402066@nixpkgs.nixlore.dev>
 References: <402066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402066/commits/84388782b4a9d532b90b6e49460e73eeee1c723c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402066/commits/a5e6bd6c14d49e7a33875234703e749892d4449b
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygame-ce/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sd/SDL2_mixer/package.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
-index 7cd1dcc35025..40cb2ca28a5b 100644
---- a/pkgs/development/python-modules/pygame-ce/default.nix
-+++ b/pkgs/development/python-modules/pygame-ce/default.nix
-@@ -21,7 +21,7 @@
-   portmidi,
-   SDL2_classic,
-   SDL2_classic_image,
--  SDL2_classic_mixer_2_0,
-+  SDL2_classic_mixer,
-   SDL2_classic_ttf,
-   numpy,
+diff --git a/pkgs/by-name/sd/SDL2_mixer/package.nix b/pkgs/by-name/sd/SDL2_mixer/package.nix
+index e3a8040a66de..6f5441f3ebf4 100644
+--- a/pkgs/by-name/sd/SDL2_mixer/package.nix
++++ b/pkgs/by-name/sd/SDL2_mixer/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   SDL2,
+-  darwin,
+   fetchFromGitHub,
+   flac,
+   fluidsynth,
+@@ -20,10 +19,6 @@
+   # Boolean flags
+   enableSdltest ? (!stdenv.hostPlatform.isDarwin),
+ }:
+-
+-let
+-  inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit AudioToolbox;
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL2_mixer";
+   version = "2.8.1";
+@@ -40,12 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
  
-@@ -101,7 +101,7 @@ buildPythonPackage rec {
-     portmidi
-     SDL2_classic
-     (SDL2_classic_image.override { enableSTB = false; })
--    SDL2_classic_mixer_2_0
-+    SDL2_classic_mixer
-     SDL2_classic_ttf
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ AppKit ];
- 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    AudioToolbox
+-    AudioUnit
+-    CoreServices
+-  ];
+-
+   propagatedBuildInputs = [
+     SDL2
+     flac

@@ -1,98 +1,130 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/tests/incus: fix lvm, zfs, ovs tests
-Date: Sat, 26 Apr 2025 03:51:11 +0000
-Message-ID: <401937.patch.1aa2d898d164@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/tests/incus: give tests unique names
+Date: Sat, 26 Apr 2025 03:51:12 +0000
+Message-ID: <401937.patch.f25d94d9c06e@nixpkgs.nixlore.dev>
 In-Reply-To: <401937@nixpkgs.nixlore.dev>
 References: <401937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401937/commits/1aa2d898d1647b6ba861baa1636f2986a498ef50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401937/commits/f25d94d9c06e595f9369bcb3a8aa31e9b757ca92
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/incus/default.nix     | 37 ++++++++++++++++++++++++++++---
- nixos/tests/incus/incus-tests.nix |  6 -----
- 2 files changed, 34 insertions(+), 9 deletions(-)
+ nixos/tests/incus/default.nix            | 31 +++++++++++++++++-------
+ nixos/tests/incus/incus-tests-module.nix |  5 ++++
+ nixos/tests/incus/incus-tests.nix        |  5 +++-
+ 3 files changed, 31 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/tests/incus/default.nix b/nixos/tests/incus/default.nix
-index 04d2fa4d4299..fb10fa56e0dd 100644
+index fb10fa56e0dd..db8bf44ccf4a 100644
 --- a/nixos/tests/incus/default.nix
 +++ b/nixos/tests/incus/default.nix
-@@ -18,6 +18,29 @@ let
-     };
+@@ -19,6 +19,8 @@ let
  in
  {
-+  all = incusRunTest {
-+    feature.user = true;
-+
-+    instances = {
-+      c1 = {
-+        type = "container";
-+      };
-+
-+      vm1 = {
-+        type = "virtual-machine";
-+      };
-+    };
-+
-+    network = {
-+      ovs = true;
-+    };
-+
-+    storage = {
-+      lvm = true;
-+      zfs = true;
-+    };
-+  };
-+
-   # appArmor = incusRunTest {
-   #   all = true;
-   #   appArmor = true;
-@@ -29,9 +52,9 @@ in
+   all = incusRunTest {
++    name = "all";
++    appArmor = true;
+     feature.user = true;
+ 
+     instances = {
+@@ -41,20 +43,25 @@ in
      };
    };
  
--  # lvm = incusRunTest { storage.lvm = true; };
--  #
--  # openvswitch = incusRunTest { network.ovs = true; };
-+  lvm = incusRunTest { storage.lvm = true; };
+-  # appArmor = incusRunTest {
+-  #   all = true;
+-  #   appArmor = true;
+-  # };
+-
+   container = incusRunTest {
++    name = "container";
 +
-+  openvswitch = incusRunTest { network.ovs = true; };
+     instances.c1 = {
+       type = "container";
+     };
+   };
+ 
+-  lvm = incusRunTest { storage.lvm = true; };
++  lvm = incusRunTest {
++    name = "lvm";
+ 
+-  openvswitch = incusRunTest { network.ovs = true; };
++    storage.lvm = true;
++  };
++
++  openvswitch = incusRunTest {
++    name = "openvswitch";
++
++    network.ovs = true;
++  };
  
    ui = runTest {
      imports = [ ./ui.nix ];
-@@ -44,6 +67,14 @@ in
+@@ -63,12 +70,14 @@ in
+   };
+ 
+   virtual-machine = incusRunTest {
++    name = "virtual-machine";
++
+     instances = {
        vm1 = {
          type = "virtual-machine";
        };
-+
-+      # TODO never becomes available
-+      # csm = {
-+      #   type = "virtual-machine";
-+      #   incusConfig.config = {
-+      #     "security.csm" = true;
-+      #   };
-+      # };
+ 
+-      # TODO never becomes available
++      # disabled because never becomes available
+       # csm = {
+       #   type = "virtual-machine";
+       #   incusConfig.config = {
+@@ -78,5 +87,9 @@ in
      };
    };
  
+-  zfs = incusRunTest { storage.zfs = true; };
++  zfs = incusRunTest {
++    name = "zfs";
++
++    storage.zfs = true;
++  };
+ }
+diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
+index 4f8df4d08c2a..085dbfbc8750 100644
+--- a/nixos/tests/incus/incus-tests-module.nix
++++ b/nixos/tests/incus/incus-tests-module.nix
+@@ -8,6 +8,11 @@ let
+ in
+ {
+   options.tests.incus = {
++    name = lib.mkOption {
++      type = lib.types.str;
++      description = "name appended to test";
++    };
++
+     package = lib.mkPackageOption pkgs "incus" { };
+ 
+     preseed = lib.mkOption {
 diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
-index efc1554f25a6..56ed1f087803 100644
+index 56ed1f087803..ec5a6061b0d2 100644
 --- a/nixos/tests/incus/incus-tests.nix
 +++ b/nixos/tests/incus/incus-tests.nix
-@@ -6,12 +6,6 @@
- }:
+@@ -15,12 +15,15 @@ let
+   ) "" cfg.instances;
+ in
+ {
+-  name = cfg.package.name;
++  name = "${cfg.package.name}-${cfg.name}";
  
- # TODO aarch64 vm filter
--# TODO CSM
--# with subtest("incus-user allows users to create instances"):
--#     server.succeed("su - testuser bash -c 'incus image import ${(images "systemd").container.metadata} ${(images "systemd").container.rootfs} --alias nixos'")
--#     server.succeed("su - testuser bash -c 'incus launch nixos instance2'")
--#     server.wait_for_instance("instance2", "user-1000")
--#
- let
-   cfg = config.tests.incus;
+   meta = {
+     maintainers = lib.teams.lxc.members;
+   };
  
++  # sshBackdoor.enable = true;
++  # enableDebugHook = true;
++
+   nodes.server = {
+     virtualisation = {
+       cores = 2;

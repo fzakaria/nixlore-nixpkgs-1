@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "katjakwast" <katjakwast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libapparmor: fix build if doCheck = false (e.g. on cross)
-Date: Sat, 26 Apr 2025 14:55:40 +0000
-Message-ID: <402049.c2832295909@nixpkgs.nixlore.dev>
-In-Reply-To: <402049@nixpkgs.nixlore.dev>
-References: <402049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: init at 0.4.0-unstable-2025-04-22
+Date: Sat, 26 Apr 2025 14:59:38 +0000
+Message-ID: <401856.rc2061393224@nixpkgs.nixlore.dev>
+In-Reply-To: <401856.rc2061117320@nixpkgs.nixlore.dev>
+References: <401856@nixpkgs.nixlore.dev> <401856.rc2061117320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402049#issuecomment-2832295909
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401856#discussion_r2061393224
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge to staging: https://github.com/NixOS/nixpkgs/actions/runs/14682351168
+> diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  preBuild = ''
+> +    cp -r ${finalAttrs.frontend} ./web/dist
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp $GOPATH/bin/gomuks $out/bin/gomuks-web
+> +  '';
+
+Fair point!

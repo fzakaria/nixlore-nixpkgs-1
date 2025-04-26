@@ -1,15 +1,15 @@
-From: "jervw" <jervw@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpls: 0.13.3 -> 0.14.0
-Date: Sat, 26 Apr 2025 00:50:55 +0000
-Message-ID: <401914.c2831691634@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 00:51:05 +0000
+Message-ID: <401914.merged.1745628665@nixpkgs.nixlore.dev>
 In-Reply-To: <401914@nixpkgs.nixlore.dev>
 References: <401914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401914#issuecomment-2831691634
-X-GitHub-Login: jervw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401914
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0587bb087781334c0881ef540b7d5f690ead86fa.

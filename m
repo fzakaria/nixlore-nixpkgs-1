@@ -1,43 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1363 -> 3.0.1364
-Date: Sat, 26 Apr 2025 06:58:25 +0000
-Message-ID: <401955.patch.5e1bb12915f4@nixpkgs.nixlore.dev>
-In-Reply-To: <401955@nixpkgs.nixlore.dev>
-References: <401955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250423 -> 1.0.2.20250425
+Date: Sat, 26 Apr 2025 06:58:31 +0000
+Message-ID: <401803.c2831915056@nixpkgs.nixlore.dev>
+In-Reply-To: <401803@nixpkgs.nixlore.dev>
+References: <401803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401955/commits/5e1bb12915f486ba2651e40eea556f7fd97ef85b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401803#issuecomment-2831915056
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1363...refs/tags/3.0.1364
+## `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1364/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401803`
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 47b310bc166d..3909db32ae87 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1363";
-+  version = "3.0.1364";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-VcPedb0qTAzZQpHBAcJtZZhBcGasMcBxH9MQ5tnHcks=";
-+    hash = "sha256-BkbOn+HCWVzGQW+glSKm+vAa8ZOQKCEMyL4gUC9e9GM=";
-   };
- 
-   build-system = [ setuptools ];
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

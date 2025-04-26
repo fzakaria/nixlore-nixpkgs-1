@@ -1,15 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python39 bpython sphinx
-Date: Sat, 26 Apr 2025 08:15:05 +0000
-Message-ID: <400126.closed.1745655305@nixpkgs.nixlore.dev>
-In-Reply-To: <400126@nixpkgs.nixlore.dev>
-References: <400126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] puredata: fix build on darwin
+Date: Sat, 26 Apr 2025 09:02:58 +0000
+Message-ID: <400553.c2831976192@nixpkgs.nixlore.dev>
+In-Reply-To: <400553@nixpkgs.nixlore.dev>
+References: <400553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400126
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400553#issuecomment-2831976192
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Lgtm!
+> 
+> I don't have darwin to test on locally, and am not familiar with `--enable-universal`, but looks fine if it's working for you locally 👍
+
+Great! Thanks for checking in! Can you also approve this PR so a committer can get this in easily once they see the approval?
+
+Then this and https://github.com/NixOS/nixpkgs/pull/399548 makes for a nice upgrade of puredata in nixpkgs. 😄

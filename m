@@ -1,19 +1,20 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: mark as insecure
-Date: Sat, 26 Apr 2025 11:00:39 +0000
-Message-ID: <401990.r2795928122@nixpkgs.nixlore.dev>
-In-Reply-To: <401990@nixpkgs.nixlore.dev>
-References: <401990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] meshcentral: 1.1.43 -> 1.1.44
+Date: Sat, 26 Apr 2025 11:01:18 +0000
+Message-ID: <402001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401990#pullrequestreview-2795928122
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402001
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #401574.
 
-After my verification, the vulnerability does exist.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402001
+base-commit: 975e563c8cfcaa332af34787152344d3ce9cee6d

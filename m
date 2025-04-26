@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnmic: 0.40.0 -> 0.41.0
-Date: Sat, 26 Apr 2025 21:27:38 +0000
-Message-ID: <396698.merged.1745702858@nixpkgs.nixlore.dev>
-In-Reply-To: <396698@nixpkgs.nixlore.dev>
-References: <396698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
+Date: Sat, 26 Apr 2025 21:29:59 +0000
+Message-ID: <396940.rc2061625926@nixpkgs.nixlore.dev>
+In-Reply-To: <396940.rc2061624575@nixpkgs.nixlore.dev>
+References: <396940@nixpkgs.nixlore.dev> <396940.rc2061624575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396698
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2061625926
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a5f82f508f74fa2aee0ee8aca934953ab67f354.
+> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
+> @@ -109,7 +113,12 @@ in
+> [...]
+>        systemPackages = [ cfg.package ];
+>        etc = {
+> -        "openvpn3/netcfg.json".source = json.generate "netcfg.json" cfg.netcfg.settings;
+> +        "openvpn3/netcfg.json".source = json.generate "netcfg.json" (
+> +          let
+> +            netcfg = cfg.netcfg.settings;
+> +          in
+> +          if netcfg.systemd_resolved then netcfg else builtins.removeAttrs netcfg [ "systemd_resolved" ]
+
+By the way, is there a way to describe this via option definition?

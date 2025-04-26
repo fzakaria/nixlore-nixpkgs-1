@@ -1,47 +1,115 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libselinux: fix build for musl
-Date: Sat, 26 Apr 2025 13:27:59 +0000
-Message-ID: <402027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libselinux: fix build for musl
+Date: Sat, 26 Apr 2025 13:28:00 +0000
+Message-ID: <402027.patch.a1d539f8eecf@nixpkgs.nixlore.dev>
+In-Reply-To: <402027@nixpkgs.nixlore.dev>
+References: <402027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402027/commits/a1d539f8eecffd258f3ed1ccc3a055aed56fbaa1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: 05494899af53 ("libselinux: fix build on 32-bit LFS platforms")
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../li/libselinux/fix-build-32bit-lfs.patch   | 51 ++++---------------
+ pkgs/by-name/li/libselinux/package.nix        |  4 +-
+ 2 files changed, 13 insertions(+), 42 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402027
-base-commit: bbc9199cc0a899314bd6961dae2b868637617a5d
+diff --git a/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch b/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch
+index 2fed4f2cee8d..ad9e91e652c8 100644
+--- a/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch
++++ b/pkgs/by-name/li/libselinux/fix-build-32bit-lfs.patch
+@@ -1,40 +1,3 @@
+-From 86211534862622124d26e8570034efc1f5d78823 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?=D0=BD=D0=B0=D0=B1?= <nabijaczleweli@nabijaczleweli.xyz>
+-Date: Sat, 22 Feb 2025 23:09:30 +0100
+-Subject: [PATCH] Inject matchpathcon_filespec_add64() if
+- !defined(__INO_T_MATCHES_INO64_T) instead of using __BITS_PER_LONG < 64 as
+- proxy
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-The __INO_T_MATCHES_INO64_T is defined
+-if ino_t would be the same size as ino64_t
+-if -D_FILE_OFFSET_BITS=64 were not defined.
+-
+-This is /exactly/ what
+-  /* ABI backwards-compatible shim for non-LFS 32-bit systems */
+-  #if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && __BITS_PER_LONG < 64
+-is trying to get at, but currently fails because x32/RV32 are "LFS"
+-with 32-bit longs and 64-bit time_ts natively.
+-
+-Thus, the
+-  static_assert(sizeof(unsigned long) == sizeof(__ino_t), "inode size mismatch");
+-assertion fails (__ino_t is the "kernel ino_t" type,
+-which generally corresponds to the kernel's ulong, which is u64 on x32).
+-
+-glibc headers allow us to check the condition we care about directly.
+-
+-Fixes: commit 9395cc0322 ("Always build for LFS mode on 32-bit archs.")
+-Closes: #463
+-Closes: Debian#1098481
+-Signed-off-by: наб <nabijaczleweli@nabijaczleweli.xyz>
+-Cc: Alba Mendez <me@alba.sh>
+----
+- libselinux/include/selinux/selinux.h | 2 +-
+- libselinux/src/matchpathcon.c        | 4 ++--
+- 2 files changed, 3 insertions(+), 3 deletions(-)
+-
+ diff --git libselinux/include/selinux/selinux.h libselinux/include/selinux/selinux.h
+ index f3cf5a209..f64896b7a 100644
+ --- libselinux/include/selinux/selinux.h
+@@ -44,7 +7,7 @@ index f3cf5a209..f64896b7a 100644
+     use the latter of the two specifications based on their order in the 
+     file contexts configuration.  Return the used specification index. */
+ -#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && __BITS_PER_LONG < 64
+-+#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && !defined(__INO_T_MATCHES_INO64_T)
+++#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && defined(__INO64_T_TYPE) && !defined(__INO_T_MATCHES_INO64_T)
+  #define matchpathcon_filespec_add matchpathcon_filespec_add64
+  #endif
+  extern int matchpathcon_filespec_add(ino_t ino, int specind, const char *file);
+@@ -57,16 +20,22 @@ index 51f0e4ff9..ab7c3090a 100644
+  }
+  
+ -#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && __BITS_PER_LONG < 64
+-+#if defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && !defined(__INO_T_MATCHES_INO64_T)
+++#if (defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64) && defined(__INO64_T_TYPE) && !defined(__INO_T_MATCHES_INO64_T)
+  /* alias defined in the public header but we undefine it here */
+  #undef matchpathcon_filespec_add
+  
+-@@ -282,7 +282,7 @@ int matchpathcon_filespec_add(unsigned long ino, int specind,
++@@ -280,9 +280,13 @@ int matchpathcon_filespec_add(unsigned long ino, int specind,
++ {
++ 	return matchpathcon_filespec_add64(ino, specind, file);
+  }
+++#elif (defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64) || defined(__INO_T_MATCHES_INO64_T)
+++
+++static_assert(sizeof(uint64_t) == sizeof(ino_t), "inode size mismatch");
+++
+  #else
+  
+ -static_assert(sizeof(unsigned long) == sizeof(ino_t), "inode size mismatch");
+-+static_assert(sizeof(uint64_t) == sizeof(ino_t), "inode size mismatch");
+++static_assert(sizeof(uint32_t) == sizeof(ino_t), "inode size mismatch");
+  
+  #endif
+  
+diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
+index 4aec113dc9fe..9c799e0199bc 100644
+--- a/pkgs/by-name/li/libselinux/package.nix
++++ b/pkgs/by-name/li/libselinux/package.nix
+@@ -57,7 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
+     })
+ 
+-    # PR: https://github.com/SELinuxProject/selinux/pull/464
++    # commit 5c3fcbd931b7f9752b5ce29cec3b6813991d61c0 plus an additional
++    # fix for a musl build regression caused by that commit:
++    # https://lore.kernel.org/selinux/20250426151356.7116-2-hi@alyssa.is/
+     # Fix build on 32-bit LFS platforms
+     ./fix-build-32bit-lfs.patch
+   ];

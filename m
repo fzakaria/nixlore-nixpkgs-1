@@ -1,31 +1,32 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldeep: unbreak by relaxing termcolor
-Date: Sat, 26 Apr 2025 16:15:30 +0000
-Message-ID: <402068.patch.5ace94005e4e@nixpkgs.nixlore.dev>
-In-Reply-To: <402068@nixpkgs.nixlore.dev>
-References: <402068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2_mixer: fix configure warnings
+Date: Sat, 26 Apr 2025 16:17:19 +0000
+Message-ID: <402066.rc2061447923@nixpkgs.nixlore.dev>
+In-Reply-To: <402066.patch.a5e6bd6c14d4@nixpkgs.nixlore.dev>
+References: <402066@nixpkgs.nixlore.dev> <402066.patch.a5e6bd6c14d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402068/commits/5ace94005e4e7a1ceabb359e2adccf541fb43f0e
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402066#discussion_r2061447923
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/294996567
----
- pkgs/by-name/ld/ldeep/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/sd/SDL2_mixer/package.nix b/pkgs/by-name/sd/SDL2_mixer/package.nix
+> @@ -38,11 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    AudioToolbox
+> -    AudioUnit
+> -    CoreServices
+> -  ];
+> +  buildInputs =
+> +    [
+> +      wavpack
+> +      libxmp
 
-diff --git a/pkgs/by-name/ld/ldeep/package.nix b/pkgs/by-name/ld/ldeep/package.nix
-index 26fd82f30d60..029e19d5c9ad 100644
---- a/pkgs/by-name/ld/ldeep/package.nix
-+++ b/pkgs/by-name/ld/ldeep/package.nix
-@@ -17,6 +17,7 @@ python3.pkgs.buildPythonApplication rec {
-   };
- 
-   pythonRelaxDeps = [
-+    "termcolor"
-     "cryptography"
-     "ldap3-bleeding-edge"
-   ];
+`libxmp` does not have a maintainer listed in nixpkgs. SDL2_mixer would be the biggest dependent for it.
+How much do you expect libxmp things to break, and might it make sense to adopt it if it now takes some load?
+
+Upstream maintenance seems slow but acceptable. Your PR is fixing actual issues. I will certainly *not* block this over lack of maintenance. But might be relevant to consider.
+
+Seeing as SDL2_mixer doesn't have a maintainer either, it probably doesn't matter anyways...

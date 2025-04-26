@@ -1,19 +1,19 @@
-From: "axelf4" <axelf4@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc15, gccgo15, gfortran15, gnat15: init at 15.1.0
-Date: Sat, 26 Apr 2025 16:30:24 +0000
-Message-ID: <401948.r2796260512@nixpkgs.nixlore.dev>
-In-Reply-To: <401948@nixpkgs.nixlore.dev>
-References: <401948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] home-assistant-custom-components.benqprojector: init at 0.1.3
+Date: Sat, 26 Apr 2025 16:31:07 +0000
+Message-ID: <401747.c2832418291@nixpkgs.nixlore.dev>
+In-Reply-To: <401747@nixpkgs.nixlore.dev>
+References: <401747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401948#pullrequestreview-2796260512
-X-GitHub-Login: axelf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401747#issuecomment-2832418291
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Bot-based backport to release-24.11, triggered by a label in https://github.com/NixOS/nixpkgs/pull/400094.
 
-:+1: Tested `gcc15` on `x86_64-linux`.
+You are not a bot, are you?
 
-Reviewed-by: axelf4 <axelf4@users.noreply.github.com>
+Anyway, the cherry-pick itself looks good.

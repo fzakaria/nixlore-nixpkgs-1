@@ -1,27 +1,47 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trash-d: init at 20
-Date: Sat, 26 Apr 2025 19:28:03 +0000
-Message-ID: <402078.rc2061557225@nixpkgs.nixlore.dev>
-In-Reply-To: <402078.patch.e21bfdc66f1e@nixpkgs.nixlore.dev>
-References: <402078@nixpkgs.nixlore.dev> <402078.patch.e21bfdc66f1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] send: 3.4.23 -> 3.4.25
+Date: Sat, 26 Apr 2025 19:28:09 +0000
+Message-ID: <402098.c2832550830@nixpkgs.nixlore.dev>
+In-Reply-To: <402098@nixpkgs.nixlore.dev>
+References: <402098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402078#discussion_r2061557225
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402098#issuecomment-2832550830
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trash-d/package.nix b/pkgs/by-name/tr/trash-d/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +    # don't compile as static binary
-> +    substituteInPlace dub.json \
-> +      --replace-fail '["-static"]' '[]'
-> +
-> +    # configure the default task for `just`
-> +    substituteInPlace Justfile \
-> +      --replace-fail '@just --list' '@just all'
+## `nixpkgs-review` result
 
-Wouldn't a patch be more suitable for this...?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402098`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- send
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- send
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- send
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- send

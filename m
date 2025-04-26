@@ -1,13 +1,13 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
-Date: Sat, 26 Apr 2025 21:29:59 +0000
-Message-ID: <396940.rc2061625926@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 21:45:39 +0000
+Message-ID: <396940.rc2061628699@nixpkgs.nixlore.dev>
 In-Reply-To: <396940.rc2061624575@nixpkgs.nixlore.dev>
 References: <396940@nixpkgs.nixlore.dev> <396940.rc2061624575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2061625926
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2061628699
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          in
 > +          if netcfg.systemd_resolved then netcfg else builtins.removeAttrs netcfg [ "systemd_resolved" ]
 
-By the way, is there a way to describe this via option definition?
+Not if you want systemd_resolved defined as an option, and not just freeform value.
+
+Value removal can also be done using `mkOption` `apply` attr

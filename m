@@ -1,42 +1,85 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lintspec: fetch-cargo-vendor-util fails during build
-Date: Fri, 25 Apr 2025 23:32:43 +0000
-Message-ID: <385366.c2831607639@nixpkgs.nixlore.dev>
-In-Reply-To: <385366@nixpkgs.nixlore.dev>
-References: <385366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmatrix: refactor and adopt
+Date: Sat, 26 Apr 2025 12:06:11 +0000
+Message-ID: <385212.c2832067443@nixpkgs.nixlore.dev>
+In-Reply-To: <385212@nixpkgs.nixlore.dev>
+References: <385212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385366#issuecomment-2831607639
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385212#issuecomment-2832067443
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, interesting...
-@sybereal if it's OK, I would like to learn more about your setup. 
+## `nixpkgs-review` result
 
-- Which Nix variant are you using?
-  - Nix, Determinate Nix, Lix?
-- What is your `ssl-cert-path` if you run `nix config show`
-  - is it configured explicitly in `/etc/nix/nix.conf`?
-- Is `$NIX_SSL_CERT_FILE` set in your normal shell environment
-  - If yes, what is it set to?
-- What is the `$NIX_SSL_CERT_FILE` set in FOD-based fetchers?
-  - You can check it by applying this patch to your local checkout of nixpkgs,
-and then running `nix-build -A mdbook.cargoDeps.vendorStaging --check`
-```diff
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index 5f5a16440778..c35ed125a3ea 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -70,6 +70,9 @@ let
-           cd "$cargoRoot"
-         fi
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-+        echo "cert file: $NIX_SSL_CERT_FILE"
-+        exit 1
-+
-         fetch-cargo-vendor-util create-vendor-staging ./Cargo.lock "$out"
+Command: `nixpkgs-review pr 385212`
 
-         runHook postBuild
- ```
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14680909676
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-385212-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/wsbiy28xbn7fnfj7fmlblwadcp4d5abg-cmatrix-2.0 \
+  /nix/store/p73sjx6596w76vrrjjzl94m4w8868aix-hollywood-1.22
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-385212-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/b3n5av7ldl8a2575ldsyl816wgsqvqcr-cmatrix-2.0 \
+  /nix/store/xyx4iv86pxff0yhyhi393bavc1hdbyz8-hollywood-1.22
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-385212-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/194hs0gbbdcd7sqfvgjyjq81b9k7vwf5-cmatrix-2.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cmatrix
+- hollywood
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cmatrix
+- hollywood
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cmatrix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cmatrix

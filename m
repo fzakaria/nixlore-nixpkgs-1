@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python313Packages.restview: fix typo
-Date: Sat, 26 Apr 2025 06:32:24 +0000
-Message-ID: <401850.c2831901912@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 06:32:44 +0000
+Message-ID: <401850.c2831902072@nixpkgs.nixlore.dev>
 In-Reply-To: <401850@nixpkgs.nixlore.dev>
 References: <401850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401850#issuecomment-2831901912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401850#issuecomment-2831902072
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

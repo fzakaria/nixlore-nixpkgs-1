@@ -1,47 +1,144 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <jolars@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.download: init at 0.3.5
-Date: Sat, 26 Apr 2025 21:33:44 +0000
-Message-ID: <402140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.download: init at 0.3.5
+Date: Sat, 26 Apr 2025 21:33:45 +0000
+Message-ID: <402140.patch.097457111f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <402140@nixpkgs.nixlore.dev>
+References: <402140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402140/commits/097457111f7c11cd49e80d4d072fdc849e249947
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the python library download (https://pypi.org/project/download/)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/download/default.nix       | 43 +++++++++++++++
+ .../python-modules/sortedl1/default.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 99 insertions(+)
+ create mode 100644 pkgs/development/python-modules/download/default.nix
+ create mode 100644 pkgs/development/python-modules/sortedl1/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402140
-base-commit: f5bd42adeeea35ee5d10490f691f5597577466e1
+diff --git a/pkgs/development/python-modules/download/default.nix b/pkgs/development/python-modules/download/default.nix
+new file mode 100644
+index 000000000000..7ba6e55f2d52
+--- /dev/null
++++ b/pkgs/development/python-modules/download/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  wheel,
++  requests,
++  six,
++  tqdm,
++}:
++
++buildPythonPackage rec {
++  pname = "download";
++  version = "0.3.5";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-iEqIVHWzzb7Aqid+QWQ5lcM5Sh4GSggW9T//rko4ITA=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    requests
++    six
++    tqdm
++  ];
++
++  pythonImportsCheck = [
++    "download"
++  ];
++
++  meta = {
++    description = "Quick module to help downloading files using python";
++    homepage = "https://github.com/choldgraf/download";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ jolars ];
++  };
++}
+diff --git a/pkgs/development/python-modules/sortedl1/default.nix b/pkgs/development/python-modules/sortedl1/default.nix
+new file mode 100644
+index 000000000000..49ec1250b7c1
+--- /dev/null
++++ b/pkgs/development/python-modules/sortedl1/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pytestCheckHook,
++  pybind11,
++  scikit-build-core,
++  numpy,
++  scikit-learn,
++  scipy,
++  cmake,
++  ninja,
++}:
++
++buildPythonPackage rec {
++  pname = "sortedl1";
++  version = "1.1.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-bon1d6r18eayuqhhK8zAckFWGSilX3eUc213HSeO2dQ=";
++  };
++
++  build-system = [
++    pybind11
++    scikit-build-core
++    cmake
++    ninja
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  dependencies = [
++    numpy
++    scikit-learn
++    scipy
++  ];
++
++  pythonImportsCheck = [
++    "sortedl1"
++  ];
++
++  nativeBuildInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Sorted L-One Penalized Estimation";
++    homepage = "https://jolars.github.io/sortedl1/";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ jolars ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbd80431a5b1..d239387b3a68 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4165,6 +4165,8 @@ self: super: with self; {
+ 
+   doubleratchet = callPackage ../development/python-modules/doubleratchet { };
+ 
++  download = callPackage ../development/python-modules/download { };
++
+   downloader-cli = callPackage ../development/python-modules/downloader-cli { };
+ 
+   doxmlparser = callPackage ../development/tools/documentation/doxygen/doxmlparser.nix { };

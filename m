@@ -1,43 +1,113 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-lambda: 1.8.3 -> 1.8.4
-Date: Sat, 26 Apr 2025 17:45:42 +0000
-Message-ID: <402084.patch.13c75fd38ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <402084@nixpkgs.nixlore.dev>
-References: <402084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: add installCheckPhase
+Date: Sat, 26 Apr 2025 17:49:42 +0000
+Message-ID: <402056.c2832480031@nixpkgs.nixlore.dev>
+In-Reply-To: <402056@nixpkgs.nixlore.dev>
+References: <402056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402084/commits/13c75fd38ea18a230e96aa0e32fee6230916ca8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402056#issuecomment-2832480031
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-lambda/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+# [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
 
-diff --git a/pkgs/by-name/ca/cargo-lambda/package.nix b/pkgs/by-name/ca/cargo-lambda/package.nix
-index 048966ee8ba5..6377cfbbae2c 100644
---- a/pkgs/by-name/ca/cargo-lambda/package.nix
-+++ b/pkgs/by-name/ca/cargo-lambda/package.nix
-@@ -14,17 +14,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-lambda";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-lambda";
-     repo = "cargo-lambda";
-     tag = "v${version}";
--    hash = "sha256-XaCbKasPFmhoiZymnP7aeRkz0za4cJeA98uWkgotuZ8=";
-+    hash = "sha256-v4QWHbgxzizB1Za2jRi0YxCCqnympHGzOioNFk0DED4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-gqahTN7wV4xn4xQK+fDnjxtAFp4LSvI3H93XQgHf4fM=";
-+  cargoHash = "sha256-MTI+ESP0DLGjNoVZjMCpD2IXxkP7IXpB3AlSTpUf3rM=";
- 
-   nativeCheckInputs = [ cacert ];
- 
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14683544816
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402056`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402056`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402056`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402056`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml

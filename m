@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 8.0.2 -> 8.0.3
-Date: Sat, 26 Apr 2025 16:06:49 +0000
-Message-ID: <401458.c2832367885@nixpkgs.nixlore.dev>
-In-Reply-To: <401458@nixpkgs.nixlore.dev>
-References: <401458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: fix cross build
+Date: Sat, 26 Apr 2025 16:19:07 +0000
+Message-ID: <401554.r2796223214@nixpkgs.nixlore.dev>
+In-Reply-To: <401554@nixpkgs.nixlore.dev>
+References: <401554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401458#issuecomment-2832367885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401554#pullrequestreview-2796223214
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #402067
+Approved.
+
+Thanks @LordGrimmauld!
+
+At some point I planned on setting `strictDeps = true` on all the package I maintain, but never got around to it. I should get back to that :sweat_smile:.
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>

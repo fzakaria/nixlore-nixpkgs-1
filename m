@@ -1,32 +1,24 @@
-From: "tempergate" <kate@tempergate.co.uk>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update nh.nix to prevent uses NH_FLAKE instead of FLAKE
-Date: Sat, 26 Apr 2025 22:44:13 +0000
-Message-ID: <402161.patch.860541165fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <402161@nixpkgs.nixlore.dev>
-References: <402161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove useFetchCargoVendor
+Date: Sat, 26 Apr 2025 22:46:37 +0000
+Message-ID: <402152.c2832684377@nixpkgs.nixlore.dev>
+In-Reply-To: <402152@nixpkgs.nixlore.dev>
+References: <402152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402161/commits/860541165fdbceb54f664eb7af5b4e3c9ff4341d
-X-GitHub-Login: tempergate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402152#issuecomment-2832684377
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-! nh 4.0.0 now uses NH_FLAKE instead of FLAKE, please modify your configuration (nh/src/main.rs:46)
----
- nixos/modules/programs/nh.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I don't have anything against the removal from the docs.
 
-diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-index 21ffa5cc17d2..4ad85028561d 100644
---- a/nixos/modules/programs/nh.nix
-+++ b/nixos/modules/programs/nh.nix
-@@ -77,7 +77,7 @@ in
-     environment = lib.mkIf cfg.enable {
-       systemPackages = [ cfg.package ];
-       variables = lib.mkIf (cfg.flake != null) {
--        FLAKE = cfg.flake;
-+        NH_FLAKE = cfg.flake;
-       };
-     };
- 
+`useFetchCargoVendor = true` is a NOOP for 25.05, but required if we want to backport PRs to 24.11
+So: it doesn't hurt if it's there.
+After 24.11 goes out of support we'll have no reason to keep setting it, then we can get rid of it.
+
+
+My view is, reviewers should either ignore it or recommend adding it (stating that it is required for an easy backport).
+I don't know why people would recommend removing it, though.
+Where are people nitpicking about this? Could you share a link?

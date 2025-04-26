@@ -1,46 +1,39 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openbao: Install bash shell completions
-Date: Sat, 26 Apr 2025 15:24:49 +0000
-Message-ID: <402063.patch.3952f1a06eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openbao: Don't use explicit Go version
+Date: Sat, 26 Apr 2025 15:24:50 +0000
+Message-ID: <402063.patch.f503fd25a09a@nixpkgs.nixlore.dev>
 In-Reply-To: <402063@nixpkgs.nixlore.dev>
 References: <402063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402063/commits/3952f1a06eb6ef8c46b6e5ed84a918ec9cd7917c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402063/commits/f503fd25a09a87925ae34f04c7a4e66098fc245f
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openbao/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/op/openbao/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index ab59f23068a4..a66e487207dd 100644
+index a66e487207dd..6d0f3262cf10 100644
 --- a/pkgs/by-name/op/openbao/package.nix
 +++ b/pkgs/by-name/op/openbao/package.nix
-@@ -3,6 +3,7 @@
+@@ -2,7 +2,6 @@
+   lib,
    fetchFromGitHub,
    buildGoModule,
-   go_1_24,
-+  installShellFiles,
+-  go_1_24,
+   installShellFiles,
    versionCheckHook,
    nix-update-script,
-   nixosTests,
-@@ -43,8 +44,15 @@ buildGoModule.override { go = go_1_24; } (finalAttrs: {
-     cp -r --no-preserve=mode ${finalAttrs.passthru.ui} http/web_ui
-   '';
+@@ -13,7 +12,7 @@
+   withHsm ? stdenvNoCC.hostPlatform.isLinux,
+ }:
  
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-   postInstall = ''
-     mv $out/bin/openbao $out/bin/bao
-+
-+    # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
-+    installShellCompletion --bash --name bao <(echo complete -C "$out/bin/bao" bao)
-   '';
+-buildGoModule.override { go = go_1_24; } (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "openbao";
+   version = "2.2.1";
  
-   nativeInstallCheckInputs = [

@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "freddydumont" <freddydumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appvm: unstable-2021-12-20 -> 0.6
-Date: Sat, 26 Apr 2025 21:03:11 +0000
-Message-ID: <400576.c2832614929@nixpkgs.nixlore.dev>
-In-Reply-To: <400576@nixpkgs.nixlore.dev>
-References: <400576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mocket: disable test_httprettish_httpx_session on darwin
+Date: Sat, 26 Apr 2025 22:11:01 +0000
+Message-ID: <400644.c2832653173@nixpkgs.nixlore.dev>
+In-Reply-To: <400644@nixpkgs.nixlore.dev>
+References: <400644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400576#issuecomment-2832614929
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400644#issuecomment-2832653173
+X-GitHub-Login: freddydumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+is there anything blocking a merge for this PR?

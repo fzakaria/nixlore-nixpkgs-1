@@ -1,45 +1,87 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "Christopher Schnick" <crschnick@xpipe.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpipe: 14.2 -> 16.4.1
-Date: Sat, 26 Apr 2025 16:25:00 +0000
-Message-ID: <402070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpipe: 14.2 -> 16.4.1
+Date: Sat, 26 Apr 2025 16:25:01 +0000
+Message-ID: <402070.patch.5aba71fa5ff6@nixpkgs.nixlore.dev>
+In-Reply-To: <402070@nixpkgs.nixlore.dev>
+References: <402070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402070/commits/5aba71fa5ff6d2692954b0b34dc76acd423a6d72
 X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xp/xpipe/package.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402070
-base-commit: d861934f5b38601ee946bf4d5a2ceea017cf2b3d
+diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
+index 073fda85e381..67c153fb2983 100644
+--- a/pkgs/by-name/xp/xpipe/package.nix
++++ b/pkgs/by-name/xp/xpipe/package.nix
+@@ -39,7 +39,7 @@ let
+ 
+   hash =
+     {
+-      x86_64-linux = "sha256-u2T2pKO+rOs29Un8dKc+sUqBJiruu6GS6wzrJhKKW9Y=";
++      x86_64-linux = "sha256-Ma2WWknZ0rF9NZNqOaPyQ2eil34HWmgSIHMnfaSaFjs=";
+     }
+     .${system} or throwSystem;
+ 
+@@ -48,7 +48,7 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "xpipe";
+-  version = "14.2";
++  version = "16.4.1";
+ 
+   src = fetchzip {
+     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
+@@ -90,7 +90,7 @@ stdenvNoCC.mkDerivation rec {
+     categories = [ "Network" ];
+     comment = "Your entire server infrastructure at your fingertips";
+     desktopName = displayname;
+-    exec = "/opt/${pname}/cli/bin/xpipe open %U";
++    exec = "/opt/${pname}/bin/xpipe open %U";
+     genericName = "Shell connection hub";
+     icon = "/opt/${pname}/logo.png";
+     name = displayname;
+@@ -104,22 +104,19 @@ stdenvNoCC.mkDerivation rec {
+     cp -r ./ $out/opt/$pkg
+ 
+     mkdir -p "$out/bin"
+-    ln -s "$out/opt/$pkg/cli/bin/xpipe" "$out/bin/$pkg"
++    ln -s "$out/opt/$pkg/bin/xpipe" "$out/bin/$pkg"
+ 
+     mkdir -p "$out/share/applications"
+     cp -r "${desktopItem}/share/applications/" "$out/share/"
+ 
+-    mkdir -p "$out/etc/bash_completion.d"
+-    ln -s "$out/opt/$pkg/cli/xpipe_completion" "$out/etc/bash_completion.d/$pkg"
+-
+     substituteInPlace "$out/share/applications/${displayname}.desktop" --replace "Exec=" "Exec=$out"
+     substituteInPlace "$out/share/applications/${displayname}.desktop" --replace "Icon=" "Icon=$out"
+ 
+-    mv "$out/opt/$pkg/app/bin/xpiped" "$out/opt/$pkg/app/bin/xpiped_raw"
+-    mv "$out/opt/$pkg/app/lib/app/xpiped.cfg" "$out/opt/$pkg/app/lib/app/xpiped_raw.cfg"
+-    mv "$out/opt/$pkg/app/scripts/xpiped_debug.sh" "$out/opt/$pkg/app/scripts/xpiped_debug_raw.sh"
++    mv "$out/opt/$pkg/bin/xpiped" "$out/opt/$pkg/bin/xpiped_raw"
++    mv "$out/opt/$pkg/lib/app/xpiped.cfg" "$out/opt/$pkg/lib/app/xpiped_raw.cfg"
++    mv "$out/opt/$pkg/scripts/xpiped_debug.sh" "$out/opt/$pkg/scripts/xpiped_debug_raw.sh"
+ 
+-    makeShellWrapper "$out/opt/$pkg/app/bin/xpiped_raw" "$out/opt/$pkg/app/bin/xpiped" \
++    makeShellWrapper "$out/opt/$pkg/bin/xpiped_raw" "$out/opt/$pkg/bin/xpiped" \
+       --prefix LD_LIBRARY_PATH : "${
+         lib.makeLibraryPath [
+           fontconfig
+@@ -129,7 +126,8 @@ stdenvNoCC.mkDerivation rec {
+           socat
+         ]
+       }"
+-    makeShellWrapper "$out/opt/$pkg/app/scripts/xpiped_debug_raw.sh" "$out/opt/$pkg/app/scripts/xpiped_debug.sh" \
++
++    makeShellWrapper "$out/opt/$pkg/scripts/xpiped_debug_raw.sh" "$out/opt/$pkg/scripts/xpiped_debug.sh" \
+       --prefix LD_LIBRARY_PATH : "${
+         lib.makeLibraryPath [
+           fontconfig

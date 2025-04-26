@@ -1,19 +1,19 @@
-From: "Crdr0122" <Crdr0122@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: Allow enabling text-input-v3 for electron apps using wayland
-Date: Fri, 25 Apr 2025 18:13:13 +0000
-Message-ID: <394395.c2831100163@nixpkgs.nixlore.dev>
-In-Reply-To: <394395@nixpkgs.nixlore.dev>
-References: <394395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnotify: 0.8.4 -> 0.8.6
+Date: Sat, 26 Apr 2025 04:28:43 +0000
+Message-ID: <394442.r2795735971@nixpkgs.nixlore.dev>
+In-Reply-To: <394442@nixpkgs.nixlore.dev>
+References: <394442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394395#issuecomment-2831100163
-X-GitHub-Login: Crdr0122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394442#pullrequestreview-2795735971
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > V3 in electron apps currently doesn't support continuously backspacing all the way, it will get stuck
-> 
-> But neither does v1? With `google-chrome-stable --enable-wayland-ime --wayland-text-input-version=1 --disable-features=WaylandTextInputV3` backspace in the address bar is still getting stuck on Hyprland.
+Approved.
 
-Sorry, then I may have been mistaken since I don't really use hyprland that often. I dont think this does changes the point in the issue and a way to globally enable v3 for electron apps is great
+Thanks!
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>

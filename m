@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/starship: add transientPrompt option set for starship on fish shells
-Date: Sat, 26 Apr 2025 06:50:41 +0000
-Message-ID: <400431.merged.1745650241@nixpkgs.nixlore.dev>
-In-Reply-To: <400431@nixpkgs.nixlore.dev>
-References: <400431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.spacy: cleanup, mark as broken
+Date: Sat, 26 Apr 2025 07:08:48 +0000
+Message-ID: <400518.c2831920173@nixpkgs.nixlore.dev>
+In-Reply-To: <400518@nixpkgs.nixlore.dev>
+References: <400518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400431
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400518#issuecomment-2831920173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 740d16c45a4914751fc51902e224f5a01fb65831.
+> this is causing many ai related packages to fail. Is there another PR or issue for me to subscribe to with details of what's broken being fixed?
+
+I don't think so. Could you please open a "Build failure" issue?

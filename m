@@ -1,75 +1,60 @@
-From: "Petr Hodina" <phodina@protonmail.com>
+From: "Petr Hodina" <petr.hodina@luxonis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] pybind-11-mkdoc: init at 0-unstable-2023-02-08
-Date: Sat, 26 Apr 2025 13:10:36 +0000
-Message-ID: <402019.patch.a59f0a67a356@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] depthai-data: 0-unstable-2025-05-22
+Date: Sat, 26 Apr 2025 13:10:37 +0000
+Message-ID: <402019.patch.a4796c3d1278@nixpkgs.nixlore.dev>
 In-Reply-To: <402019@nixpkgs.nixlore.dev>
 References: <402019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019/commits/a59f0a67a356a99f4daaf8cab0141ef95a970814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019/commits/a4796c3d127838d9d8c98e5ec3f1664a2be5eda5
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pybind11-mkdoc/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybind11-mkdoc/default.nix
+ pkgs/by-name/de/depthai-data/package.nix | 35 ++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/de/depthai-data/package.nix
 
-diff --git a/pkgs/development/python-modules/pybind11-mkdoc/default.nix b/pkgs/development/python-modules/pybind11-mkdoc/default.nix
+diff --git a/pkgs/by-name/de/depthai-data/package.nix b/pkgs/by-name/de/depthai-data/package.nix
 new file mode 100644
-index 000000000000..d5fb9092c301
+index 000000000000..e0e01b64d14e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybind11-mkdoc/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/de/depthai-data/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
++  stdenvNoCC,
 +  fetchFromGitHub,
-+  buildPythonPackage,
-+  flit-core,
-+  docutils,
-+  libclang,
-+  clang,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pybind11_mkdoc";
-+  version = "0-unstable-2023-02-08";
-+  pyproject = true;
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "depthai-data";
++  # DepthAI v3.0.0-beta.1
++  version = "0-unstable-2025-05-22";
 +
 +  src = fetchFromGitHub {
-+    owner = "pybind";
-+    repo = "pybind11_mkdoc";
-+    rev = "42fbf377824185e255b06d68fa70f4efcd569e2d";
-+    hash = "sha256-rXcJkOrxOGr1Ou+BuQYZzJTw8BV3h71/uYkpnMbP3Q0=";
++    owner = "phodina";
++    repo = "depthai-data";
++    rev = "3b7dc1d3ddde1961c5d47b5188993fc9b3860349";
++    hash = "sha256-wdgPziAilht/e3LEjSnYPwfbNgrG22fXdA0cQ6wl4zE=";
 +  };
 +
-+  nativeBuildInputs = [ flit-core ];
-+  propagatedBuildInputs = [
-+    docutils
-+    libclang
-+  ];
++  # No build phase needed, this is just data
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/share/resources
++    cp -r * $out/share/resources/
++    rm $out/share/resources/README.md
++  '';
 +
 +  meta = {
-+    description = "Docstring extraction tool for pybind11 C++ bindings";
-+    homepage = "https://github.com/pybind/pybind11_mkdoc";
++    description = "DepthAI camera calibration and neural network data files";
++    homepage = "https://github.com/phodina/depthai-data";
 +    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ phodina ];
-+    mainProgram = "pybind11_mkdoc";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fbd80431a5b1..5486919eef9d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12027,6 +12027,8 @@ self: super: with self; {
- 
-   pybind11-abseil = callPackage ../development/python-modules/pybind11-abseil { };
- 
-+  pybind11-mkdoc = callPackage ../development/python-modules/pybind11-mkdoc { };
-+
-   pybind11-protobuf = callPackage ../development/python-modules/pybind11-protobuf { };
- 
-   pybind11-stubgen = callPackage ../development/python-modules/pybind11-stubgen { };
++})

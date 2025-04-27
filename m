@@ -1,17 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.22.1 -> 1.23.0
-Date: Sun, 27 Apr 2025 17:40:35 +0000
-Message-ID: <402324.r2797702393@nixpkgs.nixlore.dev>
-In-Reply-To: <402324@nixpkgs.nixlore.dev>
-References: <402324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nolibc: init
+Date: Sun, 27 Apr 2025 17:41:17 +0000
+Message-ID: <402322.c2833564843@nixpkgs.nixlore.dev>
+In-Reply-To: <402322@nixpkgs.nixlore.dev>
+References: <402322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402324#pullrequestreview-2797702393
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402322#issuecomment-2833564843
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+@alyssais We already have `stdenvNoLibc` and `clangNoLibc` and such in nixpkgs, so I think it would be unnecessarily confusing for people looking for nolibc.

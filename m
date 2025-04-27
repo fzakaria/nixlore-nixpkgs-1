@@ -1,30 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitSetupHook: init
-Date: Sun, 27 Apr 2025 22:18:12 +0000
-Message-ID: <402320.rc2062734447@nixpkgs.nixlore.dev>
-In-Reply-To: <402320.patch.05401247c609@nixpkgs.nixlore.dev>
-References: <402320@nixpkgs.nixlore.dev> <402320.patch.05401247c609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdrPlugins: Update markad and nopacity
+Date: Sun, 27 Apr 2025 22:19:29 +0000
+Message-ID: <402269.c2833666358@nixpkgs.nixlore.dev>
+In-Reply-To: <402269@nixpkgs.nixlore.dev>
+References: <402269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#discussion_r2062734447
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402269#issuecomment-2833666358
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitSetupHook/package.nix b/pkgs/by-name/gi/gitSetupHook/package.nix
-> @@ -0,0 +1,13 @@
-> [...]
-> +  makeSetupHook,
-> +}:
-> +
-> +makeSetupHook {
-> +  name = "gitSetupHook";
-> +
-> +  substitutions = {
-> +    gitMinimal = "${gitMinimal}/bin/git";
+## `nixpkgs-review` result
 
-```suggestion
-    gitMinimal = lib.getExe gitMinimal;
-```
-nit
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402269`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14696487169
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vdrPlugins.markad
+- vdrPlugins.nopacity
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vdrPlugins.markad
+- vdrPlugins.nopacity

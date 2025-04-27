@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] touchosc: 1.3.9.226 -> 1.4.0.230
-Date: Sun, 27 Apr 2025 12:45:57 +0000
-Message-ID: <398968.merged.1745757957@nixpkgs.nixlore.dev>
-In-Reply-To: <398968@nixpkgs.nixlore.dev>
-References: <398968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 117.0.5408.197 -> 118.0.5461.60
+Date: Sun, 27 Apr 2025 12:46:09 +0000
+Message-ID: <398887.c2833442080@nixpkgs.nixlore.dev>
+In-Reply-To: <398887@nixpkgs.nixlore.dev>
+References: <398887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398968
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398887#issuecomment-2833442080
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6e6f2f922b397c8dfe2c6b2d3336e3d980f1912.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-398887-to-release-24.11 origin/release-24.11
+cd .worktree/backport-398887-to-release-24.11
+git switch --create backport-398887-to-release-24.11
+git cherry-pick -x 57d0c78b236b269f9985510c56f4c2c00d5054c8
+```

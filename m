@@ -1,91 +1,49 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prometheus/alertmanager-ntfy: init module
-Date: Sun, 27 Apr 2025 22:53:52 +0000
-Message-ID: <402291.c2833678758@nixpkgs.nixlore.dev>
-In-Reply-To: <402291@nixpkgs.nixlore.dev>
-References: <402291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] androidenv: support linking "latest" version of all plugins (fixing NDK linking)
+Date: Sun, 27 Apr 2025 22:55:55 +0000
+Message-ID: <402391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402291#issuecomment-2833678758
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402391
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2833444921
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+CC @NixOS/android. Fully backwards compatible change.
 
-Command: `nixpkgs-review pr 402291`
+## Things done
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14696809237
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-402291-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/am1zi0jqfplmlj9yhr9rdyja1jc40f2g-alertmanager-ntfy-0-unstable-2025-02-24
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-402291-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/i78ppxfy9fi8i3lcszhq1ir3ysidnfs2-alertmanager-ntfy-0-unstable-2025-02-24
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-402291-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/w5zb78973d6c22192fj7pxaza5ydxmkl-alertmanager-ntfy-0-unstable-2025-02-24
-```
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-ntfy
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-ntfy
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-ntfy
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-ntfy
+GitHub: https://github.com/NixOS/nixpkgs/pull/402391
+base-commit: 8d7c693f3fa40bae61363463065cb1f5706aaf56

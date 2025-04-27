@@ -1,47 +1,101 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart-mail-enterprise: init at 0.11.7
-Date: Sun, 27 Apr 2025 13:27:41 +0000
-Message-ID: <402286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart-mail-enterprise: init at 0.11.7
+Date: Sun, 27 Apr 2025 13:27:42 +0000
+Message-ID: <402286.patch.86288f8e546b@nixpkgs.nixlore.dev>
+In-Reply-To: <402286@nixpkgs.nixlore.dev>
+References: <402286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402286/commits/86288f8e546be39af242be078ba08cd71f3872e2
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is achieved via a `stalwartEnterprise` option on the stalwart-mail derivation. The enterprise package is marked as unfree and not redistributable do to the terms of the SEL
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is achieved via a `stalwartEnterprise` option on the stalwart-mail
+derivation. The enterprise package is marked as unfree and not
+redistributable do to the terms of the SEL
 ---
+ pkgs/by-name/st/stalwart-mail/package.nix | 36 ++++++++++++++++-------
+ pkgs/top-level/all-packages.nix           |  4 +++
+ 2 files changed, 29 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402286
-base-commit: 74877c4a7716cdb643e3dfb11bfbdef4ef6689c6
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index 77f48d5cadfe..0a9ed8b7d733 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -15,10 +15,11 @@
+   rocksdb,
+   callPackage,
+   withFoundationdb ? false,
++  stalwartEnterprise ? false,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  pname = "stalwart-mail";
++  pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
+   version = "0.11.8";
+ 
+   src = fetchFromGitHub {
+@@ -46,15 +47,18 @@ rustPlatform.buildRustPackage rec {
+ 
+   # Issue: https://github.com/stalwartlabs/mail-server/issues/1104
+   buildNoDefaultFeatures = true;
+-  buildFeatures = [
+-    "sqlite"
+-    "postgres"
+-    "mysql"
+-    "rocks"
+-    "elastic"
+-    "s3"
+-    "redis"
+-  ] ++ lib.optionals withFoundationdb [ "foundationdb" ];
++  buildFeatures =
++    [
++      "sqlite"
++      "postgres"
++      "mysql"
++      "rocks"
++      "elastic"
++      "s3"
++      "redis"
++    ]
++    ++ lib.optionals withFoundationdb [ "foundationdb" ]
++    ++ lib.optionals stalwartEnterprise [ "enterprise" ];
+ 
+   env = {
+     OPENSSL_NO_VENDOR = true;
+@@ -154,7 +158,17 @@ rustPlatform.buildRustPackage rec {
+     description = "Secure & Modern All-in-One Mail Server (IMAP, JMAP, SMTP)";
+     homepage = "https://github.com/stalwartlabs/mail-server";
+     changelog = "https://github.com/stalwartlabs/mail-server/blob/main/CHANGELOG.md";
+-    license = lib.licenses.agpl3Only;
++    license =
++      [ lib.licenses.agpl3Only ]
++      ++ lib.optionals stalwartEnterprise [
++        {
++          fullName = "Stalwart Enterprise License 1.0 (SELv1) Agreement";
++          url = "https://github.com/stalwartlabs/mail-server/blob/main/LICENSES/LicenseRef-SEL.txt";
++          free = false;
++          redistributable = false;
++        }
++      ];
++
+     maintainers = with lib.maintainers; [
+       happysalada
+       onny
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd0d5c8acd75..b892b79f281e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10909,6 +10909,10 @@ with pkgs;
+ 
+   stalwart-mail-webadmin = stalwart-mail.webadmin;
+ 
++  stalwart-mail-enterprise = stalwart-mail.override {
++    stalwartEnterprise = true;
++  };
++
+   ruby-zoom = callPackage ../tools/text/ruby-zoom { };
+ 
+   inherit (callPackages ../servers/monitoring/sensu-go { })

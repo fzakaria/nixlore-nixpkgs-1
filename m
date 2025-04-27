@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs 20.19.0
-Date: Sun, 27 Apr 2025 17:13:47 +0000
-Message-ID: <402079.c2833554168@nixpkgs.nixlore.dev>
-In-Reply-To: <402079@nixpkgs.nixlore.dev>
-References: <402079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldmud: move to pkgs/by-name
+Date: Sun, 27 Apr 2025 17:14:10 +0000
+Message-ID: <402169.merged.1745774050@nixpkgs.nixlore.dev>
+In-Reply-To: <402169@nixpkgs.nixlore.dev>
+References: <402169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2833554168
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402169
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about yours @ananthb does that linked pull request also fix your problem? There is also https://github.com/NixOS/nixpkgs/pull/400828 which would be the next best chance to fix this if it's not already working again.
+Merged into master as a8cbaf7900c1b5e9becb4e00b22c4044ea12f6bc.

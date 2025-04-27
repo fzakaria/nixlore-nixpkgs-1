@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] qt6.qtdeclarative: add sigtool on Darwin
-Date: Sun, 27 Apr 2025 06:11:13 +0000
-Message-ID: <402215.c2833194359@nixpkgs.nixlore.dev>
-In-Reply-To: <402215@nixpkgs.nixlore.dev>
-References: <402215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Sun, 27 Apr 2025 06:13:09 +0000
+Message-ID: <402198.rc2062383201@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.patch.c2420281d2c0@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.patch.c2420281d2c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402215#issuecomment-2833194359
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2062383201
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also checked nixfmt locally this time, to be sure.
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -222,23 +222,69 @@ let
+>          buildPhase = ''
+>            export buildRoot="''${buildRoot:-build}"
+>  
+> +          export HOSTCC=${lib.getExe' buildPackages.stdenv.cc "${buildPackages.stdenv.cc.targetPrefix}cc"}
+
+This needs to be lifted somewhere, and reused. We can't have this in two places at once and risk getting out of sync.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdrant-web-ui: 0.1.38 -> 0.1.39
-Date: Sat, 26 Apr 2025 22:40:09 +0000
-Message-ID: <397533.merged.1745707209@nixpkgs.nixlore.dev>
-In-Reply-To: <397533@nixpkgs.nixlore.dev>
-References: <397533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrsh: 0-unstable-2025-03-28 -> 0-unstable-2025-04-18
+Date: Sun, 27 Apr 2025 11:42:49 +0000
+Message-ID: <397481.merged.1745754169@nixpkgs.nixlore.dev>
+In-Reply-To: <397481@nixpkgs.nixlore.dev>
+References: <397481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397533
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397481
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6426e14129d1fd4bc3f2612a5a4032c419954de2.
+Merged into master as 40ad3038158117c142b8d348e7b972705baf43b9.

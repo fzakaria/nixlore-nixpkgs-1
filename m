@@ -1,15 +1,17 @@
-From: "acpuchades" <acpuchades@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plink-ng2: init at 2.0.0-a.6.12
-Date: Sun, 27 Apr 2025 09:12:43 +0000
-Message-ID: <402038.c2833343771@nixpkgs.nixlore.dev>
-In-Reply-To: <402038@nixpkgs.nixlore.dev>
-References: <402038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.greenlet: 3.1.1 -> 3.2.1
+Date: Sun, 27 Apr 2025 09:32:07 +0000
+Message-ID: <401962.r2797579536@nixpkgs.nixlore.dev>
+In-Reply-To: <401962@nixpkgs.nixlore.dev>
+References: <401962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402038#issuecomment-2833343771
-X-GitHub-Login: acpuchades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401962#pullrequestreview-2797579536
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emaryn thanks a lot for your suggestions. It should be now ready to merge.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

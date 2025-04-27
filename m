@@ -1,21 +1,27 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/i18n: add `extraLocales` option
-Date: Sat, 26 Apr 2025 23:38:49 +0000
-Message-ID: <356477.c2832785969@nixpkgs.nixlore.dev>
-In-Reply-To: <356477@nixpkgs.nixlore.dev>
-References: <356477@nixpkgs.nixlore.dev>
+Date: Sun, 27 Apr 2025 08:58:22 +0000
+Message-ID: <356477.rc2062568856@nixpkgs.nixlore.dev>
+In-Reply-To: <356477.patch.07dde5f4c468@nixpkgs.nixlore.dev>
+References: <356477@nixpkgs.nixlore.dev> <356477.patch.07dde5f4c468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#issuecomment-2832785969
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#discussion_r2062568856
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it could be fixed by moving the default value of supportedLocales to the module implementation
+> diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+> @@ -42,6 +42,16 @@
+> [...]
+>  
+> +      extraLocales = lib.mkOption {
+> +        type = lib.types.listOf lib.types.str;
+> +        default = [ ];
+> +        example = [ "nl_NL.UTF-8" ];
+> +        description = ''
+> +          Additional locales that the system should support, besides the one
+> +          configured with {option}`i18n.defaultLocale`.
 
-Thanks for the feedback, I think this approach could work too. But one advantage of the current `extraLocales` implementation is that you don't have to include the trailing `/UTF8`, which makes it consistent with the other locale options.
-
-It's also more backwards-compatible. If we change the way `supportedLocales` behave it might break on users who rely on the fact that it overwrites everything.
-
-I think the change I'm proposing is incredibly simple and minimally-scoped (essentially 1 small new option + 1 line change), so I would like to hear if you have any specific concerns about it.
+I would mention `extraLocaleSettings` here too, to be complete.

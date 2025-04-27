@@ -1,17 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libstemmer: Fix build without "pic" hardening
-Date: Sun, 27 Apr 2025 18:08:12 +0000
-Message-ID: <401632.c2833575386@nixpkgs.nixlore.dev>
-In-Reply-To: <401632@nixpkgs.nixlore.dev>
-References: <401632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtheora: 1.1.1 -> 1.2.0
+Date: Sun, 27 Apr 2025 18:51:25 +0000
+Message-ID: <401928.r2797715582@nixpkgs.nixlore.dev>
+In-Reply-To: <401928@nixpkgs.nixlore.dev>
+References: <401928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401632#issuecomment-2833575386
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401928#pullrequestreview-2797715582
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm putting it back in draft state because this probably isn't a realistic case to be worth fixing.
+Approved.
 
-In the case where this problem was found they were probably just overlaying `stdenv` for pkgsBuildHost and pkgsBuildBuild by mistake.
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

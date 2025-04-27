@@ -1,34 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Nixpkgs entrypoint lib, `<flake>.lib.nixpkgs.configure`, `(import <nixpkgs>).configure`
-Date: Sun, 27 Apr 2025 16:10:12 +0000
-Message-ID: <402298.rc2062667965@nixpkgs.nixlore.dev>
-In-Reply-To: <402298.patch.3930c9f69e78@nixpkgs.nixlore.dev>
-References: <402298@nixpkgs.nixlore.dev> <402298.patch.3930c9f69e78@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
+Date: Sun, 27 Apr 2025 16:33:45 +0000
+Message-ID: <402297.c2833538225@nixpkgs.nixlore.dev>
+In-Reply-To: <402297@nixpkgs.nixlore.dev>
+References: <402297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402298#discussion_r2062667965
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297#issuecomment-2833538225
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/abs/default.nix b/pkgs/abs/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    Besides many packages, notable attributes include:
-> +
-> +    - `_type`: A runtime type tag with value `"pkgs"`
-> +    - `lib`: The standard library
-> +    - `stdenv`: The standard build environment
-> +    - `testers`: Functions that produce derivations that fail to build if something is wrong.
-> +  */
-> +  # TODO: review copied `crossOverlays` doc: isn't it supposed to be "host packages only"? We don't even have "target" in this context.
+Another way to do it is by putting the following in local.properties (yes... a file...) in the root of the project:
 
-That's probably right, yes.
+`android.aapt2FromMavenOverride=/nix/store/k8spr2mqms0xdbk1gc9ychx2avh66c7g-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2`
 
-I think we should:
-- Call them `hostOverlays`.
-- Pass them to `overlays` if `isCross` is false.
-- Pass them to `crossOverlays` if `isCross` is true.
-
-That would match the new hostPlatform-centric interface, right?
+This may be slightly more reliable. But, yes, GRADLE_OPTS is awful. I believe you have to restart the daemon for those options to take effect, which makes it work better in things like CI pipelines.

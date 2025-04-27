@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-udp-forwarder: 4.1.8 -> 4.1.10
-Date: Sun, 27 Apr 2025 21:18:14 +0000
-Message-ID: <402370.patch.2ea1b6083b91@nixpkgs.nixlore.dev>
-In-Reply-To: <402370@nixpkgs.nixlore.dev>
-References: <402370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: cleanup
+Date: Sun, 27 Apr 2025 21:21:36 +0000
+Message-ID: <402349.r2797742120@nixpkgs.nixlore.dev>
+In-Reply-To: <402349@nixpkgs.nixlore.dev>
+References: <402349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402370/commits/2ea1b6083b911d5636c6c5d1ef332cfc7e60bf03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402349#pullrequestreview-2797742120
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
-index 6c07e39e421a..f8b2355d0e2a 100644
---- a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "chirpstack-udp-forwarder";
--  version = "4.1.8";
-+  version = "4.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
-     repo = "chirpstack-udp-forwarder";
-     rev = "v${version}";
--    hash = "sha256-Snj5nKyFsq8WJJNw1d8O/YX/dZ/tCTVBw5R8kXJvsa4=";
-+    hash = "sha256-71pzD1wF6oNgi2eP/f/buX/vWpZda5DpD2mN1F7n3lk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ntY0Ze9MlbdRnmzA5AJN4Hjlhv18Iboj83gba8A4xHw=";
-+  cargoHash = "sha256-3RrFA/THO9fWfk41nVbFGFv/VeFOcdN2mWgshC5PODw=";
- 
-   nativeBuildInputs = [ protobuf ];
- 
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

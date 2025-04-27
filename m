@@ -1,27 +1,27 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] galene-ldap: init at 0.2
-Date: Sun, 27 Apr 2025 12:22:52 +0000
-Message-ID: <402267.patch.52131f8d5c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] galene-file-transfer: init at 0.2
+Date: Sun, 27 Apr 2025 12:22:53 +0000
+Message-ID: <402267.patch.8e2ee53ec8d6@nixpkgs.nixlore.dev>
 In-Reply-To: <402267@nixpkgs.nixlore.dev>
 References: <402267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402267/commits/52131f8d5c6c4d82ea1f7b78086a412cc8a464a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402267/commits/8e2ee53ec8d65054fe79824b476102177764a9f0
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/galene-ldap/package.nix | 73 +++++++++++++++++++++++++
+ .../ga/galene-file-transfer/package.nix       | 73 +++++++++++++++++++
  1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/ga/galene-ldap/package.nix
+ create mode 100644 pkgs/by-name/ga/galene-file-transfer/package.nix
 
-diff --git a/pkgs/by-name/ga/galene-ldap/package.nix b/pkgs/by-name/ga/galene-ldap/package.nix
+diff --git a/pkgs/by-name/ga/galene-file-transfer/package.nix b/pkgs/by-name/ga/galene-file-transfer/package.nix
 new file mode 100644
-index 000000000000..c8ddd14b150d
+index 000000000000..08776012c811
 --- /dev/null
-+++ b/pkgs/by-name/ga/galene-ldap/package.nix
++++ b/pkgs/by-name/ga/galene-file-transfer/package.nix
 @@ -0,0 +1,73 @@
 +{
 +  lib,
@@ -36,17 +36,17 @@ index 000000000000..c8ddd14b150d
 +}:
 +
 +buildGoModule (finalAttrs: {
-+  pname = "galene-ldap";
++  pname = "galene-file-transfer";
 +  version = "0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "jech";
-+    repo = "galene-ldap";
-+    tag = "galene-ldap-${finalAttrs.version}";
-+    hash = "sha256-FXD90ishU3FBRj16tQx8wr+lSFl1dffNM1rU81Kfe1I=";
++    repo = "galene-file-transfer";
++    tag = "galene-file-transfer-${finalAttrs.version}";
++    hash = "sha256-T3OtEsHysAmHwvDIkxqXMKLqIeXEeX9uhEG4WFUgQL4=";
 +  };
 +
-+  vendorHash = "sha256-i/pWXgcd01PgH1Q+WEm0gP1leTFBhqGxVGnl6c+J1aQ=";
++  vendorHash = "sha256-Z2IYZtB2PAxJD8993reu+ldTG3LdPLNMbr9pP2NUBMA=";
 +
 +  strictDeps = true;
 +
@@ -57,16 +57,16 @@ index 000000000000..c8ddd14b150d
 +
 +  passthru = {
 +    updateScriptSrc = gitUpdater {
-+      rev-prefix = "galene-ldap-";
++      rev-prefix = "galene-file-transfer-";
 +    };
 +    updateScriptVendor = writeShellApplication {
-+      name = "update-galene-ldap-vendorHash";
++      name = "update-galene-file-transfer-vendorHash";
 +      runtimeInputs = [
 +        nix
 +        sd
 +      ];
 +      text = ''
-+        export UPDATE_NIX_ATTR_PATH="''${UPDATE_NIX_ATTR_PATH:-galene-ldap}"
++        export UPDATE_NIX_ATTR_PATH="''${UPDATE_NIX_ATTR_PATH:-galene-file-transfer}"
 +
 +        oldhash="$(nix-instantiate . --eval --strict -A "$UPDATE_NIX_ATTR_PATH.goModules.drvAttrs.outputHash" | cut -d'"' -f2)"
 +        newhash="$(nix-build -A "$UPDATE_NIX_ATTR_PATH.goModules" --no-out-link 2>&1 | tail -n3 | grep 'got:' | cut -d: -f2- | xargs echo || true)"
@@ -88,9 +88,9 @@ index 000000000000..c8ddd14b150d
 +  };
 +
 +  meta = {
-+    description = "LDAP support for the Galene videoconferencing server";
-+    homepage = "https://github.com/jech/galene-ldap";
-+    changelog = "https://github.com/jech/galene-ldap/raw/${finalAttrs.src.rev}/CHANGES";
++    description = "Command-line file transfer client for the Galene videoconferencing server";
++    homepage = "https://github.com/jech/galene-file-transfer";
++    changelog = "https://github.com/jech/galene-file-transfer/raw/${finalAttrs.src.rev}/CHANGES";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
 +    inherit (galene.meta) maintainers;

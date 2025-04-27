@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "kuglimon" <kuglimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylua: 2.0.2 -> 2.1.0
-Date: Sun, 27 Apr 2025 18:40:41 +0000
-Message-ID: <400603.merged.1745779241@nixpkgs.nixlore.dev>
-In-Reply-To: <400603@nixpkgs.nixlore.dev>
-References: <400603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starsector: 0.98a-RC7 -> 0.98a-RC8
+Date: Sun, 27 Apr 2025 18:45:21 +0000
+Message-ID: <400925.r2797714334@nixpkgs.nixlore.dev>
+In-Reply-To: <400925@nixpkgs.nixlore.dev>
+References: <400925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400603
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400925#pullrequestreview-2797714334
+X-GitHub-Login: kuglimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ca43e3bb3334ecf456f9890e49b04751b18b538.
+Approved.
+
+Tested on `x86_64-linux`. Game boots and plays just fine. LG2M.
+
+Reviewed-by: kuglimon <kuglimon@users.noreply.github.com>

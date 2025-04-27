@@ -1,15 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Sun, 27 Apr 2025 21:30:00 +0000
-Message-ID: <402086.c2833649085@nixpkgs.nixlore.dev>
-In-Reply-To: <402086@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libacars: init at 2.2.0
+Date: Sun, 27 Apr 2025 21:30:02 +0000
+Message-ID: <402348.rc2062726472@nixpkgs.nixlore.dev>
+In-Reply-To: <402348.patch.62a10d9cbeb1@nixpkgs.nixlore.dev>
+References: <402348@nixpkgs.nixlore.dev> <402348.patch.62a10d9cbeb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2833649085
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402348#discussion_r2062726472
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's alright, I'll give it a try tomorrow then. Just a suggestion anyways but I think I'd be helpful to nixos users (otherwise some people might say "pkl is always just slower on nix for no reason" for example)
+> diff --git a/pkgs/by-name/li/libacars/package.nix b/pkgs/by-name/li/libacars/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  cmakeFlags = [
+> +    "-DCMAKE_INSTALL_LIBDIR=lib"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/szpajder/libacars";
+> +    description = ''
+
+Please make sure the description follows https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

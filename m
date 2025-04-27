@@ -1,30 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libacars: init at 2.2.0
-Date: Sun, 27 Apr 2025 21:31:45 +0000
-Message-ID: <402348.rc2062726708@nixpkgs.nixlore.dev>
-In-Reply-To: <402348.patch.62a10d9cbeb1@nixpkgs.nixlore.dev>
-References: <402348@nixpkgs.nixlore.dev> <402348.patch.62a10d9cbeb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paps: 0.7.1 -> 0.8.0, switch to meson
+Date: Sun, 27 Apr 2025 21:31:50 +0000
+Message-ID: <402362.c2833649772@nixpkgs.nixlore.dev>
+In-Reply-To: <402362@nixpkgs.nixlore.dev>
+References: <402362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402348#discussion_r2062726708
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402362#issuecomment-2833649772
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libacars/package.nix b/pkgs/by-name/li/libacars/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "libacars";
-> +  version = "2.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "szpajder";
-> +    repo = "libacars";
-> +    rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
-This is the new preferred way to fetch tagged releases.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402362`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14696189212
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paps

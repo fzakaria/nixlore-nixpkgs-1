@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zswap: init module
-Date: Sun, 27 Apr 2025 19:34:28 +0000
-Message-ID: <401335.c2833608096@nixpkgs.nixlore.dev>
-In-Reply-To: <401335@nixpkgs.nixlore.dev>
-References: <401335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oama: wrap binary with libsecret and gpg optionally
+Date: Sun, 27 Apr 2025 19:39:57 +0000
+Message-ID: <401420.r2797724601@nixpkgs.nixlore.dev>
+In-Reply-To: <401420@nixpkgs.nixlore.dev>
+References: <401420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401335#issuecomment-2833608096
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401420#pullrequestreview-2797724601
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for addressing #119244.
+Approved.
 
-Considering that we already have `boot.kernel.sysctl` that provide mapping for each kernel parameters, is it worth the effort to add another module implemented in a similar manner?
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

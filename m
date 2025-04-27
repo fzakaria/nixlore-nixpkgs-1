@@ -1,77 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffstat: 1.67 -> 1.68
-Date: Sun, 27 Apr 2025 07:24:35 +0000
-Message-ID: <402209.c2833258994@nixpkgs.nixlore.dev>
-In-Reply-To: <402209@nixpkgs.nixlore.dev>
-References: <402209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inori: 0.2.4 -> 0.2.5
+Date: Sun, 27 Apr 2025 07:30:50 +0000
+Message-ID: <402205.r2797484275@nixpkgs.nixlore.dev>
+In-Reply-To: <402205@nixpkgs.nixlore.dev>
+References: <402205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402209#issuecomment-2833258994
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402205#pullrequestreview-2797484275
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402209`
-
----
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- bombono
-- python313Packages.guestfs
-- python313Packages.guestfs.dist
-
-  :white_check_mark: 46 packages built:
-
-- airgeddon
-- bootiso
-- ccze
-- cdrkit
-- cloud-init
-- cloud-init.dist
-- cloud-utils
-- cloud-utils.guest
-- code-server
-- devede
-- devede.dist
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- diffstat
-- distrobuilder
-- gnome-boxes
-- guestfs-tools
-- hollywood
-- hot-resize
-- hydra
-- hydra.doc
-- jxrlib
-- libguestfs
-- libguestfs-with-appliance
-- libguestfs-with-appliance.guestfsd
-- libguestfs.guestfsd
-- lxd-lts
-- nbdkit
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- python312Packages.osc
-- python312Packages.osc.dist
-- python313Packages.osc
-- python313Packages.osc.dist
-- quilt
-- ucspi-tcp
-- vagrant
-- virt-v2v
-- vmctl
-- wimlib
-- woeusb
-- zpool-auto-expand-partitions
+Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>

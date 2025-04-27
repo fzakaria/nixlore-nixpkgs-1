@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-24.11] opera: 115.0.5322.77 -> 118.0.5461.60
-Date: Sun, 27 Apr 2025 12:57:30 +0000
-Message-ID: <402277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] opera: 115.0.5322.77 -> 115.0.5322.119
+Date: Sun, 27 Apr 2025 12:57:31 +0000
+Message-ID: <402277.patch.47c83b343de8@nixpkgs.nixlore.dev>
+In-Reply-To: <402277@nixpkgs.nixlore.dev>
+References: <402277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402277/commits/47c83b343de8684ec348f39936da9d47f2d9a81e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #368591.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 98de2052bec7721cd193e899afb30119116c78dd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/402277
-base-commit: 1134694e7e9a3909397ddcd924753a877d81a6ee
+ pkgs/by-name/op/opera/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opera/package.nix b/pkgs/by-name/op/opera/package.nix
+index 7c0695bee656..bb024718503f 100644
+--- a/pkgs/by-name/op/opera/package.nix
++++ b/pkgs/by-name/op/opera/package.nix
+@@ -52,11 +52,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "opera";
+-  version = "115.0.5322.77";
++  version = "115.0.5322.119";
+ 
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    hash = "sha256-mMXwshT15+5R2/jCSAutO4UVFGAV2Enc4IjvUeqyCCU=";
++    hash = "sha256-VUy3InKC3jn4FXZfptWqboFuislvFenVm8DeI0mn35Y=";
+   };
+ 
+   unpackPhase = "dpkg-deb -x $src .";

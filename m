@@ -1,15 +1,15 @@
-From: "OliverGeneser" <OliverGeneser@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcp_wrappers: 7.6.q-33 -> 7.6.q-36
-Date: Sat, 26 Apr 2025 12:08:43 +0000
-Message-ID: <390083.closed.1745669323@nixpkgs.nixlore.dev>
-In-Reply-To: <390083@nixpkgs.nixlore.dev>
-References: <390083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dependency-track: 4.12.6 -> 4.12.7
+Date: Sun, 27 Apr 2025 08:30:45 +0000
+Message-ID: <390080.c2833323407@nixpkgs.nixlore.dev>
+In-Reply-To: <390080@nixpkgs.nixlore.dev>
+References: <390080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390083
-X-GitHub-Login: OliverGeneser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390080#issuecomment-2833323407
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Meanwhile, it's broken on release-24.11 for both darwin's anyway, because of nodejs_20, which is broken until the next staging cycle.

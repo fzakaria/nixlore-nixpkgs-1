@@ -1,11 +1,11 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stalwart-mail: darwin cleanup and skip unreliable test
+Subject: [PATCH 0/1] clash-verge-rev: apply moraxyc's patch for security problem
 Date: Sun, 27 Apr 2025 13:36:13 +0000
-Message-ID: <402289@nixpkgs.nixlore.dev>
+Message-ID: <402290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402289
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402290
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -13,7 +13,7 @@ Content-Transfer-Encoding: 8bit
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -31,7 +31,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -41,5 +41,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/402289
-base-commit: 65036a31417fe04d562c2c86f60a00950c4316db
+GitHub: https://github.com/NixOS/nixpkgs/pull/402290
+base-commit: 16a2ff79f1ea35abcb91219e5d637bc3187ffdb9

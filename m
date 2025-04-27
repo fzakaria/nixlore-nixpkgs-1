@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notation: 1.3.1 -> 1.3.2
-Date: Sun, 27 Apr 2025 14:11:42 +0000
-Message-ID: <402232.merged.1745763102@nixpkgs.nixlore.dev>
-In-Reply-To: <402232@nixpkgs.nixlore.dev>
-References: <402232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vi-mongo: 0.1.24 -> 0.1.25
+Date: Sun, 27 Apr 2025 14:12:29 +0000
+Message-ID: <402202.r2797652119@nixpkgs.nixlore.dev>
+In-Reply-To: <402202@nixpkgs.nixlore.dev>
+References: <402202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402202#pullrequestreview-2797652119
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c104559c1c2794741bebcd70fba4231c9fc4cca.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

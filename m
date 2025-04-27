@@ -1,27 +1,23 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iota-desktop: init at 2.0.12
-Date: Sun, 27 Apr 2025 04:02:22 +0000
-Message-ID: <402073.rc2061995477@nixpkgs.nixlore.dev>
-In-Reply-To: <402073.patch.7f09234dba82@nixpkgs.nixlore.dev>
-References: <402073@nixpkgs.nixlore.dev> <402073.patch.7f09234dba82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Sun, 27 Apr 2025 04:03:37 +0000
+Message-ID: <402198.c2833007754@nixpkgs.nixlore.dev>
+In-Reply-To: <402198@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402073#discussion_r2061995477
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#issuecomment-2833007754
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iota-desktop/package.nix b/pkgs/by-name/fi/firefly-iota-desktop/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  inherit pname version src;
-> +
-> +  extraPkgs = pkgs: [ pkgs.libsecret ];
-> +
-> +  extraInstallCommands = ''
-> +    mkdir -p $out/share/applications $out/share/pixmaps
-> +    cp ${appimageContents}/desktop.desktop $out/share/applications/firefly-iota-desktop.desktop
-> +    cp ${appimageContents}/desktop.png $out/share/pixmaps/firefly-iota-desktop.png
+Tried rebasing the original with the `maintainers/scripts/auto-rebase/run.sh`  script but kept on running into this:
 
-using install instead would be better
+```
+Cannot create a new backup.
+A previous backup already exists in refs/original/
+Force overwriting the backup with -f
+```
+
+My hack of removing `.git/refs/original` stopped working. Cherry-picking also has confusing diff's. Will figure something out.

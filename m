@@ -1,52 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docling: 2.30.0 -> 2.31.0
-Date: Sun, 27 Apr 2025 13:20:13 +0000
-Message-ID: <402212.c2833456756@nixpkgs.nixlore.dev>
-In-Reply-To: <402212@nixpkgs.nixlore.dev>
-References: <402212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.bitbake-vim: disable auto-updates
+Date: Sun, 27 Apr 2025 13:20:36 +0000
+Message-ID: <402280.rc2062627459@nixpkgs.nixlore.dev>
+In-Reply-To: <402280.rc2062626574@nixpkgs.nixlore.dev>
+References: <402280@nixpkgs.nixlore.dev> <402280.rc2062626574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402212#issuecomment-2833456756
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402280#discussion_r2062627459
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
+> @@ -7,6 +7,8 @@ vimUtils.buildVimPlugin rec {
+>    pname = "bitbake-vim";
+>    version = "2.10.4";
+>  
+> +  # The tags are very messy on the upstream repo. We prefer disabling automatic updates for this plugin.
+> +  # nixpkgs-update: no auto update
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402212`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- docling (python312Packages.docling)
-- docling-serve (python312Packages.docling-serve)
-- python313Packages.docling
-- python313Packages.docling-serve
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- docling (python312Packages.docling)
-- docling-serve (python312Packages.docling-serve)
-- python313Packages.docling
-- python313Packages.docling-serve
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- docling-serve <https://gist.github.com/natsukium/d291e02c47fff6c91050ef3b15404c08> (python312Packages.docling-serve)
-- python313Packages.docling-serve <https://gist.github.com/natsukium/c22ba18e088c93ecb93a37a45533f0cc>
-
-  :white_check_mark: 2 packages built:
-
-- docling (python312Packages.docling)
-- python313Packages.docling
+I don't know, but this is how it is done in the example referenced [here, under _Disabling package updates_](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/#nixpkgs-maintainer-faq).

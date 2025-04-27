@@ -1,48 +1,64 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starship: 1.22.1 -> 1.23.0
-Date: Sun, 27 Apr 2025 17:12:17 +0000
-Message-ID: <402324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: 1.22.1 -> 1.23.0
+Date: Sun, 27 Apr 2025 17:12:18 +0000
+Message-ID: <402324.patch.80478c1f9056@nixpkgs.nixlore.dev>
+In-Reply-To: <402324@nixpkgs.nixlore.dev>
+References: <402324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402324/commits/80478c1f9056dd4f7735d94de8802508cce493ec
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Changelog: https://github.com/starship/starship/releases/tag/v1.23.0
 Diff: https://github.com/starship/starship/compare/v1.22.1...v1.23.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/starship/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402324
-base-commit: a8cbaf7900c1b5e9becb4e00b22c4044ea12f6bc
+diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
+index 76e7fdc124ec..4505b2e7c754 100644
+--- a/pkgs/by-name/st/starship/package.nix
++++ b/pkgs/by-name/st/starship/package.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   rustPlatform,
+   installShellFiles,
+-  cmake,
+   writableTmpDirAsHomeHook,
+   git,
+   nixosTests,
+@@ -13,19 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "starship";
+-  version = "1.22.1";
++  version = "1.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = "starship";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-YoLi4wxBK9TFTtZRm+2N8HO5ZiC3V2GMqKFKKLHq++s=";
++    hash = "sha256-5Euhbuu1uiJ5HJNlPs9sUoGcc5QWqXqNmEH0jpfGLlc=";
+   };
+ 
+-  nativeBuildInputs = [
+-    installShellFiles
+-    cmake
+-  ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ writableTmpDirAsHomeHook ];
+ 
+@@ -53,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     );
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-B2CCrSH2aTcGEX96oBxl/27hNMdDpdd2vxdt0/nlN6I=";
++  cargoHash = "sha256-cxDWaPlNK7POJ3GhA21NlJ6q62bqHdA/4sru5pLkvOA=";
+ 
+   nativeCheckInputs = [ git ];
+ 

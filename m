@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-mqtt-forwarder: 4.3.1 -> 4.3.2
-Date: Sun, 27 Apr 2025 21:09:23 +0000
-Message-ID: <402367.patch.65459721a262@nixpkgs.nixlore.dev>
-In-Reply-To: <402367@nixpkgs.nixlore.dev>
-References: <402367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libacars: init at 2.2.0
+Date: Sun, 27 Apr 2025 21:09:34 +0000
+Message-ID: <402348.c2833641690@nixpkgs.nixlore.dev>
+In-Reply-To: <402348@nixpkgs.nixlore.dev>
+References: <402348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402367/commits/65459721a262969bf4b5f2c61f64f18675134d7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402348#issuecomment-2833641690
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-index 16f2cf22ffa7..201b76b285e5 100644
---- a/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "chirpstack-mqtt-forwarder";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
-     repo = "chirpstack-mqtt-forwarder";
-     rev = "v${version}";
--    hash = "sha256-jbu8O1Wag6KpN49VyXsYO8os95ctZjzuxKXoDMLyiKU=";
-+    hash = "sha256-JsRhgSEA5xdpeljdA9/h5bVGytt6rIvX3FqI6ZiCLys=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ks92eXKWWiEIhNhEMMN2VH970u64nBWLGObOda74c0o=";
-+  cargoHash = "sha256-6kN4ml7JVW6Ygw9+wg79h+1zv/HPNjTw1FZlOOl7jGc=";
- 
-   nativeBuildInputs = [ protobuf ];
- 
+This pr has only be up for an hour, please wait longer before review requesting someone. There are a lot of other prs that have gone multiple days without a review that should be prioritized. If your pr hasn't been reviewed after a week you can post in it [the matrix](https://matrix.to/#/#review-requests:nixos.org) or review request someone.

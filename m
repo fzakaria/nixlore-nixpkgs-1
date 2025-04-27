@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ueviewer
-Date: Sun, 27 Apr 2025 14:25:30 +0000
-Message-ID: <400077.closed.1745763930@nixpkgs.nixlore.dev>
-In-Reply-To: <400077@nixpkgs.nixlore.dev>
-References: <400077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
+Date: Sun, 27 Apr 2025 18:59:55 +0000
+Message-ID: <400088.rc2062699836@nixpkgs.nixlore.dev>
+In-Reply-To: <400088.patch.cb351d7849ad@nixpkgs.nixlore.dev>
+References: <400088@nixpkgs.nixlore.dev> <400088.patch.cb351d7849ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400077
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2062699836
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ch/chasemapper/package.nix b/pkgs/by-name/ch/chasemapper/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    cp horusmapper.py $out/
+> +    cp -r chasemapper $out/
+> +    cp -r static $out/
+> +    cp -r templates $out/
+> +    chmod +x $out/horusmapper.py
+> +    echo $out/horusmapper.py '"$@"' > $out/bin/chasemapper
+> +    chmod +x $out/bin/chasemapper
+
+You should replace some `cp` and `chmod` with a simple `install`.

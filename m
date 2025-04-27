@@ -1,22 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.accelerate: overrideCabal from GH
-Date: Sun, 27 Apr 2025 20:57:44 +0000
-Message-ID: <401552.rc2062720471@nixpkgs.nixlore.dev>
-In-Reply-To: <401552.rc2061255989@nixpkgs.nixlore.dev>
-References: <401552@nixpkgs.nixlore.dev> <401552.rc2061255989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zswap: init module
+Date: Sun, 27 Apr 2025 21:22:39 +0000
+Message-ID: <401335.c2833646777@nixpkgs.nixlore.dev>
+In-Reply-To: <401335@nixpkgs.nixlore.dev>
+References: <401335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401552#discussion_r2062720471
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401335#issuecomment-2833646777
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-> @@ -13,7 +13,6 @@ broken-packages:
->    - AbortT-transformers # failure in job https://hydra.nixos.org/build/233210345 at 2023-09-02
->    - abt # failure in job https://hydra.nixos.org/build/233201301 at 2023-09-02
->    - AC-BuildPlatform # failure in job https://hydra.nixos.org/build/233219130 at 2023-09-02
-> -  - accelerate # failure in job https://hydra.nixos.org/build/233198907 at 2023-09-02
+> Thank you for addressing #119244.
+> 
+> Considering that we already have `boot.kernel.sysctl` that provide mapping for each kernel parameters, is it worth the effort to add another module implemented in a similar manner?
 
-As long as it's a warning (in purple), it's inconsequential.
+I took back what I said about `boot.kernel.sysctl`. It might not work for zswap. See https://github.com/NixOS/nixpkgs/issues/119244#issuecomment-2833621636 for detail.

@@ -1,25 +1,47 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: change the variable from FLAKE to NH_FLAKE
-Date: Sun, 27 Apr 2025 12:12:06 +0000
-Message-ID: <402161.rc2062611457@nixpkgs.nixlore.dev>
-In-Reply-To: <402161.rc2061820375@nixpkgs.nixlore.dev>
-References: <402161@nixpkgs.nixlore.dev> <402161.rc2061820375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] littlenavmap: 3.0.16 -> 3.0.17
+Date: Sun, 27 Apr 2025 12:12:17 +0000
+Message-ID: <402265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402161#discussion_r2062611457
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402265
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
-> @@ -77,7 +77,7 @@ in
->      environment = lib.mkIf cfg.enable {
->        systemPackages = [ cfg.package ];
->        variables = lib.mkIf (cfg.flake != null) {
-> -        FLAKE = cfg.flake;
-> +        NH_FLAKE = cfg.flake;
+update littlenavmap to latest version 3.0.17
 
-In general, HM will make a scene if the nixpkgs/nixos version is on a different branch: https://github.com/nix-community/home-manager/blob/2f5819a962489e037a57835f63ed6ff8dbc2d5fb/modules/home-environment.nix#L539
+## Things done
 
-So some guardrails will not hurt here but I severely doubt this will ever be a problem to someone.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402265
+base-commit: af5554753de41041020d0122ea0e44e386335ea0

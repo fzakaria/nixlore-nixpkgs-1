@@ -1,29 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Sun, 27 Apr 2025 12:31:43 +0000
-Message-ID: <402086.rc2062616162@nixpkgs.nixlore.dev>
-In-Reply-To: <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev> <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nine: unbreak
+Date: Sun, 27 Apr 2025 12:31:48 +0000
+Message-ID: <402176.merged.1745757108@nixpkgs.nixlore.dev>
+In-Reply-To: <402176@nixpkgs.nixlore.dev>
+References: <402176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2062616162
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402176
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    maintainers = with maintainers; [ hugolgst ];
-> +    mainProgram = "pkl";
-> +    sourceProvenance = with sourceTypes; [
-> +      fromSource
-> +      binaryBytecode # mitm cache
-> +    ];
-> +  };
-> +}
-
-```suggestion
-})
-```
+Merged into master as d9d7643a1b449b3cce18aa938bba211ce9515985.

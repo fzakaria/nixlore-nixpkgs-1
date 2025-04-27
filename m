@@ -1,51 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.bitbake-vim: remove updateScript
-Date: Sun, 27 Apr 2025 16:40:37 +0000
-Message-ID: <402312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.bitbake-vim: remove updateScript
+Date: Sun, 27 Apr 2025 16:40:38 +0000
+Message-ID: <402312.patch.bfe3401e1a91@nixpkgs.nixlore.dev>
+In-Reply-To: <402312@nixpkgs.nixlore.dev>
+References: <402312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402312/commits/bfe3401e1a91e741d846b0ebf410161950d3e2dc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow-up of https://github.com/NixOS/nixpkgs/pull/402280.
-
-Addresses https://github.com/NixOS/nixpkgs/pull/402280#issuecomment-2833513678.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../vim/plugins/non-generated/bitbake-vim/default.nix     | 8 --------
+ 1 file changed, 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402312
-base-commit: 9da20194e6eabb38e5c0ae4526198ac880862b13
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
+index 1527c7596cbf..f43b0557c4d8 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
+@@ -1,7 +1,6 @@
+ {
+   vimUtils,
+   fetchFromGitHub,
+-  nix-update-script,
+ }:
+ vimUtils.buildVimPlugin rec {
+   pname = "bitbake-vim";
+@@ -19,11 +18,4 @@ vimUtils.buildVimPlugin rec {
+   sourceRoot = "source/contrib/vim";
+ 
+   meta.homepage = "https://github.com/openembedded/bitbake/";
+-
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "^(\\d+\\.\\d+\\.\\d+)$"
+-    ];
+-  };
+ }

@@ -1,16 +1,29 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dtfabric: init at 20230520
-Date: Sun, 27 Apr 2025 02:33:57 +0000
-Message-ID: <388306.c2832909600@nixpkgs.nixlore.dev>
-In-Reply-To: <388306@nixpkgs.nixlore.dev>
-References: <388306@nixpkgs.nixlore.dev>
+Date: Sun, 27 Apr 2025 02:56:53 +0000
+Message-ID: <388306.rc2061968423@nixpkgs.nixlore.dev>
+In-Reply-To: <388306.patch.84b4273cc88f@nixpkgs.nixlore.dev>
+References: <388306@nixpkgs.nixlore.dev> <388306.patch.84b4273cc88f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388306#issuecomment-2832909600
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388306#discussion_r2061968423
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium apologies to tag you, was hoping that as a reviewer of the previous review on https://github.com/NixOS/nixpkgs/pull/307751#pullrequestreview-2028481631 that'd you wouldn't mind taking a look at this PR?
-Thanks :heart:
+> diff --git a/pkgs/development/python-modules/dtfabric/default.nix b/pkgs/development/python-modules/dtfabric/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    inherit pname version;
+> +    hash = "sha256-rJPBEe/eAQ7OPPZHeFbomkb8ca3WTheDhs/ic6GohVM=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+> +    pip
+
+```suggestion
+```
+I don't think this library requires pip, actually.

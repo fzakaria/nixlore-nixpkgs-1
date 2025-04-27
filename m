@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freeciv_sdl2: add libx11
-Date: Sun, 27 Apr 2025 08:27:46 +0000
-Message-ID: <402189.c2833322145@nixpkgs.nixlore.dev>
-In-Reply-To: <402189@nixpkgs.nixlore.dev>
-References: <402189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
+Date: Sun, 27 Apr 2025 08:27:58 +0000
+Message-ID: <402220.r2797542228@nixpkgs.nixlore.dev>
+In-Reply-To: <402220@nixpkgs.nixlore.dev>
+References: <402220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402189#issuecomment-2833322145
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#pullrequestreview-2797542228
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libX11` is not actually needed, it's already fixed on `main`: https://github.com/freeciv/freeciv/commit/00a9d69fa38d8618893e1eaad2830abb395ef25b
+I'm a bit concerned with how... young this package is. It's never a good sign when upstream doesn't include an install script and makes such a large number of assumptions about the underlying environment.
+
+Are you sure that packaging and maintaining this is worth it? No other distro has packaged it officially, and I'm not sure how many people will actually use this.

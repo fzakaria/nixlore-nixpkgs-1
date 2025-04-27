@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] vtk: 9.2.6 -> 9.4.2
-Date: Sun, 27 Apr 2025 17:11:47 +0000
-Message-ID: <385080.c2833553450@nixpkgs.nixlore.dev>
+Date: Sun, 27 Apr 2025 19:14:23 +0000
+Message-ID: <385080.c2833600357@nixpkgs.nixlore.dev>
 In-Reply-To: <385080@nixpkgs.nixlore.dev>
 References: <385080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385080#issuecomment-2833553450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385080#issuecomment-2833600357
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,17 +31,15 @@ Command: `nixpkgs-review pr 385080`
 - python313Packages.pyvista.dist
 - rtabmap
 
-  :x: 7 packages failed to build:
+  :x: 5 packages failed to build:
 
-- elmerfem
-- mirtk
 - otb
 - python312Packages.pyotb
 - python312Packages.pyotb.dist
 - python313Packages.pyotb
 - python313Packages.pyotb.dist
 
-  :white_check_mark: 185 packages built:
+  :white_check_mark: 187 packages built:
 
 - ants
 - appcsxcad
@@ -49,6 +47,7 @@ Command: `nixpkgs-review pr 385080`
 - cloudcompare
 - csxcad
 - elastix
+- elmerfem
 - exhibit
 - expliot
 - expliot.dist
@@ -64,6 +63,7 @@ Command: `nixpkgs-review pr 385080`
 - itk_5_2
 - libsForQt5.qcsxcad (plasma5Packages.qcsxcad)
 - libsForQt5.qcsxcad.dev (plasma5Packages.qcsxcad.dev)
+- mirtk
 - mrtrix
 - octavePackages.dicom
 - openems

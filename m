@@ -1,42 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.bitbake-vim: remove updateScript
-Date: Sun, 27 Apr 2025 16:40:38 +0000
-Message-ID: <402312.patch.bfe3401e1a91@nixpkgs.nixlore.dev>
-In-Reply-To: <402312@nixpkgs.nixlore.dev>
-References: <402312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texmaker: 6.0.0 -> 6.0.1
+Date: Sun, 27 Apr 2025 16:41:09 +0000
+Message-ID: <402178.merged.1745772069@nixpkgs.nixlore.dev>
+In-Reply-To: <402178@nixpkgs.nixlore.dev>
+References: <402178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402312/commits/bfe3401e1a91e741d846b0ebf410161950d3e2dc
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402178
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/bitbake-vim/default.nix     | 8 --------
- 1 file changed, 8 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
-index 1527c7596cbf..f43b0557c4d8 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
-@@ -1,7 +1,6 @@
- {
-   vimUtils,
-   fetchFromGitHub,
--  nix-update-script,
- }:
- vimUtils.buildVimPlugin rec {
-   pname = "bitbake-vim";
-@@ -19,11 +18,4 @@ vimUtils.buildVimPlugin rec {
-   sourceRoot = "source/contrib/vim";
- 
-   meta.homepage = "https://github.com/openembedded/bitbake/";
--
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "^(\\d+\\.\\d+\\.\\d+)$"
--    ];
--  };
- }
+Merged into master as f3c1cb5b9896699908e1da586bf9a855f560a549.

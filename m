@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: make the systemd target that pulls in waybar configurable
-Date: Sun, 27 Apr 2025 08:45:49 +0000
-Message-ID: <399673.merged.1745743549@nixpkgs.nixlore.dev>
-In-Reply-To: <399673@nixpkgs.nixlore.dev>
-References: <399673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.json-repair: 0.40.0 -> 0.42.0
+Date: Sun, 27 Apr 2025 09:48:39 +0000
+Message-ID: <399654.merged.1745747319@nixpkgs.nixlore.dev>
+In-Reply-To: <399654@nixpkgs.nixlore.dev>
+References: <399654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399673
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399654
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85b066ea53617ef755f13ec0ab474762cb03cbf4.
+Merged into master as 4274aeff75352d3e734cdbe1d24176ba7723c1f4.

@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.okta: 4.16.0 -> 4.17.0
-Date: Sun, 27 Apr 2025 13:54:57 +0000
-Message-ID: <402296.patch.6d75062802a6@nixpkgs.nixlore.dev>
-In-Reply-To: <402296@nixpkgs.nixlore.dev>
-References: <402296@nixpkgs.nixlore.dev>
+Subject: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
+Date: Sun, 27 Apr 2025 13:55:16 +0000
+Message-ID: <402297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402296/commits/6d75062802a631c0784e9de584b754de8e3dd656
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is the current documentation:
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 6fc8c0c25642..8855742ce681 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -922,13 +922,13 @@
-     "vendorHash": null
-   },
-   "okta": {
--    "hash": "sha256-M2F84q7ZBzrGUpUv5vTWeeb3jG4RcinFxiQxooWkrhs=",
-+    "hash": "sha256-1/GKJWRy+epeEwReieN6aVNP4/oPT3FTkHeHtticL8k=",
-     "homepage": "https://registry.terraform.io/providers/okta/okta",
-     "owner": "okta",
-     "repo": "terraform-provider-okta",
--    "rev": "v4.16.0",
-+    "rev": "v4.17.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-fYCisoPEON8F11HauVONyqS56RS/1+bebnLeCCXTrsw="
-+    "vendorHash": "sha256-5BkKjne3r3V8T+SkqjfHVEpXXK8sKTYMc23g1EaLoOE="
-   },
-   "oktaasa": {
-     "hash": "sha256-2LhxgowqKvDDDOwdznusL52p2DKP+UiXALHcs9ZQd0U=",
+https://github.com/NixOS/nixpkgs/blob/83e07f64542f95867800dd47aa28b1e943342d5b/doc/languages-frameworks/android.section.md?plain=1#L262-L280
+
+However, when I try to run gradle with `GRADLE_OPTS=-Dorg.gradle.project.android.aapt2FromMavenOverride=/nix/store/k8spr2mqms0xdbk1gc9ychx2avh66c7g-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2`, gradle still attempts to use the FHS-assuming binary it downloaded to the gradle cache which predictably fails:
+
+```
+> Could not resolve all files for configuration ':app:premiumDebugRuntimeClasspath'.
+   > Failed to transform biometric-1.2.0-alpha05.aar (androidx.biometric:biometric:1.2.0-alpha05) to match attributes {artifactType=android-compiled-dependencies-resources, org.gradle.category=library, org.gradle.dependency.bundling=external, org.gradle.libraryelements=aar, org.gradle.status=release, org.gradle.usage=java-runtime}.
+      > Execution failed for AarResourcesCompilerTransform: /Users/atemu/.gradle/caches/8.13/transforms/a203d07b82655c0b98705869af96ec4f/transformed/biometric-1.2.0-alpha05.
+         > AAPT2 aapt2-8.9.1-12782657-linux Daemon #0: Daemon startup failed
+           This should not happen under normal circumstances, please file an issue if it does.
+```
+
+`--scan` to get any sort of useful information out of gradle (why doesn't it just print the stderr of the failing command by default?!) confirms what it's doing:
+
+```
+            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: Could not start dynamically linked executable: /Users/atemu/.gradle/caches/8.13/transforms/d828a5b8de1e37f81feb90173f16523e/transformed/aapt2-8.9.1-12782657-linux/aapt2
+            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: NixOS cannot run dynamically linked executables intended for generic
+            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: linux environments out of the box. For more information, see:
+            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: https://nix.dev/permalink/stub-ld
+```
+
+According to [this](https://discuss.gradle.org/t/gradle-opts-is-not-really-about-gradle-command-line-arguments-but-about-vm-options/25848), this env var apparently isn't about gradle cmd line opts at all and only concerns JVM options. This does not strike me as sane design in any way shape or form. There does not appear to be an environment variable documented which does what we want it to do.
+
+I think we should instead solve this using a gradle wrapper (as in our own wrapping, not gradlew). Perhaps that would be a better design anyways given how easy it is to accidentally override env vars. 
+
+cc @numinit  who authored this in 5b91d4ab65748285ffad3e309bba2e7475c7d3db
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402297

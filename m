@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: 1.10.0 -> 1.11.0
-Date: Sun, 27 Apr 2025 19:25:41 +0000
-Message-ID: <401623.c2833604673@nixpkgs.nixlore.dev>
-In-Reply-To: <401623@nixpkgs.nixlore.dev>
-References: <401623@nixpkgs.nixlore.dev>
+Subject: Re: brave: no hardware acceleration for nvidia
+Date: Sun, 27 Apr 2025 19:32:25 +0000
+Message-ID: <401907.c2833607279@nixpkgs.nixlore.dev>
+In-Reply-To: <401907@nixpkgs.nixlore.dev>
+References: <401907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401623#issuecomment-2833604673
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2833607279
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's not building @matthiasbeyer
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/hardware-acceleration-in-brave/63477/5

@@ -1,15 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2025-04-27
-Date: Sun, 27 Apr 2025 22:33:00 +0000
-Message-ID: <402333.merged.1745793180@nixpkgs.nixlore.dev>
-In-Reply-To: <402333@nixpkgs.nixlore.dev>
-References: <402333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mar1d: unbreak aarch64
+Date: Sun, 27 Apr 2025 22:33:02 +0000
+Message-ID: <402274.c2833671186@nixpkgs.nixlore.dev>
+In-Reply-To: <402274@nixpkgs.nixlore.dev>
+References: <402274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402333
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402274#issuecomment-2833671186
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d01735ffabf23891621b59a423e37016254aefce.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402274`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14696500289
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mar1d
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mar1d
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mar1d
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mar1d

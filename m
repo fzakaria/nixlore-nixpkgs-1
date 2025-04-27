@@ -1,52 +1,61 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "commiterate" <111539270+commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: Use `substituteInPlace` for patching and stop referencing `src` attributes
-Date: Sun, 27 Apr 2025 21:58:43 +0000
-Message-ID: <402379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: Use substituteInPlace for patching and stop referencing src attributes
+Date: Sun, 27 Apr 2025 21:58:44 +0000
+Message-ID: <402379.patch.750cbc21e264@nixpkgs.nixlore.dev>
+In-Reply-To: <402379@nixpkgs.nixlore.dev>
+References: <402379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402379/commits/750cbc21e2640e1dcea11cae9485384f91fb5352
 X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `substituteInPlace` for patching and stop referencing `src` attributes.
-
-Addresses these 2:
-
-- https://github.com/NixOS/nixpkgs/pull/397226#discussion_r2062606531
-- https://github.com/NixOS/nixpkgs/issues/367739
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitlab-runner/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402379
-base-commit: 98b397fb30e0599c7460e9d3233a6ea51a07c371
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index 84cd6e835fbd..978f0a0a6f77 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -34,8 +34,9 @@ buildGoModule (finalAttrs: {
+       # Remove some tests that can't work during a nix build
+ 
+       # Needs the build directory to be a git repo
+-      sed -i "s/func TestCacheArchiverAddingUntrackedFiles/func OFF_TestCacheArchiverAddingUntrackedFiles/" commands/helpers/file_archiver_test.go
+-      sed -i "s/func TestCacheArchiverAddingUntrackedUnicodeFiles/func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles/" commands/helpers/file_archiver_test.go
++      substituteInPlace commands/helpers/file_archiver_test.go \
++        --replace-fail "func TestCacheArchiverAddingUntrackedFiles" "func OFF_TestCacheArchiverAddingUntrackedFiles" \
++        --replace-fail "func TestCacheArchiverAddingUntrackedUnicodeFiles" "func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles"
+       rm shells/abstract_test.go
+ 
+       # No writable developer environment
+@@ -56,11 +57,14 @@ buildGoModule (finalAttrs: {
+     ''
+     + lib.optionalString stdenv.buildPlatform.isDarwin ''
+       # Invalid bind arguments break Unix socket tests
+-      sed -i "s/func TestRunnerWrapperCommand_createListener/func OFF_TestRunnerWrapperCommand_createListener/" commands/wrapper_test.go
++      substituteInPlace commands/wrapper_test.go \
++        --replace-fail "func TestRunnerWrapperCommand_createListener" "func OFF_TestRunnerWrapperCommand_createListener"
+ 
+       # No keychain access during build breaks X.509 certificate tests
+-      sed -i "s/func TestCertificate/func OFF_TestCertificate/" helpers/certificate/x509_test.go
+-      sed -i "s/func TestClientInvalidSSL/func OFF_TestClientInvalidSSL/" network/client_test.go
++      substituteInPlace helpers/certificate/x509_test.go \
++        --replace-fail "func TestCertificate" "func OFF_TestCertificate"
++      substituteInPlace network/client_test.go \
++        --replace-fail "func TestClientInvalidSSL" "func OFF_TestClientInvalidSSL"
+     '';
+ 
+   excludedPackages = [
+@@ -79,7 +83,7 @@ buildGoModule (finalAttrs: {
+     [
+       "-X ${ldflagsPackageVariablePrefix}.NAME=gitlab-runner"
+       "-X ${ldflagsPackageVariablePrefix}.VERSION=${finalAttrs.version}"
+-      "-X ${ldflagsPackageVariablePrefix}.REVISION=${finalAttrs.src.tag}"
++      "-X ${ldflagsPackageVariablePrefix}.REVISION=v${finalAttrs.version}"
+     ];
+ 
+   preCheck = ''

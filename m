@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 8.0.3 -> 8.1.2
-Date: Sun, 27 Apr 2025 16:50:59 +0000
-Message-ID: <401336.c2833544999@nixpkgs.nixlore.dev>
-In-Reply-To: <401336@nixpkgs.nixlore.dev>
-References: <401336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] molecule: 25.3.1 -> 25.4.0
+Date: Sun, 27 Apr 2025 16:51:57 +0000
+Message-ID: <401327.merged.1745772717@nixpkgs.nixlore.dev>
+In-Reply-To: <401327@nixpkgs.nixlore.dev>
+References: <401327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401336#issuecomment-2833544999
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401327
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the security tag for this one as 8.0.3 is in unstable now.
+Merged into master as 5946a5f84f655e3d556116438ad640084db1cac3.

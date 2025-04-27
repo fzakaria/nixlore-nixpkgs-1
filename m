@@ -1,15 +1,22 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.133.07 -> 570.144
-Date: Sun, 27 Apr 2025 17:54:30 +0000
-Message-ID: <402294.c2833569857@nixpkgs.nixlore.dev>
-In-Reply-To: <402294@nixpkgs.nixlore.dev>
-References: <402294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: switch from hyperscan to vectorscan
+Date: Sun, 27 Apr 2025 18:01:46 +0000
+Message-ID: <402330.rc2062689721@nixpkgs.nixlore.dev>
+In-Reply-To: <402330.patch.0beba4e076b4@nixpkgs.nixlore.dev>
+References: <402330@nixpkgs.nixlore.dev> <402330.patch.0beba4e076b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402294#issuecomment-2833569857
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402330#discussion_r2062689721
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xpra build failure seems to not be due to this update, but due to an earlier cuda upgrade if I had to guess. @NixOS/cuda-maintainers @offlinehacker @numinit @mvnetbiz @lucasew
+> diff --git a/pkgs/by-name/su/suricata/package.nix b/pkgs/by-name/su/suricata/package.nix
+> @@ -121,13 +120,11 @@ stdenv.mkDerivation rec {
+>        "--enable-unix-socket"
+>        "--localstatedir=/var"
+>        "--sysconfdir=/etc"
+> +      "--with-libhs-includes=${vectorscan}/include/hs"
+
+Use lib.getDev here in case vectorscan gets multiple outputs? (I've been bitten by this more than once.)

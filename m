@@ -1,21 +1,16 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libselinux: fix build for musl
-Date: Sun, 27 Apr 2025 01:31:00 +0000
-Message-ID: <402027.r2796797559@nixpkgs.nixlore.dev>
-In-Reply-To: <402027@nixpkgs.nixlore.dev>
-References: <402027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: 3.14.0a6 -> 3.14.0a7
+Date: Sun, 27 Apr 2025 01:33:48 +0000
+Message-ID: <401964.c2832862387@nixpkgs.nixlore.dev>
+In-Reply-To: <401964@nixpkgs.nixlore.dev>
+References: <401964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402027#pullrequestreview-2796797559
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401964#issuecomment-2832862387
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-{pkgsMusl,pkgs}.libselinux work on x86_64. Tried running a few of the programs, they seem good.
-
-Edit: Thanks for trying to get this fixed upstream too!
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Great! Thank you for your maintenance.
+I've been away from nixpkgs for a while as I adjusted to a new job, but I'm excited to have time to contribute to the project again.

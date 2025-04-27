@@ -1,59 +1,54 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixosTests.galene.basic: init
-Date: Sun, 27 Apr 2025 12:22:54 +0000
-Message-ID: <402267.patch.601417fd77a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixosTests.galene.file-transfer: init
+Date: Sun, 27 Apr 2025 12:22:55 +0000
+Message-ID: <402267.patch.512ecb0658c5@nixpkgs.nixlore.dev>
 In-Reply-To: <402267@nixpkgs.nixlore.dev>
 References: <402267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402267/commits/601417fd77a10583d456e9d0def814e3d2dd2746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402267/commits/512ecb0658c55d8f19ca2b836a802c5cbdb1918f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/galene.nix             | 97 ++++++++++++++++++++++++++++++
- pkgs/by-name/ga/galene/package.nix |  5 ++
- 3 files changed, 103 insertions(+)
- create mode 100644 nixos/tests/galene.nix
+ nixos/tests/galene.nix                        | 122 +++++++++++++++++-
+ .../ga/galene-file-transfer/package.nix       |   2 +
+ 2 files changed, 120 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a91b390baa91..7a0bdb1888ec 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -529,6 +529,7 @@ in
-   ft2-clone = runTest ./ft2-clone.nix;
-   legit = runTest ./legit.nix;
-   mimir = runTest ./mimir.nix;
-+  galene = discoverTests (import ./galene.nix);
-   gancio = runTest ./gancio.nix;
-   garage = handleTest ./garage { };
-   gatus = runTest ./gatus.nix;
 diff --git a/nixos/tests/galene.nix b/nixos/tests/galene.nix
-new file mode 100644
-index 000000000000..a42d178ddc91
---- /dev/null
+index a42d178ddc91..8805a088a56c 100644
+--- a/nixos/tests/galene.nix
 +++ b/nixos/tests/galene.nix
-@@ -0,0 +1,97 @@
-+let
-+  makeTest = import ./make-test-python.nix;
-+  galeneTestGroupsDir = "/var/lib/galene/groups";
-+  galeneTestGroupFile = "galene-test-config.json";
-+  galenePort = 8443;
-+in
-+{
-+  basic = makeTest (
+@@ -3,14 +3,12 @@ let
+   galeneTestGroupsDir = "/var/lib/galene/groups";
+   galeneTestGroupFile = "galene-test-config.json";
+   galenePort = 8443;
++  galeneTestGroupAdminName = "admin";
++  galeneTestGroupAdminPassword = "1234";
+ in
+ {
+   basic = makeTest (
+     { pkgs, lib, ... }:
+-    let
+-      galeneTestGroupAdminName = "admin";
+-      galeneTestGroupAdminPassword = "1234";
+-    in
+     {
+       name = "galene-works";
+       meta = {
+@@ -94,4 +92,120 @@ in
+       '';
+     }
+   );
++
++  file-transfer = makeTest (
 +    { pkgs, lib, ... }:
-+    let
-+      galeneTestGroupAdminName = "admin";
-+      galeneTestGroupAdminPassword = "1234";
-+    in
 +    {
-+      name = "galene-works";
++      name = "galene-file-transfer-works";
 +      meta = {
-+        inherit (pkgs.galene.meta) maintainers;
++        inherit (pkgs.galene-file-transfer.meta) maintainers;
 +        platforms = lib.platforms.linux;
 +      };
 +
@@ -78,6 +73,7 @@ index 000000000000..a42d178ddc91
 +
 +            systemPackages = with pkgs; [
 +              firefox
++              galene-file-transfer
 +            ];
 +          };
 +
@@ -130,30 +126,56 @@ index 000000000000..a42d178ddc91
 +            machine.sleep(5)
 +            machine.wait_for_text(r"(Enable|Share|Screen)")
 +            machine.screenshot("galene-group-test-logged-in")
++
++        with subtest("galene-file-transfer works"):
++            machine.succeed(
++                "galene-file-transfer "
++                + "-to '${galeneTestGroupAdminName}' "
++                + "-insecure 'http://localhost:${builtins.toString galenePort}/group/test/' "
++                + "${galeneTestGroupsDir}/test.json " # just try sending the groups file
++                + " >&2 &"
++            )
++            machine.sleep(5) # Give pop-up some time to appear
++            machine.wait_for_text(r"(offered to send us a file|Accept|Reject|disclose your IP)")
++            machine.screenshot("galene-file-transfer-dislogue")
++
++            # Focus on Accept button
++            machine.send_key("shift-tab")
++            machine.send_key("shift-tab")
++            machine.send_key("shift-tab")
++            machine.send_key("shift-tab")
++
++            # Accept download
++            machine.sleep(2)
++            machine.send_key("ret")
++
++            # Wait until complete & matching
++            machine.wait_until_succeeds(
++                "diff "
++                + "${galeneTestGroupsDir}/test.json " # original
++                + "/root/Downloads/test.json" # Received via file-transfer
++            )
 +      '';
 +    }
 +  );
-+}
-diff --git a/pkgs/by-name/ga/galene/package.nix b/pkgs/by-name/ga/galene/package.nix
-index a5481dd46dba..10d89c331ece 100644
---- a/pkgs/by-name/ga/galene/package.nix
-+++ b/pkgs/by-name/ga/galene/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
+ }
+diff --git a/pkgs/by-name/ga/galene-file-transfer/package.nix b/pkgs/by-name/ga/galene-file-transfer/package.nix
+index 08776012c811..43b4c8619486 100644
+--- a/pkgs/by-name/ga/galene-file-transfer/package.nix
++++ b/pkgs/by-name/ga/galene-file-transfer/package.nix
+@@ -3,6 +3,7 @@
    buildGoModule,
+   fetchFromGitHub,
+   gitUpdater,
 +  nixosTests,
- }:
+   writeShellApplication,
+   _experimental-update-script-combinators,
+   galene,
+@@ -31,6 +32,7 @@ buildGoModule (finalAttrs: {
+   ];
  
- buildGoModule rec {
-@@ -33,6 +34,10 @@ buildGoModule rec {
-     cp -r ./static $static
-   '';
- 
-+  passthru = {
-+    tests.vm = nixosTests.galene.basic;
-+  };
-+
-   meta = with lib; {
-     description = "Videoconferencing server that is easy to deploy, written in Go";
-     homepage = "https://github.com/jech/galene";
+   passthru = {
++    tests.vm = nixosTests.galene.file-transfer;
+     updateScriptSrc = gitUpdater {
+       rev-prefix = "galene-file-transfer-";
+     };

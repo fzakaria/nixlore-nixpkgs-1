@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-blueprint: 0.10.6 -> 0.10.8
-Date: Sun, 27 Apr 2025 11:24:44 +0000
-Message-ID: <402256.patch.a9765d06216c@nixpkgs.nixlore.dev>
-In-Reply-To: <402256@nixpkgs.nixlore.dev>
-References: <402256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] evcxr: 0.17.0 -> 0.19.0
+Date: Sun, 27 Apr 2025 11:24:52 +0000
+Message-ID: <402167.c2833406713@nixpkgs.nixlore.dev>
+In-Reply-To: <402167@nixpkgs.nixlore.dev>
+References: <402167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402256/commits/a9765d06216ca9eb6da6b99ac021142cf7f56aa5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402167#issuecomment-2833406713
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-blueprint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-blueprint/package.nix b/pkgs/by-name/go/go-blueprint/package.nix
-index 5bb40fc4d1a5..9b48a875ffbb 100644
---- a/pkgs/by-name/go/go-blueprint/package.nix
-+++ b/pkgs/by-name/go/go-blueprint/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "go-blueprint";
--  version = "0.10.6";
-+  version = "0.10.8";
- 
-   src = fetchFromGitHub {
-     owner = "Melkeydev";
-     repo = "go-blueprint";
-     rev = "v${version}";
--    hash = "sha256-xWv/4/7+eqSBLmyuF+vLLZzMn8A8sE6vkldER145FQQ=";
-+    hash = "sha256-oEp+qMWN2SIW9MBVbfk72Ogu9nbuR++YsTeRpbbQ2LY=";
-   };
- 
-   ldflags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402167`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- evcxr

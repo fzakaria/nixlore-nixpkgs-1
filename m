@@ -1,17 +1,27 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heroic: Installation settings popup is not scrollable
-Date: Sun, 27 Apr 2025 21:03:42 +0000
-Message-ID: <402282.c2833639580@nixpkgs.nixlore.dev>
-In-Reply-To: <402282@nixpkgs.nixlore.dev>
-References: <402282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Sun, 27 Apr 2025 21:04:23 +0000
+Message-ID: <402086.rc2062721745@nixpkgs.nixlore.dev>
+In-Reply-To: <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev> <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402282#issuecomment-2833639580
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2062721745
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll try to make a test build with the same electron version as upstream once I have some free time.
+> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A configuration as code language with rich validation and tooling.";
 
-Thanks, I don't appear to have any games in my library with enough DLC to hit this condition, and I don't know of an easy way to bring up this modal with mock data in a dev environment.  It might be easier to set up a dev environment for the upstream repo, checkout the release tag, and bump the Electron version, than to try building the nixpkgs package against Electron 31, as that has been removed from nixpkgs.
+This one slipped through: I think @emaryn wanted you to change this description.

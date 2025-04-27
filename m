@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b3sum: 1.8.0 -> 1.8.2
-Date: Sun, 27 Apr 2025 16:51:08 +0000
-Message-ID: <397757.merged.1745772668@nixpkgs.nixlore.dev>
-In-Reply-To: <397757@nixpkgs.nixlore.dev>
-References: <397757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {ayatana-indicator*,lomiri.lomiri-indicator-network}: Add corresponding Lomiri indicator test to passthru.tests
+Date: Sun, 27 Apr 2025 19:45:29 +0000
+Message-ID: <397807.c2833612171@nixpkgs.nixlore.dev>
+In-Reply-To: <397807@nixpkgs.nixlore.dev>
+References: <397807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397757
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397807#issuecomment-2833612171
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30693e5c994ff02261ebd07b61c44ebc40f76fb6.
+Adding these shouldn't be problematic, so going ahead with this. They all passed for me on aarch64-linux, but I'd be surprised if aarch64-linux OfBorg was happy with them... ah well, something to fix for another time I suppose...

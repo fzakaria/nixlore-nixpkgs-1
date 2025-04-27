@@ -1,37 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rapidgzip: fix build; relax setuptools dependency
-Date: Sun, 27 Apr 2025 08:45:38 +0000
-Message-ID: <402229.c2833331434@nixpkgs.nixlore.dev>
-In-Reply-To: <402229@nixpkgs.nixlore.dev>
-References: <402229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.download: init at 0.3.5
+Date: Sun, 27 Apr 2025 08:46:25 +0000
+Message-ID: <402140.rc2062565930@nixpkgs.nixlore.dev>
+In-Reply-To: <402140.patch.097457111f7c@nixpkgs.nixlore.dev>
+References: <402140@nixpkgs.nixlore.dev> <402140.patch.097457111f7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402229#issuecomment-2833331434
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402140#discussion_r2062565930
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/download/default.nix b/pkgs/development/python-modules/download/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "download";
+> +  version = "0.3.5";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402229`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- rapidgzip (python312Packages.rapidgzip)
-- rapidgzip.dist (python312Packages.rapidgzip.dist)
-- ratarmount (python312Packages.ratarmount)
-- ratarmount.dist (python312Packages.ratarmount.dist)
-- python312Packages.ratarmountcore
-- python312Packages.ratarmountcore.dist
-- python313Packages.rapidgzip
-- python313Packages.rapidgzip.dist
-- python313Packages.ratarmount
-- python313Packages.ratarmount.dist
-- python313Packages.ratarmountcore
-- python313Packages.ratarmountcore.dist
+Fetching from GitHub is preferred unless there is a compelling reason not to

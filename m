@@ -1,15 +1,72 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.1957.0 -> 3.3.2299.0
-Date: Sun, 27 Apr 2025 18:49:10 +0000
-Message-ID: <400156.merged.1745779750@nixpkgs.nixlore.dev>
-In-Reply-To: <400156@nixpkgs.nixlore.dev>
-References: <400156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby: 3.3.0 -> 3.4.0
+Date: Sun, 27 Apr 2025 18:54:08 +0000
+Message-ID: <400326.c2833592787@nixpkgs.nixlore.dev>
+In-Reply-To: <400326@nixpkgs.nixlore.dev>
+References: <400326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400326#issuecomment-2833592787
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f7d08d56df76304e76da62e3fd971240380bd7.
+On aarch64-linux, there are other test failures:
+
+```
+Fail: Bigint + (mrbgems: mruby-bigint)
+ - Assertion[4]
+    Expected: 8098860770748046884428787911599250255783549183
+      Actual: -36893488147419102235
+ - Assertion[5]
+    Expected: 8098860770748046884428787911599250255813322813
+      Actual: -36893488147419104229
+ - Assertion[9]
+    Expected: 18777087265479612317467807844581834722098552104
+      Actual: -73786976294838206464
+Fail: Bigint - (mrbgems: mruby-bigint)
+ - Assertion[4]
+    Expected: 8098860770748046884428787911599250255813322813
+      Actual: -36893488147419104229
+ - Assertion[5]
+    Expected: 8098860770748046884428787911599250255783549183
+      Actual: -36893488147419102235
+ - Assertion[7]
+    Expected: 8098860770748046884428787911599250255813322813
+      Actual: -36893488147419104229
+ - Assertion[8]
+    Expected: 8098860770748046884428787911599250255783549183
+      Actual: -36893488147419102235
+ - Assertion[9]
+    Expected: 8098860770748046884428787911599250255813322813
+      Actual: -36893488147419104229
+Fail: Bigint * (mrbgems: mruby-bigint)
+ - Assertion[3]
+    Expected: 120566560556635482695697973801897394482195621687257376
+      Actual: -36782807682976845922304
+ - Assertion[5]
+    Expected: 120566560556635482695697973801897394482195621687257376
+      Actual: -36782807682976845922304
+ - Assertion[7]
+    Expected: 1785566314727753753886386195413308226747149786914366671082626437880000497275228427133607081416
+      Actual: -1361129467683753853853498429727072845824
+ - Assertion[8]
+    Expected: 1785566314727753753886386195413308226747149786914366671082626437880000497275228427133607081416
+      Actual: -1361129467683753853853498429727072845824
+Fail: Bigint mod (mrbgems: mruby-bigint)
+ - Assertion[8]
+    Expected: 8098860770748046884428787911599250255783549183
+      Actual: -36893488147419102235
+Fail: Bigint divmod (mrbgems: mruby-bigint)
+ - Assertion[8]
+    Expected: [-1, 8098860770748046884428787911599250255783549183]
+      Actual: [-1, -36893488147419102235]
+Fail: Bigint ^ (mrbgems: mruby-bigint)
+ - Assertion[5]
+    Expected: 8098860770748046884428787911599250255798436117
+      Actual: -36893488147419103233
+ - Assertion[6]
+    Expected: 8098860770748046884428787911599250255798436115
+      Actual: -36893488147419103231
+```

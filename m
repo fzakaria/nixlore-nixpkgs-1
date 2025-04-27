@@ -1,51 +1,79 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] otwp: fix build on GCC 14
-Date: Sun, 27 Apr 2025 12:28:29 +0000
-Message-ID: <402268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] otwp: fix build on GCC 14
+Date: Sun, 27 Apr 2025 12:28:30 +0000
+Message-ID: <402268.patch.ed3da24d1d69@nixpkgs.nixlore.dev>
+In-Reply-To: <402268@nixpkgs.nixlore.dev>
+References: <402268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402268/commits/ed3da24d1d693d7b454c848445f27483a467806d
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build on GCC 14 by adding `-Wno-error=implicit-function-declaration -Wno-error=int-conversion`.
-
-The upstream is not very active, this fixes build. I tested basic CLI functionality.
-
-- #388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ot/otpw/package.nix | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402268
-base-commit: f17c5c2edc7cc9a3b5fda7e93f2e15ad753db403
+diff --git a/pkgs/by-name/ot/otpw/package.nix b/pkgs/by-name/ot/otpw/package.nix
+index 3bac1ca3eb4e..c83b44e472d2 100644
+--- a/pkgs/by-name/ot/otpw/package.nix
++++ b/pkgs/by-name/ot/otpw/package.nix
+@@ -8,14 +8,15 @@
+   procps,
+   unixtools,
+   util-linux,
++  versionCheckHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "otpw";
+   version = "1.5";
+ 
+   src = fetchurl {
+-    url = "https://www.cl.cam.ac.uk/~mgk25/download/otpw-${version}.tar.gz";
++    url = "https://www.cl.cam.ac.uk/~mgk25/download/otpw-${finalAttrs.version}.tar.gz";
+     hash = "sha256-mKyjimHHcTZ3uW8kQmynBTSAwP0HfZGx6ZvJ+SzLgyo=";
+   };
+ 
+@@ -34,6 +35,17 @@ stdenv.mkDerivation rec {
+     pam
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = toString [
++    # demologin.c:132:25: error: implicit declaration of function 'crypt' []
++    #   132 |     if (!user || strcmp(crypt(password, user->pwd.pw_passwd),
++    "-Wno-error=implicit-function-declaration"
++    # demologin.c:132:25: error: passing argument 1 of 'strcmp' makes pointer from integer without a cast []
++    #   132 |     if (!user || strcmp(crypt(password, user->pwd.pw_passwd),
++    "-Wno-error=int-conversion"
++  ];
++
++  enableParallelBuilding = true;
++
+   installPhase = ''
+     mkdir -p $out/bin $out/lib/security $out/share/man/man{1,8}
+     cp pam_*.so $out/lib/security
+@@ -46,12 +58,16 @@ stdenv.mkDerivation rec {
+     "stackprotector"
+   ];
+ 
+-  meta = with lib; {
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  doInstallCheck = true;
++
++  meta = {
+     description = "One-time password login package";
+     mainProgram = "otpw-gen";
+     homepage = "http://www.cl.cam.ac.uk/~mgk25/otpw.html";
+-    license = licenses.gpl2Plus;
++    license = lib.licenses.gpl2Plus;
+     maintainers = [ ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+-}
++})

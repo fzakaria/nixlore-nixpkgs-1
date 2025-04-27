@@ -1,45 +1,168 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] keymapp: 1.3.6 -> 1.3.7; add darwin platform
-Date: Sun, 27 Apr 2025 09:08:25 +0000
-Message-ID: <402237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] keymapp: add darwin platform
+Date: Sun, 27 Apr 2025 09:08:26 +0000
+Message-ID: <402237.patch.056358b26dc0@nixpkgs.nixlore.dev>
+In-Reply-To: <402237@nixpkgs.nixlore.dev>
+References: <402237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402237/commits/056358b26dc0c91ab8d49ec8c87df76b30f42d75
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files **on darwin** (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ke/keymapp/package.nix | 128 +++++++++++++++++-----------
+ 1 file changed, 79 insertions(+), 49 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402237
-base-commit: dec1b5ca57bcee24b66f4784642649b5107f53a8
+diff --git a/pkgs/by-name/ke/keymapp/package.nix b/pkgs/by-name/ke/keymapp/package.nix
+index ab67776b821d..b2470135e5a9 100644
+--- a/pkgs/by-name/ke/keymapp/package.nix
++++ b/pkgs/by-name/ke/keymapp/package.nix
+@@ -9,66 +9,96 @@
+   webkitgtk_4_1,
+   makeDesktopItem,
+   copyDesktopItems,
++  undmg,
+ }:
+ let
+-  desktopItem = makeDesktopItem {
+-    name = "keymapp";
+-    icon = "keymapp";
+-    desktopName = "Keymapp";
+-    categories = [
+-      "Settings"
+-      "HardwareSettings"
+-    ];
+-    type = "Application";
+-    exec = "keymapp";
+-  };
+-in
+-stdenv.mkDerivation rec {
+   pname = "keymapp";
+   version = "1.3.6";
+-
+-  src = fetchurl {
+-    url = "https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-${version}.tar.gz";
+-    hash = "sha256-LWO4aeNmGgZ+T41pb6HwC3tnwaiGviDIq63QMsrlkEc=";
++  meta = {
++    homepage = "https://www.zsa.io/flash/";
++    description = "Application for ZSA keyboards";
++    maintainers = with lib.maintainers; [
++      jankaifer
++      shawn8901
++    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = lib.licenses.unfree;
+   };
+ 
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    autoPatchelfHook
+-    wrapGAppsHook4
+-  ];
++  linux = stdenv.mkDerivation (finalAttrs: {
++    inherit pname version meta;
+ 
+-  buildInputs = [
+-    libusb1
+-    webkitgtk_4_1
+-    libsoup_3
+-  ];
++    src = fetchurl {
++      url = "https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-${finalAttrs.version}.tar.gz";
++      hash = "sha256-LWO4aeNmGgZ+T41pb6HwC3tnwaiGviDIq63QMsrlkEc=";
++    };
+ 
+-  sourceRoot = ".";
++    nativeBuildInputs = [
++      copyDesktopItems
++      autoPatchelfHook
++      wrapGAppsHook4
++    ];
+ 
+-  installPhase = ''
+-    runHook preInstall
++    buildInputs = [
++      libusb1
++      webkitgtk_4_1
++      libsoup_3
++    ];
+ 
+-    install -m755 -D keymapp "$out/bin/keymapp"
+-    install -Dm644 icon.png "$out/share/pixmaps/keymapp.png"
++    sourceRoot = ".";
+ 
+-    runHook postInstall
+-  '';
++    installPhase = ''
++      runHook preInstall
+ 
+-  preFixup = ''
+-    gappsWrapperArgs+=(--set-default '__NV_PRIME_RENDER_OFFLOAD' 1)
+-  '';
++      install -m755 -D keymapp "$out/bin/keymapp"
++      install -Dm644 icon.png "$out/share/pixmaps/keymapp.png"
+ 
+-  desktopItems = [ desktopItem ];
++      runHook postInstall
++    '';
+ 
+-  meta = with lib; {
+-    homepage = "https://www.zsa.io/flash/";
+-    description = "Application for ZSA keyboards";
+-    maintainers = with lib.maintainers; [
+-      jankaifer
+-      shawn8901
+-    ];
+-    platforms = platforms.linux;
+-    license = lib.licenses.unfree;
+-  };
+-}
++    preFixup = ''
++      gappsWrapperArgs+=(--set-default '__NV_PRIME_RENDER_OFFLOAD' 1)
++    '';
++
++    desktopItem = makeDesktopItem {
++      name = "keymapp";
++      icon = "keymapp";
++      desktopName = "Keymapp";
++      categories = [
++        "Settings"
++        "HardwareSettings"
++      ];
++      type = "Application";
++      exec = "keymapp";
++    };
++  });
++
++  darwin = stdenv.mkDerivation (finalAttrs: {
++    inherit pname version meta;
++
++    src = fetchurl {
++      # Upstream does not provide archives of previous versions,
++      # therefore a capture using the wayback machine is used
++      url = "https://web.archive.org/web/20250427080926/https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-latest.dmg";
++      hash = "sha256-sn8IkSV8AEqm8z/TiS1399hITBC9lnSSjQn/k0xWl6I=";
++    };
++
++    dontPatch = true;
++    dontConfigure = true;
++    dontBuild = true;
++
++    nativeBuildInputs = [ undmg ];
++
++    sourceRoot = ".";
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/Applications
++      mv Keymapp.app $out/Applications
++
++      runHook postInstall
++    '';
++  });
++in
++if stdenv.hostPlatform.isDarwin then darwin else linux

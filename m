@@ -1,17 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oama: wrap binary with libsecret and gpg optionally
-Date: Sun, 27 Apr 2025 19:39:57 +0000
-Message-ID: <401420.r2797724601@nixpkgs.nixlore.dev>
-In-Reply-To: <401420@nixpkgs.nixlore.dev>
-References: <401420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] concord: 2.3.0 -> 2.4.0
+Date: Sun, 27 Apr 2025 20:14:44 +0000
+Message-ID: <401279.c2833622532@nixpkgs.nixlore.dev>
+In-Reply-To: <401279@nixpkgs.nixlore.dev>
+References: <401279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401420#pullrequestreview-2797724601
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401279#issuecomment-2833622532
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+@wolfgangwalther is this from `.a`? It works properly on x86_64-linux :thinking:

@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] littlenavmap: init 3.0.16
-Date: Sun, 27 Apr 2025 12:00:06 +0000
-Message-ID: <394303.merged.1745755206@nixpkgs.nixlore.dev>
-In-Reply-To: <394303@nixpkgs.nixlore.dev>
-References: <394303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Waveforms
+Date: Sun, 27 Apr 2025 14:02:40 +0000
+Message-ID: <394237.c2833474616@nixpkgs.nixlore.dev>
+In-Reply-To: <394237@nixpkgs.nixlore.dev>
+References: <394237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394303
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237#issuecomment-2833474616
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c68743219f20ce9c77c8fed26f03784decad9d55.
+@BonusPlay any idea what could be causing the issue since you also have the Analog 3 and could test that on your end?

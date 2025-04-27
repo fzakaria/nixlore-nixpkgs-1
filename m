@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tzupdate: The option `systemd.timers.tzupdate.interval' does not exist
-Date: Sun, 27 Apr 2025 13:24:02 +0000
-Message-ID: <402016.closed.1745760242@nixpkgs.nixlore.dev>
-In-Reply-To: <402016@nixpkgs.nixlore.dev>
-References: <402016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.13.4 -> 1.14.0
+Date: Sun, 27 Apr 2025 13:27:29 +0000
+Message-ID: <401665.merged.1745760449@nixpkgs.nixlore.dev>
+In-Reply-To: <401665@nixpkgs.nixlore.dev>
+References: <401665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402016
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401665
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e3523076f3a06e62ed683ca81792f0db6e4edff9.

@@ -1,25 +1,23 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Partially revert: "treewide: support NIX_SSL_CERT_FILE as an impureEnvVar"
-Date: Sat, 26 Apr 2025 23:54:08 +0000
-Message-ID: <401917.c2832793456@nixpkgs.nixlore.dev>
-In-Reply-To: <401917@nixpkgs.nixlore.dev>
-References: <401917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: allow fetching unaccepted changes if the URL is stable
+Date: Sun, 27 Apr 2025 00:09:10 +0000
+Message-ID: <401863.r2796715815@nixpkgs.nixlore.dev>
+In-Reply-To: <401863@nixpkgs.nixlore.dev>
+References: <401863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401917#issuecomment-2832793456
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401863#pullrequestreview-2796715815
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, nice find.
+Approved.
 
-> Let's assume we're on Linux, where this logic runs.
-> Then, even without using any impureEnvVars, we could set NIX_SSL_CERT_FILE to just be /etc/ssl/certs/ca-certificates.crt and it would function correctly.
-(Not saying we should do this, just an option)
+> Hmm, @eclairevoyant claimed otherwise in [#400873 (comment)](https://github.com/NixOS/nixpkgs/issues/400873#issuecomment-2822189747).
 
-Yeah, I think that would work? In the sandbox on linux at least, although surely not with sandboxing disabled, and it sounds like not on OSX?
+I was incorrect, I checked some recent PRs and their commits are gone.
 
-I can't tell if it's possible from here, but a better solution would be if this same code path also exported NIX_SSL_CERT_FILE inside the builder environment. That way it's only activated _if_ the path is mounted at that location, and it would then be impossible (under this code path) for `NIX_SSL_CERT_FILE` to point to an unreadable path.
+In any case the current PR makes the guidelines clearer and more consistent.
 
-If we're modifying the builder, it would also make sense to add a check that if `NIX_SSL_CERT_FILE` is set, and it _won't_ be readable inside the sandbox, then unset it. That should never be the case on linux, but might be the case on OSX?
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

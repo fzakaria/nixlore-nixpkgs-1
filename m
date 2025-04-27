@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 137.0.1-1 -> 137.0.2-1
-Date: Sun, 27 Apr 2025 21:12:14 +0000
-Message-ID: <400213.c2833642805@nixpkgs.nixlore.dev>
-In-Reply-To: <400213@nixpkgs.nixlore.dev>
-References: <400213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytapo: 3.3.42 -> 3.3.44
+Date: Sun, 27 Apr 2025 22:16:40 +0000
+Message-ID: <400301.merged.1745792200@nixpkgs.nixlore.dev>
+In-Reply-To: <400301@nixpkgs.nixlore.dev>
+References: <400301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400213#issuecomment-2833642805
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400301
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #402368
+Merged into master as 1bf484031ff1d197940395351cbfdcd53e4b728c.

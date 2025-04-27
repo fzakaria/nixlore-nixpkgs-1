@@ -1,15 +1,27 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightlight: init
-Date: Sun, 27 Apr 2025 01:20:38 +0000
-Message-ID: <400178.c2832855070@nixpkgs.nixlore.dev>
-In-Reply-To: <400178@nixpkgs.nixlore.dev>
-References: <400178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
+Date: Sun, 27 Apr 2025 05:04:29 +0000
+Message-ID: <400351.rc2062236708@nixpkgs.nixlore.dev>
+In-Reply-To: <400351.rc2061413592@nixpkgs.nixlore.dev>
+References: <400351@nixpkgs.nixlore.dev> <400351.rc2061413592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2832855070
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#discussion_r2062236708
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec I ran out of storage space and taking several classes, waiting on my new laptop to arrive before I merge my fixes, but I made some changes to nightlight I'd like to share and I'm not abandoning this pr just yet 😄 thanks for heads up on cargo dependencies
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -206,7 +206,11 @@ let
+> [...]
+>        ) pkgs;
+>  
+> -  aliases = self: super: lib.optionalAttrs config.allowAliases (import ./aliases.nix lib self super);
+> +  aliases = mkOptionalOverlay {
+> +    configOption = "allowAliases";
+> +    type = "package";
+> +    overlay = import ./aliases.nix lib;
+> +  };
+
+Ok, I've dropped the commit which did that. We can figure something out later.

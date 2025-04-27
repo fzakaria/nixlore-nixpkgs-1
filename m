@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qcoro: 0.11.0 -> 0.12.0
-Date: Sun, 27 Apr 2025 13:48:06 +0000
-Message-ID: <395975.merged.1745761686@nixpkgs.nixlore.dev>
-In-Reply-To: <395975@nixpkgs.nixlore.dev>
-References: <395975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpqxx: 7.10.0 -> 7.10.1
+Date: Sun, 27 Apr 2025 18:16:40 +0000
+Message-ID: <396024.merged.1745777800@nixpkgs.nixlore.dev>
+In-Reply-To: <396024@nixpkgs.nixlore.dev>
+References: <396024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396024
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c6383672e4acc06aa2a90a3e7da8c41f18c8ef4.
+Merged into master as 5fdd0d71b171f8aa5f2d913451397aab40cf89e6.

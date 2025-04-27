@@ -1,10 +1,12 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: 3.31.6 -> 3.31.7
-Date: Sun, 27 Apr 2025 19:05:56 +0000
-Message-ID: <402343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: 3.31.6 -> 3.31.7
+Date: Sun, 27 Apr 2025 19:05:57 +0000
+Message-ID: <402343.patch.90432ace867f@nixpkgs.nixlore.dev>
+In-Reply-To: <402343@nixpkgs.nixlore.dev>
+References: <402343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402343/commits/90432ace867f926b43733962288b8b85840cd056
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,36 +17,56 @@ https://gitlab.kitware.com/cmake/cmake/-/commit/1b0c92a3a1b782ff3e1c4499b6ab8db6
 
 https://gitlab.kitware.com/cmake/cmake/-/commits/v3.31.7
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ ...-undocumented-type-for-CURLOPT_NETRC-values.diff | 13 -------------
+ pkgs/by-name/cm/cmake/package.nix                   |  6 ++----
+ 2 files changed, 2 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/by-name/cm/cmake/009-cmCurl-Avoid-using-undocumented-type-for-CURLOPT_NETRC-values.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402343
-base-commit: de23d4a85171c575cad9dd3aaff9b99b80aa9b94
+diff --git a/pkgs/by-name/cm/cmake/009-cmCurl-Avoid-using-undocumented-type-for-CURLOPT_NETRC-values.diff b/pkgs/by-name/cm/cmake/009-cmCurl-Avoid-using-undocumented-type-for-CURLOPT_NETRC-values.diff
+deleted file mode 100644
+index 7749a95053a0..000000000000
+--- a/pkgs/by-name/cm/cmake/009-cmCurl-Avoid-using-undocumented-type-for-CURLOPT_NETRC-values.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Source/cmCurl.cxx b/Source/cmCurl.cxx
+-index b9133ed7d47b9023de66a94ed5ff15a0f1ba440c..0cf8a71a72daaa07cb42b3f5eef81d2d04300cd6 100644
+---- a/Source/cmCurl.cxx
+-+++ b/Source/cmCurl.cxx
+-@@ -170,7 +170,7 @@ std::string cmCurlSetNETRCOption(::CURL* curl, const std::string& netrc_level,
+-                                  const std::string& netrc_file)
+- {
+-   std::string e;
+--  CURL_NETRC_OPTION curl_netrc_level = CURL_NETRC_LAST;
+-+  long curl_netrc_level = CURL_NETRC_LAST;
+-   ::CURLcode res;
+- 
+-   if (!netrc_level.empty()) {
+diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+index 15dc2765fcc6..b4e3749dce91 100644
+--- a/pkgs/by-name/cm/cmake/package.nix
++++ b/pkgs/by-name/cm/cmake/package.nix
+@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString isMinimalBuild "-minimal"
+     + lib.optionalString cursesUI "-cursesUI"
+     + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.31.6";
++  version = "3.31.7";
+ 
+   src = fetchurl {
+     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ZTQn8PUBR1Cq//InJ/sqpgxscyypGAjPt4ziLd2eVfA=";
++    hash = "sha256-ptLrHr65kTDf5j71o0DD/bEUMczj18oUhSTBJZJM6mg=";
+   };
+ 
+   patches =
+@@ -76,8 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
+       # Backport of https://gitlab.kitware.com/cmake/cmake/-/merge_requests/9900
+       # Needed to correctly link curl in pkgsStatic.
+       ./008-FindCURL-Add-more-target-properties-from-pkg-config.diff
+-      # Backport of https://gitlab.kitware.com/cmake/cmake/-/commit/1b0c92a3a1b782ff3e1c4499b6ab8db614d45bcd
+-      ./009-cmCurl-Avoid-using-undocumented-type-for-CURLOPT_NETRC-values.diff
+     ];
+ 
+   outputs =

@@ -1,19 +1,35 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epsonscan2: Can't connect to network printer
-Date: Sun, 27 Apr 2025 13:09:02 +0000
-Message-ID: <402273.c2833451991@nixpkgs.nixlore.dev>
-In-Reply-To: <402273@nixpkgs.nixlore.dev>
-References: <402273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otwp: fix build on GCC 14
+Date: Sun, 27 Apr 2025 13:09:04 +0000
+Message-ID: <402268.c2833452006@nixpkgs.nixlore.dev>
+In-Reply-To: <402268@nixpkgs.nixlore.dev>
+References: <402268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402273#issuecomment-2833451991
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402268#issuecomment-2833452006
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you enabled the non-free plugins?
+## `nixpkgs-review` result
 
-```
-(pkgs.epsonscan2.override { withNonFreePlugins = true; })
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402268`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14692265477
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otpw
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otpw

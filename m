@@ -1,31 +1,37 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.requests-futures: fix darwin sandbox build
-Date: Sun, 27 Apr 2025 09:48:34 +0000
-Message-ID: <402244.patch.4e0ae1850562@nixpkgs.nixlore.dev>
-In-Reply-To: <402244@nixpkgs.nixlore.dev>
-References: <402244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.58.0 -> 4.59.0
+Date: Sun, 27 Apr 2025 09:49:02 +0000
+Message-ID: <402219.r2797583969@nixpkgs.nixlore.dev>
+In-Reply-To: <402219@nixpkgs.nixlore.dev>
+References: <402219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402244/commits/4e0ae1850562a876784f600feb489a89af8bbea8
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402219#pullrequestreview-2797583969
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/requests-futures/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
-index 1760d1c0e7bd..ef75e1b2f429 100644
---- a/pkgs/development/python-modules/requests-futures/default.nix
-+++ b/pkgs/development/python-modules/requests-futures/default.nix
-@@ -37,6 +37,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "requests_futures" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Asynchronous Python HTTP Requests for Humans using Futures";
-     homepage = "https://github.com/ross/requests-futures";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402219`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-ci-local
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-ci-local
+
+Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>

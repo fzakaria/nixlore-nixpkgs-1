@@ -1,15 +1,16 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Sun, 27 Apr 2025 15:19:08 +0000
-Message-ID: <402086.c2833508822@nixpkgs.nixlore.dev>
-In-Reply-To: <402086@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vrcx: Build from source
+Date: Sun, 27 Apr 2025 15:19:20 +0000
+Message-ID: <402174.c2833508946@nixpkgs.nixlore.dev>
+In-Reply-To: <402174@nixpkgs.nixlore.dev>
+References: <402174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2833508822
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#issuecomment-2833508946
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#402115 just got merged into master, so `nixpkgs-review` currently needs to rebuild all reverse dependents of `file`... So I cannot test the build with `nixpkgs-review-gha` anymore... I guess wait until hydra built it all?
+@NyCodeGHG sorry to be a bother, I'm still getting acquainted with Nix 😅
+I added that and `--set DOTNET_ROOT ${dotnet.runtime}/share/dotnet`, it now works without .NET installed on my system, thank you!

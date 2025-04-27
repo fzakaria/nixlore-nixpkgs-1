@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: stricter dependencies for rootless containers with sdnotify=healthy
-Date: Sun, 27 Apr 2025 06:49:36 +0000
-Message-ID: <394039.r2797440228@nixpkgs.nixlore.dev>
-In-Reply-To: <394039@nixpkgs.nixlore.dev>
-References: <394039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/testing: avoid generating darwin VM tests
+Date: Sun, 27 Apr 2025 07:29:37 +0000
+Message-ID: <393977.merged.1745738977@nixpkgs.nixlore.dev>
+In-Reply-To: <393977@nixpkgs.nixlore.dev>
+References: <393977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394039#pullrequestreview-2797440228
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393977
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor nit, better use `lib.optionals` which makes things more explicit, easier to reason about what's happening.
+Merged into master as 1a41b5c78e318f791863db3c820b4a24b47aeb24.

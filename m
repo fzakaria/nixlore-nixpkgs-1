@@ -1,15 +1,47 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Sun, 27 Apr 2025 04:30:11 +0000
-Message-ID: <402198.c2833097601@nixpkgs.nixlore.dev>
-In-Reply-To: <402198@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.3 -> 1.8.4
+Date: Sun, 27 Apr 2025 04:46:38 +0000
+Message-ID: <402084.c2833122257@nixpkgs.nixlore.dev>
+In-Reply-To: <402084@nixpkgs.nixlore.dev>
+References: <402084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#issuecomment-2833097601
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402084#issuecomment-2833122257
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, this seems to be better.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402084`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-lambda
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-lambda
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-lambda
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-lambda

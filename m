@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] ed-odyssey-materials-helper: init at 2.156
-Date: Sun, 27 Apr 2025 19:22:16 +0000
-Message-ID: <399728.merged.1745781736@nixpkgs.nixlore.dev>
-In-Reply-To: <399728@nixpkgs.nixlore.dev>
-References: <399728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-ninja: 1.4.0 -> 1.4.1
+Date: Sun, 27 Apr 2025 22:56:01 +0000
+Message-ID: <399733.merged.1745794561@nixpkgs.nixlore.dev>
+In-Reply-To: <399733@nixpkgs.nixlore.dev>
+References: <399733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399728
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399733
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0a92de58827b3c45153e8767ca1a5103120d9729.
+Merged into master as 5461b7fa65f3ca74cef60be837fd559a8918eaa0.

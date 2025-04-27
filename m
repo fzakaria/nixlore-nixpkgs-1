@@ -1,15 +1,59 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_h2o:_2.3.0.20250421_=E2=86=92_2.3.0.2025030?=
-Date: Sun, 27 Apr 2025 13:28:00 +0000
-Message-ID: <402285.c2833460095@nixpkgs.nixlore.dev>
-In-Reply-To: <402285@nixpkgs.nixlore.dev>
-References: <402285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyeclib: 1.6.2 -> 1.6.4
+Date: Sun, 27 Apr 2025 13:28:28 +0000
+Message-ID: <402175.c2833460288@nixpkgs.nixlore.dev>
+In-Reply-To: <402175@nixpkgs.nixlore.dev>
+References: <402175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402285#issuecomment-2833460095
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402175#issuecomment-2833460288
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test movim.ejabberd-h2o
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402175`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.swift
+- python313Packages.pyeclib
+- python313Packages.swift
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.swift
+- python313Packages.pyeclib
+- python313Packages.swift
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.swift
+- python313Packages.pyeclib
+- python313Packages.swift
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.swift
+- python313Packages.pyeclib
+- python313Packages.swift

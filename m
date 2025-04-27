@@ -1,58 +1,70 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] starship: emulate shell completions
-Date: Sun, 27 Apr 2025 19:26:10 +0000
-Message-ID: <402347.patch.045bdaaab425@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] starship: remove darwin sdks
+Date: Sun, 27 Apr 2025 19:26:11 +0000
+Message-ID: <402347.patch.e937cba9afe6@nixpkgs.nixlore.dev>
 In-Reply-To: <402347@nixpkgs.nixlore.dev>
 References: <402347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402347/commits/045bdaaab4259af9a5b85a20c8bc1aa459597737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402347/commits/e937cba9afe6cd896b785496cdd78412c616f1e8
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see
-https://nixos.org/manual/nixpkgs/unstable/#installshellfiles-installshellcompletion
-
-(cherry picked from commit 8a06f7a8d0984b0f82aa2fe3746c96fccca715e7)
+(cherry picked from commit 38ec78315b716e247b72f4f4140a157df856cefb)
 ---
- pkgs/tools/misc/starship/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/starship/default.nix | 15 ++-------------
+ pkgs/top-level/all-packages.nix      |  4 +---
+ 2 files changed, 3 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index 152b51df10c1..dc1affff975b 100644
+index dc1affff975b..efbc1d3e1b14 100644
 --- a/pkgs/tools/misc/starship/default.nix
 +++ b/pkgs/tools/misc/starship/default.nix
-@@ -10,6 +10,7 @@
-   Security,
-   Foundation,
-   Cocoa,
-+  buildPackages,
+@@ -5,11 +5,9 @@
+   rustPlatform,
+   installShellFiles,
+   cmake,
++  writableTmpDirAsHomeHook,
+   git,
+   nixosTests,
+-  Security,
+-  Foundation,
+-  Cocoa,
+   buildPackages,
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -50,12 +51,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mkdir -p $presetdir
-       cp docs/public/presets/toml/*.toml $presetdir
-     ''
--    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--      installShellCompletion --cmd starship \
--        --bash <($out/bin/starship completions bash) \
--        --fish <($out/bin/starship completions fish) \
--        --zsh <($out/bin/starship completions zsh)
--    '';
-+    + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
-+      let
-+        emulator = stdenv.hostPlatform.emulator buildPackages;
-+      in
-+      ''
-+        installShellCompletion --cmd starship \
-+          --bash <(${emulator} $out/bin/starship completions bash) \
-+          --fish <(${emulator} $out/bin/starship completions fish) \
-+          --zsh <(${emulator} $out/bin/starship completions zsh)
-+      ''
-+    );
+@@ -29,16 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cmake
+   ];
  
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-B2CCrSH2aTcGEX96oBxl/27hNMdDpdd2vxdt0/nlN6I=";
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    Security
+-    Foundation
+-    Cocoa
+-  ];
+-
+-  NIX_LDFLAGS = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+-    "-framework"
+-    "AppKit"
+-  ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ writableTmpDirAsHomeHook ];
+ 
+   # tries to access HOME only in aarch64-darwin environment when building mac-notification-sys
+   preBuild = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 50773b6cab1c..21575a571ecd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14707,9 +14707,7 @@ with pkgs;
+ 
+   scheherazade-new = callPackage ../data/fonts/scheherazade { };
+ 
+-  starship = callPackage ../tools/misc/starship {
+-    inherit (darwin.apple_sdk.frameworks) Security Foundation Cocoa;
+-  };
++  starship = callPackage ../tools/misc/starship { };
+ 
+   inherit (callPackages ../data/fonts/gdouros { })
+     aegan

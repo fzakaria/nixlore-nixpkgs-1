@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appstream: remove unused pcre dependency
-Date: Sun, 27 Apr 2025 18:51:47 +0000
-Message-ID: <402321.merged.1745779907@nixpkgs.nixlore.dev>
-In-Reply-To: <402321@nixpkgs.nixlore.dev>
-References: <402321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: fix cross
+Date: Sun, 27 Apr 2025 18:51:57 +0000
+Message-ID: <402249.r2797715696@nixpkgs.nixlore.dev>
+In-Reply-To: <402249@nixpkgs.nixlore.dev>
+References: <402249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402321
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402249#pullrequestreview-2797715696
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7179ba2712755434cf29a293004ed66bd97782d5.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

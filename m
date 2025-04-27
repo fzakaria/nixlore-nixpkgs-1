@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_5_10: no display output
-Date: Sun, 27 Apr 2025 14:52:28 +0000
-Message-ID: <402218.c2833496484@nixpkgs.nixlore.dev>
-In-Reply-To: <402218@nixpkgs.nixlore.dev>
-References: <402218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps3-disc-dumper: 4.3.1 -> 4.3.2
+Date: Sun, 27 Apr 2025 14:54:44 +0000
+Message-ID: <402283.r2797662645@nixpkgs.nixlore.dev>
+In-Reply-To: <402283@nixpkgs.nixlore.dev>
+References: <402283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402218#issuecomment-2833496484
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402283#pullrequestreview-2797662645
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @K900
+Approved.
+
+GUI opens, changes look good
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

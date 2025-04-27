@@ -1,15 +1,17 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.73 -> 0.76
-Date: Sun, 27 Apr 2025 11:58:03 +0000
-Message-ID: <402224.merged.1745755083@nixpkgs.nixlore.dev>
-In-Reply-To: <402224@nixpkgs.nixlore.dev>
-References: <402224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli: 1.0.17 -> 1.0.20
+Date: Sun, 27 Apr 2025 11:59:56 +0000
+Message-ID: <402110.r2797618110@nixpkgs.nixlore.dev>
+In-Reply-To: <402110@nixpkgs.nixlore.dev>
+References: <402110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402110#pullrequestreview-2797618110
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 77db6a4f1c2b08361b7b16fe3fc4665deecadc36.
+Changes requested.
+
+Functionally, this change looks good. Please change the commit message and PR title to `goose-cli: 1.0.17 -> 1.0.20` and format your PR (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#formatting for instructions). Thank you.

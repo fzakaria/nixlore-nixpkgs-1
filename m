@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aaaaxy: 1.6.176 -> 1.6.194
-Date: Sun, 27 Apr 2025 14:00:27 +0000
-Message-ID: <401940.r2797649212@nixpkgs.nixlore.dev>
+Date: Sun, 27 Apr 2025 14:00:31 +0000
+Message-ID: <401940.merged.1745762431@nixpkgs.nixlore.dev>
 In-Reply-To: <401940@nixpkgs.nixlore.dev>
 References: <401940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401940#pullrequestreview-2797649212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401940
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5d169137de286fd4591a8965401f3e85d6e10db0.

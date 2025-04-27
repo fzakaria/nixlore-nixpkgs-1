@@ -1,27 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle-dependency-tree-diff: init at 1.2.1
-Date: Sun, 27 Apr 2025 11:15:07 +0000
-Message-ID: <394440.rc2062597252@nixpkgs.nixlore.dev>
-In-Reply-To: <394440.rc2062386628@nixpkgs.nixlore.dev>
-References: <394440@nixpkgs.nixlore.dev> <394440.rc2062386628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] littlenavmap: init 3.0.16
+Date: Sun, 27 Apr 2025 12:00:06 +0000
+Message-ID: <394303.merged.1745755206@nixpkgs.nixlore.dev>
+In-Reply-To: <394303@nixpkgs.nixlore.dev>
+References: <394303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394440#discussion_r2062597252
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394303
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "gradle-dependency-tree-diff";
-> +  version = "1.2.1";
-> +  src = fetchFromGitHub {
-> +    owner = "JakeWharton";
-> +    repo = "dependency-tree-diff";
-> +    tag = "${finalAttrs.version}";
-
-Thanks, fixed
+Merged into master as c68743219f20ce9c77c8fed26f03784decad9d55.

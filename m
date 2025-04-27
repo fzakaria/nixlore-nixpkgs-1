@@ -1,49 +1,38 @@
-From: "mike7d7" <mike7d7@users.noreply.github.com>
+From: "mike7d7" <mike7d7@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jftui: 0.7.2 -> 0.7.4
-Date: Sun, 27 Apr 2025 23:55:41 +0000
-Message-ID: <402400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jftui: 0.7.2 -> 0.7.4
+Date: Sun, 27 Apr 2025 23:55:42 +0000
+Message-ID: <402400.patch.8206f2382456@nixpkgs.nixlore.dev>
+In-Reply-To: <402400@nixpkgs.nixlore.dev>
+References: <402400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402400/commits/8206f2382456f43b4ac36643c6bfe247b58bbd5a
 X-GitHub-Login: mike7d7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Aanok/jftui/releases/tag/v0.7.4
-Just changed the version and the corresponding hash.
-Supersedes #398247.
-cc @nyanloutre
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jf/jftui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402400
-base-commit: 8857bc860b5756093da120d9b7343b32c1658d7a
+diff --git a/pkgs/by-name/jf/jftui/package.nix b/pkgs/by-name/jf/jftui/package.nix
+index 7bc4cbb10639..fcd40cab52cb 100644
+--- a/pkgs/by-name/jf/jftui/package.nix
++++ b/pkgs/by-name/jf/jftui/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jftui";
+-  version = "0.7.2";
++  version = "0.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Aanok";
+     repo = "jftui";
+     rev = "v${version}";
+-    sha256 = "sha256-w5DK9B3D3/9VExAQktigVPim33VfpoQPHUZefAS3pWQ=";
++    sha256 = "sha256-Tgiwhdo87uqVwpOvNXRdvFTfkbf9dfSNQDlGx29S2II=";
+   };
+ 
+   nativeBuildInputs = [

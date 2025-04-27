@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pynws: 2.0.0 -> 2.1.0
-Date: Sun, 27 Apr 2025 13:58:00 +0000
-Message-ID: <401957.merged.1745762280@nixpkgs.nixlore.dev>
-In-Reply-To: <401957@nixpkgs.nixlore.dev>
-References: <401957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-cli: 2.30.3 -> 2.31.0-beta.01
+Date: Sun, 27 Apr 2025 13:58:04 +0000
+Message-ID: <401986.c2833472643@nixpkgs.nixlore.dev>
+In-Reply-To: <401986@nixpkgs.nixlore.dev>
+References: <401986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401957
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401986#issuecomment-2833472643
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a88a71557d76f148b64d94215da5b4f459425f2.
+Wondering if I should limit the version regex to stable releases, only...

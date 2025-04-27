@@ -1,13 +1,13 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
-Date: Sun, 27 Apr 2025 19:35:11 +0000
-Message-ID: <400088.rc2062706124@nixpkgs.nixlore.dev>
+Date: Sun, 27 Apr 2025 19:37:26 +0000
+Message-ID: <400088.rc2062706548@nixpkgs.nixlore.dev>
 In-Reply-To: <400088.rc2062701911@nixpkgs.nixlore.dev>
 References: <400088@nixpkgs.nixlore.dev> <400088.rc2062701911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2062706124
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2062706548
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            type = lib.types.int;
 > +          };
 
-This is basically a 1:1 mapping of the chasemapper config file. Did we want to have our own format and have some kind of logic to map it to the config that chasemapper expects? I was thinking this would make the docs harder to follow, plus it would be more work to update in the future
+if that's what chasemapper does that's fine, but why not just having settings be attrset of ini.type then?

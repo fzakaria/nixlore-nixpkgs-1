@@ -1,19 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "acpuchades" <acpuchades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Sun, 27 Apr 2025 08:07:35 +0000
-Message-ID: <401821.c2833288589@nixpkgs.nixlore.dev>
-In-Reply-To: <401821@nixpkgs.nixlore.dev>
-References: <401821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plink-ng2: init at 2.0.0-a.6.12
+Date: Sun, 27 Apr 2025 09:12:43 +0000
+Message-ID: <402038.c2833343771@nixpkgs.nixlore.dev>
+In-Reply-To: <402038@nixpkgs.nixlore.dev>
+References: <402038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#issuecomment-2833288589
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402038#issuecomment-2833343771
+X-GitHub-Login: acpuchades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the reasons for an RFC for this are very clear. You are fundamentally changing the promises made by an entire community. This cannot be something that just gets done on a whim in a nixpkgs PR like this. *I could* approve and merge it with no other input, which I shouldn't be able to do. You are trying to affect how the entire support community views their roles and responsibilities with respect to nixpkgs.
-
-I worry that you'll argue that this merely clarifies the already-existing concepts and status quo. It doesn't. This PR does indeed change my expectation of support from the nixpkgs project at a broad scope. I believe @emilazy has already explained why this is true; RFC46 provides specific and reasonable understanding of things. Even if this PR also provided good understanding (which it doesn't), *it would still differ from RFC46*.
-
-Regardless of my feelings on those differences, the fact is that you are touching on a critical subject common to a broad range of nixpkgs supporters. This is plainly obvious. Whether you're right or not matters very little; the broad scope of such a change requires broad commentary. That's why we have RFCs.
+@emaryn thanks a lot for your suggestions. It should be now ready to merge.

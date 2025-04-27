@@ -1,47 +1,87 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifont: 16.0.02 -> 16.0.03
-Date: Sun, 27 Apr 2025 08:01:36 +0000
-Message-ID: <402230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifont: 16.0.02 -> 16.0.03
+Date: Sun, 27 Apr 2025 08:01:37 +0000
+Message-ID: <402230.patch.d10ecd95fd03@nixpkgs.nixlore.dev>
+In-Reply-To: <402230@nixpkgs.nixlore.dev>
+References: <402230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402230/commits/d10ecd95fd038efe45b03ea62d4aa2f2baab20e0
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also bumps unifont-csur and unifont_upper.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/un/unifont-csur/package.nix  | 4 ++--
+ pkgs/by-name/un/unifont/package.nix       | 8 ++++----
+ pkgs/by-name/un/unifont_upper/package.nix | 4 ++--
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402230
-base-commit: 155d24977948242f373006886bffdf5f492e6261
+diff --git a/pkgs/by-name/un/unifont-csur/package.nix b/pkgs/by-name/un/unifont-csur/package.nix
+index 576f48bd0d22..f2bbc5946036 100644
+--- a/pkgs/by-name/un/unifont-csur/package.nix
++++ b/pkgs/by-name/un/unifont-csur/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "unifont-csur";
+-  version = "16.0.02";
++  version = "16.0.03";
+ 
+   src = fetchurl {
+     url = "https://unifoundry.com/pub/unifont/unifont-${finalAttrs.version}/font-builds/unifont_csur-${finalAttrs.version}.otf";
+-    hash = "sha256-orLV0a0dQUAnzWnSTD1ALfbAsqWtFscH3rMCDyaXNfo=";
++    hash = "sha256-41MXxHHohZFm42LMePmLSZp3bytsxMJmWh/0psIgWt4=";
+   };
+ 
+   dontUnpack = true;
+diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
+index ba12316c0a2c..5c14b45ca3c5 100644
+--- a/pkgs/by-name/un/unifont/package.nix
++++ b/pkgs/by-name/un/unifont/package.nix
+@@ -8,21 +8,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unifont";
+-  version = "16.0.02";
++  version = "16.0.03";
+ 
+   otf = fetchurl {
+     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.otf";
+-    hash = "sha256-3oI6EOZeIkOt56mK+CuC68a71c89CqPjjtTMzTa8qzM=";
++    hash = "sha256-9TnyHLrjkWoJP4GdNsR3EtVwGshtrO2KaOzPe9nTPAw=";
+   };
+ 
+   pcf = fetchurl {
+     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.pcf.gz";
+-    hash = "sha256-AqP+EZlNPNrx1L1dK2tglzXmgj4BdkroO3BOAuwvZA0=";
++    hash = "sha256-ysKULOBusx4n7NfYRAzEoRfqaTNn5JtjigTVmb7wozY=";
+   };
+ 
+   bdf = fetchurl {
+     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.bdf.gz";
+-    hash = "sha256-Uh8rkui2vU6hkM6gSaA53eNZpuLK6UWORdaWAI+mmX8=";
++    hash = "sha256-fz0WZKwcBR9ZoaE2DdZU942CwkamiMNC6GPOx/a6ldQ=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/un/unifont_upper/package.nix b/pkgs/by-name/un/unifont_upper/package.nix
+index e7e8b8663c1a..bb7453f5d53c 100644
+--- a/pkgs/by-name/un/unifont_upper/package.nix
++++ b/pkgs/by-name/un/unifont_upper/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "unifont_upper";
+-  version = "16.0.02";
++  version = "16.0.03";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/unifont/unifont-${version}/${pname}-${version}.otf";
+-    hash = "sha256-QBc6oiQ6aTiWrqMwyY/YesG+s1JPMggsLT9mZzJsud4=";
++    hash = "sha256-ACW+6xiQAd9QMidqJ2MQGTkYbW9fvateIR2FyoM7rIs=";
+   };
+ 
+   dontUnpack = true;

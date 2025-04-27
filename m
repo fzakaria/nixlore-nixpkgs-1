@@ -1,45 +1,101 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ton: remove
-Date: Sun, 27 Apr 2025 11:40:54 +0000
-Message-ID: <402260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ton: remove
+Date: Sun, 27 Apr 2025 11:40:55 +0000
+Message-ID: <402260.patch.2003c7b30698@nixpkgs.nixlore.dev>
+In-Reply-To: <402260@nixpkgs.nixlore.dev>
+References: <402260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402260/commits/2003c7b306982f3ffe7740b38d73cb27e1b7e999
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/to/ton/package.nix | 63 ---------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ 2 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/to/ton/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402260
-base-commit: a443b36d0c5b1c364d0cb1c99a2f2505f70283c5
+diff --git a/pkgs/by-name/to/ton/package.nix b/pkgs/by-name/to/ton/package.nix
+deleted file mode 100644
+index 4423a274ddff..000000000000
+--- a/pkgs/by-name/to/ton/package.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  git,
+-  pkg-config,
+-  gperf,
+-  libmicrohttpd,
+-  libsodium,
+-  lz4,
+-  openssl,
+-  readline,
+-  secp256k1,
+-  zlib,
+-  nix-update-script,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ton";
+-  version = "2024.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "ton-blockchain";
+-    repo = "ton";
+-    rev = "v${version}";
+-    hash = "sha256-Eab5tXP5gv9v/hu/Eh2WC/SeJ/bG1u6FKbREKB/ry9c=";
+-    fetchSubmodules = true;
+-  };
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    git
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    gperf
+-    libmicrohttpd
+-    libsodium
+-    lz4
+-    openssl
+-    readline
+-    secp256k1
+-    zlib
+-  ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    description = "Fully decentralized layer-1 blockchain designed by Telegram";
+-    homepage = "https://ton.org/";
+-    changelog = "https://github.com/ton-blockchain/ton/blob/v${version}/Changelog.md";
+-    license = licenses.lgpl2Only;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ misuzu ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3d57844709e6..932f0a960446 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1768,6 +1768,7 @@ mapAliases {
+   tokodon = plasma5Packages.tokodon;
+   tokyo-night-gtk = tokyonight-gtk-theme; # Added 2024-01-28
+   tomcat_connectors = apacheHttpdPackages.mod_jk; # Added 2024-06-07
++  ton = throw "'ton' has been removed as there were insufficient maintainer resources to keep up with updates"; # Added 2025-04-27
+   tor-browser-bundle-bin = tor-browser; # Added 2023-09-23
+   torrenttools = throw "torrenttools has been removed due to lack of maintanance upstream"; # Added 2025-04-06
+   torq = throw "torq has been removed because the project went closed source"; # Added 2024-11-24

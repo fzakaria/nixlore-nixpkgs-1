@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hikari-crescent: 1.1.0 -> 1.2.0
-Date: Sun, 27 Apr 2025 16:53:53 +0000
-Message-ID: <390921.merged.1745772833@nixpkgs.nixlore.dev>
-In-Reply-To: <390921@nixpkgs.nixlore.dev>
-References: <390921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Linux Kernel Toolchain Selection Fixes
+Date: Sun, 27 Apr 2025 20:09:33 +0000
+Message-ID: <390631.c2833620801@nixpkgs.nixlore.dev>
+In-Reply-To: <390631@nixpkgs.nixlore.dev>
+References: <390631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390921
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390631#issuecomment-2833620801
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 170b38d26de40d837c6c54beb3f65f2c037930ec.
+Closing in favor of #402198! Thanks for carrying this forward! 🙏🏻

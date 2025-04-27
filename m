@@ -1,17 +1,30 @@
-From: "bmwagner18" <bmwagner18@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] snander: init at 1.7.8
-Date: Sun, 27 Apr 2025 04:09:09 +0000
-Message-ID: <401003.c2833036691@nixpkgs.nixlore.dev>
-In-Reply-To: <401003@nixpkgs.nixlore.dev>
-References: <401003@nixpkgs.nixlore.dev>
+Date: Sun, 27 Apr 2025 05:14:37 +0000
+Message-ID: <401003.rc2062278303@nixpkgs.nixlore.dev>
+In-Reply-To: <401003.patch.708f6593378e@nixpkgs.nixlore.dev>
+References: <401003@nixpkgs.nixlore.dev> <401003.patch.708f6593378e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401003#issuecomment-2833036691
-X-GitHub-Login: bmwagner18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401003#discussion_r2062278303
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you should just have `snander: init at 1.7.8` and `snander: init at 1.7.8` as your only commits (an [interactive rebase](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History) is probably the best way to get there)
+> diff --git a/pkgs/by-name/sn/snander/package.nix b/pkgs/by-name/sn/snander/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      "^v\.(\d+\.\d+\.\d+)$"
+> +    ];
+> +  };
+> +
+> +  meta = {
+> +    description = "Serial Nor/nAND/Eeprom programmeR (based on CH341A)";
+> +    homepage = "https://github.com/Droid-Max/SNANDer";
+> +    changelog = "https://github.com/Droid-Max/SNANDer/releases";
 
-Whew ok I think I got it. Thanks for your patience... This is one of my first times working on a repo that isn't just me.
+changelog should point to the specific version if possible
+```suggestion
+    changelog = "https://github.com/Droid-Max/SNANDer/releases/tag/v.${finalAttrs.version}";
+```

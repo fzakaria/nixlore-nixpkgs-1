@@ -1,49 +1,98 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paps: 0.7.1 -> 0.8.0, switch to meson
-Date: Sun, 27 Apr 2025 20:56:58 +0000
-Message-ID: <402362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paps: 0.7.1 -> 0.8.0, switch to meson
+Date: Sun, 27 Apr 2025 20:56:59 +0000
+Message-ID: <402362.patch.158f81a32567@nixpkgs.nixlore.dev>
+In-Reply-To: <402362@nixpkgs.nixlore.dev>
+References: <402362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402362/commits/158f81a32567528229d93b857ae2ed47624c5dda
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to version [0.8.0](https://github.com/dov/paps/blob/master/NEWS), switched build to meson, modernize the derivation and pulled an unreleased fix for GCC 14.
-
-- #388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/paps/package.nix | 51 +++++++++++++++++++++-----------
+ 1 file changed, 33 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402362
-base-commit: 529cda40b2df8ac6fdbafa3aaf14d70f316064ed
+diff --git a/pkgs/by-name/pa/paps/package.nix b/pkgs/by-name/pa/paps/package.nix
+index f99da48d4fb2..20d66b612011 100644
+--- a/pkgs/by-name/pa/paps/package.nix
++++ b/pkgs/by-name/pa/paps/package.nix
+@@ -2,42 +2,57 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  autoconf,
+-  automake,
++  fetchpatch,
++  meson,
++  ninja,
+   pkg-config,
+-  intltool,
++  fmt,
++  glib,
+   pango,
++  versionCheckHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "paps";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dov";
+     repo = "paps";
+-    rev = "v${version}";
+-    sha256 = "129wpm2ayxs6qfh2761d4x9c034ivb2bcmmcnl56qs4448qb9495";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-bNF/kZl/fGAT+He9kMHYj5ERhJwCJJABjhV3H+bs3D0=";
+   };
+ 
++  patches = [
++    # remove when 0.8.1 is released
++    (fetchpatch {
++      url = "https://github.com/dov/paps/commit/e9270aaac5e0b8018a6fad9a562ee48e7b2c3113.patch";
++      name = "fix-g_utf8_next_char-cast";
++      hash = "sha256-fedkyjd8cGFUuUQCbGii7wfMCmK6vye/1/vHWuJiJI4=";
++    })
++  ];
++
+   nativeBuildInputs = [
+-    autoconf
+-    automake
++    meson
++    ninja
+     pkg-config
+-    intltool
+   ];
+-  buildInputs = [ pango ];
++  buildInputs = [
++    fmt
++    glib
++    pango
++  ];
+ 
+-  preConfigure = ''
+-    ./autogen.sh
+-  '';
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Pango to PostScript converter";
+     homepage = "https://github.com/dov/paps";
+-    license = licenses.lgpl2;
++    license = lib.licenses.lgpl2;
+     maintainers = [ ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+     mainProgram = "paps";
+   };
+-}
++})

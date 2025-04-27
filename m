@@ -1,19 +1,17 @@
-From: "azuline" <azuline@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3lock{,-color}: fails to unlock with pam_warn
-Date: Sun, 27 Apr 2025 00:10:39 +0000
-Message-ID: <401891.c2832807353@nixpkgs.nixlore.dev>
-In-Reply-To: <401891@nixpkgs.nixlore.dev>
-References: <401891@nixpkgs.nixlore.dev>
+Subject: Re: firefox: Videos don't play - hardware video decoding using libva fails on nvidia
+Date: Sun, 27 Apr 2025 00:31:36 +0000
+Message-ID: <401985.c2832822438@nixpkgs.nixlore.dev>
+In-Reply-To: <401985@nixpkgs.nixlore.dev>
+References: <401985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401891#issuecomment-2832807353
-X-GitHub-Login: azuline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401985#issuecomment-2832822438
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wow, this is a serious breaking change. Do you really think that cleaning up the pam module a bit is worth the risk of locking people out of their system? I would revert this immediately.
+Nothing has changed about the exception for `/run/opengl-drivers/lib` in Firefox. I'm wondering if you could pinpoint or even bisect the nixpkgs version when this broke.
 
-I agree, I have come here after being locked out of my system and `pkill`ing i3lock a few times.
-
-I configure this through home-manager as it is colocated with my desktop/i3/theming setup.
+It is unclear why one brother works and the other doesn't when they use the same libva.

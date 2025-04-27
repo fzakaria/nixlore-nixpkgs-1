@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "txkyel" <txkyel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] opera: 117.0.5408.197 -> 118.0.5461.60
-Date: Sun, 27 Apr 2025 12:57:36 +0000
-Message-ID: <402277.patch.b9222e4dc78d@nixpkgs.nixlore.dev>
-In-Reply-To: <402277@nixpkgs.nixlore.dev>
-References: <402277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: patch to fix misclassification of some zip files
+Date: Sun, 27 Apr 2025 12:58:27 +0000
+Message-ID: <402115.c2833447015@nixpkgs.nixlore.dev>
+In-Reply-To: <402115@nixpkgs.nixlore.dev>
+References: <402115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402277/commits/b9222e4dc78da24e2068ec50baa074bf33ec7d65
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402115#issuecomment-2833447015
+X-GitHub-Login: txkyel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 57d0c78b236b269f9985510c56f4c2c00d5054c8)
----
- pkgs/by-name/op/opera/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is this needed for a specific package in Nixpkgs that depends directly upon `file`?
 
-diff --git a/pkgs/by-name/op/opera/package.nix b/pkgs/by-name/op/opera/package.nix
-index d5a307b75e95..816295b26d8f 100644
---- a/pkgs/by-name/op/opera/package.nix
-+++ b/pkgs/by-name/op/opera/package.nix
-@@ -52,11 +52,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "opera";
--  version = "117.0.5408.197";
-+  version = "118.0.5461.60";
- 
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    hash = "sha256-ZTYdmp8fScBm5SF1cx2LwhMV66MkShEtww7VDJTDATk=";
-+    hash = "sha256-SApVqrMeOrpw9GDMwBgpxMfSgMXJS1YV2bPx+KXBY/4=";
-   };
- 
-   unpackPhase = "dpkg-deb -x $src .";
+This is required for `yazi` which depends on `file` to classify zip files for extraction or previews. I had found this upstream ticket mentioning applying a patch to `file` or to downgrade to `5.45` https://github.com/sxyazi/yazi/issues/2536#issuecomment-2755598503. If there's a method to apply the patch for `file` or downgrade to `5.45` without having to rebuild a bunch of its dependencies I can apply it to my private configuration. 
+
+> Won't this just end up included in the next release of file? If so, why patch it right now for nix? Granted, releases don't come often with this package.
+
+I'm hoping to patch it precisely because releases don't come often.
+
+The work arounds I've found for `yazi` so far are inelegant or require me to recompile a bunch of peripheral packages which my PC cannot seem to handle. I was hoping to apply this patch sicne the upstream ticket mentioned arch included this patch, but I can understand the concern of permitting non critical patches and will close this PR if need be.

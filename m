@@ -1,17 +1,30 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vrcx: Build from source
-Date: Sun, 27 Apr 2025 09:03:31 +0000
-Message-ID: <402174.c2833339522@nixpkgs.nixlore.dev>
-In-Reply-To: <402174@nixpkgs.nixlore.dev>
-References: <402174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: 8.16.56 -> 8.17.1
+Date: Sun, 27 Apr 2025 09:05:39 +0000
+Message-ID: <402074.r2797572404@nixpkgs.nixlore.dev>
+In-Reply-To: <402074@nixpkgs.nixlore.dev>
+References: <402074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#issuecomment-2833339522
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402074#pullrequestreview-2797572404
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, I just want to quickly test it on my machine first. Also, when creating the desktop file, we should probably register the MIME type for VRCX's URL handler should be something like `MimeType=x-scheme-handler/vrcx`
+Approved.
 
-Added in 1f82d68766cd1d11ef95439bf7847dd689100607
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402074`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fflogs
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>

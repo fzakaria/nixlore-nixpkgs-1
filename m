@@ -1,51 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.marqo: 3.11.0 -> 3.12.0
-Date: Sun, 27 Apr 2025 12:32:08 +0000
-Message-ID: <402236.c2833436408@nixpkgs.nixlore.dev>
-In-Reply-To: <402236@nixpkgs.nixlore.dev>
-References: <402236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Sun, 27 Apr 2025 12:32:21 +0000
+Message-ID: <402086.rc2062616310@nixpkgs.nixlore.dev>
+In-Reply-To: <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev> <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402236#issuecomment-2833436408
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2062616310
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    platforms = platforms.all;
+> +    maintainers = with maintainers; [ hugolgst ];
+> +    mainProgram = "pkl";
+> +    sourceProvenance = with sourceTypes; [
+> +      fromSource
+> +      binaryBytecode # mitm cache
+> +    ];
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402236`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.marqo
-- python313Packages.marqo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.marqo
-- python313Packages.marqo
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.marqo
-- python313Packages.marqo
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.marqo
-- python313Packages.marqo
+```suggestion
+  meta = {
+    description = "A configuration as code language with rich validation and tooling.";
+    homepage = "https://pkl-lang.org";
+    license = lib.licenses.asl20;
+    platforms = lib.platforms.all;
+    maintainers = with lib.maintainers; [ hugolgst ];
+    mainProgram = "pkl";
+    sourceProvenance = with lib.sourceTypes; [
+      fromSource
+      binaryBytecode # mitm cache
+    ];
+  };
+```

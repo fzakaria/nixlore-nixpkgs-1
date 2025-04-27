@@ -1,15 +1,17 @@
-From: "fehnomenal" <fehnomenal@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.46.0 -> 1.46.3
-Date: Sun, 27 Apr 2025 06:06:53 +0000
-Message-ID: <401155.c2833190643@nixpkgs.nixlore.dev>
-In-Reply-To: <401155@nixpkgs.nixlore.dev>
-References: <401155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/rl2505: mention addition of `goSum` to `buildGoModule`
+Date: Sun, 27 Apr 2025 06:22:58 +0000
+Message-ID: <401225.r2797372161@nixpkgs.nixlore.dev>
+In-Reply-To: <401225@nixpkgs.nixlore.dev>
+References: <401225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401155#issuecomment-2833190643
-X-GitHub-Login: fehnomenal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401225#pullrequestreview-2797372161
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dywedir Done. Didn't notice before 1.46.3 is already out, thanks for pinging :)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

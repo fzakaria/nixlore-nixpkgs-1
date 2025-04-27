@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httm: 0.46.8 -> 0.46.10
-Date: Sun, 27 Apr 2025 14:04:57 +0000
-Message-ID: <402075.merged.1745762697@nixpkgs.nixlore.dev>
-In-Reply-To: <402075@nixpkgs.nixlore.dev>
-References: <402075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.lxqt-policykit: remove unused pcre dependency
+Date: Sun, 27 Apr 2025 14:05:23 +0000
+Message-ID: <402262.c2833475969@nixpkgs.nixlore.dev>
+In-Reply-To: <402262@nixpkgs.nixlore.dev>
+References: <402262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402075
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402262#issuecomment-2833475969
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9b5b48e0820b949609974b2fbcda8a4a2286386.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402262`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxqt.lxqt-policykit

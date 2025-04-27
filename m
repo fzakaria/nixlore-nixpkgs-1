@@ -1,27 +1,15 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sortedl1: init at 1.0.1
-Date: Sun, 27 Apr 2025 15:19:05 +0000
-Message-ID: <402148.rc2062655006@nixpkgs.nixlore.dev>
-In-Reply-To: <402148.rc2062565736@nixpkgs.nixlore.dev>
-References: <402148@nixpkgs.nixlore.dev> <402148.rc2062565736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Sun, 27 Apr 2025 15:19:08 +0000
+Message-ID: <402086.c2833508822@nixpkgs.nixlore.dev>
+In-Reply-To: <402086@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402148#discussion_r2062655006
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2833508822
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sortedl1/default.nix b/pkgs/development/python-modules/sortedl1/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "sortedl1";
-> +  version = "1.0.1";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-
-I don't mind changing, but why is `fetchFromGitHub` preferred? I cannot see anything about this in the docs (https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md).
+#402115 just got merged into master, so `nixpkgs-review` currently needs to rebuild all reverse dependents of `file`... So I cannot test the build with `nixpkgs-review-gha` anymore... I guess wait until hydra built it all?

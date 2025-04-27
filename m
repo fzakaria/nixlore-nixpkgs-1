@@ -1,15 +1,49 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueviewer: add missing deps
-Date: Sun, 27 Apr 2025 14:25:29 +0000
-Message-ID: <400202.merged.1745763929@nixpkgs.nixlore.dev>
-In-Reply-To: <400202@nixpkgs.nixlore.dev>
-References: <400202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.4.1 -> 2025.4.11
+Date: Sun, 27 Apr 2025 14:32:43 +0000
+Message-ID: <400397.c2833488113@nixpkgs.nixlore.dev>
+In-Reply-To: <400397@nixpkgs.nixlore.dev>
+References: <400397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400202
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400397#issuecomment-2833488113
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79bb2afde2f184c85b2d3c40f140a7a48b78869c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 400397`
+
+Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/14692796831
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- mise
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- mise

@@ -1,25 +1,27 @@
-From: "pigsinablanket" <pigsinablanket@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zswap: init module
-Date: Sun, 27 Apr 2025 21:40:58 +0000
-Message-ID: <401335.c2833652788@nixpkgs.nixlore.dev>
-In-Reply-To: <401335@nixpkgs.nixlore.dev>
-References: <401335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 5.18.2 -> 5.19.0
+Date: Sun, 27 Apr 2025 22:45:00 +0000
+Message-ID: <401305.c2833675427@nixpkgs.nixlore.dev>
+In-Reply-To: <401305@nixpkgs.nixlore.dev>
+References: <401305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401335#issuecomment-2833652788
-X-GitHub-Login: pigsinablanket
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401305#issuecomment-2833675427
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thank you for addressing #119244.
-> > Considering that we already have `boot.kernel.sysctl` that provide mapping for each kernel parameters, is it worth the effort to add another module implemented in a similar manner?
-> 
-> I took back what I said about `boot.kernel.sysctl`. It might not work for zswap. See [#119244 (comment)](https://github.com/NixOS/nixpkgs/issues/119244#issuecomment-2833621636) for detail.
+Thank you for this monumental effort.
 
-What do you think the path forward is? I see a couple options:
+Did this have anything to do with the emergence of <https://github.com/vaxerski/vermilion>'s flake? I notice it doesn't have mention of `castlabs-electron` in Nix code, does it need this treatment?
 
-- Get zswap enabled by default as other linux distros have done.
-- Create a zswap module wrapper around the parameters, which this PR does. This might imply that everything in `/sys/module` should have a wrapper around it. 
-- Do nothing and document it on the wiki on how to configure it via `boot.kernelParams` [https://wiki.nixos.org/wiki/Swap#Zswap_swap_cache](https://wiki.nixos.org/wiki/Swap#Zswap_swap_cache).
-- Somehow make a `boot.kernel.sysmodule` option to set parameters in `/sys/module`.
+Regarding: https://github.com/NixOS/nixpkgs/issues/366368
+> i'm also not too sure about supporting NIXOS_OZONE_WL because if you go to settings -> advanced there's a Wayland support toggle, which i'm pretty sure enables the same flags as NIXOS_OZONE_WL
+
+Personally, I don't want the program to decide, I want the Nix configuration to decide, per-session. Sure, the user can always override the package and make a wrapper to force it, but they probably also expect `NIXOS_OZONE_WL` to work globally.
+
+I did not test on native Wayland. Digging in the source to find how it sets the command line, I get stuck on `setManagedFlagsFromSettings` because I don't know how the Electron `App` API works. Either way, I don't think we should make a habit of relying on programs to monkey-patch their own arguments.
+
+---
+I wouldn't mind being removed as a maintainer, but I do get notifications when @r-ryantm updates the source hash.

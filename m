@@ -1,15 +1,149 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] black-macchiato: Fix failing tests
-Date: Sun, 27 Apr 2025 13:14:44 +0000
-Message-ID: <402010.merged.1745759684@nixpkgs.nixlore.dev>
-In-Reply-To: <402010@nixpkgs.nixlore.dev>
-References: <402010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk: limit code signing to osx targets
+Date: Sun, 27 Apr 2025 13:19:55 +0000
+Message-ID: <402047.c2833456604@nixpkgs.nixlore.dev>
+In-Reply-To: <402047@nixpkgs.nixlore.dev>
+References: <402047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402010
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402047#issuecomment-2833456604
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3266fa7bc8acb2807971fc43f1794a0728e82a2e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402047`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- alcom
+- certdump
+- pablodraw
+
+  :x: 2 packages failed to build:
+
+- discordchatexporter-cli
+- kryptor
+
+  :white_check_mark: 113 packages built:
+
+- ArchiSteamFarm
+- autoPatchcilHook
+- avalonia-ilspy
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- blendfarm
+- bms-to-osu
+- btcpayserver
+- btcpayserver-altcoins
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- clps2c-compiler
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- dependency-track
+- depotdownloader
+- docfx
+- dotnet-aspnetcore
+- dotnet-aspnetcore.man
+- dotnet-aspnetcore_10
+- dotnet-aspnetcore_10.man
+- dotnet-aspnetcore_9
+- dotnet-aspnetcore_9.man
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime
+- dotnet-runtime.man
+- dotnet-runtime_10
+- dotnet-runtime_10.man
+- dotnet-runtime_9
+- dotnet-runtime_9.man
+- dotnet-sdk
+- dotnet-sdk_10
+- dotnet-sdk_10.man
+- dotnet-sdk_9
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.man
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.man
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.sdk_10_0-bin
+- dotnetCorePackages.sdk_8_0-bin
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_8_0_3xx
+- dotnetCorePackages.sdk_8_0_3xx-bin
+- dotnetCorePackages.sdk_9_0-bin
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- imewlconverter
+- jackett
+- jellyfin
+- juniper
+- knossosnet
+- libation
+- lidarr
+- lubelogger
+- marksman
+- mesen
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- nbxplorer
+- netcoredbg
+- obj2tiles
+- omnisharp-roslyn
+- openutau
+- patchcil
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python313Packages.bump-my-version
+- python313Packages.bump-my-version.dist
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist
+- radarr
+- recyclarr
+- rockstarlang
+- roslyn-ls
+- ryubing
+- rzls
+- seq-cli
+- skeditor
+- smtp4dev
+- sonarr
+- sourcegit
+- tone
+- torrentstream
+- upgrade-assistant
+- vrcadvert
+- vscode-extensions.ms-azuretools.vscode-bicep
+- whisparr
+- wiseunpacker
+- yafc-ce

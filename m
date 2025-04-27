@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxwave: 0.2.0 -> 0.3.0
-Date: Sun, 27 Apr 2025 20:47:28 +0000
-Message-ID: <402361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxwave: 0.2.0 -> 0.3.0
+Date: Sun, 27 Apr 2025 20:47:29 +0000
+Message-ID: <402361.patch.126b88ba138c@nixpkgs.nixlore.dev>
+In-Reply-To: <402361@nixpkgs.nixlore.dev>
+References: <402361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402361/commits/126b88ba138c6accc3bd2ce0a7acf18ae672b93e
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/orhun/linuxwave/releases/tag/v0.3.0
 Diff: https://github.com/orhun/linuxwave/compare/v0.2.0...v0.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/linuxwave/deps.nix    | 6 +++---
+ pkgs/by-name/li/linuxwave/package.nix | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402361
-base-commit: 24249d45f7b5842b425a365408879d5d0bb8ffce
+diff --git a/pkgs/by-name/li/linuxwave/deps.nix b/pkgs/by-name/li/linuxwave/deps.nix
+index 685833205981..92f6d397ea1e 100644
+--- a/pkgs/by-name/li/linuxwave/deps.nix
++++ b/pkgs/by-name/li/linuxwave/deps.nix
+@@ -4,10 +4,10 @@
+ 
+ linkFarm "zig-packages" [
+   {
+-    name = "122062d301a203d003547b414237229b09a7980095061697349f8bef41be9c30266b";
++    name = "clap-0.10.0-oBajB434AQBDh-Ei3YtoKIRxZacVPF1iSwp3IX_ZB8f0";
+     path = fetchzip {
+-      url = "https://github.com/Hejsil/zig-clap/archive/refs/tags/0.9.1.tar.gz";
+-      hash = "sha256-pscDsE1jJK1Nktq7rv/ScvsDqvvklFvtiGqOFf2eWvY=";
++      url = "https://github.com/Hejsil/zig-clap/archive/refs/tags/0.10.0.tar.gz";
++      hash = "sha256-leXnA97ITdvmBhD2YESLBZAKjBg+G4R/+PPPRslz/ec=";
+     };
+   }
+ ]
+diff --git a/pkgs/by-name/li/linuxwave/package.nix b/pkgs/by-name/li/linuxwave/package.nix
+index 41a5819ac1a7..e270959fbb2d 100644
+--- a/pkgs/by-name/li/linuxwave/package.nix
++++ b/pkgs/by-name/li/linuxwave/package.nix
+@@ -3,23 +3,23 @@
+   stdenv,
+   fetchFromGitHub,
+   installShellFiles,
+-  zig_0_13,
++  zig_0_14,
+   callPackage,
+ }:
+ 
+ let
+-  zig = zig_0_13;
++  zig = zig_0_14;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "linuxwave";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "orhun";
+     repo = "linuxwave";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-mPBtffqd0+B7J8FxolzOarCyJIZBWkWPBbqZlhX0VSY=";
++    hash = "sha256-OuD5U/T3GuCQrzdhx01NXPSXD7pUAvLnNsznttJogz8=";
+   };
+ 
+   postPatch = ''

@@ -1,17 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.bitbake-vim: remove updateScript
-Date: Sun, 27 Apr 2025 20:44:57 +0000
-Message-ID: <402312.r2797735410@nixpkgs.nixlore.dev>
-In-Reply-To: <402312@nixpkgs.nixlore.dev>
-References: <402312@nixpkgs.nixlore.dev>
+Subject: Re: code-cursor: missing entries to install `cursor` and `code` commands on NixOS
+Date: Sun, 27 Apr 2025 20:46:06 +0000
+Message-ID: <402342.c2833633351@nixpkgs.nixlore.dev>
+In-Reply-To: <402342@nixpkgs.nixlore.dev>
+References: <402342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402312#pullrequestreview-2797735410
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402342#issuecomment-2833633351
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It sounds like the best option for your case is to download the Cursor dmg directly and not install it via nix.
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+I may be able to wrap the `cursor` app in a way that mimics the wrapper script and avoids populating the terminal window. Let me get 0.49.6 out then I can look into this.

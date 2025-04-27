@@ -1,47 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "m4r1vs" <m4r1vs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] code-cursor: 0.48.9 -> 0.49.6
-Date: Sun, 27 Apr 2025 22:17:38 +0000
-Message-ID: <401864.c2833665729@nixpkgs.nixlore.dev>
-In-Reply-To: <401864@nixpkgs.nixlore.dev>
-References: <401864@nixpkgs.nixlore.dev>
+Subject: Re: rofi and rofi-wayland: Regression: Alt key not working in keybinds.
+Date: Sun, 27 Apr 2025 22:32:00 +0000
+Message-ID: <402031.c2833670794@nixpkgs.nixlore.dev>
+In-Reply-To: <402031@nixpkgs.nixlore.dev>
+References: <402031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401864#issuecomment-2833665729
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402031#issuecomment-2833670794
+X-GitHub-Login: m4r1vs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Unfortunately not. I've read release notes up and down several times, but nothing seems to be related to my problem. I'm debugging the problem with `xkbcli interactive-wayland` and `xkbcli interactive-evdev --rules ... --layout ... --variant ... --options ...` and I can observe that key presses are interpreted differently when using old and new libxkbcommon versions. Do you also see some difference when you press `Alt+b`?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yeah, there's a slight difference with the Mods being reported:
+```
+❯ xkbcli --version
+1.7.0
+❯ xkbcli interactive-wayland
+Hyprland: keycode [ LALT ] keysyms [ Alt_L                       ] unicode [   ] layout [ English (US) (0) ] level [ 0 ] mods [ Mod2 ] leds [ Num Lock ]
+Hyprland: keycode [ AB05 ] keysyms [ b                           ] unicode [ b ] layout [ English (US) (0) ] level [ 0 ] mods [ Mod1 Mod2 ] leds [ Num Lock ]
+```
 
-Command: `nixpkgs-review pr 401864`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
+```
+❯ xkbcli --version
+1.8.1
+❯ xkbcli interactive-wayland
+Hyprland: keycode [ LALT ] keysyms [ Alt_L                        ] unicode [   ] layout [ English (US) (0) ] level [ 0 ] mods [ Mod2 NumLock ] leds [ Num Lock ]
+Hyprland: keycode [ AB05 ] keysyms [ b                            ] unicode [ b ] layout [ English (US) (0) ] level [ 0 ] mods [ Mod1 Mod2 NumLock Alt Meta ] leds [ Num Lock ]
+```

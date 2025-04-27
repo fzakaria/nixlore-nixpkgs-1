@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion-app: 4.6.3 -> 4.9.1
-Date: Sun, 27 Apr 2025 06:33:26 +0000
-Message-ID: <397387.merged.1745735606@nixpkgs.nixlore.dev>
-In-Reply-To: <397387@nixpkgs.nixlore.dev>
-References: <397387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] immich: 1.131.2 -> 1.131.3
+Date: Sun, 27 Apr 2025 07:54:35 +0000
+Message-ID: <397085.merged.1745740475@nixpkgs.nixlore.dev>
+In-Reply-To: <397085@nixpkgs.nixlore.dev>
+References: <397085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397387
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397085
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247da989695d2e4b09c419ad10911cb8c49b16eb.
+Merged into release-24.11 as 0ed545f1ebf63b7b62ddc6cfd44f028a425fd258.

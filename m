@@ -1,67 +1,45 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] labels: add workflow related labels
-Date: Sun, 27 Apr 2025 18:15:07 +0000
-Message-ID: <402332.patch.5ed0205f6a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <402332@nixpkgs.nixlore.dev>
-References: <402332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages: update on 2025-04-27
+Date: Sun, 27 Apr 2025 18:21:49 +0000
+Message-ID: <402333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402332/commits/5ed0205f6a9f6b1939c5b9caf835c368b578fb62
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402333
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds some labels related to the higher level workflows of
-developing nixpkgs:
-- "4.workflow: backport" can be used to filter everything targeting the
-stable branches, both release-XX.YY or staging-XX.YY.
-- "4.workflow: package set updates" can be used to filter the
-haskell/python package set PRs. Can be combined with "6.topic: haskell"
-or "6.topic: python".
-- "4.workflow: staging" can be used to filter for all staging-next PRs,
-both to master and release branches.
----
- .github/labeler-protected-branches.yml | 11 +++++++++++
- .github/labeler.yml                    |  6 ++++++
- 2 files changed, 17 insertions(+)
+## Things done
 
-diff --git a/.github/labeler-protected-branches.yml b/.github/labeler-protected-branches.yml
-index 9e2af0e06bde..b8c0af693338 100644
---- a/.github/labeler-protected-branches.yml
-+++ b/.github/labeler-protected-branches.yml
-@@ -1,6 +1,17 @@
- # This file is used by .github/workflows/labels.yml
- # This version is only run for Pull Requests from protected branches like staging-next, haskell-updates or python-updates.
- 
-+"4.workflow: package set update":
-+  - any:
-+    - head-branch:
-+      - '-updates$'
-+
-+"4.workflow: staging":
-+  - any:
-+    - head-branch:
-+      - '^staging-next$'
-+      - '^staging-next-'
-+
- "6.topic: haskell":
-   - any:
-     - head-branch:
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 78bfb4483c2b..ef7483d6e20b 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -3,6 +3,12 @@
- 
- # keep-sorted start case=no numeric=yes newline_separated=yes skip_lines=1
- 
-+"4.workflow: backport":
-+  - any:
-+    - base-branch:
-+      - '^release-'
-+      - '^staging-'
-+
- # NOTE: bsd, darwin and cross-compilation labels are handled by ofborg
- "6.topic: agda":
-   - any:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402333
+base-commit: f1a83640ed61c1dc2ce048f6c0296afdfa7c10e6

@@ -1,49 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsokoban: fix build agaist gcc-14
-Date: Sun, 27 Apr 2025 21:51:13 +0000
-Message-ID: <402377.patch.5ac792da3f78@nixpkgs.nixlore.dev>
-In-Reply-To: <402377@nixpkgs.nixlore.dev>
-References: <402377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pilot-link: unbreak on GCC 14
+Date: Sun, 27 Apr 2025 21:51:22 +0000
+Message-ID: <402369.c2833656184@nixpkgs.nixlore.dev>
+In-Reply-To: <402369@nixpkgs.nixlore.dev>
+References: <402369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402377/commits/5ac792da3f78822fb930b823eba3c4773eedc160
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402369#issuecomment-2833656184
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a really old program. Let's disable most implicit
-declarations to restore the build.
----
- pkgs/by-name/xs/xsokoban/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xs/xsokoban/package.nix b/pkgs/by-name/xs/xsokoban/package.nix
-index e0ff0a30f15c..cf36c5d16418 100644
---- a/pkgs/by-name/xs/xsokoban/package.nix
-+++ b/pkgs/by-name/xs/xsokoban/package.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     libXt
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = "-I${libXpm.dev}/include/X11";
-+  env.NIX_CFLAGS_COMPILE = "-I${libXpm.dev}/include/X11 -Wno-error=implicit-int -Wno-error=implicit-function-declaration";
- 
-   hardeningDisable = [ "format" ];
- 
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     sed -e 's/getline/my_getline/' -i score.c
-+    sed -e 's/getpass/my_getpass/' -i externs.h display.c
- 
-     chmod a+rw config.h
-     cat >>config.h <<EOF
-@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "X sokoban";
-+    homepage = "https://www.cs.cornell.edu/andru/xsokoban.html";
-     mainProgram = "xsokoban";
-     license = licenses.publicDomain;
-     maintainers = [ maintainers.raskin ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402369`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14696283905
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jpilot
+- pilot-link
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jpilot
+- pilot-link
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- jpilot
+- pilot-link
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- jpilot
+- pilot-link

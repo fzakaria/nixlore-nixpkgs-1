@@ -1,23 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "azuline" <azuline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: allow fetching unaccepted changes if the URL is stable
-Date: Sun, 27 Apr 2025 00:09:10 +0000
-Message-ID: <401863.r2796715815@nixpkgs.nixlore.dev>
-In-Reply-To: <401863@nixpkgs.nixlore.dev>
-References: <401863@nixpkgs.nixlore.dev>
+Subject: Re: i3lock{,-color}: fails to unlock with pam_warn
+Date: Sun, 27 Apr 2025 00:10:39 +0000
+Message-ID: <401891.c2832807353@nixpkgs.nixlore.dev>
+In-Reply-To: <401891@nixpkgs.nixlore.dev>
+References: <401891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401863#pullrequestreview-2796715815
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401891#issuecomment-2832807353
+X-GitHub-Login: azuline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Wow, this is a serious breaking change. Do you really think that cleaning up the pam module a bit is worth the risk of locking people out of their system? I would revert this immediately.
 
-> Hmm, @eclairevoyant claimed otherwise in [#400873 (comment)](https://github.com/NixOS/nixpkgs/issues/400873#issuecomment-2822189747).
+I agree, I have come here after being locked out of my system and `pkill`ing i3lock a few times.
 
-I was incorrect, I checked some recent PRs and their commits are gone.
-
-In any case the current PR makes the guidelines clearer and more consistent.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+I configure this through home-manager as it is colocated with my desktop/i3/theming setup.

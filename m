@@ -1,27 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shottr: init at 1.8.1
-Date: Sat, 26 Apr 2025 18:37:26 +0000
-Message-ID: <375010.rc2061539530@nixpkgs.nixlore.dev>
-In-Reply-To: <375010.rc2061530650@nixpkgs.nixlore.dev>
-References: <375010@nixpkgs.nixlore.dev> <375010.rc2061530650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2_pvgrub_image, grub: Refactor, add PVH support
+Date: Sun, 27 Apr 2025 20:43:11 +0000
+Message-ID: <374753.rc2062717698@nixpkgs.nixlore.dev>
+In-Reply-To: <374753.rc2061110645@nixpkgs.nixlore.dev>
+References: <374753@nixpkgs.nixlore.dev> <374753.rc2061110645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375010#discussion_r2061539530
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#discussion_r2062717698
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shottr/package.nix b/pkgs/by-name/sh/shottr/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/by-name/gr/grub2_pvhgrub_image/package.nix b/pkgs/by-name/gr/grub2_pvhgrub_image/package.nix
+> @@ -0,0 +1,87 @@
 > [...]
+> +          to the Dom0.
 > +
-> +  sourceRoot = ".";
+> +          You will need `pkgs.grub2_xen` to build a customized PvGrub2 image.
+> +          See [PvGrub2](https://wiki.xenproject.org/wiki/PvGrub2) for more
+> +          explanations.
+> +        '';
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out/Applications"
-> +    cp -R Shottr.app "$out/Applications"
+> +    maintainers = lib.teams.xen.members;
 
-oh nvm then
+Updated

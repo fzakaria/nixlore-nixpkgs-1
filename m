@@ -1,31 +1,48 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yarn-berry.yarnBerryConfigHook: Add --inline-builds for git prepack too
-Date: Sun, 27 Apr 2025 10:50:55 +0000
-Message-ID: <402251.patch.2232ace41941@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yarn-berry.yarn-berry-fetcher: 1.2.1 -> 1.2.2
+Date: Sun, 27 Apr 2025 10:50:56 +0000
+Message-ID: <402251.patch.781b892e3142@nixpkgs.nixlore.dev>
 In-Reply-To: <402251@nixpkgs.nixlore.dev>
 References: <402251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402251/commits/2232ace41941d77e6cc88169a3f8ab832b7af102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402251/commits/781b892e314211fcfaef9328d4310453a90e8f38
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://cyberchaos.dev/yuka/yarn-berry-fetcher/-/compare/1.2.1...1.2.2
 
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
-index 0fda1c6e1c1a..6c6cde8d0bd0 100644
---- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
-@@ -75,7 +75,7 @@ yarnBerryConfigHook() {
-     export npm_config_nodedir="@nodeSrc@"
-     export npm_config_node_gyp="@nodeGyp@"
+- Implement handling of XGlobalHeader tar entries found in npm packages busboy & streamsearch
+---
+ pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
+index df15e691d95f..a48ae9db9b27 100644
+--- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
++++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
+@@ -13,18 +13,18 @@
  
--    YARN_IGNORE_PATH=1 @yarn_offline@ install --mode=skip-build
-+    YARN_IGNORE_PATH=1 @yarn_offline@ install --mode=skip-build --inline-builds
-     if [[ -z "${dontYarnBerryPatchShebangs-}" ]]; then
-       echo "Running patchShebangs in between the Link and the Build step..."
-       patchShebangs node_modules
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "yarn-berry-${toString berryVersion}-fetcher";
+-  version = "1.2.1";
++  version = "1.2.2";
+ 
+   src = fetchFromGitLab {
+     domain = "cyberchaos.dev";
+     owner = "yuka";
+     repo = "yarn-berry-fetcher";
+-    tag = "1.2.1";
+-    hash = "sha256-gBre1LGyDVhikigWoWWW5qZyDCHp4lDONPqg1CRtaFM=";
++    tag = finalAttrs.version;
++    hash = "sha256-4lPnjLvS9MBtFyIqFKY91w/6MAesziGMJLrE60djEsI=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-KNVfwv+qaJEu3TqhCKpiTfuRvFIFcHstcpjre/QXDso=";
++  cargoHash = "sha256-i0AJ3z+7oSqBW45Vs6dojcipQPoaIa6bejhqCfkdZNA=";
+ 
+   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
+   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;

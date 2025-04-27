@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 25.2 -> 25.3
-Date: Sun, 27 Apr 2025 12:01:26 +0000
-Message-ID: <400704.merged.1745755286@nixpkgs.nixlore.dev>
-In-Reply-To: <400704@nixpkgs.nixlore.dev>
-References: <400704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotbot: 1.20.4 -> 1.21.0
+Date: Sun, 27 Apr 2025 12:02:59 +0000
+Message-ID: <400617.merged.1745755379@nixpkgs.nixlore.dev>
+In-Reply-To: <400617@nixpkgs.nixlore.dev>
+References: <400617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400704
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400617
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9938be8355a9b2c935971dec0c83b5e2ea6264df.
+Merged into master as b0c5463525a34491c26baff08da0cc7896586aa3.

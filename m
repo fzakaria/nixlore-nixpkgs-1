@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyghmi: 1.5.77 -> 1.6.0
-Date: Sun, 27 Apr 2025 21:01:46 +0000
-Message-ID: <402364.patch.826c6d17e6ae@nixpkgs.nixlore.dev>
-In-Reply-To: <402364@nixpkgs.nixlore.dev>
-References: <402364@nixpkgs.nixlore.dev>
+Subject: Re: heroic: Installation settings popup is not scrollable
+Date: Sun, 27 Apr 2025 21:03:42 +0000
+Message-ID: <402282.c2833639580@nixpkgs.nixlore.dev>
+In-Reply-To: <402282@nixpkgs.nixlore.dev>
+References: <402282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402364/commits/826c6d17e6ae6e9ccc41fd1d5c1758da5aa40c87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402282#issuecomment-2833639580
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyghmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'll try to make a test build with the same electron version as upstream once I have some free time.
 
-diff --git a/pkgs/development/python-modules/pyghmi/default.nix b/pkgs/development/python-modules/pyghmi/default.nix
-index 002585da278f..59133646877f 100644
---- a/pkgs/development/python-modules/pyghmi/default.nix
-+++ b/pkgs/development/python-modules/pyghmi/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyghmi";
--  version = "1.5.77";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RGV3d944MKrbuBM/eX9NIyHiasmLkkHH+zyeEjkIt7U=";
-+    hash = "sha256-jPfGPKQkHLyapGWJ0o05e79pPlw0UWNJeHHJgb+MdFQ=";
-   };
- 
-   build-system = [
+Thanks, I don't appear to have any games in my library with enough DLC to hit this condition, and I don't know of an easy way to bring up this modal with mock data in a dev environment.  It might be easier to set up a dev environment for the upstream repo, checkout the release tag, and bump the Electron version, than to try building the nixpkgs package against Electron 31, as that has been removed from nixpkgs.

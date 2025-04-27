@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.12.0 -> 4.12.2
-Date: Sun, 27 Apr 2025 03:19:06 +0000
-Message-ID: <401954.c2832933009@nixpkgs.nixlore.dev>
-In-Reply-To: <401954@nixpkgs.nixlore.dev>
-References: <401954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.scx: init
+Date: Sun, 27 Apr 2025 03:38:30 +0000
+Message-ID: <401972.r2796908066@nixpkgs.nixlore.dev>
+In-Reply-To: <401972@nixpkgs.nixlore.dev>
+References: <401972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401954#issuecomment-2832933009
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401972#pullrequestreview-2796908066
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+I gave it a go:
+```nix
+{ pkgs, ... }:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-401954-to-release-24.11 origin/release-24.11
-cd .worktree/backport-401954-to-release-24.11
-git switch --create backport-401954-to-release-24.11
-git cherry-pick -x 56155776743439f5fec0badcf45abf6ca7644349
+{
+  name = "scx_full";
+  meta = {
+    inherit (pkgs.scx.full.meta) maintainers;
+  };
+
+  nodes.machine = {
+    boot.kernelPackages = pkgs.linuxPackages_latest;
+    services.scx.enable = true;
+
+    specialisation = {
+      bpfland.configuration.services.scx.scheduler = "scx_bpfland";
+      central.configuration.services.scx.scheduler = "scx_central";
+      lavd.configuration.services.scx.scheduler = "scx_lavd";
+      rlfifo.configuration.services.scx.scheduler = "scx_rlfifo";
+      rustland.configuration.services.scx.scheduler = "scx_rustland";
+      rusty.configuration.services.scx.scheduler = "scx_rusty";
+    };
+  };
+
+  testScript = ''
+    specialisation = [
+      "bpfland",
+      "central",
+      "lavd",
+      "rlfifo",
+      "rustland",
+      "rusty"
+    ]
+
+    def activate_specialisation(name: str):
+      machine.succeed(f"/run/booted-system/specialisation/{name}/bin/switch-to-configuration test >&2")
+
+    for sched in specialisation:
+      with subtest(f"{sched}"):
+        activate_specialisation(sched)
+        machine.succeed("systemctl restart scx.service")
+        machine.succeed(f"ps -U root -u root u | grep scx_{sched}")
+  '';
+}
 ```
+This successfully tests the schedulers without needing to spin up multiple VMs or reboot and is a bit cleaner.

@@ -1,48 +1,45 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yarn-berry.yarn-berry-fetcher: 1.2.1 -> 1.2.2
-Date: Sun, 27 Apr 2025 10:50:56 +0000
-Message-ID: <402251.patch.781b892e3142@nixpkgs.nixlore.dev>
-In-Reply-To: <402251@nixpkgs.nixlore.dev>
-References: <402251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifont: 16.0.02 -> 16.0.03
+Date: Sun, 27 Apr 2025 10:51:37 +0000
+Message-ID: <402230.c2833385082@nixpkgs.nixlore.dev>
+In-Reply-To: <402230@nixpkgs.nixlore.dev>
+References: <402230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402251/commits/781b892e314211fcfaef9328d4310453a90e8f38
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402230#issuecomment-2833385082
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://cyberchaos.dev/yuka/yarn-berry-fetcher/-/compare/1.2.1...1.2.2
+## `nixpkgs-review` result
 
-- Implement handling of XGlobalHeader tar entries found in npm packages busboy & streamsearch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402230`
+
 ---
- pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-index df15e691d95f..a48ae9db9b27 100644
---- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-@@ -13,18 +13,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yarn-berry-${toString berryVersion}-fetcher";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitLab {
-     domain = "cyberchaos.dev";
-     owner = "yuka";
-     repo = "yarn-berry-fetcher";
--    tag = "1.2.1";
--    hash = "sha256-gBre1LGyDVhikigWoWWW5qZyDCHp4lDONPqg1CRtaFM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4lPnjLvS9MBtFyIqFKY91w/6MAesziGMJLrE60djEsI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-KNVfwv+qaJEu3TqhCKpiTfuRvFIFcHstcpjre/QXDso=";
-+  cargoHash = "sha256-i0AJ3z+7oSqBW45Vs6dojcipQPoaIa6bejhqCfkdZNA=";
- 
-   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
-   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
+  :white_check_mark: 20 packages built:
+
+- console-setup
+- grub2 (grub2_light)
+- grub2.debug (grub2_light.debug)
+- grub2_efi
+- grub2_efi.debug
+- grub2_pvgrub_image
+- grub2_xen
+- os-prober
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- timeshift
+- unifont
+- unifont-csur
+- unifont_upper
+- woeusb
+- woeusb-ng
+- woeusb-ng.dist

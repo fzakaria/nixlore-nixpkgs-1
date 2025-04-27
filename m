@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TutchMe" <TutchMe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: patch to fix misclassification of some zip files
-Date: Sun, 27 Apr 2025 18:45:54 +0000
-Message-ID: <402318.r2797713980@nixpkgs.nixlore.dev>
-In-Reply-To: <402318@nixpkgs.nixlore.dev>
-References: <402318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify: 1.2.48.405.gf2c48e6f -> 1.2.59.514.g834e17d4; fix update script
+Date: Sun, 27 Apr 2025 18:46:14 +0000
+Message-ID: <402258.c2833589677@nixpkgs.nixlore.dev>
+In-Reply-To: <402258@nixpkgs.nixlore.dev>
+References: <402258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402318#pullrequestreview-2797713980
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402258#issuecomment-2833589677
+X-GitHub-Login: TutchMe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC, I had some zip files not identified as such a while ago. I also tried this patch, but somehow it didn't fix my issue. I will try again tomorrow, but there might be more wrong upstream.
+Sorry, I read through so many pages on how to contribute at once, that I just couldn't remember everything.

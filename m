@@ -1,15 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update on 2025-04-26
-Date: Sun, 27 Apr 2025 18:11:42 +0000
-Message-ID: <402305.merged.1745777502@nixpkgs.nixlore.dev>
-In-Reply-To: <402305@nixpkgs.nixlore.dev>
-References: <402305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sortedl1: init at 1.0.1
+Date: Sun, 27 Apr 2025 18:14:06 +0000
+Message-ID: <402148.c2833577539@nixpkgs.nixlore.dev>
+In-Reply-To: <402148@nixpkgs.nixlore.dev>
+References: <402148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402305
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402148#issuecomment-2833577539
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8f54e8c54ea9ccba290a9b0eadbab5e15de51d8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402148`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sortedl1
+- python312Packages.sortedl1.dist
+- python313Packages.sortedl1
+- python313Packages.sortedl1.dist

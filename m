@@ -1,47 +1,170 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fac-build: Migrate to by-name
-Date: Sun, 27 Apr 2025 14:05:42 +0000
-Message-ID: <402299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fac-build: Migrate to by-name
+Date: Sun, 27 Apr 2025 14:05:43 +0000
+Message-ID: <402299.patch.e4f0797df65a@nixpkgs.nixlore.dev>
+In-Reply-To: <402299@nixpkgs.nixlore.dev>
+References: <402299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402299/commits/e4f0797df65af32f3ea7e441907870270f71f120
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate fac-build to by-name and use new Darwin SDK pattern
+Migrate to new darwin sdk pattern.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Refactor meta
 ---
+ pkgs/by-name/fa/fac-build/package.nix         | 58 ++++++++++++++++++
+ .../tools/build-managers/fac/default.nix      | 60 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 58 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/fa/fac-build/package.nix
+ delete mode 100644 pkgs/development/tools/build-managers/fac/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402299
-base-commit: 8d4ee3a4c77eddc8a7cf197daa1531531aa62922
+diff --git a/pkgs/by-name/fa/fac-build/package.nix b/pkgs/by-name/fa/fac-build/package.nix
+new file mode 100644
+index 000000000000..518638f2b2e0
+--- /dev/null
++++ b/pkgs/by-name/fa/fac-build/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchCrate,
++  git,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "fac-build";
++  version = "0.5.4";
++
++  src = fetchCrate {
++    inherit version;
++    crateName = "fac";
++    hash = "sha256-+JJVuKUdnjJoQJ4a2EE0O6jZdVoFxPwbPgfD2LfiDPI=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-+2j6xH1Ww1WOLfbjknUPvCmYLAl4W3Zp/mQTaL0qnv0=";
++
++  # fac includes a unit test called ls_files_works which assumes it's
++  # running in a git repo. Nix's sandbox runs cargo build outside git,
++  # so this test won't work.
++  checkFlags = [ "--skip=ls_files_works" ];
++
++  # fac calls git at runtime, expecting it to be in the PATH,
++  # so we need to patch it to call git by absolute path instead.
++  postPatch = ''
++    substituteInPlace src/git.rs \
++        --replace 'std::process::Command::new("git")' \
++        'std::process::Command::new("${git}/bin/git")'
++    substituteInPlace tests/lib.rs \
++        --replace 'std::process::Command::new("git")' \
++        'std::process::Command::new("${git}/bin/git")'
++  '';
++
++  meta = {
++    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
++    description = ''
++      A build system that uses ptrace to handle dependencies automatically
++    '';
++    longDescription = ''
++      Fac is a general-purpose build system inspired by make that utilizes
++      ptrace to ensure that all dependences are enumerated and that all
++      source files are added to a (git) repo. An important feature of fac
++      is that it automatically handles dependencies, rather than either
++      complaining about them or giving an incorrect build. Currently, fac
++      only runs on linux systems, but on those systems it is incredibly
++      easy to use!
++    '';
++    homepage = "https://physics.oregonstate.edu/~roundyd/fac";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.dpercy ];
++    mainProgram = "fac";
++  };
++}
+diff --git a/pkgs/development/tools/build-managers/fac/default.nix b/pkgs/development/tools/build-managers/fac/default.nix
+deleted file mode 100644
+index c889f7994c59..000000000000
+--- a/pkgs/development/tools/build-managers/fac/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  rustPlatform,
+-  fetchCrate,
+-  git,
+-  CoreServices,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "fac-build";
+-  version = "0.5.4";
+-
+-  src = fetchCrate {
+-    inherit version;
+-    crateName = "fac";
+-    hash = "sha256-+JJVuKUdnjJoQJ4a2EE0O6jZdVoFxPwbPgfD2LfiDPI=";
+-  };
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ];
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-+2j6xH1Ww1WOLfbjknUPvCmYLAl4W3Zp/mQTaL0qnv0=";
+-
+-  # fac includes a unit test called ls_files_works which assumes it's
+-  # running in a git repo. Nix's sandbox runs cargo build outside git,
+-  # so this test won't work.
+-  checkFlags = [ "--skip=ls_files_works" ];
+-
+-  # fac calls git at runtime, expecting it to be in the PATH,
+-  # so we need to patch it to call git by absolute path instead.
+-  postPatch = ''
+-    substituteInPlace src/git.rs \
+-        --replace 'std::process::Command::new("git")' \
+-        'std::process::Command::new("${git}/bin/git")'
+-    substituteInPlace tests/lib.rs \
+-        --replace 'std::process::Command::new("git")' \
+-        'std::process::Command::new("${git}/bin/git")'
+-  '';
+-
+-  meta = with lib; {
+-    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+-    description = ''
+-      A build system that uses ptrace to handle dependencies automatically
+-    '';
+-    longDescription = ''
+-      Fac is a general-purpose build system inspired by make that utilizes
+-      ptrace to ensure that all dependences are enumerated and that all
+-      source files are added to a (git) repo. An important feature of fac
+-      is that it automatically handles dependencies, rather than either
+-      complaining about them or giving an incorrect build. Currently, fac
+-      only runs on linux systems, but on those systems it is incredibly
+-      easy to use!
+-    '';
+-    homepage = "https://physics.oregonstate.edu/~roundyd/fac";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ dpercy ];
+-    mainProgram = "fac";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af829b484a35..335f8ec4e7ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19176,10 +19176,6 @@ with pkgs;
+ 
+   inherit (callPackage ../applications/misc/zettlr { }) zettlr;
+ 
+-  fac-build = callPackage ../development/tools/build-managers/fac {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  };
+-
+   zrythm = callPackage ../applications/audio/zrythm {
+     inherit (plasma5Packages) breeze-icons;
+   };

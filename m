@@ -1,31 +1,26 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xwax: enable parallel building
-Date: Sun, 27 Apr 2025 21:55:03 +0000
-Message-ID: <402378.patch.16049b27ca94@nixpkgs.nixlore.dev>
-In-Reply-To: <402378@nixpkgs.nixlore.dev>
-References: <402378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsokoban: fix build agaist gcc-14
+Date: Sun, 27 Apr 2025 21:57:58 +0000
+Message-ID: <402377.c2833658370@nixpkgs.nixlore.dev>
+In-Reply-To: <402377@nixpkgs.nixlore.dev>
+References: <402377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402378/commits/16049b27ca9496359db2dfacf99198441fbdc17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402377#issuecomment-2833658370
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xw/xwax/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xw/xwax/package.nix b/pkgs/by-name/xw/xwax/package.nix
-index 561a80a575ea..5550e81df577 100644
---- a/pkgs/by-name/xw/xwax/package.nix
-+++ b/pkgs/by-name/xw/xwax/package.nix
-@@ -58,6 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-jack"
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "-h";
-   doInstallCheck = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402377`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xsokoban

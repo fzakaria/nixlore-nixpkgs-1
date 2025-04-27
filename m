@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] aravis: 0.8.33 -> 0.8.34 (#398967)
-Date: Sun, 27 Apr 2025 16:46:21 +0000
-Message-ID: <402315.patch.5137f1d5050a@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] littlenavmap: init 3.0.16 (#394303)
+Date: Sun, 27 Apr 2025 16:46:22 +0000
+Message-ID: <402315.patch.c68743219f20@nixpkgs.nixlore.dev>
 In-Reply-To: <402315@nixpkgs.nixlore.dev>
 References: <402315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402315/commits/5137f1d5050aec61ccf552e80b301c5fda120e2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402315/commits/c68743219f20ce9c77c8fed26f03784decad9d55
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5137f1d5050aec61ccf552e80b301c5fda120e2b is a merge and has no patch of its own.]
+[nixlore: commit c68743219f20ce9c77c8fed26f03784decad9d55 is a merge and has no patch of its own.]

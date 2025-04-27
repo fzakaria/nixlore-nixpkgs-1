@@ -1,15 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vrcx: Build from source
-Date: Sun, 27 Apr 2025 03:35:52 +0000
-Message-ID: <402174.c2832941161@nixpkgs.nixlore.dev>
-In-Reply-To: <402174@nixpkgs.nixlore.dev>
-References: <402174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 5.2.0 -> 6.0.3
+Date: Sun, 27 Apr 2025 03:45:33 +0000
+Message-ID: <402128.c2832944810@nixpkgs.nixlore.dev>
+In-Reply-To: <402128@nixpkgs.nixlore.dev>
+References: <402128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#issuecomment-2832941161
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402128#issuecomment-2832944810
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's good now, it installs and opens right when added to my home.packages.
+Closing as `alpaca` needs a newer version of gtk4/libadwaita.

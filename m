@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfuse: 0.6.0 -> 0.6.1
-Date: Sun, 27 Apr 2025 13:54:17 +0000
-Message-ID: <401981.merged.1745762057@nixpkgs.nixlore.dev>
-In-Reply-To: <401981@nixpkgs.nixlore.dev>
-References: <401981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.51.1 -> 11.51.2
+Date: Sun, 27 Apr 2025 13:54:45 +0000
+Message-ID: <401959.merged.1745762085@nixpkgs.nixlore.dev>
+In-Reply-To: <401959@nixpkgs.nixlore.dev>
+References: <401959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401981
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401959
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ee57c2c0037a070c1f2a923ebdb69264966dfd8.
+Merged into master as 04d1abeac18f64f5c29591394ba2141b074b764a.

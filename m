@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: move to codeberg
-Date: Sun, 27 Apr 2025 21:12:29 +0000
-Message-ID: <402238.r2797740311@nixpkgs.nixlore.dev>
-In-Reply-To: <402238@nixpkgs.nixlore.dev>
-References: <402238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.37.1 -> 2.38.0
+Date: Sun, 27 Apr 2025 21:15:45 +0000
+Message-ID: <402255.merged.1745788545@nixpkgs.nixlore.dev>
+In-Reply-To: <402255@nixpkgs.nixlore.dev>
+References: <402255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402238#pullrequestreview-2797740311
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402255
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, however you might also want to update the `meta.changelog` URL
+Merged into master as ea912c00163727b471b0efb6874d56dc371fd904.

@@ -1,14 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "file: patch to fix misclassification of some zip files"
-Date: Sun, 27 Apr 2025 16:46:45 +0000
-Message-ID: <402316.patch.f288d08234e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "file: patch to fix misclassification of some zip files"
+Date: Sun, 27 Apr 2025 16:46:53 +0000
+Message-ID: <402316.merged.1745772413@nixpkgs.nixlore.dev>
 In-Reply-To: <402316@nixpkgs.nixlore.dev>
 References: <402316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402316/commits/f288d08234e15382ecc7775e782df8e6a1608c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402316
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Merged into master as 237b78dd280bff18ec94f7ede013108704685591.

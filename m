@@ -1,43 +1,50 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
-Date: Sun, 27 Apr 2025 13:55:16 +0000
-Message-ID: <402297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Nixpkgs entrypoint lib, `<flake>.lib.nixpkgs.configure`, `(import <nixpkgs>).configure`
+Date: Sun, 27 Apr 2025 13:57:33 +0000
+Message-ID: <402298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402298
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the current documentation:
+- A clean entrypoint into Nixpkgs not too burdened by 20 years of history.
+- Add a place for functions that don't depend on any configuration.
+- This is a simpler alternative to https://github.com/NixOS/nixpkgs/pull/324614
+- Related https://github.com/NixOS/nixpkgs/pull/398332
 
-https://github.com/NixOS/nixpkgs/blob/83e07f64542f95867800dd47aa28b1e943342d5b/doc/languages-frameworks/android.section.md?plain=1#L262-L280
+## Things done
 
-However, when I try to run gradle with `GRADLE_OPTS=-Dorg.gradle.project.android.aapt2FromMavenOverride=/nix/store/k8spr2mqms0xdbk1gc9ychx2avh66c7g-androidsdk/libexec/android-sdk/build-tools/35.0.0/aapt2`, gradle still attempts to use the FHS-assuming binary it downloaded to the gradle cache which predictably fails:
-
-```
-> Could not resolve all files for configuration ':app:premiumDebugRuntimeClasspath'.
-   > Failed to transform biometric-1.2.0-alpha05.aar (androidx.biometric:biometric:1.2.0-alpha05) to match attributes {artifactType=android-compiled-dependencies-resources, org.gradle.category=library, org.gradle.dependency.bundling=external, org.gradle.libraryelements=aar, org.gradle.status=release, org.gradle.usage=java-runtime}.
-      > Execution failed for AarResourcesCompilerTransform: /Users/atemu/.gradle/caches/8.13/transforms/a203d07b82655c0b98705869af96ec4f/transformed/biometric-1.2.0-alpha05.
-         > AAPT2 aapt2-8.9.1-12782657-linux Daemon #0: Daemon startup failed
-           This should not happen under normal circumstances, please file an issue if it does.
-```
-
-`--scan` to get any sort of useful information out of gradle (why doesn't it just print the stderr of the failing command by default?!) confirms what it's doing:
-
-```
-            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: Could not start dynamically linked executable: /Users/atemu/.gradle/caches/8.13/transforms/d828a5b8de1e37f81feb90173f16523e/transformed/aapt2-8.9.1-12782657-linux/aapt2
-            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: NixOS cannot run dynamically linked executables intended for generic
-            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: linux environments out of the box. For more information, see:
-            AAPT2 aapt2-8.9.1-12782657-linux Daemon #1: Unexpected error output: https://nix.dev/permalink/stub-ld
-```
-
-According to [this](https://discuss.gradle.org/t/gradle-opts-is-not-really-about-gradle-command-line-arguments-but-about-vm-options/25848), this env var apparently isn't about gradle cmd line opts at all and only concerns JVM options. This does not strike me as sane design in any way shape or form. There does not appear to be an environment variable documented which does what we want it to do.
-
-I think we should instead solve this using a gradle wrapper (as in our own wrapping, not gradlew). Perhaps that would be a better design anyways given how easy it is to accidentally override env vars. 
-
-cc @numinit  who authored this in 5b91d4ab65748285ffad3e309bba2e7475c7d3db
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/402297
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402298
+base-commit: 04d1abeac18f64f5c29591394ba2141b074b764a

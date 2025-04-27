@@ -1,15 +1,17 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.merkuro: calendar segfaults on launch
-Date: Sun, 27 Apr 2025 21:00:46 +0000
-Message-ID: <400230.closed.1745787646@nixpkgs.nixlore.dev>
-In-Reply-To: <400230@nixpkgs.nixlore.dev>
-References: <400230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 137.0.1-1 -> 137.0.2-1
+Date: Sun, 27 Apr 2025 21:11:34 +0000
+Message-ID: <400213.r2797740147@nixpkgs.nixlore.dev>
+In-Reply-To: <400213@nixpkgs.nixlore.dev>
+References: <400213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400230
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400213#pullrequestreview-2797740147
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

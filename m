@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 138.0b8 -> 138.0b9
-Date: Sun, 27 Apr 2025 13:55:14 +0000
-Message-ID: <401966.c2833471610@nixpkgs.nixlore.dev>
-In-Reply-To: <401966@nixpkgs.nixlore.dev>
-References: <401966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pynws: 2.0.0 -> 2.1.0
+Date: Sun, 27 Apr 2025 13:57:52 +0000
+Message-ID: <401957.r2797648666@nixpkgs.nixlore.dev>
+In-Reply-To: <401957@nixpkgs.nixlore.dev>
+References: <401957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401966#issuecomment-2833471610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401957#pullrequestreview-2797648666
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-401966-to-release-24.11 origin/release-24.11
-cd .worktree/backport-401966-to-release-24.11
-git switch --create backport-401966-to-release-24.11
-git cherry-pick -x 3eb5836634772851e73690e2092327cfb714f8e5
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

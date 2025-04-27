@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.51.1 -> 11.51.2
-Date: Sun, 27 Apr 2025 13:54:45 +0000
-Message-ID: <401959.merged.1745762085@nixpkgs.nixlore.dev>
-In-Reply-To: <401959@nixpkgs.nixlore.dev>
-References: <401959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 138.0b8 -> 138.0b9
+Date: Sun, 27 Apr 2025 13:55:11 +0000
+Message-ID: <401966.c2833471585@nixpkgs.nixlore.dev>
+In-Reply-To: <401966@nixpkgs.nixlore.dev>
+References: <401966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401959
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401966#issuecomment-2833471585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04d1abeac18f64f5c29591394ba2141b074b764a.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-401966-to-release-24.11 origin/release-24.11
+cd .worktree/backport-401966-to-release-24.11
+git switch --create backport-401966-to-release-24.11
+git cherry-pick -x 3eb5836634772851e73690e2092327cfb714f8e5
+```

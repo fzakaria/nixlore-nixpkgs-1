@@ -1,15 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremotesf: 2.7.5 -> 2.8.2
-Date: Sun, 27 Apr 2025 12:40:46 +0000
-Message-ID: <397440.merged.1745757646@nixpkgs.nixlore.dev>
-In-Reply-To: <397440@nixpkgs.nixlore.dev>
-References: <397440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] gitlab-runner: Add main program, version check hook, and Nix update script. Fix Darwin builds.
+Date: Sun, 27 Apr 2025 12:55:30 +0000
+Message-ID: <397226.c2833445825@nixpkgs.nixlore.dev>
+In-Reply-To: <397226@nixpkgs.nixlore.dev>
+References: <397226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397440
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397226#issuecomment-2833445825
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20c4ba871aaa8fdea55e09beb0a9345d358f38ab.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397226`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-runner
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-runner
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-runner
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-runner

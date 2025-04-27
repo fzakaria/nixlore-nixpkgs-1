@@ -1,30 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python313Packages.bilibili-api-python: unbreak with pythonRelaxDeps
-Date: Sun, 27 Apr 2025 01:36:50 +0000
-Message-ID: <402181.patch.d25122265339@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python313Packages.bloodyad: unbreak with pythonRelaxDeps
+Date: Sun, 27 Apr 2025 01:36:51 +0000
+Message-ID: <402181.patch.9530d7b9be82@nixpkgs.nixlore.dev>
 In-Reply-To: <402181@nixpkgs.nixlore.dev>
 References: <402181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402181/commits/d251222653394ff8a64ce8b285883d7033d793d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402181/commits/9530d7b9be82d327b1aca7e100aca07ac8b5fa82
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bilibili-api-python/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/bloodyad/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/bilibili-api-python/default.nix b/pkgs/development/python-modules/bilibili-api-python/default.nix
-index 79d7854d1edb..1f524dab9ce5 100644
---- a/pkgs/development/python-modules/bilibili-api-python/default.nix
-+++ b/pkgs/development/python-modules/bilibili-api-python/default.nix
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     "beautifulsoup4"
-     "lxml"
-+    "pillow"
-   ];
+diff --git a/pkgs/development/python-modules/bloodyad/default.nix b/pkgs/development/python-modules/bloodyad/default.nix
+index 1d56dee30547..2c148cc8fd54 100644
+--- a/pkgs/development/python-modules/bloodyad/default.nix
++++ b/pkgs/development/python-modules/bloodyad/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage rec {
+     hash = "sha256-XqCP2GfS8hxlFU4Mndeh+7Ll2kXJ3Dei+AGp/oy0PUg=";
+   };
  
-   build-system = [
++  pythonRelaxDeps = [ "cryptography" ];
++
+   build-system = [ hatchling ];
+ 
+   dependencies = [

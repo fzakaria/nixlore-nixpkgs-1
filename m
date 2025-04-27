@@ -1,15 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heroic: Installation settings popup is not scrollable
-Date: Sun, 27 Apr 2025 19:57:05 +0000
-Message-ID: <402282.c2833616330@nixpkgs.nixlore.dev>
-In-Reply-To: <402282@nixpkgs.nixlore.dev>
-References: <402282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: cleanup
+Date: Sun, 27 Apr 2025 20:03:07 +0000
+Message-ID: <402349.r2797728430@nixpkgs.nixlore.dev>
+In-Reply-To: <402349@nixpkgs.nixlore.dev>
+References: <402349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402282#issuecomment-2833616330
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402349#pullrequestreview-2797728430
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My immediate thought is this might be caused by using a newer Electron version than upstream, which is on an EOL version, as this has caused breakages with previous bumps.  I shall investigate.
+Approved.
+
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

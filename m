@@ -1,15 +1,33 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nh: 3.6.0 -> 4.0.0; add NotAShelf to maintainers
-Date: Sun, 27 Apr 2025 18:57:24 +0000
-Message-ID: <401205.c2833593966@nixpkgs.nixlore.dev>
-In-Reply-To: <401205@nixpkgs.nixlore.dev>
-References: <401205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oama: wrap binary with libsecret and gpg optionally
+Date: Sun, 27 Apr 2025 19:30:37 +0000
+Message-ID: <401420.c2833606505@nixpkgs.nixlore.dev>
+In-Reply-To: <401420@nixpkgs.nixlore.dev>
+References: <401420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401205#issuecomment-2833593966
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401420#issuecomment-2833606505
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on nixos-unstable. 😅
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401420`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oama
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oama

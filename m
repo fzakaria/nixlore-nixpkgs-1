@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Scandiravian" <Scandiravian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_bibata-cursors:_2.0.6_?= =?utf-8?q?=E2=86=92_2.0.7?=
-Date: Sun, 27 Apr 2025 08:26:30 +0000
-Message-ID: <376550.merged.1745742390@nixpkgs.nixlore.dev>
-In-Reply-To: <376550@nixpkgs.nixlore.dev>
-References: <376550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Init grist core at 1.5.1
+Date: Sun, 27 Apr 2025 15:15:10 +0000
+Message-ID: <376176.c2833506732@nixpkgs.nixlore.dev>
+In-Reply-To: <376176@nixpkgs.nixlore.dev>
+References: <376176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376550
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176#issuecomment-2833506732
+X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 26245db0cb552047418cfcef9a25da91b222d6c7.
+> To be clear, this is grist core only checking /usr/bin/python3 and /usr/local/bin/python3? Shouldn't this be handled by:
+> 
+> ```
+>           BindReadOnlyPaths = [
+>             "${cfg.package.pythonEnv}/bin:/usr/bin"
+>             "${cfg.package.pythonEnv}/lib:/usr/lib"
+>           ];
+> ```
+> 
+> ?
+
+I think the error might be from `gvisor` and then propagated through grist-core. I'll look into it, when I'm back at the office tomorrow

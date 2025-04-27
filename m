@@ -1,69 +1,121 @@
-From: =?utf-8?q?Rolf_Schr=C3=B6der?= <rolf.schroeder@limbus-medtec.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests/nextflow: Add tracing test case scenario.
-Date: Sun, 27 Apr 2025 20:39:03 +0000
-Message-ID: <402358.patch.d3434382941d@nixpkgs.nixlore.dev>
-In-Reply-To: <402358@nixpkgs.nixlore.dev>
-References: <402358@nixpkgs.nixlore.dev>
+Subject: nixos/zeronsd: acl permissions, missing mask
+Date: Sun, 27 Apr 2025 20:40:00 +0000
+Message-ID: <402359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402358/commits/d3434382941d8153f334314691e03fb3d5f61521
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402359
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And: Use a custom docker image which also allows to run on all supported
-platforms.
----
- nixos/tests/nextflow.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/tests/nextflow.nix b/nixos/tests/nextflow.nix
-index 62ce7d3ea571..4aeccaf1f0e3 100644
---- a/nixos/tests/nextflow.nix
-+++ b/nixos/tests/nextflow.nix
-@@ -1,9 +1,11 @@
- { pkgs, ... }:
- let
-+  # This is the default image used by Nextflow if docker.enabled=true and no
-+  # process.container is defined.
-   bash = pkgs.dockerTools.pullImage {
-     imageName = "quay.io/nextflow/bash";
-     imageDigest = "sha256:bea0e244b7c5367b2b0de687e7d28f692013aa18970941c7dd184450125163ac";
--    sha256 = "161s9f24njjx87qrwq0c9nmnwvyc6iblcxka7hirw78lm7i9x4w5";
-+    sha256 = "sha256-hZOe4qkUHZ4jPGp2Rlc0zG9uq00MYJ7xQV1KS4RLOpg="; # depends on $system!
-     finalImageName = "quay.io/nextflow/bash";
-   };
- 
-@@ -21,13 +23,16 @@ let
-   };
-   run-nextflow-pipeline = pkgs.writeShellApplication {
-     name = "run-nextflow-pipeline";
--    runtimeInputs = [ pkgs.nextflow ];
-     text = ''
-       export NXF_OFFLINE=true
--      for b in false true; do
--        echo "docker.enabled = $b" > nextflow.config
--        cat nextflow.config
--        nextflow run -ansi-log false ${hello}
-+      for d in true false; do
-+        for t in true false; do
-+          rm -f nextflow.config; touch nextflow.config
-+          echo "docker.enabled = $d" >> nextflow.config
-+          echo "trace.enabled = $t" >> nextflow.config
-+          cat nextflow.config
-+          nextflow run -ansi-log false ${hello}
-+        done
-       done
-     '';
-   };
-@@ -40,8 +45,8 @@ in
-     {
-       environment.systemPackages = [
-         run-nextflow-pipeline
--        pkgs.nextflow
-       ];
-+      programs.nextflow.enable = true;
-       virtualisation = {
-         docker.enable = true;
-       };
+- Unstable (25.05)
+
+### Describe the bug
+
+```
+getfacl: Removing leading '/' from absolute path names
+# file: var/lib/zerotier-one/
+# owner: root
+# group: root
+user::rwx
+user:zeronsd:--x                #effective:---
+group::---
+mask::---
+other::---
+```
+
+### Steps to reproduce
+
+include 
+```nix
+let
+  net = "example"; # use correct values there
+  token = "example";
+in
+{
+services.zeronsd = {
+    servedNetworks.${net}.settings = {
+      token = token;
+      domain = "my.home";
+      wildcard = true;
+    };
+  };
+}
+```
+
+### Expected behaviour
+
+user zeronsd has read permissions for directory
+
+### Screenshots
+
+```
+getfacl: Removing leading '/' from absolute path names
+# file: var/lib/zerotier-one/
+# owner: root
+# group: root
+user::rwx
+user:zeronsd:--x
+group::---
+mask::--x
+other::---
+```
+
+where 
+```
+mask::--x 
+```
+is what fixes service start
+
+### Relevant log output
+
+```console
+Apr 27 23:43:33 hostname systemd[1]: zeronsd-e4da7455b272a29c.service: Scheduled restart job, restart counter is at 52.
+Apr 27 23:43:33 hostname systemd[1]: Started ZeroTier DNS server for Network e4da7455b272a29c.
+Apr 27 23:43:33 hostname zeronsd[2132]: Error: Permission denied (os error 13)
+Apr 27 23:43:33 hostname systemd[1]: zeronsd-e4da7455b272a29c.service: Main process exited, code=exited, status=1/FAILURE
+Apr 27 23:43:33 hostname systemd[1]: zeronsd-e4da7455b272a29c.service: Failed with result 'exit-code'.
+```
+
+### Additional context
+
+I might be wrong but experimenting with the configuration the only fix was to add the mask. I also have a PR for review, https://github.com/NixOS/nixpkgs/pull/391231 but it needs extra eyes since I do not have systemdfoo abilities
+
+### System metadata
+
+- system: `"aarch64-linux"`
+ - host os: `Linux 6.12.12-asahi, NixOS, 25.05 (Warbler), 25.05pre785333.ebe4301cbd8f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - nixpkgs: `/nix/store/4ad66jb1mhrdd35hh6zh0i21fz4qrh3b-1mljq9q15x9asw7ywy8dmqixkcibv4b5-sour
+ce`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402359

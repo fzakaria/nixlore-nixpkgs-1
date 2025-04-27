@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vi-mongo: 0.1.24 -> 0.1.25
-Date: Sun, 27 Apr 2025 14:12:33 +0000
-Message-ID: <402202.merged.1745763153@nixpkgs.nixlore.dev>
-In-Reply-To: <402202@nixpkgs.nixlore.dev>
-References: <402202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: patch to fix misclassification of some zip files
+Date: Sun, 27 Apr 2025 14:15:32 +0000
+Message-ID: <402115.c2833480528@nixpkgs.nixlore.dev>
+In-Reply-To: <402115@nixpkgs.nixlore.dev>
+References: <402115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402202
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402115#issuecomment-2833480528
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9792ce4a81e793a1a6ad312ab3414b4d38c35404.
+On a 2nd thought, I see that upstream has fixed that issue a long time ago, and hasn't released a new version, so I doubt whether such a comment will push him to actually make a release. Let's merge this in the meantime.

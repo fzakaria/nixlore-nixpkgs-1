@@ -1,59 +1,59 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.streetsidesoftware.code-spell-checker-french: init at 0.4.3
-Date: Sun, 27 Apr 2025 10:48:48 +0000
-Message-ID: <402250.patch.9f60eaf9aa3e@nixpkgs.nixlore.dev>
-In-Reply-To: <402250@nixpkgs.nixlore.dev>
-References: <402250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] yarn-berry.yarn-berry-offline: improved support for yarn v1 git dependencies
+Date: Sun, 27 Apr 2025 10:50:53 +0000
+Message-ID: <402251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402250/commits/9f60eaf9aa3eedfa26d236a6785f08d1a5561fd5
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402251
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix      |  4 ++++
- .../default.nix                                | 18 ++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f681d3e44b21..c6d824984f0e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4662,6 +4662,10 @@ let
-         };
-       };
- 
-+      streetsidesoftware.code-spell-checker-french =
-+        callPackage ./streetsidesoftware.code-spell-checker-french
-+          { };
-+
-       streetsidesoftware.code-spell-checker-german =
-         callPackage ./streetsidesoftware.code-spell-checker-german
-           { };
-diff --git a/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix
-new file mode 100644
-index 000000000000..eeac9b8b2075
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, vscode-utils }:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "code-spell-checker-french";
-+    publisher = "streetsidesoftware";
-+    version = "0.4.3";
-+    hash = "sha256-FPnS/gU7+Kz3ZgbwiNIs/Rr1uiz5qIWsvpKB5lZGz+s=";
-+  };
-+  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker-french/changelog";
-+    description = "French dictionary extension for VS Code";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker-french";
-+    homepage = "https://github.com/streetsidesoftware/vscode-cspell-dict-extensions#readme";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ aduh95 ];
-+  };
-+}
+-   yarn-berry.yarn-berry-fetcher: 1.2.1 -> 1.2.2
+
+    Diff: https://cyberchaos.dev/yuka/yarn-berry-fetcher/-/compare/1.2.1...1.2.2
+    Implement handling of XGlobalHeader tar entries found in npm packages busboy & streamsearch
+
+-   yarn-berry.yarnBerryConfigHook: Add --inline-builds for git prepack too
+
+-   yarn-berry.yarn-berry-offline: improved support for yarn v1 git dependencies
+
+    When berry detects a Yarn v1 git dependency, it will attempt to run yarn
+    install in it. We already patched that out, but it still requires an internet
+    connection for the `yarn set version classic` command, so patch that out too
+    and instead point to our packaged version of yarn v1.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402251
+base-commit: fa42801050c1d56f70c783cf5f43fd79f3ab542a

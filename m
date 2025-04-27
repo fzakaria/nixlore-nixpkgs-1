@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldmud: move to pkgs/by-name
-Date: Sun, 27 Apr 2025 17:14:10 +0000
-Message-ID: <402169.merged.1745774050@nixpkgs.nixlore.dev>
-In-Reply-To: <402169@nixpkgs.nixlore.dev>
-References: <402169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnudatalanguage: 1.0.1 -> 1.1.1
+Date: Sun, 27 Apr 2025 17:16:05 +0000
+Message-ID: <402069.c2833555059@nixpkgs.nixlore.dev>
+In-Reply-To: <402069@nixpkgs.nixlore.dev>
+References: <402069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402169
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402069#issuecomment-2833555059
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8cbaf7900c1b5e9becb4e00b22c4044ea12f6bc.
+Diff LGTM!
+
+BTW, do you want to co-maintain this package? i'm no longer using GDL/IDL actively after taking the IDL course.

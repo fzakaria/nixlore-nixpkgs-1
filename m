@@ -1,30 +1,67 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workflows/labels: skip for staging-next / haskell-updates / python-updates
-Date: Sun, 27 Apr 2025 18:15:05 +0000
-Message-ID: <402332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows/labels: skip for staging-next / haskell-updates / python-updates
+Date: Sun, 27 Apr 2025 18:15:06 +0000
+Message-ID: <402332.patch.19095200155c@nixpkgs.nixlore.dev>
+In-Reply-To: <402332@nixpkgs.nixlore.dev>
+References: <402332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402332/commits/19095200155c0164eeb1629d3ad5f2a53ad40e15
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Labeling those PRs is more annoying then useful.
-
-## Things done
-
-(not tested, yet)
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Labelling those PRs is more annoying then useful.
 ---
+ .github/labeler-protected-branches.yml | 12 ++++++++++++
+ .github/workflows/labels.yml           | 11 +++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 .github/labeler-protected-branches.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402332
-base-commit: d9ab76f8f452ffe7be0bc5d1777584006c9b5944
+diff --git a/.github/labeler-protected-branches.yml b/.github/labeler-protected-branches.yml
+new file mode 100644
+index 000000000000..9e2af0e06bde
+--- /dev/null
++++ b/.github/labeler-protected-branches.yml
+@@ -0,0 +1,12 @@
++# This file is used by .github/workflows/labels.yml
++# This version is only run for Pull Requests from protected branches like staging-next, haskell-updates or python-updates.
++
++"6.topic: haskell":
++  - any:
++    - head-branch:
++      - '^haskell-updates$'
++
++"6.topic: python":
++  - any:
++    - head-branch:
++      - '^python-updates$'
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 0ae4ee09d5ca..4aefb306c048 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -20,12 +20,23 @@ jobs:
+     if: "github.repository_owner == 'NixOS' && !contains(github.event.pull_request.title, '[skip treewide]')"
+     steps:
+       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
++        if: "!(github.pull_request.head.repo == 'NixOS' && github.ref_protected)"
+         with:
+           repo-token: ${{ secrets.GITHUB_TOKEN }}
+           configuration-path: .github/labeler.yml # default
+           sync-labels: true
+       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
++        if: "!(github.pull_request.head.repo == 'NixOS' && github.ref_protected)"
+         with:
+           repo-token: ${{ secrets.GITHUB_TOKEN }}
+           configuration-path: .github/labeler-no-sync.yml
+           sync-labels: false
++      - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
++        # Protected branches like staging-next, haskell-updates and python-updates get special labels.
++        # This is to avoid the mass of labels there, which is mostly useless - and really annoying for
++        # the backport labels.
++        if: "github.pull_request.head.repo == 'NixOS' && github.ref_protected"
++        with:
++          repo-token: ${{ secrets.GITHUB_TOKEN }}
++          configuration-path: .github/labeler-protected-branches.yml
++          sync-labels: true

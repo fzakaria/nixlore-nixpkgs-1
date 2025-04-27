@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.okta: 4.16.0 -> 4.17.0
-Date: Sun, 27 Apr 2025 14:16:34 +0000
-Message-ID: <402296.merged.1745763394@nixpkgs.nixlore.dev>
-In-Reply-To: <402296@nixpkgs.nixlore.dev>
-References: <402296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vrcx: Build from source
+Date: Sun, 27 Apr 2025 14:17:13 +0000
+Message-ID: <402174.c2833481296@nixpkgs.nixlore.dev>
+In-Reply-To: <402174@nixpkgs.nixlore.dev>
+References: <402174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402296
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#issuecomment-2833481296
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b921f05e2527fb2df7bdd4bec4603280b2e3f94d.
+> If I try to run this it fails with this error:
+> 
+> ```
+> [nix-shell:~/.cache/nixpkgs-review/pr-402174]$ /nix/store/rzglk34gqnygsj8pvzbyi7bd3zkfpjl0-vrcx-2025.03.01/bin/vrcx 
+> VRCX
+> Please install .NET 9.0 Runtime "dotnet-runtime-9.0" to run VRCX.
+> ```
+@NyCodeGHG I think you need .NET in your PATH, but I could probably build with `selfContainedBuild = true` and patch out that check.

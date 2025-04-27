@@ -1,59 +1,65 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secretscanner: build with vectorscan instead of hyperscan
-Date: Sun, 27 Apr 2025 17:46:15 +0000
-Message-ID: <402329.patch.a8e2ff4683df@nixpkgs.nixlore.dev>
-In-Reply-To: <402329@nixpkgs.nixlore.dev>
-References: <402329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: 9.1.4 -> 9.1.5
+Date: Sun, 27 Apr 2025 17:47:47 +0000
+Message-ID: <402156.c2833567293@nixpkgs.nixlore.dev>
+In-Reply-To: <402156@nixpkgs.nixlore.dev>
+References: <402156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402329/commits/a8e2ff4683df34fa2901aa93a1cbacadd4092ede
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402156#issuecomment-2833567293
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/310772 for context.
+## `nixpkgs-review` result
 
-This brings us aarch64-linux support for free.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402156`
+
+Logs: https://github.com/haylinmoore/nixpkgs-review-gha/actions/runs/14694451682
+
 ---
- pkgs/by-name/se/secretscanner/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/se/secretscanner/package.nix b/pkgs/by-name/se/secretscanner/package.nix
-index 356ecd9102f3..be6f24c530ff 100644
---- a/pkgs/by-name/se/secretscanner/package.nix
-+++ b/pkgs/by-name/se/secretscanner/package.nix
-@@ -2,11 +2,11 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  hyperscan,
-   pkg-config,
-   protobuf,
-   protoc-gen-go,
-   protoc-gen-go-grpc,
-+  vectorscan,
- }:
- 
- buildGoModule rec {
-@@ -35,7 +35,7 @@ buildGoModule rec {
-   ];
- 
-   buildInputs = [
--    hyperscan
-+    vectorscan
-   ];
- 
-   preBuild = ''
-@@ -52,7 +52,10 @@ buildGoModule rec {
-     mainProgram = "secretscanner";
-     homepage = "https://github.com/deepfence/SecretScanner";
-     changelog = "https://github.com/deepfence/SecretScanner/releases/tag/v${version}";
--    platforms = [ "x86_64-linux" ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+  :white_check_mark: 6 packages built:
+
+- akkoma-fe
+- curtail
+- discourse
+- discourseAllPlugins
+- image_optim
+- oxipng
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- akkoma-fe
+- curtail
+- discourse
+- discourseAllPlugins
+- image_optim
+- oxipng
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- akkoma-fe
+- curtail
+- image_optim
+- oxipng
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- akkoma-fe
+- curtail
+- image_optim
+- oxipng

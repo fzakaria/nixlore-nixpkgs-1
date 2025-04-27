@@ -1,15 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 7.1.3 -> 7.3.0
-Date: Sun, 27 Apr 2025 19:56:14 +0000
-Message-ID: <402292.closed.1745783774@nixpkgs.nixlore.dev>
-In-Reply-To: <402292@nixpkgs.nixlore.dev>
-References: <402292@nixpkgs.nixlore.dev>
+Subject: Re: heroic: Installation settings popup is not scrollable
+Date: Sun, 27 Apr 2025 19:57:05 +0000
+Message-ID: <402282.c2833616330@nixpkgs.nixlore.dev>
+In-Reply-To: <402282@nixpkgs.nixlore.dev>
+References: <402282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402292
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402282#issuecomment-2833616330
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+My immediate thought is this might be caused by using a newer Electron version than upstream, which is on an EOL version, as this has caused breakages with previous bumps.  I shall investigate.

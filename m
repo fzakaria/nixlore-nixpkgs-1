@@ -1,85 +1,50 @@
-From: "Tyler Hardin" <th020394@gmail.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-cli: 1.0.17 -> 1.0.23
-Date: Sun, 27 Apr 2025 10:24:48 +0000
-Message-ID: <402247.patch.89d1c8d1430e@nixpkgs.nixlore.dev>
-In-Reply-To: <402247@nixpkgs.nixlore.dev>
-References: <402247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-music: 3.8.1 -> 3.9.0
+Date: Sun, 27 Apr 2025 10:25:08 +0000
+Message-ID: <402248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402247/commits/89d1c8d1430ecf7f7f508ad78a952196e402e028
-X-GitHub-Login: Tyler-Hardin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402248
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose-cli/package.nix | 29 ++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+Diff: https://github.com/th-ch/youtube-music/compare/v3.8.1...v3.9.0
+Changelog: https://github.com/th-ch/youtube-music/blob/master/changelog.md#v390
 
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index 22b72675f74b..cda7b6abd5e1 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -24,19 +24,19 @@ let
-     meta.license = lib.licenses.mit;
-   };
- in
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "goose-cli";
--  version = "1.0.17";
-+  version = "1.0.23";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "goose";
--    tag = "v${version}";
--    hash = "sha256-l/lcwTNUq2xJHh0MKhnDZjRJ/5cANbdar/Vusf38esQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jdoopa4pbW3MSgbNmNSp47iiXZF8H2GEgyhpkV1cB4A=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-1xKWzgptnM1ZP0nQXILBoaKVwL2FyXpldTUIa1ITQO0=";
-+  cargoHash = "sha256-We2v/U9pK4O7JVXyVDvHwyrujPLp9jL1m4SKcMg/Hvc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -59,14 +59,22 @@ rustPlatform.buildRustPackage rec {
-       # need dbus-daemon
-       "--skip=config::base::tests::test_multiple_secrets"
-       "--skip=config::base::tests::test_secret_management"
-+      "--skip=config::base::tests::test_concurrent_extension_writes"
-       # Observer should be Some with both init project keys set
-       "--skip=tracing::langfuse_layer::tests::test_create_langfuse_observer"
-       "--skip=providers::gcpauth::tests::test_token_refresh_race_condition"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # Lazy instance has previously been poisoned
-       "--skip=jetbrains::tests::test_capabilities"
-       "--skip=jetbrains::tests::test_router_creation"
-+      "--skip=logging::tests::test_log_file_name::with_session_name_without_error_capture"
-+      "--skip=logging::tests::test_log_file_name::without_session_name"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      "--skip=providers::gcpauth::tests::test_load_from_metadata_server"
-+      "--skip=providers::oauth::tests::test_get_workspace_endpoints"
-+      "--skip=tracing::langfuse_layer::tests::test_batch_manager_spawn_sender"
-+      "--skip=tracing::langfuse_layer::tests::test_batch_send_partial_failure"
-+      "--skip=tracing::langfuse_layer::tests::test_batch_send_success"
-     ];
- 
-   passthru.updateScript = nix-update-script { };
-@@ -76,7 +84,10 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/block/goose";
-     mainProgram = "goose";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ cloudripper ];
-+    maintainers = with lib.maintainers; [
-+      cloudripper
-+      thardin
-+    ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
--}
-+})
+re: https://github.com/NixOS/nixpkgs/pull/401790#issuecomment-2832629209
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402248
+base-commit: b5718c0ec65d7908ccfb08b59ba9b8fa85c214f3

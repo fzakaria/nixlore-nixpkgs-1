@@ -1,21 +1,47 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
-Date: Sun, 27 Apr 2025 17:45:04 +0000
-Message-ID: <402220.c2833566159@nixpkgs.nixlore.dev>
-In-Reply-To: <402220@nixpkgs.nixlore.dev>
-References: <402220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secretscanner: build with vectorscan instead of hyperscan
+Date: Sun, 27 Apr 2025 17:46:14 +0000
+Message-ID: <402329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#issuecomment-2833566159
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402329
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm a bit concerned with how... young this package is. It's never a good sign when upstream doesn't include an install script and makes such a large number of assumptions about the underlying environment.
-> 
-> Are you sure that packaging and maintaining this is worth it? No other distro has packaged it officially, and I'm not sure how many people will actually use this.
+See https://github.com/NixOS/nixpkgs/issues/310772 for context.
 
-Upstream should have a setup script to make this easier to maintain. I was referring to the AUR for what dependencies are needed, and some were missing to have it function. Even with a setup script, there is likely a need for patches because this is non-FHS. The same goes for another gaming application called GOverlay that I started to maintain.
+## Things done
 
-I just stumbled upon Faugus Launcher yesterday looking for other projects like Lutris and I wanted to try it out. It just so happened that the OpenSUSE maintainer, @ToRRent1812, was requesting the package recently and the original request from last year has quite a few thumbs ups. So there is at least some demand for this package.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402329
+base-commit: 6d7d83d9f9803aec719e56072179c18e4f8b5d18

@@ -1,62 +1,60 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tzupdate: Fix reference to non-existing attribute
-Date: Sun, 27 Apr 2025 07:44:57 +0000
-Message-ID: <402226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tzupdate: Add basic test
+Date: Sun, 27 Apr 2025 07:44:58 +0000
+Message-ID: <402226.patch.fdf05e499174@nixpkgs.nixlore.dev>
+In-Reply-To: <402226@nixpkgs.nixlore.dev>
+References: <402226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402226/commits/fdf05e499174a3365ac46a14d96a00fd715eb49e
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should detect issues like #402016, by using a `git bisect` script like this:
-
-```bash
-#!/usr/bin/env bash
-
-set -o errexit
-
-git show test-tzupdate:nixos/tests/all-tests.nix > nixos/tests/all-tests.nix
-mkdir -p nixos/tests/tzupdate
-git show test-tzupdate:nixos/tests/tzupdate/default.nix > nixos/tests/tzupdate/default.nix
-
-nix-build --attr nixosTests.tzupdate || exit_code=$?
-git checkout .
-exit "${exit_code-0}"
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] Manual test in NixOS using [this technique](https://discourse.nixos.org/t/proper-way-of-applying-patch-to-system-managed-via-flake/21073/26?u=l0b0)
-  - [x] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/tzupdate.nix  | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/tzupdate.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402226
-base-commit: 85b066ea53617ef755f13ec0ab474762cb03cbf4
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2cada8eaaa0f..824ae2f0a46f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1389,6 +1389,7 @@ in
+   tuxguitar = runTest ./tuxguitar.nix;
+   twingate = runTest ./twingate.nix;
+   typesense = handleTest ./typesense.nix { };
++  tzupdate = runTest ./tzupdate.nix;
+   ucarp = handleTest ./ucarp.nix { };
+   udisks2 = handleTest ./udisks2.nix { };
+   ulogd = handleTest ./ulogd/ulogd.nix { };
+diff --git a/nixos/tests/tzupdate.nix b/nixos/tests/tzupdate.nix
+new file mode 100644
+index 000000000000..a6defcfa18ea
+--- /dev/null
++++ b/nixos/tests/tzupdate.nix
+@@ -0,0 +1,22 @@
++{ lib, ... }:
++let
++  clientNodeName = "client";
++in
++{
++  name = "tzupdate";
++
++  # TODO: Test properly:
++  # - Add server node
++  # - Add client configuration to talk to the server node
++  # - Assert that the time zone changes appropriately
++  nodes.${clientNodeName} = {
++    services.tzupdate.enable = true;
++  };
++
++  testScript = ''
++    start_all()
++    ${clientNodeName}.wait_for_unit("multi-user.target")
++  '';
++
++  meta.maintainers = [ lib.maintainers.l0b0 ];
++}

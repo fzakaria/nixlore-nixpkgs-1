@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jellyfin-rpc: 1.3.1 -> 1.3.2
-Date: Sun, 27 Apr 2025 13:49:20 +0000
-Message-ID: <401611.merged.1745761760@nixpkgs.nixlore.dev>
+Date: Sun, 27 Apr 2025 13:50:37 +0000
+Message-ID: <401611.c2833469742@nixpkgs.nixlore.dev>
 In-Reply-To: <401611@nixpkgs.nixlore.dev>
 References: <401611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401611
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401611#issuecomment-2833469742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f49127b79bb27964d9fe0be5e8f7f1e6ca245062.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-401611-to-release-24.11 origin/release-24.11
+cd .worktree/backport-401611-to-release-24.11
+git switch --create backport-401611-to-release-24.11
+git cherry-pick -x 721bda8b88029df559ade77389852d174f2564c6
+```

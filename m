@@ -1,15 +1,27 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ferdium: Autostarts even though not part of active system generation
-Date: Sun, 27 Apr 2025 16:53:58 +0000
-Message-ID: <402309.c2833546189@nixpkgs.nixlore.dev>
-In-Reply-To: <402309@nixpkgs.nixlore.dev>
-References: <402309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
+Date: Sun, 27 Apr 2025 16:54:07 +0000
+Message-ID: <402220.rc2062676392@nixpkgs.nixlore.dev>
+In-Reply-To: <402220.rc2062544165@nixpkgs.nixlore.dev>
+References: <402220@nixpkgs.nixlore.dev> <402220.rc2062544165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402309#issuecomment-2833546189
-X-GitHub-Login: bittner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#discussion_r2062676392
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we close this issue as "not planned" (aka "won't fix") or does one of the maintainers want to look into the problem domain?
+> diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +      --replace-fail '/usr/share' "$out/share" \
+> +      --replace-fail '/usr/bin/faugus-components' "$out/bin/.faugus-components-wrapped" \
+> +      --replace-fail '/usr/lib/libgamemode.so.0' "${lib.getLib gamemode}/lib/libgamemode.so.0" \
+> +      --replace-fail '/usr/lib32/libgamemode.so.0' "${lib.getLib gamemode}/lib/libgamemode.so.0" \
+> +      --replace-fail '/usr/lib/x86_64-linux-gnu/libgamemode.so.0' "${lib.getLib gamemode}/lib/libgamemode.so.0" \
+> +      --replace-fail '/usr/lib64/libgamemode.so.0' "${lib.getLib gamemode}/lib/libgamemode.so.0" \
+> +      --replace-fail 'canberra-gtk-play' "${lib.getExe' libcanberra-gtk3 "canberra-gtk-play"}" \
+> +      --replace-fail '/bin/bash' "${lib.getExe' bash "bash"}"
+
+I think it has already done `patchShebangs` by default. This is for everything else that is in the code.

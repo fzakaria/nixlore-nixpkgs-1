@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucg: upgrade from pcre to pcre2
-Date: Sun, 27 Apr 2025 16:53:24 +0000
-Message-ID: <401994.r2797692397@nixpkgs.nixlore.dev>
-In-Reply-To: <401994@nixpkgs.nixlore.dev>
-References: <401994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 4.5.1 -> 4.5.2
+Date: Sun, 27 Apr 2025 16:55:07 +0000
+Message-ID: <401795.merged.1745772907@nixpkgs.nixlore.dev>
+In-Reply-To: <401795@nixpkgs.nixlore.dev>
+References: <401795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401994#pullrequestreview-2797692397
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401795
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as dd75cb72c9f91fc64550f8b2f3c9c8b013483ddd.

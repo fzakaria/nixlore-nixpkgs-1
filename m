@@ -1,30 +1,37 @@
 From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] vrcx: Add flag `--ozone-platform-hint=auto` to avoid relaunch
-Date: Sun, 27 Apr 2025 00:37:24 +0000
-Message-ID: <402174.patch.f83e8fd2b122@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] vrcx: Mark non-x86_64 as broken
+Date: Sun, 27 Apr 2025 00:37:25 +0000
+Message-ID: <402174.patch.7c53b3b6960b@nixpkgs.nixlore.dev>
 In-Reply-To: <402174@nixpkgs.nixlore.dev>
 References: <402174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174/commits/f83e8fd2b122f297272583faefe2cccae3d9d853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174/commits/7c53b3b6960b953f27679737a5db27b276eedd51
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vr/vrcx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/vr/vrcx/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-index 9d3d36e24c59..b18ec869d545 100644
+index b18ec869d545..e1c651982fdf 100644
 --- a/pkgs/by-name/vr/vrcx/package.nix
 +++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -76,6 +76,7 @@ buildNpmPackage {
-     cp -r ${backend} "$out/share/vrcx/resources/app.asar.unpacked/build/Electron"
- 
-     makeWrapper '${electron}/bin/electron' "$out/bin/vrcx"  \
-+      --add-flags "--ozone-platform-hint=auto"              \
-       --add-flags "$out/share/vrcx/resources/app.asar"      \
-       --set NODE_ENV production                             \
-       --set DOTNET_ROOT ${dotnet.runtime}/share/dotnet      \
+@@ -8,6 +8,7 @@
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
++  stdenv,
+ }:
+ let
+   pname = "vrcx";
+@@ -121,5 +122,6 @@ buildNpmPackage {
+       ImSapphire
+     ];
+     platforms = lib.platforms.linux;
++    broken = !stdenv.hostPlatform.isx86_64;
+   };
+ }

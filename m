@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.json-repair: 0.40.0 -> 0.42.0
-Date: Sun, 27 Apr 2025 09:48:39 +0000
-Message-ID: <399654.merged.1745747319@nixpkgs.nixlore.dev>
-In-Reply-To: <399654@nixpkgs.nixlore.dev>
-References: <399654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certstream: init at 1.12
+Date: Sun, 27 Apr 2025 09:59:32 +0000
+Message-ID: <399798.r2797586615@nixpkgs.nixlore.dev>
+In-Reply-To: <399798@nixpkgs.nixlore.dev>
+References: <399798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399654
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399798#pullrequestreview-2797586615
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4274aeff75352d3e734cdbe1d24176ba7723c1f4.
+Changes requested.
+
+Package is missing an entry in `pkgs/top-level/python-packages.nix` to be buildable

@@ -1,22 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: stop passing --with-ld when cross compiling
-Date: Sun, 27 Apr 2025 20:57:35 +0000
-Message-ID: <400734.rc2062720443@nixpkgs.nixlore.dev>
-In-Reply-To: <400734.rc2062701391@nixpkgs.nixlore.dev>
-References: <400734@nixpkgs.nixlore.dev> <400734.rc2062701391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ppft: 1.7.6.9 -> 1.7.7
+Date: Sun, 27 Apr 2025 21:55:01 +0000
+Message-ID: <400580.merged.1745790901@nixpkgs.nixlore.dev>
+In-Reply-To: <400580@nixpkgs.nixlore.dev>
+References: <400580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400734#discussion_r2062720443
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400580
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -69,7 +69,6 @@ let
->        "--with-as=${
->          if targetPackages.stdenv.cc.bintools.isLLVM then binutils else targetPackages.stdenv.cc.bintools
->        }/bin/${targetPlatform.config}-as"
-> -      "--with-ld=${targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-ld"
-
-Oh, yeah. Great find!
+Merged into master as a8939b64ba797f219862f87223c7947677dae66b.

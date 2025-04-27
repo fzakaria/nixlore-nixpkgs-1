@@ -1,99 +1,47 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: unbreak with pythonRelaxDeps
-Date: Sun, 27 Apr 2025 02:20:29 +0000
-Message-ID: <402181.c2832904387@nixpkgs.nixlore.dev>
-In-Reply-To: <402181@nixpkgs.nixlore.dev>
-References: <402181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleprompter: init at 1.0.1
+Date: Sun, 27 Apr 2025 02:24:26 +0000
+Message-ID: <402188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402181#issuecomment-2832904387
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402188
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/Nokse22/teleprompter
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 402181`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- vllm
-- vllm.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 67 packages built:
-
-- autobloody
-- autobloody.dist
-- clairvoyance
-- clairvoyance.dist
-- home-assistant-component-tests.nfandroidtv
-- linien-gui
-- linien-gui.dist
-- memtree
-- memtree.dist
-- myfitnesspal (python312Packages.myfitnesspal)
-- myfitnesspal.dist (python312Packages.myfitnesspal.dist)
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.bilibili-api-python
-- python312Packages.bilibili-api-python.dist
-- python312Packages.bloodyad
-- python312Packages.bloodyad.dist
-- python312Packages.compliance-trestle
-- python312Packages.compliance-trestle.dist
-- python312Packages.datamodel-code-generator
-- python312Packages.datamodel-code-generator.dist
-- python312Packages.edk2-pytool-library
-- python312Packages.edk2-pytool-library.dist
-- python312Packages.linien-client
-- python312Packages.linien-client.dist
-- python312Packages.linien-common
-- python312Packages.linien-common.dist
-- python312Packages.mistral-common
-- python312Packages.mistral-common.dist
-- python312Packages.notifications-android-tv
-- python312Packages.notifications-android-tv.dist
-- python312Packages.pygount
-- python312Packages.pygount.dist
-- python312Packages.sagemaker
-- python312Packages.sagemaker-core
-- python312Packages.sagemaker-core.dist
-- python312Packages.sagemaker.dist
-- python313Packages.awswrangler
-- python313Packages.awswrangler.dist
-- python313Packages.bilibili-api-python
-- python313Packages.bilibili-api-python.dist
-- python313Packages.bloodyad
-- python313Packages.bloodyad.dist
-- python313Packages.compliance-trestle
-- python313Packages.compliance-trestle.dist
-- python313Packages.datamodel-code-generator
-- python313Packages.datamodel-code-generator.dist
-- python313Packages.edk2-pytool-library
-- python313Packages.edk2-pytool-library.dist
-- python313Packages.linien-client
-- python313Packages.linien-client.dist
-- python313Packages.linien-common
-- python313Packages.linien-common.dist
-- python313Packages.mistral-common
-- python313Packages.mistral-common.dist
-- python313Packages.myfitnesspal
-- python313Packages.myfitnesspal.dist
-- python313Packages.notifications-android-tv
-- python313Packages.notifications-android-tv.dist
-- python313Packages.pygount
-- python313Packages.pygount.dist
-- python313Packages.sagemaker
-- python313Packages.sagemaker-core
-- python313Packages.sagemaker-core.dist
-- python313Packages.sagemaker.dist
-- unblob
-- unblob.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402188
+base-commit: b440606b4212f01eac9d24e5fbb9ab0b281b5548

@@ -1,91 +1,34 @@
-From: "dramforever" <dramforever@live.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nolibc: init
-Date: Sun, 27 Apr 2025 17:07:49 +0000
-Message-ID: <402322.patch.14e8d8782e84@nixpkgs.nixlore.dev>
-In-Reply-To: <402322@nixpkgs.nixlore.dev>
-References: <402322@nixpkgs.nixlore.dev>
+Subject: Re: ferdium: Autostarts even though not part of active system generation
+Date: Sun, 27 Apr 2025 17:08:55 +0000
+Message-ID: <402309.c2833552256@nixpkgs.nixlore.dev>
+In-Reply-To: <402309@nixpkgs.nixlore.dev>
+References: <402309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402322/commits/14e8d8782e842e0074b50380c02535e0044d64ed
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402309#issuecomment-2833552256
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nolibc/package.nix | 66 ++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/no/nolibc/package.nix
+I believe, the problem could be solved partly by referring to the "current-system" instead of the package in the store directly, in the autostart desktop shortcut.
 
-diff --git a/pkgs/by-name/no/nolibc/package.nix b/pkgs/by-name/no/nolibc/package.nix
-new file mode 100644
-index 000000000000..bd22bcb99ba9
---- /dev/null
-+++ b/pkgs/by-name/no/nolibc/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  stdenvNoLibc,
-+  linuxHeaders,
-+}:
-+
-+stdenvNoLibc.mkDerivation (finalAttrs: {
-+  pname = "nolibc";
-+
-+  inherit (linuxHeaders) version src;
-+
-+  # Nolibc depends on these headers
-+  propagatedBuildInputs = [ linuxHeaders ];
-+
-+  setSourceRoot = ''
-+    sourceRoot=$(echo */tools/include/nolibc)
-+  '';
-+
-+  makeFlags = [ "ARCH=${stdenvNoLibc.hostPlatform.linuxArch}" ];
-+  makeTarget = [ "headers" ];
-+
-+  # The Makefile insists on installing to $(OUTPUT)/sysroot, so we satisfy
-+  # their wish, use the default of current directory, and copy in installPhase.
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out"
-+    cp -r -t "$out" sysroot/*
-+    runHook postInstall
-+  '';
-+
-+  # {check,installCheck}Phase are disabled if cross, so we use our own phase
-+  postPhases = [ "nolibcCheckPhase" ];
-+
-+  # For nolibcCheckPhase
-+  hardeningDisable = [
-+    "stackprotector" # Segfaults due to no TLS support
-+  ];
-+
-+  nolibcCheckPhase =
-+    ''
-+      echo "Doing a compilation test"
-+
-+      cat > hello-world.c <<END
-+      #include <stdio.h>
-+
-+      int main() { puts("Hello, world!"); }
-+      END
-+
-+      $CC -Os -o hello-world \
-+        -nostdlib -nostdinc -static -I "$out/include" \
-+        hello-world.c \
-+        ${lib.optionalString stdenvNoLibc.cc.isGNU "-lgcc"}
-+    ''
-+    + lib.optionalString (stdenvNoLibc.buildPlatform.canExecute stdenvNoLibc.hostPlatform) ''
-+      echo "Doing a running test"
-+      ./hello-world
-+    '';
-+
-+  meta = {
-+    description = "Libc alternative for minimal programs with very limited requirements";
-+    homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/nolibc/linux-nolibc.git";
-+    license = lib.licenses.mit; # Actually LGPL-2.1 OR MIT
-+    maintainers = with lib.maintainers; [ dramforever ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Something like this:
+
+```patch
+diff --git a/.ferdium-wrapped.desktop b/.ferdium-wrapped.desktop
+index ca42bd2..9f3c503 100644
+--- a/.ferdium-wrapped.desktop
++++ b/.ferdium-wrapped.desktop
+@@ -3,6 +3,6 @@ Type=Application
+ Version=1.0
+ Name=.ferdium-wrapped
+ Comment=.ferdium-wrappedstartup script
+-Exec=/nix/store/4ddg20bjnf9gf9pb7q92h8lhfgv528gi-ferdium-7.0.0/opt/Ferdium/.ferdium-wrapped
++Exec=/run/current-system/sw/bin/ferdium-wrapper
+ StartupNotify=false
+ Terminal=false
+```
+
+Then the autostart entry would point to a non-existing script or binary when a generation doesn't have Ferdium installed. Not perfect (the autostart entry will still pollute the local user configuration), but better than nothing.

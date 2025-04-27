@@ -1,15 +1,22 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.46.0 -> 1.46.3
-Date: Sun, 27 Apr 2025 20:49:34 +0000
-Message-ID: <401155.closed.1745786974@nixpkgs.nixlore.dev>
-In-Reply-To: <401155@nixpkgs.nixlore.dev>
-References: <401155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.accelerate: overrideCabal from GH
+Date: Sun, 27 Apr 2025 20:57:44 +0000
+Message-ID: <401552.rc2062720471@nixpkgs.nixlore.dev>
+In-Reply-To: <401552.rc2061255989@nixpkgs.nixlore.dev>
+References: <401552@nixpkgs.nixlore.dev> <401552.rc2061255989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401155
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401552#discussion_r2062720471
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+> @@ -13,7 +13,6 @@ broken-packages:
+>    - AbortT-transformers # failure in job https://hydra.nixos.org/build/233210345 at 2023-09-02
+>    - abt # failure in job https://hydra.nixos.org/build/233201301 at 2023-09-02
+>    - AC-BuildPlatform # failure in job https://hydra.nixos.org/build/233219130 at 2023-09-02
+> -  - accelerate # failure in job https://hydra.nixos.org/build/233198907 at 2023-09-02
+
+As long as it's a warning (in purple), it's inconsequential.

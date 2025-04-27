@@ -1,15 +1,115 @@
-From: "TutchMe" <TutchMe@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify: 1.2.48.405.gf2c48e6f -> 1.2.59.514.g834e17d4; fix update script
-Date: Sun, 27 Apr 2025 18:46:14 +0000
-Message-ID: <402258.c2833589677@nixpkgs.nixlore.dev>
-In-Reply-To: <402258@nixpkgs.nixlore.dev>
-References: <402258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2025-04-27
+Date: Sun, 27 Apr 2025 18:48:53 +0000
+Message-ID: <402333.c2833590725@nixpkgs.nixlore.dev>
+In-Reply-To: <402333@nixpkgs.nixlore.dev>
+References: <402333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402258#issuecomment-2833589677
-X-GitHub-Login: TutchMe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402333#issuecomment-2833590725
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I read through so many pages on how to contribute at once, that I just couldn't remember everything.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402333`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- lua54Packages.neotest
+
+  :x: 3 packages failed to build:
+
+- lua51Packages.fzf-lua
+- luajitPackages.fzf-lua
+- vimPlugins.fzf-lua
+
+  :white_check_mark: 80 packages built:
+
+- lua51Packages.grug-far-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.luasql-sqlite3
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nlua
+- lua51Packages.nvim-nio
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.luasql-sqlite3 (lua52Packages.luasql-sqlite3)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nlua (lua52Packages.nlua)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.lualine-nvim
+- lua53Packages.luasql-sqlite3
+- lua53Packages.neotest
+- lua53Packages.nlua
+- lua53Packages.rustaceanvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.lualine-nvim
+- lua54Packages.luasql-sqlite3
+- lua54Packages.nlua
+- lua54Packages.rustaceanvim
+- luajitPackages.grug-far-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.luasql-sqlite3
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nlua
+- luajitPackages.nvim-nio
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- mudlet
+- openrussian-cli
+- vimPlugins.grug-far-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-nio
+- vimPlugins.papis-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim

@@ -1,45 +1,54 @@
-From: "spacedentist" <spacedentist@users.noreply.github.com>
+From: "Sven Over" <sven@svenover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spr: 1.3.4 -> 1.3.6
-Date: Sun, 27 Apr 2025 21:47:44 +0000
-Message-ID: <402375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spr: 1.3.4 -> 1.3.6
+Date: Sun, 27 Apr 2025 21:47:45 +0000
+Message-ID: <402375.patch.34f9ecd3e165@nixpkgs.nixlore.dev>
+In-Reply-To: <402375@nixpkgs.nixlore.dev>
+References: <402375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402375/commits/34f9ecd3e165a91f1f85ce1dcf94a43720ec4fdf
 X-GitHub-Login: spacedentist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/spr/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402375
-base-commit: 67300d3f8eccabb38b7b4ed8f3a25d9583ccf3ea
+diff --git a/pkgs/development/tools/spr/default.nix b/pkgs/development/tools/spr/default.nix
+index 32a52fc2315e..387a693ff9c1 100644
+--- a/pkgs/development/tools/spr/default.nix
++++ b/pkgs/development/tools/spr/default.nix
+@@ -2,23 +2,27 @@
+   lib,
+   rustPlatform,
+   fetchCrate,
++  pkg-config,
++  openssl,
+   Security,
+   stdenv,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spr";
+-  version = "1.3.4";
++  version = "1.3.6";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-lsdWInJWcofwU3P4vAWcLQeZuV3Xn1z30B7mhODJ4Vc=";
++    hash = "sha256-PrqDWrbGH80ByxK5S7Q1lpF+BGujqP6ilFM/6TqKSZ0=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-4fYQM+GQ5yqES8HQ23ft4wfM5mwDdcWuE5Ed2LST9Gw=";
++  cargoHash = "sha256-bzxcqYy0gWLGfm2JokabQvBFRhXv4ywDYdzxmG1nDac=";
+ 
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ] ++ lib.optional stdenv.hostPlatform.isDarwin Security;
+ 
+   meta = with lib; {
+     description = "Submit pull requests for individual, amendable, rebaseable commits to GitHub";

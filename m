@@ -1,19 +1,16 @@
-From: "KaylorBen" <KaylorBen@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] razer-cli: 2.2.1 -> 2.3.0
-Date: Sun, 27 Apr 2025 06:29:54 +0000
-Message-ID: <402204.r2797373927@nixpkgs.nixlore.dev>
-In-Reply-To: <402204@nixpkgs.nixlore.dev>
-References: <402204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vrcx: Build from source
+Date: Sun, 27 Apr 2025 06:33:13 +0000
+Message-ID: <402174.c2833204566@nixpkgs.nixlore.dev>
+In-Reply-To: <402174@nixpkgs.nixlore.dev>
+References: <402174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402204#pullrequestreview-2797373927
-X-GitHub-Login: KaylorBen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#issuecomment-2833204566
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Functionality works as expected
-
-Reviewed-by: KaylorBen <KaylorBen@users.noreply.github.com>
+LGTM, I just want to quickly test it on my machine first.
+Also, when creating the desktop file, we should probably register the MIME type for VRCX's URL handler should be something like `MimeType=x-scheme-handler/vrcx`

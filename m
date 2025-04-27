@@ -1,15 +1,24 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llm: 0.23 -> 0.24.2
-Date: Sun, 27 Apr 2025 05:11:05 +0000
-Message-ID: <397424.merged.1745730665@nixpkgs.nixlore.dev>
-In-Reply-To: <397424@nixpkgs.nixlore.dev>
-References: <397424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: 4.6.3 -> 4.9.1
+Date: Sun, 27 Apr 2025 06:33:15 +0000
+Message-ID: <397387.rc2062394158@nixpkgs.nixlore.dev>
+In-Reply-To: <397387.rc2061246805@nixpkgs.nixlore.dev>
+References: <397387@nixpkgs.nixlore.dev> <397387.rc2061246805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397424
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397387#discussion_r2062394158
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb7d9ce3fc64280c8b6efda4dd266cd2eb7f880e.
+> diff --git a/pkgs/by-name/no/notion-app/package.nix b/pkgs/by-name/no/notion-app/package.nix
+> @@ -5,9 +5,7 @@
+>    unzip,
+>  }:
+>  let
+> -  info =
+> -    (builtins.fromJSON (builtins.readFile ./info.json))."${stdenvNoCC.targetPlatform.system}"
+> -      or (throw "notion-app: unsupported system ${stdenvNoCC.targetPlatform.system}");
+
+Fair enough, thanks.

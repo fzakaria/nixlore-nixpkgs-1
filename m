@@ -1,34 +1,25 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `libconfuse` support to `pkgs.formats`
-Date: Sun, 27 Apr 2025 21:49:49 +0000
-Message-ID: <401565.c2833655681@nixpkgs.nixlore.dev>
-In-Reply-To: <401565@nixpkgs.nixlore.dev>
-References: <401565@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.30_=E2=86=92_0.30.1;_{movim,nixos.movi?= =?utf-8?q?m}:_mysql_=E2=86=92_mariadb?=
+Date: Sun, 27 Apr 2025 21:50:42 +0000
+Message-ID: <401596.rc2062729811@nixpkgs.nixlore.dev>
+In-Reply-To: <401596.patch.9e32e76a7279@nixpkgs.nixlore.dev>
+References: <401596@nixpkgs.nixlore.dev> <401596.patch.9e32e76a7279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401565#issuecomment-2833655681
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401596#discussion_r2062729811
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * TBD (see this discussion: https://github.com/NixOS/nixpkgs/pull/397316#discussion_r2061269753) if we should escape env var references like this:
-> 
-> ```
-> conf-dir = "${HOME}/.config"
-> ```
-> 
-> I fear if we don't, users will be surprised when they try to set string
-> options to literal values that happen to look like `${...}`. It would also be
-> nice to have some mechanism for people to truly include env var references,
-> though. Hopefully there's prior art in `pkgs.formats` we can pattern off of here.
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -621,7 +621,7 @@ in
+>              DB_DRIVER =
+>                {
+>                  "postgresql" = "pgsql";
+> -                "mysql" = "mysql";
+> +                "mariadb" = "mysql";
 
-I think it's very unlikely for users to want to include strings that look like `${...}` without them _intentionally_ wanting to use either nix's interpolation or libconfuse's shell-style variable syntax.
+I haven't looked at the actual code changes to drop mysql support, but I'm surprised the value of this configuration setting is still "mysql" rather than "mariadb".
 
-I guess the question is is it more or less surprising for us to escape the user's attempt at a variable ref?
-
-For example, if I were to configure `foo = "\${HOME}/bar"` in nix, it's probably because I'm _intentionally_ trying to use the variable `$HOME`. Therefore I'd expect this to be serialised as `foo = "${HOME}/bar"` not `foo = "\${HOME}/bar"`.
-
-Do you have any examples where **not** escaping the `${` would be more surprising?
-
-Admittedly, the potential confusion is not helped by nix and libconfuse both using the same syntax for different things. You'd have to escape the `${` in a nix string to avoid nix treating it as an interpolated expression.
+I'm just gonna trust you that this works and isn't a deprecated value!

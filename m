@@ -1,49 +1,61 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {fetchnextcloudapp,varnish60Packages}: fix meta inheritance
-Date: Sun, 27 Apr 2025 01:35:15 +0000
-Message-ID: <402180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] varnish60Packages.{digest,dynamic,modules}: fix meta inheritance
+Date: Sun, 27 Apr 2025 01:35:16 +0000
+Message-ID: <402180.patch.e353138f86f6@nixpkgs.nixlore.dev>
+In-Reply-To: <402180@nixpkgs.nixlore.dev>
+References: <402180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402180/commits/e353138f86f62a047ff0ab1685727631480b38e7
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two edge cases from #400458. These packages should really be included in the default Nixpkgs evaluation.
+Another edge case of #400458.
 
-cc @jopejoe1, @numinit
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Reported-by: jopejoe1 <jopejoe1@missing.ninja>
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/servers/varnish/digest.nix  | 2 +-
+ pkgs/servers/varnish/dynamic.nix | 2 +-
+ pkgs/servers/varnish/modules.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402180
-base-commit: 8cfc63f4c5b32bbd3fd69b15d7671c67df4337f8
+diff --git a/pkgs/servers/varnish/digest.nix b/pkgs/servers/varnish/digest.nix
+index 763e534a5697..21a307b0b4ba 100644
+--- a/pkgs/servers/varnish/digest.nix
++++ b/pkgs/servers/varnish/digest.nix
+@@ -47,6 +47,6 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Digest and HMAC vmod";
+     homepage = "https://github.com/varnish/libvmod-digest";
+-    inherit (varnish.meta) license platforms maintainers;
++    inherit (varnish.meta) license platforms teams;
+   };
+ }
+diff --git a/pkgs/servers/varnish/dynamic.nix b/pkgs/servers/varnish/dynamic.nix
+index da1df5fc50a6..c98d9f0fb0b2 100644
+--- a/pkgs/servers/varnish/dynamic.nix
++++ b/pkgs/servers/varnish/dynamic.nix
+@@ -36,6 +36,6 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Dynamic director similar to the DNS director from Varnish 3";
+     homepage = "https://github.com/nigoroll/libvmod-dynamic";
+-    inherit (varnish.meta) license platforms maintainers;
++    inherit (varnish.meta) license platforms teams;
+   };
+ }
+diff --git a/pkgs/servers/varnish/modules.nix b/pkgs/servers/varnish/modules.nix
+index c1cdb0277016..ad0b47915810 100644
+--- a/pkgs/servers/varnish/modules.nix
++++ b/pkgs/servers/varnish/modules.nix
+@@ -46,7 +46,7 @@ let
+       meta = with lib; {
+         description = "Collection of Varnish Cache modules (vmods) by Varnish Software";
+         homepage = "https://github.com/varnish/varnish-modules";
+-        inherit (varnish.meta) license platforms maintainers;
++        inherit (varnish.meta) license platforms teams;
+       };
+     };
+ in

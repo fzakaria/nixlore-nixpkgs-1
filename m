@@ -1,47 +1,17 @@
-From: "Naufal Fikri" <naufal@naufik.net>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.marqo: 3.11.0 -> 3.12.0
-Date: Sun, 27 Apr 2025 09:02:07 +0000
-Message-ID: <402236.patch.ab9f9e7b07ad@nixpkgs.nixlore.dev>
-In-Reply-To: <402236@nixpkgs.nixlore.dev>
-References: <402236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vrcx: Build from source
+Date: Sun, 27 Apr 2025 09:03:31 +0000
+Message-ID: <402174.c2833339522@nixpkgs.nixlore.dev>
+In-Reply-To: <402174@nixpkgs.nixlore.dev>
+References: <402174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402236/commits/ab9f9e7b07ad27c57492c10ac8eb511ec593cf2c
-X-GitHub-Login: naufik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#issuecomment-2833339522
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marqo/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> LGTM, I just want to quickly test it on my machine first. Also, when creating the desktop file, we should probably register the MIME type for VRCX's URL handler should be something like `MimeType=x-scheme-handler/vrcx`
 
-diff --git a/pkgs/development/python-modules/marqo/default.nix b/pkgs/development/python-modules/marqo/default.nix
-index eeb794c22fc4..3e9c98a5d5f4 100644
---- a/pkgs/development/python-modules/marqo/default.nix
-+++ b/pkgs/development/python-modules/marqo/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   name = "marqo";
--  version = "3.11.0";
-+  version = "3.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "marqo-ai";
-     repo = "py-marqo";
-     rev = "refs/tags/${version}";
--    hash = "sha256-8BcYJZ7tXkuvtQzopZO9bvLXAJQdd8MnQflVTawTaw0=";
-+    hash = "sha256-phO7aR7kQJHw5qxrpMI5DtOaXlaHMsKfaC3UquyD/Rw=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -61,7 +61,6 @@ buildPythonPackage rec {
-     packaging
-     pydantic
-     requests
--
-   ];
- 
-   pythonRemoveDeps = [ "urllib3" ];
+Added in 1f82d68766cd1d11ef95439bf7847dd689100607

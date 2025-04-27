@@ -1,42 +1,15 @@
-From: "naillizard" <naillizard@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli: Could not start dynamically linked executable: /home/<user>/.azure/bin/bicep
-Date: Wed, 16 Apr 2025 12:13:53 +0000
-Message-ID: <279870.c2809394174@nixpkgs.nixlore.dev>
-In-Reply-To: <279870@nixpkgs.nixlore.dev>
-References: <279870@nixpkgs.nixlore.dev>
+Subject: Re: steam, xivlauncher: Time in game for FFXIV (XIVLauncher) and FFXI (steam) is incorrectly reported
+Date: Sun, 27 Apr 2025 08:47:18 +0000
+Message-ID: <279893.c2833332134@nixpkgs.nixlore.dev>
+In-Reply-To: <279893@nixpkgs.nixlore.dev>
+References: <279893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279870#issuecomment-2809394174
-X-GitHub-Login: naillizard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279893#issuecomment-2833332134
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked for me
-
-shell.nix
-```nix
-{pkgs ? import <nixpkgs> {}}: let
-  fhs = pkgs.buildFHSUserEnv {
-    name = "azure-fhs";
-    targetPkgs = pkgs: (with pkgs; [
-      azure-cli
-      openssl
-      direnv
-      zlib
-      # Add other dependencies if needed
-    ]);
-  };
-in
-  fhs.env
-```
-then either
-
-create an `.envrc` with the following:
-```direnv
-use nix
-```
-or simply:
-```bash
-nix-shell ./shell.nix
-```
+I am still experiencing this issue in VRChat (438100) after #379633 - the value of `$TZ` appears to be correct when checked via starting the game with `env PRESSURE_VESSEL_SHELL=instead %command%` and running `echo $TZ`, but the game uses UTC time. Setting the launch command to `env --unset=TZ %command%` works around the issue.

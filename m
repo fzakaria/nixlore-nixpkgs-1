@@ -1,45 +1,127 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octodns: python3Packages.callPackage -> callPackage, octodns-providers.*: autocall using octodns' python
-Date: Mon, 28 Apr 2025 19:11:12 +0000
-Message-ID: <402602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octodns: python3Packages.callPackage -> callPackage
+Date: Mon, 28 Apr 2025 19:11:13 +0000
+Message-ID: <402602.patch.72b5bea2f6d0@nixpkgs.nixlore.dev>
+In-Reply-To: <402602@nixpkgs.nixlore.dev>
+References: <402602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402602/commits/72b5bea2f6d0f0472e1ea994f7798817b58322ef
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/octodns/default.nix | 56 ++++++++++++-----------
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 31 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402602
-base-commit: 05810b7f89d5f939f4097bed22315a777acb5710
+diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
+index e511070a4b79..618b2a0b57f1 100644
+--- a/pkgs/tools/networking/octodns/default.nix
++++ b/pkgs/tools/networking/octodns/default.nix
+@@ -1,26 +1,28 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  dnspython,
+   fetchFromGitHub,
+-  fqdn,
+-  idna,
+-  natsort,
+-  pytestCheckHook,
+-  python-dateutil,
+-  python,
+-  pythonOlder,
+-  pyyaml,
++  python3,
+   runCommand,
+-  setuptools,
+-}:
+ 
+-buildPythonPackage rec {
++  # passthru
++  octodns,
++}:
++let
++  # Export `python` with `octodns` as a module for `octodns-providers`.
++  python = python3.override {
++    self = python;
++    packageOverrides = final: prev: {
++      octodns = final.toPythonModule octodns;
++    };
++  };
++  python3Packages = python.pkgs;
++in
++python3Packages.buildPythonApplication rec {
+   pname = "octodns";
+   version = "1.10.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = python.pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "octodns";
+@@ -29,11 +31,11 @@ buildPythonPackage rec {
+     hash = "sha256-L3c4lYt/fgMctJFArc1XlR+hvpz10kcBcYYXajnNQr0=";
+   };
+ 
+-  build-system = [
++  build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+-  dependencies = [
++  dependencies = with python3Packages; [
+     dnspython
+     fqdn
+     idna
+@@ -42,21 +44,23 @@ buildPythonPackage rec {
+     pyyaml
+   ];
+ 
+-  nativeCheckInputs = [
++  nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "octodns" ];
+ 
+-  passthru.withProviders =
+-    ps:
+-    let
+-      pyEnv = python.withPackages ps;
+-    in
+-    runCommand "octodns-with-providers" { } ''
+-      mkdir -p $out/bin
+-      ln -st $out/bin ${pyEnv}/bin/octodns-*
+-    '';
++  passthru = {
++    withProviders =
++      ps:
++      let
++        pyEnv = python.withPackages ps;
++      in
++      runCommand "octodns-with-providers" { } ''
++        mkdir -p $out/bin
++        ln -st $out/bin ${pyEnv}/bin/octodns-*
++      '';
++  };
+ 
+   meta = with lib; {
+     description = "Tools for managing DNS across multiple providers";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af829b484a35..38cd136163d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -419,7 +419,7 @@ with pkgs;
+ 
+   deviceTree = callPackage ../os-specific/linux/device-tree { };
+ 
+-  octodns = python3Packages.callPackage ../tools/networking/octodns { };
++  octodns = callPackage ../tools/networking/octodns { };
+ 
+   octodns-providers = recurseIntoAttrs {
+     bind = python3Packages.callPackage ../tools/networking/octodns/providers/bind { };

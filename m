@@ -1,15 +1,23 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "ms0503" <ms0503@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat: init at 0.2.8
-Date: Mon, 28 Apr 2025 17:03:27 +0000
-Message-ID: <402539.c2835910594@nixpkgs.nixlore.dev>
-In-Reply-To: <402539@nixpkgs.nixlore.dev>
-References: <402539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix dtdsdir and schemasdir in gio-2.0 pkgconfig
+Date: Mon, 28 Apr 2025 17:04:37 +0000
+Message-ID: <402463.rc2064112270@nixpkgs.nixlore.dev>
+In-Reply-To: <402463.rc2063941254@nixpkgs.nixlore.dev>
+References: <402463@nixpkgs.nixlore.dev> <402463.rc2063941254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402539#issuecomment-2835910594
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402463#discussion_r2064112270
+X-GitHub-Login: ms0503
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is a good idea. Chromium is an optional dep. It's so heavy and shouldn't be bundled.
+> diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+> @@ -306,6 +306,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      for i in $dev/bin/*; do
+>        moveToOutput "share/bash-completion/completions/''${i##*/}" "$dev"
+>      done
+> +    substituteInPlace "$out/lib/pkgconfig/gio-2.0.pc" \
+> +      --replace '${"$"}{datadir}/glib-2.0/schemas' "$dev/share/glib-2.0/schemas" \
+
+Ah, it seems I was mistaken.

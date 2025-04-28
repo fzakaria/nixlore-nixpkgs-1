@@ -1,47 +1,66 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "kb" <kim@simple.industries>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-netlinx: init
-Date: Mon, 28 Apr 2025 06:29:42 +0000
-Message-ID: <402448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-netlinx: init
+Date: Mon, 28 Apr 2025 06:29:43 +0000
+Message-ID: <402448.patch.87b098238433@nixpkgs.nixlore.dev>
+In-Reply-To: <402448@nixpkgs.nixlore.dev>
+References: <402448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402448/commits/87b098238433c804df857fd7e87d811b3476eab0
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [tree-sitter-netlinx](https://github.com/Norgate-AV/tree-sitter-netlinx) to the available `tree-sitter-grammars`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
+ .../tree-sitter/grammars/tree-sitter-netlinx.json    | 12 ++++++++++++
+ .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-netlinx.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402448
-base-commit: 7327564431a1d9c8ee886357c55023a389ed7d97
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 48f4d4196bd3..293d919ef940 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -64,6 +64,7 @@
+   tree-sitter-lua = lib.importJSON ./tree-sitter-lua.json;
+   tree-sitter-make = lib.importJSON ./tree-sitter-make.json;
+   tree-sitter-markdown = lib.importJSON ./tree-sitter-markdown.json;
++  tree-sitter-netlinx = lib.importJSON ./tree-sitter-netlinx.json;
+   tree-sitter-nickel = lib.importJSON ./tree-sitter-nickel.json;
+   tree-sitter-nix = lib.importJSON ./tree-sitter-nix.json;
+   tree-sitter-norg = lib.importJSON ./tree-sitter-norg.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-netlinx.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-netlinx.json
+new file mode 100644
+index 000000000000..240684336b19
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-netlinx.json
+@@ -0,0 +1,12 @@
++{
++  "url": "https://github.com/norgate-av/tree-sitter-netlinx",
++  "rev": "6d3c01e54d150c6d3dcf99cad95a1f5fa0293018",
++  "date": "2025-04-20T17:23:44+01:00",
++  "path": "/nix/store/mnl4bx3006gy841ky2vgyyfx9fnibm2m-tree-sitter-netlinx",
++  "sha256": "13kyl1a0d9x6k6ivcyzbplkcsdjy3kd4raym1zz8c5gs9xwg6vb4",
++  "hash": "sha256-ZG3zeE/6FYb+D9WrTNocXjbNJr3re7ajmaanBlSgfo4=",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index e1b56866ba44..37cfcf6232e2 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -480,6 +480,10 @@ let
+       orga = "uncenter";
+       repo = "tree-sitter-tera";
+     };
++    "tree-sitter-netlinx" = {
++      orga = "norgate-av";
++      repo = "tree-sitter-netlinx";
++    };
+   };
+ 
+   allGrammars =

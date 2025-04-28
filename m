@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wofi: emojis not visible
-Date: Mon, 28 Apr 2025 07:52:07 +0000
-Message-ID: <401056.c2834287657@nixpkgs.nixlore.dev>
-In-Reply-To: <401056@nixpkgs.nixlore.dev>
-References: <401056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.polars: 1.21.0 -> 1.27.1
+Date: Mon, 28 Apr 2025 08:08:44 +0000
+Message-ID: <401298.merged.1745827724@nixpkgs.nixlore.dev>
+In-Reply-To: <401298@nixpkgs.nixlore.dev>
+References: <401298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401056#issuecomment-2834287657
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401298
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect this could be a fonts configuration issue. 
-
-Could you apply these settings along with the enable default packages option? https://github.com/JohnRTitor/nix-conf/blob/cd74cccaa23222f813a0dd5729028267e0a0ea33/system/fonts.nix#L21-L28
+Merged into master as 032720ccafe3700732caefbe108a7b089a1fd5f7.

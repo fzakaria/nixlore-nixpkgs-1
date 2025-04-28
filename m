@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_21.0.0-unstable-2025-04-13_?= =?utf-8?q?->_21.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 28 Apr 2025 06:24:43 +0000
-Message-ID: <402436.r2798099863@nixpkgs.nixlore.dev>
-In-Reply-To: <402436@nixpkgs.nixlore.dev>
-References: <402436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goframe-gf: init at 2.9.3
+Date: Mon, 28 Apr 2025 06:25:00 +0000
+Message-ID: <402425.rc2062962653@nixpkgs.nixlore.dev>
+In-Reply-To: <402425.r2798086936@nixpkgs.nixlore.dev>
+References: <402425@nixpkgs.nixlore.dev> <402425.r2798086936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402436#pullrequestreview-2798099863
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402425#discussion_r2062962653
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/goframe-cli/package.nix b/pkgs/by-name/go/goframe-cli/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  vendorHash = null;
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  doCheck = false;
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Please re-enable checks, or add a comment saying why they can't run for this package.

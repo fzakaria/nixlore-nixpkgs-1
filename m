@@ -1,17 +1,17 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rapid-photo-downloader: 0.9.34 -> 0.9.36
-Date: Mon, 28 Apr 2025 20:50:35 +0000
-Message-ID: <399667.c2836563395@nixpkgs.nixlore.dev>
-In-Reply-To: <399667@nixpkgs.nixlore.dev>
-References: <399667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.hid-tmff2: 0.82-unstable-2025-02-03 -> 0-unstable-2025-04-12
+Date: Mon, 28 Apr 2025 21:35:19 +0000
+Message-ID: <399805.c2836780758@nixpkgs.nixlore.dev>
+In-Reply-To: <399805@nixpkgs.nixlore.dev>
+References: <399805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399667#issuecomment-2836563395
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399805#issuecomment-2836780758
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is exactly what I meant. I was more looking for what the commit-message should look like, since I initially forgot the pythonPackage prefix. But looking around in the commit messages here, I think I found my answer. In that, it probably doesn't really matter if I would use `python313Packages` or `python3Packages`.
+> @NickCao There is a small problem with this. Could you help me fix the version number mentioned. This version number is inaccurate as it should have prefix like `0.82-unstable` instead of `0-unstable`. I been trying to see what is causing this issue. Thanks
 
-@dotlambda did you have a chance to look at my changes?
+I think the problem is there are no tags nor releases in the repo.

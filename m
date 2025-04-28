@@ -1,21 +1,17 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "txkyel" <txkyel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coiled: fix license
-Date: Mon, 28 Apr 2025 16:13:04 +0000
-Message-ID: <402534.c2835779941@nixpkgs.nixlore.dev>
-In-Reply-To: <402534@nixpkgs.nixlore.dev>
-References: <402534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: patch to fix misclassification of some zip files
+Date: Mon, 28 Apr 2025 16:14:22 +0000
+Message-ID: <402318.c2835783307@nixpkgs.nixlore.dev>
+In-Reply-To: <402318@nixpkgs.nixlore.dev>
+References: <402318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402534#issuecomment-2835779941
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402318#issuecomment-2835783307
+X-GitHub-Login: txkyel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We found an empty LICENSE file using the following command.
-> `tar -xOf (nix build nixpkgs#python3Packages.coiled.src --no-link --print-out-paths) coiled-1.90.4/LICENSE`
-> If this package is intended to be licensed under the BSD 3-Clause license, this file should be replaced with the proper license text.
+> Did you only take this info from the PR or did you test yazi with this patch to file applied? Does it recognize zip files again?
 
-Thanks @natsukium !
-
-Yes it should be there, but at the same time it's not surprising to me given the source code is not public so possibly a license file hasn't been added to private repo/project, ideally it should have be there in the `pyproject.toml` .
+I haven't tested `yazi` with the patch applied to `file`. If you know how I could build `yazi` without having to rebuild all the packages depending on `file` let me know, otherwise my system is unable to do so. I assume however that this patch will work for yazi since the files are passed to `file` as an [arg](https://github.com/sxyazi/yazi/blob/54687181b3d312481d2eae201656b2765804543a/yazi-plugin/preset/plugins/mime.lua#L18-L19).

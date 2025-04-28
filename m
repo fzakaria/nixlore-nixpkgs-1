@@ -1,113 +1,63 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "ironicbadger" <ironicbadger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darktable: missing map view
-Date: Mon, 28 Apr 2025 13:35:31 +0000
-Message-ID: <402543@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs 20.19.0
+Date: Mon, 28 Apr 2025 13:36:26 +0000
+Message-ID: <402079.c2835273561@nixpkgs.nixlore.dev>
+In-Reply-To: <402079@nixpkgs.nixlore.dev>
+References: <402079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402543
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2835273561
+X-GitHub-Login: ironicbadger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+I think I am seeing the same issue after updating my flake inputs this morning. Firstly, nodejs is not cached anywhere so nix-darwin builds it (which takes a good length of time), and then fails with the following error.
 
-- Unstable (25.05)
+As you can see it has quite a few downstream knock effects.
 
-### Describe the bug
-
-darktable 5.0.1 is missing the map view. I could open it previosly.
-
-Opened https://github.com/darktable-org/darktable/issues/18739 and was asked to open an issue here as it seems to be a NixOS issue.
-
-
-
-
-### Steps to reproduce
-
-1. Open Darktable.
-2. Try to open the Map view, it is not there. Keyboard shortcut `m` also doesn't work.
-
-### Expected behaviour
-
-The map view should exist.
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/dd25f35b-88af-4aae-8986-870b4b173631)
-
-### Relevant log output
-
-```console
-$ darktable --disable-opencl
-     0.0012 [dt starting]
- darktable --disable-opencl
-     4,0189 [dt_action_locate] action 'map_settings' doesn't exist
-     4,0189 [dt_shortcuts_load] action path 'lib/map_settings/thumbnail display' not found
-     4,0189 [dt_action_locate] action 'map_settings' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'lib/map_settings/filtered images' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/redo' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/undo' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll left' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll left wide' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll up' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll up wide' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll right' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll right wide' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll down' not found
-     4,0190 [dt_action_locate] action 'map' doesn't exist
-     4,0190 [dt_shortcuts_load] action path 'views/map/scroll down wide' not found
+```
+Building nix-darwin config...
+nix --extra-experimental-features 'nix-command flakes'  build ".#darwinConfigurations.magrathea.system"
+error: builder for '/nix/store/m7gxzgk460q28z52xh211r0gwvz4ak24-nodejs-20.19.0.drv' failed with exit code 2;
+       last 25 log lines:
+       >   ...
+       > ok 3997 known_issues/test-vm-function-declaration-uses-define
+       >   ---
+       >   duration_ms: 43.59400
+       >   ...
+       > ok 3998 known_issues/test-vm-ownkeys
+       >   ---
+       >   duration_ms: 52.70000
+       >   ...
+       > ok 3999 known_issues/test-vm-ownpropertynames
+       >   ---
+       >   duration_ms: 43.95600
+       >   ...
+       > ok 4000 known_issues/test-vm-ownpropertysymbols
+       >   ---
+       >   duration_ms: 51.31700
+       >   ...
+       > ok 4001 known_issues/test-vm-timeout-escape-nexttick
+       >   ---
+       >   duration_ms: 770.20500
+       >   ...
+       >
+       > Failed tests:
+       > out/Release/node /private/tmp/nix-build-nodejs-20.19.0.drv-0/node-v20.19.0/test/parallel/test-module-loading-error.js
+       > make: *** [Makefile:557: test-ci-js] Error 1
+       For full logs, run 'nix log /nix/store/m7gxzgk460q28z52xh211r0gwvz4ak24-nodejs-20.19.0.drv'.
+error: 1 dependencies of derivation '/nix/store/m1bcvly40hbsk4spad66qdhz93jyn0xn-pyright-1.1.382.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/scb5fswrx6nywbck2ddcv1jw08wlnb2y-python3.12-inline-snapshot-0.13.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5q0949kw55iyvcab3fx15wl3gc72cns4-python3.12-fastapi-0.115.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/l3sf2n9kl8kjq2hffifwrk2va5pg2sam-python3.12-mocket-3.13.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/06m3wqz851rsfixlvzw7s4ikfnrsir6j-python3.12-geoip2-4.8.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/2iqrygzvl7hcb811r50fwjr115rfm40i-python3.12-ttp-0.9.5.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/c2k4nxzmph2h2z9h0qpspa06q6hcainj-python3.12-ansible-10.4.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/srzbirxvb1b6x4x25a4pj1shlc49305d-python3.12-ansible-core-2.17.6.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/754zjzbm5ldjz62dnf354vjsmmmkp1sx-system-applications.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/mzsr3s8020a87dbc5d1wizfz2f7zfr8i-darwin-system-24.11.fc84389.drv' failed to build
+error: Recipe `build` failed on line 11 with exit code 1
 ```
 
-### Additional context
-
-_No response_
-
-### System metadata
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.24, NixOS, 25.05 (Warbler), 25.05.20250421.c11863f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.1`
- - nixpkgs: `/nix/store/kcmmd6alr3lx56vkf72503h3pxgf6iv4-source`
-```
-
-### Notify maintainers
-
-@flosse 
-@mrVanDalo 
-@paperdigits 
-@freyacodes 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/402543
+If it is helpful, my nix-config is here https://github.com/ironicbadger/nix-config.

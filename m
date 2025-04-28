@@ -1,84 +1,113 @@
 From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pycryptotools: init at 0.3.2
-Date: Mon, 28 Apr 2025 20:04:12 +0000
-Message-ID: <402608.patch.fed53c1e4d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] satochip-utils: init at 0.4.0-beta
+Date: Mon, 28 Apr 2025 20:04:13 +0000
+Message-ID: <402608.patch.d9b65240445b@nixpkgs.nixlore.dev>
 In-Reply-To: <402608@nixpkgs.nixlore.dev>
 References: <402608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402608/commits/fed53c1e4d698e76edecb4bb698b5c5cd2220236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402608/commits/d9b65240445b96125d9b07e3bf383d30cc47c24f
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycryptotools/default.nix  | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycryptotools/default.nix
+ pkgs/by-name/sa/satochip-utils/package.nix | 88 ++++++++++++++++++++++
+ 1 file changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/sa/satochip-utils/package.nix
 
-diff --git a/pkgs/development/python-modules/pycryptotools/default.nix b/pkgs/development/python-modules/pycryptotools/default.nix
+diff --git a/pkgs/by-name/sa/satochip-utils/package.nix b/pkgs/by-name/sa/satochip-utils/package.nix
 new file mode 100644
-index 000000000000..5e843187a5fc
+index 000000000000..cc8407702553
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycryptotools/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/sa/satochip-utils/package.nix
+@@ -0,0 +1,88 @@
 +{
-+  base58,
-+  buildPythonPackage,
-+  cashaddress,
-+  fetchPypi,
++  copyDesktopItems,
++  fetchFromGitHub,
++  imagemagick,
 +  lib,
-+  pbkdf2,
-+  pyperclip,
-+  pythonRelaxDepsHook,
-+  requests,
-+  setuptools,
++  makeDesktopItem,
++  python3Packages,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pycryptotools";
-+  version = "0.3.2";
++python3Packages.buildPythonApplication rec {
++  pname = "satochip-utils";
++  version = "0.4.0-beta";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-zfXHvEaSlDXAeKnmymytRt5Z6fBG/RH5R7j5ieg3rAU=";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Toporin";
++    repo = "Satochip-Utils";
++    tag = "v${version}";
++    hash = "sha256-QOnW06sfSPN7tgsAfJYySpY4/+53x1hmxFJK/9s9Jhc=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ python3Packages.setuptools ];
 +
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  pythonRelaxDeps = [ "requests" ]; # pycryptotools request requests~=2.32.3 which is older than the one in nixpkgs
-+
-+  dependencies = [
-+    pbkdf2
-+    requests
-+    cashaddress
-+    pyperclip
-+    base58
++  dependencies = with python3Packages; [
++    tkinter
++    customtkinter
++    pillow
++    mnemonic
++    pysatochip
++    pillow
++    pyscard
++    pyqrcode
++    pycryptotools
++    cbor2
 +  ];
 +
-+  pythonImportsCheck = [ "pycryptotools" ];
++  pythonRelaxDeps = [
++    "pillow"
++    "pysatochip"
++    "pyscard"
++    "pycryptotools"
++    "mnemonic"
++    "pyperclip"
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    imagemagick
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "satochip-utils";
++      desktopName = "Satochip Utils";
++      comment = "GUI tool to configure your Satochip/Satodime/Seedkeeper card";
++      exec = "satochip-utils";
++      icon = "satochip-utils";
++      categories = [ "Utility" ];
++      terminal = false;
++    })
++  ];
++
++  postInstall = ''
++    mkdir -p $out/lib/satochip-utils
++    cp -r * $out/lib/satochip-utils/
++
++    mkdir -p $out/bin
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/satochip-utils \
++      --set PYTHONPATH "$out/lib/satochip-utils:$PYTHONPATH" \
++      --add-flags "-m satochip_utils"
++
++    for size in 16 32 48 64 128 256; do
++      dir=$out/share/icons/hicolor/''${size}x''${size}/apps
++      mkdir -p $dir
++      convert satochip_utils.png -resize ''${size}x''${size} $dir/satochip-utils.png
++    done
++  '';
 +
 +  meta = {
-+    description = "Python library for Crypto coins signatures and transactions";
-+    homepage = "https://pypi.org/project/pycryptotools/";
++    description = "GUI tool to configure your Satochip/Satodime/Seedkeeper card";
++    homepage = "https://github.com/Toporin/Satochip-Utils";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ eymeric ];
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.eymeric ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f76c7daa4263..2e121bb09650 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14606,6 +14606,8 @@ self: super: with self; {
- 
-   pycryptodomex = callPackage ../development/python-modules/pycryptodomex { };
- 
-+  pycryptotools = callPackage ../development/python-modules/pycryptotools { };
-+
-   pycsdr = callPackage ../development/python-modules/pycsdr { };
- 
-   pycsspeechtts = callPackage ../development/python-modules/pycsspeechtts { };

@@ -1,31 +1,144 @@
-From: "Emil Fresk" <emil.fresk@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: working build for aarch64-linux
-Date: Mon, 28 Apr 2025 06:31:38 +0000
-Message-ID: <402449.patch.031e07d67182@nixpkgs.nixlore.dev>
-In-Reply-To: <402449@nixpkgs.nixlore.dev>
-References: <402449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 10.9.0 -> 10.10.0
+Date: Mon, 28 Apr 2025 06:31:49 +0000
+Message-ID: <402430.c2834115596@nixpkgs.nixlore.dev>
+In-Reply-To: <402430@nixpkgs.nixlore.dev>
+References: <402430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402449/commits/031e07d6718289728c1fb93a5a53d585f2bcdac6
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402430#issuecomment-2834115596
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+# [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
 
-diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-index 8c9db044107b..2ce3996a482d 100644
---- a/pkgs/by-name/ma/mattermost-desktop/package.nix
-+++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
-@@ -59,7 +59,7 @@ buildNpmPackage rec {
-       $out/share/applications \
-       $out/share/icons/hicolor/512x512/apps
- 
--    readonly dist=release/linux-unpacked
-+    readonly dist=release/*-unpacked
- 
-     cp -a $dist/resources $out/share/${pname}
- 
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14700475847
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402430`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- homepage-dashboard
+- paperless-ngx
+- paperless-ngx.dist
+
+  :white_check_mark: 13 packages built:
+
+- authelia
+- fedistar
+- moonlight
+- pnpm
+- renovate
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- vencord
+- vencord-web-extension
+- vesktop
+- youtube-music
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402430`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- authelia
+- fedistar
+- homepage-dashboard
+- legcord
+- moonlight
+- paperless-ngx
+- paperless-ngx.dist
+- pnpm
+- renovate
+- signal-desktop
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- vencord
+- vencord-web-extension
+- vesktop
+- webcord-vencord
+- youtube-music
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402430`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- authelia
+- fedistar
+- homepage-dashboard
+- legcord
+- moonlight
+- paperless-ngx
+- paperless-ngx.dist
+- pnpm
+- renovate
+- signal-desktop
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- vencord
+- vencord-web-extension
+- vesktop
+- webcord-vencord
+- youtube-music
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402430`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- homepage-dashboard
+- paperless-ngx
+- paperless-ngx.dist
+
+  :x: 2 packages failed to build:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+  :white_check_mark: 11 packages built:
+
+- authelia
+- fedistar
+- moonlight
+- pnpm
+- renovate
+- teleport_16
+- teleport_16.client
+- vencord
+- vencord-web-extension
+- vesktop
+- youtube-music

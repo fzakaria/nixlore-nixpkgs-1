@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spider: 2.36.73 -> 2.36.117
-Date: Mon, 28 Apr 2025 13:24:58 +0000
-Message-ID: <402542.patch.a7e62baf9a49@nixpkgs.nixlore.dev>
-In-Reply-To: <402542@nixpkgs.nixlore.dev>
-References: <402542@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
+Date: Mon, 28 Apr 2025 13:26:05 +0000
+Message-ID: <402297.c2835243475@nixpkgs.nixlore.dev>
+In-Reply-To: <402297@nixpkgs.nixlore.dev>
+References: <402297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402542/commits/a7e62baf9a49f82ec08afc04a39f535d6a42d760
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297#issuecomment-2835243475
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spider/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I always FHS wrap the builder in my Android sandboxes, and certainly think that approach is upstreamable. The "how to run bubblewrap in the sandbox and have it work in prod" hack is... well, sure something, and wild it works.
 
-diff --git a/pkgs/by-name/sp/spider/package.nix b/pkgs/by-name/sp/spider/package.nix
-index 5e184afd3758..a8e433ec2b20 100644
---- a/pkgs/by-name/sp/spider/package.nix
-+++ b/pkgs/by-name/sp/spider/package.nix
-@@ -14,17 +14,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spider";
--  version = "2.36.73";
-+  version = "2.36.117";
- 
-   src = fetchFromGitHub {
-     owner = "spider-rs";
-     repo = "spider";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ad5WihYMCJ1TbZGO4pQwGYTUZ2K993bynT7+KFTLGwY=";
-+    hash = "sha256-D67v79+BOxliMtC9twB7PlsXy2qmNkQO9379YQ4/zeQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-rCmuYRPxz29dKpIoC6fXB5h8+3fERMCcERm+C2juzZA=";
-+  cargoHash = "sha256-QNHMyGQl3/hCMcqyKaDfDq5DNCnPLOLjHBiIOwmKYjk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+In my experience though, the AAPT2 override trick via GRADLE_OPTS works too... I'll check the exact details of how I managed to get it working over the next day. We use it in prod at $WORK both ways, so I'm pretty sure it works and I've dealt with both usecases before, including JARs that need a FHS in the sandbox to work properly.

@@ -1,46 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firefox{,-bin}-unwrapped: update signing key
-Date: Mon, 28 Apr 2025 15:36:05 +0000
-Message-ID: <402564.patch.93508aa7d1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox-unwrapped: 137.0.2 -> 138.0
+Date: Mon, 28 Apr 2025 15:36:06 +0000
+Message-ID: <402564.patch.629938b09908@nixpkgs.nixlore.dev>
 In-Reply-To: <402564@nixpkgs.nixlore.dev>
 References: <402564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402564/commits/93508aa7d1dcbc7464935914b8b7804ba44d5a14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402564/commits/629938b0990867914d5fdb1a6f33dcb993bba76b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.mozilla.org/security/2025/04/01/updated-gpg-key-for-signing-firefox-releases-2/
+https://www.mozilla.org/en-US/firefox/138.0/releasenotes/
 ---
- pkgs/applications/networking/browsers/firefox-bin/update.nix | 2 +-
- pkgs/applications/networking/browsers/firefox/update.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
-index 471719e98278..69fdcd9ad471 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/update.nix
-@@ -29,7 +29,7 @@ writeScript "update-${pname}" ''
-   HOME=`mktemp -d`
-   export GNUPGHOME=`mktemp -d`
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 132a36385a5a..56e6c95188ec 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
  
--  curl https://keys.openpgp.org/vks/v1/by-fingerprint/14F26682D0916CDD81E37B6D61B7B526D98F0353 | gpg --import -
-+  curl https://keys.openpgp.org/vks/v1/by-fingerprint/09BEED63F3462A2DFFAB3B875ECB6497C1A20256 | gpg --import -
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "137.0.2";
++  version = "138.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "82140c4325233ea2e2f579088cebb98c0e8db8848b4018cff95d4ed42bf847049ed6520fc051d930ee267a5acb008908170825d381589da0d109ca04a61e1c24";
++    sha512 = "265eef505216f70d50ebb95a6b23983d0b70430320e7e2dcf497127890d7bbdff1c49c64790010c85b8e3fe0da5c90e95b2d44fb1adca64b1755428ccb2b91a2";
+   };
  
-   tmpfile=`mktemp`
-   url=${baseUrl}
-diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
-index 14ccac136807..596c2cb0a849 100644
---- a/pkgs/applications/networking/browsers/firefox/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox/update.nix
-@@ -33,7 +33,7 @@ writeScript "update-${attrPath}" ''
-   set -eux
-   HOME=`mktemp -d`
-   export GNUPGHOME=`mktemp -d`
--  curl https://keys.openpgp.org/vks/v1/by-fingerprint/14F26682D0916CDD81E37B6D61B7B526D98F0353 | gpg --import -
-+  curl https://keys.openpgp.org/vks/v1/by-fingerprint/09BEED63F3462A2DFFAB3B875ECB6497C1A20256 | gpg --import -
- 
-   url=${baseUrl}
- 
+   meta = {

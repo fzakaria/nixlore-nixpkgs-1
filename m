@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdiff3: 1.11.5 -> 1.12.2
-Date: Mon, 28 Apr 2025 18:20:49 +0000
-Message-ID: <399150.c2836107902@nixpkgs.nixlore.dev>
-In-Reply-To: <399150@nixpkgs.nixlore.dev>
-References: <399150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyperhdr: unvendoring
+Date: Mon, 28 Apr 2025 20:19:55 +0000
+Message-ID: <399079.c2836436068@nixpkgs.nixlore.dev>
+In-Reply-To: <399079@nixpkgs.nixlore.dev>
+References: <399079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399150#issuecomment-2836107902
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399079#issuecomment-2836436068
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KF6 on Darwin should really be very doable, it just needs someone to, well, actually do it.
+Please rebase, and thanks for doing the work. Do you want to take over maintainership, since I clearly don't have the time and energy and we are currently using hyperion-ng instead for reasons.

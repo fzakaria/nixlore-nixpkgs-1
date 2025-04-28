@@ -1,15 +1,24 @@
-From: "m4r1vs" <m4r1vs@users.noreply.github.com>
+From: "pyquest1" <pyquest1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rofi and rofi-wayland: Regression: Alt key not working in keybinds.
-Date: Mon, 28 Apr 2025 18:11:14 +0000
-Message-ID: <402031.c2836081607@nixpkgs.nixlore.dev>
-In-Reply-To: <402031@nixpkgs.nixlore.dev>
-References: <402031@nixpkgs.nixlore.dev>
+Subject: Re: qstylizer affects spyder: Does not install from repository
+Date: Mon, 28 Apr 2025 18:22:35 +0000
+Message-ID: <401923.c2836112012@nixpkgs.nixlore.dev>
+In-Reply-To: <401923@nixpkgs.nixlore.dev>
+References: <401923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402031#issuecomment-2836081607
-X-GitHub-Login: m4r1vs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401923#issuecomment-2836112012
+X-GitHub-Login: pyquest1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yess, this works, thank you!
+Hi FliegendeWurst,
+
+Updating  nixpkgs channel doesn't seem to solve the problem.
+
+Attempt at a solution.
+
+`[nix-shell:~/ARTIQ/Nix]$ nix-channel --update
+unpacking 1 channels...
+`
+Re-running the qstylizer install gives the same failure.

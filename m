@@ -1,25 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libeufin: 0.13.0 -> 0.14.8
-Date: Mon, 28 Apr 2025 17:05:08 +0000
-Message-ID: <396776.rc2064112981@nixpkgs.nixlore.dev>
-In-Reply-To: <396776.patch.340aa6e84042@nixpkgs.nixlore.dev>
-References: <396776@nixpkgs.nixlore.dev> <396776.patch.340aa6e84042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crackxls: update from 0.4 -> 1.0 && modernize
+Date: Mon, 28 Apr 2025 20:58:25 +0000
+Message-ID: <396879.r2800881439@nixpkgs.nixlore.dev>
+In-Reply-To: <396879@nixpkgs.nixlore.dev>
+References: <396879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396776#discussion_r2064112981
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396879#pullrequestreview-2800881439
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libeufin/package.nix b/pkgs/by-name/li/libeufin/package.nix
-> @@ -16,12 +16,12 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "libeufin";
-> -  version = "0.13.0";
-> +  version = "0.14.8";
->  
->    src = fetchgit {
+Approved.
 
-In `src.postFetch`, the `--short` flag should be removed, to ensure the output is reproducible.
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

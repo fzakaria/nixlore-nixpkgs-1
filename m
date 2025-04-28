@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/i18n: add `extraLocales` option
-Date: Mon, 28 Apr 2025 14:42:06 +0000
-Message-ID: <356477.rc2063816569@nixpkgs.nixlore.dev>
-In-Reply-To: <356477.patch.07dde5f4c468@nixpkgs.nixlore.dev>
-References: <356477@nixpkgs.nixlore.dev> <356477.patch.07dde5f4c468@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 15:06:19 +0000
+Message-ID: <356477.rc2063872424@nixpkgs.nixlore.dev>
+In-Reply-To: <356477.rc2063816569@nixpkgs.nixlore.dev>
+References: <356477@nixpkgs.nixlore.dev> <356477.rc2063816569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#discussion_r2063816569
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#discussion_r2063872424
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              )
 > +          )) != [ ]
 
-BTW I'm sorry to be so demanding, but: Do you think you can define this function externally? It is very repetitive. Also, perhaps the `supportedLocales.defaultText` that also copy pastes this logic almost precisely, can be removed since this option is now hidden? What do you think? It could be a great improvement I think.
+Ok, refactored it into an aggregated variable.
+
+I removed the default value description, but kept the other description and example because I think it should still be useful for future maintainers.

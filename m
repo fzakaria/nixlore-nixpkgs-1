@@ -1,27 +1,45 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootspec: generalize the bootspec tooling packaging
-Date: Mon, 28 Apr 2025 14:40:34 +0000
-Message-ID: <401484.rc2063812679@nixpkgs.nixlore.dev>
-In-Reply-To: <401484.rc2061625906@nixpkgs.nixlore.dev>
-References: <401484@nixpkgs.nixlore.dev> <401484.rc2061625906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: fix tests in darwin sandbox
+Date: Mon, 28 Apr 2025 15:30:42 +0000
+Message-ID: <401211.r2799756124@nixpkgs.nixlore.dev>
+In-Reply-To: <401211@nixpkgs.nixlore.dev>
+References: <401211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401484#discussion_r2063812679
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401211#pullrequestreview-2799756124
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bootspec-lix/package.nix b/pkgs/by-name/bo/bootspec-lix/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  patches = [
-> +    # https://github.com/DeterminateSystems/bootspec/pull/127
-> +    # Fixes the synthesize tool for aarch64-linux
-> +    (fetchpatch {
-> +      name = "aarch64-support.patch";
-> +      url = "https://github.com/DeterminateSystems/bootspec/commit/1d0e925f360f0199f13422fb7541225fd162fd4f.patch";
+Approved.
 
-Tagged!
+Tested on relaxed sandbox, LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401211`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jujutsu
+- lazyjj
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jujutsu
+- lazyjj
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

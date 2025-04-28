@@ -1,54 +1,92 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python313Packages.meds: init at 0.4.1
-Date: Mon, 28 Apr 2025 19:48:36 +0000
-Message-ID: <402605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python313Packages.flexible-schema: init at 0.1
+Date: Mon, 28 Apr 2025 19:48:37 +0000
+Message-ID: <402605.patch.126e43e90bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <402605@nixpkgs.nixlore.dev>
+References: <402605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402605/commits/126e43e90bd1cd194844fbcdfbf015110727e1a1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python313Packages.meds-extract: init at 0.5.0
-python313Packages.meds-transforms: init at 0.6.1
-python313Packages.meds-testing-helpers: init at 0.3.0
-python313Packages.flexible-schema: init at 0.1
-python313Packages.pretty-print-directory: init at 0.1.2
-
-Init `meds`, a [Python implementation](https://github.com/Medical-Event-Data-Standard/meds) of the MEDS standard for medical event data. Also init `python313Packages.meds-{transforms,extract,testing-helpers}` and a couple utility packages (`python313Packages.{flexible-schema,pretty-print-directory}`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ .../flexible-schema/default.nix               | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flexible-schema/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402605
-base-commit: 16a03ee3f56d8c64f36df47bb0e4a73ee0388fa2
+diff --git a/pkgs/development/python-modules/flexible-schema/default.nix b/pkgs/development/python-modules/flexible-schema/default.nix
+new file mode 100644
+index 000000000000..188e8482d2f8
+--- /dev/null
++++ b/pkgs/development/python-modules/flexible-schema/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  jsonschema,
++  pyarrow,
++  typing-extensions,
++  pytestCheckHook,
++  pytest-cov-stub,
++}:
++
++buildPythonPackage rec {
++  pname = "flexible-schema";
++  version = "0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Medical-Event-Data-Standard";
++    repo = "flexible_schema";
++    tag = version;
++    hash = "sha256-H5dnyaUDbNfA/EubX6UPteXB8dMeDMkvuJkl3SlPhRo=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    jsonschema
++    pyarrow
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
++
++  pythonImportsCheck = [
++    "flexible_schema"
++  ];
++
++  meta = {
++    description = "Specify and validate schemas for PyArrow and JSON allowing optional columns, column re-ordering, and extra columns";
++    homepage = "https://flexible-schema.readthedocs.io";
++    changelog = "https://github.com/Medical-Event-Data-Standard/flexible_schema/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 25030c7b96a6..dd5002d9b720 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5435,6 +5435,8 @@ self: super: with self; {
+ 
+   flexcache = callPackage ../development/python-modules/flexcache { };
+ 
++  flexible-schema = callPackage ../development/python-modules/flexible-schema { };
++
+   flexit-bacnet = callPackage ../development/python-modules/flexit-bacnet { };
+ 
+   flexmock = callPackage ../development/python-modules/flexmock { };

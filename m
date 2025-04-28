@@ -1,15 +1,27 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noti: Migrate to by-name
-Date: Mon, 28 Apr 2025 15:03:53 +0000
-Message-ID: <400874.closed.1745852633@nixpkgs.nixlore.dev>
-In-Reply-To: <400874@nixpkgs.nixlore.dev>
-References: <400874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.brevo-python: init at 1.1.2; python3Packages.june-analytics-python: init at unstable-2022-07-26; python3Packages.livekit-protocol: init at 1.0.2; python3Packages.livekit-api: init at 1.0.2
+Date: Mon, 28 Apr 2025 15:50:43 +0000
+Message-ID: <400817.rc2063978122@nixpkgs.nixlore.dev>
+In-Reply-To: <400817.rc2061110658@nixpkgs.nixlore.dev>
+References: <400817@nixpkgs.nixlore.dev> <400817.rc2061110658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400874
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400817#discussion_r2063978122
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/livekit-protocol/default.nix b/pkgs/development/python-modules/livekit-protocol/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  sourceRoot = "source/livekit-protocol";
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+> +    protobuf
+> +    types-protobuf
+> +  ];
+
+Use `pythonRemoveDeps`.

@@ -1,79 +1,343 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "Saterfield990" <traysaterfield@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dumpvdl2: init at 2.4.0
-Date: Mon, 28 Apr 2025 08:58:40 +0000
-Message-ID: <402481.patch.3e3c6ae7a97a@nixpkgs.nixlore.dev>
-In-Reply-To: <402481@nixpkgs.nixlore.dev>
-References: <402481@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] tbb_2020: shorten name; move to by-name
+Date: Mon, 28 Apr 2025 08:58:41 +0000
+Message-ID: <402480.patch.751dc95469d2@nixpkgs.nixlore.dev>
+In-Reply-To: <402480@nixpkgs.nixlore.dev>
+References: <402480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402481/commits/3e3c6ae7a97a99d7792f45e2e80524b61862133a
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402480/commits/751dc95469d23288245206ba6e572092a5fe52d5
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dumpvdl2/package.nix | 54 ++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/du/dumpvdl2/package.nix
+ pkgs/by-name/tb/tbb_2020/package.nix      | 130 +++++++++++++++++++++
+ pkgs/development/libraries/embree/2.x.nix |   6 +-
+ pkgs/development/libraries/tbb/2020_3.nix | 132 ----------------------
+ pkgs/top-level/all-packages.nix           |   3 +-
+ 4 files changed, 134 insertions(+), 137 deletions(-)
+ create mode 100644 pkgs/by-name/tb/tbb_2020/package.nix
+ delete mode 100644 pkgs/development/libraries/tbb/2020_3.nix
 
-diff --git a/pkgs/by-name/du/dumpvdl2/package.nix b/pkgs/by-name/du/dumpvdl2/package.nix
+diff --git a/pkgs/by-name/tb/tbb_2020/package.nix b/pkgs/by-name/tb/tbb_2020/package.nix
 new file mode 100644
-index 000000000000..89aa7fe72d16
+index 000000000000..317594329ba4
 --- /dev/null
-+++ b/pkgs/by-name/du/dumpvdl2/package.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/tb/tbb_2020/package.nix
+@@ -0,0 +1,130 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
++  fetchpatch,
++  fetchurl,
 +  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+  cmake,
-+  pkg-config,
-+  glib,
-+  soapysdr,
-+  sdrplay,
-+  sdrplaySupport ? false,
-+  sqlite,
-+  zeromq,
-+  libacars,
++  fixDarwinDylibNames,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "dumpvdl2";
-+  version = "2.4.0";
++  pname = "tbb";
++  version = "2020.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "szpajder";
-+    repo = "dumpvdl2";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kb8FLVuG9tSZta8nmaKRCRZinF1yy4+NNxD5s7X82Wk=";
-+  };
-+
-+  buildInputs = [
-+    glib
-+    soapysdr
-+    sqlite
-+    zeromq
-+    libacars
-+  ] ++ lib.optionals sdrplaySupport [ sdrplay ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
++  outputs = [
++    "out"
++    "dev"
 +  ];
 +
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
++  src = fetchFromGitHub {
++    owner = "oneapi-src";
++    repo = "oneTBB";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-prO2O5hd+Wz5iA0vfrqmyHFr0Ptzk64so5KpSpvuKmU=";
++  };
 +
-+  passthru.updateScript = nix-update-script { };
++  patches = [
++    # Fixes build with Musl.
++    (fetchpatch {
++      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/GLIBC-PREREQ-is-not-defined-on-musl.patch";
++      hash = "sha256-Oo5FSBPPBaOziWEBOlRmTmbulExMsAmQWBR5faOj1a0=";
++    })
++
++    # Fixes build with Musl.
++    (fetchpatch {
++      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/0001-mallinfo-is-glibc-specific-API-mark-it-so.patch";
++      hash = "sha256-xp8J/il855VTFIKCN/bFtf+vif6HzcVl4t4/L9nW/xk=";
++    })
++
++    # Fixes build with upcoming gcc-13:
++    #  https://github.com/oneapi-src/oneTBB/pull/833
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/oneapi-src/oneTBB/pull/833/commits/c18342ba667d1f33f5e9a773aa86b091a9694b97.patch";
++      hash = "sha256-LWgf7Rm6Zp4TJdvMqnAkoAebbVS+WV2kB+4iY6jRka4=";
++    })
++
++    # Fixes build for aarch64-darwin
++    (fetchpatch {
++      name = "aarch64-darwin.patch";
++      url = "https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
++      hash = "sha256-+sNU8yEsVVmQYOCKmlNiyJfKmB/U0GKAmrydwkfrDFQ=";
++    })
++  ];
++
++  nativeBuildInputs = (
++    lib.optionals stdenv.hostPlatform.isDarwin [
++      fixDarwinDylibNames
++    ]
++  );
++
++  makeFlags =
++    lib.optionals stdenv.cc.isClang [
++      "compiler=clang"
++    ]
++    ++ (lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) (
++      if stdenv.hostPlatform.isAarch64 then
++        "arch=arm64"
++      else if stdenv.hostPlatform.isx86_64 then
++        "arch=intel64"
++      else if stdenv.hostPlatform.isi686 then
++        "arch=ia32"
++      else
++        throw "Unsupported cross architecture"
++    ));
++
++  # Fix undefined reference errors with version script under LLVM.
++  NIX_LDFLAGS = lib.optionalString (
++    stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
++  ) "--undefined-version";
++
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    cp "build/"*release*"/"*${stdenv.hostPlatform.extensions.sharedLibrary}* $out/lib/
++    mv include $out/
++    rm $out/include/index.html
++
++    runHook postInstall
++  '';
++
++  pcTemplate = fetchurl {
++    url = "https://github.com/oneapi-src/oneTBB/raw/478de5b1887c928e52f029d706af6ea640a877be/integration/pkg-config/tbb.pc.in";
++    hash = "sha256-2pCad9txSpNbzac0vp/VY3x7HNySaYkbH3Rx8LK53pI=";
++  };
++
++  postInstall = ''
++    # Generate pkg-config file based on upstream template.
++    # It should not be necessary with tbb after 2021.2.
++    mkdir -p "$out/lib/pkgconfig"
++    substitute "${finalAttrs.pcTemplate}" "$out/lib/pkgconfig/tbb.pc" \
++    --subst-var-by CMAKE_INSTALL_PREFIX "$out" \
++    --subst-var-by CMAKE_INSTALL_LIBDIR "lib" \
++    --subst-var-by CMAKE_INSTALL_INCLUDEDIR "include" \
++    --subst-var-by TBB_VERSION "${finalAttrs.version}" \
++    --subst-var-by TBB_LIB_NAME "tbb"
++  '';
 +
 +  meta = {
-+    homepage = "https://github.com/szpajder/dumpvdl2";
-+    description = "VDL Mode 2 message decoder and protocol analyzer";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = with lib.platforms; linux ++ darwin;
-+    maintainers = [ lib.maintainers.mafo ];
++    description = "Intel Thread Building Blocks C++ Library";
++    homepage = "http://threadingbuildingblocks.org/";
++    license = lib.licenses.asl20;
++    longDescription = ''
++      Intel Threading Building Blocks offers a rich and complete approach to
++      expressing parallelism in a C++ program. It is a library that helps you
++      take advantage of multi-core processor performance without having to be a
++      threading expert. Intel TBB is not just a threads-replacement library. It
++      represents a higher-level, task-based parallelism that abstracts platform
++      details and threading mechanisms for scalability and performance.
++    '';
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      silvanshade
++      thoughtpolice
++      tmarkus
++    ];
 +  };
 +})
+diff --git a/pkgs/development/libraries/embree/2.x.nix b/pkgs/development/libraries/embree/2.x.nix
+index 8f70261921cc..05764262a979 100644
+--- a/pkgs/development/libraries/embree/2.x.nix
++++ b/pkgs/development/libraries/embree/2.x.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   pkg-config,
+   ispc,
+-  tbb_2020_3,
++  tbb_2020,
+   glfw,
+   openimageio_2,
+   libjpeg,
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     ispc
+     # tbb_2021 is not backward compatible
+-    tbb_2020_3
++    tbb_2020
+     glfw
+     openimageio_2
+     libjpeg
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+         "v(2.*)"
+       ];
+     };
+-    tbb = tbb_2020_3;
++    tbb = tbb_2020;
+     tests = {
+       inherit (python3Packages) embreex;
+     };
+diff --git a/pkgs/development/libraries/tbb/2020_3.nix b/pkgs/development/libraries/tbb/2020_3.nix
+deleted file mode 100644
+index 82101272c395..000000000000
+--- a/pkgs/development/libraries/tbb/2020_3.nix
++++ /dev/null
+@@ -1,132 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchpatch,
+-  fetchurl,
+-  fetchFromGitHub,
+-  fixDarwinDylibNames,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "tbb";
+-  version = "2020.3";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  src = fetchFromGitHub {
+-    owner = "oneapi-src";
+-    repo = "oneTBB";
+-    rev = "v${version}";
+-    sha256 = "prO2O5hd+Wz5iA0vfrqmyHFr0Ptzk64so5KpSpvuKmU=";
+-  };
+-
+-  patches = [
+-    # Fixes build with Musl.
+-    (fetchpatch {
+-      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/GLIBC-PREREQ-is-not-defined-on-musl.patch";
+-      hash = "sha256-Oo5FSBPPBaOziWEBOlRmTmbulExMsAmQWBR5faOj1a0=";
+-    })
+-
+-    # Fixes build with Musl.
+-    (fetchpatch {
+-      url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/0001-mallinfo-is-glibc-specific-API-mark-it-so.patch";
+-      hash = "sha256-xp8J/il855VTFIKCN/bFtf+vif6HzcVl4t4/L9nW/xk=";
+-    })
+-
+-    # Fixes build with upcoming gcc-13:
+-    #  https://github.com/oneapi-src/oneTBB/pull/833
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/oneapi-src/oneTBB/pull/833/commits/c18342ba667d1f33f5e9a773aa86b091a9694b97.patch";
+-      hash = "sha256-LWgf7Rm6Zp4TJdvMqnAkoAebbVS+WV2kB+4iY6jRka4=";
+-    })
+-
+-    # Fixes build for aarch64-darwin
+-    (fetchpatch {
+-      name = "aarch64-darwin.patch";
+-      url = "https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
+-      hash = "sha256-+sNU8yEsVVmQYOCKmlNiyJfKmB/U0GKAmrydwkfrDFQ=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = (
+-    lib.optionals stdenv.hostPlatform.isDarwin [
+-      fixDarwinDylibNames
+-    ]
+-  );
+-
+-  makeFlags =
+-    lib.optionals stdenv.cc.isClang [
+-      "compiler=clang"
+-    ]
+-    ++ (lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) (
+-      if stdenv.hostPlatform.isAarch64 then
+-        "arch=arm64"
+-      else if stdenv.hostPlatform.isx86_64 then
+-        "arch=intel64"
+-      else if stdenv.hostPlatform.isi686 then
+-        "arch=ia32"
+-      else
+-        throw "Unsupported cross architecture"
+-    ));
+-
+-  # Fix undefined reference errors with version script under LLVM.
+-  NIX_LDFLAGS = lib.optionalString (
+-    stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
+-  ) "--undefined-version";
+-
+-  enableParallelBuilding = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/lib
+-    cp "build/"*release*"/"*${stdenv.hostPlatform.extensions.sharedLibrary}* $out/lib/
+-    mv include $out/
+-    rm $out/include/index.html
+-
+-    runHook postInstall
+-  '';
+-
+-  postInstall =
+-    let
+-      pcTemplate = fetchurl {
+-        url = "https://github.com/oneapi-src/oneTBB/raw/478de5b1887c928e52f029d706af6ea640a877be/integration/pkg-config/tbb.pc.in";
+-        sha256 = "2pCad9txSpNbzac0vp/VY3x7HNySaYkbH3Rx8LK53pI=";
+-      };
+-    in
+-    ''
+-      # Generate pkg-config file based on upstream template.
+-      # It should not be necessary with tbb after 2021.2.
+-      mkdir -p "$out/lib/pkgconfig"
+-      substitute "${pcTemplate}" "$out/lib/pkgconfig/tbb.pc" \
+-        --subst-var-by CMAKE_INSTALL_PREFIX "$out" \
+-        --subst-var-by CMAKE_INSTALL_LIBDIR "lib" \
+-        --subst-var-by CMAKE_INSTALL_INCLUDEDIR "include" \
+-        --subst-var-by TBB_VERSION "${version}" \
+-        --subst-var-by TBB_LIB_NAME "tbb"
+-    '';
+-
+-  meta = with lib; {
+-    description = "Intel Thread Building Blocks C++ Library";
+-    homepage = "http://threadingbuildingblocks.org/";
+-    license = licenses.asl20;
+-    longDescription = ''
+-      Intel Threading Building Blocks offers a rich and complete approach to
+-      expressing parallelism in a C++ program. It is a library that helps you
+-      take advantage of multi-core processor performance without having to be a
+-      threading expert. Intel TBB is not just a threads-replacement library. It
+-      represents a higher-level, task-based parallelism that abstracts platform
+-      details and threading mechanisms for scalability and performance.
+-    '';
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [
+-      silvanshade
+-      thoughtpolice
+-      tmarkus
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f200d926456e..ffc880084775 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6100,9 +6100,8 @@ with pkgs;
+ 
+   swi-prolog-gui = swi-prolog.override { withGui = true; };
+ 
+-  tbb_2020_3 = callPackage ../development/libraries/tbb/2020_3.nix { };
+   # many packages still fail with latest version
+-  tbb = tbb_2020_3;
++  tbb = tbb_2020;
+ 
+   teyjus = callPackage ../development/compilers/teyjus {
+     inherit (ocaml-ng.ocamlPackages_4_14) buildDunePackage;

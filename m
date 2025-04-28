@@ -1,15 +1,21 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.SynExtend: fix build
-Date: Mon, 28 Apr 2025 12:04:18 +0000
-Message-ID: <401696.c2835023340@nixpkgs.nixlore.dev>
-In-Reply-To: <401696@nixpkgs.nixlore.dev>
-References: <401696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: use fetchYarnBerryDeps
+Date: Mon, 28 Apr 2025 12:14:17 +0000
+Message-ID: <401777.c2835047171@nixpkgs.nixlore.dev>
+In-Reply-To: <401777@nixpkgs.nixlore.dev>
+References: <401777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401696#issuecomment-2835023340
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401777#issuecomment-2835047171
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, it was a race condition. I rebuilt it 3 times, with parallel building disabled, and it works every time. fortran dep was not even needed.
+Error:
+```
+       error: undefined variable 'yarn-berry_4'
+       at «string»:1:176:
+            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (bundix) (coreutils) (diffutils) (nix-prefetch-github) (gnused) (jq) (yarn-berry_4.yarn-berry-fetcher) ]; } ""
+             |                                      
+```

@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-settings-daemon: 47.2 -> 48.1
-Date: Mon, 28 Apr 2025 15:23:48 +0000
-Message-ID: <402532.closed.1745853828@nixpkgs.nixlore.dev>
-In-Reply-To: <402532@nixpkgs.nixlore.dev>
-References: <402532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paps: 0.7.1 -> 0.8.0, switch to meson
+Date: Mon, 28 Apr 2025 15:23:50 +0000
+Message-ID: <402362.r2799725663@nixpkgs.nixlore.dev>
+In-Reply-To: <402362@nixpkgs.nixlore.dev>
+References: <402362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402532
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402362#pullrequestreview-2799725663
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

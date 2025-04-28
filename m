@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswanTNC: 5.9.14 -> 6.0.0
-Date: Mon, 28 Apr 2025 17:28:45 +0000
-Message-ID: <361769.c2835977721@nixpkgs.nixlore.dev>
-In-Reply-To: <361769@nixpkgs.nixlore.dev>
-References: <361769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pihole: init at various
+Date: Mon, 28 Apr 2025 20:28:46 +0000
+Message-ID: <361571.c2836468566@nixpkgs.nixlore.dev>
+In-Reply-To: <361571@nixpkgs.nixlore.dev>
+References: <361571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361769#issuecomment-2835977721
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2836468566
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced by #362302
+I'll leave my approval with the assumption that this will be fixed later, but the commit messages should be put in the standard nixpkgs format.

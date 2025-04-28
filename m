@@ -1,173 +1,48 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.jupyterhub: cleanup
-Date: Mon, 28 Apr 2025 08:38:04 +0000
-Message-ID: <402473.patch.f7543da62877@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.jupyterhub: 5.2.1 -> 5.3.0
+Date: Mon, 28 Apr 2025 08:38:05 +0000
+Message-ID: <402473.patch.6731f7007fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <402473@nixpkgs.nixlore.dev>
 References: <402473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402473/commits/f7543da6287768922fe39444ca0982396fe6f0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402473/commits/6731f7007fc497722cac6ae101c709bdf6936a1f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/jupyterhub/jupyterhub/compare/refs/tags/5.2.1...refs/tags/5.3.0
+
+Changelog: https://github.com/jupyterhub/jupyterhub/blob/5.3.0/docs/source/reference/changelog.md
 ---
- .../python-modules/jupyterhub/default.nix     | 88 +++++++++++--------
- 1 file changed, 50 insertions(+), 38 deletions(-)
+ pkgs/development/python-modules/jupyterhub/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
-index 0e1fa2f5bc22..2556be5d4b0d 100644
+index 2556be5d4b0d..2b2e302ae490 100644
 --- a/pkgs/development/python-modules/jupyterhub/default.nix
 +++ b/pkgs/development/python-modules/jupyterhub/default.nix
-@@ -1,42 +1,51 @@
- {
-   lib,
--  stdenv,
--  alembic,
--  async-generator,
--  beautifulsoup4,
-   buildPythonPackage,
--  certipy,
--  configurable-http-proxy,
--  cryptography,
-   fetchFromGitHub,
-   fetchNpmDeps,
-+  configurable-http-proxy,
-+
-+  # nativeBuildInputs
-+  nodejs,
-+  npmHooks,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-+  alembic,
-+  certipy,
-   idna,
--  importlib-metadata,
-   jinja2,
--  jsonschema,
-   jupyter-events,
--  jupyterlab,
--  mock,
--  nbclassic,
--  nodejs,
--  npmHooks,
-   oauthlib,
-   packaging,
-   pamela,
--  playwright,
-   prometheus-client,
-   pydantic,
--  pytest-asyncio,
--  pytestCheckHook,
-   python-dateutil,
--  pythonOlder,
-   requests,
--  requests-mock,
--  setuptools,
--  setuptools-scm,
-   sqlalchemy,
-   tornado,
-   traitlets,
-+  pythonOlder,
-+  async-generator,
-+  importlib-metadata,
-+
-+  # tests
-+  addBinToPathHook,
-+  beautifulsoup4,
-+  cryptography,
-+  jsonschema,
-+  jupyterlab,
-+  mock,
-+  nbclassic,
-+  playwright,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  requests-mock,
-+  versionCheckHook,
-   virtualenv,
- }:
+@@ -51,19 +51,19 @@
  
-@@ -45,8 +54,6 @@ buildPythonPackage rec {
-   version = "5.2.1";
+ buildPythonPackage rec {
+   pname = "jupyterhub";
+-  version = "5.2.1";
++  version = "5.3.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
      owner = "jupyterhub";
      repo = "jupyterhub";
-@@ -60,13 +67,15 @@ buildPythonPackage rec {
+     rev = "refs/tags/${version}";
+-    hash = "sha256-zOWcXpByJRzI9sTjTl+w/vo99suKOEN0TvPn1ZWlNmc=";
++    hash = "sha256-FAVNS7GPvglFuSTDTAUtZ6ZzY4yH+eo34KhUQ4C3b4I=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-My7WUAqIvOrbbVTxSnA6a5NviM6u95+iyykx1xbudpw=";
++    hash = "sha256-1ffF3i/IgE+J+0M+z6bzwZ9H8u0EYcYXTiBD9Jj7HdQ=";
    };
  
    postPatch = ''
--    substituteInPlace jupyterhub/proxy.py --replace-fail \
--      "'configurable-http-proxy'" \
--      "'${configurable-http-proxy}/bin/configurable-http-proxy'"
-+    substituteInPlace jupyterhub/proxy.py \
-+      --replace-fail \
-+        "'configurable-http-proxy'" \
-+        "'${lib.getExe configurable-http-proxy}'"
- 
--    substituteInPlace jupyterhub/tests/test_proxy.py --replace-fail \
--      "'configurable-http-proxy'" \
--      "'${configurable-http-proxy}/bin/configurable-http-proxy'"
-+    substituteInPlace jupyterhub/tests/test_proxy.py \
-+      --replace-fail \
-+        "'configurable-http-proxy'" \
-+        "'${lib.getExe configurable-http-proxy}'"
-   '';
- 
-   nativeBuildInputs = [
-@@ -102,7 +111,10 @@ buildPythonPackage rec {
-       importlib-metadata
-     ];
- 
-+  pythonImportsCheck = [ "jupyterhub" ];
-+
-   nativeCheckInputs = [
-+    addBinToPathHook
-     beautifulsoup4
-     cryptography
-     jsonschema
-@@ -124,12 +136,10 @@ buildPythonPackage rec {
-     ))
-     pytestCheckHook
-     requests-mock
-+    versionCheckHook
-     virtualenv
-   ];
--
--  preCheck = ''
--    export PATH=$out/bin:$PATH;
--  '';
-+  versionCheckProgramArg = "--version";
- 
-   disabledTests = [
-     # Tries to install older versions through pip
-@@ -164,13 +174,15 @@ buildPythonPackage rec {
-     "jupyterhub/tests/test_user.py"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Serves multiple Jupyter notebook instances";
-     homepage = "https://github.com/jupyterhub/jupyterhub";
-     changelog = "https://github.com/jupyterhub/jupyterhub/blob/${version}/docs/source/reference/changelog.md";
--    license = licenses.bsd3;
--    teams = [ teams.jupyter ];
--    # darwin: E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
--    broken = stdenv.hostPlatform.isDarwin;
-+    license = lib.licenses.bsd3;
-+    teams = [ lib.teams.jupyter ];
-+    badPlatforms = [
-+      # E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
-+      lib.systems.inspect.patterns.isDarwin
-+    ];
-   };
- }

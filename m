@@ -1,17 +1,26 @@
-From: "snaakey" <snaakey@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: init at 0.5.0-rc.5; nixos/matrix-continuwuity: init
-Date: Mon, 28 Apr 2025 09:24:42 +0000
-Message-ID: <400637.c2834583211@nixpkgs.nixlore.dev>
-In-Reply-To: <400637@nixpkgs.nixlore.dev>
-References: <400637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipsak: 4.1.2.1 -> 4.5.12.1
+Date: Mon, 28 Apr 2025 09:44:17 +0000
+Message-ID: <400772.c2834632985@nixpkgs.nixlore.dev>
+In-Reply-To: <400772@nixpkgs.nixlore.dev>
+References: <400772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#issuecomment-2834583211
-X-GitHub-Login: snaakey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400772#issuecomment-2834632985
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would have preferred if you would have reverted the commits from #397902 and made the changes on top of it but this also works. 
+## `nixpkgs-review` result
 
-Would you mind adding me to the maintainers list?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400772`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sipsak

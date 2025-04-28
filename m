@@ -1,27 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc: 2.36.0 -> 2.49.0
-Date: Mon, 28 Apr 2025 05:34:27 +0000
-Message-ID: <400339.rc2062915305@nixpkgs.nixlore.dev>
-In-Reply-To: <400339.patch.1d25a3f76c50@nixpkgs.nixlore.dev>
-References: <400339@nixpkgs.nixlore.dev> <400339.patch.1d25a3f76c50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croaring: 2.0.3 -> 4.3.1
+Date: Mon, 28 Apr 2025 05:34:54 +0000
+Message-ID: <400341.merged.1745818494@nixpkgs.nixlore.dev>
+In-Reply-To: <400341@nixpkgs.nixlore.dev>
+References: <400341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400339#discussion_r2062915305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400341
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
-> @@ -5,74 +5,71 @@
-> [...]
-> +  passthru = {
-> +    updateScript = ./update.sh;
-> +    tests.version = testers.testVersion {
-> +      package = crc;
-> +      command = ''
-> +        export HOME=$(mktemp -d)
-> +        crc version
-> +      '';
-
-I think it's better to use `versionCheckHook`
+Merged into master as 05dcaf692032230be3214386d3eb357f51a6ad92.

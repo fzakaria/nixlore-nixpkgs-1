@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pks-t" <pks-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] opensmtpd-extras: drop in favor of standalone filters
-Date: Mon, 28 Apr 2025 10:10:08 +0000
-Message-ID: <376913.rc2063350250@nixpkgs.nixlore.dev>
-In-Reply-To: <376913.patch.c7a567cd44d2@nixpkgs.nixlore.dev>
-References: <376913@nixpkgs.nixlore.dev> <376913.patch.c7a567cd44d2@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 11:27:46 +0000
+Message-ID: <376913.rc2063467177@nixpkgs.nixlore.dev>
+In-Reply-To: <376913.rc2063350250@nixpkgs.nixlore.dev>
+References: <376913@nixpkgs.nixlore.dev> <376913.rc2063350250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376913#discussion_r2063350250
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376913#discussion_r2063467177
+X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    postgresql
 > +  ];
 
-Does this work with the `libpq` package instead of `postgresql`, too?
-
-We try to avoid using the big `postgresql` package where ever possible, because it increases the number of dependencies for server updates.
+@wolfgangwalther Ah, you're right, this does work. Changed accordingly, thanks!

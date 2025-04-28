@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "pigsinablanket" <pigsinablanket@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: fix tests in darwin sandbox
-Date: Mon, 28 Apr 2025 15:31:13 +0000
-Message-ID: <401211.merged.1745854273@nixpkgs.nixlore.dev>
-In-Reply-To: <401211@nixpkgs.nixlore.dev>
-References: <401211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zswap: init module
+Date: Mon, 28 Apr 2025 16:03:31 +0000
+Message-ID: <401335.c2835752302@nixpkgs.nixlore.dev>
+In-Reply-To: <401335@nixpkgs.nixlore.dev>
+References: <401335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401211
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401335#issuecomment-2835752302
+X-GitHub-Login: pigsinablanket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cf85d328d082149beb823d6b8b7840f62c6ec74.
+Closing this PR in favor of a sysmodule config option. See any further discussion here https://github.com/NixOS/nixpkgs/issues/119244

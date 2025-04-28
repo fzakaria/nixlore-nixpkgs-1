@@ -1,33 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snander: init at 1.7.8
-Date: Sun, 27 Apr 2025 19:30:32 +0000
-Message-ID: <401003.c2833606461@nixpkgs.nixlore.dev>
-In-Reply-To: <401003@nixpkgs.nixlore.dev>
-References: <401003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 2.0.2 -> 2.0.4
+Date: Mon, 28 Apr 2025 04:01:59 +0000
+Message-ID: <401040.r2797932317@nixpkgs.nixlore.dev>
+In-Reply-To: <401040@nixpkgs.nixlore.dev>
+References: <401040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401003#issuecomment-2833606461
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401040#pullrequestreview-2797932317
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+working for me when testing with my borgmatic remote setup
 
-Command: `nixpkgs-review pr 401003`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- snander
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- snander
+Reviewed-by: x123 <x123@users.noreply.github.com>

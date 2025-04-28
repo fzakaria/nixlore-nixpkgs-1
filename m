@@ -1,22 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: 2.38.0 -> 2.39.0
-Date: Mon, 28 Apr 2025 11:00:06 +0000
-Message-ID: <402472.rc2063425466@nixpkgs.nixlore.dev>
-In-Reply-To: <402472.patch.59a57736847d@nixpkgs.nixlore.dev>
-References: <402472@nixpkgs.nixlore.dev> <402472.patch.59a57736847d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] valkey: 8.0.2 -> 8.0.3
+Date: Mon, 28 Apr 2025 11:00:10 +0000
+Message-ID: <402067.merged.1745838010@nixpkgs.nixlore.dev>
+In-Reply-To: <402067@nixpkgs.nixlore.dev>
+References: <402067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402472#discussion_r2063425466
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402067
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8427,7 +8427,6 @@ with pkgs;
->  
->    mold = callPackage ../by-name/mo/mold/package.nix {
->      stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
-> -    tbb = tbb_2021_11;
-
-Why remove this?
+Merged into release-24.11 as 6de66760b8d9df16c8ecef11a99fa49608d99ed7.

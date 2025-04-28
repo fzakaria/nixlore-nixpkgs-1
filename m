@@ -1,114 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rust-cbindgen: 0.27.0 -> 0.28.0
-Date: Mon, 28 Apr 2025 22:04:04 +0000
-Message-ID: <402660.patch.9429127d6cc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox-unwrapped: 137.0.2 -> 138.0
+Date: Mon, 28 Apr 2025 22:04:05 +0000
+Message-ID: <402660.patch.fa1778baa89b@nixpkgs.nixlore.dev>
 In-Reply-To: <402660@nixpkgs.nixlore.dev>
 References: <402660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402660/commits/9429127d6cc8ccbaf60c9bc2b9ed3e15a7c6bd91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402660/commits/fa1778baa89b970f3dd3e6880ac59400a1ff802b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/cbindgen/blob/v0.28.0/CHANGES
-(cherry picked from commit 7f3e38ca45fd28c829c9c85bcfbd0a63eb3d9b14)
+https://www.mozilla.org/en-US/firefox/138.0/releasenotes/
+(cherry picked from commit 629938b0990867914d5fdb1a6f33dcb993bba76b)
 ---
- ...t-failures-due-to-CARGO_BUILD_TARGET.patch | 56 -------------------
- .../tools/rust/cbindgen/default.nix           | 12 +---
- 2 files changed, 3 insertions(+), 65 deletions(-)
- delete mode 100644 pkgs/development/tools/rust/cbindgen/1010-fix-test-failures-due-to-CARGO_BUILD_TARGET.patch
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cbindgen/1010-fix-test-failures-due-to-CARGO_BUILD_TARGET.patch b/pkgs/development/tools/rust/cbindgen/1010-fix-test-failures-due-to-CARGO_BUILD_TARGET.patch
-deleted file mode 100644
-index 85baa4fd03e0..000000000000
---- a/pkgs/development/tools/rust/cbindgen/1010-fix-test-failures-due-to-CARGO_BUILD_TARGET.patch
-+++ /dev/null
-@@ -1,56 +0,0 @@
--diff --git a/tests/profile.rs b/tests/profile.rs
--index 69433a2..596829d 100644
----- a/tests/profile.rs
--+++ b/tests/profile.rs
--@@ -1,6 +1,7 @@
-- use cbindgen::*;
-- 
-- use serial_test::serial;
--+use std::env;
-- use std::path::{Path, PathBuf};
-- use std::process::Command;
-- 
--@@ -17,7 +18,12 @@ fn build_using_lib(config: fn(Builder) -> Builder) -> tempfile::TempDir {
--         .tempdir()
--         .expect("Creating tmp dir failed");
-- 
---    std::env::set_var("CARGO_EXPAND_TARGET_DIR", tmp_dir.path());
--+    unsafe {
--+        env::set_var("CARGO_EXPAND_TARGET_DIR", tmp_dir.path());
--+        env::remove_var("CARGO_BUILD_TARGET");
--+        // ^ avoid unexpected change of layout of the target directory;
--+        // ... see: https://doc.rust-lang.org/cargo/guide/build-cache.html
--+    }
--     let builder = Builder::new()
--         .with_config(Config::from_file(expand_dep_test_dir.join("cbindgen.toml")).unwrap())
--         .with_crate(expand_dep_test_dir);
--@@ -45,6 +51,9 @@ fn build_using_bin(extra_args: &[&str]) -> tempfile::TempDir {
--     Command::new(cbindgen_path)
--         .current_dir(expand_dep_test_dir)
--         .env("CARGO_EXPAND_TARGET_DIR", tmp_dir.path())
--+        .env_remove("CARGO_BUILD_TARGET")
--+        // ^ avoid unexpected change of layout of the target directory;
--+        // ... see: https://doc.rust-lang.org/cargo/guide/build-cache.html
--         .args(extra_args)
--         .output()
--         .expect("build should succeed");
--@@ -87,6 +96,19 @@ fn bin_default_uses_debug_build() {
--     assert_eq!(get_contents_of_dir(target_dir.path()), &["debug"]);
-- }
-- 
--+#[test]
--+fn bin_ignore_cargo_build_target_in_tests() {
--+    unsafe {
--+        env::set_var("CARGO_BUILD_TARGET", "x86_64-unknown-linux-gnu");
--+    }
--+    assert_eq!(
--+        env::var("CARGO_BUILD_TARGET"),
--+        Ok("x86_64-unknown-linux-gnu".into())
--+    );
--+    // ^ this env var should be ignored:
--+    bin_default_uses_debug_build();
--+}
--+
-- #[test]
-- fn bin_explicit_debug_build() {
--     let target_dir = build_using_bin(&["--profile", "debug"]);
-diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-index dd1316b09559..3364d818caab 100644
---- a/pkgs/development/tools/rust/cbindgen/default.nix
-+++ b/pkgs/development/tools/rust/cbindgen/default.nix
-@@ -15,22 +15,16 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index ad91708fd846..35e38a25c124 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "rust-cbindgen";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "cbindgen";
-     rev = "v${version}";
--    hash = "sha256-XTGHHD5Qw3mr+lkPKOXyqb0K3sEENW8Sf0n9mtrFFXI=";
-+    hash = "sha256-1GT+EgltLhveEACxhY+748L1HIIyQHbEs7wLKANFWr0=";
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "137.0.2";
++  version = "138.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "82140c4325233ea2e2f579088cebb98c0e8db8848b4018cff95d4ed42bf847049ed6520fc051d930ee267a5acb008908170825d381589da0d109ca04a61e1c24";
++    sha512 = "265eef505216f70d50ebb95a6b23983d0b70430320e7e2dcf497127890d7bbdff1c49c64790010c85b8e3fe0da5c90e95b2d44fb1adca64b1755428ccb2b91a2";
    };
  
--  patches = [
--    # open PR: https://github.com/mozilla/cbindgen/pull/1010
--    # see also: https://github.com/NixOS/nixpkgs/pull/298108
--    ./1010-fix-test-failures-due-to-CARGO_BUILD_TARGET.patch
--  ];
--
--  cargoHash = "sha256-l4FgwXdibek4BAnqjWd1rLxpEwuMNjYgvo6X3SS3fRo=";
-+  cargoHash = "sha256-VaM2+az881qePMqkQRxVxoXCgrgPC8LqSQNDst1bnkY=";
- 
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
- 
+   meta = {

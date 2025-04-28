@@ -1,47 +1,70 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "Saterfield990" <traysaterfield@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dumpvdl2: init at 2.4.0
-Date: Mon, 28 Apr 2025 08:58:39 +0000
-Message-ID: <402481@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] tbb_2021: 2021.11.0 -> 2021.13.0
+Date: Mon, 28 Apr 2025 08:58:40 +0000
+Message-ID: <402480.patch.3b69db033400@nixpkgs.nixlore.dev>
+In-Reply-To: <402480@nixpkgs.nixlore.dev>
+References: <402480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402481
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402480/commits/3b69db033400d312bdb66aa685ef6304412038e5
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init dumpvdl2 at 2.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tb/tbb_2021/package.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402481
-base-commit: 12bf2b4d1b0c374ca585c0b03e47aa3811837f65
+diff --git a/pkgs/by-name/tb/tbb_2021/package.nix b/pkgs/by-name/tb/tbb_2021/package.nix
+index 4045f3028b4d..bddbb1a546fe 100644
+--- a/pkgs/by-name/tb/tbb_2021/package.nix
++++ b/pkgs/by-name/tb/tbb_2021/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tbb";
+-  version = "2021.11.0";
++  version = "2021.13.0";
+ 
+   outputs = [
+     "out"
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "oneapi-src";
+     repo = "oneTBB";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zGZHMtAUVzBKFbCshpepm3ce3tW6wQ+F30kYYXAQ/TE=";
++    hash = "sha256-ZoUzY71SweVQ8/1k09MNSXiEqab6Ae+QTbxORnar9JU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,29 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://patch-diff.githubusercontent.com/raw/oneapi-src/oneTBB/pull/899.patch";
+       hash = "sha256-kU6RRX+sde0NrQMKlNtW3jXav6J4QiVIUmD50asmBPU=";
+     })
+-    (fetchpatch {
+-      name = "fix-tbb-mingw-compile.patch";
+-      url = "https://patch-diff.githubusercontent.com/raw/oneapi-src/oneTBB/pull/1361.patch";
+-      hash = "sha256-jVa4HQetZv0vImdv549MyTy6/8t9dy8m6YAmjPGNQ18=";
+-    })
+-    (fetchpatch {
+-      name = "fix-tbb-mingw-link.patch";
+-      url = "https://patch-diff.githubusercontent.com/raw/oneapi-src/oneTBB/pull/1193.patch";
+-      hash = "sha256-ZQbwUmuIZoGVBof8QNR3V8vU385e2X7EvU3+Fbj4+M8=";
+-    })
+     # Fix tests on FreeBSD and Windows
+     (fetchpatch {
+       name = "fix-tbb-freebsd-and-windows-tests.patch";
+       url = "https://patch-diff.githubusercontent.com/raw/uxlfoundation/oneTBB/pull/1696.patch";
+       hash = "sha256-yjX2FkOK8bz29a/XSA7qXgQw9lxzx8VIgEBREW32NN4=";
+     })
+-    # Fix Threads::Threads target for static from https://github.com/oneapi-src/oneTBB/pull/1248
+-    # This is a conflict-resolved cherry-pick of the above PR to due to formatting differences.
+-    (fetchpatch {
+-      name = "fix-cmake-threads-threads-target-for-static.patch";
+-      url = "https://patch-diff.githubusercontent.com/raw/uxlfoundation/oneTBB/pull/1248.patch";
+-      hash = "sha256-3WKzxU93vxuy7NgW+ap+ocZz5Q5utZ/pK7+FQExzLLA=";
+-    })
+   ];
+ 
+   patchFlags = [

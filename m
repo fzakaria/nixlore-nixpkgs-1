@@ -1,38 +1,39 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "dominikpaulus" <dominikpaulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: systemd: "Freezing execution" when upgrading
-Date: Mon, 28 Apr 2025 09:17:17 +0000
-Message-ID: <375376.c2834564236@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 19:53:45 +0000
+Message-ID: <375376.c2836360173@nixpkgs.nixlore.dev>
 In-Reply-To: <375376@nixpkgs.nixlore.dev>
 References: <375376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375376#issuecomment-2834564236
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375376#issuecomment-2836360173
+X-GitHub-Login: dominikpaulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got another „freezing execution“ today that would support the idea that an inaccessible NFS mount is the problem:
+I actually spent some time debugging this earlier this year and had a discussion with @ElvishJerricco on Matrix which I forgot to propagate to this bugreport. Apologies for that.
 
-```
-Apr 28 10:45:44 s3 systemd[1]: Reexecution requested from client PID 137340 ('.switch-to-conf') (unit nixos-rebuild-switch-to-configuration.service)...
-Apr 28 10:45:44 s3 systemd[1]: Reexecuting.
-Apr 28 10:45:45 s3 systemd[1]: systemd 256.10 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL>
-Apr 28 10:45:45 s3 systemd[1]: Detected virtualization vmware.
-Apr 28 10:45:45 s3 systemd[1]: Detected architecture x86-64.
-Apr 28 10:45:45 s3 systemd[1]: bpf-restrict-fs: LSM BPF program attached
-Apr 28 10:45:49 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:45:55 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:46:00 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:46:05 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:46:21 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:46:31 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:46:41 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:46:47 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:46:55 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:47:06 s3 kernel: nfs: server fs not responding, timed out
-Apr 28 10:47:15 s3 systemd[1]: Failed to fork off sandboxing environment for executing generators: Protocol error
-Apr 28 10:47:15 s3 systemd[1]: Freezing execution.
-```
+Yes, I'm pretty convinced that NFS mounts are at least one reason why my upgrades were failing.
 
-The nfs module is complaining that it cannot contact the NFS server (since systemd-networkd has been stopped). Then, systemd fails to fork.
+Let me copy (not verbatim) what I wrote on Matrix before:
+
+The part that's failing is this one here: [manager.c](https://github.com/systemd/systemd/blob/70923ed358d37e9b05d31556f1cb345e275c6f5d/src/core/manager.c#L4272-L4279).
+
+One of the "generators" systemd is trying to start is the one here: [fstab-generator.c](https://github.com/systemd/systemd/blob/main/src/fstab-generator/fstab-generator.c).
+
+That one calls canonicalize_mount_path on every mounted filesystem: https://github.com/systemd/systemd/blob/149e05c7e98738c5c29b4a0db71b42d56283e861/src/fstab-generator/fstab-generator.c#L859 .
+
+That one calls chase() on every path of a mounted FS (one of them being an NFS mount in my case): https://github.com/systemd/systemd/blob/main/src/fstab-generator/fstab-generator.c#L871
+
+Now, that one will call fstat() on the filesystem mount path (ultimately...): https://github.com/systemd/systemd/blob/main/src/basic/chase.c#L401
+
+Now, when this code is running is in the middle of the switch-to-configuration run, which means: NetworkManager is stopped, and the system currently doesn't have any network. Accesses to NFS shared will just... hang (indefinitely).
+
+Thus, the fstab generator will hang (indefinitely)
+
+Now, `manager_execute_generators()` in `manager.c` will spawn the generators (including the fstab generators) with a timeout. The timeout is *a lot* larger than the timeout in `switch-to-configuration`. So the latter first fails on the console, and then systemd spits out an error message in the kernel ringbuffer 2min later or so.
+
+I didn't yet get to actually thinking about the best solution to this problem (though I'm not convinced that systemd actually needs to call `chase()` to generate the fstab on NixOS).
+
+Again, sorry only dumping this on the Matrix chat and not on Github :).

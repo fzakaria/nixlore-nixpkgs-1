@@ -1,63 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prelink: unstable-2019-06-24 -> 20151030-unstable-2024-07-02
-Date: Mon, 28 Apr 2025 22:00:17 +0000
-Message-ID: <402659.patch.22d5893faec0@nixpkgs.nixlore.dev>
-In-Reply-To: <402659@nixpkgs.nixlore.dev>
-References: <402659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyarrow-hotfix: 0.6 -> 0.7
+Date: Mon, 28 Apr 2025 22:00:19 +0000
+Message-ID: <402628.c2836828041@nixpkgs.nixlore.dev>
+In-Reply-To: <402628@nixpkgs.nixlore.dev>
+References: <402628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402659/commits/22d5893faec01fce7b9abbe9f9ba415f924c21b0
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402628#issuecomment-2836828041
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on `gcc-14` as
-https://hydra.nixos.org/build/294837353:
+## `nixpkgs-review` result
 
-    execstack.c: In function 'execstack_make_rdwr':
-    execstack.c:138:17: error: passing argument 1 of 'asprintf' from incompatible pointer type []
-      138 |       asprintf (&prelink_path, "%s/%s", dirname, PRELINK_PROG EXEEXT);
-          |                 ^~~~~~~~~~~~~
-          |                 |
-          |                 const char **
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402628`
+
 ---
- pkgs/by-name/pr/prelink/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pr/prelink/package.nix b/pkgs/by-name/pr/prelink/package.nix
-index b149e2e857f5..b5328d7b5d05 100644
---- a/pkgs/by-name/pr/prelink/package.nix
-+++ b/pkgs/by-name/pr/prelink/package.nix
-@@ -5,17 +5,18 @@
-   autoreconfHook,
-   libelf,
-   libiberty,
-+  unstableGitUpdater,
- }:
- 
- stdenv.mkDerivation {
-   pname = "prelink";
--  version = "unstable-2019-06-24";
-+  version = "20151030-unstable-2024-07-02";
- 
-   src = fetchgit {
--    url = "https://git.yoctoproject.org/git/prelink-cross";
-+    url = "https://git.yoctoproject.org/prelink-cross";
-     branchName = "cross_prelink";
--    rev = "f9975537dbfd9ade0fc813bd5cf5fcbe41753a37";
--    sha256 = "sha256-O9/oZooLRyUBBZX3SFcB6LFMmi2vQqkUlqtZnrq5oZc=";
-+    rev = "ff2561c02ade96c5d4d56ddd4e27ff064840a176";
-+    sha256 = "sha256-wmX7ybrZDWEop9fiInZMvgK/fpEk3sq+Wu8DSWWIvQY=";
-   };
- 
-   strictDeps = true;
-@@ -40,6 +41,8 @@ stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = with lib; {
-     description = "ELF prelinking utility to speed up dynamic linking";
-     homepage = "https://wiki.yoctoproject.org/wiki/Cross-Prelink";
+  :white_check_mark: 20 packages built:
+
+- python312Packages.deltalake
+- python312Packages.deltalake.dist
+- python312Packages.geoarrow-pandas
+- python312Packages.geoarrow-pandas.dist
+- python312Packages.geoarrow-pyarrow
+- python312Packages.geoarrow-pyarrow.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.pyarrow-hotfix
+- python312Packages.pyarrow-hotfix.dist
+- python313Packages.deltalake
+- python313Packages.deltalake.dist
+- python313Packages.geoarrow-pandas
+- python313Packages.geoarrow-pandas.dist
+- python313Packages.geoarrow-pyarrow
+- python313Packages.geoarrow-pyarrow.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+- python313Packages.pyarrow-hotfix
+- python313Packages.pyarrow-hotfix.dist

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ingredient-parser-nlp: 2.0.0 -> 2.1.0
-Date: Mon, 28 Apr 2025 23:26:47 +0000
-Message-ID: <402661.merged.1745882807@nixpkgs.nixlore.dev>
-In-Reply-To: <402661@nixpkgs.nixlore.dev>
-References: <402661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.goto-preview: init at 2025-04-02
+Date: Mon, 28 Apr 2025 23:27:09 +0000
+Message-ID: <402619.c2837000379@nixpkgs.nixlore.dev>
+In-Reply-To: <402619@nixpkgs.nixlore.dev>
+References: <402619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402661
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402619#issuecomment-2837000379
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0107f8bffacd1013c4a6ca149fd462e7638e9ab.
+Looks like the generated package wasn't committed?
+
+EDIT: actually looks like it was already in the list

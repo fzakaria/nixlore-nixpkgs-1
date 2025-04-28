@@ -1,17 +1,18 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "etehtsea" <etehtsea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.skrl: 1.4.2 -> 1.4.3
-Date: Sun, 27 Apr 2025 22:56:05 +0000
-Message-ID: <395738.r2797761605@nixpkgs.nixlore.dev>
-In-Reply-To: <395738@nixpkgs.nixlore.dev>
-References: <395738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocserv: add otp support
+Date: Mon, 28 Apr 2025 07:07:50 +0000
+Message-ID: <395801.c2834186760@nixpkgs.nixlore.dev>
+In-Reply-To: <395801@nixpkgs.nixlore.dev>
+References: <395801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395738#pullrequestreview-2797761605
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395801#issuecomment-2834186760
+X-GitHub-Login: etehtsea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@gmacon @GaetanLepage 
+pinging you as reviewers of [the previous update](https://github.com/NixOS/nixpkgs/pull/384043)
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+thanks in advance!

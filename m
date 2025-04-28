@@ -1,15 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_3.1.0_=E2=86=92_3.3.0?=
-Date: Mon, 28 Apr 2025 18:16:00 +0000
-Message-ID: <400517.c2836095528@nixpkgs.nixlore.dev>
-In-Reply-To: <400517@nixpkgs.nixlore.dev>
-References: <400517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightlight: init
+Date: Mon, 28 Apr 2025 18:31:12 +0000
+Message-ID: <400178.c2836132022@nixpkgs.nixlore.dev>
+In-Reply-To: <400178@nixpkgs.nixlore.dev>
+References: <400178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400517#issuecomment-2836095528
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2836132022
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for mentioning this here. I was actually also encountering this. Created revert PR: #402592.
+Looks like I need cargo from unstable. Otherwise I cannot use `cargo update` after setting `Cargo.toml` edition = 2024.
+I've managed to clear up some storage space but I was failing to rebuild due to [this issue](https://github.com/NixOS/nixpkgs/pull/398849#issuecomment-2832612995) after a recent `nix flake update` invocation. I think it's fixed now upstream.

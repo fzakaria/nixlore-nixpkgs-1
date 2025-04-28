@@ -1,49 +1,91 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.july: init at 0.1.3
-Date: Mon, 28 Apr 2025 21:46:31 +0000
-Message-ID: <402655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.july: init at 0.1.3
+Date: Mon, 28 Apr 2025 21:46:32 +0000
+Message-ID: <402655.patch.21b2bad2abcd@nixpkgs.nixlore.dev>
+In-Reply-To: <402655@nixpkgs.nixlore.dev>
+References: <402655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402655/commits/21b2bad2abcd3538704e8bd9e08da7ac0205cff6
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [`july`](https://pypi.org/project/july/), a library for creating pretty heatmaps of daily data.
-
-![image](https://github.com/user-attachments/assets/8b665edb-fb09-447e-a884-0245290b32cd)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/july/default.nix           | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/july/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402655
-base-commit: b1d4067e31679e7071c43c78aa367794f090ed20
+diff --git a/pkgs/development/python-modules/july/default.nix b/pkgs/development/python-modules/july/default.nix
+new file mode 100644
+index 000000000000..b444f54e3f73
+--- /dev/null
++++ b/pkgs/development/python-modules/july/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchpatch,
++  fetchPypi,
++
++  matplotlib,
++  numpy,
++
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "july";
++  version = "0.1.3";
++  pyproject = true;
++
++  # No tags on GitHub
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-0xXCSSEKf2COJ9IHfuy+vpC/Zieg+q6TTabEFmUspCM=";
++  };
++
++  patches = [
++    # Fixes compatibility with current matplotlib versions
++    (fetchpatch {
++      url = "https://github.com/e-hulten/july/pull/44/commits/e5ff842bc98d3963c788737fff1b9086569b7d0a.patch";
++      hash = "sha256-zgeUkDWCfAebt1rgDZgMUVgQF81NWGrG2tmSj4/ncYA=";
++    })
++  ];
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    matplotlib
++    numpy
++  ];
++
++  pythonImportsCheck = [ "july" ];
++
++  # No tests
++  doCheck = false;
++
++  meta = {
++    description = "Small library for creating pretty heatmaps of daily data.";
++    homepage = "https://github.com/e-hulten/july";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ flokli ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e55fc8f1efc8..1f055b73bc97 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7189,6 +7189,8 @@ self: super: with self; {
+ 
+   julius = callPackage ../development/python-modules/julius { };
+ 
++  july = callPackage ../development/python-modules/july { };
++
+   june-analytics-python = callPackage ../development/python-modules/june-analytics-python { };
+ 
+   junit-xml = callPackage ../development/python-modules/junit-xml { };

@@ -1,38 +1,38 @@
 From: "kb" <kim@simple.industries>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] tree-sitter-grammars.tree-sitter-commonlisp: update
-Date: Mon, 28 Apr 2025 06:56:13 +0000
-Message-ID: <402457.patch.8df25fe71671@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] tree-sitter-grammars.tree-sitter-cuda: update
+Date: Mon, 28 Apr 2025 06:56:14 +0000
+Message-ID: <402457.patch.bd1c96eb0327@nixpkgs.nixlore.dev>
 In-Reply-To: <402457@nixpkgs.nixlore.dev>
 References: <402457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402457/commits/8df25fe716718902f01a7504fdb2dacf7a1fd22b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402457/commits/bd1c96eb0327cb372c142a270884cb8766078525
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tree-sitter/grammars/tree-sitter-commonlisp.json   | 10 +++++-----
+ .../parsing/tree-sitter/grammars/tree-sitter-cuda.json | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-commonlisp.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-commonlisp.json
-index b17e5ca89527..db810bcb36b6 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-commonlisp.json
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-commonlisp.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cuda.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cuda.json
+index 19ed0721d352..53894ef2593a 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cuda.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cuda.json
 @@ -1,10 +1,10 @@
  {
-   "url": "https://github.com/thehamsta/tree-sitter-commonlisp",
--  "rev": "25856774aaab983c573bb2f9cc1ebbc97941f7b9",
--  "date": "2024-04-06T22:22:41+02:00",
--  "path": "/nix/store/mlji0h6k2x17jni9q3y571dmk5k4xi85-tree-sitter-commonlisp",
--  "sha256": "12fh2sinasnfp6rfq5d9qq24nfg55bclc5rp8mnw3a2ccyc5icis",
--  "hash": "sha256-OrJYmGdMqMFtRTcXRtkq5TlLBMapFeyyuc5qZaMW0Ik=",
-+  "rev": "9db594efb43574c5fe4a1f880568b1f0d0ee6057",
-+  "date": "2025-03-16T16:36:54+01:00",
-+  "path": "/nix/store/96phqhn770ds8i0j0l88phldl7d03g72-tree-sitter-commonlisp",
-+  "sha256": "0xg3ay8l62h7s35abkxi4gjfvndzdvvrpgh1z980q1ib5935sxf0",
-+  "hash": "sha256-wHVdRiorBgxQ+gG+m/duv9nt5COxz6XK0AcKQ5FX43U=",
+   "url": "https://github.com/thehamsta/tree-sitter-cuda",
+-  "rev": "9cdfe2d453e5f60fd818935a5895f223e2e6feed",
+-  "date": "2025-01-25T13:03:37+01:00",
+-  "path": "/nix/store/xz5zddyszj1sgr3lp17f021n2x13dmj7-tree-sitter-cuda",
+-  "sha256": "0krk5f0g87cp1mkdn2x6sadldqnvhxxy8zsvc8z2bxc50vb4lw9m",
+-  "hash": "sha256-NXFK1gaF9SU+Ylt/5HuH2+JGm9KmC9tmDZcd9IArM08=",
++  "rev": "014628ae8d2df391b88ddb9fa0260fd97f770829",
++  "date": "2025-03-16T17:20:16+01:00",
++  "path": "/nix/store/w0cl4ga4bis992vyfmj8l0pq385z0cka-tree-sitter-cuda",
++  "sha256": "1qyh00rapch29czvnqs3364bx0bi4gyapfxb0v8m4r2m8kybnlff",
++  "hash": "sha256-zlG7/ERVZFLRBqu7q/wjcYG+iBlDY7s/SwKyqzIA0OM=",
    "fetchLFS": false,
    "fetchSubmodules": false,
    "deepClone": false,

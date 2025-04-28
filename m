@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] starship: cleanup
-Date: Mon, 28 Apr 2025 04:02:18 +0000
-Message-ID: <402349.c2833923965@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 04:02:39 +0000
+Message-ID: <402349.c2833924346@nixpkgs.nixlore.dev>
 In-Reply-To: <402349@nixpkgs.nixlore.dev>
 References: <402349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402349#issuecomment-2833923965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402349#issuecomment-2833924346
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

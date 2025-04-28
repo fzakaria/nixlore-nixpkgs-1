@@ -1,15 +1,19 @@
-From: "Lagoja" <Lagoja@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] devbox: 0.14.0 -> 0.14.2
-Date: Mon, 28 Apr 2025 22:57:17 +0000
-Message-ID: <402615.c2836960054@nixpkgs.nixlore.dev>
-In-Reply-To: <402615@nixpkgs.nixlore.dev>
-References: <402615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.meds: init at 0.4.1
+Date: Mon, 28 Apr 2025 23:00:12 +0000
+Message-ID: <402605.r2801249932@nixpkgs.nixlore.dev>
+In-Reply-To: <402605@nixpkgs.nixlore.dev>
+References: <402605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402615#issuecomment-2836960054
-X-GitHub-Login: Lagoja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402605#pullrequestreview-2801249932
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This must be pretty recent since I don't believe this is affecting our repo's flake. Thank you for catching and looking into this!
+Approved.
+
+Derivation looks good to me, not sure how to test this tho
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

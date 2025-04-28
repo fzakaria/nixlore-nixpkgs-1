@@ -1,38 +1,38 @@
 From: "kb" <kim@simple.industries>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] tree-sitter-grammars.tree-sitter-tera: update
-Date: Mon, 28 Apr 2025 06:56:29 +0000
-Message-ID: <402457.patch.0285d6a4edc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] tree-sitter-grammars.tree-sitter-tiger: update
+Date: Mon, 28 Apr 2025 06:56:30 +0000
+Message-ID: <402457.patch.9dfdffed969b@nixpkgs.nixlore.dev>
 In-Reply-To: <402457@nixpkgs.nixlore.dev>
 References: <402457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402457/commits/0285d6a4edc12768a9d5daa6fe6eaffee6f275ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402457/commits/9dfdffed969b9bdb244bb9efe8c2b4f3470ce4a3
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../parsing/tree-sitter/grammars/tree-sitter-tera.json | 10 +++++-----
+ .../tree-sitter/grammars/tree-sitter-tiger.json        | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tera.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tera.json
-index 74a2a35cbe52..e4a3d0353be3 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tera.json
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tera.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tiger.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tiger.json
+index 70a6bdf840dc..94468dfa28d8 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tiger.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tiger.json
 @@ -1,10 +1,10 @@
  {
-   "url": "https://github.com/uncenter/tree-sitter-tera",
--  "rev": "284840b9809741c7fe474204c62f687b04da8104",
--  "date": "2025-02-07T10:08:29-05:00",
--  "path": "/nix/store/lzcz6qpp4cz3ki1ray05fgii7m48zf84-tree-sitter-tera",
--  "sha256": "1mrrl47gk8zzi6l9k65h53xpwharni1k6k2bm90is96sxiq883n3",
--  "hash": "sha256-ww6EcOzaJB1BqktMM0O0WUF++yiwmJmoif+j+Q6hOdc=",
-+  "rev": "d006172998fa8b81f96b0f2fc7fa2bf25207c46b",
-+  "date": "2025-04-16T08:51:56-04:00",
-+  "path": "/nix/store/364masbjrvf29v30h4hbzwds1j438k7a-tree-sitter-tera",
-+  "sha256": "0cwihdzlm8jk8g006j234pjnw0apv3l8ixn4kmdc60hzh3bb9ypr",
-+  "hash": "sha256-+fq01oAfAsNancT2iOjYVwFu5SVDSAPAQ1OiSn+DkTM=",
+   "url": "https://github.com/ambroisie/tree-sitter-tiger",
+-  "rev": "a7f11d946b44244f71df41d2a78af0665d618dae",
+-  "date": "2023-08-29T21:54:01+01:00",
+-  "path": "/nix/store/ynxdy89llzc9kqqw0h2fmv81dna7wrxq-tree-sitter-tiger",
+-  "sha256": "100cpj00w021hk0cgn5qbgqa6yn8ji58hl77qf3054h2jxzxnsnc",
+-  "hash": "sha256-zGrbf5cCkgKGw+dQiEqUyHqj8Fu42MfAhEEADoC8DIA=",
++  "rev": "4a77b2d7a004587646bddc4e854779044b6db459",
++  "date": "2025-03-13T19:58:23Z",
++  "path": "/nix/store/ps5vkphx7wqlzzj8j02sqi7hcgmbwh1c-tree-sitter-tiger",
++  "sha256": "0d4rwxi6zc8psy2adw8lhmvvk0f1miv6w517aiqq11njfbg4kdwc",
++  "hash": "sha256-jLdJ3nLShoBxVCcUbnaswYG5d4UU8aaE1xexb2LnmTQ=",
    "fetchLFS": false,
    "fetchSubmodules": false,
    "deepClone": false,

@@ -1,65 +1,47 @@
-From: "CherryKitten" <sammy@cherrykitten.dev>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotosocial: move to codeberg
-Date: Mon, 28 Apr 2025 11:54:36 +0000
-Message-ID: <402518.patch.a4d07932e6aa@nixpkgs.nixlore.dev>
-In-Reply-To: <402518@nixpkgs.nixlore.dev>
-References: <402518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgadmin: use new yarn-berry_3 fetcher
+Date: Mon, 28 Apr 2025 11:54:41 +0000
+Message-ID: <402519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402518/commits/a4d07932e6aaf3e10cfd71559417bd8d5e93a983
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402519
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cedcbf37e2ebe9d3a1ab71e76cfa1404ee9146b7)
----
- pkgs/by-name/go/gotosocial/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Uses new yarn fetcher. See #399404
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 639d0718a22b..dfa80583edfe 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -1,18 +1,19 @@
- {
-   lib,
-   fetchurl,
--  fetchFromGitHub,
-+  fetchFromGitea,
-   buildGoModule,
-   nixosTests,
- }:
- let
-+  domain = "codeberg.org";
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
- 
-   version = "0.19.0";
- 
-   web-assets = fetchurl {
--    url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
-+    url = "https://${domain}/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
-     hash = "sha256-Ba497VKK30MWcLlR4CDDUrFZKWf/UXiSgeDr/f7fFkc=";
-   };
- in
-@@ -20,8 +21,8 @@ buildGoModule rec {
-   inherit version;
-   pname = repo;
- 
--  src = fetchFromGitHub {
--    inherit owner repo;
-+  src = fetchFromGitea {
-+    inherit domain owner repo;
-     tag = "v${version}";
-     hash = "sha256-ioIsa2L1w4z1b7tWFhHScmPwRRq0WLngIdm4r2eCveM=";
-   };
-@@ -63,7 +64,7 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     homepage = "https://gotosocial.org";
--    changelog = "https://github.com/superseriousbusiness/gotosocial/releases/tag/v${version}";
-+    changelog = "https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v${version}";
-     description = "Fast, fun, ActivityPub server, powered by Go";
-     longDescription = ''
-       ActivityPub social network server, written in Golang.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402519
+base-commit: b267ac61569bb1f8efdc234e338c4035a76deff8

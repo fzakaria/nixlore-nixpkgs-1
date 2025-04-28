@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Mon, 28 Apr 2025 13:17:41 +0000
-Message-ID: <402086.rc2063641762@nixpkgs.nixlore.dev>
-In-Reply-To: <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev> <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: fix and enable strictDeps
+Date: Mon, 28 Apr 2025 13:17:51 +0000
+Message-ID: <402461.c2835214994@nixpkgs.nixlore.dev>
+In-Reply-To: <402461@nixpkgs.nixlore.dev>
+References: <402461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2063641762
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402461#issuecomment-2835214994
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    head -n2 ./pkl-cli/build/executable/jpkl | sed 's%java%${jdk}/bin/java%' > "$out/bin/pkl"
-> +    tail -n+3 ./pkl-cli/build/executable/jpkl >> "$out/bin/pkl"
-> +    chmod 755 "$out/bin/pkl"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-This will need to be adjusted to grab the commit hash, I think
+We need `nodejs` in **both** `buildInputs` and `nativeBuildInputs`?

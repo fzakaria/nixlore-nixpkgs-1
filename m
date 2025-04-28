@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add usrBinEnv setup hook for running scripts with `#!/usr/bin/env` shebang during build without patching them
-Date: Thu, 03 Apr 2025 15:37:49 +0000
-Message-ID: <319420.c2776213488@nixpkgs.nixlore.dev>
-In-Reply-To: <319420@nixpkgs.nixlore.dev>
-References: <319420@nixpkgs.nixlore.dev>
+Subject: Re: (`citrix-workspace`) `selfservice` requests `glib-networking`
+Date: Mon, 28 Apr 2025 13:43:32 +0000
+Message-ID: <319360.c2835295787@nixpkgs.nixlore.dev>
+In-Reply-To: <319360@nixpkgs.nixlore.dev>
+References: <319360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319420#issuecomment-2776213488
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319360#issuecomment-2835295787
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That wouldn't be a question for this repo anyway. But either way, I hope not, that's adding more impurity for no benefit.
+I get this consistently trying to launch the desktop item, but avoid it when launching `selfservice` from the CLI.

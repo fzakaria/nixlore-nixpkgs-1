@@ -1,27 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starpu: init at 1.4.7
-Date: Fri, 25 Apr 2025 17:30:19 +0000
-Message-ID: <384975.c2831019886@nixpkgs.nixlore.dev>
-In-Reply-To: <384975@nixpkgs.nixlore.dev>
-References: <384975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 5.5.9 -> 5.5.10
+Date: Mon, 28 Apr 2025 13:16:44 +0000
+Message-ID: <385002.c2835211836@nixpkgs.nixlore.dev>
+In-Reply-To: <385002@nixpkgs.nixlore.dev>
+References: <385002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384975#issuecomment-2831019886
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385002#issuecomment-2835211836
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One test fails on Darwin
-```
-FAIL: starpu_machine_display
-============================
+Sorry for the long wait, didn't have time to properly look at this in the past month.
 
-[starpu][_perf_model_add_dir] Warning: directory </nix/store/w1qd13nbpywl3sc6br7vdhwygpkbhcgc-starpu-1.4.7/share/starpu/perfmodels/sampling> as set by installation directory does not exist
-[starpu][starpu_opencl_display_error] oops in _starpu_opencl_init (drivers/opencl/driver_opencl.c:204) ((null)) ... <Invalid value> (-30)
-Assertion failed: (0), function starpu_opencl_report_error, file ../include/starpu_opencl.h, line 268.
-[error] `./starpu_machine_display' killed with signal 6; test marked as failed
-#Execution_time_in_seconds 0.799453 ./starpu_machine_display
-FAIL starpu_machine_display (exit status: 1)
-```
-Probably the builder doesn't have a GPU attached? So the test should be disabled
+Building this from source has proven to be... "interesting", given the lack of building steps and info from upstream 😓 
+
+![image](https://github.com/user-attachments/assets/31ab68fc-88cd-4991-bcad-a9b6949b7cd5)
+
+I've tested this on `x86-64-linux`, and the app runs fine - the .so that seems to be missing are correctly loaded. Adding the execute bit to the libraries yields the same output, so I'm not entirely sure it's needed (?)
+
+![image](https://github.com/user-attachments/assets/abffc97e-228e-4519-8b18-d4fbd4004799)
+
+I think this is good to go, unless I missed anything or there are other points that need clarification.
+
+Thank for your patience! 🙏🏻

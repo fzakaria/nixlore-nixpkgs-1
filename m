@@ -1,19 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable: missing map view
-Date: Mon, 28 Apr 2025 17:16:12 +0000
-Message-ID: <402543.c2835939970@nixpkgs.nixlore.dev>
-In-Reply-To: <402543@nixpkgs.nixlore.dev>
-References: <402543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Mon, 28 Apr 2025 17:16:23 +0000
+Message-ID: <402086.c2835940350@nixpkgs.nixlore.dev>
+In-Reply-To: <402086@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402543#issuecomment-2835939970
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2835940350
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at `$(nix-build -A osm-gps-map.dev)/lib/pkgconfig/osmgpsmap-1.0.pc`, it should indeed be propagated, or `pkg-config` will not be able to find it when building dependents that do not have it on `PKG_CONFIG_PATH`:
+## `nixpkgs-review` result
 
-```
-Requires: gtk+-3.0 libsoup-2.4
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402086`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- pkl

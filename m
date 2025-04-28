@@ -1,52 +1,28 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elfutils: 0.192 -> 0.193
-Date: Mon, 28 Apr 2025 06:01:19 +0000
-Message-ID: <402441.patch.86b0198a2a84@nixpkgs.nixlore.dev>
-In-Reply-To: <402441@nixpkgs.nixlore.dev>
-References: <402441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Nixpkgs entrypoint lib, `<flake>.lib.nixpkgs.configure`, `(import <nixpkgs>).configure`
+Date: Mon, 28 Apr 2025 06:02:43 +0000
+Message-ID: <402298.rc2062939328@nixpkgs.nixlore.dev>
+In-Reply-To: <402298.rc2062658870@nixpkgs.nixlore.dev>
+References: <402298@nixpkgs.nixlore.dev> <402298.rc2062658870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402441/commits/86b0198a2a8493fa2aef1a6bb27d6d9ab99204d9
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402298#discussion_r2062939328
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.mail-archive.com/elfutils-devel@sourceware.org/msg08098.html
----
- pkgs/by-name/el/elfutils/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+> diff --git a/flake.nix b/flake.nix
+> @@ -94,7 +94,18 @@
+> [...]
+> +      ) // {
+> +        /**
+> +          This is the Nixpkgs entrypoint library, also known as `nixpkgs.lib.nixpkgs`.
+> +          Historically, the Nixpkgs package set has only been handled by means of `pkgs`, the conventional name for the return value of the function that produces a configured package set.
+> +          However, not everything that is specific to Nixpkgs is _relative_ to the _configured_ package set.
+> +
+> +          This library is specifically for un-configured things such as the `configure` function, which is used to produce the configured package set.
+> +          Other functions and values that relate to packages without referring to instantiated packages can be added here too.
 
-diff --git a/pkgs/by-name/el/elfutils/package.nix b/pkgs/by-name/el/elfutils/package.nix
-index f07ab5b6aebc..581cb244ea52 100644
---- a/pkgs/by-name/el/elfutils/package.nix
-+++ b/pkgs/by-name/el/elfutils/package.nix
-@@ -29,11 +29,11 @@
- # TODO: Look at the hardcoded paths to kernel, modules etc.
- stdenv.mkDerivation rec {
-   pname = "elfutils";
--  version = "0.192";
-+  version = "0.193";
- 
-   src = fetchurl {
-     url = "https://sourceware.org/elfutils/ftp/${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-YWCZvq4kq6Efm2PYbKbMjVZtlouAI5EzTJHfVOq0FrQ=";
-+    hash = "sha256-eFf0S2JPTY1CHfhRqq57FALP5rzdLYBJ8V/AfT3edjU=";
-   };
- 
-   patches =
-@@ -146,6 +146,14 @@ stdenv.mkDerivation rec {
-     && (stdenv.hostPlatform == stdenv.buildPlatform);
-   doInstallCheck = !stdenv.hostPlatform.isMusl && (stdenv.hostPlatform == stdenv.buildPlatform);
- 
-+  preCheck = ''
-+    # Workaround lack of rpath linking:
-+    #   ./dwarf_srclang_check: error while loading shared libraries:
-+    #     libelf.so.1: cannot open shared object file: No such file or directory
-+    # Remove once https://sourceware.org/PR32929 is fixed.
-+    export LD_LIBRARY_PATH="$PWD/libelf:$LD_LIBRARY_PATH"
-+  '';
-+
-   passthru.updateScript = gitUpdater {
-     url = "https://sourceware.org/git/elfutils.git";
-     rev-prefix = "elfutils-";
+Not *really* but it works with `:doc` in the repl.
+Something about adding functions is more the topic of an internal `#` comment.

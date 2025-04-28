@@ -1,15 +1,19 @@
-From: "nfroger" <nfroger@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dhcpcd: harden and run as unprivileged user
-Date: Sat, 01 Feb 2025 11:34:25 +0000
-Message-ID: <336988.c2628916383@nixpkgs.nixlore.dev>
-In-Reply-To: <336988@nixpkgs.nixlore.dev>
-References: <336988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pid-fan-controller: init at 0.1.1, nixos/pid-fan-controller: init
+Date: Mon, 28 Apr 2025 05:47:40 +0000
+Message-ID: <336849.r2798039617@nixpkgs.nixlore.dev>
+In-Reply-To: <336849@nixpkgs.nixlore.dev>
+References: <336849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336988#issuecomment-2628916383
-X-GitHub-Login: nfroger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336849#pullrequestreview-2798039617
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure it's that easy. I'm not very familiar with polkit but from what I understand I don't think we can use it here because NixOS doesn't use systemd-hostnamed. I'm guessing sudo is one way to go but that means we have to patch the hook or wrap hostname.
+Approved.
+
+seems like [only one](https://github.com/NixOS/nixpkgs/pull/336849/files#r1771210151) non-blocking nit left. so nothing stopping from merging this.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

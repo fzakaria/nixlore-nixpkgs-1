@@ -1,40 +1,16 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python313Packages.boto3-stubs: 1.38.3 -> 1.38.4
-Date: Mon, 28 Apr 2025 20:39:19 +0000
-Message-ID: <402633.patch.4bdfe1f59e42@nixpkgs.nixlore.dev>
-In-Reply-To: <402633@nixpkgs.nixlore.dev>
-References: <402633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atomic-{cli,browser,server}: init at 0.40.0
+Date: Mon, 28 Apr 2025 20:39:24 +0000
+Message-ID: <402598.c2836521005@nixpkgs.nixlore.dev>
+In-Reply-To: <402598@nixpkgs.nixlore.dev>
+References: <402598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402633/commits/4bdfe1f59e422f5806ac73e571e7635a8184b1d2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402598#issuecomment-2836521005
+X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 90a655b487a7..8002a6a1b79b 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.38.3";
-+  version = "1.38.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-5AZibeja9TeYRng1WtDjLYOIZcTqPSIyaJZNTm+0RTQ=";
-+    hash = "sha256-7/f3Qam531sK8ecBiHilYCjwW7PZxXzVDMT2C9rnlgs=";
-   };
- 
-   build-system = [ setuptools ];
+@eljamm it looks like [atomic-server](https://github.com/OluchiTheAnalyst/ngipkgs/blob/main/pkgs/by-name/atomic-server/package.nix) and [atomic-browser](https://github.com/OluchiTheAnalyst/ngipkgs/blob/main/pkgs/by-name/atomic-browser/package.nix) are [Linked](https://github.com/OluchiTheAnalyst/ngipkgs/commit/ed81c8978714e99feba78031eebbaf820d6cd62b#diff-79165ed86d919a945b79d82788d55489c7bdf7afb57ced54dd2c5ea7850001c7), I am trying to build but i keep getting this
+![Screenshot (45)](https://github.com/user-attachments/assets/fc60869b-0307-428d-bbf3-d0dd219220da)

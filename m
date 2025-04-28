@@ -1,15 +1,23 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diylc: 4.18.0 -> 5.2.0
-Date: Mon, 28 Apr 2025 05:30:17 +0000
-Message-ID: <400595.merged.1745818217@nixpkgs.nixlore.dev>
-In-Reply-To: <400595@nixpkgs.nixlore.dev>
-References: <400595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnsviz: 0.9.4 -> 0.11.1
+Date: Mon, 28 Apr 2025 05:31:50 +0000
+Message-ID: <400601.rc2062913274@nixpkgs.nixlore.dev>
+In-Reply-To: <400601.patch.3953f9442c35@nixpkgs.nixlore.dev>
+References: <400601@nixpkgs.nixlore.dev> <400601.patch.3953f9442c35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400601#discussion_r2062913274
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75a2324fd7ca765366f1ca4043c14fab5b931c4d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3171,7 +3171,7 @@ with pkgs;
+>  
+>    deluge-2_x = deluge;
+>  
+> -  dnsviz = python3Packages.callPackage ../tools/networking/dnsviz { };
+> +  dnsviz = callPackage ../tools/networking/dnsviz { };
+
+Perhaps we can move it to `pkgs/by-name` now ?

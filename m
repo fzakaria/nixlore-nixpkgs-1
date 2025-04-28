@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioshelly: 13.4.1 -> 13.5.0
+Subject: Re: [PATCH 0/2] slint-viewer: init at 1.11.0
 Date: Mon, 28 Apr 2025 20:52:26 +0000
-Message-ID: <402435.merged.1745873546@nixpkgs.nixlore.dev>
-In-Reply-To: <402435@nixpkgs.nixlore.dev>
-References: <402435@nixpkgs.nixlore.dev>
+Message-ID: <402503.c2836570367@nixpkgs.nixlore.dev>
+In-Reply-To: <402503@nixpkgs.nixlore.dev>
+References: <402503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402435
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402503#issuecomment-2836570367
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f039318187319264763318468777a4806dd83ecd.
+Works and builds for me on Linux

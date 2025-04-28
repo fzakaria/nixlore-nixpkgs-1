@@ -1,17 +1,37 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
-Date: Mon, 28 Apr 2025 14:54:32 +0000
-Message-ID: <402297.c2835527573@nixpkgs.nixlore.dev>
-In-Reply-To: <402297@nixpkgs.nixlore.dev>
-References: <402297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spring-boot-cli: 3.4.4 -> 3.4.5
+Date: Mon, 28 Apr 2025 14:56:45 +0000
+Message-ID: <402552.r2799619504@nixpkgs.nixlore.dev>
+In-Reply-To: <402552@nixpkgs.nixlore.dev>
+References: <402552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297#issuecomment-2835527573
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402552#pullrequestreview-2799619504
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would just be for a sandboxed builder, as in the derivation's `builder` attribute, as opposed to a shell. (I think @Atemu was talking about sandboxed Gradle execution, but I could be wrong).
+Approved.
 
-If not, yeah, we'll likely need an Android wrapped gradle.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402552`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spring-boot-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spring-boot-cli
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

@@ -1,41 +1,15 @@
-From: "sehe" <github@sehe.nl>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roon-server: 2.49.1525 -> 2.50.1528
-Date: Mon, 28 Apr 2025 22:36:21 +0000
-Message-ID: <402667.patch.330cdc27872b@nixpkgs.nixlore.dev>
-In-Reply-To: <402667@nixpkgs.nixlore.dev>
-References: <402667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.dial-nvim: Revert #402618 (no-op)
+Date: Mon, 28 Apr 2025 22:37:50 +0000
+Message-ID: <402666.merged.1745879870@nixpkgs.nixlore.dev>
+In-Reply-To: <402666@nixpkgs.nixlore.dev>
+References: <402666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402667/commits/330cdc27872b5a656535a3b688e9c495cddccb38
-X-GitHub-Login: sehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402666
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.roonlabs.com/t/roon-2-50-build-1528-is-live/297986
----
- pkgs/by-name/ro/roon-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ro/roon-server/package.nix b/pkgs/by-name/ro/roon-server/package.nix
-index af110e40e417..257de8ee053a 100644
---- a/pkgs/by-name/ro/roon-server/package.nix
-+++ b/pkgs/by-name/ro/roon-server/package.nix
-@@ -16,7 +16,7 @@
-   stdenv,
- }:
- let
--  version = "2.49.1525";
-+  version = "2.50.1528";
-   urlVersion = builtins.replaceStrings [ "." ] [ "0" ] version;
- in
- stdenv.mkDerivation {
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
--    hash = "sha256-DYxybP7luRmR4HL6QYBeWU4ZWqlHEO2EgLeqxmFD87A=";
-+    hash = "sha256-8Dxxjj/5JSuXeTxTV2l37ZAmf6BDdhykPSinmgZeEVY=";
-   };
- 
-   dontConfigure = true;
+Merged into master as 4983188f6a4c0e2cc3e57889561e26c1a6911391.

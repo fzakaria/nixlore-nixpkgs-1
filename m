@@ -1,19 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.cqueues: enable builds for lua 5.4
-Date: Mon, 28 Apr 2025 13:03:24 +0000
-Message-ID: <402524.r2799222135@nixpkgs.nixlore.dev>
-In-Reply-To: <402524@nixpkgs.nixlore.dev>
-References: <402524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coiled: fix license
+Date: Mon, 28 Apr 2025 13:03:39 +0000
+Message-ID: <402534.c2835175158@nixpkgs.nixlore.dev>
+In-Reply-To: <402534@nixpkgs.nixlore.dev>
+References: <402534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402524#pullrequestreview-2799222135
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402534#issuecomment-2835175158
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Hi @GaetanLepage !
+> 
+> Thanks. The package distributed via conda is BSD-3 so I think we should keep the same. [#383626 (comment)](https://github.com/NixOS/nixpkgs/pull/383626#discussion_r2063603148)
 
-thank you (waiting CI)
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Sure, but I would still be curious to know where they got this information from.

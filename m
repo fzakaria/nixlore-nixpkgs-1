@@ -1,25 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "vtechev" <vtechev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-ptb: 0.0.136 -> 0.0.140
-Date: Mon, 28 Apr 2025 18:40:44 +0000
-Message-ID: <400271.rc2064295081@nixpkgs.nixlore.dev>
-In-Reply-To: <400271.rc2064267974@nixpkgs.nixlore.dev>
-References: <400271@nixpkgs.nixlore.dev> <400271.rc2064267974@nixpkgs.nixlore.dev>
+Subject: Re: coolercontrol: Missing gtk dependency
+Date: Mon, 28 Apr 2025 19:30:19 +0000
+Message-ID: <400268.c2836295827@nixpkgs.nixlore.dev>
+In-Reply-To: <400268@nixpkgs.nixlore.dev>
+References: <400268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400271#discussion_r2064295081
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400268#issuecomment-2836295827
+X-GitHub-Login: vtechev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-> @@ -10,7 +10,7 @@ let
->      if stdenv.hostPlatform.isLinux then
->        {
->          stable = "0.0.91";
-> -        ptb = "0.0.136";
-> +        ptb = "0.0.138";
->          canary = "0.0.649";
->          development = "0.0.73";
+@OPNA2608 thanks for looking into it, and sorry for the delay.
 
-Was working on a rewrite of our discord package a few months back, really should finish that up.
+I tried `env WAYLAND_DISPLAY= coolercontrol` and got some new messages in addition to the others:
+```
+** (WebKitWebProcess:3455231): WARNING **: 17:08:35.477: Can't connect to a11y bus: Could not connect: Permission denied
+Failed to create GBM buffer of size 1600x900: Invalid argument
+```
+The first made me think `coolercontrol` might be happier with `root`, so I gave it a go with `sudo env WAYLAND_DISPLAY= coolercontrol` and the only message I got was the last one: `Failed to create GBM buffer of size 1600x900: Invalid argument`. But this time the window stayed open! It just didn't have any widgets in it.
+
+![Image](https://github.com/user-attachments/assets/9b5a7870-9055-4487-b886-5315edf4df3f)

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fn-cli: 0.6.41 -> 0.6.42
-Date: Mon, 28 Apr 2025 21:08:56 +0000
-Message-ID: <402549.merged.1745874536@nixpkgs.nixlore.dev>
-In-Reply-To: <402549@nixpkgs.nixlore.dev>
-References: <402549@nixpkgs.nixlore.dev>
+Subject: Re: darktable: missing map view
+Date: Mon, 28 Apr 2025 21:19:11 +0000
+Message-ID: <402543.c2836711104@nixpkgs.nixlore.dev>
+In-Reply-To: <402543@nixpkgs.nixlore.dev>
+References: <402543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402549
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402543#issuecomment-2836711104
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1ff264276d1f1f2911abc2883b8a5bd0c177210.
+I tried patching out the require to be private, and indeed that seems to pick up osm-gps-maps. PR coming soon.

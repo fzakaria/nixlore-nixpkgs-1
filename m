@@ -1,17 +1,15 @@
-From: "penalty1083" <penalty1083@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
-Date: Mon, 28 Apr 2025 09:51:55 +0000
-Message-ID: <398813.r2798740459@nixpkgs.nixlore.dev>
-In-Reply-To: <398813@nixpkgs.nixlore.dev>
-References: <398813@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security/wrappers: pam may fail if one of the security wrappers has incorrect capabilities set
+Date: Mon, 28 Apr 2025 10:49:19 +0000
+Message-ID: <398934.c2834844212@nixpkgs.nixlore.dev>
+In-Reply-To: <398934@nixpkgs.nixlore.dev>
+References: <398934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#pullrequestreview-2798740459
-X-GitHub-Login: penalty1083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398934#issuecomment-2834844212
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: penalty1083 <penalty1083@users.noreply.github.com>
+I may handle this bug myself if I find enough time to do so.

@@ -1,40 +1,62 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.pluthon: 1.0.0 -> 1.1.0
-Date: Mon, 28 Apr 2025 05:05:20 +0000
-Message-ID: <402433.patch.b1f58fc1ca54@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.cbor2: add option to build without C extensions
+Date: Mon, 28 Apr 2025 05:05:21 +0000
+Message-ID: <402433.patch.960d4c5c8ea2@nixpkgs.nixlore.dev>
 In-Reply-To: <402433@nixpkgs.nixlore.dev>
 References: <402433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402433/commits/b1f58fc1ca542738506489417004b8552e147e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402433/commits/960d4c5c8ea25422bfc00e5f7ac20d6c8a230782
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pluthon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cbor2/default.nix | 10 ++++++++++
+ pkgs/top-level/python-packages.nix                |  4 ++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pluthon/default.nix b/pkgs/development/python-modules/pluthon/default.nix
-index 21994bd0817e..47dd7fad00b0 100644
---- a/pkgs/development/python-modules/pluthon/default.nix
-+++ b/pkgs/development/python-modules/pluthon/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/cbor2/default.nix b/pkgs/development/python-modules/cbor2/default.nix
+index a3ed8ceea17f..a9fd9152666e 100644
+--- a/pkgs/development/python-modules/cbor2/default.nix
++++ b/pkgs/development/python-modules/cbor2/default.nix
+@@ -4,6 +4,8 @@
+   fetchPypi,
+   pythonOlder,
  
- buildPythonPackage rec {
-   pname = "pluthon";
--  version = "1.0.0";
-+  version = "1.1.0";
++  withCExtensions ? true,
++
+   # build-system
+   setuptools,
+   setuptools-scm,
+@@ -39,6 +41,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   format = "pyproject";
++  env = lib.optionalAttrs (!withCExtensions) {
++    CBOR2_BUILD_C_EXTENSION = "0";
++  };
++
++  passthru = {
++    inherit withCExtensions;
++  };
++
+   meta = with lib; {
+     changelog = "https://github.com/agronholm/cbor2/releases/tag/${version}";
+     description = "Python CBOR (de)serializer with extensive tag support";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 06abbbbc8174..0086e32ca015 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2282,6 +2282,10 @@ self: super: with self; {
  
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "OpShin";
-     repo = "pluthon";
-     rev = version;
--    hash = "sha256-IYpkb/RXRu53HoeVKik7Jog5FyXwrWItrxSla9dN0s4=";
-+    hash = "sha256-t8KWm2eBq6CzFPAWN9pgbpF62hvNNZWCpphJsY5T2OQ=";
-   };
+   cbor2 = callPackage ../development/python-modules/cbor2 { };
  
-   propagatedBuildInputs = [
++  cbor2WithoutCExtensions = callPackage ../development/python-modules/cbor2 {
++    withCExtensions = false;
++  };
++
+   cccolutils = callPackage ../development/python-modules/cccolutils { krb5-c = pkgs.krb5; };
+ 
+   cdcs = callPackage ../development/python-modules/cdcs { };

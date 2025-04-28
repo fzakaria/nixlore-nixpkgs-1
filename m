@@ -1,113 +1,50 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: use finalAttrs to make the version and webui overridable
-Date: Mon, 28 Apr 2025 10:41:53 +0000
-Message-ID: <402499.patch.5a2bd826f84d@nixpkgs.nixlore.dev>
-In-Reply-To: <402499@nixpkgs.nixlore.dev>
-References: <402499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luajit: add loongarch64-linux to bad platforms
+Date: Mon, 28 Apr 2025 10:52:09 +0000
+Message-ID: <402500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402499/commits/5a2bd826f84d26f257ce8aae4ec8709ce817c0f4
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402500
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to override the version and have the right webui
-assets.
-It also makes sure that the right version is used in other places of the
-derivation.
+https://github.com/LuaJIT/LuaJIT/issues/1278
 
-Overriding now can be done like this:
+Also fixes `neovim`.
 
-```nix
-final: prev:
+## Things done
 
-  prometheus = prev.prometheus.overrideAttrs (
-    finalAttrs: prevAttrs: {
-      version = "3.1.0";
-      src = final.fetchFromGitHub {
-        owner = "prometheus";
-        repo = "prometheus";
-        tag = "v${finalAttrs.version}";
-        hash = "";
-      };
-      vendorHash = "";
+- Built on platform(s)
+  - [x] loongarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-      webUiStatic = final.fetchurl {
-        url = "https://github.com/prometheus/prometheus/releases/download/v${finalAttrs.version}/prometheus-web-ui-${finalAttrs.version}.tar.gz";
-        hash = "";
-      };
-    }
-  );
-```
-
-Whereas before you'd have to copy over things like the postPatch hook.
 ---
- pkgs/by-name/pr/prometheus/package.nix | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
-index 0908777635bb..f7985edd5f61 100644
---- a/pkgs/by-name/pr/prometheus/package.nix
-+++ b/pkgs/by-name/pr/prometheus/package.nix
-@@ -31,16 +31,9 @@
-   enableZookeeper ? true,
- }:
- 
--let
--  version = "3.1.0";
--  webUiStatic = fetchurl {
--    url = "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-web-ui-${version}.tar.gz";
--    hash = "sha256-05DaaDIFtADnkLFqdHe5eUvo6LRz6BduMvGVmzOeurM=";
--  };
--in
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "prometheus";
--  inherit version;
-+  version = "3.1.0";
- 
-   outputs = [
-     "out"
-@@ -51,19 +44,24 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "prometheus";
-     repo = "prometheus";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Q3f0L6cRVQRL1AHgUI3VNbMG9eTfcApbXfSjOTHr7Go=";
-   };
- 
-   vendorHash = "sha256-vQwBnSxoyIYTeWLk3GD9pKDuUjjsMfwPptgyVnzcTok=";
- 
-+  webUiStatic = fetchurl {
-+    url = "https://github.com/prometheus/prometheus/releases/download/v${finalAttrs.version}/prometheus-web-ui-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-05DaaDIFtADnkLFqdHe5eUvo6LRz6BduMvGVmzOeurM=";
-+  };
-+
-   excludedPackages = [
-     "documentation/prometheus-mixin"
-     "web/ui/mantine-ui/src/promql/tools"
-   ];
- 
-   postPatch = ''
--    tar -C web/ui -xzf ${webUiStatic}
-+    tar -C web/ui -xzf ${finalAttrs.webUiStatic}
- 
-     patchShebangs scripts
- 
-@@ -109,7 +107,7 @@ buildGoModule rec {
-     [
-       "-s"
-       "-w"
--      "-X ${t}.Version=${version}"
-+      "-X ${t}.Version=${finalAttrs.version}"
-       "-X ${t}.Revision=unknown"
-       "-X ${t}.Branch=unknown"
-       "-X ${t}.BuildUser=nix@nixpkgs"
-@@ -142,4 +140,4 @@ buildGoModule rec {
-       Frostman
-     ];
-   };
--}
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402500
+base-commit: 03f4f61409815900c231d1b240a565570d768578

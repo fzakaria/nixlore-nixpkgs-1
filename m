@@ -1,19 +1,16 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wesnoth: fix darwin and LLVM 19 compatibility
-Date: Sun, 27 Apr 2025 12:52:06 +0000
-Message-ID: <381227.c2833444481@nixpkgs.nixlore.dev>
-In-Reply-To: <381227@nixpkgs.nixlore.dev>
-References: <381227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Mon, 28 Apr 2025 12:24:08 +0000
+Message-ID: <381224.c2835072114@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381227#issuecomment-2833444481
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2835072114
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I’m a little worried about the patch that upstream presumably wouldn’t accept. Can we do something that doesn’t pull in another dependency?
-
-The additional dependency has been removed as upstream now automatically uses either `std::span` (for C++20), `boost::span` (for boost >= 1.78) or a vendored fallback (not relevant for us as we provide boost 1.86 to wesnoth). And before you ask... yeah, I could've used `boost::span` in my original patch instead of gsl-lite but wasn't aware that boost ships an implementation of span now.
-
-When 1.20 is out, the patches can be removed entirely as upstream's 1.19 branch already includes all required fixes.
+Rebased on master.
+@SuperSandro2000 I would really appreciate it if you could have a look at my comments on your review :)

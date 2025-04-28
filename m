@@ -1,31 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forbidden: 12.6 -> 13.2
-Date: Mon, 28 Apr 2025 08:17:08 +0000
-Message-ID: <400696.c2834372401@nixpkgs.nixlore.dev>
-In-Reply-To: <400696@nixpkgs.nixlore.dev>
-References: <400696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipsak: 4.1.2.1 -> 4.5.12.1
+Date: Mon, 28 Apr 2025 08:21:15 +0000
+Message-ID: <400772.rc2063155097@nixpkgs.nixlore.dev>
+In-Reply-To: <400772.patch.ec038e960e0d@nixpkgs.nixlore.dev>
+References: <400772@nixpkgs.nixlore.dev> <400772.patch.ec038e960e0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400696#issuecomment-2834372401
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400772#discussion_r2063155097
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/si/sipsak/package.nix b/pkgs/by-name/si/sipsak/package.nix
+> @@ -26,17 +27,21 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "sipwise";
+>      repo = "sipsak";
+> -    rev = "mr${version}";
+> -    hash = "sha256-y9P6t3xjazRNT6lDZAx+CttdyXruC6Q14b8XF9loeU4=";
+> +    rev = "mr${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400696`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- forbidden
-- forbidden.dist
-- python312Packages.bot-safe-agents
-- python312Packages.bot-safe-agents.dist
-- python313Packages.bot-safe-agents
-- python313Packages.bot-safe-agents.dist
+```suggestion
+    tag = "mr${finalAttrs.version}";
+```

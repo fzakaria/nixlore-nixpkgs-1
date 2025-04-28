@@ -1,99 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nani8ot" <nani8ot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] anubis: 1.15.2 -> 1.16.0 (#397605)
-Date: Mon, 28 Apr 2025 17:24:57 +0000
-Message-ID: <402581.patch.d5c0f7253563@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] [release-24.11] Backport anubis package and module (#401104)
+Date: Mon, 28 Apr 2025 17:24:58 +0000
+Message-ID: <402581.patch.eea3403f7ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <402581@nixpkgs.nixlore.dev>
 References: <402581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581/commits/d5c0f7253563622ccc5a33d272c20d66bb996e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581/commits/eea3403f7ca9f9942098f4f2756adab4ec924b2b
 X-GitHub-Login: nani8ot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e049c438a985eca2c9e2c6bf35fd6e3ea8b655ac)
----
- pkgs/by-name/an/anubis/package.nix | 50 +++++++++++++++++++++++++++---
- 1 file changed, 46 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index 8f9337534175..c80ec3907cb5 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -1,22 +1,56 @@
- {
-   lib,
-   buildGo124Module,
-+  buildNpmPackage,
-   fetchFromGitHub,
-   nix-update-script,
-   stdenv,
-+
-+  esbuild,
-+  brotli,
-+  zstd,
- }:
--buildGo124Module rec {
-+let
-   pname = "anubis";
--  version = "1.15.2";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "TecharoHQ";
-     repo = "anubis";
-     tag = "v${version}";
--    hash = "sha256-5OqpmuRTrM+hseIhR2sTb+K01Co6X+Rhb6mN+U54NAI=";
-+    hash = "sha256-/7GMf0QGR0rtz05vHN/yYYuzxN25NhqidITdAf6jSXY=";
-+  };
-+
-+  anubisXess = buildNpmPackage {
-+    inherit version src;
-+    pname = "${pname}-xess";
-+
-+    npmDepsHash = "sha256-QrW0grgNRZRum2mCec86Za1UV4R5QSRlhjVYFsZDwY8=";
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      npx postcss ./xess/xess.css -o xess.min.css
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp xess.min.css $out
-+      runHook postInstall
-+    '';
-   };
-+in
-+buildGo124Module rec {
-+  inherit pname version src;
-+
-+  vendorHash = "sha256-D0+SDJIagAPqd71fIHCh29vPMVL0ZZAFg0rmgW2EaGw=";
- 
--  vendorHash = "sha256-Rcra5cu7zxGm2LhL2x9Kd3j/uQaEb8OOh/j5Rhh8S1k=";
-+  nativeBuildInputs = [
-+    esbuild
-+    brotli
-+    zstd
-+  ];
- 
-   subPackages = [
-     "cmd/anubis"
-@@ -32,6 +66,14 @@ buildGo124Module rec {
-       "-extldflags=-static"
-     ];
- 
-+  postPatch = ''
-+    patchShebangs ./web/build.sh
-+  '';
-+
-+  preBuild = ''
-+    go generate ./... && ./web/build.sh && cp -r ${anubisXess}/xess.min.css ./xess
-+  '';
-+
-   preCheck = ''
-     export DONT_USE_NETWORK=1
-   '';
+[nixlore: commit eea3403f7ca9f9942098f4f2756adab4ec924b2b is a merge and has no patch of its own.]

@@ -1,24 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Mon, 28 Apr 2025 12:09:16 +0000
-Message-ID: <402086.rc2063525586@nixpkgs.nixlore.dev>
-In-Reply-To: <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev> <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn-berry.yarn-berry-offline: improved support for yarn v1 git dependencies
+Date: Mon, 28 Apr 2025 12:11:33 +0000
+Message-ID: <402251.c2835040571@nixpkgs.nixlore.dev>
+In-Reply-To: <402251@nixpkgs.nixlore.dev>
+References: <402251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2063525586
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402251#issuecomment-2835040571
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
-> @@ -0,0 +1,83 @@
-> +{
-> +  stdenv,
-> +  lib,
-> +  fetchFromGitHub,
-> +  gradle,
-> +  temurin-bin-21,
+> Can you add a description to this PR what this will change?
 
-I think it would be preferred to patch out the overly specific JDK requirement. Unless there is a compelling reason not to.
+Done

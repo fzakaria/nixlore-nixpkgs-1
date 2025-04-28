@@ -1,15 +1,17 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix epson-201401w to be built
-Date: Mon, 28 Apr 2025 10:28:24 +0000
-Message-ID: <401896.c2834768740@nixpkgs.nixlore.dev>
-In-Reply-To: <401896@nixpkgs.nixlore.dev>
-References: <401896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peergos: 1.1.0 -> 1.2.0
+Date: Mon, 28 Apr 2025 10:46:59 +0000
+Message-ID: <402030.r2798876372@nixpkgs.nixlore.dev>
+In-Reply-To: <402030@nixpkgs.nixlore.dev>
+References: <402030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401896#issuecomment-2834768740
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402030#pullrequestreview-2798876372
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump: squashed and renamed commits && eradicated the commented out line.
+Approved.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>

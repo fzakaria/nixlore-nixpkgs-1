@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nginx-exporter: 1.4.1 -> 1.4.2
-Date: Mon, 28 Apr 2025 19:23:46 +0000
-Message-ID: <402604.patch.975b4f954136@nixpkgs.nixlore.dev>
-In-Reply-To: <402604@nixpkgs.nixlore.dev>
-References: <402604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-fiddle: 0.36.6 -> 0.36.6-unstable-2025-07-17, bump electron
+Date: Mon, 28 Apr 2025 19:27:33 +0000
+Message-ID: <402588.r2800476426@nixpkgs.nixlore.dev>
+In-Reply-To: <402588@nixpkgs.nixlore.dev>
+References: <402588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402604/commits/975b4f95413629ad3d12d233dafbbb5b13ed3fd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402588#pullrequestreview-2800476426
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/nginx-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
-index 8f1d9e765bee..ac572fe2f159 100644
---- a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "nginx_exporter";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "nginxinc";
-     repo = "nginx-prometheus-exporter";
-     rev = "v${version}";
--    sha256 = "sha256-yujMufcL4uJHxbEd8mwqxPmPlopVm6szkDxz+GZITio=";
-+    sha256 = "sha256-V/4h212N1U4wMRt1oL6c1fe/BJH7FVjvx1cSb48mUi0=";
-   };
- 
--  vendorHash = "sha256-csBnUeuzkqgk5+62w0GZS2gX5jscPhN1z85KBVCMA0I=";
-+  vendorHash = "sha256-gsdmLg4wtSoY9tg4hDzf4wuCgYEEzopSLJ/7qkVvIzU=";
- 
-   ldflags =
-     let
+> Since this is a very meta package (electron binary downloader + code-editor + run-the-code-using-the-downloaded-electron), I'd assume it would work with any electron version.
+
+We can’t just assume things! The “meta”ness has nothing to do with it—electron-fiddle is a normal Electron app that happens to also have some “meta” functionality, and all concerns that apply to normal Electron apps apply here as well. Electron adds breaking changes in almost every major release—see https://github.com/NixOS/nixpkgs/pull/279545#discussion_r1445127278 and https://github.com/NixOS/nixpkgs/issues/295770#issuecomment-2794673572, for example. Even if this happens to work at this moment in time, it’s definitely going to break in the future.

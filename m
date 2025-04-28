@@ -1,15 +1,42 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable: missing map view
-Date: Mon, 28 Apr 2025 21:19:11 +0000
-Message-ID: <402543.c2836711104@nixpkgs.nixlore.dev>
-In-Reply-To: <402543@nixpkgs.nixlore.dev>
-References: <402543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbip-{asn,country,city}-lite: 2025-03 -> 2025-04
+Date: Mon, 28 Apr 2025 21:24:36 +0000
+Message-ID: <402336.c2836731406@nixpkgs.nixlore.dev>
+In-Reply-To: <402336@nixpkgs.nixlore.dev>
+References: <402336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402543#issuecomment-2836711104
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402336#issuecomment-2836731406
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried patching out the require to be private, and indeed that seems to pick up osm-gps-maps. PR coming soon.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402336`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- clash-verge-rev
+
+  :white_check_mark: 13 packages built:
+
+- amnezia-vpn
+- dbip-asn-lite
+- dbip-city-lite
+- dbip-country-lite
+- i2p
+- nekoray
+- nezha
+- qv2ray
+- sing-geoip
+- v2ray
+- v2ray-geoip
+- v2raya
+- xray

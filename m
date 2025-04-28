@@ -1,17 +1,23 @@
 From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lemurs: init
-Date: Sun, 27 Apr 2025 22:48:49 +0000
-Message-ID: <329496.c2833676846@nixpkgs.nixlore.dev>
-In-Reply-To: <329496@nixpkgs.nixlore.dev>
-References: <329496@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 20:48:09 +0000
+Message-ID: <329496.rc2064620803@nixpkgs.nixlore.dev>
+In-Reply-To: <329496.patch.62c1e97c35a7@nixpkgs.nixlore.dev>
+References: <329496@nixpkgs.nixlore.dev> <329496.patch.62c1e97c35a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329496#issuecomment-2833676846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329496#discussion_r2064620803
 X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the `seatd` is weird to me
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -715,7 +715,7 @@ in
+>    lavalink = runTest ./lavalink.nix;
+>    leaps = handleTest ./leaps.nix { };
+>    lemmy = handleTest ./lemmy.nix { };
+> -  libinput = handleTest ./libinput.nix { };
+> +  lemurs = handleTest ./lemurs.nix { };
 
-I could have sworn that was enabled at some point in my testing... But yeah that is usually required to boot into wayland desktops. Not sure why that wouldn't have just been enabled by default, I don't remember seeing that in the other displayManager's configs.
+I can only assume that removing the libinput test is not intentional?

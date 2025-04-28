@@ -1,49 +1,93 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "Savchenko Dmitriy" <apicalium@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam_fprint_grosshack: init at 0.3.0
-Date: Mon, 28 Apr 2025 11:24:45 +0000
-Message-ID: <402506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam_fprint_grosshack: init at 0.3.0
+Date: Mon, 28 Apr 2025 11:24:46 +0000
+Message-ID: <402506.patch.96cf614ce296@nixpkgs.nixlore.dev>
+In-Reply-To: <402506@nixpkgs.nixlore.dev>
+References: <402506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402506/commits/96cf614ce296479d998cb71369bed031b20379b4
 X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pam_fprint_grosshack: pam fprint module fork for subjectively better UX for fprint authentication;
+pam_fprint_grosshack: pam fprint module fork
+with subjectively better UX for fprint authentication;
 fixes #395807
-Upstream and readme: https://gitlab.com/mishakmak/pam-fprint-grosshack
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html)) _# out of scope_
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream: https://gitlab.com/mishakmak/pam-fprint-grosshack
 ---
+ .../pa/pam_fprint_grosshack/package.nix       | 64 +++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pam_fprint_grosshack/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402506
-base-commit: 746c088e7b117ea25198a7ab13319867d7e3d8b2
+diff --git a/pkgs/by-name/pa/pam_fprint_grosshack/package.nix b/pkgs/by-name/pa/pam_fprint_grosshack/package.nix
+new file mode 100644
+index 000000000000..fab6f54353ae
+--- /dev/null
++++ b/pkgs/by-name/pa/pam_fprint_grosshack/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  meson,
++  ninja,
++  glib,
++  libfprint,
++  polkit,
++  systemd,
++  pam,
++  libpam-wrapper,
++  dbus,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++
++  pname = "pam_fprint_grosshack";
++  version = "0.3.0";
++
++  src = fetchFromGitLab {
++    owner = "mishakmak";
++    repo = "pam-fprint-grosshack";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-obczZbf/oH4xGaVvp3y3ZyDdYhZnxlCWvL0irgEYIi0=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++  buildInputs = [
++    glib
++    dbus
++    libfprint
++    polkit
++    systemd
++    pam
++    libpam-wrapper
++  ];
++
++  mesonFlags = [
++    "-Dpam_modules_dir=${placeholder "out"}/lib/security"
++    "-Dsysconfdir=${placeholder "out"}/etc"
++    "-Ddbus_service_dir=${placeholder "out"}/share/dbus-1/system-services"
++    "-Dsystemd_system_unit_dir=${placeholder "out"}/lib/systemd/system"
++  ];
++
++  env = {
++    PKG_CONFIG_DBUS_1_INTERFACES_DIR = "${placeholder "out"}/share/dbus-1/interfaces";
++    PKG_CONFIG_POLKIT_GOBJECT_1_POLICYDIR = "${placeholder "out"}/share/polkit-1/actions";
++    PKG_CONFIG_DBUS_1_DATADIR = "${placeholder "out"}/share";
++  };
++
++  meta = {
++    description = "PAM Fprint module which implements the simultaneous password and fingerprint behaviour";
++    homepage = "https://gitlab.com/mishakmak/pam-fprint-grosshack";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ agvantibo ];
++  };
++})

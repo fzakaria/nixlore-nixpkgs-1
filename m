@@ -1,19 +1,23 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gz-utils: correct dependencies, run tests, build docs
-Date: Mon, 28 Apr 2025 08:05:08 +0000
-Message-ID: <401787.c2834322828@nixpkgs.nixlore.dev>
-In-Reply-To: <401787@nixpkgs.nixlore.dev>
-References: <401787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.copilot: 0.1.27->0.2.0
+Date: Mon, 28 Apr 2025 08:09:59 +0000
+Message-ID: <401943.rc2063132025@nixpkgs.nixlore.dev>
+In-Reply-To: <401943.rc2063056731@nixpkgs.nixlore.dev>
+References: <401943@nixpkgs.nixlore.dev> <401943.rc2063056731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401787#issuecomment-2834322828
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401943#discussion_r2063132025
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Guelakais
-The convention is not 1 commit per file, it is 1 commit per task.
-And in this PR, each commit does indeed accomplish a different task, as they each fix a different issue or add a new feature to the package.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix
+> @@ -4,48 +4,37 @@
+>    editorconfig,
+>    f,
+>    fetchFromGitHub,
+> +  jsonrpc,
+>    replaceVars,
 
-Squashing onto the original commit is not a thing in nixpkgs, as that would alter history.
+sorry about that, fixed.

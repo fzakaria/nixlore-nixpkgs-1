@@ -1,25 +1,31 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
-Date: Sun, 13 Apr 2025 17:40:19 +0000
-Message-ID: <334680.rc2041173181@nixpkgs.nixlore.dev>
-In-Reply-To: <334680.rc2035246591@nixpkgs.nixlore.dev>
-References: <334680@nixpkgs.nixlore.dev> <334680.rc2035246591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbdev: init at 2024-12-13
+Date: Mon, 28 Apr 2025 09:15:02 +0000
+Message-ID: <334750.rc2063255804@nixpkgs.nixlore.dev>
+In-Reply-To: <334750.patch.cf54be2753cd@nixpkgs.nixlore.dev>
+References: <334750@nixpkgs.nixlore.dev> <334750.patch.cf54be2753cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#discussion_r2041173181
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750#discussion_r2063255804
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-> @@ -211,9 +211,24 @@ merging is handled.
->      definitions cannot be merged. The regular expression is processed
->      using `builtins.match`.
->  
-> -## Submodule types {#sec-option-types-submodule}
-> +## Record and module types {#sec-option-types-submodule}
+> diff --git a/pkgs/by-name/db/dbdev/package.nix b/pkgs/by-name/db/dbdev/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  # Needed to get openssl-sys to use pkg-config.
+> +  env.OPENSSL_NO_VENDOR = 1;
+> +
+> +  buildInputs = [
+> +    openssl
+> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
 
-I agree records are technically dissimilar to submodules, but I think the usage of modules and records _is_ similar.
+```suggestion
+  ];
+```
 
-I interpret this section of the docs as laying out the available types for scenarios involving sub-options, and scoped/nested config.
+I read in a different pr a comment by @FliegendeWurst about not needing these anymore for apple-sdk.

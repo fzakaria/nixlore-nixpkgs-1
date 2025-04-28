@@ -1,24 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Mon, 28 Apr 2025 12:39:11 +0000
-Message-ID: <402086.c2835111814@nixpkgs.nixlore.dev>
-In-Reply-To: <402086@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs 20.19.0
+Date: Mon, 28 Apr 2025 12:40:00 +0000
+Message-ID: <402079.c2835113821@nixpkgs.nixlore.dev>
+In-Reply-To: <402079@nixpkgs.nixlore.dev>
+References: <402079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2835111814
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2835113821
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a locale issue
-```
-CliEvaluatorTest > eval file with non-ASCII name() FAILED
-    java.nio.file.InvalidPathException: Malformed input or input contains unmappable characters: 🤬
-        at java.base/sun.nio.fs.UnixPath.encode(UnixPath.java:129)
-        at java.base/sun.nio.fs.UnixPath.<init>(UnixPath.java:76)
-        at java.base/sun.nio.fs.UnixFileSystem.getPath(UnixFileSystem.java:312)
-        at java.base/java.nio.file.Path.resolve(Path.java:516)
-        at org.pkl.cli.CliEvaluatorTest.eval file with non-ASCII name(CliEvaluatorTest.kt:1503)
-```
+@dwt I'm very new to Nix so I'd have to figure out how to include that branch in my config. I'm tracking 24.11 right now. I'm okay with waiting for it to hit stable. If I have some time I'll try building with it later this week.

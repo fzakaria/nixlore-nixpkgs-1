@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.47.0 -> 7.52.0; signal-desktop-bin: replace apple emoji sheets
-Date: Mon, 28 Apr 2025 06:25:28 +0000
-Message-ID: <400945.c2834104162@nixpkgs.nixlore.dev>
-In-Reply-To: <400945@nixpkgs.nixlore.dev>
-References: <400945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: stop passing --with-ld when cross compiling
+Date: Mon, 28 Apr 2025 06:33:46 +0000
+Message-ID: <400734.c2834119107@nixpkgs.nixlore.dev>
+In-Reply-To: <400734@nixpkgs.nixlore.dev>
+References: <400734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400945#issuecomment-2834104162
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400734#issuecomment-2834119107
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested it and it works 👍  aarch64-darwin
+@mildsunrise what do you think?

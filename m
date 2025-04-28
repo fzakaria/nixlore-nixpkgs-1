@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-formatter: 15.5.2 -> 15.6.1
-Date: Mon, 28 Apr 2025 21:07:10 +0000
-Message-ID: <402576.merged.1745874430@nixpkgs.nixlore.dev>
-In-Reply-To: <402576@nixpkgs.nixlore.dev>
-References: <402576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] athens: 0.15.4 -> 0.16.0
+Date: Mon, 28 Apr 2025 21:07:56 +0000
+Message-ID: <402575.r2800939203@nixpkgs.nixlore.dev>
+In-Reply-To: <402575@nixpkgs.nixlore.dev>
+References: <402575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402575#pullrequestreview-2800939203
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c72683cbcc030f4574ff917c842394a444d9ccbb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Linux Kernel Toolchain Selection Fixes
-Date: Sun, 27 Apr 2025 20:09:39 +0000
-Message-ID: <390631.closed.1745784579@nixpkgs.nixlore.dev>
-In-Reply-To: <390631@nixpkgs.nixlore.dev>
-References: <390631@nixpkgs.nixlore.dev>
+Subject: Re: [enhancement] zig.hook build printing
+Date: Mon, 28 Apr 2025 14:14:48 +0000
+Message-ID: <391010.c2835401455@nixpkgs.nixlore.dev>
+In-Reply-To: <391010@nixpkgs.nixlore.dev>
+References: <391010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390631
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391010#issuecomment-2835401455
+X-GitHub-Login: alexandrutocar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+A pull request implementing your suggested improvement has been merged.

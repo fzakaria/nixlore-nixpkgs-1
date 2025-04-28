@@ -1,31 +1,20 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flclash: mark as insecure
-Date: Mon, 28 Apr 2025 11:33:01 +0000
-Message-ID: <402511.patch.05f26f8f07ef@nixpkgs.nixlore.dev>
-In-Reply-To: <402511@nixpkgs.nixlore.dev>
-References: <402511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] amazon-ssm-agent: 3.3.1802.0 -> 3.3.1957.0
+Date: Mon, 28 Apr 2025 11:33:02 +0000
+Message-ID: <402512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402511/commits/05f26f8f07ef5120f0a71d81a52ec68798e25491
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402512
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flclash/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #388135.
 
-diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
-index dc0b1d6052d0..cc41cd6a2913 100644
---- a/pkgs/by-name/fl/flclash/package.nix
-+++ b/pkgs/by-name/fl/flclash/package.nix
-@@ -110,5 +110,8 @@ flutter329.buildFlutterApplication {
-   meta = metaCommon // {
-     mainProgram = "FlClash";
-     platforms = lib.platforms.linux;
-+    knownVulnerabilities = [
-+      "https://github.com/chen08209/FlClash/issues/1131"
-+    ];
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402512
+base-commit: 6de66760b8d9df16c8ecef11a99fa49608d99ed7

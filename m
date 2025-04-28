@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Tue, 08 Apr 2025 23:08:34 +0000
-Message-ID: <277531.c2787839997@nixpkgs.nixlore.dev>
-In-Reply-To: <277531@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relnotes: init at 0.1.2
+Date: Mon, 28 Apr 2025 09:11:43 +0000
+Message-ID: <277438.c2834550090@nixpkgs.nixlore.dev>
+In-Reply-To: <277438@nixpkgs.nixlore.dev>
+References: <277438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#issuecomment-2787839997
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277438#issuecomment-2834550090
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-install-xdg-desktop-portal-termfilechooser/62819/2
+bump

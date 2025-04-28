@@ -1,15 +1,41 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: libsoup_2_4 is needed for the maps module. Fixes #402543
-Date: Mon, 28 Apr 2025 21:29:53 +0000
-Message-ID: <402569.c2836761560@nixpkgs.nixlore.dev>
-In-Reply-To: <402569@nixpkgs.nixlore.dev>
-References: <402569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pontos: 25.3.3 -> 25.4.0
+Date: Mon, 28 Apr 2025 21:31:12 +0000
+Message-ID: <402622.c2836766345@nixpkgs.nixlore.dev>
+In-Reply-To: <402622@nixpkgs.nixlore.dev>
+References: <402622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402569#issuecomment-2836761560
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402622#issuecomment-2836766345
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just opened #402648 as an alternative fix, that way we don't have to add libsoup back to more things and updating osm-gps-map to newer libsoup becomes easier.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402622`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- gvm-tools (python312Packages.gvm-tools)
+- gvm-tools.dist (python312Packages.gvm-tools.dist)
+- python312Packages.pontos
+- python312Packages.pontos.dist
+- python312Packages.python-gvm
+- python312Packages.python-gvm.dist
+- python313Packages.gvm-tools
+- python313Packages.gvm-tools.dist
+- python313Packages.pontos
+- python313Packages.pontos.dist
+- python313Packages.python-gvm
+- python313Packages.python-gvm.dist
+- troubadix
+- troubadix.dist

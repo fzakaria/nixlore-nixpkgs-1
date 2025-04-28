@@ -1,43 +1,56 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.cqueues: enable builds for lua 5.4
-Date: Mon, 28 Apr 2025 12:14:38 +0000
-Message-ID: <402524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.cqueues: enable builds for lua 5.4
+Date: Mon, 28 Apr 2025 12:14:39 +0000
+Message-ID: <402524.patch.1068907d0e37@nixpkgs.nixlore.dev>
+In-Reply-To: <402524@nixpkgs.nixlore.dev>
+References: <402524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402524/commits/1068907d0e378a71f385f7603abb3cb65014d3e1
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cqueues can be built with Lua 5.4, since https://github.com/wahern/cqueues/commit/fd94426c08bc583d1270bec96474337015a1d79b
-
-This change updates max lua version to reflect that.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- ~[25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)~
-  - ~(Package updates) Added a release notes entry if the change is major or breaking~
-  - ~(Module updates) Added a release notes entry if the change is significant~
-  - ~(Module addition) Added a release notes entry if adding a new NixOS module~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/lua-modules/overrides.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402524
-base-commit: fa42801050c1d56f70c783cf5f43fd79f3ab542a
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 54aef8fb8313..7de5a4e4744f 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -101,7 +101,7 @@ in
+     '';
+   });
+ 
+-  cqueues = prev.cqueues.overrideAttrs (oa: rec {
++  cqueues = prev.cqueues.overrideAttrs (oa: {
+     # Parse out a version number without the Lua version inserted
+     version =
+       let
+@@ -112,7 +112,7 @@ in
+       in
+       "${date}-${rev}";
+ 
+-    meta.broken = luaOlder "5.1" || luaAtLeast "5.4";
++    meta.broken = luaOlder "5.1" || luaAtLeast "5.5";
+ 
+     nativeBuildInputs = oa.nativeBuildInputs ++ [
+       gnum4
+@@ -133,13 +133,13 @@ in
+     # version, which doesn't work well for us, so modify it
+     postConfigure =
+       let
+-        inherit (prev.cqueues) pname;
++        inherit (final.cqueues) pname version;
+       in
+       ''
+         # 'all' target auto-detects correct Lua version, which is fine for us as
+         # we only have the right one available :)
+         sed -Ei ''${rockspecFilename} \
+-          -e 's|lua == 5.[[:digit:]]|lua >= 5.1, <= 5.3|' \
++          -e 's|lua == 5.[[:digit:]]|lua >= 5.1, <= 5.4|' \
+           -e 's|build_target = "[^"]+"|build_target = "all"|' \
+           -e 's|version = "[^"]+"|version = "${version}"|'
+         specDir=$(dirname ''${rockspecFilename})

@@ -1,35 +1,26 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn-berry: fix and enable strictDeps
-Date: Mon, 28 Apr 2025 07:01:42 +0000
-Message-ID: <402461.patch.c804c4f302b8@nixpkgs.nixlore.dev>
-In-Reply-To: <402461@nixpkgs.nixlore.dev>
-References: <402461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport 402324 to release 24.11] starship: 1.21.1 -> 1.22.1
+Date: Mon, 28 Apr 2025 07:02:59 +0000
+Message-ID: <402347.c2834176705@nixpkgs.nixlore.dev>
+In-Reply-To: <402347@nixpkgs.nixlore.dev>
+References: <402347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402461/commits/c804c4f302b8b13a6c89de369eea6eb4808d6416
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402347#issuecomment-2834176705
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarn-berry/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Fails with:
 
-diff --git a/pkgs/by-name/ya/yarn-berry/package.nix b/pkgs/by-name/ya/yarn-berry/package.nix
-index 1152e50477cb..3f71afbb4cee 100644
---- a/pkgs/by-name/ya/yarn-berry/package.nix
-+++ b/pkgs/by-name/ya/yarn-berry/package.nix
-@@ -32,9 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
-+    nodejs
-     yarn
-   ];
- 
-+  strictDeps = true;
-+
-   dontConfigure = true;
- 
-   buildPhase = ''
+```
+error: failed to parse manifest at `/build/source/Cargo.toml`
+
+Caused by:
+  feature `edition2024` is required
+
+  The package requires the Cargo feature called `edition2024`, but that feature is not stabilized in this version of Cargo (1.82.0 (8f40fc59f 2024-08-21)).
+  Consider adding `cargo-features = ["edition2024"]` to the top of Cargo.toml (above the [package] table) to tell Cargo you are opting in to use this unstab>
+  See https://doc.rust-lang.org/nightly/cargo/reference/unstable.html#edition-2024 for more information about the status of this feature.
+```

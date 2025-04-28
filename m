@@ -1,15 +1,15 @@
-From: "joelkoen" <joelkoen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
-Date: Fri, 21 Mar 2025 12:49:57 +0000
-Message-ID: <321121.c2743274983@nixpkgs.nixlore.dev>
-In-Reply-To: <321121@nixpkgs.nixlore.dev>
-References: <321121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.10.3 -> 1.11.1
+Date: Mon, 28 Apr 2025 16:39:40 +0000
+Message-ID: <321154.c2835848919@nixpkgs.nixlore.dev>
+In-Reply-To: <321154@nixpkgs.nixlore.dev>
+References: <321154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2743274983
-X-GitHub-Login: joelkoen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321154#issuecomment-2835848919
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sooo I thought I did this already but turns out I only had it in my personal config... Finally opened a PR: #391845
+(only rebase)

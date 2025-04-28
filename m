@@ -1,15 +1,32 @@
-From: "David-Kopczynski" <David-Kopczynski@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nav: 1.2.1 -> 1.3.1
-Date: Mon, 28 Apr 2025 18:46:23 +0000
-Message-ID: <397466.c2836175762@nixpkgs.nixlore.dev>
-In-Reply-To: <397466@nixpkgs.nixlore.dev>
-References: <397466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: 2.5 -> 2.6
+Date: Mon, 28 Apr 2025 21:12:35 +0000
+Message-ID: <397456.r2800960497@nixpkgs.nixlore.dev>
+In-Reply-To: <397456@nixpkgs.nixlore.dev>
+References: <397456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397466#issuecomment-2836175762
-X-GitHub-Login: David-Kopczynski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397456#pullrequestreview-2800960497
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know that @r-ryantm is still not correctly updating the hashes. I was trying to get the build running from source using gradle and kotlin native, but could not get a valid configuration yet... will probably update this the next couple of days!
+Approved.
+
+Working great for me.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397456`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cemu
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

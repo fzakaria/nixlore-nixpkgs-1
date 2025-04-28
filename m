@@ -1,48 +1,61 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] adcli: fix and enable strictDeps for cross
-Date: Mon, 28 Apr 2025 08:22:39 +0000
-Message-ID: <402471.patch.81a9a5d4ccff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] adcli: modernize
+Date: Mon, 28 Apr 2025 08:22:40 +0000
+Message-ID: <402471.patch.43f9f5457dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <402471@nixpkgs.nixlore.dev>
 References: <402471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402471/commits/81a9a5d4ccff63640de77f960ce06412ebd0448c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402471/commits/43f9f5457dbda120925077d8c4a375f3ddfcccff
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adcli/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ad/adcli/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ad/adcli/package.nix b/pkgs/by-name/ad/adcli/package.nix
-index 6ca3445c88a4..ea0f8c584789 100644
+index ea0f8c584789..1cf15a2d1a87 100644
 --- a/pkgs/by-name/ad/adcli/package.nix
 +++ b/pkgs/by-name/ad/adcli/package.nix
-@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoreconfHook
-     docbook_xsl
-+    libxslt # xsltproc
-     pkg-config
-     util-linux
-     xmlto
-@@ -37,11 +38,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     cyrus_sasl
-     libkrb5
--    libxslt
-     openldap
-   ];
+@@ -14,7 +14,7 @@
+   xmlto,
+ }:
  
--  configureFlags = [ "--disable-debug" ];
-+  strictDeps = true;
-+
-+  configureFlags = [
-+    "--disable-debug"
-+    "ac_cv_path_KRB5_CONFIG=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}"
-+  ];
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "adcli";
+   version = "0.9.2";
  
-   postPatch = ''
-     substituteInPlace tools/Makefile.am \
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.freedesktop.org";
+     owner = "realmd";
+     repo = "adcli";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-dipNKlIdc1DpXLg/YJjUxZlNoMFy+rt8Y/+AfWFA4dE=";
+   };
+ 
+@@ -66,15 +66,15 @@ stdenv.mkDerivation rec {
+     patch_docbook doc/adcli-docs.xml
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.freedesktop.org/software/realmd/adcli/adcli.html";
+     description = "Helper library and tools for Active Directory client operations";
+     mainProgram = "adcli";
+-    license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [
++    license = lib.licenses.lgpl21Only;
++    maintainers = with lib.maintainers; [
+       SohamG
+       anthonyroussel
+     ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+-}
++})

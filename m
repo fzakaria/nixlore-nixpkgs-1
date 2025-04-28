@@ -1,39 +1,105 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shadps4: 0.7.0 -> 0.9.0
-Date: Mon, 28 Apr 2025 02:18:15 +0000
-Message-ID: <402418.patch.d721272be008@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shadps4: use eboot.bin instead
+Date: Mon, 28 Apr 2025 02:18:16 +0000
+Message-ID: <402418.patch.15a6e88a3a10@nixpkgs.nixlore.dev>
 In-Reply-To: <402418@nixpkgs.nixlore.dev>
 References: <402418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402418/commits/d721272be008fc0aac4d0b02259a3fd8c4da5c45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402418/commits/15a6e88a3a106863edb8344cc7ed35a0d61c3ab7
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.7.0...v.0.9.0
 ---
- pkgs/by-name/sh/shadps4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/shadps4.nix | 56 +++++++++++------------------------------
+ 1 file changed, 15 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
-index 7cd5fb54d86c..43f46afa754a 100644
---- a/pkgs/by-name/sh/shadps4/package.nix
-+++ b/pkgs/by-name/sh/shadps4/package.nix
-@@ -39,13 +39,13 @@
+diff --git a/nixos/tests/shadps4.nix b/nixos/tests/shadps4.nix
+index a41f952d6cb8..fb4bd023d0f6 100644
+--- a/nixos/tests/shadps4.nix
++++ b/nixos/tests/shadps4.nix
+@@ -22,13 +22,16 @@
+           in
+           pkgs.runCommand "OpenOrbis-PNG-Sample"
+             {
+-              nativeBuildInputs = with pkgs; [ unzip ];
++              nativeBuildInputs = with pkgs; [
++                unzip
++                liborbispkg-pkgtool
++              ];
+               meta.license = lib.licenses.gpl3Only;
+             }
+             ''
+               unzip ${sample-packages} samples/IV0000-BREW00086_00-IPNGDRAWEX000000.pkg
+-              mkdir $out
+-              mv samples/IV0000-BREW00086_00-IPNGDRAWEX000000.pkg $out/OpenOrbis-PNG-Sample.pkg
++              mkdir -p $out/OpenOrbis-PNG-Sample
++              pkgtool pkg_extract samples/IV0000-BREW00086_00-IPNGDRAWEX000000.pkg $out/OpenOrbis-PNG-Sample
+             '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shadps4";
--  version = "0.7.0";
-+  version = "0.9.0";
+         systemPackages = with pkgs; [
+@@ -91,53 +94,24 @@
+         machine.wait_for_text("Play Time")
+         machine.screenshot("0002-shadps4-started")
  
-   src = fetchFromGitHub {
-     owner = "shadps4-emu";
-     repo = "shadPS4";
-     tag = "v.${finalAttrs.version}";
--    hash = "sha256-g55Ob74Yhnnrsv9+fNA1+uTJ0H2nyH5UT4ITHnrGKDo=";
-+    hash = "sha256-ljnoClmijCds/ydqXaRuUL6/Qv/fGIkLyGsmfPDqvVo=";
-     fetchSubmodules = true;
-   };
+-    with subtest("installing example works"):
++    with subtest("running example works"):
++        # Ensure that chosen openorbis logo colour isn't present already
++        assert (
++            check_for_color(openorbisColor)(True) == False
++        ), "openorbisColor {} was present on the screen before we launched anything!".format(openorbisColor)
++
+         machine.succeed("xdotool mousemove 20 30 click 1") # click on "File"
+-        machine.wait_for_text("Install Packages")
++        machine.wait_for_text("Boot Game")
+         machine.send_key("down")
+         machine.send_key("ret")
  
+         # Pick the PNG sample (hello world runs too, but text-only output is currently broken)
+         machine.wait_for_text("Look in")
+-        machine.send_chars("/etc/openorbis-sample-packages/OpenOrbis-PNG-Sample.pkg\n")
+-
+-        # Install to default dir
+-        machine.wait_for_text("which directory")
+-        machine.send_key("ret")
+-
+-        # Wait for installation getting done & return to main window
+-        machine.wait_for_text("successfully installed")
+-        machine.send_key("ret")
+-
+-        # Sample should now be listed
+-        machine.wait_for_text("OpenOrbis PNG Sample")
+-        machine.screenshot("0003-shadps4-sample-installed")
+-
+-    with subtest("emulation works-ish"):
+-        # Ensure that selection colours isn't present already
+-        assert (
+-            check_for_color(selectionColor)(True) == False
+-        ), "selectionColor {} was present on the screen before we selected anything!".format(selectionColor)
+-
+-        # Select first installed app
+-        machine.succeed("xdotool mousemove 20 150 click 1")
+-
+-        # Waiting for selection to be confirmed
+-        with machine.nested("Waiting for the screen to have selectionColor {} on it:".format(selectionColor)):
+-            retry(check_for_color(selectionColor))
+-
+-        # Ensure that chosen openorbis logo colour isn't present already
+-        assert (
+-            check_for_color(openorbisColor)(True) == False
+-        ), "openorbisColor {} was present on the screen before we selected anything!".format(openorbisColor)
+-
+-        # Click launch button
+-        machine.succeed("xdotool mousemove 40 60 click 1")
+-        machine.wait_for_console_text("Entering draw loop...")
++        machine.send_chars("/etc/openorbis-sample-packages/OpenOrbis-PNG-Sample/uroot/eboot.bin\n")
+ 
+         # Look for logo
+         with machine.nested("Waiting for the screen to have openorbisColor {} on it:".format(openorbisColor)):
+             retry(check_for_color(openorbisColor))
+-        machine.screenshot("0004-shadps4-sample-running")
++        machine.screenshot("0003-shadps4-sample-running")
+   '';
+ }

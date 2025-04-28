@@ -1,42 +1,45 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: fix `print()` crashing
-Date: Mon, 28 Apr 2025 21:40:12 +0000
-Message-ID: <402653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: fix `print()` crashing
+Date: Mon, 28 Apr 2025 21:40:13 +0000
+Message-ID: <402653.patch.5974f5a0b146@nixpkgs.nixlore.dev>
+In-Reply-To: <402653@nixpkgs.nixlore.dev>
+References: <402653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402653/commits/5974f5a0b14671898ea6ac22e91874255e03817c
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #401326
-
 Electron is not affected by this because it is built with use_cfi=false.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/402653
-base-commit: 9df75aa2c4d05fb99365e5a6adcdd1ce88a39d2f
+ .../networking/browsers/chromium/common.nix       | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 573eed048030..3a82864d2682 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -534,6 +534,21 @@ let
+           decode = "base64 -d";
+           hash = "sha256-xMqGdu5Q8BGF/OIRdmMzPrrrMGDOSY2xElFfhRsJlDU=";
+         })
++      ]
++      ++ lib.optionals (!isElectron) [
++        # Backport "Only call format_message when needed" to fix print() crashing with is_cfi = true.
++        # We build electron is_cfi = false and as such electron is not affected by this.
++        # https://github.com/NixOS/nixpkgs/issues/401326
++        # https://gitlab.archlinux.org/archlinux/packaging/packages/chromium/-/issues/13
++        # https://skia-review.googlesource.com/c/skia/+/961356
++        (fetchpatch {
++          name = "only-call-format_message-when-needed.patch";
++          url = "https://skia.googlesource.com/skia/+/71685eda67178fa374d473ec1431fc459c83bb21^!?format=TEXT";
++          decode = "base64 -d";
++          stripLen = 1;
++          extraPrefix = "third_party/skia/";
++          hash = "sha256-aMqDjt/0cowqSm5DqcD3+zX+mtjydk396LD+B5F/3cs=";
++        })
+       ];
+ 
+     postPatch =

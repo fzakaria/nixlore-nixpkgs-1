@@ -1,52 +1,42 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] gpredict-unstable: init at 2.4.0-unstable-2024-09-17
-Date: Mon, 28 Apr 2025 17:24:12 +0000
-Message-ID: <402581.patch.6eae678208a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] docker: 28.0.4 -> 28.1.1
+Date: Mon, 28 Apr 2025 17:24:13 +0000
+Message-ID: <402581.patch.323dff7db55d@nixpkgs.nixlore.dev>
 In-Reply-To: <402581@nixpkgs.nixlore.dev>
 References: <402581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581/commits/6eae678208a110007f020ec2e1f607ee93e6eb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581/commits/323dff7db55dbdd7fa82a7c73e82731453b367e6
 X-GitHub-Login: nani8ot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62e8f9d76f96b2f064a6f67f50cc798668d78c77)
----
- pkgs/by-name/gp/gpredict-unstable/package.nix | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/gp/gpredict-unstable/package.nix
+https://github.com/docker/cli/compare/v28.0.4...v28.1.1
+https://github.com/moby/moby/compare/v28.0.4...v28.1.1
 
-diff --git a/pkgs/by-name/gp/gpredict-unstable/package.nix b/pkgs/by-name/gp/gpredict-unstable/package.nix
-new file mode 100644
-index 000000000000..b048563a747b
---- /dev/null
-+++ b/pkgs/by-name/gp/gpredict-unstable/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  goocanvas3,
-+  nix-update-script,
-+  gpredict,
-+}:
-+
-+(gpredict.override {
-+  goocanvas2 = goocanvas3;
-+}).overrideAttrs
-+  (finalAttrs: {
-+    # Next version is 2.4.0
-+    version = "2.4.0-unstable-2024-09-17";
-+
-+    src = fetchFromGitHub {
-+      owner = "csete";
-+      repo = "gpredict";
-+      rev = "91a4a3fb15e7eab0374d1bb7c859d386818b48ee";
-+      hash = "sha256-/XCJ+jCSY4o0OLVVY6OGvnmMw6aI/iQOhjyLYWPj7Ec=";
-+    };
-+
-+    patches = [ ];
-+
-+    passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+  })
+Signed-off-by: misilelab <misileminecord@gmail.com>
+(cherry picked from commit cd31b2ac991c2df9028140076634d4ff8f1f22bd)
+---
+ pkgs/applications/virtualization/docker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index fa58e6419112..db53a586e595 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -454,11 +454,11 @@ rec {
+   };
+ 
+   docker_28 = callPackage dockerGen rec {
+-    version = "28.0.4";
++    version = "28.1.1";
+     cliRev = "v${version}";
+-    cliHash = "sha256-DLUcmxbCxJs3EA96SGaesA+GzvHq6DC2vrGe5PvA0dE=";
++    cliHash = "sha256-bRnJ+c2C4t+94NL82L0S3r84uoJaTDq16YQGvEmo7Sw=";
+     mobyRev = "v${version}";
+-    mobyHash = "sha256-yvz8MUOU61OuphPaIDu6+1wsbCXkIxJYQKK0fhcVwp0=";
++    mobyHash = "sha256-FB9btun41PAqqBjb9Ebn7SyjrIg/ILe3xJ+mqu2lqrs=";
+     runcRev = "v1.2.6";
+     runcHash = "sha256-XMN+YKdQOQeOLLwvdrC6Si2iAIyyHD5RgZbrOHrQE/g=";
+     containerdRev = "v1.7.27";

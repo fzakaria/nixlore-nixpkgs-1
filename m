@@ -1,27 +1,16 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-lasuite: init at 0.0.9
-Date: Mon, 28 Apr 2025 13:42:48 +0000
-Message-ID: <401770.rc2063689191@nixpkgs.nixlore.dev>
-In-Reply-To: <401770.rc2061149292@nixpkgs.nixlore.dev>
-References: <401770@nixpkgs.nixlore.dev> <401770.rc2061149292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord-vencord: bump electron version
+Date: Mon, 28 Apr 2025 14:20:17 +0000
+Message-ID: <402054.c2835420027@nixpkgs.nixlore.dev>
+In-Reply-To: <402054@nixpkgs.nixlore.dev>
+References: <402054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770#discussion_r2063689191
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402054#issuecomment-2835420027
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-lasuite/default.nix b/pkgs/development/python-modules/django-lasuite/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +      ruff
-> +    ];
-> +  };
-> +
-> +  pythonImportsCheck = [
-> +    "lasuite"
-> +  ];
-> +
-
-Added.
+Successfully created backport PR for `release-24.11`:
+- #402551

@@ -1,17 +1,19 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: add missing env variables for build scripts
-Date: Mon, 28 Apr 2025 19:46:14 +0000
-Message-ID: <401965.c2836340403@nixpkgs.nixlore.dev>
-In-Reply-To: <401965@nixpkgs.nixlore.dev>
-References: <401965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.{clang,mlir}: Mark big-parallel
+Date: Mon, 28 Apr 2025 20:21:25 +0000
+Message-ID: <401669.c2836441365@nixpkgs.nixlore.dev>
+In-Reply-To: <401669@nixpkgs.nixlore.dev>
+References: <401669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401965#issuecomment-2836340403
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401669#issuecomment-2836441365
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't following Cargo's documented behaviour, which is [here](https://doc.rust-lang.org/cargo/reference/build-scripts.html#the-links-manifest-key). The fix will need buildRustCrate to return these variables set by the build script, then whatever upper layer is driving buildRustCrate (e.g., crate2nix) to plumb those back in to the relevant buildRustCrate invocations.
+Probably not `bolt` and `tblgen`, as I see they're only around 5 minutes with -j2 which seems fast enough for normal scheduling:
+https://hydra.nixos.org/build/295630939#tabs-buildsteps
+https://hydra.nixos.org/build/288268327#tabs-buildsteps
 
-Edit: Sorry, I got confused. Now that I think I actually understand the data flow, I see that the wiring up is already happening and the code looks good.
+The other two (`clang`, `mlir`)  do seem suitable, at a glance.

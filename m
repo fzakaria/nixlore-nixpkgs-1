@@ -1,92 +1,119 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.x690: init at 1.0.0
-Date: Mon, 28 Apr 2025 11:40:55 +0000
-Message-ID: <402515.patch.1d6017043dee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.spsdk-mcu-link: init at 0.6.0
+Date: Mon, 28 Apr 2025 11:40:56 +0000
+Message-ID: <402515.patch.7b271fcfabdf@nixpkgs.nixlore.dev>
 In-Reply-To: <402515@nixpkgs.nixlore.dev>
 References: <402515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402515/commits/1d6017043dee40ca70a8b19eccbe2cfa418829e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402515/commits/7b271fcfabdf29b3a7fca8b764434af35f6ba412
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/x690/default.nix           | 53 +++++++++++++++++++
+ .../python-modules/spsdk-mcu-link/default.nix | 80 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/x690/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spsdk-mcu-link/default.nix
 
-diff --git a/pkgs/development/python-modules/x690/default.nix b/pkgs/development/python-modules/x690/default.nix
+diff --git a/pkgs/development/python-modules/spsdk-mcu-link/default.nix b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
 new file mode 100644
-index 000000000000..61ec38319a6b
+index 000000000000..b62f2afd508a
 --- /dev/null
-+++ b/pkgs/development/python-modules/x690/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
+@@ -0,0 +1,80 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
++
++  # build-system
 +  setuptools,
-+  t61codec,
-+  pytest-cov-stub,
++
++  # dependencies
++  hidapi,
++  pyusb,
++
++  # tests
++  click,
 +  pytestCheckHook,
++  spsdk,
++  writableTmpDirAsHomeHook,
++
++  # passthru
++  spsdk-mcu-link,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "x690";
-+  version = "1.0.0";
++  pname = "spsdk-mcu-link";
++  version = "0.6.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "exhuma";
-+    repo = "x690";
-+    tag = "v${version}";
-+    hash = "sha256-yU4FABlTAFoj87SJXDA+sVCJT3pCbYxpTXp7Ja2ltGE=";
++  # Latest tag missing on GitHub
++  src = fetchPypi {
++    pname = "spsdk_mcu_link";
++    inherit version;
++    hash = "sha256-x+aOfFdD0+IfDT7LA2QlYqR7kMOwPfvlMCcZvOYnM0Q=";
 +  };
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
++  pythonRemoveDeps = [
++    # unpackaged
++    "libusb_package"
++    "wasmtime"
++  ];
++
 +  pythonRelaxDeps = [
-+    "t61codec"
++    "pyusb"
 +  ];
 +
 +  dependencies = [
-+    t61codec
++    hidapi
++    pyusb
 +  ];
-+
-+  pythonImportsCheck = [ "x690" ];
 +
 +  nativeCheckInputs = [
-+    pytest-cov-stub
++    click
 +    pytestCheckHook
++    spsdk
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  disabledTests = [
-+    # AssertionError: "<UnknownType 99 b'abc' TypeClass.APPLICATION/TypeNature.CONSTRUCTED/3>" != "<UnknownType 99 b'abc' application/constructed/3>"
-+    "test_repr"
-+  ];
++  # Cyclic dependency with spsdk
++  doCheck = false;
++
++  passthru.tests = {
++    pytest = spsdk-mcu-link.overridePythonAttrs {
++      pythonImportsCheck = [
++        "spsdk_mcu_link"
++      ];
++
++      doCheck = true;
++    };
++  };
 +
 +  meta = {
-+    description = "Pure Python X.690 implementation";
-+    homepage = "https://github.com/exhuma/x690";
-+    license = lib.licenses.mit;
++    description = "Debugger probe plugin for SPSDK supporting LPC-Link/MCU-Link from NXP";
++    homepage = "https://pypi.org/project/spsdk-mcu-link";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a59a89f7c4d8..eb7f4d9a94ca 100644
+index eb7f4d9a94ca..409ddc395268 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19025,6 +19025,8 @@ self: super: with self; {
+@@ -16435,6 +16435,8 @@ self: super: with self; {
  
-   x256 = callPackage ../development/python-modules/x256 { };
+   spsdk = callPackage ../development/python-modules/spsdk { };
  
-+  x690 = callPackage ../development/python-modules/x690 { };
++  spsdk-mcu-link = callPackage ../development/python-modules/spsdk-mcu-link { };
 +
-   xapian = callPackage ../development/python-modules/xapian { inherit (pkgs) xapian; };
+   spur = callPackage ../development/python-modules/spur { };
  
-   xarray = callPackage ../development/python-modules/xarray { };
+   spyder = callPackage ../development/python-modules/spyder { };

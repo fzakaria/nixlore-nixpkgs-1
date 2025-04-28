@@ -1,80 +1,72 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mealie
-Date: Mon, 28 Apr 2025 10:38:39 +0000
-Message-ID: <402498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus: use finalAttrs to make the version and webui overridable
+Date: Mon, 28 Apr 2025 10:41:52 +0000
+Message-ID: <402499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402498
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402499
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
+This makes it possible to override the version and have the right webui assets.
+It also makes sure that the right version is used in other places of the derivation.
 
-### Steps to reproduce
+Overriding now can be done like this:
+```nix
+final: prev:
 
-Since the `nodejs_18` drop in #399426, `mealie`'s frontend has been marked as `broken=true` since it can't build with Node.js 20 (see upstream bug report mealie-recipes/mealie#5400).
+  prometheus = prev.prometheus.overrideAttrs (
+    finalAttrs: prevAttrs: {
+      version = "3.1.0";
+      src = final.fetchFromGitHub {
+        owner = "prometheus";
+        repo = "prometheus";
+        tag = "v${finalAttrs.version}";
+        hash = "";
+      };
+      vendorHash = "";
 
-### Can Hydra reproduce this build failure?
-
-No, Hydra can reproduce this build failure (because it doesn't try to build `broken=true` packages).
-
-### Relevant log output
-
-```console
-error: builder for '/nix/store/ygp9r00j6jxgzc5qcn171cncz4vl7xrj-mealie-frontend.drv' failed with exit code 1;
-       last 15 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/z2l08lgjl378026ya9paf13g7pqxc2gy-source/frontend
-       > source root is frontend
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > yarn config v1.22.22
-       > success Set "yarn-offline-mirror" to "/nix/store/ghg2gwmwhspgzc3j8l6m925a3fm7wprb-offline".
-       > Done in 0.03s.
-       > yarn install v1.22.22
-       > [1/4] Resolving packages...
-       > [2/4] Fetching packages...
-       > error @nuxt/types@2.16.3: The engine "node" is incompatible with this module. Expected version "^14.18.0 || ^16.10.0 || ^17.0.0 || ^18.0.0 || ^19.0.0". Got "20.19.0"
-       > error Found incompatible module.
-       > info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
-       For full logs, run 'nix log /nix/store/ygp9r00j6jxgzc5qcn171cncz4vl7xrj-mealie-frontend.drv'.
-error: 1 dependencies of derivation '/nix/store/4jrdaaifnmh784zg0b0av54k5zi36mjk-mealie-2.8.0.drv' failed to build
+      webUiStatic = final.fetchurl {
+        url = "https://github.com/prometheus/prometheus/releases/download/v${finalAttrs.version}/prometheus-web-ui-${finalAttrs.version}.tar.gz";
+        hash = "";
+      };
+    }
+  );
 ```
+Whereas before you'd have to copy over things like the postPatch hook.
 
-### Additional context
-
-_No response_
-
-### System metadata
-
-N/A
-
-### Notify maintainers
-
-@litchipi @anoadragon453 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/402498
+GitHub: https://github.com/NixOS/nixpkgs/pull/402499
+base-commit: 7cf00dee05010206afce947c53c5af9a91df5846

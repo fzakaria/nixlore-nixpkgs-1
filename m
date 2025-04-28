@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] refine: 0.5.7 -> 0.5.8
-Date: Mon, 28 Apr 2025 17:22:22 +0000
-Message-ID: <402579.patch.a14cf94e8f93@nixpkgs.nixlore.dev>
-In-Reply-To: <402579@nixpkgs.nixlore.dev>
-References: <402579@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_webrtc-audio-processing_1.3_=E2=86=92_2.1?=
+Date: Mon, 28 Apr 2025 17:22:30 +0000
+Message-ID: <402580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402579/commits/a14cf94e8f93faa175bad24c061ed241629fe39c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402580
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/refine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/refine/package.nix b/pkgs/by-name/re/refine/package.nix
-index b7f4a012fb8f..b7257e415063 100644
---- a/pkgs/by-name/re/refine/package.nix
-+++ b/pkgs/by-name/re/refine/package.nix
-@@ -35,7 +35,7 @@ in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "refine";
--  version = "0.5.7";
-+  version = "0.5.8";
-   pyproject = false; # uses meson
- 
-   src = fetchFromGitLab {
-@@ -43,7 +43,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "TheEvilSkeleton";
-     repo = "Refine";
-     tag = version;
--    hash = "sha256-Ew/FCCJxgc5ybc/o6tEYP65G24sEmVLoeMTu9/cCjVQ=";
-+    hash = "sha256-56aJQAeLpecoq7lcw2Cgd8XzpO0mXv+lBG+Qv28Ae1I=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Package name
+
+webrtc-audio-processing
+
+### Upstream version
+
+2.1
+
+### Nixpkgs version
+
+1.3
+
+### Changelog
+
+https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/NEWS?ref_type=heads
+
+### Additional context
+
+Related: #402787
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402580

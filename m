@@ -1,37 +1,19 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.cqueues: enable builds for lua 5.4
-Date: Mon, 28 Apr 2025 13:02:48 +0000
-Message-ID: <402524.c2835172949@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 13:03:24 +0000
+Message-ID: <402524.r2799222135@nixpkgs.nixlore.dev>
 In-Reply-To: <402524@nixpkgs.nixlore.dev>
 References: <402524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402524#issuecomment-2835172949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402524#pullrequestreview-2799222135
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+thank you (waiting CI)
 
-Command: `nixpkgs-review pr 402524`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- knot-resolver
-- knot-resolver.dev
-- lua51Packages.cqueues
-- lua51Packages.http
-- luaPackages.cqueues (lua52Packages.cqueues)
-- luaPackages.http (lua52Packages.http)
-- lua53Packages.cqueues
-- lua53Packages.http
-- lua54Packages.cqueues
-- lua54Packages.http
-- luajitPackages.cqueues
-- luajitPackages.http
+Reviewed-by: teto <teto@users.noreply.github.com>

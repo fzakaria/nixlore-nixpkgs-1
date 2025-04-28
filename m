@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-frog: 1.5.2 -> 1.6.0
-Date: Mon, 28 Apr 2025 08:05:32 +0000
-Message-ID: <402468.patch.befac760b19b@nixpkgs.nixlore.dev>
-In-Reply-To: <402468@nixpkgs.nixlore.dev>
-References: <402468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] augeas: disable parallel building
+Date: Mon, 28 Apr 2025 08:06:41 +0000
+Message-ID: <402469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402468/commits/befac760b19ba12069a3d2843e10aa14f795e43e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402469
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-frog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hydra uses -j2 and was not affected.
 
-diff --git a/pkgs/by-name/gn/gnome-frog/package.nix b/pkgs/by-name/gn/gnome-frog/package.nix
-index 7efaef29778a..281bd0c750b3 100644
---- a/pkgs/by-name/gn/gnome-frog/package.nix
-+++ b/pkgs/by-name/gn/gnome-frog/package.nix
-@@ -24,13 +24,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-frog";
--  version = "1.5.2";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "TenderOwl";
-     repo = "Frog";
-     tag = version;
--    sha256 = "sha256-Zu1xUGpjqpFiPQAAgaVYtnXI4jMtyywrJqn+38K5VHo=";
-+    sha256 = "sha256-p1gqom9saNEIm6FXinEuIJtMGwjGfQx9uLpR2kb46Uw=";
-   };
- 
-   format = "other";
+With `--option cores 32` you often get
+
+```
+lexer.l:22:10: fatal error: parser.h: No such file or directory
+   22 | #include "parser.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+```
+
+Build time with -j1 (enableParallelBuilding = false) is acceptable
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402469
+base-commit: af4a10cdbf4961783377f776804e1d6ecc897d1f

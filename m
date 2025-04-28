@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-icon-theme: 47.0 -> 48.0
-Date: Mon, 28 Apr 2025 15:25:48 +0000
-Message-ID: <402263.closed.1745853948@nixpkgs.nixlore.dev>
-In-Reply-To: <402263@nixpkgs.nixlore.dev>
-References: <402263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adcli: fix and enable strictDeps for cross
+Date: Mon, 28 Apr 2025 15:25:54 +0000
+Message-ID: <402471.r2799734745@nixpkgs.nixlore.dev>
+In-Reply-To: <402471@nixpkgs.nixlore.dev>
+References: <402471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402263
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402471#pullrequestreview-2799734745
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

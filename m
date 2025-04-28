@@ -1,27 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
-Date: Mon, 28 Apr 2025 07:58:44 +0000
-Message-ID: <401753.rc2063104357@nixpkgs.nixlore.dev>
-In-Reply-To: <401753.rc2061638547@nixpkgs.nixlore.dev>
-References: <401753@nixpkgs.nixlore.dev> <401753.rc2061638547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gz-utils: correct dependencies, run tests, build docs
+Date: Mon, 28 Apr 2025 08:05:08 +0000
+Message-ID: <401787.c2834322828@nixpkgs.nixlore.dev>
+In-Reply-To: <401787@nixpkgs.nixlore.dev>
+References: <401787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2063104357
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401787#issuecomment-2834322828
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    eigen
-> +    gz-cmake
-> +    gz-utils
-> +    python3
-> +    ruby
-> +    swig
-> +  ];
-> +
+@Guelakais
+The convention is not 1 commit per file, it is 1 commit per task.
+And in this PR, each commit does indeed accomplish a different task, as they each fix a different issue or add a new feature to the package.
 
-done
+Squashing onto the original commit is not a thing in nixpkgs, as that would alter history.

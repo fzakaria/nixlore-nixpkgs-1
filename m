@@ -1,25 +1,21 @@
-From: "ms0503" <ms0503@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix dtdsdir and schemasdir in gio-2.0 pkgconfig
-Date: Mon, 28 Apr 2025 16:25:49 +0000
-Message-ID: <402463.rc2064046781@nixpkgs.nixlore.dev>
-In-Reply-To: <402463.rc2063941254@nixpkgs.nixlore.dev>
-References: <402463@nixpkgs.nixlore.dev> <402463.rc2063941254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octodns: use generic python param for withProviders
+Date: Mon, 28 Apr 2025 16:25:52 +0000
+Message-ID: <402307.c2835813745@nixpkgs.nixlore.dev>
+In-Reply-To: <402307@nixpkgs.nixlore.dev>
+References: <402307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402463#discussion_r2064046781
-X-GitHub-Login: ms0503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402307#issuecomment-2835813745
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-> @@ -306,6 +306,9 @@ stdenv.mkDerivation (finalAttrs: {
->      for i in $dev/bin/*; do
->        moveToOutput "share/bash-completion/completions/''${i##*/}" "$dev"
->      done
-> +    substituteInPlace "$out/lib/pkgconfig/gio-2.0.pc" \
-> +      --replace '${"$"}{datadir}/glib-2.0/schemas' "$dev/share/glib-2.0/schemas" \
+You are correct, in that `python` is the correct reference within `python3Packages.callPackage`, but as an application this should be using `buildPythonApplication` and the generic `callPackage` instead.
 
-Is it true?
-I checked using `nix build nixpkgs#glib.out nixpkgs#glib.dev` and `glib-2.0/schemas` exists in `dev`.
-Is this a problem in my environment?
+The `octodns-providers` package set should then use `octodns.python.pkgs.callPackage` and that python should hold a `packageOverride` converting the application (`toPythonModule`) to a library for consumption by the plugins.
+
+An example of that application <> plugin relationship can be seen at pretix/pretalx.
+
+If you are not interested in doing that work I can create an issue from this post.

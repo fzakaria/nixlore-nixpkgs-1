@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrome-pak-customizer: init at 2.0-unstable-2021-06-24
-Date: Mon, 28 Apr 2025 07:38:51 +0000
-Message-ID: <401482.merged.1745825931@nixpkgs.nixlore.dev>
-In-Reply-To: <401482@nixpkgs.nixlore.dev>
-References: <401482@nixpkgs.nixlore.dev>
+Subject: Re: wofi: emojis not visible
+Date: Mon, 28 Apr 2025 07:52:07 +0000
+Message-ID: <401056.c2834287657@nixpkgs.nixlore.dev>
+In-Reply-To: <401056@nixpkgs.nixlore.dev>
+References: <401056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401482
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401056#issuecomment-2834287657
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6f7f37584a037567273dc895f4ef55b4f10cfd5.
+I suspect this could be a fonts configuration issue. 
+
+Could you apply these settings along with the enable default packages option? https://github.com/JohnRTitor/nix-conf/blob/cd74cccaa23222f813a0dd5729028267e0a0ea33/system/fonts.nix#L21-L28

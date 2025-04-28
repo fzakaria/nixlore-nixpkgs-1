@@ -1,15 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azurehound: 2.3.1 -> 2.4.0
-Date: Mon, 28 Apr 2025 21:21:27 +0000
-Message-ID: <402636.merged.1745875287@nixpkgs.nixlore.dev>
-In-Reply-To: <402636@nixpkgs.nixlore.dev>
-References: <402636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.0.8 -> 2.0.11
+Date: Mon, 28 Apr 2025 21:21:37 +0000
+Message-ID: <402635.c2836721206@nixpkgs.nixlore.dev>
+In-Reply-To: <402635@nixpkgs.nixlore.dev>
+References: <402635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402636
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402635#issuecomment-2836721206
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e37993dd38c626ed40d1042d7cb948bc91921b34.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402635`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux

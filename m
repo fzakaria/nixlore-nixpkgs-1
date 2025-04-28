@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doitlive: 5.0.0 -> 5.1.0
-Date: Mon, 28 Apr 2025 05:32:17 +0000
-Message-ID: <400614.merged.1745818337@nixpkgs.nixlore.dev>
-In-Reply-To: <400614@nixpkgs.nixlore.dev>
-References: <400614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.47.0 -> 7.52.0; signal-desktop-bin: replace apple emoji sheets
+Date: Mon, 28 Apr 2025 06:25:28 +0000
+Message-ID: <400945.c2834104162@nixpkgs.nixlore.dev>
+In-Reply-To: <400945@nixpkgs.nixlore.dev>
+References: <400945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400614
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400945#issuecomment-2834104162
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e30c3f533fba01ae6a26837ae41d3b8d22e22bc8.
+tested it and it works 👍  aarch64-darwin

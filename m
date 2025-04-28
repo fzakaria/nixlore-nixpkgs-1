@@ -1,36 +1,19 @@
-From: "paholg" <paholg@users.noreply.github.com>
+From: "tscolari" <tscolari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Vanta Agent
-Date: Mon, 28 Apr 2025 15:46:21 +0000
-Message-ID: <327619.c2835694594@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 16:51:34 +0000
+Message-ID: <327619.c2835881280@nixpkgs.nixlore.dev>
 In-Reply-To: <327619@nixpkgs.nixlore.dev>
 References: <327619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327619#issuecomment-2835694594
-X-GitHub-Login: paholg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327619#issuecomment-2835881280
+X-GitHub-Login: tscolari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tscolari I didn't do anything special, just followed the distrobox instructions to setup a container with systemd and root, and installing and running vanta there hasn't been an issue.
-
-It looks like you might be missing root.
-
-Fwiw, here's my command to create it: 
-
-```
-distrobox create -i debian:stable \
-        -n vanta \
-        -r \
-        --home "$HOME/vanta/" \
-        --init \
-        --additional-packages "systemd libpam-systemd pipewire-audio-client-libraries"
-```
-
-And to enter:
-
-```
-distrobox enter --root -nw vanta
-```
-
-I suspect you're missing root on one or both of these commands.
+@paholg thanks for sharing!
+I eventually managed to make it work with distrobox, but I had to do some steps manually during the installation. 
+Now I'm exploring now another solution based on the links I followed from this thread:
+https://github.com/tscolari/nixpkgs/tree/main/pkgs/vanta (is my current iteration)
+It seems to be working, the only error I get from `doctor` right now is that it fails to fetch the target version 🤔

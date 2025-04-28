@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.153.0 -> 2.156.0
-Date: Mon, 28 Apr 2025 18:07:27 +0000
-Message-ID: <402550.c2836071334@nixpkgs.nixlore.dev>
-In-Reply-To: <402550@nixpkgs.nixlore.dev>
-References: <402550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-menu-generator: 0.1.0-unstable-2025-03-08 -> 0.1.0-unstable-2025-04-26
+Date: Mon, 28 Apr 2025 18:08:12 +0000
+Message-ID: <402451.r2800226451@nixpkgs.nixlore.dev>
+In-Reply-To: <402451@nixpkgs.nixlore.dev>
+References: <402451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402550#issuecomment-2836071334
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402451#pullrequestreview-2800226451
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

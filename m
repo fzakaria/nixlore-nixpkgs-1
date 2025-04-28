@@ -1,19 +1,21 @@
-From: "MerkuR-92" <MerkuR-92@users.noreply.github.com>
+From: "morten-b" <morten-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option request: LACT systemd service
-Date: Mon, 14 Apr 2025 21:49:07 +0000
-Message-ID: <317544.c2803105286@nixpkgs.nixlore.dev>
-In-Reply-To: <317544@nixpkgs.nixlore.dev>
-References: <317544@nixpkgs.nixlore.dev>
+Subject: Re: `azure-functions-core-tools` templates are missing from `24.05` package
+Date: Mon, 28 Apr 2025 08:45:05 +0000
+Message-ID: <317497.c2834474499@nixpkgs.nixlore.dev>
+In-Reply-To: <317497@nixpkgs.nixlore.dev>
+References: <317497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317544#issuecomment-2803105286
-X-GitHub-Login: MerkuR-92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317497#issuecomment-2834474499
+X-GitHub-Login: morten-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the package still hasn't been updated and version 0.6.0 is far behind the current 0.7.4 (including key features like support for Nvidia graphics), I think the best solution would be to create the service using the daemon directly from the Flatpak version (the one located at `/var/lib/flatpak/app/io.github.ilya_zlobintsev.LACT/current/*/files/bin/lact`). However, it seems this isn’t easy to do, and when using that path, the following error appears:
+> Coming from a different problem but the cause is the same, this also affects `in-proc8` and `in-proc6` folders not present.
 
-> NixOS cannot run dynamically linked executables intended for generic Linux environments out of the box. For more information, see: https://nix.dev/permalink/stub-ld
+I noticed this as well - I've had to build my own package, since I'm developing towards in-proc8.
 
-I believe this could be key to always having the most up-to-date version (from the official Flatpak).
+@mdarocha is there any chance we could revert on the build strategy? 
+
+I understand that its preferable to build from source when possible, but there are some large downsides here, with missing template and binaries.

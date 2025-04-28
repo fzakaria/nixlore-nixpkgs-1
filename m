@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: --add-flag and --append-flag arguments
-Date: Mon, 28 Apr 2025 18:43:03 +0000
-Message-ID: <400649.merged.1745865783@nixpkgs.nixlore.dev>
-In-Reply-To: <400649@nixpkgs.nixlore.dev>
-References: <400649@nixpkgs.nixlore.dev>
+Subject: Re: dotnet-sdk: cross-platform publishing from macOS is broken
+Date: Mon, 28 Apr 2025 22:45:02 +0000
+Message-ID: <400862.closed.1745880302@nixpkgs.nixlore.dev>
+In-Reply-To: <400862@nixpkgs.nixlore.dev>
+References: <400862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400649
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400862
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9c4a331e762be4a7c4922cf2948e5b891e8e8e42.
+Closed.

@@ -1,15 +1,27 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat: init at 0.2.8
-Date: Mon, 28 Apr 2025 14:51:34 +0000
-Message-ID: <402539.c2835517198@nixpkgs.nixlore.dev>
-In-Reply-To: <402539@nixpkgs.nixlore.dev>
-References: <402539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostunnel: fix darwin build, skip included vendor directory
+Date: Mon, 28 Apr 2025 14:52:55 +0000
+Message-ID: <402420.rc2063842377@nixpkgs.nixlore.dev>
+In-Reply-To: <402420.rc2063199158@nixpkgs.nixlore.dev>
+References: <402420@nixpkgs.nixlore.dev> <402420.rc2063199158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402539#issuecomment-2835517198
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402420#discussion_r2063842377
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Skardyy/mcat?tab=readme-ov-file#chromium-for-rendering-html-to-image It installs a chromium which likely won't work. I thought this function should be removed and it should throws an error directly..
+> diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
+> @@ -17,29 +19,31 @@ buildGoModule rec {
+> [...]
+> -    mv $sourceRoot/certstore $sourceRoot/vendor/ghostunnel/
+> -  '';
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    apple-sdk_12
+> +    (darwinMinVersionHook "12.0")
+> +  ];
+> +
+> +  checkFlags = [ "-skip=^Test(ImportDelete|Signer|Certificate)(RSA|ECDSA|EC)$" ];
+
+I added a comment clarifying that and why a platform check for skipping the tests isn't needed.

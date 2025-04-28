@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 1.5.6 -> 1.6.5
-Date: Mon, 28 Apr 2025 05:49:00 +0000
-Message-ID: <394274.merged.1745819340@nixpkgs.nixlore.dev>
-In-Reply-To: <394274@nixpkgs.nixlore.dev>
-References: <394274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snappy: 1.2.1 -> 1.2.2
+Date: Mon, 28 Apr 2025 20:51:45 +0000
+Message-ID: <394132.c2836567896@nixpkgs.nixlore.dev>
+In-Reply-To: <394132@nixpkgs.nixlore.dev>
+References: <394132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394274
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394132#issuecomment-2836567896
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1a59e870cf276af644647e2a635d4fe7124048b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5425

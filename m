@@ -1,48 +1,71 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.llguidance: 0.7.11 -> 0.7.19
-Date: Mon, 28 Apr 2025 17:39:51 +0000
-Message-ID: <402586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.llguidance: 0.7.11 -> 0.7.19
+Date: Mon, 28 Apr 2025 17:39:52 +0000
+Message-ID: <402586.patch.6d3cac67d506@nixpkgs.nixlore.dev>
+In-Reply-To: <402586@nixpkgs.nixlore.dev>
+References: <402586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402586/commits/6d3cac67d50669829d80b9bf83156e6d2c45c7ed
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff:
+https://github.com/guidance-ai/llguidance/compare/refs/tags/v0.7.11...refs/tags/v0.7.19
 
-Diff: https://github.com/guidance-ai/llguidance/compare/refs/tags/v0.7.11...refs/tags/v0.7.19
-Changelog: https://github.com/guidance-ai/llguidance/blob/v0.7.19/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/guidance-ai/llguidance/blob/v0.7.19/CHANGELOG.md
 ---
+ .../python-modules/llguidance/default.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402586
-base-commit: 3ddd6321afb8db7f1fbbc2d6321c303c2659a4b7
+diff --git a/pkgs/development/python-modules/llguidance/default.nix b/pkgs/development/python-modules/llguidance/default.nix
+index 19d2d2253b79..578f9ddeb45f 100644
+--- a/pkgs/development/python-modules/llguidance/default.nix
++++ b/pkgs/development/python-modules/llguidance/default.nix
+@@ -23,19 +23,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "llguidance";
+-  version = "0.7.11";
++  version = "0.7.19";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "guidance-ai";
+     repo = "llguidance";
+     tag = "v${version}";
+-    hash = "sha256-d0xwBaWiBBlPrKHpDKDBINBGU+PCfpfnL4FOxNmFvG8=";
++    hash = "sha256-tfTiut8jiGGf2uQLGcC4ieNf4ePFauJZL6vNbWie078=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+-    hash = "sha256-UeBgYMYFAVSa6QQIqZ2iY+xIRxQdFBetZ7dIalim+FQ=";
++    hash = "sha256-I1sjkZgtsBpPVkGL596TjLi9txRmgP5oTIWaM1K5I1E=";
+   };
+ 
+   build-system = [
+@@ -75,8 +75,11 @@ buildPythonPackage rec {
+     [
+       # Require internet access (https://huggingface.co)
+       "test_grammar"
+-      "test_par_grammar"
++      "test_incomplete_tokenizer"
+       "test_par_errors"
++      "test_par_grammar"
++      "test_tokenize_partial_basic"
++      "test_tokenize_partial_docs"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # torch._inductor.exc.CppCompileError: C++ compile error
+@@ -95,6 +98,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Super-fast Structured Outputs";
+     homepage = "https://github.com/guidance-ai/llguidance";
++    changelog = "https://github.com/guidance-ai/llguidance/blob/v${version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };

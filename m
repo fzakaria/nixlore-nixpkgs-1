@@ -1,30 +1,47 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fluffychat: add tebriel as maintainer
-Date: Mon, 28 Apr 2025 17:10:24 +0000
-Message-ID: <402577.patch.7fc007f3ef95@nixpkgs.nixlore.dev>
-In-Reply-To: <402577@nixpkgs.nixlore.dev>
-References: <402577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bemoji: 0.4.0 -> 0.4.0-unstable-2024-04-28
+Date: Mon, 28 Apr 2025 17:13:30 +0000
+Message-ID: <402578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402577/commits/7fc007f3ef9554bf4e74ce4b1d84c7a22331b3ea
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402578
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluffychat/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Update bemoji from fixed tag to latest commit, as the last release was from last year but the commits since then fix some broken functionality.
+I also added myself as an maintainer
+## Things done
 
-diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
-index 86cb721f1ee6..0686fb8fb4a5 100644
---- a/pkgs/by-name/fl/fluffychat/package.nix
-+++ b/pkgs/by-name/fl/fluffychat/package.nix
-@@ -49,6 +49,7 @@ flutter327.buildFlutterApplication (
-       maintainers = with maintainers; [
-         mkg20001
-         gilice
-+        tebriel
-       ];
-       platforms = [
-         "x86_64-linux"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402578
+base-commit: cbc2586506c4f64170c71f67fb1f301a7d3fce36

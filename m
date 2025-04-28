@@ -1,61 +1,99 @@
-From: "Tom Hubrecht" <tom@hubrecht.ovh>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] nixos/nextcloud: S3: Rename autocreate (a no-op) to verify_bucket_exists
-Date: Mon, 28 Apr 2025 17:24:22 +0000
-Message-ID: <402581.patch.4f2ffb6dc9e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] [BACKPORT 24.11] openbao: init at 2.2.0
+Date: Mon, 28 Apr 2025 17:24:23 +0000
+Message-ID: <402581.patch.a6e644beb87c@nixpkgs.nixlore.dev>
 In-Reply-To: <402581@nixpkgs.nixlore.dev>
 References: <402581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581/commits/4f2ffb6dc9e066a6167f5eb3134dcf1efe3fa5bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581/commits/a6e644beb87cdc6a325ea714a83751b94bf9e968
 X-GitHub-Login: nani8ot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-C.f. https://github.com/nextcloud/documentation/issues/10436
-
-Co-authored-by: Tom Herbers <mail@tomherbers.de>
-Co-authored-by: Kate <26026535+provokateurin@users.noreply.github.com>
-(cherry picked from commit 08e859c8e01f4cda388a69c55f708c8fa4860d05)
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/openbao/package.nix | 74 +++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/op/openbao/package.nix
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 3079a20c5176..c30755d32ab3 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -142,7 +142,7 @@ let
-             'class' => '\\OC\\Files\\ObjectStore\\S3',
-             'arguments' => [
-               'bucket' => '${s3.bucket}',
--              'autocreate' => ${boolToString s3.autocreate},
-+              'verify_bucket_exists' => ${boolToString s3.verify_bucket_exists},
-               'key' => '${s3.key}',
-               'secret' => nix_read_secret('${s3.secretFile}'),
-               ${optionalString (s3.hostname != null) "'hostname' => '${s3.hostname}',"}
-@@ -277,6 +277,10 @@ in
-       [ "services" "nextcloud" "extraOptions" ]
-       [ "services" "nextcloud" "settings" ]
-     )
-+    (mkRenamedOptionModule
-+      [ "services" "nextcloud" "config" "objectstore" "s3" "autocreate" ]
-+      [ "services" "nextcloud" "config" "objectstore" "s3" "verify_bucket_exists" ]
-+    )
-   ];
- 
-   options.services.nextcloud = {
-@@ -568,10 +572,11 @@ in
-               The name of the S3 bucket.
-             '';
-           };
--          autocreate = mkOption {
-+          verify_bucket_exists = mkOption {
-             type = types.bool;
-+            default = true;
-             description = ''
--              Create the objectstore if it does not exist.
-+              Create the objectstore bucket if it does not exist.
-             '';
-           };
-           key = mkOption {
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+new file mode 100644
+index 000000000000..60901c40b4fd
+--- /dev/null
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGo124Module,
++  testers,
++  openbao,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGo124Module rec {
++  pname = "openbao";
++  version = "2.2.0";
++
++  src = fetchFromGitHub {
++    owner = "openbao";
++    repo = "openbao";
++    tag = "v${version}";
++    hash = "sha256-dDMOeAceMaSrF7P4JZ2MKy6zDa10LxCQKkKwu/Q3kOU=";
++  };
++
++  vendorHash = "sha256-zcMc63B/jTUykPfRKvea27xRxjOV+zytaxKOEQAUz1Q=";
++
++  proxyVendor = true;
++
++  subPackages = [ "." ];
++
++  tags = [
++    "openbao"
++    "bao"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/openbao/openbao/version.GitCommit=${src.rev}"
++    "-X github.com/openbao/openbao/version.fullVersion=${version}"
++  ];
++
++  postInstall = ''
++    mv $out/bin/openbao $out/bin/bao
++  '';
++
++  # TODO: Enable the NixOS tests after adding OpenBao as a NixOS service in an upcoming PR and
++  # adding NixOS tests
++  #
++  # passthru.tests = { inherit (nixosTests) vault vault-postgresql vault-dev vault-agent; };
++
++  passthru.tests.version = testers.testVersion {
++    package = openbao;
++    command = "HOME=$(mktemp -d) bao --version";
++    version = "v${version}";
++  };
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/bao";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    homepage = "https://www.openbao.org/";
++    description = "Open source, community-driven fork of Vault managed by the Linux Foundation";
++    changelog = "https://github.com/openbao/openbao/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mpl20;
++    mainProgram = "bao";
++    maintainers = with lib.maintainers; [ ];
++  };
++}

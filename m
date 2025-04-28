@@ -1,19 +1,21 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable: missing map view
-Date: Mon, 28 Apr 2025 16:05:29 +0000
-Message-ID: <402543.c2835757953@nixpkgs.nixlore.dev>
-In-Reply-To: <402543@nixpkgs.nixlore.dev>
-References: <402543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coiled: fix license
+Date: Mon, 28 Apr 2025 16:13:04 +0000
+Message-ID: <402534.c2835779941@nixpkgs.nixlore.dev>
+In-Reply-To: <402534@nixpkgs.nixlore.dev>
+References: <402534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402543#issuecomment-2835757953
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402534#issuecomment-2835779941
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently `libsoup` dependency was removed because it was removed upstream, in https://github.com/NixOS/nixpkgs/pull/399086. 
+> We found an empty LICENSE file using the following command.
+> `tar -xOf (nix build nixpkgs#python3Packages.coiled.src --no-link --print-out-paths) coiled-1.90.4/LICENSE`
+> If this package is intended to be licensed under the BSD 3-Clause license, this file should be replaced with the proper license text.
 
-And `rg libsoup` in Darktable's source code doesn't show anything besides a `brew` command to install it in MacOSX (probably a leftover).
+Thanks @natsukium !
 
-Maybe some DT dependency depends on libsoup and is not enabled?
+Yes it should be there, but at the same time it's not surprising to me given the source code is not public so possibly a license file hasn't been added to private repo/project, ideally it should have be there in the `pyproject.toml` .

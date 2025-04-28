@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dformat: init at 0.15.2
-Date: Mon, 28 Apr 2025 23:34:34 +0000
-Message-ID: <401429.r2801308474@nixpkgs.nixlore.dev>
-In-Reply-To: <401429@nixpkgs.nixlore.dev>
-References: <401429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torus-trooper: fix build
+Date: Mon, 28 Apr 2025 23:49:39 +0000
+Message-ID: <401186.r2801349332@nixpkgs.nixlore.dev>
+In-Reply-To: <401186@nixpkgs.nixlore.dev>
+References: <401186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401429#pullrequestreview-2801308474
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401186#pullrequestreview-2801349332
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

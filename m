@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: 11.3 -> 11.4
-Date: Mon, 28 Apr 2025 20:54:13 +0000
-Message-ID: <402422.merged.1745873653@nixpkgs.nixlore.dev>
-In-Reply-To: <402422@nixpkgs.nixlore.dev>
-References: <402422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-viewer: init at 1.11.0
+Date: Mon, 28 Apr 2025 20:54:17 +0000
+Message-ID: <402503.c2836577641@nixpkgs.nixlore.dev>
+In-Reply-To: <402503@nixpkgs.nixlore.dev>
+References: <402503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402422
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402503#issuecomment-2836577641
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e96ee0eceeebda2e5b85b138c5731e440bc330.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402503`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slint-viewer

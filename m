@@ -1,19 +1,47 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gose: 0.10.4 -> 0.10.5
-Date: Mon, 28 Apr 2025 20:57:49 +0000
-Message-ID: <402589.c2836593715@nixpkgs.nixlore.dev>
-In-Reply-To: <402589@nixpkgs.nixlore.dev>
-References: <402589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.74 -> 0.2.86
+Date: Mon, 28 Apr 2025 21:06:52 +0000
+Message-ID: <402610.c2836653119@nixpkgs.nixlore.dev>
+In-Reply-To: <402610@nixpkgs.nixlore.dev>
+References: <402610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402589#issuecomment-2836593715
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402610#issuecomment-2836653119
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@stv0g merge failed:
-```
-405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402610`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- claude-code

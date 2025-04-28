@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdncheck: 1.1.15 -> 1.1.16
-Date: Mon, 28 Apr 2025 20:11:15 +0000
-Message-ID: <402612.patch.33116c527ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <402612@nixpkgs.nixlore.dev>
-References: <402612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octodns: python3Packages.callPackage -> callPackage, octodns-providers.*: autocall using octodns' python
+Date: Mon, 28 Apr 2025 20:12:15 +0000
+Message-ID: <402602.rc2064470845@nixpkgs.nixlore.dev>
+In-Reply-To: <402602.rc2064461410@nixpkgs.nixlore.dev>
+References: <402602@nixpkgs.nixlore.dev> <402602.rc2064461410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402612/commits/33116c527ebd2bb8a5fb0e3c55422bda08919aee
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402602#discussion_r2064470845
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/cdncheck/compare/refs/tags/v1.1.15...refs/tags/v1.1.16
+> diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
+> @@ -42,21 +35,31 @@ buildPythonPackage rec {
+> [...]
+> +  passthru = {
+> +    # Export `python` with `octodns` as a module for `octodns-providers`
+> +    python = python3.override {
+> +      self = python3;
+> +      packageOverrides = final: prev: {
+> +        octodns = python3Packages.toPythonModule octodns;
+> +      };
+> +    };
 
-Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.1.16
----
- pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index 8b896d2f8842..cb075a6737f5 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "cdncheck";
--  version = "1.1.15";
-+  version = "1.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${version}";
--    hash = "sha256-iIK/MnhX+1mZCHeGPEsdUO8T4HOpSA3Fy0fnjgVzG5g=";
-+    hash = "sha256-7piHR6BlPz34pkgkj6cmi8OR2h2mZEF+hy8dwS+lras=";
-   };
- 
-   vendorHash = "sha256-/1REkZ5+sz/H4T4lXhloz7fu5cLv1GoaD3dlttN+Qd4=";
+You're saying `python3Packages.buildPythonApplication` -> `python.pkgs.buildApplication`, where `python = python3.override { ... }`?

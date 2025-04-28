@@ -1,27 +1,27 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
-Date: Sat, 26 Apr 2025 19:54:19 +0000
-Message-ID: <387173.rc2061572065@nixpkgs.nixlore.dev>
-In-Reply-To: <387173.rc2061456409@nixpkgs.nixlore.dev>
-References: <387173@nixpkgs.nixlore.dev> <387173.rc2061456409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{exchange-calendars,pyluach}: init
+Date: Mon, 28 Apr 2025 17:35:20 +0000
+Message-ID: <387403.rc2064163004@nixpkgs.nixlore.dev>
+In-Reply-To: <387403.patch.b52c9f78925d@nixpkgs.nixlore.dev>
+References: <387403@nixpkgs.nixlore.dev> <387403.patch.b52c9f78925d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r2061572065
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387403#discussion_r2064163004
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
-> @@ -1486,6 +1494,100 @@ The environment in the image doesn't match `nix-shell` or `nix-build` exactly, a
+> diff --git a/pkgs/development/python-modules/pyluach/default.nix b/pkgs/development/python-modules/pyluach/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  If set to `null`, some convenience contents are included:
-> +
-> +  - `/bin/sh`
-> +    - Symlink to `${bashInteractive}/bin/bash`.
-> +  - `/usr/bin/env`
-> +    - Symlink to `${coreutils}/bin/env`.
-> +
-> +  _Default value:_ `null`.
+> +buildPythonPackage {
+> +  pname = "pyluach";
+> +  version = "2.2.0";
+> +  format = "pyproject";
+> +  src = fetchFromGitHub {
+> +    owner = "simlist";
+> +    repo = "pyluach";
+> +    rev = "v2.2.0.post1";
 
-Added.
+I think you should use `v2.2.0` here, if you set `version` to `2.2.0`.

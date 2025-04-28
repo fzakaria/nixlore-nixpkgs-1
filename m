@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.4.0 -> 1.4.1
+Subject: Re: [PATCH 0/1] python312Packages.ingredient-parser-nlp: 2.0.0 -> 2.1.0
 Date: Mon, 28 Apr 2025 23:26:48 +0000
-Message-ID: <402408.r2801291581@nixpkgs.nixlore.dev>
-In-Reply-To: <402408@nixpkgs.nixlore.dev>
-References: <402408@nixpkgs.nixlore.dev>
+Message-ID: <402419.closed.1745882808@nixpkgs.nixlore.dev>
+In-Reply-To: <402419@nixpkgs.nixlore.dev>
+References: <402419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402408#pullrequestreview-2801291581
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402419
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Closed without merging.

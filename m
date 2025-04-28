@@ -1,62 +1,58 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.cbor2: add option to build without C extensions
-Date: Mon, 28 Apr 2025 05:05:21 +0000
-Message-ID: <402433.patch.960d4c5c8ea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pycardano: 0.12.3 -> 0.14
+Date: Mon, 28 Apr 2025 05:05:22 +0000
+Message-ID: <402433.patch.5eed3e10c526@nixpkgs.nixlore.dev>
 In-Reply-To: <402433@nixpkgs.nixlore.dev>
 References: <402433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402433/commits/960d4c5c8ea25422bfc00e5f7ac20d6c8a230782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402433/commits/5eed3e10c5269f6e54f4ef7352fa22eda46b6994
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cbor2/default.nix | 10 ++++++++++
- pkgs/top-level/python-packages.nix                |  4 ++++
- 2 files changed, 14 insertions(+)
+ pkgs/development/python-modules/pycardano/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cbor2/default.nix b/pkgs/development/python-modules/cbor2/default.nix
-index a3ed8ceea17f..a9fd9152666e 100644
---- a/pkgs/development/python-modules/cbor2/default.nix
-+++ b/pkgs/development/python-modules/cbor2/default.nix
-@@ -4,6 +4,8 @@
-   fetchPypi,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
+index e5f164e9fe92..7b36de98ace2 100644
+--- a/pkgs/development/python-modules/pycardano/default.nix
++++ b/pkgs/development/python-modules/pycardano/default.nix
+@@ -25,7 +25,7 @@
+ }:
  
-+  withCExtensions ? true,
-+
-   # build-system
-   setuptools,
-   setuptools-scm,
-@@ -39,6 +41,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+ let
+-  cose_0_9_dev8 = cose.overridePythonAttrs (old: rec {
++  cose_0_9_dev8 = (cose.override { inherit cbor2; }).overridePythonAttrs (old: rec {
+     version = "0.9.dev8";
+     src = (
+       old.src.override {
+@@ -38,14 +38,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pycardano";
+-  version = "0.12.3";
++  version = "0.14.0";
+   pyproject = true;
  
-+  env = lib.optionalAttrs (!withCExtensions) {
-+    CBOR2_BUILD_C_EXTENSION = "0";
-+  };
-+
-+  passthru = {
-+    inherit withCExtensions;
-+  };
-+
-   meta = with lib; {
-     changelog = "https://github.com/agronholm/cbor2/releases/tag/${version}";
-     description = "Python CBOR (de)serializer with extensive tag support";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06abbbbc8174..0086e32ca015 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2282,6 +2282,10 @@ self: super: with self; {
+   src = fetchFromGitHub {
+     owner = "Python-Cardano";
+     repo = "pycardano";
+     tag = "v${version}";
+-    hash = "sha256-jxgskdQ7Us+utndUgFYK7G2IW/e5QbeXytOsxQfFiJI=";
++    hash = "sha256-W5N254tND7mI0oR82YhMFWn4zVVs3ygYOqXOBMO3sXY=";
+   };
  
-   cbor2 = callPackage ../development/python-modules/cbor2 { };
- 
-+  cbor2WithoutCExtensions = callPackage ../development/python-modules/cbor2 {
-+    withCExtensions = false;
-+  };
-+
-   cccolutils = callPackage ../development/python-modules/cccolutils { krb5-c = pkgs.krb5; };
- 
-   cdcs = callPackage ../development/python-modules/cdcs { };
+   build-system = [
+@@ -88,5 +88,9 @@ buildPythonPackage rec {
+     homepage = "https://github.com/Python-Cardano/pycardano";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ t4ccer ];
++    # https://github.com/Python-Cardano/pycardano/blob/v0.13.2/Makefile#L26-L39
++    # cbor2 with C extensions fail tests due to differences in used sized vs unsized arrays
++    # more info: https://github.com/NixOS/nixpkgs/pull/402433#issuecomment-2916520286
++    broken = cbor2.withCExtensions; # consider overriding cbor2 with cbor2WithoutCExtensions
+   };
+ }

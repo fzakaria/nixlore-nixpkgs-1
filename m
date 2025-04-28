@@ -1,26 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slint-viewer: init at 1.11.0
-Date: Mon, 28 Apr 2025 20:54:17 +0000
-Message-ID: <402503.c2836577641@nixpkgs.nixlore.dev>
-In-Reply-To: <402503@nixpkgs.nixlore.dev>
-References: <402503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ingredient-parser-nlp: 2.0.0 -> 2.1.0
+Date: Mon, 28 Apr 2025 20:54:43 +0000
+Message-ID: <402419.c2836579607@nixpkgs.nixlore.dev>
+In-Reply-To: <402419@nixpkgs.nixlore.dev>
+References: <402419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402503#issuecomment-2836577641
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402419#issuecomment-2836579607
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This version replaces the floret dependency with numpy.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402503`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- slint-viewer
+Dependency change?

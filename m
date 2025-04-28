@@ -1,17 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `libconfuse` support to `pkgs.formats`
-Date: Mon, 28 Apr 2025 03:08:54 +0000
-Message-ID: <401565.c2833870554@nixpkgs.nixlore.dev>
-In-Reply-To: <401565@nixpkgs.nixlore.dev>
-References: <401565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethercat: 1.6.3 -> 1.6.4
+Date: Mon, 28 Apr 2025 03:56:28 +0000
+Message-ID: <401799.r2797928101@nixpkgs.nixlore.dev>
+In-Reply-To: <401799@nixpkgs.nixlore.dev>
+References: <401799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401565#issuecomment-2833870554
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401799#pullrequestreview-2797928101
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have any examples where not escaping the `${` would be more surprising?
+Approved.
 
-As a nixos user, if I see a string option, I expect to be a plain, uninteresting string, not some DSL. If the type is something like "libconfuse config", then I agree with you that we should not escape these `${...}` expressions!
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

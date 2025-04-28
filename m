@@ -1,32 +1,25 @@
-From: "Sora Tonami" <ms0503@outlook.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: fix dtdsdir and schemasdir in gio-2.0 pkgconfig
-Date: Mon, 28 Apr 2025 07:37:29 +0000
-Message-ID: <402463.patch.904bfd07770c@nixpkgs.nixlore.dev>
-In-Reply-To: <402463@nixpkgs.nixlore.dev>
-References: <402463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] evcxr: 0.17.0 -> 0.19.0
+Date: Mon, 28 Apr 2025 07:39:15 +0000
+Message-ID: <402167.c2834258321@nixpkgs.nixlore.dev>
+In-Reply-To: <402167@nixpkgs.nixlore.dev>
+References: <402167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402463/commits/904bfd07770cbab44670c56c5dfb81b4085a4a37
-X-GitHub-Login: ms0503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402167#issuecomment-2834258321
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glib/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> Why can this not be done through a .patch?
 
-diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-index b473ed55a9a3..c27b1bede42d 100644
---- a/pkgs/by-name/gl/glib/package.nix
-+++ b/pkgs/by-name/gl/glib/package.nix
-@@ -306,6 +306,9 @@ stdenv.mkDerivation (finalAttrs: {
-     for i in $dev/bin/*; do
-       moveToOutput "share/bash-completion/completions/''${i##*/}" "$dev"
-     done
-+    substituteInPlace "$out/lib/pkgconfig/gio-2.0.pc" \
-+      --replace '${"$"}{datadir}/glib-2.0/schemas' "$dev/share/glib-2.0/schemas" \
-+      --replace '${"$"}{datadir}/glib-2.0/dtds' "$dev/share/glib-2.0/dtds"
-   '';
- 
-   preFixup = lib.optionalString (!stdenv.hostPlatform.isStatic) ''
+It can and there would be no difference, really. I just prefer to substitute text whenever the change is simple because of the smaller diff, compared to patching.
+
+> Isn't it better to just disable those broken tests until upstream deals with it?
+
+Well, the tests themselves aren't bad, per se. It's just that something on our end might be triggering the failure when those types are missing. Not sure exactly why this happens, but I don't think we need to disable them entirely.
+
+> Does the darwin build still work this way? I guess OfBorg will tell...
+
+Seems that it [builds fine](https://github.com/NixOS/nixpkgs/pull/402167/checks?check_run_id=41236006708)

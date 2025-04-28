@@ -1,89 +1,118 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.sqlglot: 25.20.1 -> 26.16.2
-Date: Mon, 28 Apr 2025 12:54:57 +0000
-Message-ID: <402533.patch.7b9f1842b28f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.sqlframe: init at 3.31.2
+Date: Mon, 28 Apr 2025 12:54:58 +0000
+Message-ID: <402533.patch.b1a2691333f6@nixpkgs.nixlore.dev>
 In-Reply-To: <402533@nixpkgs.nixlore.dev>
 References: <402533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402533/commits/7b9f1842b28f13dc91c9943c812dc82092bb8d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402533/commits/b1a2691333f669354d4686f60161d838aa066340
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tobymao/sqlglot/compare/refs/tags/v25.20.1...refs/tags/v26.16.2
-
-Changelog: https://github.com/tobymao/sqlglot/blob/v26.16.2/CHANGELOG.md
 ---
- .../python-modules/sqlglot/default.nix        | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ .../python-modules/sqlframe/default.nix       | 79 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlframe/default.nix
 
-diff --git a/pkgs/development/python-modules/sqlglot/default.nix b/pkgs/development/python-modules/sqlglot/default.nix
-index 6945e853adc3..7b109e1f2590 100644
---- a/pkgs/development/python-modules/sqlglot/default.nix
-+++ b/pkgs/development/python-modules/sqlglot/default.nix
-@@ -1,35 +1,38 @@
- {
-   lib,
-   buildPythonPackage,
--  duckdb,
-   fetchFromGitHub,
--  pytestCheckHook,
--  python-dateutil,
--  pythonOlder,
+diff --git a/pkgs/development/python-modules/sqlframe/default.nix b/pkgs/development/python-modules/sqlframe/default.nix
+new file mode 100644
+index 000000000000..b09674bbe8ac
+--- /dev/null
++++ b/pkgs/development/python-modules/sqlframe/default.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
 +
 +  # build-system
-   setuptools,
-   setuptools-scm,
++  setuptools-scm,
 +
 +  # dependencies
-+  python-dateutil,
++  prettytable,
++  sqlglot,
++  typing-extensions,
 +
 +  # tests
-+  pytestCheckHook,
++  databricks-sql-connector,
 +  duckdb,
- }:
- 
- buildPythonPackage rec {
-   pname = "sqlglot";
--  version = "25.20.1";
-+  version = "26.16.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     repo = "sqlglot";
-     owner = "tobymao";
-     tag = "v${version}";
--    hash = "sha256-RE9Hbb3g6j4j5X2ksjcBZ610RcV7Zd3YaKaBIUyD2vU=";
-+    hash = "sha256-uX72AHr4IC+u5AYkW/3myruVPs5NZ1V3THVg+9GWxpg=";
-   };
- 
--  nativeBuildInputs = [
++  findspark,
++  google-cloud-bigquery,
++  pyspark,
++  pytest-postgresql,
++  pytest-xdist,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "sqlframe";
++  version = "3.31.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "eakmanrq";
++    repo = "sqlframe";
++    tag = "v${version}";
++    hash = "sha256-X7KZSbq9KKUE4lXZIHj++koJmjWYI1sMhA6LfClr9pU=";
++  };
++
 +  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
++    setuptools-scm
++  ];
++
 +  dependencies = [
-     # Optional dependency used in the sqlglot optimizer
-     python-dateutil
-   ];
-@@ -41,11 +44,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "sqlglot" ];
- 
--  meta = with lib; {
++    prettytable
++    sqlglot
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "sqlframe" ];
++
++  nativeCheckInputs = [
++    databricks-sql-connector
++    duckdb
++    findspark
++    google-cloud-bigquery
++    pyspark
++    pytest-postgresql
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Requires google-cloud credentials
++    # google.auth.exceptions.DefaultCredentialsErro
++    "test_activate_bigquery_default_dataset"
++  ];
++
++  disabledTestPaths = [
++    # duckdb.duckdb.CatalogException: Catalog Error: Table Function with name "dsdgen" is not in the catalog, but it exists in the tpcds extension.
++    # "tests/integration/test_int_dataframe.py"
++    "tests/integration/"
++  ];
++
 +  meta = {
-     description = "No dependency Python SQL parser, transpiler, and optimizer";
-     homepage = "https://github.com/tobymao/sqlglot";
-     changelog = "https://github.com/tobymao/sqlglot/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ cpcloud ];
++    description = "Turning PySpark Into a Universal DataFrame API";
++    homepage = "https://github.com/eakmanrq/sqlframe";
++    changelog = "https://github.com/eakmanrq/sqlframe/releases/tag/v${version}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ cpcloud ];
-   };
- }
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5613aef78020..7a32edf17fe0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16485,6 +16485,8 @@ self: super: with self; {
+ 
+   sqlfmt = callPackage ../development/python-modules/sqlfmt { };
+ 
++  sqlframe = callPackage ../development/python-modules/sqlframe { };
++
+   sqlglot = callPackage ../development/python-modules/sqlglot { };
+ 
+   sqlite-anyio = callPackage ../development/python-modules/sqlite-anyio { };

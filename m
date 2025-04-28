@@ -1,26 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sipsak: 4.1.2.1 -> 4.5.12.1
-Date: Mon, 28 Apr 2025 09:44:17 +0000
-Message-ID: <400772.c2834632985@nixpkgs.nixlore.dev>
-In-Reply-To: <400772@nixpkgs.nixlore.dev>
-References: <400772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddosify: 1.0.6 -> 2.6.0
+Date: Mon, 28 Apr 2025 09:56:47 +0000
+Message-ID: <400560.merged.1745834207@nixpkgs.nixlore.dev>
+In-Reply-To: <400560@nixpkgs.nixlore.dev>
+References: <400560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400772#issuecomment-2834632985
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400560
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400772`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sipsak
+Merged into master as e4017df5cbfad2bc3622f514ba4d1c6af4091e48.

@@ -1,63 +1,40 @@
-From: "ironicbadger" <ironicbadger@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs 20.19.0
-Date: Mon, 28 Apr 2025 13:36:26 +0000
-Message-ID: <402079.c2835273561@nixpkgs.nixlore.dev>
-In-Reply-To: <402079@nixpkgs.nixlore.dev>
-References: <402079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pantheon-tweaks: 2.2.0 -> 2.2.1
+Date: Mon, 28 Apr 2025 13:36:27 +0000
+Message-ID: <402544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2835273561
-X-GitHub-Login: ironicbadger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402544
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I am seeing the same issue after updating my flake inputs this morning. Firstly, nodejs is not cached anywhere so nix-darwin builds it (which takes a good length of time), and then fails with the following error.
+https://github.com/pantheon-tweaks/pantheon-tweaks/compare/2.2.0...2.2.1
 
-As you can see it has quite a few downstream knock effects.
+## Things done
 
-```
-Building nix-darwin config...
-nix --extra-experimental-features 'nix-command flakes'  build ".#darwinConfigurations.magrathea.system"
-error: builder for '/nix/store/m7gxzgk460q28z52xh211r0gwvz4ak24-nodejs-20.19.0.drv' failed with exit code 2;
-       last 25 log lines:
-       >   ...
-       > ok 3997 known_issues/test-vm-function-declaration-uses-define
-       >   ---
-       >   duration_ms: 43.59400
-       >   ...
-       > ok 3998 known_issues/test-vm-ownkeys
-       >   ---
-       >   duration_ms: 52.70000
-       >   ...
-       > ok 3999 known_issues/test-vm-ownpropertynames
-       >   ---
-       >   duration_ms: 43.95600
-       >   ...
-       > ok 4000 known_issues/test-vm-ownpropertysymbols
-       >   ---
-       >   duration_ms: 51.31700
-       >   ...
-       > ok 4001 known_issues/test-vm-timeout-escape-nexttick
-       >   ---
-       >   duration_ms: 770.20500
-       >   ...
-       >
-       > Failed tests:
-       > out/Release/node /private/tmp/nix-build-nodejs-20.19.0.drv-0/node-v20.19.0/test/parallel/test-module-loading-error.js
-       > make: *** [Makefile:557: test-ci-js] Error 1
-       For full logs, run 'nix log /nix/store/m7gxzgk460q28z52xh211r0gwvz4ak24-nodejs-20.19.0.drv'.
-error: 1 dependencies of derivation '/nix/store/m1bcvly40hbsk4spad66qdhz93jyn0xn-pyright-1.1.382.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/scb5fswrx6nywbck2ddcv1jw08wlnb2y-python3.12-inline-snapshot-0.13.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/5q0949kw55iyvcab3fx15wl3gc72cns4-python3.12-fastapi-0.115.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/l3sf2n9kl8kjq2hffifwrk2va5pg2sam-python3.12-mocket-3.13.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/06m3wqz851rsfixlvzw7s4ikfnrsir6j-python3.12-geoip2-4.8.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/2iqrygzvl7hcb811r50fwjr115rfm40i-python3.12-ttp-0.9.5.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/c2k4nxzmph2h2z9h0qpspa06q6hcainj-python3.12-ansible-10.4.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/srzbirxvb1b6x4x25a4pj1shlc49305d-python3.12-ansible-core-2.17.6.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/754zjzbm5ldjz62dnf354vjsmmmkp1sx-system-applications.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/mzsr3s8020a87dbc5d1wizfz2f7zfr8i-darwin-system-24.11.fc84389.drv' failed to build
-error: Recipe `build` failed on line 11 with exit code 1
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If it is helpful, my nix-config is here https://github.com/ironicbadger/nix-config.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402544
+base-commit: 6aaa3618ae99d72a2bfa8de218669ad5a42ed182

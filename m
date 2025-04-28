@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.47.0 -> 7.52.0; signal-desktop-bin: replace apple emoji sheets
-Date: Mon, 28 Apr 2025 07:48:05 +0000
-Message-ID: <400945.c2834278515@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 07:48:22 +0000
+Message-ID: <400945.c2834279179@nixpkgs.nixlore.dev>
 In-Reply-To: <400945@nixpkgs.nixlore.dev>
 References: <400945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400945#issuecomment-2834278515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400945#issuecomment-2834279179
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

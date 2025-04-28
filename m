@@ -1,40 +1,48 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] adcli: fix and enable strictDeps for cross
-Date: Mon, 28 Apr 2025 08:22:38 +0000
-Message-ID: <402471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adcli: fix and enable strictDeps for cross
+Date: Mon, 28 Apr 2025 08:22:39 +0000
+Message-ID: <402471.patch.81a9a5d4ccff@nixpkgs.nixlore.dev>
+In-Reply-To: <402471@nixpkgs.nixlore.dev>
+References: <402471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402471/commits/81a9a5d4ccff63640de77f960ce06412ebd0448c
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref. #178468
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/402471
-base-commit: 67495f6797d5fd8161f6c7109b673a429c82e728
+ pkgs/by-name/ad/adcli/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adcli/package.nix b/pkgs/by-name/ad/adcli/package.nix
+index 6ca3445c88a4..ea0f8c584789 100644
+--- a/pkgs/by-name/ad/adcli/package.nix
++++ b/pkgs/by-name/ad/adcli/package.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoreconfHook
+     docbook_xsl
++    libxslt # xsltproc
+     pkg-config
+     util-linux
+     xmlto
+@@ -37,11 +38,15 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     cyrus_sasl
+     libkrb5
+-    libxslt
+     openldap
+   ];
+ 
+-  configureFlags = [ "--disable-debug" ];
++  strictDeps = true;
++
++  configureFlags = [
++    "--disable-debug"
++    "ac_cv_path_KRB5_CONFIG=${lib.getExe' (lib.getDev libkrb5) "krb5-config"}"
++  ];
+ 
+   postPatch = ''
+     substituteInPlace tools/Makefile.am \

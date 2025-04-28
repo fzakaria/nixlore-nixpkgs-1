@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: apply moraxyc's patch for security problem
-Date: Mon, 28 Apr 2025 12:44:11 +0000
-Message-ID: <402290.closed.1745844251@nixpkgs.nixlore.dev>
-In-Reply-To: <402290@nixpkgs.nixlore.dev>
-References: <402290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Mon, 28 Apr 2025 12:44:22 +0000
+Message-ID: <402086.c2835124624@nixpkgs.nixlore.dev>
+In-Reply-To: <402086@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402290
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2835124624
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ty @dtomvan should we ignore it too? seems like the logical thing to do atm

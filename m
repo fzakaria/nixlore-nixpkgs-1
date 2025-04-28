@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bellows: 0.44.1 -> 0.44.2
-Date: Mon, 28 Apr 2025 21:29:40 +0000
-Message-ID: <402650.patch.3d008c9b6f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <402650@nixpkgs.nixlore.dev>
-References: <402650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: libsoup_2_4 is needed for the maps module. Fixes #402543
+Date: Mon, 28 Apr 2025 21:29:53 +0000
+Message-ID: <402569.c2836761560@nixpkgs.nixlore.dev>
+In-Reply-To: <402569@nixpkgs.nixlore.dev>
+References: <402569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402650/commits/3d008c9b6f3cd294f3958470b18d0766e3e2164b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402569#issuecomment-2836761560
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 9bbbc35c7fcc..26dc63430c7d 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.44.1";
-+  version = "0.44.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "bellows";
-     tag = version;
--    hash = "sha256-LxwKS4jh/ehYGxhU4lpmzXBWGacLtjq6c/lhBybLaRE=";
-+    hash = "sha256-J58RTrnWI+4c2zUeEvLtz4pppL7OOr7tBoSPueL29H8=";
-   };
- 
-   postPatch = ''
+I just opened #402648 as an alternative fix, that way we don't have to add libsoup back to more things and updating osm-gps-map to newer libsoup becomes easier.

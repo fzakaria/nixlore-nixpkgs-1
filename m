@@ -1,25 +1,47 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Nixpkgs entrypoint lib, `<flake>.lib.nixpkgs.configure`, `(import <nixpkgs>).configure`
-Date: Mon, 28 Apr 2025 06:29:13 +0000
-Message-ID: <402298.c2834110938@nixpkgs.nixlore.dev>
-In-Reply-To: <402298@nixpkgs.nixlore.dev>
-References: <402298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-netlinx: init
+Date: Mon, 28 Apr 2025 06:29:42 +0000
+Message-ID: <402448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402298#issuecomment-2834110938
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402448
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther thank you for your excellent review.
+Adds [tree-sitter-netlinx](https://github.com/Norgate-AV/tree-sitter-netlinx) to the available `tree-sitter-grammars`.
 
-I quite like your idea to provide an attribute-based interface for the Nixpkgs entrypoint. I think it qualifies as a "fluent interface", which is *generally* not something we should do in the Nix language, *but* this is an exception.
+## Things done
 
-- Nix does not have classes that are compiled a way, nor even vtables that efficiently store sets of "methods", so this pattern must not be used in places where performance matters, such as `lib` functions or other frequently evaluated things like package builders.
-- It's easy to do too much evaluation work after each step of the fluent builder, especially if it's not a dedicated builder. For example, adding a fluent builder to a package attrset (`type = "derivation";`) would be very costly.
-- They're not even as nice syntactically as they are in dot-method-parentheses languages like Rust or Java. Basically it adds a soft requirement that all possible values can be enumerated into sets of attribute names.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In this case, the we have overriding concerns for each of these, so I think we should use the pattern, while adding a note in the implementation and manual that this style of interface should only be used for CLI-oriented wrapper interfaces (or "facades").
+---
 
-So I think we could have this in both a new file, as well as in the flake, and that's _even if_ flakes will have a better configurability feature at some point.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402448
+base-commit: 7327564431a1d9c8ee886357c55023a389ed7d97

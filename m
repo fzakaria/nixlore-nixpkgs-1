@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
-Date: Mon, 28 Apr 2025 04:09:57 +0000
-Message-ID: <400088.rc2062860354@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 11:03:23 +0000
+Message-ID: <400088.rc2063429618@nixpkgs.nixlore.dev>
 In-Reply-To: <400088.rc2062728514@nixpkgs.nixlore.dev>
 References: <400088@nixpkgs.nixlore.dev> <400088.rc2062728514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2062860354
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2063429618
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        PrivateTmp = true;
 > +        WorkingDirectory = cfg.package;
 
-If you have set that directive, there must be a reason, isn't it?
-What is weird is that it is set on a read-only directory.
+Pretty sure I just copied this from one of my previous PRs

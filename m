@@ -1,36 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ThomasVitale" <ThomasVitale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katriawm: 23.08 -> 25.04
-Date: Mon, 28 Apr 2025 08:43:24 +0000
-Message-ID: <402476.patch.25b1a2f66f23@nixpkgs.nixlore.dev>
-In-Reply-To: <402476@nixpkgs.nixlore.dev>
-References: <402476@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_graalvm-ce_23.0.2_=E2=86=92_24.0.1?=
+Date: Mon, 28 Apr 2025 08:44:05 +0000
+Message-ID: <402477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402476/commits/25b1a2f66f23fe258d3abac9aab74d7f20a1ce56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402477
+X-GitHub-Login: ThomasVitale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katriawm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ka/katriawm/package.nix b/pkgs/by-name/ka/katriawm/package.nix
-index a283030e352a..280a856daa0e 100644
---- a/pkgs/by-name/ka/katriawm/package.nix
-+++ b/pkgs/by-name/ka/katriawm/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "katriawm";
--  version = "23.08";
-+  version = "25.04";
- 
-   src = fetchzip {
-     url = "https://www.uninformativ.de/git/katriawm/archives/katriawm-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-IWviLboZz421/Amz/QG4o8jYaG8Y/l5PvmvXfK5nzJE=";
-+    hash = "sha256-3cWgLz4BO1X8KkhoQp3hbq5XAx9NzDhsIL3fDSQaG5M=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+- Unstable (25.05)
+
+### Package name
+
+graalvm-ce
+
+### Upstream version
+
+24.0.1
+
+### Nixpkgs version
+
+23.0.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bennyandresen @hlolli @glittershark @ericdallo @thiagokokada
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402477

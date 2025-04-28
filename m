@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "snaakey" <snaakey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forbidden: 12.6 -> 13.2
-Date: Mon, 28 Apr 2025 08:40:34 +0000
-Message-ID: <400696.merged.1745829634@nixpkgs.nixlore.dev>
-In-Reply-To: <400696@nixpkgs.nixlore.dev>
-References: <400696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: init at 0.5.0-rc.5; nixos/matrix-continuwuity: init
+Date: Mon, 28 Apr 2025 09:24:42 +0000
+Message-ID: <400637.c2834583211@nixpkgs.nixlore.dev>
+In-Reply-To: <400637@nixpkgs.nixlore.dev>
+References: <400637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400696
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#issuecomment-2834583211
+X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c94248d44577d6e97d3de786b4cc8d2dcd652ea2.
+I would have preferred if you would have reverted the commits from #397902 and made the changes on top of it but this also works. 
+
+Would you mind adding me to the maintainers list?

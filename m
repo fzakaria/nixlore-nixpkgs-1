@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluesnooze: init at 1.2
-Date: Mon, 28 Apr 2025 20:48:51 +0000
-Message-ID: <402594.c2836556935@nixpkgs.nixlore.dev>
-In-Reply-To: <402594@nixpkgs.nixlore.dev>
-References: <402594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octodns: python3Packages.callPackage -> callPackage, octodns-providers.*: autocall using octodns' python
+Date: Mon, 28 Apr 2025 20:51:51 +0000
+Message-ID: <402602.rc2064645880@nixpkgs.nixlore.dev>
+In-Reply-To: <402602.rc2064549393@nixpkgs.nixlore.dev>
+References: <402602@nixpkgs.nixlore.dev> <402602.rc2064549393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402594#issuecomment-2836556935
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402602#discussion_r2064645880
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
+> @@ -1,26 +1,28 @@
+> [...]
+> +  octodns,
+> +}:
+> +let
+> +  # Export `python` with `octodns` as a module for `octodns-providers`.
+> +  python = python3.override {
+> +    self = python3;
+> +    packageOverrides = final: prev: {
+> +      octodns = python3Packages.toPythonModule octodns;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5424
+and `self = python;` too I believe

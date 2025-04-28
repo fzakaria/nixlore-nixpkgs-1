@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Mon, 28 Apr 2025 10:50:10 +0000
-Message-ID: <388735.r2798874096@nixpkgs.nixlore.dev>
-In-Reply-To: <388735@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/szurubooru: init at 2.5-unstable-2025-02-11
+Date: Mon, 28 Apr 2025 23:39:24 +0000
+Message-ID: <388710.c2837018274@nixpkgs.nixlore.dev>
+In-Reply-To: <388710@nixpkgs.nixlore.dev>
+References: <388710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#pullrequestreview-2798874096
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388710#issuecomment-2837018274
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I would love to see this in 25.05, should I change something or is everything alright?

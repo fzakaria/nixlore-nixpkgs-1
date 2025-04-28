@@ -1,22 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: 2.38.0 -> 2.39.0
-Date: Mon, 28 Apr 2025 11:06:57 +0000
-Message-ID: <402472.rc2063434237@nixpkgs.nixlore.dev>
-In-Reply-To: <402472.rc2063425466@nixpkgs.nixlore.dev>
-References: <402472@nixpkgs.nixlore.dev> <402472.rc2063425466@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nh-clean: takes 1m on boot
+Date: Mon, 28 Apr 2025 11:07:02 +0000
+Message-ID: <402401.c2834886545@nixpkgs.nixlore.dev>
+In-Reply-To: <402401@nixpkgs.nixlore.dev>
+References: <402401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402472#discussion_r2063434237
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402401#issuecomment-2834886545
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8427,7 +8427,6 @@ with pkgs;
->  
->    mold = callPackage ../by-name/mo/mold/package.nix {
->      stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
-> -    tbb = tbb_2021_11;
+> because the service is persistent, if the system was off during the time the service would have run, it will instead run on boot. By default it's weekly, so if the system was off 1 week after the timer previously triggered, it will instead trigger on boot:
 
-Because https://github.com/NixOS/nixpkgs/actions/runs/14703712588/job/41258670022
+This explains everything for me, thanks.

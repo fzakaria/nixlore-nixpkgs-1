@@ -1,15 +1,27 @@
-From: "michel-zimmer" <michel-zimmer@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: spamassassin
-Date: Mon, 28 Apr 2025 06:20:30 +0000
-Message-ID: <401737.c2834095359@nixpkgs.nixlore.dev>
-In-Reply-To: <401737@nixpkgs.nixlore.dev>
-References: <401737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
+Date: Mon, 28 Apr 2025 06:49:03 +0000
+Message-ID: <401753.rc2062992855@nixpkgs.nixlore.dev>
+In-Reply-To: <401753.rc2061149467@nixpkgs.nixlore.dev>
+References: <401753@nixpkgs.nixlore.dev> <401753.rc2061149467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-2834095359
-X-GitHub-Login: michel-zimmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2062992855
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had the exact same problem at the end of last week and now it's working just fine (in the sense of that the local build succeeds - no idea, why it's built locally in the first place instead of downloading from the central cache)
+> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    python3
+> +    ruby
+> +    swig
+> +  ];
+> +
+> +  meta = {
+> +    description = "Math classes and functions for robot applications";
+> +    homepage = "https://gazebosim.org/home";
+
+done

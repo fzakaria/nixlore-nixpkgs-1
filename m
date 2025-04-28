@@ -1,15 +1,27 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam, xivlauncher: Time in game for FFXIV (XIVLauncher) and FFXI (steam) is incorrectly reported
-Date: Sun, 27 Apr 2025 08:47:18 +0000
-Message-ID: <279893.c2833332134@nixpkgs.nixlore.dev>
-In-Reply-To: <279893@nixpkgs.nixlore.dev>
-References: <279893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensuperclone: init at 2.4.1
+Date: Mon, 28 Apr 2025 05:41:39 +0000
+Message-ID: <279900.rc2062920948@nixpkgs.nixlore.dev>
+In-Reply-To: <279900.rc1832183162@nixpkgs.nixlore.dev>
+References: <279900@nixpkgs.nixlore.dev> <279900.rc1832183162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279893#issuecomment-2833332134
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279900#discussion_r2062920948
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still experiencing this issue in VRChat (438100) after #379633 - the value of `$TZ` appears to be correct when checked via starting the game with `env PRESSURE_VESSEL_SHELL=instead %command%` and running `echo $TZ`, but the game uses UTC time. Setting the launch command to `env --unset=TZ %command%` works around the issue.
+> diff --git a/pkgs/by-name/op/opensuperclone/package.nix b/pkgs/by-name/op/opensuperclone/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    gtk3
+> +    libconfig
+> +    libusb1
+> +    libusb-compat-0_1
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeFeature "GIT_REVISION" "nixpkgs")
+
+ping @TomaSajt

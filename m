@@ -1,52 +1,65 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] electron_32-bin: remove
-Date: Mon, 28 Apr 2025 14:41:27 +0000
-Message-ID: <402556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] electron_32-bin: drop
+Date: Mon, 28 Apr 2025 14:41:28 +0000
+Message-ID: <402556.patch.f6050c994128@nixpkgs.nixlore.dev>
+In-Reply-To: <402556@nixpkgs.nixlore.dev>
+References: <402556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402556/commits/f6050c9941282eccb9bc3b1e289146423b264dd2
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously:
-- https://github.com/NixOS/nixpkgs/pull/384809
-
-End of life for `electron_32` was 2025-03-04.
-
-Thanks to https://github.com/NixOS/nixpkgs/pull/395977,  `rg` shows 0 packages using `electron_32`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+End of life on 2025-03-04.
 ---
+ pkgs/development/tools/electron/binary/info.json | 11 -----------
+ pkgs/top-level/all-packages.nix                  |  3 ---
+ 2 files changed, 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402556
-base-commit: 547c144d7d62d4bda771cc74d7c057dbb3de0226
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 1b6af89e9202..544a139a7506 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -1,15 +1,4 @@
+ {
+-    "32": {
+-        "hashes": {
+-            "aarch64-darwin": "67e5f8ce2c395b6b5a4c896ee1f2558b0003d0a54a7f4aef3b7760409ffc5825",
+-            "aarch64-linux": "6b18f435855284852be2b2c1b49e58df380a56784d78b358a13ea77bbace4a8a",
+-            "armv7l-linux": "a067329d55cc6648e9f783fd8b01b93da45ac21892b8096d758b30a87505c1a7",
+-            "headers": "13all8fl0zafswszd6lwlhd7bvflglawpglhwal68vliz5sz0p9a",
+-            "x86_64-darwin": "0499216feffc2ba56438d8c4ac89cf40117baee6335099f5b12457d339f465a6",
+-            "x86_64-linux": "0e1f1540492e48e3b8805f87c5096c3b99995c4c1b581ee57e9c836538bae813"
+-        },
+-        "version": "32.3.3"
+-    },
+     "33": {
+         "hashes": {
+             "aarch64-darwin": "3baba8bb35cd193be1fa7b46c4e0e2191cc345f599894d1e117353a7abdf429c",
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb5d067c88fd..65659a456c49 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7830,20 +7830,17 @@ with pkgs;
+   electron-source = callPackage ../development/tools/electron { };
+ 
+   inherit (callPackages ../development/tools/electron/binary { })
+-    electron_32-bin
+     electron_33-bin
+     electron_34-bin
+     electron_35-bin
+     ;
+ 
+   inherit (callPackages ../development/tools/electron/chromedriver { })
+-    electron-chromedriver_32
+     electron-chromedriver_33
+     electron-chromedriver_34
+     electron-chromedriver_35
+     ;
+ 
+-  electron_32 = electron_32-bin;
+   electron_33 =
+     if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_33 then
+       electron-source.electron_33

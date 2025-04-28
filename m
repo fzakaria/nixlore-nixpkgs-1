@@ -1,107 +1,157 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.litdata: init at 0.2.63
-Date: Mon, 28 Apr 2025 19:06:16 +0000
-Message-ID: <402600.patch.ee8cd7e22851@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyhealth: init at 2.0.1
+Date: Mon, 28 Apr 2025 19:06:17 +0000
+Message-ID: <402600.patch.306920fa3983@nixpkgs.nixlore.dev>
 In-Reply-To: <402600@nixpkgs.nixlore.dev>
 References: <402600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402600/commits/ee8cd7e22851a03414de2902f5a4357ecd97c248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402600/commits/306920fa398337545e91168d3725073c5c85c027
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/litdata/default.nix        | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/litdata/default.nix
+ .../python-modules/pyhealth/default.nix       | 118 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 120 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhealth/default.nix
 
-diff --git a/pkgs/development/python-modules/litdata/default.nix b/pkgs/development/python-modules/litdata/default.nix
+diff --git a/pkgs/development/python-modules/pyhealth/default.nix b/pkgs/development/python-modules/pyhealth/default.nix
 new file mode 100644
-index 000000000000..eec5535495c4
+index 000000000000..8d8b167f0b4b
 --- /dev/null
-+++ b/pkgs/development/python-modules/litdata/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/development/python-modules/pyhealth/default.nix
+@@ -0,0 +1,118 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  boto3,
-+  filelock,
-+  lightning-utilities,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  accelerate,
++  dask,
++  einops,
++  #linear-attention-transformer,
++  litdata,
++  mne,
++  more-itertools,
++  narwhals,
++  networkx,
 +  numpy,
-+  obstore,
-+  requests,
-+  tifffile,
++  #ogb,
++  orjson,
++  pandas,
++  peft,
++  platformdirs,
++  polars,
++  pyarrow,
++  pydantic,
++  rdkit,
++  scikit-learn,
 +  torch,
 +  torchvision,
++  tqdm,
++  transformers,
++  urllib3,
++
++  # checkInputs
 +  pytestCheckHook,
++  writableTmpDirAsHomeHook,
++
++  # optional-dependencies.nlp
++  rapidfuzz,
++  nltk,
++  rouge-score,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "litdata";
-+  version = "0.2.63";
++buildPythonPackage rec {
++  pname = "pyhealth";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Lightning-AI";
-+    repo = "litdata";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6wmMh1I41T4zI74QWl2nuiLE16RtQXRU2WIMpy4DU6w=";
++    owner = "sunlabuiuc";
++    repo = "PyHealth";
++    tag = "v${version}";
++    hash = "sha256-8JpDwtMmfdDLegeq6jNiiTh0MmLjefsfshPHB8d5jyY=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    hatchling
 +  ];
 +
 +  dependencies = [
-+    boto3
-+    filelock
-+    lightning-utilities
++    accelerate
++    dask
++    einops
++    #linear-attention-transformer
++    litdata
++    mne
++    more-itertools
++    narwhals
++    networkx
 +    numpy
-+    obstore
-+    requests
-+    tifffile
++    #ogb
++    orjson
++    pandas
++    peft
++    platformdirs
++    polars
++    pyarrow
++    pydantic
++    rdkit
++    scikit-learn
 +    torch
 +    torchvision
++    tqdm
++    transformers
++    urllib3
++  ] ++ dask.optional-dependencies.complete;
++
++  passthru.optional-dependencies.nlp = [
++    rapidfuzz
++    nltk
++    rouge-score
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonRelaxDeps = true;
 +
++  # Nixpkgs rdkit does not create a -dist-info directory site-packages:
++  #pythonRemoveDeps = [ "rdkit" ];
++  pythonRemoveDeps = [ "rdkit" "ogb" "linear-attention-transformer" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  # tries to write to $HOME
 +  pythonImportsCheck = [
-+    "litdata"
-+    "litdata.cli"
-+    "litdata.cli.handler"
-+    "litdata.debugger"
-+    "litdata.processing"
-+    "litdata.streaming"
-+    "litdata.utilities"
++    "pyhealth"
 +  ];
-+
-+  doCheck = false; # uses lightning_sdk; only available on PyPI
 +
 +  meta = {
-+    description = "Speed up model training by fixing data loading";
-+    homepage = "https://github.com/Lightning-AI/litdata";
-+    changelog = "https://github.com/Lightning-AI/litData/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
++    description = "Deep learning toolkit for healthcare applications";
++    homepage = "https://pyhealth.readthedocs.io";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
-+    mainProgram = "litdata";
 +  };
-+})
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1bb7709eab24..e3d938aa4d96 100644
+index e3d938aa4d96..1af75456d5a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9580,6 +9580,8 @@ self: super: with self; {
+@@ -14718,6 +14718,8 @@ self: super: with self; {
  
-   lit = callPackage ../development/python-modules/lit { };
+   pyhdfe = callPackage ../development/python-modules/pyhdfe { };
  
-+  litdata = callPackage ../development/python-modules/litdata { };
++  pyhealth = callPackage ../development/python-modules/pyhealth { };
 +
-   litecli = callPackage ../development/python-modules/litecli { };
+   pyheck = callPackage ../development/python-modules/pyheck { };
  
-   litellm = callPackage ../development/python-modules/litellm { };
+   pyhelty = callPackage ../development/python-modules/pyhelty { };

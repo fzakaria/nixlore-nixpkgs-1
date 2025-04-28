@@ -1,38 +1,38 @@
 From: "kb" <kim@simple.industries>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] tree-sitter-grammars.tree-sitter-fortran: update
-Date: Mon, 28 Apr 2025 06:56:16 +0000
-Message-ID: <402457.patch.54771563620b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] tree-sitter-grammars.tree-sitter-gleam: update
+Date: Mon, 28 Apr 2025 06:56:17 +0000
+Message-ID: <402457.patch.ec29c01484e1@nixpkgs.nixlore.dev>
 In-Reply-To: <402457@nixpkgs.nixlore.dev>
 References: <402457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402457/commits/54771563620b5298069550975ee13a092cf764fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402457/commits/ec29c01484e13affc1e48402c819266298818630
 X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tree-sitter/grammars/tree-sitter-fortran.json      | 10 +++++-----
+ .../tree-sitter/grammars/tree-sitter-gleam.json        | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fortran.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fortran.json
-index cfc6a0ff44bd..3bf8dcd5c26b 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fortran.json
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fortran.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json
+index 945973f934bd..fa671446114a 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gleam.json
 @@ -1,10 +1,10 @@
  {
-   "url": "https://github.com/stadelmanma/tree-sitter-fortran",
--  "rev": "022b032d31299c5d8336cdfd0ece97de20a609c0",
--  "date": "2025-01-23T13:28:14-05:00",
--  "path": "/nix/store/vncpfx5db12ish9rzf26phj25373nqs4-tree-sitter-fortran",
--  "sha256": "1mncdji60qa9r8jbiywmcid714ylc3gniq25l8mxj1p4zq95nd29",
--  "hash": "sha256-STRbEv7kBtkrokXgaN9g1JNwWmSV+7gkyklhYKJszNY=",
-+  "rev": "d738334e4a21866a1ab81fb3f27f9b0b2ad2e515",
-+  "date": "2025-03-31T19:53:25-04:00",
-+  "path": "/nix/store/kkfr33bp7nvv06fk1k8k845bs69k5wyj-tree-sitter-fortran",
-+  "sha256": "1ajyjr03lbxmwpld55ryl6j661sw8igcmxkg3shffn1yr9rq289n",
-+  "hash": "sha256-NiGBc8o+WOegHm/2yl5EXAdjpKE+l9Lo5bUvOkCWXqo=",
+   "url": "https://github.com/gleam-lang/tree-sitter-gleam",
+-  "rev": "af6043419f5aa0f8b6c2a26db0187aefa46c7f5f",
+-  "date": "2025-02-07T14:27:03Z",
+-  "path": "/nix/store/k54xiiqza536lzgvdw8yizsp6czdalln-tree-sitter-gleam",
+-  "sha256": "0b7k2ah7a29simvvzm3f01vna5lzvv1mi7idvzpc056wjbgnvrg8",
+-  "hash": "sha256-6OVt35LcFMDu3y2eWMPenxZldwBu1L93jToJdaAS8yw=",
++  "rev": "5efbe4fdf199f30a90393196bfbf842d866753c2",
++  "date": "2025-04-21T11:13:08Z",
++  "path": "/nix/store/qh65h13l2hh3rcib80wh7927vjyp61fg-tree-sitter-gleam",
++  "sha256": "1h1xp6k701d2lpwrhpavanz7r23k6967f08qkj5hfdw0br87g9k6",
++  "hash": "sha256-ZqZ3UF6ANweLnBgBd0wyc4h8vlVbXZj5paIFcKa5PcA=",
    "fetchLFS": false,
    "fetchSubmodules": false,
    "deepClone": false,

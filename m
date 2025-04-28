@@ -1,27 +1,29 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: Add functions.escapeSystemdExecArg[s]
-Date: Mon, 28 Apr 2025 09:37:10 +0000
-Message-ID: <401680.rc2063297243@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 09:39:41 +0000
+Message-ID: <401680.rc2063301271@nixpkgs.nixlore.dev>
 In-Reply-To: <401680.patch.6a29cc2ce884@nixpkgs.nixlore.dev>
 References: <401680@nixpkgs.nixlore.dev> <401680.patch.6a29cc2ce884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401680#discussion_r2063297243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401680#discussion_r2063301271
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/functions/default.nix b/pkgs/os-specific/linux/systemd/functions/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -119,31 +119,7 @@ let
 > [...]
-> +
-> +  /**
-> +    Quotes a list of arguments into a single string for use in a Exec* line.
-> +  */
-> +  escapeSystemdExecArgs = concatMapStringsSep " " escapeSystemdExecArg;
-> +in
-> +# Instead of requiring v2, we can make this library conditional on the version as needed.
-> +assert systemd.interfaceVersion == 2;
+> -            throw "escapeSystemdExecArg only allows strings, paths, numbers and derivations";
+> -      in
+> -      replaceStrings [ "%" "$" ] [ "%%" "$$" ] (toJSON s);
+> -
+> -    # Quotes a list of arguments into a single string for use in a Exec*
+> -    # line.
+> -    escapeSystemdExecArgs = concatMapStringsSep " " escapeSystemdExecArg;
+> +    inherit (config.systemd.package.functions) escapeSystemdExecArg escapeSystemdExecArgs;
 
-Where is this 2 coming from? Was there a previous version and we now have another interface?
+Not sure we absolutely need this:
+
+I'm not confident escaping will change (at all), and especially not by someone setting `config.systemd.package` explicitly. We can probably just pull this from `pkgs.systemd`.

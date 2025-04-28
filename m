@@ -1,19 +1,27 @@
-From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dformat: init at 0.15.2
-Date: Mon, 28 Apr 2025 13:55:42 +0000
-Message-ID: <401429.c2835337743@nixpkgs.nixlore.dev>
-In-Reply-To: <401429@nixpkgs.nixlore.dev>
-References: <401429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootspec: generalize the bootspec tooling packaging
+Date: Mon, 28 Apr 2025 14:40:34 +0000
+Message-ID: <401484.rc2063812679@nixpkgs.nixlore.dev>
+In-Reply-To: <401484.rc2061625906@nixpkgs.nixlore.dev>
+References: <401484@nixpkgs.nixlore.dev> <401484.rc2061625906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401429#issuecomment-2835337743
-X-GitHub-Login: ipsavitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401484#discussion_r2063812679
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@awwpotato I have fixed the `--version` flag and added a `versionCheckHook`. 
+> diff --git a/pkgs/by-name/bo/bootspec-lix/package.nix b/pkgs/by-name/bo/bootspec-lix/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  };
+> +
+> +  patches = [
+> +    # https://github.com/DeterminateSystems/bootspec/pull/127
+> +    # Fixes the synthesize tool for aarch64-linux
+> +    (fetchpatch {
+> +      name = "aarch64-support.patch";
+> +      url = "https://github.com/DeterminateSystems/bootspec/commit/1d0e925f360f0199f13422fb7541225fd162fd4f.patch";
 
-When building w/ dub dfmt expects a `bin/dubhash.txt`, which is generated using `git` using git history. `git` is called in `dubhash.d` from dubs `preBuild` phase.
-
-Since there is no git history in the source derivation, I have opted to supply `bin/dubhash.txt` via nix and disabling the prebuild phase in dub by removing it from `dub.json`
+Tagged!

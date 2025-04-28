@@ -1,17 +1,27 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-run0: PAM failure after successful auth
-Date: Fri, 25 Apr 2025 21:28:44 +0000
-Message-ID: <361592.c2831462740@nixpkgs.nixlore.dev>
-In-Reply-To: <361592@nixpkgs.nixlore.dev>
-References: <361592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiveris: init at 5.5.3
+Date: Mon, 28 Apr 2025 12:28:34 +0000
+Message-ID: <361701.rc2063555090@nixpkgs.nixlore.dev>
+In-Reply-To: <361701.patch.f4ec001723a2@nixpkgs.nixlore.dev>
+References: <361701@nixpkgs.nixlore.dev> <361701.patch.f4ec001723a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361592#issuecomment-2831462740
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361701#discussion_r2063555090
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: I think this affects screen unlock with `i3lock`.
+> diff --git a/pkgs/by-name/au/audiveris/package.nix b/pkgs/by-name/au/audiveris/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      --add-flags "-cp '$cp' Audiveris"
+> +
+> +    install -D -m0644 app/res/icon-64.png "$out/share/icons/hicolor/64x64/apps/audiveris.png"
+> +    for size in 16 24 32 48; do
+> +      # set modify/create for reproducible builds
+> +      gm convert app/res/icon-64.png -scale $size +set date:create +set date:modify icon.png
+> +      install -D -m0644 icon.png "$out/share/icons/hicolor/''${size}x$size/apps/audiveris.png"
+> +    done
 
-@dschrempf I've opened https://github.com/NixOS/nixpkgs/issues/401891 to track this, I'm unsure whether it's the same issue. (I think this should _really_ be fixed before 25.05, if at all possible! It would be extremely unfortunate to lock a bunch of people out of their systems on upgrade from 24.11.)
+I am not sure you need the smaller sizes

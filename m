@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_PWAsForFirefox_firefoxpwa_2.13.3_=E2=86=92_?= =?utf-8?q?2.14.1?=
-Date: Fri, 25 Apr 2025 20:34:57 +0000
-Message-ID: <385823.closed.1745613297@nixpkgs.nixlore.dev>
-In-Reply-To: <385823@nixpkgs.nixlore.dev>
-References: <385823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pluthon: 1.0.0 -> 1.1.0
+Date: Mon, 28 Apr 2025 05:11:41 +0000
+Message-ID: <385828.c2834000704@nixpkgs.nixlore.dev>
+In-Reply-To: <385828@nixpkgs.nixlore.dev>
+References: <385828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385823
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385828#issuecomment-2834000704
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/402433

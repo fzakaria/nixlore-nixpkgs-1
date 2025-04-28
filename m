@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk: limit code signing to osx targets
-Date: Mon, 28 Apr 2025 22:45:32 +0000
-Message-ID: <402047.c2836940590@nixpkgs.nixlore.dev>
-In-Reply-To: <402047@nixpkgs.nixlore.dev>
-References: <402047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-lasuite: init at 0.0.9
+Date: Mon, 28 Apr 2025 23:47:47 +0000
+Message-ID: <401770.r2801343112@nixpkgs.nixlore.dev>
+In-Reply-To: <401770@nixpkgs.nixlore.dev>
+References: <401770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402047#issuecomment-2836940590
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770#pullrequestreview-2801343112
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #402669
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

@@ -1,67 +1,70 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.uplc: 1.0.7 -> 1.0.10
-Date: Mon, 28 Apr 2025 05:05:23 +0000
-Message-ID: <402433.patch.c0ff075e471e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] opshin: 0.24.1 -> 0.24.2
+Date: Mon, 28 Apr 2025 05:05:24 +0000
+Message-ID: <402433.patch.cc81296dba7c@nixpkgs.nixlore.dev>
 In-Reply-To: <402433@nixpkgs.nixlore.dev>
 References: <402433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402433/commits/c0ff075e471e9b7e564017ff31f11ecd1662da04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402433/commits/cc81296dba7c7d36df947a9c56416209eee68acd
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uplc/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opshin/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
-index dd8e8cbea634..e9a2874b17c0 100644
---- a/pkgs/development/python-modules/uplc/default.nix
-+++ b/pkgs/development/python-modules/uplc/default.nix
-@@ -8,14 +8,16 @@
-   setuptools,
-   poetry-core,
-   frozendict,
-+  cbor2WithoutCExtensions,
-   cbor2,
-   rply,
-   pycardano,
-+  uplc,
+diff --git a/pkgs/by-name/op/opshin/package.nix b/pkgs/by-name/op/opshin/package.nix
+index 73f663a60815..b5c8c8fcce65 100644
+--- a/pkgs/by-name/op/opshin/package.nix
++++ b/pkgs/by-name/op/opshin/package.nix
+@@ -4,9 +4,20 @@
+   python3,
  }:
  
- buildPythonPackage rec {
-   pname = "uplc";
--  version = "1.0.7";
-+  version = "1.0.10";
+-python3.pkgs.buildPythonApplication rec {
++let
++  python3' = python3.override {
++    self = python3;
++    packageOverrides = (
++      final: prev: {
++        cbor2 = prev.cbor2WithoutCExtensions;
++      }
++    );
++  };
++in
++
++python3'.pkgs.buildPythonApplication rec {
+   pname = "opshin";
+-  version = "0.24.1";
++  version = "0.24.2";
  
    format = "pyproject";
  
-@@ -23,7 +25,7 @@ buildPythonPackage rec {
+@@ -14,10 +25,10 @@ python3.pkgs.buildPythonApplication rec {
      owner = "OpShin";
-     repo = "uplc";
+     repo = "opshin";
      tag = version;
--    hash = "sha256-xK2k0XLybWqyP5Qa2Oby8YBgiiswR++yVK7NPgpdSa0=";
-+    hash = "sha256-Owo4W4jChrdYnz11BbWQdm2SiwFwOJlqjYutuRyjpxs=";
+-    hash = "sha256-+uuTEszA5p/qhvthM3Uje6yX3urbIUAKKfDZ4JXEYYQ=";
++    hash = "sha256-L0vWEXlghXssT9oUw5AYG3/4ALoB/NH90JV8Kdl2n30=";
    };
  
-   propagatedBuildInputs = [
-@@ -37,8 +39,17 @@ buildPythonPackage rec {
-     python-secp256k1-cardano
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with python3'.pkgs; [
+     setuptools
+     poetry-core
+     uplc
+@@ -28,11 +39,6 @@ python3.pkgs.buildPythonApplication rec {
+     ordered-set
    ];
  
-+  # Support cbor2 without C extensions
-+  postPatch = lib.optionalString (!cbor2.withCExtensions) ''
-+    substituteInPlace uplc/ast.py --replace-fail 'from _cbor2' 'from cbor2'
-+  '';
-+
-   pythonImportsCheck = [ "uplc" ];
- 
-+  passthru.tests.withoutCExtensions = uplc.override {
-+    cbor2 = cbor2WithoutCExtensions;
-+  };
-+
+-  pythonRelaxDeps = [
+-    "pluthon"
+-    "uplc"
+-  ];
+-
    meta = with lib; {
-     description = "Python implementation of untyped plutus language core";
-     homepage = "https://github.com/OpShin/uplc";
+     description = "Simple pythonic programming language for Smart Contracts on Cardano";
+     homepage = "https://opshin.dev";

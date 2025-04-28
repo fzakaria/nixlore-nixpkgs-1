@@ -1,17 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openbao: init, 2.2.0 -> 2.2.1
-Date: Mon, 28 Apr 2025 10:13:30 +0000
-Message-ID: <394995.c2834730646@nixpkgs.nixlore.dev>
-In-Reply-To: <394995@nixpkgs.nixlore.dev>
-References: <394995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-viewer: init at 1.10.0
+Date: Mon, 28 Apr 2025 10:31:18 +0000
+Message-ID: <394944.c2834780474@nixpkgs.nixlore.dev>
+In-Reply-To: <394944@nixpkgs.nixlore.dev>
+References: <394944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394995#issuecomment-2834730646
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394944#issuecomment-2834780474
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ofborg is a complete waste of time, it could literally take days now...
-
-That strange because 4 servers are dedicated to ofborg.
+@K900 thanks for the feedback. I'll fix things up and open up a new PR.

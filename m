@@ -1,27 +1,17 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostunnel: fix darwin build, skip included vendor directory
-Date: Mon, 28 Apr 2025 14:52:55 +0000
-Message-ID: <402420.rc2063842377@nixpkgs.nixlore.dev>
-In-Reply-To: <402420.rc2063199158@nixpkgs.nixlore.dev>
-References: <402420@nixpkgs.nixlore.dev> <402420.rc2063199158@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
+Date: Mon, 28 Apr 2025 14:54:32 +0000
+Message-ID: <402297.c2835527573@nixpkgs.nixlore.dev>
+In-Reply-To: <402297@nixpkgs.nixlore.dev>
+References: <402297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402420#discussion_r2063842377
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297#issuecomment-2835527573
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
-> @@ -17,29 +19,31 @@ buildGoModule rec {
-> [...]
-> -    mv $sourceRoot/certstore $sourceRoot/vendor/ghostunnel/
-> -  '';
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    apple-sdk_12
-> +    (darwinMinVersionHook "12.0")
-> +  ];
-> +
-> +  checkFlags = [ "-skip=^Test(ImportDelete|Signer|Certificate)(RSA|ECDSA|EC)$" ];
+This would just be for a sandboxed builder, as in the derivation's `builder` attribute, as opposed to a shell. (I think @Atemu was talking about sandboxed Gradle execution, but I could be wrong).
 
-I added a comment clarifying that and why a platform check for skipping the tests isn't needed.
+If not, yeah, we'll likely need an Android wrapped gradle.

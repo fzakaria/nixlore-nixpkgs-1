@@ -1,18 +1,17 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/siyuan: init module
-Date: Sun, 20 Apr 2025 09:58:31 +0000
-Message-ID: <323617.c2817094683@nixpkgs.nixlore.dev>
-In-Reply-To: <323617@nixpkgs.nixlore.dev>
-References: <323617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/drupal: init
+Date: Mon, 28 Apr 2025 20:17:25 +0000
+Message-ID: <323802.c2836427903@nixpkgs.nixlore.dev>
+In-Reply-To: <323802@nixpkgs.nixlore.dev>
+References: <323802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#issuecomment-2817094683
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323802#issuecomment-2836427903
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you using it with their servers or do you have a nixos service running ?
-> I couldnt find a nixos service in nixpkgs, so just wondering in case you already have been running one.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It's peer to peer. And I've been using the "public network", although it is possible to [self-host one](https://tech.anytype.io/how-to/self-hosting), so I haven't written a service for it.
+https://discourse.nixos.org/t/how-to-develop-an-old-service-from-a-local-nixpkgs/63604/1

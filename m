@@ -1,17 +1,15 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: fix and enable strictDeps
-Date: Mon, 28 Apr 2025 13:20:57 +0000
-Message-ID: <402461.r2799283934@nixpkgs.nixlore.dev>
-In-Reply-To: <402461@nixpkgs.nixlore.dev>
-References: <402461@nixpkgs.nixlore.dev>
+Subject: Re: ferdium: Autostarts even though not part of active system generation
+Date: Mon, 28 Apr 2025 13:21:00 +0000
+Message-ID: <402309.c2835227737@nixpkgs.nixlore.dev>
+In-Reply-To: <402309@nixpkgs.nixlore.dev>
+References: <402309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402461#pullrequestreview-2799283934
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402309#issuecomment-2835227737
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+I don't think we can refer to NixOS specific paths here. This would break in Home-Manager/other Linux. I think declaratively managing autostart is out of scope of the package. This could be a nixos/Home-Manager module instead. That module likely would not touch desktop files that have been added by users manually.

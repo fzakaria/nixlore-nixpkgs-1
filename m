@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.qcheck-multicoretests-util: 0.7 -> 0.8
-Date: Sun, 27 Apr 2025 21:40:21 +0000
-Message-ID: <397788.merged.1745790021@nixpkgs.nixlore.dev>
-In-Reply-To: <397788@nixpkgs.nixlore.dev>
-References: <397788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hunspell: refactor, to by-name and add withDicts helper
+Date: Mon, 28 Apr 2025 09:12:20 +0000
+Message-ID: <397817.r2798623923@nixpkgs.nixlore.dev>
+In-Reply-To: <397817@nixpkgs.nixlore.dev>
+References: <397817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397788
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397817#pullrequestreview-2798623923
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d56c597c63af45b34e16a1a2d37e72617e3e45e1.
+Approved.
+
+Reviewed-by: vlaci <vlaci@users.noreply.github.com>

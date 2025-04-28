@@ -1,23 +1,35 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clash-verge: harden systemd service
-Date: Mon, 28 Apr 2025 12:48:17 +0000
-Message-ID: <401992.r2799179096@nixpkgs.nixlore.dev>
-In-Reply-To: <401992@nixpkgs.nixlore.dev>
-References: <401992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: use fetchYarnBerryDeps
+Date: Mon, 28 Apr 2025 12:56:25 +0000
+Message-ID: <401777.c2835156011@nixpkgs.nixlore.dev>
+In-Reply-To: <401777@nixpkgs.nixlore.dev>
+References: <401777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401992#pullrequestreview-2799179096
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401777#issuecomment-2835156011
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Try NIX_PATH=nixpkgs=/path/to/nixpkgs
+Because the nixpkgs in your NIX_PATH seems to be too old.
 
-I don't know how to run it without root.
+28 Apr 2025 14:14:42 Yurii Izorkin ***@***.***>:
 
-It did solve some problems, so it can be merged now especially when it comes to security problem.
-
-The problems are it tries to use user's home as config path. So we should found a way that permitted it use .local/share/io.github.clash-verge-rev.clash-verge-rev.
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+>
+>      [Image]*Izorkin* left a comment (NixOS/nixpkgs#401777)[https://github.com/NixOS/nixpkgs/pull/401777#issuecomment-2835047171]
+>
+>
+> Error:
+>
+> *       error: undefined variable 'yarn-berry_4'
+>        at «string»:1:176:
+>             1| ***@***.***: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (bundix) (coreutils) (diffutils) (nix-prefetch-github) (gnused) (jq) (yarn-berry_4.yarn-berry-fetcher) ]; } ""
+>              |
+> *
+> —
+> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/401777#issuecomment-2835047171], or unsubscribe[https://github.com/notifications/unsubscribe-auth/BOHJVHECLVSDWNGZKKGX5XT23YLS7AVCNFSM6AAAAAB33ZIAZCVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDQMZVGA2DOMJXGE].
+> You are receiving this because you authored the thread.
+> [Tracking image][https://github.com/notifications/beacon/BOHJVHDYAQQNNSXKQYME2ED23YLS7A5CNFSM6AAAAAB33ZIAZCWGG33NNVSW45C7OR4XAZNMJFZXG5LFINXW23LFNZ2KUY3PNVWWK3TUL5UWJTVI7NRQG.gif]
+>

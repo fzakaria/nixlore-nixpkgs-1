@@ -1,29 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scsh: fix the build against `gcc-14`
-Date: Mon, 28 Apr 2025 22:06:33 +0000
-Message-ID: <402657.c2836839228@nixpkgs.nixlore.dev>
-In-Reply-To: <402657@nixpkgs.nixlore.dev>
-References: <402657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm-gps-map: fix library propagation
+Date: Mon, 28 Apr 2025 22:10:58 +0000
+Message-ID: <402648.r2801113063@nixpkgs.nixlore.dev>
+In-Reply-To: <402648@nixpkgs.nixlore.dev>
+References: <402648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402657#issuecomment-2836839228
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402648#pullrequestreview-2801113063
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks. This looks great.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402657`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- deco
-- pell
-- scsh
-- usync
+Could you please also send the patch upstream and link the PR in a comment in `patches` so that we can track progress?

@@ -1,38 +1,27 @@
-From: "Jeremy Schlatter" <jeremy@jeremyschlatter.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.15.8 -> 1.15.10
-Date: Mon, 28 Apr 2025 04:12:45 +0000
-Message-ID: <402429.patch.28a71b6cf83d@nixpkgs.nixlore.dev>
-In-Reply-To: <402429@nixpkgs.nixlore.dev>
-References: <402429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-up: unbreak
+Date: Mon, 28 Apr 2025 04:18:01 +0000
+Message-ID: <402064.rc2062864419@nixpkgs.nixlore.dev>
+In-Reply-To: <402064.patch.8179f88d4dba@nixpkgs.nixlore.dev>
+References: <402064@nixpkgs.nixlore.dev> <402064.patch.8179f88d4dba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402429/commits/28a71b6cf83d956de38cf74c65bf87ef365bef47
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402064#discussion_r2062864419
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-ethereum/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gi/git-up/package.nix b/pkgs/by-name/gi/git-up/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  ];
+> +
+> +  build-system = with python3Packages; [
+> +    poetry-core
+> +  ];
+> +
+> +  # required in PATH for tool to work
+> +  propagatedBuildInputs = [ gitMinimal ];
 
-diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
-index c65b636eb1a3..aff5a2ff0333 100644
---- a/pkgs/by-name/go/go-ethereum/package.nix
-+++ b/pkgs/by-name/go/go-ethereum/package.nix
-@@ -18,13 +18,13 @@ let
- in
- buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.15.8";
-+  version = "1.15.10";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-dEGPObm3Hy2MHOYrk+lga0PAeHrdSt0jfsTrk74wCUA=";
-+    hash = "sha256-QVgi4IDPDGlvg8J3Wwrjtzkd6eYi3aAwU8IJbnIr5fU=";
-   };
- 
-   proxyVendor = true;
+I don't think this is the right place for this. Perhaps @GaetanLepage could confirm this ?

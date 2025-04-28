@@ -1,8 +1,8 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-tecla: 47.0 -> 48.0.2
-Date: Mon, 28 Apr 2025 15:24:35 +0000
-Message-ID: <402464.closed.1745853875@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 15:24:37 +0000
+Message-ID: <402464.reopened.1745853877@nixpkgs.nixlore.dev>
 In-Reply-To: <402464@nixpkgs.nixlore.dev>
 References: <402464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

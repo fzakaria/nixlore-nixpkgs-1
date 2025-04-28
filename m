@@ -1,57 +1,59 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python313Packages.meds-transforms: init at 0.6.1
-Date: Mon, 28 Apr 2025 19:48:41 +0000
-Message-ID: <402605.patch.17c0de145317@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python313Packages.meds-extract: init at 0.5.0
+Date: Mon, 28 Apr 2025 19:48:42 +0000
+Message-ID: <402605.patch.6f96311d9e70@nixpkgs.nixlore.dev>
 In-Reply-To: <402605@nixpkgs.nixlore.dev>
 References: <402605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402605/commits/17c0de1453171185f6c44e96773c7398e319cb70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402605/commits/6f96311d9e70a47207d3d5b629c791d384be8cfe
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../meds-transforms/default.nix               | 79 +++++++++++++++++++
+ .../python-modules/meds-extract/default.nix   | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/python-modules/meds-transforms/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meds-extract/default.nix
 
-diff --git a/pkgs/development/python-modules/meds-transforms/default.nix b/pkgs/development/python-modules/meds-transforms/default.nix
+diff --git a/pkgs/development/python-modules/meds-extract/default.nix b/pkgs/development/python-modules/meds-extract/default.nix
 new file mode 100644
-index 000000000000..31edaf6d5a84
+index 000000000000..bc5446c7d5a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/meds-transforms/default.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/development/python-modules/meds-extract/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  setuptools-scm,
-+  filelock,
 +  hydra-core,
 +  meds,
-+  meds-testing-helpers,
++  meds-transforms,
 +  numpy,
 +  polars,
-+  pretty-print-directory,
 +  pyarrow,
++  universal-pathlib,
++  hydra-joblib-launcher,
++  meds-testing-helpers,
 +  pytestCheckHook,
 +  pytest-cov-stub,
++  pytest-notebook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "meds-transforms";
-+  version = "0.6.1";
++  pname = "meds-extract";
++  version = "0.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "mmcdermott";
-+    repo = "MEDS_transforms";
-+    tag = version;
-+    hash = "sha256-72PQK0MUC3hEDclvvkgV+t6LipyiGWqYew9ik9TOJM4=";
++    repo = "MEDS_extract";
++    rev = version;
++    hash = "sha256-/cALKE+xoGlneMMl+QK6soGwMMK4WgGgL2F8UqquDsQ=";
 +  };
 +
 +  build-system = [
@@ -60,59 +62,59 @@ index 000000000000..31edaf6d5a84
 +  ];
 +
 +  dependencies = [
-+    filelock
 +    hydra-core
 +    meds
-+    meds-testing-helpers
++    meds-transforms
 +    numpy
 +    polars
-+    pretty-print-directory
 +    pyarrow
++    universal-pathlib
 +  ];
-+
-+  pythonRelaxDeps = [ "polars" ];
 +
 +  nativeCheckInputs = [
++    hydra-joblib-launcher
++    meds-testing-helpers
++    meds-transforms
 +    pytestCheckHook
 +    pytest-cov-stub
++    pytest-notebook
 +  ];
-+
-+  pytestFlagsArray = [ "tests" ];
 +
 +  preCheck = ''
-+    export PATH=$out/bin:$PATH
++    rm -rf src/
 +  '';
 +
-+  disabledTests = [
-+    # requires unpackaged optional dependencies
-+    "test_example_pipeline_parallel"
-+    # tries to run pip
-+    "test_simple_example_pipeline"
-+  ];
++  optional-dependencies = {
++    local_parallelism = [
++      hydra-joblib-launcher
++    ];
++    # Not in nixpkgs:
++    # slurm_parallelism = [
++    #   hydra-submitit-launcher
++    # ];
++  };
 +
 +  pythonImportsCheck = [
-+    "MEDS_transforms"
++    "MEDS_extract"
 +  ];
 +
 +  meta = {
-+    description = "Simple set of Polars-based ETL and transformation functions for MEDS data";
-+    homepage = "https://github.com/mmcdermott/MEDS_transforms";
-+    changelog = "https://github.com/mmcdermott/MEDS_transforms/releases/tag/${src.tag}";
-+    mainProgram = "MEDS_transform-pipeline";
++    description = "Helpers to aid in building ETLs for MEDS datasets leveraging the MEDS-Transforms library";
++    homepage = "https://github.com/mmcdermott/MEDS_extract.git";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b5b17f90e81e..5540dcb785b2 100644
+index 5540dcb785b2..3e8abdbdb1cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9215,6 +9215,8 @@ self: super: with self; {
+@@ -9213,6 +9213,8 @@ self: super: with self; {
  
+   meds = callPackage ../development/python-modules/meds { };
+ 
++  meds-extract = callPackage ../development/python-modules/meds-extract { };
++
    meds-testing-helpers = callPackage ../development/python-modules/meds-testing-helpers { };
  
-+  meds-transforms = callPackage ../development/python-modules/meds-transforms { };
-+
-   medvol = callPackage ../development/python-modules/medvol { };
- 
-   meeko = callPackage ../development/python-modules/meeko { };
+   meds-transforms = callPackage ../development/python-modules/meds-transforms { };

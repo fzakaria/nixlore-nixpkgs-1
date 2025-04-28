@@ -1,69 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwarf-fortress-packages.dwarf-fortress-original: 51.10 -> 51.11
-Date: Mon, 28 Apr 2025 23:08:58 +0000
-Message-ID: <402671.patch.b650259db6c2@nixpkgs.nixlore.dev>
-In-Reply-To: <402671@nixpkgs.nixlore.dev>
-References: <402671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flowmc: 0.4.3 -> 0.4.4
+Date: Mon, 28 Apr 2025 23:10:03 +0000
+Message-ID: <402672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402671/commits/b650259db6c2450854ab804020fda72deb98c9c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402672
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/dwarf-fortress/df.lock.json | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+Version bump
 
-diff --git a/pkgs/games/dwarf-fortress/df.lock.json b/pkgs/games/dwarf-fortress/df.lock.json
-index ff5d22df9714..10234e0ef97a 100644
---- a/pkgs/games/dwarf-fortress/df.lock.json
-+++ b/pkgs/games/dwarf-fortress/df.lock.json
-@@ -1,28 +1,28 @@
- {
-   "game": {
-     "latest": {
--      "linux": "51.10",
-+      "linux": "51.11",
-       "darwin": "0.47.05"
-     },
-     "versions": {
--      "51.10": {
-+      "51.11": {
-         "df": {
--          "version": "51.10",
-+          "version": "51.11",
-           "urls": {
-             "linux": {
--              "url": "https://www.bay12games.com/dwarves/df_51_10_linux.tar.bz2",
--              "outputHash": "sha256-r4dadc/nch2smNHt4Ixa2FG2Sc1NFmY88iSnFFeMcz0="
-+              "url": "https://www.bay12games.com/dwarves/df_51_11_linux.tar.bz2",
-+              "outputHash": "sha256-51cwIFMm5cwSaXjjhpz4pS3D8B5/Mt5+k1ALu1F+JWc="
-             }
-           }
-         },
-         "hack": {
--          "version": "51.10-r1",
-+          "version": "51.11-r1.2",
-           "git": {
-             "url": "https://github.com/DFHack/dfhack.git",
--            "revision": "51.10-r1",
--            "outputHash": "sha256-TsgafCiLX/IZXgBdqQaRt7hmATwKz80x2xclCwdE3fM="
-+            "revision": "51.11-r1.2",
-+            "outputHash": "sha256-x8zY8IGDhnyoeNz24Mt00o+2XLzSHZG165MXQHXW+YA="
-           },
--          "xmlRev": "ec3ab067aef716817d9c5b84a6fb85bc22516caa"
-+          "xmlRev": "6502bdefd1796315365a7bb58e30e0ce34359bea"
-         }
-       },
-       "50.15": {
-@@ -96,7 +96,7 @@
-     }
-   },
-   "therapist": {
--    "version": "42.1.12",
-+    "version": "42.1.13",
-     "maxDfVersion": "51.10",
-     "git": {
-       "url": "https://github.com/Dwarf-Therapist/Dwarf-Therapist.git",
+EDIT: [changelog](https://github.com/kazewong/flowMC/releases/tag/flowMC-0.4.4)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402672
+base-commit: 762ef01a365a62d1c414623e79f4f397ffa4e4e0

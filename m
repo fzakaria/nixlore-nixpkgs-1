@@ -1,12 +1,12 @@
 From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] user error: webdav: update example
-Date: Mon, 28 Apr 2025 17:26:04 +0000
-Message-ID: <402581.c2835967961@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 17:27:02 +0000
+Message-ID: <402581.c2835970124@nixpkgs.nixlore.dev>
 In-Reply-To: <402581@nixpkgs.nixlore.dev>
 References: <402581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581#issuecomment-2835967961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402581#issuecomment-2835970124
 X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

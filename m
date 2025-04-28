@@ -1,27 +1,22 @@
 From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/i18n: add `extraLocales` option
-Date: Mon, 28 Apr 2025 13:46:01 +0000
-Message-ID: <356477.rc2063695315@nixpkgs.nixlore.dev>
-In-Reply-To: <356477.rc2063220000@nixpkgs.nixlore.dev>
-References: <356477@nixpkgs.nixlore.dev> <356477.rc2063220000@nixpkgs.nixlore.dev>
+Date: Mon, 28 Apr 2025 13:46:14 +0000
+Message-ID: <356477.rc2063696023@nixpkgs.nixlore.dev>
+In-Reply-To: <356477.rc2063222776@nixpkgs.nixlore.dev>
+References: <356477@nixpkgs.nixlore.dev> <356477.rc2063222776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#discussion_r2063695315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#discussion_r2063696023
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-> @@ -100,6 +118,25 @@
-> [...]
-> +              )
-> +          )) != [ ]
-> +        )
-> +        ''
-> +          It looks like that you've overriden `i18n.supportedLocales`, but
-> +          forgot to include some locales specified in `i18n.defaultLocale`,
-> +          `i18n.extraLocales` or `i18n.extraLocaleSettings`. If you're trying to
-> +          install additional locales, use `i18n.extraLocales` instead.
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -344,6 +344,8 @@
+>  
+>  ## Other Notable Changes {#sec-nixpkgs-release-25.05-notable-changes}
+>  
+> +- `i18n.extraLocales` should now be the preferred way to install additional locales. `i18n.supportedLocales` is now considered an implementation detail and hidden from the documentation, but the option will still continue to work.
 
-Ok, improved the message.
+Added the warning.

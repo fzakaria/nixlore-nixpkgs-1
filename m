@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: 7.10.0 -> 7.10.1
-Date: Sun, 27 Apr 2025 18:16:40 +0000
-Message-ID: <396024.merged.1745777800@nixpkgs.nixlore.dev>
-In-Reply-To: <396024@nixpkgs.nixlore.dev>
-References: <396024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bezier: init at 2024.6.20
+Date: Mon, 28 Apr 2025 08:15:57 +0000
+Message-ID: <396039.c2834367019@nixpkgs.nixlore.dev>
+In-Reply-To: <396039@nixpkgs.nixlore.dev>
+References: <396039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396024
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#issuecomment-2834367019
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fdd0d71b171f8aa5f2d913451397aab40cf89e6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2353

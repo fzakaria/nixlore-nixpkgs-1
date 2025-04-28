@@ -1,27 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-tui: adopt, move to by-name, modernize
-Date: Mon, 28 Apr 2025 21:05:02 +0000
-Message-ID: <402310.rc2064730018@nixpkgs.nixlore.dev>
-In-Reply-To: <402310.patch.8db91291321b@nixpkgs.nixlore.dev>
-References: <402310@nixpkgs.nixlore.dev> <402310.patch.8db91291321b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snazy: 0.55.0 -> 0.56.0
+Date: Mon, 28 Apr 2025 21:05:11 +0000
+Message-ID: <402537.r2800924760@nixpkgs.nixlore.dev>
+In-Reply-To: <402537@nixpkgs.nixlore.dev>
+References: <402537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402310#discussion_r2064730018
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402537#pullrequestreview-2800924760
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twitch-tui/package.nix b/pkgs/by-name/tw/twitch-tui/package.nix
-> @@ -5,19 +5,16 @@
-> [...]
->    pname = "twitch-tui";
->    version = "2.6.19";
->  
->    src = fetchFromGitHub {
->      owner = "Xithrius";
-> -    repo = pname;
-> -    tag = "v${version}";
-> +    repo = finalAttrs.pname;
+Approved.
 
-referencing pname is bad, see https://github.com/NixOS/nixpkgs/issues/277994
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,37 +1,19 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabiew: fix hash
-Date: Mon, 28 Apr 2025 14:00:01 +0000
-Message-ID: <402547.patch.b0a858864a5d@nixpkgs.nixlore.dev>
-In-Reply-To: <402547@nixpkgs.nixlore.dev>
-References: <402547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coiled: fix license
+Date: Mon, 28 Apr 2025 14:01:21 +0000
+Message-ID: <402534.c2835355213@nixpkgs.nixlore.dev>
+In-Reply-To: <402534@nixpkgs.nixlore.dev>
+References: <402534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402547/commits/b0a858864a5df94c276c10fd249133f8f461cab5
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402534#issuecomment-2835355213
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems tabiew replaced their tag 0.9.0 with the following commit,
-which invalidates the current hash.
-Originally the tag pointed at c5b506231f562be62f6cf57c0090045b93a1aa1d,
-now it points at ce3037dbc0a7b72117f9482a09aee0555f400d24.
----
- pkgs/by-name/ta/tabiew/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Sure, but I am completely unable to find the slightest other mention of this license on their official website and on Pypi. Also, the code seems not available.
 
-diff --git a/pkgs/by-name/ta/tabiew/package.nix b/pkgs/by-name/ta/tabiew/package.nix
-index 24f402dcbf6c..2ff18651d061 100644
---- a/pkgs/by-name/ta/tabiew/package.nix
-+++ b/pkgs/by-name/ta/tabiew/package.nix
-@@ -11,8 +11,8 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "shshemi";
-     repo = "tabiew";
--    rev = "v${version}";
--    hash = "sha256-FDHK1tEioV7KxlYhPfF+MTub45f0G+ZPvbi0CMeMBOs=";
-+    tag = "v${version}";
-+    hash = "sha256-eGSlRFcSkQPXmnHQM81UYBokvH6dIn9EhrFbSfsJ22I=";
-   };
- 
-   useFetchCargoVendor = true;
+Thanks @GaetanLepage ! I think the code is not open source ([my earlier comment](https://github.com/NixOS/nixpkgs/pull/383626#discussion_r1963587509)). However if the maintainers of the coiled has chosen BSD-3 on conda then we should keep the same not other way round. I would assume they have missed to add the license on pypi.
+
+Meanwhile I have opened an [issue](https://github.com/coiled/feedback/issues/322) , lets wait for their answer.

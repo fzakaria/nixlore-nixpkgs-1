@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
-Date: Mon, 28 Apr 2025 13:40:06 +0000
-Message-ID: <402297.c2835284108@nixpkgs.nixlore.dev>
-In-Reply-To: <402297@nixpkgs.nixlore.dev>
-References: <402297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Mon, 28 Apr 2025 13:42:00 +0000
+Message-ID: <402086.c2835290633@nixpkgs.nixlore.dev>
+In-Reply-To: <402086@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297#issuecomment-2835284108
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2835290633
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FHS wrap the builder in my Android sandboxes
-
-If we are talking about FHS wrapping android studio, it will make it harder to use the integrated terminal. For example, sudo won't work inside the container.
+@dtomvan did i miss something from your patch? failing for me

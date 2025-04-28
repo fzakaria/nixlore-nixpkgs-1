@@ -1,43 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "poseidon-rises" <poseidon-rises@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.sse-starlette: 2.2.1 -> 2.3.3
-Date: Mon, 28 Apr 2025 20:38:42 +0000
-Message-ID: <402631.patch.0b5855f03faa@nixpkgs.nixlore.dev>
-In-Reply-To: <402631@nixpkgs.nixlore.dev>
-References: <402631@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/modules/programs/uutils-coreutils.nix
+Date: Mon, 28 Apr 2025 20:38:49 +0000
+Message-ID: <402632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402631/commits/0b5855f03faa3ba4a2dda48dd4bb0cef7aba9feb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402632
+X-GitHub-Login: poseidon-rises
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sysid/sse-starlette/compare/refs/tags/v2.2.1...refs/tags/v2.3.3
+### Nixpkgs version
 
-Changelog: https://github.com/sysid/sse-starlette/blob/v2.3.3/CHANGELOG.md
+- Unstable (25.05)
+
+### Describe the proposed module
+
+A module that allows users to override the default `coreutils` package with the rust rewrite `uutils-coreutils`. 
+
+### Additional context
+
+### Notify maintainers
+
+@siraben
+
 ---
- pkgs/development/python-modules/sse-starlette/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sse-starlette/default.nix b/pkgs/development/python-modules/sse-starlette/default.nix
-index 9c3abbd7674d..2cea19d5da08 100644
---- a/pkgs/development/python-modules/sse-starlette/default.nix
-+++ b/pkgs/development/python-modules/sse-starlette/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "sse-starlette";
--  version = "2.2.1";
-+  version = "2.3.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "sysid";
-     repo = "sse-starlette";
-     tag = "v${version}";
--    hash = "sha256-gBwr4WHJXlh/G3qGbZUPD3pKeX1CI1iTlrI91MVmnJY=";
-+    hash = "sha256-dflXjMOFBnQI794iK8o55oFxpuuBP+26suOZzqzLD/Q=";
-   };
- 
-   build-system = [ setuptools ];
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402632

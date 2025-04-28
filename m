@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-backgrounds: 47.0 -> 48.0
-Date: Mon, 28 Apr 2025 12:38:28 +0000
-Message-ID: <402531.patch.292cfc8d8eb8@nixpkgs.nixlore.dev>
-In-Reply-To: <402531@nixpkgs.nixlore.dev>
-References: <402531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Mon, 28 Apr 2025 12:39:11 +0000
+Message-ID: <402086.c2835111814@nixpkgs.nixlore.dev>
+In-Reply-To: <402086@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402531/commits/292cfc8d8eb8982d223edfabaf9d36f1e8654202
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2835111814
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-backgrounds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gn/gnome-backgrounds/package.nix b/pkgs/by-name/gn/gnome-backgrounds/package.nix
-index c2622183607d..b727b46f8cb2 100644
---- a/pkgs/by-name/gn/gnome-backgrounds/package.nix
-+++ b/pkgs/by-name/gn/gnome-backgrounds/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-backgrounds";
--  version = "47.0";
-+  version = "48.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-backgrounds/${lib.versions.major version}/gnome-backgrounds-${version}.tar.xz";
--    hash = "sha256-h0pKOcQmFzb2qFRyKDNAC2EkQcRoGqWYLZCxWryckf0=";
-+    hash = "sha256-LWuqAR7peATHVh9+HL2NR2PjC1W4gY3aePn3WvuNjQU=";
-   };
- 
-   patches = [
+Looks like a locale issue
+```
+CliEvaluatorTest > eval file with non-ASCII name() FAILED
+    java.nio.file.InvalidPathException: Malformed input or input contains unmappable characters: 🤬
+        at java.base/sun.nio.fs.UnixPath.encode(UnixPath.java:129)
+        at java.base/sun.nio.fs.UnixPath.<init>(UnixPath.java:76)
+        at java.base/sun.nio.fs.UnixFileSystem.getPath(UnixFileSystem.java:312)
+        at java.base/java.nio.file.Path.resolve(Path.java:516)
+        at org.pkl.cli.CliEvaluatorTest.eval file with non-ASCII name(CliEvaluatorTest.kt:1503)
+```

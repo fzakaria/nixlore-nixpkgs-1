@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] positron-bin: 2025.04.0-64 -> 2025.05.0-75
-Date: Mon, 28 Apr 2025 20:41:59 +0000
-Message-ID: <402319.merged.1745872919@nixpkgs.nixlore.dev>
-In-Reply-To: <402319@nixpkgs.nixlore.dev>
-References: <402319@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_positron-bin_2025.04.0-64_=E2=86=92_2025.04?= =?utf-8?q?.0-250?=
+Date: Mon, 28 Apr 2025 20:42:00 +0000
+Message-ID: <402293.closed.1745872920@nixpkgs.nixlore.dev>
+In-Reply-To: <402293@nixpkgs.nixlore.dev>
+References: <402293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402293
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a9992bd6a16d303ce272859bedf03b8b019011.
+Closed.

@@ -1,51 +1,173 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.jupyterhub: 5.2.1 -> 5.3.0, cleanup
-Date: Mon, 28 Apr 2025 08:38:03 +0000
-Message-ID: <402473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.jupyterhub: cleanup
+Date: Mon, 28 Apr 2025 08:38:04 +0000
+Message-ID: <402473.patch.f7543da62877@nixpkgs.nixlore.dev>
+In-Reply-To: <402473@nixpkgs.nixlore.dev>
+References: <402473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402473/commits/f7543da6287768922fe39444ca0982396fe6f0e0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.jupyterhub: cleanup**
-- **python312Packages.jupyterhub: 5.2.1 -> 5.3.0**
-- **python312Packages.batchspawner: fix**
-
 ---
+ .../python-modules/jupyterhub/default.nix     | 88 +++++++++++--------
+ 1 file changed, 50 insertions(+), 38 deletions(-)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402473
-base-commit: 1b58ccc94b682b8f89fe070ba865ef57f6e087f8
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+index 0e1fa2f5bc22..2556be5d4b0d 100644
+--- a/pkgs/development/python-modules/jupyterhub/default.nix
++++ b/pkgs/development/python-modules/jupyterhub/default.nix
+@@ -1,42 +1,51 @@
+ {
+   lib,
+-  stdenv,
+-  alembic,
+-  async-generator,
+-  beautifulsoup4,
+   buildPythonPackage,
+-  certipy,
+-  configurable-http-proxy,
+-  cryptography,
+   fetchFromGitHub,
+   fetchNpmDeps,
++  configurable-http-proxy,
++
++  # nativeBuildInputs
++  nodejs,
++  npmHooks,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
++  alembic,
++  certipy,
+   idna,
+-  importlib-metadata,
+   jinja2,
+-  jsonschema,
+   jupyter-events,
+-  jupyterlab,
+-  mock,
+-  nbclassic,
+-  nodejs,
+-  npmHooks,
+   oauthlib,
+   packaging,
+   pamela,
+-  playwright,
+   prometheus-client,
+   pydantic,
+-  pytest-asyncio,
+-  pytestCheckHook,
+   python-dateutil,
+-  pythonOlder,
+   requests,
+-  requests-mock,
+-  setuptools,
+-  setuptools-scm,
+   sqlalchemy,
+   tornado,
+   traitlets,
++  pythonOlder,
++  async-generator,
++  importlib-metadata,
++
++  # tests
++  addBinToPathHook,
++  beautifulsoup4,
++  cryptography,
++  jsonschema,
++  jupyterlab,
++  mock,
++  nbclassic,
++  playwright,
++  pytest-asyncio,
++  pytestCheckHook,
++  requests-mock,
++  versionCheckHook,
+   virtualenv,
+ }:
+ 
+@@ -45,8 +54,6 @@ buildPythonPackage rec {
+   version = "5.2.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "jupyterhub";
+     repo = "jupyterhub";
+@@ -60,13 +67,15 @@ buildPythonPackage rec {
+   };
+ 
+   postPatch = ''
+-    substituteInPlace jupyterhub/proxy.py --replace-fail \
+-      "'configurable-http-proxy'" \
+-      "'${configurable-http-proxy}/bin/configurable-http-proxy'"
++    substituteInPlace jupyterhub/proxy.py \
++      --replace-fail \
++        "'configurable-http-proxy'" \
++        "'${lib.getExe configurable-http-proxy}'"
+ 
+-    substituteInPlace jupyterhub/tests/test_proxy.py --replace-fail \
+-      "'configurable-http-proxy'" \
+-      "'${configurable-http-proxy}/bin/configurable-http-proxy'"
++    substituteInPlace jupyterhub/tests/test_proxy.py \
++      --replace-fail \
++        "'configurable-http-proxy'" \
++        "'${lib.getExe configurable-http-proxy}'"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -102,7 +111,10 @@ buildPythonPackage rec {
+       importlib-metadata
+     ];
+ 
++  pythonImportsCheck = [ "jupyterhub" ];
++
+   nativeCheckInputs = [
++    addBinToPathHook
+     beautifulsoup4
+     cryptography
+     jsonschema
+@@ -124,12 +136,10 @@ buildPythonPackage rec {
+     ))
+     pytestCheckHook
+     requests-mock
++    versionCheckHook
+     virtualenv
+   ];
+-
+-  preCheck = ''
+-    export PATH=$out/bin:$PATH;
+-  '';
++  versionCheckProgramArg = "--version";
+ 
+   disabledTests = [
+     # Tries to install older versions through pip
+@@ -164,13 +174,15 @@ buildPythonPackage rec {
+     "jupyterhub/tests/test_user.py"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Serves multiple Jupyter notebook instances";
+     homepage = "https://github.com/jupyterhub/jupyterhub";
+     changelog = "https://github.com/jupyterhub/jupyterhub/blob/${version}/docs/source/reference/changelog.md";
+-    license = licenses.bsd3;
+-    teams = [ teams.jupyter ];
+-    # darwin: E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
+-    broken = stdenv.hostPlatform.isDarwin;
++    license = lib.licenses.bsd3;
++    teams = [ lib.teams.jupyter ];
++    badPlatforms = [
++      # E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
++      lib.systems.inspect.patterns.isDarwin
++    ];
+   };
+ }

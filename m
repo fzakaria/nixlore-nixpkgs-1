@@ -1,15 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.pygount
-Date: Mon, 28 Apr 2025 09:34:23 +0000
-Message-ID: <400462.closed.1745832863@nixpkgs.nixlore.dev>
-In-Reply-To: <400462@nixpkgs.nixlore.dev>
-References: <400462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: 2.36.0 -> 2.49.0
+Date: Mon, 28 Apr 2025 09:52:05 +0000
+Message-ID: <400339.merged.1745833925@nixpkgs.nixlore.dev>
+In-Reply-To: <400339@nixpkgs.nixlore.dev>
+References: <400339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400462
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400339
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 809f72da5fe613c27440c30000dbb47ba53e6850.

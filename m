@@ -1,10 +1,10 @@
 From: "ThomasVitale" <ThomasVitale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_graalvm-ce_23.0.2_=E2=86=92_24.0.1?=
-Date: Mon, 28 Apr 2025 08:44:05 +0000
-Message-ID: <402477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_openjdk_23.0.2+7_=E2=86=92_24.0.1?=
+Date: Mon, 28 Apr 2025 08:44:09 +0000
+Message-ID: <402478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402478
 X-GitHub-Login: ThomasVitale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-graalvm-ce
+openjdk
 
 ### Upstream version
 
@@ -24,7 +24,7 @@ graalvm-ce
 
 ### Nixpkgs version
 
-23.0.2
+23.0.2+7
 
 ### Changelog
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@bennyandresen @hlolli @glittershark @ericdallo @thiagokokada
+@edwtjo @Infinidoge @chayleaf @FliegendeWurst @Infinidoge @tomodachi94
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/402477
+GitHub: https://github.com/NixOS/nixpkgs/issues/402478

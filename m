@@ -1,17 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nh-clean: takes 1m on boot
-Date: Mon, 28 Apr 2025 07:24:17 +0000
-Message-ID: <402401.c2834224377@nixpkgs.nixlore.dev>
-In-Reply-To: <402401@nixpkgs.nixlore.dev>
-References: <402401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Mon, 28 Apr 2025 07:26:43 +0000
+Message-ID: <402086.rc2063046397@nixpkgs.nixlore.dev>
+In-Reply-To: <402086.rc2062882079@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev> <402086.rc2062882079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402401#issuecomment-2834224377
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2063046397
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jf-uu but the timer won't trigger the service until it's due, and their `blame` shows the time for the service itself.
+> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  kotlin,
+> +  nix-update-script,
+> +}:
+> +let
+> +  jdk = temurin-bin-21;
+> +  gradleOverlay = gradle.override { java = jdk; };
+> +  kotlinOverlay = kotlin.override { jre = jdk; };
+> +  commitHash = "8bd738e";
 
-Anyway, while I was looking in my logs (my cleanup was scheduled for yesterday), `nh-clean.service` also took a bit more than a minute. The longest specimens were `papirus-icon-theme` (2s), some unnamed sources (x10, between 2-3s; I think these were copies of Nixpkgs, as I was doing a lots of PRs last week), and unused links (11s).
+that's a good point will think about it although it would have been nicer if you said this in the first message, as it was not clear at all what you were talking about.

@@ -1,38 +1,86 @@
-From: "mike7d7" <mike7d7@proton.me>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jftui: 0.7.2 -> 0.7.4
-Date: Sun, 27 Apr 2025 23:55:42 +0000
-Message-ID: <402400.patch.8206f2382456@nixpkgs.nixlore.dev>
-In-Reply-To: <402400@nixpkgs.nixlore.dev>
-References: <402400@nixpkgs.nixlore.dev>
+Subject: nixos/nh-clean: takes 1m on boot
+Date: Mon, 28 Apr 2025 00:10:21 +0000
+Message-ID: <402401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402400/commits/8206f2382456f43b4ac36643c6bfe247b58bbd5a
-X-GitHub-Login: mike7d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402401
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jf/jftui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/jf/jftui/package.nix b/pkgs/by-name/jf/jftui/package.nix
-index 7bc4cbb10639..fcd40cab52cb 100644
---- a/pkgs/by-name/jf/jftui/package.nix
-+++ b/pkgs/by-name/jf/jftui/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jftui";
--  version = "0.7.2";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "Aanok";
-     repo = "jftui";
-     rev = "v${version}";
--    sha256 = "sha256-w5DK9B3D3/9VExAQktigVPim33VfpoQPHUZefAS3pWQ=";
-+    sha256 = "sha256-Tgiwhdo87uqVwpOvNXRdvFTfkbf9dfSNQDlGx29S2II=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Describe the bug
+
+I am not sure if this is even valid, but I got curious about my boot time and run `systemd-analyze blame`. Then I saw this
+```
+1min 44.955s nh-clean.service
+```
+
+### Steps to reproduce
+
+Run `systemd-analyze blame`???
+
+### Expected behaviour
+
+It should not even be triggered at boot
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.3-zen1, NixOS, 25.05 (Warbler), 25.05.20250424.f771eb4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.0-dev-pre20250426-9cc0cda
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/perchun/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/perchun/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/perchun/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/perchun/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/cc2n7fww3jinnrmnq2xv2qpvgflhb299-lix-2.93.0-dev-pre20250426-9cc0cda/share`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+
+### Notify maintainers
+
+@NotAShelf @viperML
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402401

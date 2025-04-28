@@ -1,41 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knot-resolver: nit fixes
-Date: Mon, 28 Apr 2025 16:15:10 +0000
-Message-ID: <402568.patch.bbdb7a3914e4@nixpkgs.nixlore.dev>
-In-Reply-To: <402568@nixpkgs.nixlore.dev>
-References: <402568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darktable: libsoup_2_4 is needed for the maps module. Fixes #402543
+Date: Mon, 28 Apr 2025 16:20:25 +0000
+Message-ID: <402569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402568/commits/bbdb7a3914e4de198d93a3f2e0e750c231a8ff61
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402569
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/knot-resolver/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Add `libsoup_2_4` back in so that the maps module appears in the applicaiton. Note that cmake doesn't seem to complain when libsoup is removed, but the maps module does not show up. This fixes #402543
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 3229cf99ef07..fd657e92a321 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -27,8 +27,7 @@
-   cacert,
-   extraFeatures ? false, # catch-all if defaults aren't enough
- }:
--let # un-indented, over the whole file
--
-+let
-   result = if extraFeatures then wrapped-full else unwrapped;
- 
-   inherit (lib) optional optionals optionalString;
-@@ -67,7 +66,7 @@ let # un-indented, over the whole file
-         # Even though they should already be loaded and they're in RPATH, too.
-         for f in daemon/lua/{kres,zonefile}.lua; do
-           substituteInPlace "$f" \
--            --replace "ffi.load(" "ffi.load('${lib.getLib knot-dns}/lib/' .. "
-+            --replace-fail "ffi.load(" "ffi.load('${lib.getLib knot-dns}/lib/' .. "
-         done
-       ''
-       # some tests have issues with network sandboxing, apparently
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402569
+base-commit: 85f896ec76a2e38b9c37f7550eb32341b8519b03

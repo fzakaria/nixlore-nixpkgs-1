@@ -1,29 +1,29 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.spsdk-mcu-link: init at 0.6.0
-Date: Mon, 28 Apr 2025 11:40:56 +0000
-Message-ID: <402515.patch.7b271fcfabdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.spsdk-pyocd: init at 0.3.1
+Date: Mon, 28 Apr 2025 11:40:57 +0000
+Message-ID: <402515.patch.4e1898a28eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <402515@nixpkgs.nixlore.dev>
 References: <402515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402515/commits/7b271fcfabdf29b3a7fca8b764434af35f6ba412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402515/commits/4e1898a28eb04a45f6d0f9d7aae7dce1cc3b4f8d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spsdk-mcu-link/default.nix | 80 +++++++++++++++++++
+ .../python-modules/spsdk-pyocd/default.nix    | 71 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/spsdk-mcu-link/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spsdk-pyocd/default.nix
 
-diff --git a/pkgs/development/python-modules/spsdk-mcu-link/default.nix b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
+diff --git a/pkgs/development/python-modules/spsdk-pyocd/default.nix b/pkgs/development/python-modules/spsdk-pyocd/default.nix
 new file mode 100644
-index 000000000000..b62f2afd508a
+index 000000000000..87aa71450d14
 --- /dev/null
-+++ b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/development/python-modules/spsdk-pyocd/default.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,52 +33,45 @@ index 000000000000..b62f2afd508a
 +  setuptools,
 +
 +  # dependencies
-+  hidapi,
-+  pyusb,
++  pyocd,
++  pyocd-pemicro,
++  spsdk,
 +
 +  # tests
-+  click,
 +  pytestCheckHook,
-+  spsdk,
 +  writableTmpDirAsHomeHook,
 +
 +  # passthru
-+  spsdk-mcu-link,
++  spsdk-pyocd,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "spsdk-mcu-link";
-+  version = "0.6.0";
++  pname = "spsdk-pyocd";
++  version = "0.3.1";
 +  pyproject = true;
 +
 +  # Latest tag missing on GitHub
 +  src = fetchPypi {
-+    pname = "spsdk_mcu_link";
++    pname = "spsdk_pyocd";
 +    inherit version;
-+    hash = "sha256-x+aOfFdD0+IfDT7LA2QlYqR7kMOwPfvlMCcZvOYnM0Q=";
++    hash = "sha256-yVQtX2T1l0TmFwaZDSFCXMuoFxTalfOr3b4CCTeteKI=";
 +  };
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  pythonRemoveDeps = [
-+    # unpackaged
-+    "libusb_package"
-+    "wasmtime"
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "pyusb"
-+  ];
-+
 +  dependencies = [
-+    hidapi
-+    pyusb
++    pyocd
 +  ];
++
++  optional-dependencies = {
++    pemicro = [
++      pyocd-pemicro
++    ];
++  };
 +
 +  nativeCheckInputs = [
-+    click
 +    pytestCheckHook
 +    spsdk
 +    writableTmpDirAsHomeHook
@@ -88,31 +81,29 @@ index 000000000000..b62f2afd508a
 +  doCheck = false;
 +
 +  passthru.tests = {
-+    pytest = spsdk-mcu-link.overridePythonAttrs {
-+      pythonImportsCheck = [
-+        "spsdk_mcu_link"
-+      ];
++    pytest = spsdk-pyocd.overridePythonAttrs {
++      pythonImportsCheck = [ "spsdk_pyocd" ];
 +
 +      doCheck = true;
 +    };
 +  };
 +
 +  meta = {
-+    description = "Debugger probe plugin for SPSDK supporting LPC-Link/MCU-Link from NXP";
-+    homepage = "https://pypi.org/project/spsdk-mcu-link";
++    description = "Debugger probe plugin for SPSDK";
++    homepage = "https://pypi.org/project/spsdk-pyocd";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb7f4d9a94ca..409ddc395268 100644
+index 409ddc395268..df5d8ba98ef1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16435,6 +16435,8 @@ self: super: with self; {
+@@ -16437,6 +16437,8 @@ self: super: with self; {
  
-   spsdk = callPackage ../development/python-modules/spsdk { };
+   spsdk-mcu-link = callPackage ../development/python-modules/spsdk-mcu-link { };
  
-+  spsdk-mcu-link = callPackage ../development/python-modules/spsdk-mcu-link { };
++  spsdk-pyocd = callPackage ../development/python-modules/spsdk-pyocd { };
 +
    spur = callPackage ../development/python-modules/spur { };
  

@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python313Packages.meds: init at 0.4.1
-Date: Mon, 28 Apr 2025 23:00:12 +0000
-Message-ID: <402605.r2801249932@nixpkgs.nixlore.dev>
-In-Reply-To: <402605@nixpkgs.nixlore.dev>
-References: <402605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinocchio: 3.5.0 -> 3.6.0
+Date: Mon, 28 Apr 2025 23:01:21 +0000
+Message-ID: <402634.c2836965250@nixpkgs.nixlore.dev>
+In-Reply-To: <402634@nixpkgs.nixlore.dev>
+References: <402634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402605#pullrequestreview-2801249932
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402634#issuecomment-2836965250
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Derivation looks good to me, not sure how to test this tho
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

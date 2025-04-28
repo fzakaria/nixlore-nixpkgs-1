@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "cipherboy" <cipherboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sbcl: 2.5.2 -> 2.5.4
-Date: Mon, 28 Apr 2025 10:51:38 +0000
-Message-ID: <394767.c2834849563@nixpkgs.nixlore.dev>
-In-Reply-To: <394767@nixpkgs.nixlore.dev>
-References: <394767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openbao: init, 2.2.0 -> 2.2.1
+Date: Mon, 28 Apr 2025 13:00:59 +0000
+Message-ID: <394995.c2835168101@nixpkgs.nixlore.dev>
+In-Reply-To: <394995@nixpkgs.nixlore.dev>
+References: <394995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767#issuecomment-2834849563
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394995#issuecomment-2835168101
+X-GitHub-Login: cipherboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.5.4 was released today--might as well include that.
+Thank you @Kranzes!

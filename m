@@ -1,110 +1,129 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.spsdk-pyocd: init at 0.3.1
-Date: Mon, 28 Apr 2025 11:40:57 +0000
-Message-ID: <402515.patch.4e1898a28eb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.spsdk: 2.5.0 -> 2.6.1
+Date: Mon, 28 Apr 2025 11:40:58 +0000
+Message-ID: <402515.patch.cf49c422319a@nixpkgs.nixlore.dev>
 In-Reply-To: <402515@nixpkgs.nixlore.dev>
 References: <402515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402515/commits/4e1898a28eb04a45f6d0f9d7aae7dce1cc3b4f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402515/commits/cf49c422319a86eefa738d05520ad9b7310276a1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/spsdk-pyocd/default.nix    | 71 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/spsdk-pyocd/default.nix
+Diff: https://github.com/nxp-mcuxpresso/spsdk/compare/refs/tags/v2.5.0...refs/tags/v2.6.1
 
-diff --git a/pkgs/development/python-modules/spsdk-pyocd/default.nix b/pkgs/development/python-modules/spsdk-pyocd/default.nix
-new file mode 100644
-index 000000000000..87aa71450d14
---- /dev/null
-+++ b/pkgs/development/python-modules/spsdk-pyocd/default.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  pyocd,
-+  pyocd-pemicro,
-+  spsdk,
-+
-+  # tests
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
-+
-+  # passthru
+Changelog: https://github.com/nxp-mcuxpresso/spsdk/blob/v2.6.1/docs/release_notes.rst
+---
+ .../python-modules/spsdk/default.nix          | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
+index e0569c52c982..cc518a0b3343 100644
+--- a/pkgs/development/python-modules/spsdk/default.nix
++++ b/pkgs/development/python-modules/spsdk/default.nix
+@@ -27,12 +27,16 @@
+   packaging,
+   platformdirs,
+   prettytable,
++  pyasn1,
+   pyocd,
+   pyserial,
+   requests,
+   ruamel-yaml,
+   sly,
++  spsdk-mcu-link,
 +  spsdk-pyocd,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "spsdk-pyocd";
-+  version = "0.3.1";
-+  pyproject = true;
-+
-+  # Latest tag missing on GitHub
-+  src = fetchPypi {
-+    pname = "spsdk_pyocd";
-+    inherit version;
-+    hash = "sha256-yVQtX2T1l0TmFwaZDSFCXMuoFxTalfOr3b4CCTeteKI=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    pyocd
-+  ];
-+
-+  optional-dependencies = {
-+    pemicro = [
-+      pyocd-pemicro
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    spsdk
+   typing-extensions,
++  x690,
+ 
+   # tests
+   ipykernel,
+@@ -40,26 +44,25 @@
+   pytestCheckHook,
+   voluptuous,
+   versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "spsdk";
+-  version = "2.5.0";
++  version = "2.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nxp-mcuxpresso";
+     repo = "spsdk";
+     tag = "v${version}";
+-    hash = "sha256-Ua32c6hNjwfjsQIugiqtRL50AvOrPgqyKoG1Lb0NVqE=";
++    hash = "sha256-AdW19Zf5TZ6hChXbW9dLGcMpFTQOT1wrPzEqaSfWzDE=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=72.1,<74" "setuptools"
+-
+-    substituteInPlace setup.py \
+-      --replace-fail "setuptools>=72.1,<74" "setuptools"
++      --replace-fail "setuptools>=72.1,<74" "setuptools" \
++      --replace-fail "setuptools_scm<8.2" "setuptools_scm"
+   '';
+ 
+   build-system = [
+@@ -69,8 +72,12 @@ buildPythonPackage rec {
+ 
+   pythonRelaxDeps = [
+     "cryptography"
+-    "requests"
++    "filelock"
++    "importlib-metadata"
+     "packaging"
++    "prettytable"
++    "requests"
++    "setuptools_scm"
+     "typing-extensions"
+   ];
+ 
+@@ -100,26 +107,27 @@ buildPythonPackage rec {
+     packaging
+     platformdirs
+     prettytable
++    pyasn1
+     pyocd
+     pyserial
+     requests
+     ruamel-yaml
+     sly
++    spsdk-mcu-link
++    spsdk-pyocd
+     typing-extensions
++    x690
+   ];
+ 
+   pythonImportsCheck = [ "spsdk" ];
+ 
+-  preInstallCheck = ''
+-    export HOME="$(mktemp -d)"
+-  '';
+-
+   nativeCheckInputs = [
+     ipykernel
+     pytest-notebook
+     pytestCheckHook
+     voluptuous
+     versionCheckHook
 +    writableTmpDirAsHomeHook
-+  ];
-+
-+  # Cyclic dependency with spsdk
-+  doCheck = false;
-+
-+  passthru.tests = {
-+    pytest = spsdk-pyocd.overridePythonAttrs {
-+      pythonImportsCheck = [ "spsdk_pyocd" ];
-+
-+      doCheck = true;
-+    };
-+  };
-+
-+  meta = {
-+    description = "Debugger probe plugin for SPSDK";
-+    homepage = "https://pypi.org/project/spsdk-pyocd";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 409ddc395268..df5d8ba98ef1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16437,6 +16437,8 @@ self: super: with self; {
+   ];
+   versionCheckProgramArg = "--version";
  
-   spsdk-mcu-link = callPackage ../development/python-modules/spsdk-mcu-link { };
+@@ -129,7 +137,7 @@ buildPythonPackage rec {
+   ];
  
-+  spsdk-pyocd = callPackage ../development/python-modules/spsdk-pyocd { };
-+
-   spur = callPackage ../development/python-modules/spur { };
- 
-   spyder = callPackage ../development/python-modules/spyder { };
+   meta = {
+-    changelog = "https://github.com/nxp-mcuxpresso/spsdk/blob/${src.tag}/docs/release_notes.rst";
++    changelog = "https://github.com/nxp-mcuxpresso/spsdk/blob/v${version}/docs/release_notes.rst";
+     description = "NXP Secure Provisioning SDK";
+     homepage = "https://github.com/nxp-mcuxpresso/spsdk";
+     license = lib.licenses.bsd3;

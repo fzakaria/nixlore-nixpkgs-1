@@ -1,23 +1,27 @@
-From: "ms0503" <ms0503@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix dtdsdir and schemasdir in gio-2.0 pkgconfig
-Date: Mon, 28 Apr 2025 17:04:37 +0000
-Message-ID: <402463.rc2064112270@nixpkgs.nixlore.dev>
-In-Reply-To: <402463.rc2063941254@nixpkgs.nixlore.dev>
-References: <402463@nixpkgs.nixlore.dev> <402463.rc2063941254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Mon, 28 Apr 2025 17:04:41 +0000
+Message-ID: <402086.rc2064112370@nixpkgs.nixlore.dev>
+In-Reply-To: <402086.rc2063641762@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev> <402086.rc2063641762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402463#discussion_r2064112270
-X-GitHub-Login: ms0503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2064112370
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-> @@ -306,6 +306,9 @@ stdenv.mkDerivation (finalAttrs: {
->      for i in $dev/bin/*; do
->        moveToOutput "share/bash-completion/completions/''${i##*/}" "$dev"
->      done
-> +    substituteInPlace "$out/lib/pkgconfig/gio-2.0.pc" \
-> +      --replace '${"$"}{datadir}/glib-2.0/schemas' "$dev/share/glib-2.0/schemas" \
+> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    head -n2 ./pkl-cli/build/executable/jpkl | sed 's%java%${jdk}/bin/java%' > "$out/bin/pkl"
+> +    tail -n+3 ./pkl-cli/build/executable/jpkl >> "$out/bin/pkl"
+> +    chmod 755 "$out/bin/pkl"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-Ah, it seems I was mistaken.
+makes sense, smart.

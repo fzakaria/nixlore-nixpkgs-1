@@ -1,20 +1,59 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coiled: fix license
-Date: Mon, 28 Apr 2025 13:03:39 +0000
-Message-ID: <402534.c2835175158@nixpkgs.nixlore.dev>
-In-Reply-To: <402534@nixpkgs.nixlore.dev>
-References: <402534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jupyter-book: 1.0.3 -> 1.0.4
+Date: Mon, 28 Apr 2025 13:05:30 +0000
+Message-ID: <402527.c2835180313@nixpkgs.nixlore.dev>
+In-Reply-To: <402527@nixpkgs.nixlore.dev>
+References: <402527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402534#issuecomment-2835175158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402527#issuecomment-2835180313
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @GaetanLepage !
-> 
-> Thanks. The package distributed via conda is BSD-3 so I think we should keep the same. [#383626 (comment)](https://github.com/NixOS/nixpkgs/pull/383626#discussion_r2063603148)
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Sure, but I would still be curious to know where they got this information from.
+Command: `nixpkgs-review pr 402527`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist
+- python313Packages.jupyter-book
+- python313Packages.jupyter-book.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist
+- python313Packages.jupyter-book
+- python313Packages.jupyter-book.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist
+- python313Packages.jupyter-book
+- python313Packages.jupyter-book.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.jupyter-book
+- python312Packages.jupyter-book.dist
+- python313Packages.jupyter-book
+- python313Packages.jupyter-book.dist

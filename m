@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Tue, 29 Apr 2025 13:56:26 +0000
-Message-ID: <388735.rc2066560152@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.rc2063142521@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.rc2063142521@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 13:59:59 +0000
+Message-ID: <388735.r2803724323@nixpkgs.nixlore.dev>
+In-Reply-To: <388735@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2066560152
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#pullrequestreview-2803724323
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  version = "2025.3.19";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    pname = "unsloth";
-> +    inherit version;
-> +    hash = "sha256-dBOkF5RrFMNtKjMc3eRZOIvn2zfhXnNLeot5S0Rrse8=";
-> +  };
+Approved.
 
-Ok, I would add a comment then.
+LGTM! Thank you for your continued efforts.
+
+Reviewed-by: osbm <osbm@users.noreply.github.com>

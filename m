@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: print output when running tests
-Date: Tue, 29 Apr 2025 18:29:25 +0000
-Message-ID: <401814.c2839848613@nixpkgs.nixlore.dev>
-In-Reply-To: <401814@nixpkgs.nixlore.dev>
-References: <401814@nixpkgs.nixlore.dev>
+Subject: Re: brave: no hardware acceleration for nvidia
+Date: Tue, 29 Apr 2025 20:55:41 +0000
+Message-ID: <401907.c2840223915@nixpkgs.nixlore.dev>
+In-Reply-To: <401907@nixpkgs.nixlore.dev>
+References: <401907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401814#issuecomment-2839848613
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2840223915
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's do it.  The timeouts are really annoying to me:
-https://hydra.nixos.org/job/nixpkgs/staging/stdenv.x86_64-darwin
+Can't confirm. Hardware acceleration working for me at least. GL implentation: `(gl=egl-angle,angle=opengl)` Brave 135.0.7. Linux kernel 6.14.4, nvidia 575.51.02.
+`--use-gl=egl` will break hardware acceleration. I'm not sure if this is NixOS issue, or `use-gl=egl` just not working with nvidia atm. 
+`--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan` also not working with wayland + it will break video player from my testing.

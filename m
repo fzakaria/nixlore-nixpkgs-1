@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lolcommits: init at 0.18.0
-Date: Mon, 28 Apr 2025 06:27:12 +0000
-Message-ID: <352734.c2834107510@nixpkgs.nixlore.dev>
-In-Reply-To: <352734@nixpkgs.nixlore.dev>
-References: <352734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox/virtualboxGuestAdditions: update/fix license to gpl3Only
+Date: Tue, 29 Apr 2025 06:43:29 +0000
+Message-ID: <352640.c2837652202@nixpkgs.nixlore.dev>
+In-Reply-To: <352640@nixpkgs.nixlore.dev>
+References: <352640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352734#issuecomment-2834107510
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352640#issuecomment-2837652202
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-latest version is 0.18.0
+ping

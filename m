@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libblake3: fix FreeBSD cross-compile builds
-Date: Tue, 29 Apr 2025 17:43:59 +0000
-Message-ID: <401250.c2839711699@nixpkgs.nixlore.dev>
-In-Reply-To: <401250@nixpkgs.nixlore.dev>
-References: <401250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fltk14: 1.4.x-2021-12-21 -> 1.4.4, refactor
+Date: Tue, 29 Apr 2025 19:06:20 +0000
+Message-ID: <401257.c2839931510@nixpkgs.nixlore.dev>
+In-Reply-To: <401257@nixpkgs.nixlore.dev>
+References: <401257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401250#issuecomment-2839711699
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401257#issuecomment-2839931510
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh combination of this and #402739 breaks eval, because two `patches` lists. We're fixing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5432

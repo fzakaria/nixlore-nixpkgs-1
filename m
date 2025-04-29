@@ -1,47 +1,45 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: =?utf-8?q?Quirin_Br=C3=A4ndli?= <qbraendli@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.sunshaoce.risc-v: init at 1.9.1
-Date: Tue, 29 Apr 2025 09:46:21 +0000
-Message-ID: <402784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.sunshaoce.risc-v: init at 1.9.1
+Date: Tue, 29 Apr 2025 09:46:22 +0000
+Message-ID: <402784.patch.930b4ae8666f@nixpkgs.nixlore.dev>
+In-Reply-To: <402784@nixpkgs.nixlore.dev>
+References: <402784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402784/commits/930b4ae8666fc60f97a9f93010befdc410bd05c2
 X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added Risc-V ASM highlighter extension.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402784
-base-commit: 55fabc7b0630f06fe5cacd575437c71d7b13f2ce
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index c9af8689d866..993e94a6bad0 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4725,6 +4725,22 @@ let
+         };
+       };
+ 
++      sunshaoce.risc-v = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          hash = "sha256-d6sf7is/vAiP11KdPlwbtqz3FZOvidlxj9yHHJAb5vU=";
++          name = "risc-v";
++          publisher = "sunshaoce";
++          version = "1.158.10";
++        };
++        meta = {
++          description = "Most Comprehensive RISC-V ASM Highlighting";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=sunshaoce.RISC-V";
++          homepage = "https://github.com/sunshaoce/RISC-V";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.qf0xb ];
++        };
++      };
++
+       svelte.svelte-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "svelte-vscode";

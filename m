@@ -1,25 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readest: 0.9.36 -> 0.9.38
-Date: Tue, 29 Apr 2025 09:17:22 +0000
-Message-ID: <401550.c2838055776@nixpkgs.nixlore.dev>
-In-Reply-To: <401550@nixpkgs.nixlore.dev>
-References: <401550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
+Date: Tue, 29 Apr 2025 10:38:28 +0000
+Message-ID: <401159.rc2066028067@nixpkgs.nixlore.dev>
+In-Reply-To: <401159.rc2065591635@nixpkgs.nixlore.dev>
+References: <401159@nixpkgs.nixlore.dev> <401159.rc2065591635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401550#issuecomment-2838055776
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2066028067
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `NEXT_TELEMETRY_DISABLED`
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -150,5 +151,20 @@ in
+> [...]
+> +        packages from the environment which also includes some packages that the
+> +        maintainers of the COSMIC DE deem necessary for the COSMIC DE to start
+> +        and initialize. Excluding said packages creates a high probability that
+> +        the COSMIC DE will fail to initialize properly, or completely. This is an
+> +        unsupported use case. If this was not intentional, please assign an empty
+> +        list to the `environment.cosmic.excludePackages` option. If you want to
+> +        exclude non-essential packages, please look at the NixOS module for the
+> +        COSMIC DE and look for the essential packages in the `corePkgs` list.
 
-Interesting. Guess we can [wrap the executable](https://nixos.org/manual/nixpkgs/unstable/#fun-makeWrapper) with the env var, or maybe set this:
-
-```nix
-  preBuild = ''
-    ...
-    pnpm exec next telemetry disable
-    pnpm exec next telemetry status
-  '';
-```
+I'm not sure what the right call here is. The warning felt most appropriate therefore that's what I went ahead with.

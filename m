@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fritzing: fix build with qt >= 6.9
-Date: Tue, 29 Apr 2025 12:10:04 +0000
-Message-ID: <400019.c2838572407@nixpkgs.nixlore.dev>
-In-Reply-To: <400019@nixpkgs.nixlore.dev>
-References: <400019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: nixos/postgresql: move database and user creation into own unit
+Date: Tue, 29 Apr 2025 13:40:58 +0000
+Message-ID: <400018.c2838969100@nixpkgs.nixlore.dev>
+In-Reply-To: <400018@nixpkgs.nixlore.dev>
+References: <400018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400019#issuecomment-2838572407
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400018#issuecomment-2838969100
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The approach in here would probably also help with #346886, because the "long wait for read-write readiness" would not be part of `postStart` anymore, but part of the main script in the other service. Thus, there should not be any timeout concerns here.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5427
+Edit: That is, if we move the initialScript (and thus the "wait") in that separate unit as well, I guess.

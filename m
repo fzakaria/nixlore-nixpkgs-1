@@ -1,51 +1,91 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] canaille: 0.0.57 -> 0.0.74
-Date: Tue, 29 Apr 2025 10:56:26 +0000
-Message-ID: <402797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.flask-alembic: init at 3.1.1
+Date: Tue, 29 Apr 2025 10:56:27 +0000
+Message-ID: <402797.patch.27d2ca56907b@nixpkgs.nixlore.dev>
+In-Reply-To: <402797@nixpkgs.nixlore.dev>
+References: <402797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402797/commits/27d2ca56907b3ba51b5756ebfcedc760646ae819
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://gitlab.com/yaal/canaille/-/blob/0.0.74/CHANGES.rst)
-
-Closes https://github.com/NixOS/nixpkgs/pull/395671
-
-@azmeuk
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flask-alembic/default.nix  | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-alembic/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402797
-base-commit: 8d647b3468d2e2ad25f88aeea240cce4d549cf51
+diff --git a/pkgs/development/python-modules/flask-alembic/default.nix b/pkgs/development/python-modules/flask-alembic/default.nix
+new file mode 100644
+index 000000000000..7f4a80db80c4
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-alembic/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonAtLeast,
++  flit-core,
++  alembic,
++  flask,
++  sqlalchemy,
++  pytestCheckHook,
++  flask-sqlalchemy,
++  flask-sqlalchemy-lite,
++}:
++
++buildPythonPackage rec {
++  pname = "flask-alembic";
++  version = "3.1.1";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pallets-eco";
++    repo = "flask-alembic";
++    tag = version;
++    hash = "sha256-iHJr9l3w1WwZXDl573IV7+A7RDcawGL20sxxhAQQ628=";
++  };
++
++  build-system = [ flit-core ];
++
++  dependencies = [
++    alembic
++    flask
++    sqlalchemy
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    flask-sqlalchemy
++    flask-sqlalchemy-lite
++  ];
++
++  pythonImportChecks = [ "flask_alembic" ];
++
++  meta = with lib; {
++    # https://github.com/pallets-eco/flask-alembic/issues/47
++    broken = pythonAtLeast "3.13";
++    homepage = "https://github.com/pallets-eco/flask-alembic";
++    changelog = "https://github.com/pallets-eco/flask-alembic/blob/${src.tag}/CHANGES.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 68ea496ad81d..6beafc2cf715 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4981,6 +4981,8 @@ self: super: with self; {
+ 
+   flask-admin = callPackage ../development/python-modules/flask-admin { };
+ 
++  flask-alembic = callPackage ../development/python-modules/flask-alembic { };
++
+   flask-allowed-hosts = callPackage ../development/python-modules/flask-allowed-hosts { };
+ 
+   flask-api = callPackage ../development/python-modules/flask-api { };

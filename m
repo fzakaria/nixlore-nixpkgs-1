@@ -1,27 +1,27 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Tue, 29 Apr 2025 05:06:23 +0000
-Message-ID: <399627.rc2065459522@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2061497051@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2061497051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karma-runner: 6.4.2 -> 6.4.4
+Date: Tue, 29 Apr 2025 08:15:47 +0000
+Message-ID: <399624.rc2065762627@nixpkgs.nixlore.dev>
+In-Reply-To: <399624.rc2065074277@nixpkgs.nixlore.dev>
+References: <399624@nixpkgs.nixlore.dev> <399624.rc2065074277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2065459522
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399624#discussion_r2065762627
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking/livekit.nix b/nixos/tests/networking/livekit.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/by-name/ka/karma-runner/package.nix b/pkgs/by-name/ka/karma-runner/package.nix
+> @@ -2,27 +2,29 @@
 > [...]
-> +      settings.port = 8000;
-> +    };
-> +  };
-> +
-> +  testScript = ''
-> +    machine.wait_for_unit("livekit.service")
-> +    machine.succeed("curl 127.0.0.1:8000 -L --fail")
-> +  '';
+> -    rev = "v${version}";
+> -    hash = "sha256-v6IiLz65NS8GwM/FPqRxR5qcFDDu7EqloR0SIensdDI=";
+> +    tag = "v${version}";
+> +    hash = "sha256-RfEmzUMzgOY6YG0MBheCgwmwOU3C5G8hybH40gLmsr4=";
+>    };
+>  
+> -  patches = [
+> -    ./fix-package-lock.patch
 
-Added
+Oops, thanks for pointing that out!

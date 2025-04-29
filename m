@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.132.1 -> 1.132.3
-Date: Tue, 29 Apr 2025 13:15:56 +0000
-Message-ID: <402573.merged.1745932556@nixpkgs.nixlore.dev>
-In-Reply-To: <402573@nixpkgs.nixlore.dev>
-References: <402573@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
+Date: Tue, 29 Apr 2025 13:17:11 +0000
+Message-ID: <402787.rc2066364674@nixpkgs.nixlore.dev>
+In-Reply-To: <402787.r2803441181@nixpkgs.nixlore.dev>
+References: <402787@nixpkgs.nixlore.dev> <402787.r2803441181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2066364674
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc80266d62c53af3e4e1322a1d2f8315e6852ac.
+> diff --git a/pkgs/by-name/we/webrtc-audio-processing_2/package.nix b/pkgs/by-name/we/webrtc-audio-processing_2/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  pname = "webrtc-audio-processing";
+> +  version = "2.1";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.freedesktop.org";
+> +    owner = "pulseaudio";
+> +    repo = "webrtc-audio-processing";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```

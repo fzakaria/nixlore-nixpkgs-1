@@ -1,19 +1,33 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grcov: 0.8.19 -> 0.9.1
-Date: Tue, 29 Apr 2025 11:48:09 +0000
-Message-ID: <402728.r2803112152@nixpkgs.nixlore.dev>
-In-Reply-To: <402728@nixpkgs.nixlore.dev>
-References: <402728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [BACKPORT 24.11] oxidized: 0.30.1 -> 0.33.0
+Date: Tue, 29 Apr 2025 11:54:20 +0000
+Message-ID: <402790.c2838529201@nixpkgs.nixlore.dev>
+In-Reply-To: <402790@nixpkgs.nixlore.dev>
+References: <402790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402728#pullrequestreview-2803112152
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402790#issuecomment-2838529201
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I built and ran on x86_64-linux and aarch64-darwin. Awesome that we can drop the patch. LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+Command: `nixpkgs-review pr 402790`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxidized
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oxidized

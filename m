@@ -1,34 +1,15 @@
-From: "aleksana" <me@aleksana.moe>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems.inspect.patterns.isEfi: add loongarch
-Date: Tue, 29 Apr 2025 14:51:16 +0000
-Message-ID: <402843.patch.06bb544356a6@nixpkgs.nixlore.dev>
-In-Reply-To: <402843@nixpkgs.nixlore.dev>
-References: <402843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pynvim-pp: unstable-2024-07-31 -> 0-unstable-2025-02-08, python312Packages.std2: 0-unstable-2024-09-02 -> 0-unstable-2025-02-06
+Date: Tue, 29 Apr 2025 14:54:52 +0000
+Message-ID: <402834.merged.1745938492@nixpkgs.nixlore.dev>
+In-Reply-To: <402834@nixpkgs.nixlore.dev>
+References: <402834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402843/commits/06bb544356a65cbd97873cecbc02dfe41a1fd368
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/inspect.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 58654a49e008..82fd289e075c 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -416,6 +416,11 @@ rec {
-           family = "x86";
-         };
-       }
-+      {
-+        cpu = {
-+          family = "loongarch";
-+        };
-+      }
-     ];
- 
-     isElf = {
+Merged into master as edbc7b288ce8bd4ac83ba125ce5a40f74be690a3.

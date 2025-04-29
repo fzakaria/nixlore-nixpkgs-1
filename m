@@ -1,48 +1,46 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pynvim-pp: unstable-2024-07-31 -> 0-unstable-2025-02-08
-Date: Tue, 29 Apr 2025 14:11:18 +0000
-Message-ID: <402834.patch.bf6fdac73c0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.std2: 0-unstable-2024-09-02 -> 0-unstable-2025-02-06
+Date: Tue, 29 Apr 2025 14:11:19 +0000
+Message-ID: <402834.patch.89d14a6fdd5b@nixpkgs.nixlore.dev>
 In-Reply-To: <402834@nixpkgs.nixlore.dev>
 References: <402834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402834/commits/bf6fdac73c0a98bd9c0d17bb3e7d65e524c78a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402834/commits/89d14a6fdd5bedbfdcb5b769d27f714043e6e1d8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynvim-pp/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/std2/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynvim-pp/default.nix b/pkgs/development/python-modules/pynvim-pp/default.nix
-index feb57706f7a5..f41d69a8c387 100644
---- a/pkgs/development/python-modules/pynvim-pp/default.nix
-+++ b/pkgs/development/python-modules/pynvim-pp/default.nix
-@@ -8,20 +8,22 @@
+diff --git a/pkgs/development/python-modules/std2/default.nix b/pkgs/development/python-modules/std2/default.nix
+index f25c28601d12..f17a5695f471 100644
+--- a/pkgs/development/python-modules/std2/default.nix
++++ b/pkgs/development/python-modules/std2/default.nix
+@@ -7,17 +7,19 @@
  
  buildPythonPackage {
-   pname = "pynvim-pp";
--  version = "unstable-2024-07-31";
-+  version = "0-unstable-2025-02-08";
+   pname = "std2";
+-  version = "0-unstable-2024-09-02";
++  version = "0-unstable-2025-02-06";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ms-jpq";
-     repo = "pynvim_pp";
--    rev = "6d3c298b7eb9543bce7ab515b0a39f256c1d37ca";
--    hash = "sha256-W6YaxI/fa2HL6+FIBTTA+7K2Be02iuIfFFVO/hhYnpo=";
-+    rev = "781f6beda5f5966857792af040d5e2ecff5467e4";
-+    hash = "sha256-ggZqlaCP9WNECO+eRwi968EvQb8zuHCic6+9Zngsd24=";
+     repo = "std2";
+-    rev = "205d1f52e9b5438ef2b732c77e1144847cafa8d0";
+-    hash = "sha256-WdUefadEk92cGnDI+KbQBpjg+d7KgI6bjlQlyhRRRFA=";
++    rev = "47fda91f8c8db9d5a8faa6f55d739d74afffc440";
++    hash = "sha256-n+6FxVQjzYhjQMJr+i+D8uSiVjI7HFkegxy5keVjKGs=";
    };
  
-   build-system = [ setuptools ];
- 
-   dependencies = [ pynvim ];
- 
-+  pythonImportsCheck = [ "pynvim_pp" ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
 +
++  pythonImportsCheck = [ "std2" ];
+ 
    meta = {
-     homepage = "https://github.com/ms-jpq/pynvim_pp";
-     description = "Dependency to chadtree and coq_nvim plugins";
+     homepage = "https://github.com/ms-jpq/std2";

@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] amazon-ssm-agent: 3.3.1802.0 -> 3.3.1957.0
-Date: Tue, 29 Apr 2025 09:32:01 +0000
-Message-ID: <402512.merged.1745919121@nixpkgs.nixlore.dev>
-In-Reply-To: <402512@nixpkgs.nixlore.dev>
-References: <402512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: patch to fix misclassification of some zip files
+Date: Tue, 29 Apr 2025 09:33:39 +0000
+Message-ID: <402318.c2838101856@nixpkgs.nixlore.dev>
+In-Reply-To: <402318@nixpkgs.nixlore.dev>
+References: <402318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402512
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402318#issuecomment-2838101856
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b3663fd8b60a06412277ad1ded44357f7b9c1a8e.
+> It seems the problem that I am hitting has been reported upstream already: [bugs.astron.com/view.php?id=622](https://bugs.astron.com/view.php?id=622)
+
+Thanks @wolfgangwalther for finding that issue. In light of that, I am marking this PR as a draft, and perhaps in the near future we'll see a fix for the rest of the issue at upstream soon, which will can be added to this PR as well. You see it'll take time for the staging -> staging-next -> master cycle anyway, meaning you'll have to live with your local overlays a long time anyway.

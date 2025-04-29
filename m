@@ -1,108 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tensordict: 0.7.2 -> 0.8.0
-Date: Tue, 29 Apr 2025 15:05:33 +0000
-Message-ID: <402847.patch.3ad82c0c1dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <402847@nixpkgs.nixlore.dev>
-References: <402847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snipe-it: 8.0.4 -> 8.1.0
+Date: Tue, 29 Apr 2025 15:06:12 +0000
+Message-ID: <402848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402847/commits/3ad82c0c1dfd24e88adbeb43751092407ef17fca
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402848
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/tensordict/compare/refs/tags/v0.7.2...refs/tags/v0.8.0
+Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.1.0
+Full changelog: https://github.com/grokability/snipe-it/compare/v8.0.4...v8.1.0
 
-Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.8.0
+> As this is a security release, we strongly recommend upgrading as soon as possible.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/tensordict/default.nix     | 37 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index 19bfaa01a116..29602609fbe4 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -1,44 +1,56 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-   # build-system
-+  pybind11,
-   setuptools,
--  torch,
-+  setuptools-scm,
-+
-+  # nativeBuildInputs
-+  cmake,
- 
-   # dependencies
-   cloudpickle,
-+  importlib-metadata,
-   numpy,
-   orjson,
-   packaging,
-+  torch,
- 
-   # tests
-   h5py,
-   pytestCheckHook,
--
--  stdenv,
- }:
- 
- buildPythonPackage rec {
-   pname = "tensordict";
--  version = "0.7.2";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "tensordict";
-     tag = "v${version}";
--    hash = "sha256-ZDfRvfyBashU4kIoo8JX/EoCv4tpDOyggOlpdVCudT8=";
-+    hash = "sha256-2S0xpsJNDdIGoLbALAIcSEVqYD5Nq2YXs3mWFtSUvsA=";
-   };
- 
-   build-system = [
-+    pybind11
-     setuptools
--    torch
-+    setuptools-scm
-   ];
- 
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+  dontUseCmakeConfigure = true;
-+
-   dependencies = [
-     cloudpickle
-+    importlib-metadata
-     numpy
-     orjson
-     packaging
-@@ -66,10 +78,15 @@ buildPythonPackage rec {
-     "test_map_iter_interrupt_early"
-   ];
- 
--  disabledTestPaths = [
--    # torch._dynamo.exc.Unsupported: Graph break due to unsupported builtin None.ReferenceType.__new__.
--    "test/test_compile.py"
--  ];
-+  disabledTestPaths =
-+    [
-+      # torch._dynamo.exc.Unsupported: Graph break due to unsupported builtin None.ReferenceType.__new__.
-+      "test/test_compile.py"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Hangs forever
-+      "test/test_distributed.py"
-+    ];
- 
-   meta = {
-     description = "Pytorch dedicated tensor container";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402848
+base-commit: 57186d50ea3b51c636798ef8436fb439253f2e36

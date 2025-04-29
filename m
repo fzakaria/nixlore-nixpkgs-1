@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.geant4: 11.3.1 -> 11.3.2
-Date: Tue, 29 Apr 2025 13:23:37 +0000
-Message-ID: <402819.patch.2e0dde56bd03@nixpkgs.nixlore.dev>
-In-Reply-To: <402819@nixpkgs.nixlore.dev>
-References: <402819@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
+Date: Tue, 29 Apr 2025 13:24:54 +0000
+Message-ID: <402787.r2803441181@nixpkgs.nixlore.dev>
+In-Reply-To: <402787@nixpkgs.nixlore.dev>
+References: <402787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402819/commits/2e0dde56bd0307b6c36b06525bf11a1b77d3b8e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#pullrequestreview-2803441181
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geant4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ge/geant4/package.nix b/pkgs/by-name/ge/geant4/package.nix
-index 13bc349112e6..923e9c3536fe 100644
---- a/pkgs/by-name/ge/geant4/package.nix
-+++ b/pkgs/by-name/ge/geant4/package.nix
-@@ -38,12 +38,12 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  version = "11.3.1";
-+  version = "11.3.2";
-   pname = "geant4";
- 
-   src = fetchurl {
-     url = "https://cern.ch/geant4-data/releases/geant4-v${version}.tar.gz";
--    hash = "sha256-yTyplvbzWqQ/lI/8q6lgNGjfAd7rYvYcM7p2kifDGf4=";
-+    hash = "sha256-iSrt10JSYqUKw9PHEX2BwMDaS0CMaIDbr1R4uTAeSIw=";
-   };
- 
-   # Fix broken paths in a .pc
+You may want to move `webrtc-audio-processing/default.nix` to `pkgs/by-name/we/webrtc-audio-processing/package.nix`,  
+and move `0.3.nix` accordingly. Then, add a new `2.nix` and update the corresponding entries in `pkgs/top-level/all-packages.nix`. #401089 could serve as an example.
+
+**For the merger**: I’m not entirely sure why:
+- `webrtc-audio-processing` (in `0.3.nix`) points to `v0.3.1`,
+- and `webrtc-audio-processing_1` (in `default.nix`) points to `v1.3`.
+
+Also, since there don’t seem to be any downstream packages. Should we rename them like this?
+- `webrtc-audio-processing` (in `package.nix`), pointing to `v2.1`
+- `webrtc-audio-processing_1` (in `1.nix`), pointing to `v1.3`
+- `webrtc-audio-processing_0_3` (in `0.3.nix`), pointing to `v0.3.1`

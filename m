@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Opera 115.0.5322.119 to 116.0.5366.71
-Date: Sun, 27 Apr 2025 12:54:52 +0000
-Message-ID: <379988.closed.1745758492@nixpkgs.nixlore.dev>
-In-Reply-To: <379988@nixpkgs.nixlore.dev>
-References: <379988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpanel: init at 0-unstable-2025-06-20
+Date: Tue, 29 Apr 2025 12:56:51 +0000
+Message-ID: <379994.c2838750704@nixpkgs.nixlore.dev>
+In-Reply-To: <379994@nixpkgs.nixlore.dev>
+References: <379994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379988
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379994#issuecomment-2838750704
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey @JohnRTitor,
+
+you've helped me merging my changes to ags, so may I interest you in reviewing this PR?

@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools: passthru postExtract option to wrapType2
-Date: Tue, 29 Apr 2025 07:14:32 +0000
-Message-ID: <399356.c2837733575@nixpkgs.nixlore.dev>
-In-Reply-To: <399356@nixpkgs.nixlore.dev>
-References: <399356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyperhdr: unvendoring
+Date: Tue, 29 Apr 2025 10:31:07 +0000
+Message-ID: <399079.merged.1745922667@nixpkgs.nixlore.dev>
+In-Reply-To: <399079@nixpkgs.nixlore.dev>
+References: <399079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399356#issuecomment-2837733575
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399079
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment the wrapType2 / extract combination is a bit of a footgun.
-
-If you specify a postExtract for the extract invocation, the wrapType2 invocation will extract the src again, without respecting the postExtract. In my opinion the correct fix would be to make it unnecessary to use both `wrapType2` and `extract` in the same derivation, but that is a bit tricky.
+Merged into master as 8ba495f5f65fb2ff87270bbced422da8deb34802.

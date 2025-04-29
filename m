@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.cargoSetupHook: remove references to build directory in binaries
-Date: Tue, 29 Apr 2025 01:36:36 +0000
-Message-ID: <401281.rc2065199459@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 01:37:13 +0000
+Message-ID: <401281.rc2065200483@nixpkgs.nixlore.dev>
 In-Reply-To: <401281.rc2061409777@nixpkgs.nixlore.dev>
 References: <401281@nixpkgs.nixlore.dev> <401281.rc2061409777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#discussion_r2065199459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#discussion_r2065200483
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    substituteInPlace .cargo/config.toml --subst-var-by BUILD_TOP "${NIX_BUILD_TOP:-/build}"
 
-I mean, combining either "up" or "down" is still combining. 😉
-
-(Thanks for the bump, haven't forgotten this! Just a bit busy.)
+Either way, I suppose combining these into one is a decent idea. I'll sleep on it.

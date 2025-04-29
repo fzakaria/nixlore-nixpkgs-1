@@ -1,20 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/postgresql: incompatible with tablespace usage
-Date: Tue, 29 Apr 2025 14:48:03 +0000
-Message-ID: <395029.c2839212225@nixpkgs.nixlore.dev>
-In-Reply-To: <395029@nixpkgs.nixlore.dev>
-References: <395029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages: prevent incorrect package definitions
+Date: Tue, 29 Apr 2025 15:57:50 +0000
+Message-ID: <394838.c2839433458@nixpkgs.nixlore.dev>
+In-Reply-To: <394838@nixpkgs.nixlore.dev>
+References: <394838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395029#issuecomment-2839212225
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394838#issuecomment-2839433458
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bgamari fwiw this is documented in the section about postgresql's service hardening in the manual: https://nixos.org/manual/nixos/stable/#module-services-postgres-hardening
+I think the guidance on packaging python applications actually leads to these incorrect package definitions we'd like to prevent here: https://nixos.org/manual/nixpkgs/unstable/#buildpythonapplication-function
 
-I've been hesitant to make a dedicated option for this for two reasons:
+> When packaging a Python application with [buildPythonApplication](https://nixos.org/manual/nixpkgs/unstable/#buildpythonapplication-function), it should be called with callPackage and passed python3 or python3Packages (possibly specifying an interpreter version)
 
-* it's just a wrapper over `ReadWritePaths`: the module system allows you already to do these kinds of customizations.
-* to me `extraTablespaces` (or similar naming) sounds like the module would create these for you which it absolutely doesn't (and - given the lack of state management in NixOS _shouldn't_)
+Or am I reading this the wrong way? I think I get the general idea, but e.g. using the `pythonPackages.callPackage` machinery is barely documented as well.
+
+I might be willing to change this, but am not confident yet without any consultation.

@@ -1,45 +1,64 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtypist: 2.9.5 -> 2.10.1
-Date: Tue, 29 Apr 2025 14:26:22 +0000
-Message-ID: <402836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtypist: 2.9.5 -> 2.10.1
+Date: Tue, 29 Apr 2025 14:26:23 +0000
+Message-ID: <402836.patch.58ed20b9c745@nixpkgs.nixlore.dev>
+In-Reply-To: <402836@nixpkgs.nixlore.dev>
+References: <402836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402836/commits/58ed20b9c74542f4bf733b010486dbc036add88f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gt/gtypist/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402836
-base-commit: fbc071e5c11e23fba50037de37268e3d8a1858eb
+diff --git a/pkgs/by-name/gt/gtypist/package.nix b/pkgs/by-name/gt/gtypist/package.nix
+index 59628e7a64d5..e1ee7c369730 100644
+--- a/pkgs/by-name/gt/gtypist/package.nix
++++ b/pkgs/by-name/gt/gtypist/package.nix
+@@ -9,18 +9,19 @@
+   fortune,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gtypist";
+-  version = "2.9.5";
++  version = "2.10.1";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/gtypist/gtypist-${version}.tar.xz";
+-    sha256 = "0xzrkkmj0b1dw3yr0m9hml2y634cc4h61im6zwcq57s7285z8fn1";
++    url = "mirror://gnu/gtypist/gtypist-${finalAttrs.version}.tar.xz";
++    hash = "sha256-ymGAVOkfHtXvBD/MQ1ALutcByVnDGETUaI/yKEmsJS0=";
+   };
+ 
+-  CFLAGS = "-std=gnu89";
++  CFLAGS = "-std=gnu99";
+ 
+   nativeBuildInputs = [ makeWrapper ];
++
+   buildInputs = [
+     ncurses
+     perl
+@@ -32,11 +33,11 @@ stdenv.mkDerivation rec {
+       --prefix PATH : "${fortune}/bin" \
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.gnu.org/software/gtypist";
+     description = "Universal typing tutor";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ pSub ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = with lib.maintainers; [ pSub ];
+   };
+-}
++})

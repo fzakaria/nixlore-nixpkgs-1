@@ -1,31 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] holo-daemon: init at 0.7.0, holo-cli: init at 0.5.0
-Date: Tue, 29 Apr 2025 10:35:23 +0000
-Message-ID: <402789.rc2066024058@nixpkgs.nixlore.dev>
-In-Reply-To: <402789.r2802907254@nixpkgs.nixlore.dev>
-References: <402789@nixpkgs.nixlore.dev> <402789.r2802907254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dokieli: 0-unstable-2024-12-12 -> 0-unstable-2025-04-28
+Date: Tue, 29 Apr 2025 10:36:23 +0000
+Message-ID: <402757.rc2066025303@nixpkgs.nixlore.dev>
+In-Reply-To: <402757.rc2065772018@nixpkgs.nixlore.dev>
+References: <402757@nixpkgs.nixlore.dev> <402757.rc2065772018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402789#discussion_r2066024058
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402757#discussion_r2066025303
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/holod/package.nix b/pkgs/by-name/ho/holod/package.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+> @@ -2,34 +2,33 @@
 > [...]
-> +  '';
+> -        "sha256-bw5HszcHZ60qgYgm4qfhZEYXjJAQ2DXhWU0Reqb9VpQ="
+> -      else
+> -        "sha256-rwHBDBWZe4cdTyL7lNkB4nlpd5MWzbTU6kzdLBWcq0M=";
+> +  passthru.updateScript = unstableGitUpdater { };
 > +
-> +  meta = {
-> +    description = "`holo` daemon that provides the routing protocols, tools and policies";
-> +    homepage = "https://github.com/holo-routing/holo";
-> +    teams = with lib.teams; [ ngi ];
-> +    maintainers = with lib.maintainers; [ themadbit ];
-> +    license = lib.licenses.mit;
+> +  offlineCache = yarn-berry.fetchYarnBerryDeps {
+> +    inherit (finalAttrs) src;
+> +    hash = "sha256-ROGLDrLrvFRbnIDSrrklMYUa1TCf/cfgucQzG7FnSBc=";
 
-```suggestion
-    license = lib.licenses.mit;
-    mainProgram = "holod";
-```
-By the looks of the Cargo.toml, `holod` is the only executable there: https://github.com/holo-routing/holo/blob/76923e23ca7f6d814bdada38276cd4797a5f604d/holo-daemon/Cargo.toml#L56-L58
+Maybe, but I gotta ask @OluchiTheAnalyst first, how did you exactly update the hashes last time?

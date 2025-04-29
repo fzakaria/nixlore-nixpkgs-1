@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fltk14: 1.4.x-2021-12-21 -> 1.4.4, refactor
-Date: Tue, 29 Apr 2025 19:06:20 +0000
-Message-ID: <401257.c2839931510@nixpkgs.nixlore.dev>
-In-Reply-To: <401257@nixpkgs.nixlore.dev>
-References: <401257@nixpkgs.nixlore.dev>
+Subject: Re: chromium: chromium print preview crashes with ERROR:process_memory_range.cc(75)] read out of range
+Date: Tue, 29 Apr 2025 19:32:07 +0000
+Message-ID: <401326.closed.1745955127@nixpkgs.nixlore.dev>
+In-Reply-To: <401326@nixpkgs.nixlore.dev>
+References: <401326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401257#issuecomment-2839931510
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401326
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5432
+Closed.

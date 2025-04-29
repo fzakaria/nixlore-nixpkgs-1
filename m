@@ -1,15 +1,27 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
-Date: Tue, 29 Apr 2025 05:42:47 +0000
-Message-ID: <401159.c2837523630@nixpkgs.nixlore.dev>
-In-Reply-To: <401159@nixpkgs.nixlore.dev>
-References: <401159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.raylib: clean & fix
+Date: Tue, 29 Apr 2025 05:52:12 +0000
+Message-ID: <401338.rc2065542788@nixpkgs.nixlore.dev>
+In-Reply-To: <401338.rc2062581220@nixpkgs.nixlore.dev>
+References: <401338@nixpkgs.nixlore.dev> <401338.rc2062581220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#issuecomment-2837523630
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401338#discussion_r2065542788
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I noticed is that the tests run successfully when the `cosmic-workspaces-epoch` package commented out in the module. Not sure why that happens but it _is_ a core package so keeping the patches as-is. Ready for review.
+> diff --git a/pkgs/development/ocaml-modules/raylib/default.nix b/pkgs/development/ocaml-modules/raylib/default.nix
+> @@ -1,35 +1,39 @@
+> [...]
+> +    ctypes
+> +    integers
+> +    libGL
+> +    xorg.libX11
+> +    xorg.libXcursor
+> +    xorg.libXi
+> +    xorg.libXinerama
+> +    xorg.libXrandr
+
+Done.

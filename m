@@ -1,13 +1,13 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
-Date: Tue, 29 Apr 2025 06:36:21 +0000
-Message-ID: <401159.rc2065596498@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 06:43:43 +0000
+Message-ID: <401159.rc2065606505@nixpkgs.nixlore.dev>
 In-Reply-To: <401159.rc2065591635@nixpkgs.nixlore.dev>
 References: <401159@nixpkgs.nixlore.dev> <401159.rc2065591635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2065596498
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2065606505
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        exclude non-essential packages, please look at the NixOS module for the
 > +        COSMIC DE and look for the essential packages in the `corePkgs` list.
 
-That sounds like a good approach. What should the option that disables this warning be called?
+I'd have a look for other warning disabling options in NixOS and try to follow any pattern that emerges — I don't work with NixOS modules a lot so I don't know.

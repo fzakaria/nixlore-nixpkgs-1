@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldc: 1.39.0 -> 1.40.0
-Date: Sat, 19 Apr 2025 21:18:57 +0000
-Message-ID: <365462.closed.1745097537@nixpkgs.nixlore.dev>
-In-Reply-To: <365462@nixpkgs.nixlore.dev>
-References: <365462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: undo split / re-merge library and server
+Date: Tue, 29 Apr 2025 11:38:30 +0000
+Message-ID: <365428.c2838487895@nixpkgs.nixlore.dev>
+In-Reply-To: <365428@nixpkgs.nixlore.dev>
+References: <365428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365462
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365428#issuecomment-2838487895
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As long as the update script is not fixed, this PR will not improve anything.

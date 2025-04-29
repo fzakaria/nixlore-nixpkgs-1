@@ -1,33 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport 402324 to release 24.11] starship: 1.21.1 -> 1.22.1
-Date: Tue, 29 Apr 2025 14:06:14 +0000
-Message-ID: <402347.c2839066810@nixpkgs.nixlore.dev>
-In-Reply-To: <402347@nixpkgs.nixlore.dev>
-References: <402347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vrcx: Build from source
+Date: Tue, 29 Apr 2025 14:21:45 +0000
+Message-ID: <402174.r2803868403@nixpkgs.nixlore.dev>
+In-Reply-To: <402174@nixpkgs.nixlore.dev>
+References: <402174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402347#issuecomment-2839066810
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#pullrequestreview-2803868403
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402347`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- starship
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- starship
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>

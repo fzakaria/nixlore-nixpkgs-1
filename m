@@ -1,17 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport 402324 to release 24.11] starship: 1.21.1 -> 1.22.1
-Date: Tue, 29 Apr 2025 13:18:28 +0000
-Message-ID: <402347.c2838871023@nixpkgs.nixlore.dev>
-In-Reply-To: <402347@nixpkgs.nixlore.dev>
-References: <402347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.14.3-zen1 -> 6.14.4-zen1, linuxKernel.kernels.linux_lqx: 6.14.3-lqx1 -> 6.14.4-lqx1
+Date: Tue, 29 Apr 2025 13:44:04 +0000
+Message-ID: <402117.r2803618347@nixpkgs.nixlore.dev>
+In-Reply-To: <402117@nixpkgs.nixlore.dev>
+References: <402117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402347#issuecomment-2838871023
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402117#pullrequestreview-2803618347
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Q: Do we really need to backport all of this, if we can't backport the latest version anyway?
+Approved.
 
-I guess not, but at the same time, it will be nice to leave `release-24.11` on a good note. I'll just drop the refactor, and that will be it
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

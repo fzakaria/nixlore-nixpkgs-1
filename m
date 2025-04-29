@@ -1,18 +1,27 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "twz123" <twz123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Mon, 28 Apr 2025 22:04:07 +0000
-Message-ID: <361571.c2836834308@nixpkgs.nixlore.dev>
-In-Reply-To: <361571@nixpkgs.nixlore.dev>
-References: <361571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiveris: init at 5.5.3
+Date: Tue, 29 Apr 2025 10:08:52 +0000
+Message-ID: <361701.rc2065986475@nixpkgs.nixlore.dev>
+In-Reply-To: <361701.rc2063555598@nixpkgs.nixlore.dev>
+References: <361701@nixpkgs.nixlore.dev> <361701.rc2063555598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2836834308
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361701#discussion_r2065986475
+X-GitHub-Login: twz123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed commits down and amended descriptions.
-I'll leave any rebasing for the merger.
+> diff --git a/pkgs/by-name/au/audiveris/package.nix b/pkgs/by-name/au/audiveris/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    cat << EOF >"$out/share/applications/audiveris.desktop"
+> +    [Desktop Entry]
+> +    Name=Audiveris Music Scanner
+> +    GenericName=Optical Music Recognition
+> +    Keywords=OMR
+> +    Categories=Audio
+> +    Type=Application
+> +    Exec=$out/bin/audiveris
 
-Did a last test of the modules with my own device's config and everything appears to be in working order.
+This is much better! Done.

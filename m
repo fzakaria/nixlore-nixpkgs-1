@@ -1,16 +1,27 @@
-From: "revam" <revam@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {shoko-webui,shoko,nixos/shoko}: init
-Date: Sun, 27 Apr 2025 08:28:19 +0000
-Message-ID: <350065.c2833322381@nixpkgs.nixlore.dev>
-In-Reply-To: <350065@nixpkgs.nixlore.dev>
-References: <350065@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 04:18:03 +0000
+Message-ID: <350065.rc2065409126@nixpkgs.nixlore.dev>
+In-Reply-To: <350065.rc2061602764@nixpkgs.nixlore.dev>
+References: <350065@nixpkgs.nixlore.dev> <350065.rc2061602764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350065#issuecomment-2833322381
-X-GitHub-Login: revam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350065#discussion_r2065409126
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. that cache is not updated frequently
-2. it's not supposed to be programmatically fetched on a timer (we can't stop you if you do, but please don't)
+> diff --git a/nixos/modules/services/misc/shoko.nix b/nixos/modules/services/misc/shoko.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +        '';
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +
+> +        DynamicUser = true;
+> +        StateDirectory = "shoko";
+> +        StateDirectoryMode = 750;
+
+Yeah sorry, not looking into this right now. Can be done in a follow-up PR by me or someone else. Or if this doesn't get merged for a while, I'll do it at some point.

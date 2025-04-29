@@ -1,17 +1,28 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prometheus/alertmanager-ntfy: init module
-Date: Tue, 29 Apr 2025 15:00:50 +0000
-Message-ID: <402291.r2804025951@nixpkgs.nixlore.dev>
-In-Reply-To: <402291@nixpkgs.nixlore.dev>
-References: <402291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: use finalAttrs to make the version and webui overridable
+Date: Tue, 29 Apr 2025 15:09:24 +0000
+Message-ID: <402499.c2839283835@nixpkgs.nixlore.dev>
+In-Reply-To: <402499@nixpkgs.nixlore.dev>
+References: <402499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402291#pullrequestreview-2804025951
-X-GitHub-Login: LoCrealloc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402499#issuecomment-2839283835
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: LoCrealloc <LoCrealloc@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402499 --package prometheus`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- prometheus
+- prometheus.cli (prometheus.cli.cli, prometheus.cli.doc)
+- prometheus.doc (prometheus.doc.cli, prometheus.doc.doc)

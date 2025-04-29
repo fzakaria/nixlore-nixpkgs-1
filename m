@@ -1,47 +1,56 @@
-From: "0xd61" <0xd61@users.noreply.github.com>
+From: "Daniel Glinka" <dgl@degit.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gf: 0-unstable-2025-02-04 -> 0-unstable-2025-04-11; bump to latest version
-Date: Tue, 29 Apr 2025 20:45:27 +0000
-Message-ID: <402904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gf: 0-unstable-2025-02-04 -> 0-unstable-2025-04-11; bump to latest version
+Date: Tue, 29 Apr 2025 20:45:28 +0000
+Message-ID: <402904.patch.7a6fb80e6df1@nixpkgs.nixlore.dev>
+In-Reply-To: <402904@nixpkgs.nixlore.dev>
+References: <402904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402904/commits/7a6fb80e6df1f24203a6299c037c6c5ac6408477
 X-GitHub-Login: 0xd61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump version to the latest HEAD
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gf/gf/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402904
-base-commit: f58fe552080816733b8a2978c8d4d95e8565e9f9
+diff --git a/pkgs/by-name/gf/gf/package.nix b/pkgs/by-name/gf/gf/package.nix
+index ec50399ac3bc..8ee246edd7bb 100644
+--- a/pkgs/by-name/gf/gf/package.nix
++++ b/pkgs/by-name/gf/gf/package.nix
+@@ -7,6 +7,7 @@
+   pkg-config,
+   gdb,
+   freetype,
++  nix-update-script,
+   freetypeSupport ? true,
+   withExtensions ? true,
+   extraFlags ? "",
+@@ -15,13 +16,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "gf";
+-  version = "0-unstable-2025-02-04";
++  version = "0-unstable-2025-04-11";
+ 
+   src = fetchFromGitHub {
+     repo = "gf";
+     owner = "nakst";
+-    rev = "9c1686439f97ae6e1ca8f1fb785b545303adfebc";
+-    hash = "sha256-0uABsjAVn+wAN8hMkM38CepSV4gYtIL0WHDq25TohZ0=";
++    rev = "162249220bde1c9fef7d87f8bb9128be9323d93f";
++    hash = "sha256-wP8ELlqtMwYv6/jQzKahaX7vlMKLUBgxm5Io49tphsM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -67,6 +68,8 @@ stdenv.mkDerivation {
+     wrapProgram $out/bin/gf2 --prefix PATH : ${lib.makeBinPath [ gdb ]}
+   '';
+ 
++  passthru.updateScript = nix-update-script { extraArgs = lib.singleton "--version=branch"; };
++
+   meta = with lib; {
+     description = "GDB Frontend";
+     homepage = "https://github.com/nakst/gf";

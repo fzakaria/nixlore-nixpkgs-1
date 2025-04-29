@@ -1,51 +1,59 @@
-From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
+From: "ZHANG Yuntian" <yt@radxa.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] U-Boot and firmware update
-Date: Tue, 29 Apr 2025 08:26:15 +0000
-Message-ID: <402768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rkbin: unstable-2024.10.23 -> 0-unstable-2025-01-24
+Date: Tue, 29 Apr 2025 08:26:16 +0000
+Message-ID: <402768.patch.5fdb425d2425@nixpkgs.nixlore.dev>
+In-Reply-To: <402768@nixpkgs.nixlore.dev>
+References: <402768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402768/commits/5fdb425d242551559c41f6a920c3b73c070f361c
 X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update U-Boot and related firmware packages.
+Use the correct version format.
 
-Tested with locally cross compile. Arm v6 and v5 targets were skipped due to known cross compile issue:
-
-https://patchwork.ozlabs.org/project/uboot/patch/20250427230725.46236-1-benwolsieffer@gmail.com/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also use stdenvNoCC to reduce closure size.
 ---
+ pkgs/by-name/rk/rkbin/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402768
-base-commit: cbd6ca5c0f93411e4744b7b23fbb8e383c895e9e
+diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
+index b4481753bee0..f327753bd774 100644
+--- a/pkgs/by-name/rk/rkbin/package.nix
++++ b/pkgs/by-name/rk/rkbin/package.nix
+@@ -1,19 +1,19 @@
+ {
+-  stdenv,
++  stdenvNoCC,
+   lib,
+   fetchFromGitHub,
+   rkbin,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   pname = "rkbin";
+-  version = "unstable-2024.10.23";
++  version = "0-unstable-2025-01-24";
+ 
+   src = fetchFromGitHub {
+     owner = "rockchip-linux";
+     repo = "rkbin";
+-    rev = "7c35e21a8529b3758d1f051d1a5dc62aae934b2b";
+-    hash = "sha256-KBmO++Z1AfIKvAmx7CzXScww16Stvq2BWr2raPiR6Q8=";
++    rev = "f43a462e7a1429a9d407ae52b4745033034a6cf9";
++    hash = "sha256-geESfZP8ynpUz/i/thpaimYo3kzqkBX95gQhMBzNbmk=";
+   };
+ 
+   installPhase = ''
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+ 
+   passthru = {
+     BL31_RK3568 = "${rkbin}/bin/rk35/rk3568_bl31_v1.44.elf";
+-    BL31_RK3588 = "${rkbin}/bin/rk35/rk3588_bl31_v1.47.elf";
++    BL31_RK3588 = "${rkbin}/bin/rk35/rk3588_bl31_v1.48.elf";
+     TPL_RK3566 = "${rkbin}/bin/rk35/rk3566_ddr_1056MHz_v1.23.bin";
+     TPL_RK3568 = "${rkbin}/bin/rk35/rk3568_ddr_1056MHz_v1.23.bin";
+     TPL_RK3588 = "${rkbin}/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin";

@@ -1,21 +1,27 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openusd: 24.11 -> 25.02a
-Date: Tue, 29 Apr 2025 07:58:51 +0000
-Message-ID: <401946.r2802422666@nixpkgs.nixlore.dev>
-In-Reply-To: <401946@nixpkgs.nixlore.dev>
-References: <401946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apkid: 2.1.5 -> 3.0.0
+Date: Tue, 29 Apr 2025 08:27:30 +0000
+Message-ID: <401906.c2837924184@nixpkgs.nixlore.dev>
+In-Reply-To: <401906@nixpkgs.nixlore.dev>
+References: <401906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401946#pullrequestreview-2802422666
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401906#issuecomment-2837924184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-thank you, that looks perfect to me! i can't test the darwin changes, but otherwise lgtm :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-worth noting that 25.05 [just came out](https://github.com/PixarAnimationStudios/OpenUSD/releases/tag/v25.05), but we can tackle that in a new pr
+Command: `nixpkgs-review pr 401906`
 
-Reviewed-by: ShaddyDC <ShaddyDC@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apkid
+- apkid.dist

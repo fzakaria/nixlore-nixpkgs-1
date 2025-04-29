@@ -1,15 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.14.3-zen1 -> 6.14.4-zen1, linuxKernel.kernels.linux_lqx: 6.14.3-lqx1 -> 6.14.4-lqx1
-Date: Tue, 29 Apr 2025 00:42:02 +0000
-Message-ID: <402117.c2837131611@nixpkgs.nixlore.dev>
-In-Reply-To: <402117@nixpkgs.nixlore.dev>
-References: <402117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labels: add backport label for automatic browser updates
+Date: Tue, 29 Apr 2025 00:47:27 +0000
+Message-ID: <402304.rc2065154679@nixpkgs.nixlore.dev>
+In-Reply-To: <402304.patch.189dd476d41f@nixpkgs.nixlore.dev>
+References: <402304@nixpkgs.nixlore.dev> <402304.patch.189dd476d41f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402117#issuecomment-2837131611
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402304#discussion_r2065154679
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JerrySM64 Thanks! Let me know if I did it correctly.
+> diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
+> @@ -7,6 +7,35 @@
+>        - any-glob-to-any-file:
+>          - .github/workflows/*
+>          - ci/**/*.*
+> +  - all:
+
+should this be any? All means every condition must be met, which isn't what we want here.

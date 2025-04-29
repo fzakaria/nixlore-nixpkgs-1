@@ -1,19 +1,32 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Scandiravian" <Scandiravian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] acme: Add csr option
-Date: Mon, 28 Apr 2025 21:25:25 +0000
-Message-ID: <376334.r2801003367@nixpkgs.nixlore.dev>
-In-Reply-To: <376334@nixpkgs.nixlore.dev>
-References: <376334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Init grist core at 1.5.1
+Date: Tue, 29 Apr 2025 13:49:18 +0000
+Message-ID: <376176.c2839003188@nixpkgs.nixlore.dev>
+In-Reply-To: <376176@nixpkgs.nixlore.dev>
+References: <376176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376334#pullrequestreview-2801003367
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176#issuecomment-2839003188
+X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I had a look at the issue today and yesterday
 
-This is great :) I wrote [a simple test](https://github.com/m1cr0man/nixpkgs/commit/633aa6f47fbadd7a3372249e1c9ee910a41f9c29) for it in a separate change, and I will also add a change log note.
+I changed the `run.py` script to mount the entire Nix store in the sandbox, which seems to have resolved the `failed to load /usr/bin/python3: no such file or directory` - the reason for this working is still unclear to me
 
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+Unfortunately the script now stalls at this call: https://github.com/gristlabs/grist-core/blob/51dc0d7949d483458c9eb8fd7b6d8feefa4aeaf6/sandbox/gvisor/run.py#L271. I'll try to look into this next issue tomorrow
+
+My version of the script is here https://github.com/Scandiravian/grist-core/blob/nix-debug/sandbox/gvisor/run.py. It can be run by changing the source for `grist-core` to:
+
+```nix
+src = fetchFromGitHub {
+  owner = "Scandiravian";
+  repo = "grist-core";
+  rev = "8023ac462fdf780055b198b7b2efa7f0797149f6";
+  hash = "sha256-JAWPuVI3rf8EcRWND2JdeLjQnAV1mKEDU0HHB+JOFTg=";
+};
+```
+
+My plan going forward is to fix the stalling issue, then figure out the root cause of both of them to determine whether it's possible to fix the issues in this PR or if it needs to be done upstream

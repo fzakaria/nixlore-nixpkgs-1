@@ -1,19 +1,69 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readest: 0.9.36 -> 0.9.38
-Date: Tue, 29 Apr 2025 16:39:40 +0000
-Message-ID: <401550.c2839550270@nixpkgs.nixlore.dev>
-In-Reply-To: <401550@nixpkgs.nixlore.dev>
-References: <401550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codegrab: init at 1.0.7
+Date: Tue, 29 Apr 2025 16:45:25 +0000
+Message-ID: <401213.c2839564410@nixpkgs.nixlore.dev>
+In-Reply-To: <401213@nixpkgs.nixlore.dev>
+References: <401213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401550#issuecomment-2839550270
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401213#issuecomment-2839564410
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Yeah, I don't think that will work as I imagine the file won't be created on the users' machines. Let's just wrap the executable, then.
-> 
-> Hm but we would have to wrap `pnpm` not `readest`, no? That is if I understand correctly that the telemetry belongs to building not executing.
+# [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
 
-Ah, I misunderstood. I thought this was some runtime telemetry. Yeah, we don't have to do this then, since networking is disabled by default on Linux builds (because of the [sandbox](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#tested-using-sandboxing)).
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14736270549
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401213`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codegrab
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401213`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codegrab
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401213`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codegrab
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401213`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codegrab

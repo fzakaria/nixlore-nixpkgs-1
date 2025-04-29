@@ -1,40 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2025.4.0 -> 2025.4.1
-Date: Tue, 29 Apr 2025 11:11:27 +0000
-Message-ID: <402799.patch.160b7ac36720@nixpkgs.nixlore.dev>
-In-Reply-To: <402799@nixpkgs.nixlore.dev>
-References: <402799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dokieli: 0-unstable-2024-12-12 -> 0-unstable-2025-04-28
+Date: Tue, 29 Apr 2025 11:13:01 +0000
+Message-ID: <402757.rc2066096672@nixpkgs.nixlore.dev>
+In-Reply-To: <402757.rc2065772018@nixpkgs.nixlore.dev>
+References: <402757@nixpkgs.nixlore.dev> <402757.rc2065772018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402799/commits/160b7ac3672041cc61043396ce5cfede68978967
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402757#discussion_r2066096672
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.4.1
----
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+> @@ -2,34 +2,33 @@
+> [...]
+> -        "sha256-bw5HszcHZ60qgYgm4qfhZEYXjJAQ2DXhWU0Reqb9VpQ="
+> -      else
+> -        "sha256-rwHBDBWZe4cdTyL7lNkB4nlpd5MWzbTU6kzdLBWcq0M=";
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  offlineCache = yarn-berry.fetchYarnBerryDeps {
+> +    inherit (finalAttrs) src;
+> +    hash = "sha256-ROGLDrLrvFRbnIDSrrklMYUa1TCf/cfgucQzG7FnSBc=";
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 3254453a303e..9a60b0d10629 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -22,14 +22,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.4.0";
-+  version = "2025.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     tag = version;
--    hash = "sha256-qK/vQQdgtYrWUglVaBWDcTbgeDUrDB4rpQ+4q65Hre4=";
-+    hash = "sha256-EWSV87z0Npsf/1lDzbk2s4Phx0tZJZnMzubaX+W6fAY=";
-   };
- 
-   build-systems = with python.pkgs; [
+hmm, that returns only one hash? I assume the platform's used to build. I don't see the thread answering how to get hashes for different platforms. @LordGrimmauld

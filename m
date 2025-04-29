@@ -1,40 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tana: 1.0.26 -> 1.0.27
-Date: Tue, 29 Apr 2025 18:58:48 +0000
-Message-ID: <402878.patch.483b559bda85@nixpkgs.nixlore.dev>
-In-Reply-To: <402878@nixpkgs.nixlore.dev>
-References: <402878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker-core: 1.0.28 -> 1.0.29
+Date: Tue, 29 Apr 2025 19:00:16 +0000
+Message-ID: <402679.c2839917910@nixpkgs.nixlore.dev>
+In-Reply-To: <402679@nixpkgs.nixlore.dev>
+References: <402679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402878/commits/483b559bda859847941ae5d9b7f7428ca6b144bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402679#issuecomment-2839917910
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tana/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tana/package.nix b/pkgs/by-name/ta/tana/package.nix
-index e88fb4197c99..ff5fd7d770a7 100644
---- a/pkgs/by-name/ta/tana/package.nix
-+++ b/pkgs/by-name/ta/tana/package.nix
-@@ -62,7 +62,7 @@ let
-     stdenv.cc.cc
-     stdenv.cc.libc
-   ];
--  version = "1.0.26";
-+  version = "1.0.27";
- in
- stdenv.mkDerivation {
-   pname = "tana";
-@@ -70,7 +70,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/tanainc/tana-desktop-releases/releases/download/v${version}/tana_${version}_amd64.deb";
--    hash = "sha256-sSfiFK1CHuhM1vdZ5rBv1SZsEctvLc8xP+GYwnEdezI=";
-+    hash = "sha256-R4SnH84uagweU6ne4LE1D0Xpb9PVUvJT+zrH44jU3qA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402679`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist

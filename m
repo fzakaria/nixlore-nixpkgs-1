@@ -1,17 +1,24 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb_105: move to aliases
-Date: Tue, 29 Apr 2025 07:05:43 +0000
-Message-ID: <402147.r2802296632@nixpkgs.nixlore.dev>
-In-Reply-To: <402147@nixpkgs.nixlore.dev>
-References: <402147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labels: add backport label for automatic browser updates
+Date: Tue, 29 Apr 2025 07:08:08 +0000
+Message-ID: <402304.rc2065664086@nixpkgs.nixlore.dev>
+In-Reply-To: <402304.rc2065154679@nixpkgs.nixlore.dev>
+References: <402304@nixpkgs.nixlore.dev> <402304.rc2065154679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402147#pullrequestreview-2802296632
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402304#discussion_r2065664086
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
+> @@ -7,6 +7,35 @@
+>        - any-glob-to-any-file:
+>          - .github/workflows/*
+>          - ci/**/*.*
+> +  - all:
 
-Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>
+No, I want `all`. I want a PR that is (1) created by r-ryantm **and** (2) touching a browser, to be automatically labelled for backport.
+
+If we used `any` here, then all PRs from r-ryantm to any package would be labelled. And every change to every browser package from anyone, too. That's way too much, right?

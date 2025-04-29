@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-admin-sortable2: add missing JS file
-Date: Tue, 29 Apr 2025 06:30:04 +0000
-Message-ID: <401356.c2837628329@nixpkgs.nixlore.dev>
-In-Reply-To: <401356@nixpkgs.nixlore.dev>
-References: <401356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
+Date: Tue, 29 Apr 2025 06:30:34 +0000
+Message-ID: <401159.rc2065590682@nixpkgs.nixlore.dev>
+In-Reply-To: <401159.patch.38edd1aa6fed@nixpkgs.nixlore.dev>
+References: <401159@nixpkgs.nixlore.dev> <401159.patch.38edd1aa6fed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401356#issuecomment-2837628329
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2065590682
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -13,6 +13,32 @@
+>  
+>  let
+>    cfg = config.services.desktopManager.cosmic;
+> +  # **ONLY ADD PACKAGES WITHOUT WHICH COSMIC CRASHES, NOTHING ELSE**
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5426
+Does this really match the current list of packages? It's been a little while since I checked but last time I could run cosmic-comp without crashing without any other packages.

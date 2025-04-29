@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages312.colcon-mixin: init at 0.2.3
-Date: Tue, 29 Apr 2025 07:09:38 +0000
-Message-ID: <398416.rc2065666169@nixpkgs.nixlore.dev>
-In-Reply-To: <398416.rc2065383771@nixpkgs.nixlore.dev>
-References: <398416@nixpkgs.nixlore.dev> <398416.rc2065383771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm.fetchDeps: fix use for cross
+Date: Tue, 29 Apr 2025 07:21:11 +0000
+Message-ID: <398518.c2837754919@nixpkgs.nixlore.dev>
+In-Reply-To: <398518@nixpkgs.nixlore.dev>
+References: <398518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398416#discussion_r2065666169
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398518#issuecomment-2837754919
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colcon-mixin/default.nix b/pkgs/development/python-modules/colcon-mixin/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    colcon
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytest
-
-done
+I can't override pnpm after this PR was merged

@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nibbler
-Date: Tue, 29 Apr 2025 07:58:43 +0000
-Message-ID: <402676.c2837856489@nixpkgs.nixlore.dev>
-In-Reply-To: <402676@nixpkgs.nixlore.dev>
-References: <402676@nixpkgs.nixlore.dev>
+Subject: Re: Package request: KOHighlights
+Date: Tue, 29 Apr 2025 07:58:49 +0000
+Message-ID: <402664.c2837856719@nixpkgs.nixlore.dev>
+In-Reply-To: <402664@nixpkgs.nixlore.dev>
+References: <402664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402676#issuecomment-2837856489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402664#issuecomment-2837856719
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

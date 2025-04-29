@@ -1,15 +1,15 @@
-From: "jskrzypek" <jskrzypek@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: code-void
-Date: Tue, 15 Apr 2025 21:51:41 +0000
-Message-ID: <349033.c2807610175@nixpkgs.nixlore.dev>
-In-Reply-To: <349033@nixpkgs.nixlore.dev>
-References: <349033@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libsForQt5.k3b
+Date: Tue, 29 Apr 2025 19:39:58 +0000
+Message-ID: <348919.c2840047017@nixpkgs.nixlore.dev>
+In-Reply-To: <348919@nixpkgs.nixlore.dev>
+References: <348919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349033#issuecomment-2807610175
-X-GitHub-Login: jskrzypek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348919#issuecomment-2840047017
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They've adopted vscodium build tooling so this was straightforward, and seems to work locally for me. I pushed up a PR. I named the package `void-editor` because that fits better with the naming of the github org.
+libsForQt5.k3b was removed in #351093

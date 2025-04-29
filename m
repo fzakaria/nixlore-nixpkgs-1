@@ -1,17 +1,30 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heroic: Installation settings popup is not scrollable
-Date: Tue, 29 Apr 2025 22:28:41 +0000
-Message-ID: <402282.c2840378194@nixpkgs.nixlore.dev>
-In-Reply-To: <402282@nixpkgs.nixlore.dev>
-References: <402282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dumphfdl: init at 1.6.1
+Date: Tue, 29 Apr 2025 23:36:35 +0000
+Message-ID: <402475.rc2067586304@nixpkgs.nixlore.dev>
+In-Reply-To: <402475.patch.ff0120edcbc9@nixpkgs.nixlore.dev>
+References: <402475@nixpkgs.nixlore.dev> <402475.patch.ff0120edcbc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402282#issuecomment-2840378194
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402475#discussion_r2067586304
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the core devs beat me to it. 😅 
-https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/pull/4497
-Once that's merged upstream, I will create a nixpkgs PR to apply *that* PR as a patch to our downstream package.
+> diff --git a/pkgs/by-name/du/dumphfdl/package.nix b/pkgs/by-name/du/dumphfdl/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/szpajder/dumphfdl";
+
+```suggestion
+    homepage = "https://github.com/szpajder/dumphfdl";
+    changelog = "https://github.com/szpajder/dumphfdl/releases/tag/v${finalAttrs.version}";
+```

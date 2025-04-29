@@ -1,27 +1,39 @@
-From: "L0L1P0P1" <L0L1P0P1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
-Date: Tue, 29 Apr 2025 20:00:19 +0000
-Message-ID: <389779.rc2067288595@nixpkgs.nixlore.dev>
-In-Reply-To: <389779.rc2066699812@nixpkgs.nixlore.dev>
-References: <389779@nixpkgs.nixlore.dev> <389779.rc2066699812@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 20:31:36 +0000
+Message-ID: <389779.c2840171306@nixpkgs.nixlore.dev>
+In-Reply-To: <389779@nixpkgs.nixlore.dev>
+References: <389779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#discussion_r2067288595
-X-GitHub-Login: L0L1P0P1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#issuecomment-2840171306
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manimgl/default.nix b/pkgs/development/python-modules/manimgl/default.nix
-> @@ -0,0 +1,248 @@
-> [...]
-> +      ffmpeg
-> +      manim-tinytex
-> +    ])
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  versionCheckProgramArg = [ "-v" ];
+## `nixpkgs-review` result
 
-I reverted it back
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389779`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.manimgl
+- python312Packages.manimgl.dist
+- python313Packages.manimgl
+- python313Packages.manimgl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.manimgl
+- python312Packages.manimgl.dist
+- python313Packages.manimgl
+- python313Packages.manimgl.dist

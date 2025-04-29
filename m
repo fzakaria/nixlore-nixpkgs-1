@@ -1,40 +1,48 @@
 From: "fzdslr-nw" <fzdslr@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] jami: webrtc-audio-processing -> webrtc-audio-processing_0_3
-Date: Tue, 29 Apr 2025 10:01:49 +0000
-Message-ID: <402787.patch.7f4a6663c885@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] webrtc-audio-processing: add fzdslr to maintainers
+Date: Tue, 29 Apr 2025 10:01:50 +0000
+Message-ID: <402787.patch.3fb12c0a937d@nixpkgs.nixlore.dev>
 In-Reply-To: <402787@nixpkgs.nixlore.dev>
 References: <402787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787/commits/7f4a6663c885f5e57e76b4caa1d8cc7abfac1421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787/commits/3fb12c0a937da0eb55792539327c203dfb7d5cdd
 X-GitHub-Login: FZDSLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/jami/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix                     | 6 ++++++
+ pkgs/by-name/we/webrtc-audio-processing/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index 01b661171aca..5524ed9fcf0e 100644
---- a/pkgs/applications/networking/instant-messengers/jami/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -30,7 +30,7 @@
-   secp256k1,
-   speex,
-   udev,
--  webrtc-audio-processing,
-+  webrtc-audio-processing_0_3,
-   yaml-cpp,
-   zlib,
- 
-@@ -220,7 +220,7 @@ stdenv.mkDerivation rec {
-       secp256k1
-       speex
-       udev
--      webrtc-audio-processing
-+      webrtc-audio-processing_0_3
-       yaml-cpp
-       zlib
-     ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 940d7a59b496..dad9b73c7881 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8835,6 +8835,12 @@
+     github = "fzakaria";
+     githubId = 605070;
+   };
++  fzdslr = {
++    name = "FZDSLR";
++    email = "fzdslr@outlook.com";
++    github = "fzdslr";
++    githubId = 62922415;
++  };
+   gabesoft = {
+     email = "gabesoft@gmail.com";
+     github = "gabesoft";
+diff --git a/pkgs/by-name/we/webrtc-audio-processing/package.nix b/pkgs/by-name/we/webrtc-audio-processing/package.nix
+index 36f9363664de..065170a4b7ac 100644
+--- a/pkgs/by-name/we/webrtc-audio-processing/package.nix
++++ b/pkgs/by-name/we/webrtc-audio-processing/package.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
+     description = "More Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
+     license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ fzdslr ];
+     platforms =
+       with lib.platforms;
+       lib.intersectLists

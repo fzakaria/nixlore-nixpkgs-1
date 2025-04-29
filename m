@@ -1,47 +1,68 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: 1.7.2 -> 1.8.0
-Date: Tue, 29 Apr 2025 07:18:30 +0000
-Message-ID: <402752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: 1.7.2 -> 1.8.0
+Date: Tue, 29 Apr 2025 07:18:31 +0000
+Message-ID: <402752.patch.e6bc570369c6@nixpkgs.nixlore.dev>
+In-Reply-To: <402752@nixpkgs.nixlore.dev>
+References: <402752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402752/commits/e6bc570369c6f7939e36e36304dea2855ef47f38
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have done some pretty thorough testing during the release candidates on Linux.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../me/meson/007-freebsd-pkgconfig-path.patch    | 16 ++++++++--------
+ pkgs/by-name/me/meson/package.nix                |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402752
-base-commit: 3f0f520e30652e8b7c45aa3b0eaff8b8521dbab1
+diff --git a/pkgs/by-name/me/meson/007-freebsd-pkgconfig-path.patch b/pkgs/by-name/me/meson/007-freebsd-pkgconfig-path.patch
+index 8eb172bb1256..a18f4daec430 100644
+--- a/pkgs/by-name/me/meson/007-freebsd-pkgconfig-path.patch
++++ b/pkgs/by-name/me/meson/007-freebsd-pkgconfig-path.patch
+@@ -1,16 +1,16 @@
+ diff --git a/mesonbuild/modules/pkgconfig.py b/mesonbuild/modules/pkgconfig.py
+-index 1bdf82931..db165ea12 100644
++index cc0450a52..183555c48 100644
+ --- a/mesonbuild/modules/pkgconfig.py
+ +++ b/mesonbuild/modules/pkgconfig.py
+-@@ -701,10 +701,7 @@ class PkgConfigModule(NewExtensionModule):
+-         pcfile = filebase + '.pc'
++@@ -702,10 +702,7 @@ class PkgConfigModule(NewExtensionModule):
+          pkgroot = pkgroot_name = kwargs['install_dir'] or default_install_dir
+          if pkgroot is None:
+--            if mesonlib.is_freebsd():
+--                pkgroot = os.path.join(_as_str(state.environment.coredata.get_option(OptionKey('prefix'))), 'libdata', 'pkgconfig')
++             m = state.environment.machines.host
++-            if m.is_freebsd():
++-                pkgroot = os.path.join(_as_str(state.environment.coredata.optstore.get_value_for(OptionKey('prefix'))), 'libdata', 'pkgconfig')
+ -                pkgroot_name = os.path.join('{prefix}', 'libdata', 'pkgconfig')
+--            elif mesonlib.is_haiku():
+-+            if mesonlib.is_haiku():
+-                 pkgroot = os.path.join(_as_str(state.environment.coredata.get_option(OptionKey('prefix'))), 'develop', 'lib', 'pkgconfig')
++-            elif m.is_haiku():
+++            if m.is_haiku():
++                 pkgroot = os.path.join(_as_str(state.environment.coredata.optstore.get_value_for(OptionKey('prefix'))), 'develop', 'lib', 'pkgconfig')
+                  pkgroot_name = os.path.join('{prefix}', 'develop', 'lib', 'pkgconfig')
+              else:
+diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+index ea9e4e002d69..e396eab86635 100644
+--- a/pkgs/by-name/me/meson/package.nix
++++ b/pkgs/by-name/me/meson/package.nix
+@@ -15,13 +15,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meson";
+-  version = "1.7.2";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mesonbuild";
+     repo = "meson";
+     tag = version;
+-    hash = "sha256-On67RM3u1/XhdwgtAHve1GAJwKGCnk8IOCjNZcyDfyg=";
++    hash = "sha256-Y1G3kHSv1krlJjR7oHcN8GavzYj2C25GLq8lvYpnMKA=";
+   };
+ 
+   patches = [

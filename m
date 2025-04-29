@@ -1,44 +1,47 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 1password-gui: 1Password changed the distribution URL and deleted old versions
-Date: Tue, 29 Apr 2025 21:46:09 +0000
-Message-ID: <402919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hatari: 2.3.1 -> 2.5.0
+Date: Tue, 29 Apr 2025 21:50:21 +0000
+Message-ID: <402920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402919
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402920
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream [recently published version 8.10.74](https://releases.1password.com/linux/8.10/#1password-for-linux-8.10.74) for both Linux and Darwin. As one of the maintainers of `1password-gui` I proceeded running [misc/1password-gui/update.sh](https://github.com/nixos/nixpkgs/blob/master/pkgs/applications/misc/1password-gui/update.sh) after updating `version.json` in the same directory, only to see the 404 errors.
+Diff: https://framagit.org/hatari/hatari/-/compare/refs/tags/v2.3.1...2.5.0
 
-## No version information in the URL anymore
-It looks like they changed the tar ball URLs that [mk_url()](https://github.com/nixos/nixpkgs/blob/master/pkgs/applications/misc/1password-gui/update.sh#L9-L30) function of `update.sh` employed, in such a way that there's no way to request a particular version of the release, the only available version is whatever is the latest, under `1password-latest.tar.gz`. Version information is no longer in the URL, so there's no deterministic URL for a particular release.
+## Things done
 
-e.g.
-As the current stable release is 8.10.74, what would be:
- - `https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.74.x64.tar.gz`
-became
-- `https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz`
-
-
-## Older versions are no longer accessible
-The change isn't only for the latest version, but the older release URLs are all gone too. This breaks all the branches for us, including unstable. 
-
-## No changes to Darwin distribution files
-This change seems to affect Linux tarballs only.
-Both the latest release's zip files for amd64 and arm64 are available at the URLs we'd expect them to be:
-- https://downloads.1password.com/mac/1Password-8.10.74-x86_64.zip
-- https://downloads.1password.com/mac/1Password-8.10.74-aarch64.zip
-
-Similarly the older versions of Darwin releases for 8.10 series, at least going back up to 8.10.20, released Dec 2023, them seem to be up as well.
-
-## What's next?
-Through some industry acquaintances I reached out to folks at 1Password regarding the change. I will update this issue when I receive a response and hopefully a workable solution.
-
-I'm going to reach out to their support@, referring this task too.
-
-/cc other maintainers: @khaneliman, @timstott, @savannidgerinel @sebtm
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/402919
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402920
+base-commit: 396cd353446cbaf45fd56e5c312ea4d11735bfc4

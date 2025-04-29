@@ -1,30 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sunshaoce.risc-v: init at 1.9.1
+Subject: Re: [PATCH 0/2] python312Packages.pythreejs: init at 2.4.1
 Date: Tue, 29 Apr 2025 12:10:36 +0000
-Message-ID: <402784.rc2066187280@nixpkgs.nixlore.dev>
-In-Reply-To: <402784.patch.930b4ae8666f@nixpkgs.nixlore.dev>
-References: <402784@nixpkgs.nixlore.dev> <402784.patch.930b4ae8666f@nixpkgs.nixlore.dev>
+Message-ID: <402804.rc2066187271@nixpkgs.nixlore.dev>
+In-Reply-To: <402804.patch.b6a2debd9f94@nixpkgs.nixlore.dev>
+References: <402804@nixpkgs.nixlore.dev> <402804.patch.b6a2debd9f94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402784#discussion_r2066187280
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402804#discussion_r2066187271
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4725,6 +4725,22 @@ let
+> diff --git a/pkgs/development/python-modules/pythreejs/default.nix b/pkgs/development/python-modules/pythreejs/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
->        };
->  
-> +      sunshaoce.risc-v = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          hash = "sha256-d6sf7is/vAiP11KdPlwbtqz3FZOvidlxj9yHHJAb5vU=";
-> +          name = "risc-v";
-> +          publisher = "sunshaoce";
-> +          version = "1.158.10";
+> +    inherit pname version;
+> +    hash = "sha256-C6UGOnYxLEX2XDds5F9a8zGZSEtM56WeeRrYxNdGqGc=";
+> +  };
+> +
+> +  patches = [
+> +    # make regex python 3.11 compatible
+> +    ./fix-re.error.patch
+> +  ];
 
-```suggestion
-          version = "1.159.1";
-```
-There is a new version out there.
+this could probably just be moved to substituteInPlace?

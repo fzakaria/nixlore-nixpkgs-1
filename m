@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dbt-common: 1.22.0 -> 1.23.0
-Date: Tue, 29 Apr 2025 10:34:05 +0000
-Message-ID: <402793.patch.c0c4df6ba72b@nixpkgs.nixlore.dev>
-In-Reply-To: <402793@nixpkgs.nixlore.dev>
-References: <402793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] holo-daemon: init at 0.7.0, holo-cli: init at 0.5.0
+Date: Tue, 29 Apr 2025 10:35:23 +0000
+Message-ID: <402789.rc2066024058@nixpkgs.nixlore.dev>
+In-Reply-To: <402789.r2802907254@nixpkgs.nixlore.dev>
+References: <402789@nixpkgs.nixlore.dev> <402789.r2802907254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402793/commits/c0c4df6ba72bdeac7b3ccadffc4065aaa4b22042
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402789#discussion_r2066024058
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbt-common/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ho/holod/package.nix b/pkgs/by-name/ho/holod/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "`holo` daemon that provides the routing protocols, tools and policies";
+> +    homepage = "https://github.com/holo-routing/holo";
+> +    teams = with lib.teams; [ ngi ];
+> +    maintainers = with lib.maintainers; [ themadbit ];
+> +    license = lib.licenses.mit;
 
-diff --git a/pkgs/development/python-modules/dbt-common/default.nix b/pkgs/development/python-modules/dbt-common/default.nix
-index 334c2bd37b55..7fec85cceac7 100644
---- a/pkgs/development/python-modules/dbt-common/default.nix
-+++ b/pkgs/development/python-modules/dbt-common/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "dbt-common";
--  version = "1.22.0";
-+  version = "1.23.0";
-   pyproject = true;
- 
-   # No tags on GitHub
-   src = fetchPypi {
-     pname = "dbt_common";
-     inherit version;
--    hash = "sha256-6cdTMVCCB6SNEUsQtzKUBnKuJgwfttl7o2+zBp8Fu5g=";
-+    hash = "sha256-LsczRn2rTb9RVlGpNHznHkKJht3Lke1MLVCExeneouM=";
-   };
- 
-   build-system = [ hatchling ];
+```suggestion
+    license = lib.licenses.mit;
+    mainProgram = "holod";
+```
+By the looks of the Cargo.toml, `holod` is the only executable there: https://github.com/holo-routing/holo/blob/76923e23ca7f6d814bdada38276cd4797a5f604d/holo-daemon/Cargo.toml#L56-L58

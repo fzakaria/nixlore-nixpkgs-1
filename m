@@ -1,32 +1,57 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xgrammar: fix build
-Date: Tue, 29 Apr 2025 12:26:59 +0000
-Message-ID: <402809.patch.e369d7cb7a8f@nixpkgs.nixlore.dev>
-In-Reply-To: <402809@nixpkgs.nixlore.dev>
-References: <402809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.20 -> 0.2.21
+Date: Tue, 29 Apr 2025 12:29:52 +0000
+Message-ID: <402802.c2838635925@nixpkgs.nixlore.dev>
+In-Reply-To: <402802@nixpkgs.nixlore.dev>
+References: <402802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402809/commits/e369d7cb7a8f1bd1535e0d96a9c3871f17306d93
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402802#issuecomment-2838635925
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xgrammar/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
-index d97fac3743e3..90caf1208c0f 100644
---- a/pkgs/development/python-modules/xgrammar/default.nix
-+++ b/pkgs/development/python-modules/xgrammar/default.nix
-@@ -74,6 +74,9 @@ buildPythonPackage rec {
- 
-     # Torch not compiled with CUDA enabled
-     "test_token_bitmask_operations"
-+
-+    # AssertionError
-+    "test_json_schema_converter"
-   ];
- 
-   pythonImportsCheck = [ "xgrammar" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402802`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14731219307
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-402802-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/msv6wkk0prs2d53ckwiy75jngvlg9n46-tail-tray-0.2.21
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-402802-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/hjj16b64bx8r4kxicqwdm6wv2ac6axr8-tail-tray-0.2.21
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tail-tray
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tail-tray

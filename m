@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluesnooze: init at 1.2
-Date: Mon, 28 Apr 2025 23:58:20 +0000
-Message-ID: <402594.r2801366619@nixpkgs.nixlore.dev>
-In-Reply-To: <402594@nixpkgs.nixlore.dev>
-References: <402594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.7.0 -> 1.7.2
+Date: Tue, 29 Apr 2025 00:03:04 +0000
+Message-ID: <402682.c2837053416@nixpkgs.nixlore.dev>
+In-Reply-To: <402682@nixpkgs.nixlore.dev>
+References: <402682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402594#pullrequestreview-2801366619
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402682#issuecomment-2837053416
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge

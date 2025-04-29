@@ -1,15 +1,59 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flowmc: 0.4.3 -> 0.4.4
-Date: Tue, 29 Apr 2025 18:05:55 +0000
-Message-ID: <402672.merged.1745949955@nixpkgs.nixlore.dev>
-In-Reply-To: <402672@nixpkgs.nixlore.dev>
-References: <402672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipywebrtc: init at 0.6.0
+Date: Tue, 29 Apr 2025 18:06:07 +0000
+Message-ID: <402858.c2839758683@nixpkgs.nixlore.dev>
+In-Reply-To: <402858@nixpkgs.nixlore.dev>
+References: <402858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402858#issuecomment-2839758683
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fef9b72697ef2552fc7fb56da4fe123b2069c948.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402858`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipywebrtc
+- python312Packages.ipywebrtc.dist
+- python313Packages.ipywebrtc
+- python313Packages.ipywebrtc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipywebrtc
+- python312Packages.ipywebrtc.dist
+- python313Packages.ipywebrtc
+- python313Packages.ipywebrtc.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipywebrtc
+- python312Packages.ipywebrtc.dist
+- python313Packages.ipywebrtc
+- python313Packages.ipywebrtc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipywebrtc
+- python312Packages.ipywebrtc.dist
+- python313Packages.ipywebrtc
+- python313Packages.ipywebrtc.dist

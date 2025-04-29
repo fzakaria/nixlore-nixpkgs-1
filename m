@@ -1,54 +1,26 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp: 11.25.0 -> 11.26.0
-Date: Tue, 29 Apr 2025 11:17:35 +0000
-Message-ID: <402800.patch.fc66afca60a5@nixpkgs.nixlore.dev>
-In-Reply-To: <402800@nixpkgs.nixlore.dev>
-References: <402800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm.fetchDeps: allow overriding the pnpm version
+Date: Tue, 29 Apr 2025 11:18:31 +0000
+Message-ID: <402770.c2838438600@nixpkgs.nixlore.dev>
+In-Reply-To: <402770@nixpkgs.nixlore.dev>
+References: <402770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402800/commits/fc66afca60a5dda54523487b875d65509d9d3a6d
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402770#issuecomment-2838438600
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security-related.
+> > This would have been much easier if fetchDeps wasn't defined in pnpm itself
+> 
+> I wouldn't mind changing this during the next release cycle. At the time I thought it was quite elegant, but I do recognise that it breaks some of the conventions in Nixpkgs.
 
-Release notes: https://blog.ablaze.one/4738/2025-04-10/
-Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v11.25.0...v11.26.0
+Can you give a quick example of how would it look like?
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- pkgs/applications/networking/browsers/floorp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+What I imagine is either:
+- making it a top level attribute, like `pnpmFetchDeps`
+- having a [`buildPnpmPackage`](https://github.com/NixOS/nixpkgs/issues/317927)
+- add support for `buildNpmPackage` that could detect a pnpm project and use `pnpm.fetchDeps` in the background, but initially this sounds like a bad idea
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 6785299be8e4..9827f278e44e 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -9,7 +9,7 @@
- (
-   (buildMozillaMach rec {
-     pname = "floorp";
--    packageVersion = "11.25.0";
-+    packageVersion = "11.26.0";
-     applicationName = "Floorp";
-     binaryName = "floorp";
-     branding = "browser/branding/official";
-@@ -17,14 +17,14 @@
-     allowAddonSideload = true;
- 
-     # Must match the contents of `browser/config/version.txt` in the source tree
--    version = "128.9.0";
-+    version = "128.10.0";
- 
-     src = fetchFromGitHub {
-       owner = "Floorp-Projects";
-       repo = "Floorp";
-       fetchSubmodules = true;
-       rev = "v${packageVersion}";
--      hash = "sha256-zY0JklGWsulZXj45/yKJpJypGSA5qwH/zo8F52gp2nE=";
-+      hash = "sha256-gv6wEaESFoL4RvZ+alhwUOfPQbSpyQr1yTQedP2RSwE=";
-     };
- 
-     extraConfigureFlags = [
+And I don't see how would those solve this problem, we'd just set the `pnpm` attribute passed to them similarly of how this PR does it.

@@ -1,15 +1,28 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add configuration name customisation
-Date: Tue, 29 Apr 2025 08:06:38 +0000
-Message-ID: <402584.c2837874403@nixpkgs.nixlore.dev>
-In-Reply-To: <402584@nixpkgs.nixlore.dev>
-References: <402584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.87.0 -> 0.91.2
+Date: Tue, 29 Apr 2025 08:07:08 +0000
+Message-ID: <402745.c2837875617@nixpkgs.nixlore.dev>
+In-Reply-To: <402745@nixpkgs.nixlore.dev>
+References: <402745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402584#issuecomment-2837874403
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402745#issuecomment-2837875617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A possible hack for this is to alter `system.nixos.distroName`, as that is parsed as the first argument for the `title` of each entry in the `systemd-boot` builder script.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402745`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- grype
+- sbomnix
+- sbomnix.dist

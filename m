@@ -1,15 +1,22 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualbox: 7.1.6a -> 7.1.8
-Date: Tue, 29 Apr 2025 06:43:03 +0000
-Message-ID: <400278.c2837650636@nixpkgs.nixlore.dev>
-In-Reply-To: <400278@nixpkgs.nixlore.dev>
-References: <400278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
+Date: Tue, 29 Apr 2025 06:47:34 +0000
+Message-ID: <400351.rc2065622484@nixpkgs.nixlore.dev>
+In-Reply-To: <400351.rc2065602587@nixpkgs.nixlore.dev>
+References: <400351@nixpkgs.nixlore.dev> <400351.rc2065602587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400278#issuecomment-2837650636
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#discussion_r2065622484
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR should be merged together with https://github.com/NixOS/nixpkgs/pull/352640
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -346,6 +346,8 @@
+>    There is also a breaking change in the handling of CUDA. Instead of using a CUDA compatible jaxlib
+>    as before, you can use plugins like `python3Packages.jax-cuda12-plugin`.
+>  
+> +- Added `allowVariants` to hold package sets like `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc.
+
+Done

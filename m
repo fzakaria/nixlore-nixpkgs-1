@@ -1,20 +1,16 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ebpf-exporter: init at 2.4.2 and add module
-Date: Sat, 19 Apr 2025 11:27:03 +0000
-Message-ID: <301253.c2816666771@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 13:00:42 +0000
+Message-ID: <301253.c2838772492@nixpkgs.nixlore.dev>
 In-Reply-To: <301253@nixpkgs.nixlore.dev>
 References: <301253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301253#issuecomment-2816666771
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301253#issuecomment-2838772492
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
-
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/14548603631
 
 ## `nixpkgs-review` result
 
@@ -23,11 +19,12 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 301253`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :fast_forward: 1 package blacklisted:
+  :fast_forward: 2 packages blacklisted:
 
 - nixos-install-tools
+- tests.nixos-functions.nixos-test
 
   :white_check_mark: 1 package built:
 

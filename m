@@ -1,27 +1,35 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dokieli: 0-unstable-2024-12-12 -> 0-unstable-2025-04-28
-Date: Tue, 29 Apr 2025 10:09:22 +0000
-Message-ID: <402757.rc2065987212@nixpkgs.nixlore.dev>
-In-Reply-To: <402757.rc2065772018@nixpkgs.nixlore.dev>
-References: <402757@nixpkgs.nixlore.dev> <402757.rc2065772018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm.fetchDeps: allow overriding the pnpm version
+Date: Tue, 29 Apr 2025 10:09:28 +0000
+Message-ID: <402770.c2838209523@nixpkgs.nixlore.dev>
+In-Reply-To: <402770@nixpkgs.nixlore.dev>
+References: <402770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402757#discussion_r2065987212
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402770#issuecomment-2838209523
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-> @@ -2,34 +2,33 @@
-> [...]
-> -        "sha256-bw5HszcHZ60qgYgm4qfhZEYXjJAQ2DXhWU0Reqb9VpQ="
-> -      else
-> -        "sha256-rwHBDBWZe4cdTyL7lNkB4nlpd5MWzbTU6kzdLBWcq0M=";
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  offlineCache = yarn-berry.fetchYarnBerryDeps {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-ROGLDrLrvFRbnIDSrrklMYUa1TCf/cfgucQzG7FnSBc=";
+I see that evaluating the following produces a .drv with references to `...pnpm-10.9.0.drv` on master, even though I made an override that changes the version to 11.0.0, I assume you're trying to make a usecase similar to this work:
 
-Ah, I guess this is a bit more tricky than I thought. One hack is to keep it empty and then the darwin builder will fail with the hash, but this isn't proper at all.
+```nix
+let
+  pnpm' = pkgs.pnpm_10.overrideAttrs {
+    version = "11.0.0";
+  }
+in
+pnpm'.fetchDeps {
+  pname = "";
+  hash = "";
+}
+```
+
+However if I revert 39fcc87a1b57b, the produced drv references `...pnpm-11.0.0.drv`.
+
+Maybe there's a better way to make pnpm work with cross-compilation while keeping a referencing the `finalPackage`?
+
+Using the pattern proposed in this PR will break cross-compilation, right? (of course it's not top priority as we don't have many if at all successfully cross-compiling pnpm packages)
+
+Edit: I just saw the discussion on the cross-compilation PR, sorry for the redundant info.

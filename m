@@ -1,17 +1,27 @@
-From: "amerinor01" <amerinor01@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-meta-json-schema: 9.1.0 -> 9.2.1
-Date: Tue, 29 Apr 2025 08:06:11 +0000
-Message-ID: <402159.r2802440048@nixpkgs.nixlore.dev>
-In-Reply-To: <402159@nixpkgs.nixlore.dev>
-References: <402159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-viewer: init at 1.11.0
+Date: Tue, 29 Apr 2025 08:14:06 +0000
+Message-ID: <402503.rc2065759976@nixpkgs.nixlore.dev>
+In-Reply-To: <402503.rc2064645560@nixpkgs.nixlore.dev>
+References: <402503@nixpkgs.nixlore.dev> <402503.rc2064645560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402159#pullrequestreview-2802440048
-X-GitHub-Login: amerinor01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402503#discussion_r2065759976
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sl/slint-viewer/package.nix b/pkgs/by-name/sl/slint-viewer/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Viewer for .slint files from the Slint Project";
+> +    mainProgram = "slint-viewer";
+> +    homepage = "https://crates.io/crates/slint-viewer";
+> +    license = lib.licenses.gpl3Only;
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-Reviewed-by: amerinor01 <amerinor01@users.noreply.github.com>
+Oh, I didn't know nix would package anything at all for windows. Thanks for the suggestion.

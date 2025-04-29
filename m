@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.scrap-engine: 1.4.2 -> 1.4.3
-Date: Tue, 29 Apr 2025 11:33:24 +0000
-Message-ID: <402801.patch.967ef10225be@nixpkgs.nixlore.dev>
-In-Reply-To: <402801@nixpkgs.nixlore.dev>
-References: <402801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grcov: 0.8.19 -> 0.9.1
+Date: Tue, 29 Apr 2025 11:48:09 +0000
+Message-ID: <402728.r2803112152@nixpkgs.nixlore.dev>
+In-Reply-To: <402728@nixpkgs.nixlore.dev>
+References: <402728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402801/commits/967ef10225be557cb36ec0031eca21dfe139c86a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402728#pullrequestreview-2803112152
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scrap-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/scrap-engine/default.nix b/pkgs/development/python-modules/scrap-engine/default.nix
-index 2583c637f7a8..933cde187234 100644
---- a/pkgs/development/python-modules/scrap-engine/default.nix
-+++ b/pkgs/development/python-modules/scrap-engine/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "scrap-engine";
--  version = "1.4.2";
-+  version = "1.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "scrap_engine";
-     inherit version;
--    hash = "sha256-9jiStwFD5vhPSxWsEVmHOvfRgNgVOUvlzAa1Rmf+faE=";
-+    hash = "sha256-dNMOS8vYTMsIu28PLt2jhHjL+fSUgdb91V2HsKAjxOo=";
-   };
- 
-   build-system = [
+I built and ran on x86_64-linux and aarch64-darwin. Awesome that we can drop the patch. LGTM
+
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>

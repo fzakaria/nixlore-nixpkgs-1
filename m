@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openusd: 24.11 -> 25.02a
-Date: Tue, 29 Apr 2025 01:23:02 +0000
-Message-ID: <401946.c2837175421@nixpkgs.nixlore.dev>
-In-Reply-To: <401946@nixpkgs.nixlore.dev>
-References: <401946@nixpkgs.nixlore.dev>
+Subject: Re: brave: no hardware acceleration for nvidia
+Date: Tue, 29 Apr 2025 03:16:36 +0000
+Message-ID: <401907.c2837327050@nixpkgs.nixlore.dev>
+In-Reply-To: <401907@nixpkgs.nixlore.dev>
+References: <401907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401946#issuecomment-2837175421
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2837327050
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShaddyDC Thanks for your review! I've split the changes into three commits. I also tried removing the patches and building with 24.11, but it failed, so I kept the patch removals and the version upgrade together in the same commit.
+This was being looked at here https://github.com/NixOS/nixpkgs/pull/378184

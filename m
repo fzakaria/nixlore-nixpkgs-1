@@ -1,27 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dokieli: 0-unstable-2024-12-12 -> 0-unstable-2025-04-28
-Date: Tue, 29 Apr 2025 11:00:56 +0000
-Message-ID: <402757.rc2066061652@nixpkgs.nixlore.dev>
-In-Reply-To: <402757.rc2065772018@nixpkgs.nixlore.dev>
-References: <402757@nixpkgs.nixlore.dev> <402757.rc2065772018@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
+Date: Tue, 29 Apr 2025 11:09:01 +0000
+Message-ID: <402787.rc2066089244@nixpkgs.nixlore.dev>
+In-Reply-To: <402787@nixpkgs.nixlore.dev>
+References: <402787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402757#discussion_r2066061652
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2066089244
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-> @@ -2,34 +2,33 @@
+> diff --git a/pkgs/development/libraries/webrtc-audio-processing/1.3.nix b/pkgs/development/libraries/webrtc-audio-processing/1.3.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> -        "sha256-bw5HszcHZ60qgYgm4qfhZEYXjJAQ2DXhWU0Reqb9VpQ="
-> -      else
-> -        "sha256-rwHBDBWZe4cdTyL7lNkB4nlpd5MWzbTU6kzdLBWcq0M=";
-> +  passthru.updateScript = unstableGitUpdater { };
+> +    pkg-config
+> +  ];
 > +
-> +  offlineCache = yarn-berry.fetchYarnBerryDeps {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-ROGLDrLrvFRbnIDSrrklMYUa1TCf/cfgucQzG7FnSBc=";
+> +  propagatedBuildInputs = [
+> +    abseil-cpp
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
 
-You want to use a combination of `nix-prefetch-url` and `nix-hash`, see also [this thread](https://github.com/NixOS/nixpkgs/pull/394444#discussion_r2051431395) for a similar question.
+The legacy darwin SDK should be able to removed safely

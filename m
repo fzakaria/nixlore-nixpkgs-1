@@ -1,31 +1,29 @@
-From: "anstylian" <anstylian@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] leo-lang: init at 3.4.0
-Date: Tue, 29 Apr 2025 15:16:36 +0000
-Message-ID: <378105.c2839309520@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 17:25:30 +0000
+Message-ID: <378105.c2839662189@nixpkgs.nixlore.dev>
 In-Reply-To: <378105@nixpkgs.nixlore.dev>
 References: <378105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105#issuecomment-2839309520
-X-GitHub-Login: anstylian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105#issuecomment-2839662189
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, I was just thinking about that as well. It is possible (though unusual) to run some tests only on certain platforms, I'd have to check their test suite to see. Anyway, I think the most practical solution is to ignore those tests on Darwin.
-> 
-> Something like
-> 
-> ```nix
-> checkFlags = [
->     # fail in Darwin sandbox
->     "--skip=cli::cli::tests::nested_network_dependency_run_test"
->   ];
-> ```
-> 
-> (similar elements for other tests)
+> Also, building on Darwin success, and to build the package, is running the rust tests, is that correct?
 
-I am always stepping into the "unusual" cases...
-Can you give me some reference or context to understand this case?
+Yes, by default tests are required to pass.
 
-Also, building on Darwin success, and to build the package, is running the rust tests, is that correct?
+You can add the below to the derivation to skip the failing tests
+
+```nix
+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    # fail in Darwin sandbox
+    "--skip=cli::cli::tests::nested_network_dependency_run_test"
+    "--skip=cli::cli::tests::relaxed_shadowing_run_test"
+    "--skip=cli::cli::tests::relaxed_struct_shadowing_run_test"
+    "--skip=cli::cli::tests::nested_local_dependency_run_test"
+  ];
+```

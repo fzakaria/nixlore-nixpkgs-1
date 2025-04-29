@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flowmc: 0.4.3 -> 0.4.4
-Date: Tue, 29 Apr 2025 17:22:03 +0000
-Message-ID: <402672.c2839654224@nixpkgs.nixlore.dev>
-In-Reply-To: <402672@nixpkgs.nixlore.dev>
-References: <402672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: add darwin support
+Date: Tue, 29 Apr 2025 17:22:09 +0000
+Message-ID: <402861.c2839654487@nixpkgs.nixlore.dev>
+In-Reply-To: <402861@nixpkgs.nixlore.dev>
+References: <402861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402672#issuecomment-2839654224
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402861#issuecomment-2839654487
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Version bump
-> 
-> Please make it a habit to include links to the diff and changelog in both the PR description and the commit message. This facilitates the review process.
-
-I just linked the change notes in the PR description.
+@wgordon17 also commit name should be: `kanidm: add darwin support` (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md for more info)

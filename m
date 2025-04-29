@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] libblake3: Use tbb32 pkgconfig package on 32-bit builds
-Date: Tue, 29 Apr 2025 17:43:05 +0000
-Message-ID: <402866.merged.1745948585@nixpkgs.nixlore.dev>
-In-Reply-To: <402866@nixpkgs.nixlore.dev>
-References: <402866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libblake3: fix duplicate patch fields
+Date: Tue, 29 Apr 2025 17:44:20 +0000
+Message-ID: <402869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402866
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402869
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 169a35d4b733f1eeb3f08231b10987a394993ed7.
+This PR fixes the duplicate `patch` fields which resulted from merging two separate PRs:
+
+- https://github.com/NixOS/nixpkgs/pull/401250
+- https://github.com/NixOS/nixpkgs/pull/402739
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402869
+base-commit: 4977d9ec169ff249bc710e607387cdfe56a490f8

@@ -1,23 +1,17 @@
-From: "bioball" <bioball@users.noreply.github.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Tue, 29 Apr 2025 14:47:13 +0000
-Message-ID: <402086.c2839209649@nixpkgs.nixlore.dev>
-In-Reply-To: <402086@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prometheus/alertmanager-ntfy: init module
+Date: Tue, 29 Apr 2025 15:00:50 +0000
+Message-ID: <402291.r2804025951@nixpkgs.nixlore.dev>
+In-Reply-To: <402291@nixpkgs.nixlore.dev>
+References: <402291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2839209649
-X-GitHub-Login: bioball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402291#pullrequestreview-2804025951
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For 0.28.2, it should be -DcommitId=8bd738ec0b707cf11c8a1b8a816d497a9cd28c7d.
+Approved.
 
-It should be the short commit id; in this case it's `8bd738ec`.
-
-Here's a one-liner that gives you the commit id of a release version (requires pkl to already be installed): 
-
-```bash
-pkl eval -x 'import("pkl:release").current.commitId' pkl:base
-```
+Reviewed-by: LoCrealloc <LoCrealloc@users.noreply.github.com>

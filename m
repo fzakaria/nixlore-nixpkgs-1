@@ -1,59 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ipywebrtc: init at 0.6.0
-Date: Tue, 29 Apr 2025 18:06:07 +0000
-Message-ID: <402858.c2839758683@nixpkgs.nixlore.dev>
-In-Reply-To: <402858@nixpkgs.nixlore.dev>
-References: <402858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.11] Backport 401250 to release 24.11
+Date: Tue, 29 Apr 2025 18:06:34 +0000
+Message-ID: <402875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402858#issuecomment-2839758683
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402875
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR backports the following to `release-24.11`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402858`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ipywebrtc
-- python312Packages.ipywebrtc.dist
-- python313Packages.ipywebrtc
-- python313Packages.ipywebrtc.dist
+- https://github.com/NixOS/nixpkgs/pull/396676
+- https://github.com/NixOS/nixpkgs/pull/401250
+- https://github.com/NixOS/nixpkgs/pull/402869
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ipywebrtc
-- python312Packages.ipywebrtc.dist
-- python313Packages.ipywebrtc
-- python313Packages.ipywebrtc.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ipywebrtc
-- python312Packages.ipywebrtc.dist
-- python313Packages.ipywebrtc
-- python313Packages.ipywebrtc.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ipywebrtc
-- python312Packages.ipywebrtc.dist
-- python313Packages.ipywebrtc
-- python313Packages.ipywebrtc.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/402875
+base-commit: 169a35d4b733f1eeb3f08231b10987a394993ed7

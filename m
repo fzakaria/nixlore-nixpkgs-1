@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dune-release:_2.0.0_=E2=86=92_2.1?= =?utf-8?q?.0?=
-Date: Tue, 29 Apr 2025 05:14:30 +0000
-Message-ID: <400746.merged.1745903670@nixpkgs.nixlore.dev>
-In-Reply-To: <400746@nixpkgs.nixlore.dev>
-References: <400746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/ddns-go: init
+Date: Tue, 29 Apr 2025 07:18:07 +0000
+Message-ID: <400571.r2802324807@nixpkgs.nixlore.dev>
+In-Reply-To: <400571@nixpkgs.nixlore.dev>
+References: <400571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400746
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400571#pullrequestreview-2802324807
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4182d18564de8b565efcac78656fd8a007420bae.
+Approved.
+
+LGTM
+
+Reviewed-by: oluceps <oluceps@users.noreply.github.com>

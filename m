@@ -1,33 +1,36 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.rix: 0.15.7 -> 0.16.0
-Date: Tue, 29 Apr 2025 09:25:55 +0000
-Message-ID: <402781.patch.366e3d0428b6@nixpkgs.nixlore.dev>
-In-Reply-To: <402781@nixpkgs.nixlore.dev>
-References: <402781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dokieli: 0-unstable-2024-12-12 -> 0-unstable-2025-04-28
+Date: Tue, 29 Apr 2025 09:25:56 +0000
+Message-ID: <402757.c2838078698@nixpkgs.nixlore.dev>
+In-Reply-To: <402757@nixpkgs.nixlore.dev>
+References: <402757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402781/commits/366e3d0428b6ab4350bfb181210bc7d625ae728b
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402757#issuecomment-2838078698
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Also, [--chrdir](https://github.com/NixOS/nixpkgs/blob/5a14f65ad41c13206937adcc22efd06f9cbfef5f/pkgs/by-name/do/dokieli/package.nix#L58) doesn't work anymore, apparently:
+> 
+> ```
+> $ ./result/bin/dokieli --help
+> ./result/bin/dokieli: line 14: cd: /nix/store/6g7dakc2c42pwswd635sy1ca7sp1caz6-dokieli-0-unstable-2025-04-28/deps/dokieli: No such file or directory
+> ```
 
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 5223966008f8..26e9078bdf49 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -110157,8 +110157,8 @@
-     },
-     "rix": {
-       "name": "rix",
--      "version": "0.15.7",
--      "sha256": "0pnmgabwpa7kmj8m6ddl2kc48hligy5g1lvf1v4k3778nmjzsilh",
-+      "version": "0.16.0",
-+      "sha256": "0amzdmmmg4b5w8w55dqxidrjbzhciyrj7bsf6fnjchrl790b655l",
-       "depends": ["codetools", "curl", "jsonlite", "sys"]
-     },
-     "rjade": {
+I think it's because the postFix changes dir to a non existent one? the install phase copies things to $out so I've changed the post fix to that.
+
+```
+ $ ./result/bin/dokieli --help
+
+  serve - Static file serving and directory listing
+
+  USAGE
+
+    $ serve --help
+    $ serve --version
+    $ serve folder_name
+    $ serve [-l listen_uri [-l ...]] [directory]
+...
+```

@@ -1,47 +1,48 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsapp-chat-exporter: 0.10.5 -> 0.12.0
-Date: Tue, 29 Apr 2025 07:23:49 +0000
-Message-ID: <402753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsapp-chat-exporter: 0.10.5 -> 0.12.0
+Date: Tue, 29 Apr 2025 07:23:50 +0000
+Message-ID: <402753.patch.bb3317553557@nixpkgs.nixlore.dev>
+In-Reply-To: <402753@nixpkgs.nixlore.dev>
+References: <402753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402753/commits/bb33175535573b926ad840e224a3529dc26ee0c4
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For further information about changes see the GitHub releases: https://github.com/KnugiHK/WhatsApp-Chat-Exporter/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For further information about changes see the GitHub releases:
+https://github.com/KnugiHK/WhatsApp-Chat-Exporter/releases
 ---
+ pkgs/by-name/wh/whatsapp-chat-exporter/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402753
-base-commit: 0344f99dd411e6db5df31fd32f9fb652992ae22c
+diff --git a/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix b/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
+index bf5633e48c30..8577be591b41 100644
+--- a/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
++++ b/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
+@@ -4,16 +4,19 @@
+   fetchFromGitHub,
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++let
++  version = "0.12.0";
++in
++python3Packages.buildPythonApplication {
+   pname = "whatsapp-chat-exporter";
+-  version = "0.10.5";
+-  format = "setuptools";
++  inherit version;
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "KnugiHK";
+     repo = "Whatsapp-Chat-Exporter";
+     tag = version;
+-    hash = "sha256-TPXQaWnUy+blTS+Tz84K6cxJu4+dLbT2Dl9SKqlhDHY=";
++    hash = "sha256-0FJZqqmuSA+te5lzi1okkmuT3s2JNX7uHoYl9ayNt/Q=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [

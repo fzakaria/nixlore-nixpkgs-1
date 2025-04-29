@@ -1,33 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.anywidget: unbreak tests
-Date: Tue, 29 Apr 2025 18:03:08 +0000
-Message-ID: <402644.c2839752190@nixpkgs.nixlore.dev>
-In-Reply-To: <402644@nixpkgs.nixlore.dev>
-References: <402644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flowmc: 0.4.3 -> 0.4.4
+Date: Tue, 29 Apr 2025 18:05:47 +0000
+Message-ID: <402672.r2804540028@nixpkgs.nixlore.dev>
+In-Reply-To: <402672@nixpkgs.nixlore.dev>
+References: <402672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402644#issuecomment-2839752190
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402672#pullrequestreview-2804540028
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks
 
-Command: `nixpkgs-review pr 402644`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.anywidget
-- python312Packages.anywidget.dist
-- python312Packages.ipyniivue
-- python312Packages.ipyniivue.dist
-- python313Packages.anywidget
-- python313Packages.anywidget.dist
-- python313Packages.ipyniivue
-- python313Packages.ipyniivue.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

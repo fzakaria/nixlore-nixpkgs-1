@@ -1,53 +1,105 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kohighlights: init at 2.3.1.0
-Date: Tue, 29 Apr 2025 21:04:23 +0000
-Message-ID: <402909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kohighlights: init at 2.3.1.0
+Date: Tue, 29 Apr 2025 21:04:24 +0000
+Message-ID: <402909.patch.6fba69e6eafb@nixpkgs.nixlore.dev>
+In-Reply-To: <402909@nixpkgs.nixlore.dev>
+References: <402909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402909/commits/6fba69e6eafbccff9f1ff54f24fc15da45bb6521
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds KoHighlights, `Utility for viewing and/or exporting KOReader's highlights`.
-
-Fixes #402664
-
-- Homepage URL: https://github.com/noembryo/KoHighlights
-- License: MIT
-- Platforms: linux
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ko/kohighlights/package.nix | 80 ++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/ko/kohighlights/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402909
-base-commit: c0724184c149c89559e51965c37a43f19233cc96
+diff --git a/pkgs/by-name/ko/kohighlights/package.nix b/pkgs/by-name/ko/kohighlights/package.nix
+new file mode 100644
+index 000000000000..857cbfe405d2
+--- /dev/null
++++ b/pkgs/by-name/ko/kohighlights/package.nix
+@@ -0,0 +1,80 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  python3,
++  python3Packages,
++  qt5,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "kohighlights";
++  version = "2.3.1.0";
++
++  src = fetchFromGitHub {
++    owner = "noembryo";
++    repo = "KoHighlights";
++    tag = "v${version}";
++    hash = "sha256-JxUVv2gq/AcNbikF5ix1KjbCILW3fQ1PBKMlrJH3lsk=";
++  };
++
++  dontWrapPythonPrograms = true;
++  dontBuild = true;
++  format = "other";
++
++  buildInputs =
++    [
++      qt5.qtbase
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isLinux) [
++      qt5.qtwayland
++    ];
++
++  nativeBuildInputs = [
++    qt5.wrapQtAppsHook
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  dependencies = with python3Packages; [
++    pyside2
++    beautifulsoup4
++    packaging
++    requests
++    future
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "kohighlights";
++      desktopName = "KoHighlights";
++      exec = meta.mainProgram;
++      comment = meta.description;
++      categories = [ "Utility" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/KoHighlights
++    cp -r * $out/share/KoHighlights
++    makeWrapper ${python3.interpreter} $out/bin/KoHighlights \
++      --add-flags "$out/share/KoHighlights/main.py" \
++      --set PYTHONPATH "${python3Packages.makePythonPath dependencies}"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Utility for viewing and/or exporting KOReader's highlights";
++    homepage = "https://github.com/noembryo/KoHighlights";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dtomvan ];
++    mainProgram = "KoHighlights";
++    platforms = lib.platforms.all;
++  };
++}

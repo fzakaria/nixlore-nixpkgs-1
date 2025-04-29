@@ -1,38 +1,33 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssh: Add ssh-keysign patch note
-Date: Tue, 29 Apr 2025 13:27:11 +0000
-Message-ID: <402820.patch.0d3967d62cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssh: Add locale archive patch note
+Date: Tue, 29 Apr 2025 13:27:12 +0000
+Message-ID: <402820.patch.2b946599989e@nixpkgs.nixlore.dev>
 In-Reply-To: <402820@nixpkgs.nixlore.dev>
 References: <402820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402820/commits/0d3967d62cfc59a702cf26f30e20bc831e569e28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402820/commits/2b946599989e011952ab41b84b3076f16ba564ba
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copied from 9fe10288f01984963faf47e21bf1bae4d7d37962
+Copied from b7af00b889a035738887ad9acedbe877a6146260
 ---
- pkgs/tools/networking/openssh/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/openssh/common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index bb06b6909478..8aa9fb053aba 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -18,7 +18,13 @@ in
-       hash = "sha256-karbYD4IzChe3fll4RmdAlhfqU2ZTWyuW0Hhch4hVnM=";
-     };
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index e25993483f9d..63f377b38e9d 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -48,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
+   inherit pname version src;
  
--    extraPatches = [ ./ssh-keysign-8.5.patch ];
-+    extraPatches = [
-+      # Use ssh-keysign from PATH
-+      # ssh-keysign is used for host-based authentication, and is designed to be used
-+      # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
-+      # cannot be made SUID in Nix.
-+      ./ssh-keysign-8.5.patch
-+    ];
-     extraMeta = {
-       maintainers = [ lib.maintainers.philiptaron ];
-       teams = [ lib.teams.helsinki-systems ];
+   patches = [
++    # Making openssh pass the LOCALE_ARCHIVE variable to the forked session processes,
++    # so the session 'bash' will receive the proper locale archive, and thus process
++    # UTF-8 properly.
+     ./locale_archive.patch
+ 
+     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966

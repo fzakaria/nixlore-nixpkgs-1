@@ -1,27 +1,15 @@
 From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pam_fprint_grosshack: init at 0.3.0
-Date: Tue, 29 Apr 2025 06:20:01 +0000
-Message-ID: <402506.rc2065572669@nixpkgs.nixlore.dev>
-In-Reply-To: <402506.rc2065132239@nixpkgs.nixlore.dev>
-References: <402506@nixpkgs.nixlore.dev> <402506.rc2065132239@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 06:34:02 +0000
+Message-ID: <402506.c2837634801@nixpkgs.nixlore.dev>
+In-Reply-To: <402506@nixpkgs.nixlore.dev>
+References: <402506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402506#discussion_r2065572669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402506#issuecomment-2837634801
 X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pam_fprint_grosshack/package.nix b/pkgs/by-name/pa/pam_fprint_grosshack/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pname = "pam_fprint_grosshack";
-> +  version = "0.3.0";
-> +  outputs = [ "out" ];
-> +
-> +  src = fetchurl {
-> +    url = "https://gitlab.com/mishakmak/pam-fprint-grosshack/-/archive/v${version}/pam-fprint-grosshack-v0.3.0.tar.gz";
-> +    sha256 = "sha256-5NiVV0o0dkc6SsWgKT09/zgMw8lZtWTlSUqV2qnYsV8=";
-> +  };
-
-That's a great idea, will implement it. Didn't really know about fetchFromGitlab to be honest.
+@awwpotato thank you for the input, I implemented the changes you proposed. Would it be wise to squash the commits, or is the PR fine as-is?

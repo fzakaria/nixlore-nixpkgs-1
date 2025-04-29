@@ -1,60 +1,47 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensnitch: 1.6.7 -> 1.6.9; opensnitch-ui: 1.6.8 -> 1.6.9
-Date: Tue, 29 Apr 2025 21:40:39 +0000
-Message-ID: <402907.c2840311399@nixpkgs.nixlore.dev>
-In-Reply-To: <402907@nixpkgs.nixlore.dev>
-References: <402907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hcxdumptool: 6.3.2 -> 6.3.5
+Date: Tue, 29 Apr 2025 21:42:08 +0000
+Message-ID: <402918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402907#issuecomment-2840311399
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402918
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/ZerBea/hcxdumptool/compare/6.3.2...6.3.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 402907`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 10 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- linuxKernel.packages.linux_lqx.opensnitch-ebpf
-- linuxKernel.packages.linux_xanmod.opensnitch-ebpf
-- linuxKernel.packages.linux_xanmod_latest.opensnitch-ebpf
-- linuxKernel.packages.linux_xanmod_stable.opensnitch-ebpf
-- linuxKernel.packages.linux_zen.opensnitch-ebpf
-- linuxPackages_lqx.opensnitch-ebpf
-- linuxPackages_xanmod.opensnitch-ebpf
-- linuxPackages_xanmod_latest.opensnitch-ebpf
-- linuxPackages_xanmod_stable.opensnitch-ebpf
-- linuxPackages_zen.opensnitch-ebpf
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 1 package failed to build:
-
-- linuxPackages_latest-libre.opensnitch-ebpf (linuxKernel.packages.linux_latest_libre.opensnitch-ebpf)
-
-  :white_check_mark: 18 packages built:
-
-- linuxKernel.packages.linux_5_10.opensnitch-ebpf
-- linuxPackages_5_10_hardened.opensnitch-ebpf (linuxKernel.packages.linux_5_10_hardened.opensnitch-ebpf)
-- linuxKernel.packages.linux_5_15.opensnitch-ebpf
-- linuxPackages_5_15_hardened.opensnitch-ebpf (linuxKernel.packages.linux_5_15_hardened.opensnitch-ebpf)
-- linuxKernel.packages.linux_6_1.opensnitch-ebpf
-- linuxPackages.opensnitch-ebpf (linuxKernel.packages.linux_6_12.opensnitch-ebpf)
-- linuxPackages_hardened.opensnitch-ebpf (linuxPackages_6_12_hardened.opensnitch-ebpf)
-- linuxKernel.packages.linux_6_13.opensnitch-ebpf
-- linuxPackages_6_13_hardened.opensnitch-ebpf (linuxKernel.packages.linux_6_13_hardened.opensnitch-ebpf)
-- linuxPackages_latest.opensnitch-ebpf (linuxKernel.packages.linux_6_14.opensnitch-ebpf)
-- linuxPackages_6_1_hardened.opensnitch-ebpf (linuxKernel.packages.linux_6_1_hardened.opensnitch-ebpf)
-- linuxKernel.packages.linux_6_6.opensnitch-ebpf
-- linuxPackages_6_6_hardened.opensnitch-ebpf (linuxKernel.packages.linux_6_6_hardened.opensnitch-ebpf)
-- linuxPackages_ham.opensnitch-ebpf (linuxKernel.packages.linux_ham.opensnitch-ebpf)
-- linuxPackages-libre.opensnitch-ebpf (linuxKernel.packages.linux_libre.opensnitch-ebpf)
-- opensnitch
-- opensnitch-ui
-- opensnitch-ui.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402918
+base-commit: 396cd353446cbaf45fd56e5c312ea4d11735bfc4

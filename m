@@ -1,45 +1,45 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "WGUNDERWOOD" <WGUNDERWOOD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snipe-it: 8.0.4 -> 8.1.0
-Date: Tue, 29 Apr 2025 15:06:13 +0000
-Message-ID: <402848.patch.f06611a4ef94@nixpkgs.nixlore.dev>
-In-Reply-To: <402848@nixpkgs.nixlore.dev>
-References: <402848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tex-fmt: 0.5.2 -> 0.5.3
+Date: Tue, 29 Apr 2025 15:10:37 +0000
+Message-ID: <402849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402848/commits/f06611a4ef9412660129a5e229fa76fc01d96cc8
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402849
+X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.1.0
-Full changelog: https://github.com/grokability/snipe-it/compare/v8.0.4...v8.1.0
----
- pkgs/by-name/sn/snipe-it/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 26674a859f2d..23b5928f1888 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -9,16 +9,16 @@
- 
- php84.buildComposerProject2 (finalAttrs: {
-   pname = "snipe-it";
--  version = "8.0.4";
-+  version = "8.1.0";
- 
-   src = fetchFromGitHub {
--    owner = "snipe";
-+    owner = "grokability";
-     repo = "snipe-it";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iS9PfWZlwWfxMkCJS7Lbp2+XxoGJz2yedn4nsu34YhU=";
-+    hash = "sha256-/yIuoyHkONv94J+MOeahVDXhHbwW1scfwNqcO3NaDwA=";
-   };
- 
--  vendorHash = "sha256-6lNNwktcWU5FlzSPl1G4TW8OGMzLbWeVebNOvuYx9ls=";
-+  vendorHash = "sha256-+TGloF4V/r9lgO5itk2MnQNj3Fsgq8cwUB5zbA1ZQWM=";
- 
-   postInstall = ''
-     snipe_it_out="$out/share/php/snipe-it"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402849
+base-commit: edbc7b288ce8bd4ac83ba125ce5a40f74be690a3

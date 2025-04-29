@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lorenzogood" <lorenzogood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests: pass thru pkgs when available
-Date: Sat, 26 Apr 2025 15:55:17 +0000
-Message-ID: <331873.merged.1745682917@nixpkgs.nixlore.dev>
-In-Reply-To: <331873@nixpkgs.nixlore.dev>
-References: <331873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpodder2go: init at 0.2.0
+Date: Tue, 29 Apr 2025 22:16:54 +0000
+Message-ID: <331658.closed.1745965014@nixpkgs.nixlore.dev>
+In-Reply-To: <331658@nixpkgs.nixlore.dev>
+References: <331658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331873
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331658
+X-GitHub-Login: lorenzogood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c4525d285f16d971b1c336df4449c3cb0ca3e1a.
+Closed without merging.

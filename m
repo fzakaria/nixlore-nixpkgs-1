@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "madeddie" <madeddie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imsprog: 1.5.2 -> 1.5.3
-Date: Tue, 29 Apr 2025 13:54:15 +0000
-Message-ID: <402830.patch.1f9551c1139b@nixpkgs.nixlore.dev>
-In-Reply-To: <402830@nixpkgs.nixlore.dev>
-References: <402830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] devbox: 0.14.0 -> 0.14.2
+Date: Tue, 29 Apr 2025 13:55:46 +0000
+Message-ID: <402615.c2839026459@nixpkgs.nixlore.dev>
+In-Reply-To: <402615@nixpkgs.nixlore.dev>
+References: <402615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402830/commits/1f9551c1139b59bafd19db7233f5b2ae409e4cf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402615#issuecomment-2839026459
+X-GitHub-Login: madeddie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imsprog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-index f437ea4b8782..7c0fb436f311 100644
---- a/pkgs/by-name/im/imsprog/package.nix
-+++ b/pkgs/by-name/im/imsprog/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imsprog";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "bigbigmdm";
-     repo = "IMSProg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G2hD9h9hcuUO35z/k46+24KTgqGiufa3dwa4LQVA1yY=";
-+    hash = "sha256-vT2SAhHfgs4HR0V0Tu0MLCL9nizf9u4z/H70PJKhA9k=";
-   };
- 
-   strictDeps = true;
+@Lagoja should I update the references from `jetpack.io` to `jetify.com`? I know all the URLs currently redirect, but it might be cleaner?

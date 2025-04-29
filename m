@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.11] Backport 401250 to release 24.11
-Date: Tue, 29 Apr 2025 18:23:54 +0000
-Message-ID: <402875.merged.1745951034@nixpkgs.nixlore.dev>
-In-Reply-To: <402875@nixpkgs.nixlore.dev>
-References: <402875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] canaille: 0.0.57 -> 0.0.74
+Date: Tue, 29 Apr 2025 18:29:34 +0000
+Message-ID: <402797.c2839848932@nixpkgs.nixlore.dev>
+In-Reply-To: <402797@nixpkgs.nixlore.dev>
+References: <402797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402875
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402797#issuecomment-2839848932
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ef5ff34b3a4f7a425f39992f964792f270234765.
+Can I have more context, please?
+The authlib stuff needs fixing on synapse side?

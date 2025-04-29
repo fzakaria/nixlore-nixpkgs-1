@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grype: 0.87.0 -> 0.91.2
-Date: Tue, 29 Apr 2025 05:53:50 +0000
-Message-ID: <402745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grype: 0.87.0 -> 0.91.2
+Date: Tue, 29 Apr 2025 05:53:51 +0000
+Message-ID: <402745.patch.a555d1ad5598@nixpkgs.nixlore.dev>
+In-Reply-To: <402745@nixpkgs.nixlore.dev>
+References: <402745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402745/commits/a555d1ad55980bdd67d7774ddb5eb7cb0bd957a8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,110 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/anchore/grype/compare/refs/tags/v0.87.0...refs/tags/v0.91.2
 
 Changelog: https://github.com/anchore/grype/releases/tag/v0.91.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/grype/package.nix | 28 +++++++++++++++-------------
+ pkgs/top-level/all-packages.nix   |  4 ----
+ 2 files changed, 15 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402745
-base-commit: e3ec9b29dfa0f41daccf9d87194dbe2d6a528275
+diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
+index 2df384d4b2a9..30b331f98f08 100644
+--- a/pkgs/by-name/gr/grype/package.nix
++++ b/pkgs/by-name/gr/grype/package.nix
+@@ -7,15 +7,15 @@
+   openssl,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "grype";
+-  version = "0.87.0";
++  version = "0.91.2";
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = "grype";
+-    tag = "v${version}";
+-    hash = "sha256-El7cegeHMb6fhO1Vr6FK0E3Mlk/dbU0Dv4lUYNu0Gcc=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-y1uq7tNTzAhEAX/LZkrwfAanWDJpzuM+AWHlVcOVpqg=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -30,7 +30,7 @@ buildGoModule rec {
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-SbKvDAzWq58O0e/+1r5oI3rxfdsnPenMPwqNRTOe7AI=";
++  vendorHash = "sha256-A0YvbCI2n67Q9vA86PMY3DUGi6zbTgR8iWg8Nfvy9IQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -46,8 +46,8 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=main.version=${version}"
+-    "-X=main.gitDescription=v${version}"
++    "-X=main.version=${finalAttrs.version}"
++    "-X=main.gitDescription=v${finalAttrs.version}"
+     "-X=main.gitTreeState=clean"
+   ];
+ 
+@@ -67,13 +67,15 @@ buildGoModule rec {
+     unset ldflags
+ 
+     # patch utility script
+-    patchShebangs grype/db/legacy/distribution/test-fixtures/tls/generate-x509-cert-pair.sh
++    patchShebangs grype/db/v5/distribution/test-fixtures/tls/generate-x509-cert-pair.sh
+ 
+     # FIXME: these tests fail when building with Nix
+     substituteInPlace test/cli/config_test.go \
+       --replace-fail "Test_configLoading" "Skip_configLoading"
+     substituteInPlace test/cli/db_providers_test.go \
+       --replace-fail "TestDBProviders" "SkipDBProviders"
++    substituteInPlace grype/presenter/cyclonedx/presenter_test.go \
++      --replace-fail "TestCycloneDxPresenterDir" "SkipCycloneDxPresenterDir"
+ 
+     # remove tests that depend on docker
+     substituteInPlace test/cli/cmd_test.go \
+@@ -115,20 +117,20 @@ buildGoModule rec {
+       --zsh <($out/bin/grype completion zsh)
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Vulnerability scanner for container images and filesystems";
+     homepage = "https://github.com/anchore/grype";
+-    changelog = "https://github.com/anchore/grype/releases/tag/v${version}";
++    changelog = "https://github.com/anchore/grype/releases/tag/v${finalAttrs.version}";
+     longDescription = ''
+       As a vulnerability scanner grype is able to scan the contents of a
+       container image or filesystem to find known vulnerabilities.
+     '';
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [
++    license = with lib.licenses; [ asl20 ];
++    maintainers = with lib.maintainers; [
+       fab
+       jk
+       kashw2
+     ];
+     mainProgram = "grype";
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d754bf7bb9b2..839ff4b61699 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2457,10 +2457,6 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
+-  grype = callPackage ../by-name/gr/grype/package.nix {
+-    buildGoModule = buildGo123Module;
+-  };
+-
+   hocr-tools = with python3Packages; toPythonApplication hocr-tools;
+ 
+   hopper = qt5.callPackage ../development/tools/analysis/hopper { };

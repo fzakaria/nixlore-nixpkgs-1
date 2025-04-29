@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tcxparser: 2.3.0 -> 2.4.0
-Date: Mon, 28 Apr 2025 23:49:10 +0000
-Message-ID: <391915.merged.1745884150@nixpkgs.nixlore.dev>
-In-Reply-To: <391915@nixpkgs.nixlore.dev>
-References: <391915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.40.4 -> 2.41
+Date: Tue, 29 Apr 2025 08:14:47 +0000
+Message-ID: <391562.c2837893053@nixpkgs.nixlore.dev>
+In-Reply-To: <391562@nixpkgs.nixlore.dev>
+References: <391562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391915
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391562#issuecomment-2837893053
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3639633c21cea0f2c3a0a38976ed6c6777e5edb3.
+FYI, the update broke build on *-darwin:
+https://hydra.nixos.org/build/295854561
+https://hydra.nixos.org/build/295841122
+
+/cc staging-next PR https://github.com/NixOS/nixpkgs/pull/401526

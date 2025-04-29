@@ -1,40 +1,27 @@
-From: "Jeremie Charrier" <jeremie.charrier@proof.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubihsm-shell: fix build for Darwin
-Date: Tue, 29 Apr 2025 17:28:24 +0000
-Message-ID: <402868.patch.ac2df3eaeff6@nixpkgs.nixlore.dev>
-In-Reply-To: <402868@nixpkgs.nixlore.dev>
-References: <402868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.circus: build from source
+Date: Tue, 29 Apr 2025 17:31:13 +0000
+Message-ID: <402675.rc2067029540@nixpkgs.nixlore.dev>
+In-Reply-To: <402675.rc2065621347@nixpkgs.nixlore.dev>
+References: <402675@nixpkgs.nixlore.dev> <402675.rc2065621347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402868/commits/ac2df3eaeff6b69536a8b57b905853bd2d43840d
-X-GitHub-Login: frostevent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402675#discussion_r2067029540
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yu/yubihsm-shell/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/circus/default.nix b/pkgs/development/python-modules/circus/default.nix
+> @@ -17,11 +16,11 @@ buildPythonPackage rec {
+> [...]
+> -
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-++alApmYrBI5sX6904JRrIsiYn0w5OxvaMsQIzkRsPQ=";
+> +  src = fetchFromGitHub {
+> +    owner = "circus-tent";
+> +    repo = "circus";
+> +    tag = "${version}";
 
-diff --git a/pkgs/by-name/yu/yubihsm-shell/package.nix b/pkgs/by-name/yu/yubihsm-shell/package.nix
-index 58358991c087..2e67e464e636 100644
---- a/pkgs/by-name/yu/yubihsm-shell/package.nix
-+++ b/pkgs/by-name/yu/yubihsm-shell/package.nix
-@@ -62,10 +62,6 @@ stdenv.mkDerivation rec {
-     NIX_CFLAGS_COMPILE="$(pkg-config --cflags libpcsclite) $NIX_CFLAGS_COMPILE"
-   '';
- 
--  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
--    "-DDISABLE_LTO=ON"
--  ];
--
-   # causes redefinition of _FORTIFY_SOURCE
-   hardeningDisable = [ "fortify3" ];
- 
-@@ -75,6 +71,5 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ matthewcroughan ];
-     license = licenses.asl20;
-     platforms = platforms.all;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+Done

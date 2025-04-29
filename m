@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
-Date: Tue, 29 Apr 2025 06:43:43 +0000
-Message-ID: <401159.rc2065606505@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 06:57:05 +0000
+Message-ID: <401159.rc2065650036@nixpkgs.nixlore.dev>
 In-Reply-To: <401159.rc2065591635@nixpkgs.nixlore.dev>
 References: <401159@nixpkgs.nixlore.dev> <401159.rc2065591635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2065606505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2065650036
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        exclude non-essential packages, please look at the NixOS module for the
 > +        COSMIC DE and look for the essential packages in the `corePkgs` list.
 
-I'd have a look for other warning disabling options in NixOS and try to follow any pattern that emerges — I don't work with NixOS modules a lot so I don't know.
+Alternatively, if you're confident it crashes, just make it an error?

@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pythreejs: init at 2.4.1
-Date: Tue, 29 Apr 2025 15:12:58 +0000
-Message-ID: <402804.rc2066792134@nixpkgs.nixlore.dev>
-In-Reply-To: <402804.rc2066734308@nixpkgs.nixlore.dev>
-References: <402804@nixpkgs.nixlore.dev> <402804.rc2066734308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.41.0 -> 2.42.0
+Date: Tue, 29 Apr 2025 15:13:01 +0000
+Message-ID: <402844.c2839296503@nixpkgs.nixlore.dev>
+In-Reply-To: <402844@nixpkgs.nixlore.dev>
+References: <402844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402804#discussion_r2066792134
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402844#issuecomment-2839296503
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythreejs/default.nix b/pkgs/development/python-modules/pythreejs/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +  # There are no tests
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "pythreejs" ];
-> +
-> +  meta = {
-> +    description = "Interactive 3D graphics for the Jupyter Notebook and JupyterLab, using Three.js and Jupyter Widgets.";
+## `nixpkgs-review` result
 
-done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402844`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

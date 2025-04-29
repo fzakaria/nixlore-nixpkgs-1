@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libremidi: 4.5.0 -> 5.4.3
-Date: Sun, 27 Apr 2025 13:42:58 +0000
-Message-ID: <389341.c2833466458@nixpkgs.nixlore.dev>
-In-Reply-To: <389341@nixpkgs.nixlore.dev>
-References: <389341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara: remove unused dependency to pcre
+Date: Tue, 29 Apr 2025 15:23:46 +0000
+Message-ID: <389090.c2839331423@nixpkgs.nixlore.dev>
+In-Reply-To: <389090@nixpkgs.nixlore.dev>
+References: <389090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389341#issuecomment-2833466458
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389090#issuecomment-2839331423
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaking `obs-studio-plugins.advanced-scene-switcher` is a regression.
+Thanks for the reviews. It has been open for long enough, let's merge.

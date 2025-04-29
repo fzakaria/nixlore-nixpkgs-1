@@ -1,90 +1,48 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mfcl3730cdncupswrapper: init at 1.0.2-0
-Date: Tue, 29 Apr 2025 21:19:37 +0000
-Message-ID: <402915.patch.971c438ac8ff@nixpkgs.nixlore.dev>
-In-Reply-To: <402915@nixpkgs.nixlore.dev>
-References: <402915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.hf-xet: 1.0.5 -> 1.1.0
+Date: Tue, 29 Apr 2025 21:21:09 +0000
+Message-ID: <402916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402915/commits/971c438ac8ff38a3dad9e7dac70281a110bc680f
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402916
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mf/mfcl3730cdncupswrapper/package.nix     | 65 +++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/mf/mfcl3730cdncupswrapper/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/mf/mfcl3730cdncupswrapper/package.nix b/pkgs/by-name/mf/mfcl3730cdncupswrapper/package.nix
-new file mode 100644
-index 000000000000..a935783796a2
---- /dev/null
-+++ b/pkgs/by-name/mf/mfcl3730cdncupswrapper/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  coreutils,
-+  dpkg,
-+  fetchurl,
-+  gnugrep,
-+  gnused,
-+  lib,
-+  makeWrapper,
-+  mfcl3730cdnlpr,
-+  perl,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  model = "mfcl3730cdn";
-+  pname = "${model}lpr";
-+  version = "1.0.2-0";
-+
-+  src = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf103931/${model}pdrv-${version}.i386.deb";
-+    sha256 = "1b3pyfl2w4aa9mpi56szi0mhd0qbw7fgmspbrmkywprgwcvvgdjm";
-+  };
-+
-+  unpackPhase = "dpkg-deb -x $src $out";
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    basedir="${mfcl3730cdnlpr}/opt/brother/Printers/${model}"
-+    dir="$out/opt/brother/Printers/${model}"
-+    substituteInPlace $dir/cupswrapper/brother_lpdwrapper_${model} \
-+      --replace /usr/bin/perl ${perl}/bin/perl \
-+      --replace "basedir =~" "basedir = \"$basedir\"; #" \
-+      --replace "PRINTER =~" "PRINTER = \"${model}\"; #"
-+    wrapProgram $dir/cupswrapper/brother_lpdwrapper_${model} \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          gnugrep
-+          gnused
-+        ]
-+      }
-+    mkdir -p $out/lib/cups/filter
-+    mkdir -p $out/share/cups/model
-+    ln $dir/cupswrapper/brother_lpdwrapper_${model} $out/lib/cups/filter
-+    ln $dir/cupswrapper/brother_${model}_printer_en.ppd $out/share/cups/model
-+  '';
-+
-+  meta = with lib; {
-+    description = "Brother MFC-L3730CDN CUPS wrapper driver";
-+    homepage = "https://www.brother.com/";
-+    license = licenses.gpl2Plus;
-+    platforms = [
-+      "i686-linux"
-+      "x86_64-linux"
-+    ];
-+    maintainers = with maintainers; [ SchweGELBin ];
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+Diff: https://github.com/huggingface/xet-core/compare/refs/tags/v1.0.5...refs/tags/v1.1.0
+Changelog: https://github.com/huggingface/xet-core/releases/tag/v1.1.0
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402916
+base-commit: a2001229477b3a343b13e6e7870fa37fedd8e09d

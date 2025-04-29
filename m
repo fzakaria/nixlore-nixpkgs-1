@@ -1,17 +1,24 @@
-From: "themadbit" <themadbit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] holo-daemon: init at 0.7.0, holo-cli: init at 0.5.0
-Date: Tue, 29 Apr 2025 17:59:09 +0000
-Message-ID: <402789.rc2067068478@nixpkgs.nixlore.dev>
-In-Reply-To: <402789.rc2066958170@nixpkgs.nixlore.dev>
-References: <402789@nixpkgs.nixlore.dev> <402789.rc2066958170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker-core: 1.0.28 -> 1.0.29
+Date: Tue, 29 Apr 2025 18:01:34 +0000
+Message-ID: <402679.c2839748987@nixpkgs.nixlore.dev>
+In-Reply-To: <402679@nixpkgs.nixlore.dev>
+References: <402679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402789#discussion_r2067068478
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402679#issuecomment-2839748987
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/holod/package.nix b/pkgs/by-name/ho/holod/package.nix
+> > > Version bump
+> > 
+> > 
+> > Same remark as [#402672 (comment)](https://github.com/NixOS/nixpkgs/pull/402672#issuecomment-2837650773).
+> 
+> Added to PR description. Can you point me to an example of someone adding it to the commit message?
 
-rookie mistake. hehe
+Sure:
+https://github.com/NixOS/nixpkgs/pull/402847
+https://github.com/NixOS/nixpkgs/pull/402847/commits/3ad82c0c1dfd24e88adbeb43751092407ef17fca

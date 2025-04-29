@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lasuite-docs: init
-Date: Tue, 29 Apr 2025 01:09:17 +0000
-Message-ID: <401798.rc2065171308@nixpkgs.nixlore.dev>
-In-Reply-To: <401798.rc2061100010@nixpkgs.nixlore.dev>
-References: <401798@nixpkgs.nixlore.dev> <401798.rc2061100010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openusd: 24.11 -> 25.02a
+Date: Tue, 29 Apr 2025 01:23:02 +0000
+Message-ID: <401946.c2837175421@nixpkgs.nixlore.dev>
+In-Reply-To: <401946@nixpkgs.nixlore.dev>
+References: <401946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#discussion_r2065171308
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401946#issuecomment-2837175421
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +        --prefix PYTHONPATH : "${pythonPath}"
-> +      makeWrapper ${lib.getExe python.pkgs.celery} $out/bin/celery \
-> +        --prefix PYTHONPATH : "${pythonPath}:$out/lib/docs/src"
-> +      makeWrapper ${lib.getExe python.pkgs.gunicorn} $out/bin/gunicorn \
-> +        --prefix PYTHONPATH : "${pythonPath}:$out/lib/docs/src"
-> +
-> +      runHook postInstall
-> +    '';
-
-Then I will recommend looking at pretix instead, which copies manage.py in postInstall.
+@ShaddyDC Thanks for your review! I've split the changes into three commits. I also tried removing the patches and building with 24.11, but it failed, so I kept the patch removals and the version upgrade together in the same commit.

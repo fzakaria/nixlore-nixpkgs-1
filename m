@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devenv: bump nix
-Date: Tue, 29 Apr 2025 12:39:17 +0000
-Message-ID: <402812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xgrammar: fix build
+Date: Tue, 29 Apr 2025 12:39:18 +0000
+Message-ID: <402809.merged.1745930358@nixpkgs.nixlore.dev>
+In-Reply-To: <402809@nixpkgs.nixlore.dev>
+References: <402809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402812
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402809
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a serious regression in https://github.com/cachix/devenv/issues/1855
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402812
-base-commit: 46e634be05ce9dc6d4db8e664515ba10b78151ae
+Merged into master as 3083dc5b091acb18bfbcc10fe41c53ea9cf89253.

@@ -1,69 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tensordict: 0.7.2 -> 0.8.0
-Date: Tue, 29 Apr 2025 16:13:15 +0000
-Message-ID: <402847.c2839483446@nixpkgs.nixlore.dev>
-In-Reply-To: <402847@nixpkgs.nixlore.dev>
-References: <402847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dokieli: 0-unstable-2024-12-12 -> 0-unstable-2025-04-28
+Date: Tue, 29 Apr 2025 16:14:37 +0000
+Message-ID: <402757.rc2066911108@nixpkgs.nixlore.dev>
+In-Reply-To: <402757.patch.3c30b72f6010@nixpkgs.nixlore.dev>
+References: <402757@nixpkgs.nixlore.dev> <402757.patch.3c30b72f6010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402847#issuecomment-2839483446
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402757#discussion_r2066911108
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+> @@ -55,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+>          ])
+>        }   \
+>        --add-flags serve                                      \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Is this normal? Where is it installing this to?
+> 
+> ```
+> $ ./result/bin/dokieli --help
+> Need to install the following packages:
+> serve@14.2.4
+> Ok to proceed? (y) 
+> `
 
-Command: `nixpkgs-review pr 402847`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+I think it is because of `serve` usage here. It doesn't appear in the dependencies either, so it must be attempting to install it at runtime. Let me see how to resolve that. It should not be normal

@@ -1,17 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "FZDSLR" <FZDSLR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-axes: 7.0.2 -> 7.1.0
-Date: Tue, 29 Apr 2025 15:42:47 +0000
-Message-ID: <402783.r2804175400@nixpkgs.nixlore.dev>
-In-Reply-To: <402783@nixpkgs.nixlore.dev>
-References: <402783@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
+Date: Tue, 29 Apr 2025 15:44:51 +0000
+Message-ID: <402787.rc2066860321@nixpkgs.nixlore.dev>
+In-Reply-To: <402787.rc2066713962@nixpkgs.nixlore.dev>
+References: <402787@nixpkgs.nixlore.dev> <402787.rc2066713962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402783#pullrequestreview-2804175400
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2066860321
+X-GitHub-Login: FZDSLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/we/webrtc-audio-processing_2/package.nix b/pkgs/by-name/we/webrtc-audio-processing_2/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    abseil-cpp
+> +  ];
+> +
+> +  env = lib.optionalAttrs stdenv.hostPlatform.isx86_32 {
+> +    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
+> +    NIX_CFLAGS_COMPILE = "-msse2";
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Get it. I forgot to check whether this issue is fixed.

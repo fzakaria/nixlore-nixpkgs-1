@@ -1,16 +1,17 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.tree-sitter-grammars.tree-sitter-*
-Date: Tue, 29 Apr 2025 06:23:14 +0000
-Message-ID: <402677.c2837612624@nixpkgs.nixlore.dev>
-In-Reply-To: <402677@nixpkgs.nixlore.dev>
-References: <402677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libblake3: Use tbb32 pkgconfig package on 32-bit builds
+Date: Tue, 29 Apr 2025 06:24:40 +0000
+Message-ID: <402739.r2802175575@nixpkgs.nixlore.dev>
+In-Reply-To: <402739@nixpkgs.nixlore.dev>
+References: <402739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402677#issuecomment-2837612624
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402739#pullrequestreview-2802175575
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related?
-https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2770508321
+Approved.
+
+Reviewed-by: silvanshade <silvanshade@users.noreply.github.com>

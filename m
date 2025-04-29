@@ -1,91 +1,88 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.flask-alembic: init at 3.1.1
-Date: Tue, 29 Apr 2025 10:56:27 +0000
-Message-ID: <402797.patch.27d2ca56907b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.pytest-scim2-server: init at 0.1.2
+Date: Tue, 29 Apr 2025 10:56:28 +0000
+Message-ID: <402797.patch.eacd5b9415fc@nixpkgs.nixlore.dev>
 In-Reply-To: <402797@nixpkgs.nixlore.dev>
 References: <402797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402797/commits/27d2ca56907b3ba51b5756ebfcedc760646ae819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402797/commits/eacd5b9415fcc62b089dbfe8e3b371af6be2f48a
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-alembic/default.nix  | 52 +++++++++++++++++++
+ .../pytest-scim2-server/default.nix           | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-alembic/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-scim2-server/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-alembic/default.nix b/pkgs/development/python-modules/flask-alembic/default.nix
+diff --git a/pkgs/development/python-modules/pytest-scim2-server/default.nix b/pkgs/development/python-modules/pytest-scim2-server/default.nix
 new file mode 100644
-index 000000000000..7f4a80db80c4
+index 000000000000..17a6d8592c2d
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-alembic/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/pytest-scim2-server/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonAtLeast,
-+  flit-core,
-+  alembic,
-+  flask,
-+  sqlalchemy,
++  fetchPypi,
++  hatchling,
++  portpicker,
++  pytest,
++  scim2-server,
 +  pytestCheckHook,
-+  flask-sqlalchemy,
-+  flask-sqlalchemy-lite,
++  scim2-client,
++  cacert,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flask-alembic";
-+  version = "3.1.1";
++  pname = "pytest-scim2-server";
++  version = "0.1.2";
 +
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "pallets-eco";
-+    repo = "flask-alembic";
-+    tag = version;
-+    hash = "sha256-iHJr9l3w1WwZXDl573IV7+A7RDcawGL20sxxhAQQ628=";
++  # Pypi doesn't link a VCS repository
++  src = fetchPypi {
++    pname = "pytest_scim2_server";
++    inherit version;
++    hash = "sha256-uWWFqkloTkvtIfpBNy93fa+c+b/FATjwytLKRde4bHg=";
 +  };
 +
-+  build-system = [ flit-core ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    alembic
-+    flask
-+    sqlalchemy
++    portpicker
++    pytest
++    scim2-server
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    flask-sqlalchemy
-+    flask-sqlalchemy-lite
-+  ];
++    scim2-client
++  ] ++ scim2-client.optional-dependencies.httpx;
 +
-+  pythonImportChecks = [ "flask_alembic" ];
++  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 +
-+  meta = with lib; {
-+    # https://github.com/pallets-eco/flask-alembic/issues/47
-+    broken = pythonAtLeast "3.13";
-+    homepage = "https://github.com/pallets-eco/flask-alembic";
-+    changelog = "https://github.com/pallets-eco/flask-alembic/blob/${src.tag}/CHANGES.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ erictapen ];
++  pythonImportsCheck = [ "pytest_scim2_server" ];
++
++  meta = {
++    homepage = "https://pypi.org/project/pytest-scim2-server";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ erictapen ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68ea496ad81d..6beafc2cf715 100644
+index 6beafc2cf715..c04b7d762985 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4981,6 +4981,8 @@ self: super: with self; {
+@@ -13786,6 +13786,8 @@ self: super: with self; {
  
-   flask-admin = callPackage ../development/python-modules/flask-admin { };
+   pytest-ruff = callPackage ../development/python-modules/pytest-ruff { };
  
-+  flask-alembic = callPackage ../development/python-modules/flask-alembic { };
++  pytest-scim2-server = callPackage ../development/python-modules/pytest-scim2-server { };
 +
-   flask-allowed-hosts = callPackage ../development/python-modules/flask-allowed-hosts { };
+   pytest-selenium = callPackage ../development/python-modules/pytest-selenium { };
  
-   flask-api = callPackage ../development/python-modules/flask-api { };
+   pytest-server-fixtures = callPackage ../development/python-modules/pytest-server-fixtures { };

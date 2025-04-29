@@ -1,48 +1,46 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: =?utf-8?q?Quirin_Br=C3=A4ndli?= <qbraendli@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.hm.riscv-venus: init at 1.9.1
-Date: Tue, 29 Apr 2025 09:31:40 +0000
-Message-ID: <402782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.hm.riscv-venus: init at 1.9.1
+Date: Tue, 29 Apr 2025 09:31:41 +0000
+Message-ID: <402782.patch.8146a783df8f@nixpkgs.nixlore.dev>
+In-Reply-To: <402782@nixpkgs.nixlore.dev>
+References: <402782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402782/commits/8146a783df8f639b3b70668d1f370cf40c53087d
 X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release: https://github.com/hm-riscv/vscode-riscv-venus/releases/tag/v1.9.1
-Added Venus Simulator Plugin for RISC-V prototyping.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402782
-base-commit: 55fabc7b0630f06fe5cacd575437c71d7b13f2ce
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index c9af8689d866..c94147eb8282 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2417,6 +2417,22 @@ let
+         };
+       };
+ 
++      hm.riscv-venus = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "riscv-venus";
++          publisher = "hm";
++          version = "1.9.1";
++          hash = "sha256-cFWPs7ub8gxb2JTVDSfP/odRV4lzvu9VDh5Bnj/8KuE=";
++        };
++        meta = {
++          description = "RISC-V Venus Simulator embedded in VS Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=hm.riscv-venus";
++          homepage = "https://github.com/hm-riscv/vscode-riscv-venus";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.qf0xb ];
++        };
++      };
++
+       hookyqr.beautify = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "beautify";

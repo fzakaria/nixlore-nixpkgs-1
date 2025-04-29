@@ -1,132 +1,43 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neocomp: drop
-Date: Tue, 29 Apr 2025 01:02:53 +0000
-Message-ID: <402695.patch.8fe68a9e8dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <402695@nixpkgs.nixlore.dev>
-References: <402695@nixpkgs.nixlore.dev>
+Subject: Re: Sparodic Hang from nscd.
+Date: Tue, 29 Apr 2025 01:05:54 +0000
+Message-ID: <402693.c2837157142@nixpkgs.nixlore.dev>
+In-Reply-To: <402693@nixpkgs.nixlore.dev>
+References: <402693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402695/commits/8fe68a9e8dfd5f9076404c0a550e1e8343caa68b
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402693#issuecomment-2837157142
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neocomp/package.nix | 94 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 94 deletions(-)
- delete mode 100644 pkgs/by-name/ne/neocomp/package.nix
+I managed to reproduce this for bash as well. So it likely affects any program using glibc that looks up this info.
 
-diff --git a/pkgs/by-name/ne/neocomp/package.nix b/pkgs/by-name/ne/neocomp/package.nix
-deleted file mode 100644
-index 31e7d7de8ec9..000000000000
---- a/pkgs/by-name/ne/neocomp/package.nix
-+++ /dev/null
-@@ -1,94 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  asciidoc,
--  docbook_xml_dtd_45,
--  docbook_xsl,
--  freetype,
--  judy,
--  libGL,
--  libconfig,
--  libdrm,
--  libxml2,
--  libxslt,
--  libXcomposite,
--  libXdamage,
--  libXext,
--  libXinerama,
--  libXrandr,
--  libXrender,
--  libXres,
--  pcre,
--  pkg-config,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "neocomp";
--  version = "unstable-2021-04-06";
--
--  src = fetchFromGitHub {
--    owner = "DelusionalLogic";
--    repo = "NeoComp";
--    rev = "ccd340d7b2dcd3f828aff958a638cc23686aee6f";
--    sha256 = "sha256-tLLEwpAGNVTC+N41bM7pfskIli4Yvc95wH2/NT0OZ+8=";
--  };
--
--  nativeBuildInputs = [
--    asciidoc
--    docbook_xml_dtd_45
--    docbook_xsl
--    pkg-config
--  ];
--
--  buildInputs = [
--    freetype
--    judy
--    libGL
--    libconfig
--    libdrm
--    libxml2
--    libxslt
--    libXcomposite
--    libXdamage
--    libXext
--    libXinerama
--    libXrandr
--    libXrender
--    libXres
--    pcre
--  ];
--
--  makeFlags = [
--    "PREFIX=${placeholder "out"}"
--    "CFGDIR=${placeholder "out"}/etc/xdg/neocomp"
--    "ASTDIR=${placeholder "out"}/share/neocomp/assets"
--    "COMPTON_VERSION=${version}"
--  ];
--
--  postPatch = ''
--    substituteInPlace src/compton.c --replace \
--      "assets_add_path(\"./assets/\");" \
--      "assets_add_path(\"$out/share/neocomp/assets/\");"
--    substituteInPlace src/assets/assets.c --replace \
--      "#define MAX_PATH_LENGTH 64" \
--      "#define MAX_PATH_LENGTH 128"
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/DelusionalLogic/NeoComp";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [
--      twey
--      moni
--    ];
--    platforms = platforms.linux;
--    description = "Fork of Compton, a compositor for X11";
--    longDescription = ''
--      NeoComp is a (hopefully) fast and (hopefully) simple compositor
--      for X11, focused on delivering frames from the window to the
--      framebuffer as quickly as possible.
--    '';
--    mainProgram = "neocomp";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4092bcd1c6aa..cbdac0d37177 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1211,6 +1211,7 @@ mapAliases {
- 
-   ncdu_2 = ncdu; # Added 2022-07-22
-   neocities-cli = neocities; # Added 2024-07-31
-+  neocomp = throw "neocomp has been remove because it fails to build and was unmaintained upstream"; # Added 2025-04-28
-   netbox_3_3 = throw "netbox 3.3 series has been removed as it was EOL"; # Added 2023-09-02
-   netbox_3_5 = throw "netbox 3.5 series has been removed as it was EOL"; # Added 2024-01-22
-   nextcloud29 = throw ''
+```
+     0.000047 uname({sysname="Linux", nodename="kevinyoga", ...}) = 0
+     0.000060 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 3
+     0.000063 connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = 0
+     0.000094 sendto(3, "\2\0\0\0\v\0\0\0\7\0\0\0passwd\0", 19, MSG_NOSIGNAL, NULL, 0) = 19
+     0.000209 poll([{fd=3, events=POLLIN|POLLERR|POLLHUP}], 1, 5000) = 0 (Timeout)
+     5.005644 close(3)                  = 0
+     0.000230 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 3
+     0.000598 connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = 0
+     0.000176 sendto(3, "\2\0\0\0\1\0\0\0\5\0\0\0001000\0", 17, MSG_NOSIGNAL, NULL, 0) = 17
+     0.000123 poll([{fd=3, events=POLLIN|POLLERR|POLLHUP}], 1, 5000) = 1 ([{fd=3, revents=POLLIN|POLLERR|POLLHUP}])
+     4.993978 read(3, 0x7ffd0ff3a0b0, 36) = -1 ECONNRESET (Connection reset by peer)
+     0.000770 close(3)                  = 0
+     0.000254 newfstatat(AT_FDCWD, "/etc/nsswitch.conf", {st_mode=S_IFREG|0444, st_size=256, ...}, 0) = 0
+     0.000459 newfstatat(AT_FDCWD, "/", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+     0.000210 openat(AT_FDCWD, "/etc/nsswitch.conf", O_RDONLY|O_CLOEXEC) = 3
+     0.000096 fstat(3, {st_mode=S_IFREG|0444, st_size=256, ...}) = 0
+     0.000088 read(3, "passwd:    files systemd\ngroup: "..., 4096) = 256
+     0.000095 read(3, "", 4096)         = 0
+     0.000057 fstat(3, {st_mode=S_IFREG|0444, st_size=256, ...}) = 0
+     0.000093 close(3)                  = 0
+     0.000064 openat(AT_FDCWD, "/etc/passwd", O_RDONLY|O_CLOEXEC) = 3
+     0.000082 fstat(3, {st_mode=S_IFREG|0644, st_size=11018, ...}) = 0
+     0.000090 lseek(3, 0, SEEK_SET)     = 0
+     0.000060 read(3, "root:x:0:0:System administrator:"..., 4096) = 4096
+     0.000077 close(3)                  = 0
+```

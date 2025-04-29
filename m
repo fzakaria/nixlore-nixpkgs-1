@@ -1,47 +1,87 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "FabianRig" <88741530+FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] technitium-dns-server 13.2 --> 13.6.0
-Date: Tue, 29 Apr 2025 20:30:16 +0000
-Message-ID: <402899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] technitium-dns-server 13.2 --> 13.6.0
+Date: Tue, 29 Apr 2025 20:30:17 +0000
+Message-ID: <402899.patch.cb4e7fd20acd@nixpkgs.nixlore.dev>
+In-Reply-To: <402899@nixpkgs.nixlore.dev>
+References: <402899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402899/commits/cb4e7fd20acd170e2960b309479d84c0dd6b2944
 X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Update Technitium DNS Server and its library to 13.6.0.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../te/technitium-dns-server-library/nuget-deps.json      | 8 +++++++-
+ pkgs/by-name/te/technitium-dns-server-library/package.nix | 4 ++--
+ pkgs/by-name/te/technitium-dns-server/nuget-deps.json     | 8 +++++++-
+ pkgs/by-name/te/technitium-dns-server/package.nix         | 4 ++--
+ 4 files changed, 18 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402899
-base-commit: 43051bf0b1028b9b159a2a4050164af1d5656554
+diff --git a/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.json b/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.json
+index fe51488c7066..9291a64bd73b 100644
+--- a/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.json
++++ b/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.json
+@@ -1 +1,7 @@
+-[]
++[
++  {
++    "pname": "BouncyCastle.Cryptography",
++    "version": "2.5.1",
++    "hash": "sha256-ISDd8fS6/cIJIXBFDd7F3FQ0wzWkAo4r8dvycb8iT6c="
++  }
++]
+diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+index 5645de4321b5..5a66e52496fe 100644
+--- a/pkgs/by-name/te/technitium-dns-server-library/package.nix
++++ b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ buildDotnetModule rec {
+   pname = "technitium-dns-server-library";
+-  version = "dns-server-v13.2";
++  version = "dns-server-v13.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TechnitiumSoftware";
+     repo = "TechnitiumLibrary";
+     tag = version;
+-    hash = "sha256-stfxYe0flE1daPuXw/GAgY52ZD7pkqnBIBvmSVPWWjI=";
++    hash = "sha256-P1LVn//4xL/MZoy7thw+zYlAZVTfjSivyAiuhixAoHs=";
+     name = "${pname}-${version}";
+   };
+ 
+diff --git a/pkgs/by-name/te/technitium-dns-server/nuget-deps.json b/pkgs/by-name/te/technitium-dns-server/nuget-deps.json
+index fe51488c7066..9291a64bd73b 100644
+--- a/pkgs/by-name/te/technitium-dns-server/nuget-deps.json
++++ b/pkgs/by-name/te/technitium-dns-server/nuget-deps.json
+@@ -1 +1,7 @@
+-[]
++[
++  {
++    "pname": "BouncyCastle.Cryptography",
++    "version": "2.5.1",
++    "hash": "sha256-ISDd8fS6/cIJIXBFDd7F3FQ0wzWkAo4r8dvycb8iT6c="
++  }
++]
+diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+index 60b6090621e4..cc4e589eb38e 100644
+--- a/pkgs/by-name/te/technitium-dns-server/package.nix
++++ b/pkgs/by-name/te/technitium-dns-server/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ buildDotnetModule rec {
+   pname = "technitium-dns-server";
+-  version = "13.2";
++  version = "13.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TechnitiumSoftware";
+     repo = "DnsServer";
+     tag = "v${version}";
+-    hash = "sha256-oxLMBs+XkzvlfSst6ZD56ZIgiXwm0Px8Tn3Trdd/6H8=";
++    hash = "sha256-2OSuLGWdaiiPxyW0Uvq736wHKa7S3CHv79cmZZ86GRE=";
+     name = "${pname}-${version}";
+   };
+ 

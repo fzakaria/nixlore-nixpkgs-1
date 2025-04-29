@@ -1,93 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ray: 2.44.0 -> 2.45.0
-Date: Tue, 29 Apr 2025 22:01:11 +0000
-Message-ID: <402917.c2840341139@nixpkgs.nixlore.dev>
-In-Reply-To: <402917@nixpkgs.nixlore.dev>
-References: <402917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 11.5.5 -> 12.3.1
+Date: Tue, 29 Apr 2025 22:02:07 +0000
+Message-ID: <402709.rc2067492143@nixpkgs.nixlore.dev>
+In-Reply-To: <402709.rc2066224698@nixpkgs.nixlore.dev>
+References: <402709@nixpkgs.nixlore.dev> <402709.rc2066224698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402917#issuecomment-2840341139
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402709#discussion_r2067492143
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libation/package.nix b/pkgs/by-name/li/libation/package.nix
+> @@ -45,6 +46,13 @@ buildDotnetModule rec {
+> [...]
+>      glew
+> +    xorg.libX11
+> +    xorg.libXrandr
+> +    xorg.libXi
+> +    xorg.libICE
+> +    xorg.libSM
+> +    xorg.libXcursor
+> +    xorg.libXext
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402917`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- vllm
-- vllm.dist
-
-  :x: 2 packages failed to build:
-
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- vllm
-- vllm.dist
-
-  :x: 2 packages failed to build:
-
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.ray
-- python312Packages.ray.dist
+So, could you remove those that are unneeded?
+I believe ICE and SM can be removed.
+If you think the other new deps are actually improve the package, then you can keep those.

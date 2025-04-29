@@ -1,15 +1,29 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytmdesktop: build from source
-Date: Mon, 28 Apr 2025 17:46:11 +0000
-Message-ID: <397639.merged.1745862371@nixpkgs.nixlore.dev>
-In-Reply-To: <397639@nixpkgs.nixlore.dev>
-References: <397639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] breseq: init at 0.39.0
+Date: Tue, 29 Apr 2025 04:05:29 +0000
+Message-ID: <397587.rc2065396916@nixpkgs.nixlore.dev>
+In-Reply-To: <397587.patch.cadbfc35a563@nixpkgs.nixlore.dev>
+References: <397587@nixpkgs.nixlore.dev> <397587.patch.cadbfc35a563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397639
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397587#discussion_r2065396916
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62dc652c52fd7343de890e430f8021d2afa6624a.
+> diff --git a/pkgs/by-name/br/breseq/package.nix b/pkgs/by-name/br/breseq/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  R,
+> +  bowtie2,
+> +  which,
+> +  ghostscript,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "breseq-${version}";
+
+```suggestion
+  pname = "breseq";
+```

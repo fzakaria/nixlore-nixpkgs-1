@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.14.3-zen1 -> 6.14.4-zen1, linuxKernel.kernels.linux_lqx: 6.14.3-lqx1 -> 6.14.4-lqx1
-Date: Tue, 29 Apr 2025 03:18:25 +0000
-Message-ID: <402117.c2837329186@nixpkgs.nixlore.dev>
-In-Reply-To: <402117@nixpkgs.nixlore.dev>
-References: <402117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otwp: fix build on GCC 14
+Date: Tue, 29 Apr 2025 03:29:22 +0000
+Message-ID: <402268.merged.1745897362@nixpkgs.nixlore.dev>
+In-Reply-To: <402268@nixpkgs.nixlore.dev>
+References: <402268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402117#issuecomment-2837329186
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402268
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, you did.
+Merged into master as a761445bb5d2ce487c38e2b3e9487445bb83a3a9.

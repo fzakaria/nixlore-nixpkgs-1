@@ -1,17 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
-Date: Tue, 29 Apr 2025 00:11:55 +0000
-Message-ID: <402399.c2837069154@nixpkgs.nixlore.dev>
-In-Reply-To: <402399@nixpkgs.nixlore.dev>
-References: <402399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ton: remove
+Date: Tue, 29 Apr 2025 00:17:35 +0000
+Message-ID: <402260.r2801427215@nixpkgs.nixlore.dev>
+In-Reply-To: <402260@nixpkgs.nixlore.dev>
+References: <402260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#issuecomment-2837069154
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402260#pullrequestreview-2801427215
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why would it suddenly stop working?
+Approved.
 
-not a clue, direnv wasn't updated, nix-direnv wasn't updated, the module wasn't touched...
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

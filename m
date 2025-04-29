@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
-Date: Tue, 29 Apr 2025 11:36:37 +0000
-Message-ID: <400351.r2803073014@nixpkgs.nixlore.dev>
-In-Reply-To: <400351@nixpkgs.nixlore.dev>
-References: <400351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-bin-unwrapped: 128.9.1esr -> 128.9.2esr
+Date: Tue, 29 Apr 2025 12:23:55 +0000
+Message-ID: <400181.c2838614808@nixpkgs.nixlore.dev>
+In-Reply-To: <400181@nixpkgs.nixlore.dev>
+References: <400181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#pullrequestreview-2803073014
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400181#issuecomment-2838614808
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have further discussed my idea from https://github.com/NixOS/nixpkgs/pull/400351#issuecomment-2827478701 in #402298. If we continue down that path, the idea would be to entirely remove those `pkgsXXX` sets eventually. As such, I'm not sure about introducing another config option that then becomes useless later.
+Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.11
+git worktree add -d .worktree/backport-400181-to-staging-24.11 origin/staging-24.11
+cd .worktree/backport-400181-to-staging-24.11
+git switch --create backport-400181-to-staging-24.11
+git cherry-pick -x 6d9c4ccbbe06696cc15d7107057833807a742dd7
+```

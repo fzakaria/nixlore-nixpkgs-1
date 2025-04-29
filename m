@@ -1,45 +1,101 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groonga: 14.0.6 -> 15.0.4
-Date: Tue, 29 Apr 2025 05:14:49 +0000
-Message-ID: <402737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groonga: 14.0.6 -> 15.0.4
+Date: Tue, 29 Apr 2025 05:14:50 +0000
+Message-ID: <402737.patch.2a2d2fc7ce6e@nixpkgs.nixlore.dev>
+In-Reply-To: <402737@nixpkgs.nixlore.dev>
+References: <402737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402737/commits/2a2d2fc7ce6eefad4f7c9c84130a365c8dfc1ca8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gr/groonga/do-not-use-vendored-libraries.patch  | 10 ++++------
+ .../by-name/gr/groonga/fix-cmake-install-path.patch |  4 ++--
+ pkgs/by-name/gr/groonga/package.nix                 | 13 ++++++-------
+ 3 files changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402737
-base-commit: 4182d18564de8b565efcac78656fd8a007420bae
+diff --git a/pkgs/by-name/gr/groonga/do-not-use-vendored-libraries.patch b/pkgs/by-name/gr/groonga/do-not-use-vendored-libraries.patch
+index 8729031f14cb..76b29d3ee3ed 100644
+--- a/pkgs/by-name/gr/groonga/do-not-use-vendored-libraries.patch
++++ b/pkgs/by-name/gr/groonga/do-not-use-vendored-libraries.patch
+@@ -2,14 +2,12 @@ Do not use vendored libraries
+ 
+ --- a/vendor/CMakeLists.txt
+ +++ b/vendor/CMakeLists.txt
+-@@ -14,10 +14,7 @@
+- # License along with this library; if not, write to the Free Software
+- # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+- 
+- add_subdirectory(onigmo)
++@@ -18,8 +18,6 @@
++ if(GRN_WITH_BUNDLED_ONIGMO)
++   add_subdirectory(onigmo)
++ endif()
+ -add_subdirectory(mruby)
+ -add_subdirectory(mecab)
+--add_subdirectory(message_pack)
+  if(GRN_WITH_MRUBY)
+    add_subdirectory(groonga-log)
+  endif()
+diff --git a/pkgs/by-name/gr/groonga/fix-cmake-install-path.patch b/pkgs/by-name/gr/groonga/fix-cmake-install-path.patch
+index 5b00cd42404c..bca9b6d5d023 100644
+--- a/pkgs/by-name/gr/groonga/fix-cmake-install-path.patch
++++ b/pkgs/by-name/gr/groonga/fix-cmake-install-path.patch
+@@ -2,8 +2,8 @@ Fix CMake install path
+ 
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -1141,11 +1141,11 @@
+- 
++@@ -1879,11 +1879,11 @@
++
+  set(prefix "${CMAKE_INSTALL_PREFIX}")
+  set(exec_prefix "\${prefix}")
+ -set(bindir "\${exec_prefix}/${CMAKE_INSTALL_BINDIR}")
+diff --git a/pkgs/by-name/gr/groonga/package.nix b/pkgs/by-name/gr/groonga/package.nix
+index 8b985dbeee43..cbd3aee3bff3 100644
+--- a/pkgs/by-name/gr/groonga/package.nix
++++ b/pkgs/by-name/gr/groonga/package.nix
+@@ -15,7 +15,6 @@
+   suggestSupport ? false,
+   zeromq,
+   libevent,
+-  openssl,
+   lz4Support ? false,
+   lz4,
+   zlibSupport ? true,
+@@ -24,11 +23,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "groonga";
+-  version = "14.0.6";
++  version = "15.0.4";
+ 
+   src = fetchurl {
+     url = "https://packages.groonga.org/source/groonga/groonga-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-1caTQAycvpG2PgtbxIn58HrxvWjxKgiczRSC72nWzGw=";
++    hash = "sha256-ESPUEBpV6hg8KQeSzjklPgf4R0DlYdpwxp9M6YdTV/Q=";
+   };
+ 
+   patches = [
+@@ -74,12 +73,12 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://groonga.org/";
+     description = "Open-source fulltext search engine and column store";
+-    license = licenses.lgpl21;
+-    maintainers = [ maintainers.ericsagnes ];
+-    platforms = platforms.all;
++    license = lib.licenses.lgpl21;
++    maintainers = [ lib.maintainers.ericsagnes ];
++    platforms = lib.platforms.all;
+     longDescription = ''
+       Groonga is an open-source fulltext search engine and column store.
+       It lets you write high-performance applications that requires fulltext search.

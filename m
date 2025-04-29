@@ -1,83 +1,84 @@
-From: "10leej" <10leej@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cloudflare-warp: tokio-runtime-worker overflowed its stack
-Date: Tue, 29 Apr 2025 22:22:18 +0000
-Message-ID: <402923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ray: 2.44.0 -> 2.45.0
+Date: Tue, 29 Apr 2025 22:22:19 +0000
+Message-ID: <402917.c2840370122@nixpkgs.nixlore.dev>
+In-Reply-To: <402917@nixpkgs.nixlore.dev>
+References: <402917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402923
-X-GitHub-Login: 10leej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402917#issuecomment-2840370122
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (24.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Attekmpting to launch client via warp-taskbar I get spammed the lovely error of 
-```
-2025-04-29T22:15:49.632Z ERROR ThreadId(16) warp_taskbar::error_window: Terminating app, error "\"/usr/share/warp/images\" is not directory"
-```
-
-It seems the graphical client requires something in /usr and if it can;t find it then well. it crashes.
-
-
-
-### Steps to reproduce
-
-run command "warp-taskbar"
-
-### Expected behaviour
-
-I dunno I've honestly never used this app before, security team at work wants me to check it out
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/5b053614-a8b9-4094-8593-08240a4efe2f)
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.4, NixOS, 24.11 (Vicuna), 24.11.717525.330d0a416792`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.14`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-@devpikachu @marcusramberg 
+Command: `nixpkgs-review pr 402917`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 4 packages marked as broken and skipped:
 
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- vllm
+- vllm.dist
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 6 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/402923
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- vllm
+- vllm.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist

@@ -1,51 +1,89 @@
-From: "silvanshade" <silvanshade@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libblake3: fix duplicate patch fields
-Date: Tue, 29 Apr 2025 17:44:21 +0000
-Message-ID: <402869.patch.fb539cb40e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <402869@nixpkgs.nixlore.dev>
-References: <402869@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: jellyseerr
+Date: Tue, 29 Apr 2025 17:45:57 +0000
+Message-ID: <402870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402869/commits/fb539cb40e4d2ebf3085a5ef94364a61c5863071
-X-GitHub-Login: silvanshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402870
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libblake3/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+### Nixpkgs Revision
 
-diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-index c3658710e0c8..72ce99baa6bc 100644
---- a/pkgs/by-name/li/libblake3/package.nix
-+++ b/pkgs/by-name/li/libblake3/package.nix
-@@ -27,6 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-npCtM8nOFU8Tcu//IykjMs8aLU12d93+mIfKuxHkuaQ=";
-       relative = "c";
-     })
-+    # build(cmake): Relax Clang frontend variant detection (BLAKE3-team/BLAKE3#477)
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/BLAKE3-team/BLAKE3/pull/477.patch";
-+      hash = "sha256-kidCMGd/i9D9HLLTt7l1DbiU71sFTEyr3Vew4XHUHls=";
-+      relative = "c";
-+    })
-   ];
- 
-   sourceRoot = finalAttrs.src.name + "/c";
-@@ -38,15 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     tbb_2021_11
-   ];
- 
--  patches = [
--    # build(cmake): Relax Clang frontend variant detection (BLAKE3-team/BLAKE3#477)
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/BLAKE3-team/BLAKE3/pull/477.patch";
--      hash = "sha256-kidCMGd/i9D9HLLTt7l1DbiU71sFTEyr3Vew4XHUHls=";
--      relative = "c";
--    })
--  ];
--
-   cmakeFlags = [
-     (lib.cmakeBool "BLAKE3_USE_TBB" useTBB)
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+510f5d17994fd1eb318484517d2d20aa96237c87
+
+### Introduction
+
+Building **jellyseerr** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A jellyseerr && nix-build '<nixpkgs>' -A jellyseerr --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#jellyseerr && nix build nixpkgs#jellyseerr --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A jellyseerr)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#jellyseerr)
+```
+### Diffoscope log
+```console
+https://gist.githubusercontent.com/NyCodeGHG/1083c26f34e079c9178ca7d48dcdf8e0/raw/afe463b309c6ecfe4a95f034b6f9802a4dc2da8a/diff.txt
+```
+### Notify maintainers
+
+@camillemndn
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402870

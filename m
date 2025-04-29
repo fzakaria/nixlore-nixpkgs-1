@@ -1,17 +1,26 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
-Date: Tue, 29 Apr 2025 02:37:32 +0000
-Message-ID: <402399.c2837286197@nixpkgs.nixlore.dev>
-In-Reply-To: <402399@nixpkgs.nixlore.dev>
-References: <402399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.50.3 -> 0.50.4
+Date: Tue, 29 Apr 2025 02:39:41 +0000
+Message-ID: <402227.c2837288506@nixpkgs.nixlore.dev>
+In-Reply-To: <402227@nixpkgs.nixlore.dev>
+References: <402227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#issuecomment-2837286197
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402227#issuecomment-2837288506
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant pushed you suggested changes, still isn't working.
+## `nixpkgs-review` result
 
-i think we have to set `DIRENV_CONFIG` in `environment.variables`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402227`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k9s

@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sentry-sdk_2: disable more flaky tests
-Date: Tue, 29 Apr 2025 00:54:00 +0000
-Message-ID: <399947.c2837144609@nixpkgs.nixlore.dev>
-In-Reply-To: <399947@nixpkgs.nixlore.dev>
-References: <399947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fritzing: fix build with qt >= 6.9
+Date: Tue, 29 Apr 2025 12:10:04 +0000
+Message-ID: <400019.c2838572407@nixpkgs.nixlore.dev>
+In-Reply-To: <400019@nixpkgs.nixlore.dev>
+References: <400019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399947#issuecomment-2837144609
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400019#issuecomment-2838572407
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the limit for the test case is 1s, and for me it failed because it took 1.2s. Looks like another candidate for disablement.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5427

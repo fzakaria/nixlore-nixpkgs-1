@@ -1,49 +1,115 @@
-From: "wgordon17" <wgordon17@users.noreply.github.com>
+From: "Will Gordon" <wgordon@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanidm: add darwin support
-Date: Tue, 29 Apr 2025 17:14:42 +0000
-Message-ID: <402861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm: add darwin support
+Date: Tue, 29 Apr 2025 17:14:43 +0000
+Message-ID: <402861.patch.054554bad7ec@nixpkgs.nixlore.dev>
+In-Reply-To: <402861@nixpkgs.nixlore.dev>
+References: <402861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402861/commits/054554bad7ec9999fa7924c72fb12d4938444e60
 X-GitHub-Login: wgordon17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Supersedes #402699
-
-Retrying this with _just_ the `master` branch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kanidm/generic.nix | 46 +++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402861
-base-commit: b21c2d0de40eb518bf373bc3ef4417703377ddc9
+diff --git a/pkgs/by-name/ka/kanidm/generic.nix b/pkgs/by-name/ka/kanidm/generic.nix
+index 9b9a95df57c3..34e480650086 100644
+--- a/pkgs/by-name/ka/kanidm/generic.nix
++++ b/pkgs/by-name/ka/kanidm/generic.nix
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage rec {
+     inherit hash;
+   };
+ 
+-  KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
++  KANIDM_BUILD_PROFILE = "release_nixpgs_${arch}";
+ 
+   patches = lib.optionals enableSecretProvisioning [
+     "${patchDir}/oauth2-basic-secret-modify.patch"
+@@ -59,6 +59,7 @@ rustPlatform.buildRustPackage rec {
+   postPatch =
+     let
+       format = (formats.toml { }).generate "${KANIDM_BUILD_PROFILE}.toml";
++      socket_path = if stdenv.hostPlatform.isLinux then "/run/kanidm/sock" else "/var/run/kanidm.socket";
+       profile =
+         {
+           cpu_flags = if stdenv.hostPlatform.isx86_64 then "x86_64_legacy" else "none";
+@@ -67,12 +68,12 @@ rustPlatform.buildRustPackage rec {
+           client_config_path = "/etc/kanidm/config";
+           resolver_config_path = "/etc/kanidm/unixd";
+           resolver_unix_shell_path = "${lib.getBin bashInteractive}/bin/bash";
+-          server_admin_bind_path = "/run/kanidmd/sock";
++          server_admin_bind_path = socket_path;
+           server_config_path = "/etc/kanidm/server.toml";
+           server_ui_pkg_path = "@htmx_ui_pkg_path@";
+         }
+         // lib.optionalAttrs (lib.versionOlder version "1.5") {
+-          admin_bind_path = "/run/kanidmd/sock";
++          admin_bind_path = socket_path;
+           default_config_path = "/etc/kanidm/server.toml";
+           default_unix_shell_path = "${lib.getBin bashInteractive}/bin/bash";
+           htmx_ui_pkg_path = "@htmx_ui_pkg_path@";
+@@ -94,13 +95,16 @@ rustPlatform.buildRustPackage rec {
+     installShellFiles
+   ];
+ 
+-  buildInputs = [
+-    udev
+-    openssl
+-    sqlite
+-    pam
+-    rust-jemalloc-sys
+-  ];
++  buildInputs =
++    [
++      openssl
++      sqlite
++      pam
++      rust-jemalloc-sys
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      udev
++    ];
+ 
+   # The UI needs to be in place before the tests are run.
+   postBuild =
+@@ -125,15 +129,17 @@ rustPlatform.buildRustPackage rec {
+     ''profile.release.lto="off"''
+   ];
+ 
+-  preFixup = ''
+-    installShellCompletion \
+-      --bash $releaseDir/build/completions/*.bash \
+-      --zsh $releaseDir/build/completions/_*
+-
+-    # PAM and NSS need fix library names
+-    mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
+-    mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
+-  '';
++  preFixup =
++    ''
++      installShellCompletion \
++        --bash $releaseDir/build/completions/*.bash \
++        --zsh $releaseDir/build/completions/_*
++    ''
++    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++      # PAM and NSS need fix library names
++      mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
++      mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
++    '';
+ 
+   passthru = {
+     tests = {
+@@ -166,7 +172,7 @@ rustPlatform.buildRustPackage rec {
+       description = "Simple, secure and fast identity management platform";
+       homepage = "https://github.com/kanidm/kanidm";
+       license = licenses.mpl20;
+-      platforms = platforms.linux;
++      platforms = platforms.linux ++ platforms.darwin;
+       maintainers = with maintainers; [
+         adamcstephens
+         Flakebi

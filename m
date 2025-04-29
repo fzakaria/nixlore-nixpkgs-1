@@ -1,27 +1,21 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Tue, 29 Apr 2025 07:35:31 +0000
-Message-ID: <401723.rc2065703421@nixpkgs.nixlore.dev>
-In-Reply-To: <401723.rc2063584440@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev> <401723.rc2063584440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openusd: 24.11 -> 25.02a
+Date: Tue, 29 Apr 2025 07:58:51 +0000
+Message-ID: <401946.r2802422666@nixpkgs.nixlore.dev>
+In-Reply-To: <401946@nixpkgs.nixlore.dev>
+References: <401946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#discussion_r2065703421
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401946#pullrequestreview-2802422666
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
-> @@ -107,101 +80,38 @@ mkDerivation rec {
-> [...]
-> +
-> +      sed -i 's|/usr/bin/env perl|"${perl}/bin/perl"|' contrib/openssl-cmake/CMakeLists.txt
->  
->        substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
-> -        --replace 'git rev-parse --show-toplevel' '$src'
-> -      substituteInPlace utils/check-style/check-duplicate-includes.sh \
-> -        --replace 'git rev-parse --show-toplevel' '$src'
-> +        --replace-fail '$(git rev-parse --show-toplevel)' "/build/$sourceRoot"
+Approved.
 
-$src points to a tarball
+thank you, that looks perfect to me! i can't test the darwin changes, but otherwise lgtm :)
+
+worth noting that 25.05 [just came out](https://github.com/PixarAnimationStudios/OpenUSD/releases/tag/v25.05), but we can tackle that in a new pr
+
+Reviewed-by: ShaddyDC <ShaddyDC@users.noreply.github.com>

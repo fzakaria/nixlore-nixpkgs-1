@@ -1,30 +1,87 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ipywebrtc: init at 0.6.0
-Date: Tue, 29 Apr 2025 18:11:45 +0000
-Message-ID: <402858.rc2067085198@nixpkgs.nixlore.dev>
-In-Reply-To: <402858.patch.dc8938ef6574@nixpkgs.nixlore.dev>
-References: <402858@nixpkgs.nixlore.dev> <402858.patch.dc8938ef6574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.circus: build from source
+Date: Tue, 29 Apr 2025 18:13:32 +0000
+Message-ID: <402675.c2839774980@nixpkgs.nixlore.dev>
+In-Reply-To: <402675@nixpkgs.nixlore.dev>
+References: <402675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402858#discussion_r2067085198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402675#issuecomment-2839774980
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipywebrtc/default.nix b/pkgs/development/python-modules/ipywebrtc/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  # No tests
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "ipywebrtc" ];
-> +
-> +  meta = {
-> +    description = "WebRTC and MediaStream API exposed in the Jupyter notebook/lab.";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "WebRTC and MediaStream API exposed in the Jupyter notebook/lab";
-```
-https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402675`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.circus
+- python312Packages.circus.dist
+- python313Packages.circus
+- python313Packages.circus.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.circus
+- python312Packages.circus.dist
+- python313Packages.circus
+- python313Packages.circus.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.circus
+- python312Packages.circus.dist
+- python313Packages.circus
+- python313Packages.circus.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.circus
+- python312Packages.circus.dist
+- python313Packages.circus
+- python313Packages.circus.dist

@@ -1,59 +1,42 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] octodns-providers.bind: 0.0.6 -> 0.0.7
-Date: Tue, 29 Apr 2025 19:38:36 +0000
-Message-ID: <402887.patch.8fcae5ece56d@nixpkgs.nixlore.dev>
-In-Reply-To: <402887@nixpkgs.nixlore.dev>
-References: <402887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] chromium: fix `print()` crashing
+Date: Tue, 29 Apr 2025 19:38:46 +0000
+Message-ID: <402888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402887/commits/8fcae5ece56da0d5de90eb2d2d9aecc69d1e4640
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402888
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/octodns/octodns-bind/compare/v0.0.6...v0.0.7
----
- .../networking/octodns/providers/bind/package.nix  | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Manual backport of #402653 due to #398963 not being present in `release-24.11`.
 
-diff --git a/pkgs/tools/networking/octodns/providers/bind/package.nix b/pkgs/tools/networking/octodns/providers/bind/package.nix
-index f61d1e276b8c..6f79bbc48a75 100644
---- a/pkgs/tools/networking/octodns/providers/bind/package.nix
-+++ b/pkgs/tools/networking/octodns/providers/bind/package.nix
-@@ -11,16 +11,16 @@
- 
- buildPythonPackage rec {
-   pname = "octodns-bind";
--  version = "0.0.6";
-+  version = "0.0.7";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "octodns";
-     repo = "octodns-bind";
-     rev = "v${version}";
--    hash = "sha256-IxZr7Wds8wLfJg6rqCtJ59Sg/mCIJ1g9jDJ8CTM7O8w=";
-+    hash = "sha256-cJbmGh0YNIu9fYH4It5SZG39ZsFoiOBERQXRd7kz8FY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,11 +40,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  meta = with lib; {
--    description = " RFC compliant (Bind9) provider for octoDNS";
-+  meta = {
-+    description = "RFC compliant (Bind9) provider for octoDNS";
-     homepage = "https://github.com/octodns/octodns-bind";
-     changelog = "https://github.com/octodns/octodns-bind/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = teams.octodns.members;
-+    license = lib.licenses.mit;
-+    maintainers = lib.teams.octodns.members;
-   };
- }
+Fixes #401326 (on `release-24.11`).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402888
+base-commit: ef5ff34b3a4f7a425f39992f964792f270234765

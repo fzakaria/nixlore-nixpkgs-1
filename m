@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.pkgs.silero-vad on aarch64-linux
-Date: Mon, 28 Apr 2025 16:06:24 +0000
-Message-ID: <393505.c2835760806@nixpkgs.nixlore.dev>
-In-Reply-To: <393505@nixpkgs.nixlore.dev>
-References: <393505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3.pkgs.sphinx-issues: avoid use of pandoc in build closure (riscv64-fix)
+Date: Tue, 29 Apr 2025 22:20:13 +0000
+Message-ID: <393093.r2805203613@nixpkgs.nixlore.dev>
+In-Reply-To: <393093@nixpkgs.nixlore.dev>
+References: <393093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393505#issuecomment-2835760806
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393093#pullrequestreview-2805203613
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well yes, this is the reason the build is marked broken on aarch64-linux. We would need to find out why it breaks that way.
+Approved.
 
-It is expected that cpuinfo fails, as that feature does not exist on aarch64-linux.
+LGTM
 
-You can circumvent the dependency by disabling vad.
+Reviewed-by: wegank <wegank@users.noreply.github.com>

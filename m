@@ -1,518 +1,64 @@
 From: "fzdslr-nw" <fzdslr@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] webrtc-audio-processing: move lower versions under pkgs/by-name
-Date: Tue, 29 Apr 2025 10:01:53 +0000
-Message-ID: <402787.patch.6dbbfbe04a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pipewire: use webrtc-audio-processing v2
+Date: Tue, 29 Apr 2025 10:01:54 +0000
+Message-ID: <402787.patch.aecafce69966@nixpkgs.nixlore.dev>
 In-Reply-To: <402787@nixpkgs.nixlore.dev>
 References: <402787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787/commits/6dbbfbe04a01a1e46434c2143e6613df26fef07b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787/commits/aecafce699665da484910ae8656b5a2c9a73774c
 X-GitHub-Login: FZDSLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../we/webrtc-audio-processing/0.3.nix        | 76 ------------------
- pkgs/by-name/we/webrtc-audio-processing/1.nix | 80 -------------------
- .../enable-powerpc.patch                      | 37 ---------
- .../enable-riscv.patch                        | 18 -----
- .../enable-powerpc.patch                      | 37 +++++++++
- .../enable-riscv.patch                        | 18 +++++
- .../webrtc-audio-processing_0_3/package.nix   | 76 ++++++++++++++++++
- .../we/webrtc-audio-processing_1/package.nix  | 80 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 -
- 9 files changed, 211 insertions(+), 214 deletions(-)
- delete mode 100644 pkgs/by-name/we/webrtc-audio-processing/0.3.nix
- delete mode 100644 pkgs/by-name/we/webrtc-audio-processing/1.nix
- delete mode 100644 pkgs/by-name/we/webrtc-audio-processing/enable-powerpc.patch
- delete mode 100644 pkgs/by-name/we/webrtc-audio-processing/enable-riscv.patch
- create mode 100644 pkgs/by-name/we/webrtc-audio-processing_0_3/enable-powerpc.patch
- create mode 100644 pkgs/by-name/we/webrtc-audio-processing_0_3/enable-riscv.patch
- create mode 100644 pkgs/by-name/we/webrtc-audio-processing_0_3/package.nix
- create mode 100644 pkgs/by-name/we/webrtc-audio-processing_1/package.nix
+ pkgs/development/libraries/pipewire/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/we/webrtc-audio-processing/0.3.nix b/pkgs/by-name/we/webrtc-audio-processing/0.3.nix
-deleted file mode 100644
-index b64d19521905..000000000000
---- a/pkgs/by-name/we/webrtc-audio-processing/0.3.nix
-+++ /dev/null
-@@ -1,76 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  fetchpatch,
--  autoreconfHook,
--  pkg-config,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "webrtc-audio-processing";
--  version = "0.3.1";
--
--  src = fetchurl {
--    url = "https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/webrtc-audio-processing-${version}.tar.xz";
--    sha256 = "1gsx7k77blfy171b6g3m0k0s0072v6jcawhmx1kjs9w5zlwdkzd0";
--  };
--
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  patches = [
--    ./enable-riscv.patch
--    ./enable-powerpc.patch
--    # big-endian support, from https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/127
--    (fetchpatch {
--      name = "0001-webrtc-audio-processing-big-endian.patch";
--      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/uploads/2994c0512aaa76ebf41ce11c7b9ba23e/webrtc-audio-processing-0.2-big-endian.patch";
--      hash = "sha256-zVAj9H8SJureQd0t5O5v1je4ia8/gHJOXYxuEBEB6gg=";
--    })
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/2f3c3b1d9dadc25356da4b612130bf4dea27b817/audio/webrtc-audio-processing0/files/patch-configure.ac";
--      hash = "sha256-IOSW3ZLIuRXY/M+MU813M9o0Vu4mcGoAtdNRlJwESHw=";
--      extraPrefix = "";
--    })
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/27f26f19a34755fe4b939a7210d8ba7ee9358a0d/audio/webrtc-audio-processing0/files/patch-webrtc_base_stringutils.h";
--      hash = "sha256-j85CdFpDIPhhEquwA3P0r5djnMEGVnvfsPM2bYbURt8=";
--      extraPrefix = "";
--    })
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/0d316feccaf89c1bd804d6001274426a7135c93a/audio/webrtc-audio-processing0/files/patch-webrtc_base_platform__thread.cc";
--      hash = "sha256-MsZtNWv3bwxJLxpQaMqj34XIBhqAaO2NkBHjlFWZreA=";
--      extraPrefix = "";
--    })
--  ];
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--  ];
--
--  patchPhase = lib.optionalString stdenv.hostPlatform.isMusl ''
--    substituteInPlace webrtc/base/checks.cc --replace 'defined(__UCLIBC__)' 1
--  '';
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
--    description = "More Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
--    license = licenses.bsd3;
--    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/v0.3.1/webrtc/typedefs.h
--    # + our patches
--    platforms = intersectLists platforms.unix (
--      platforms.arm
--      ++ platforms.aarch64
--      ++ platforms.mips
--      ++ platforms.power
--      ++ platforms.riscv
--      ++ platforms.x86
--    );
--  };
--}
-diff --git a/pkgs/by-name/we/webrtc-audio-processing/1.nix b/pkgs/by-name/we/webrtc-audio-processing/1.nix
-deleted file mode 100644
-index ccda7ac4af67..000000000000
---- a/pkgs/by-name/we/webrtc-audio-processing/1.nix
-+++ /dev/null
-@@ -1,80 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitLab,
--  fetchurl,
--  abseil-cpp,
--  meson,
--  ninja,
--  pkg-config,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "webrtc-audio-processing";
--  version = "1.3";
--
--  src = fetchFromGitLab {
--    domain = "gitlab.freedesktop.org";
--    owner = "pulseaudio";
--    repo = "webrtc-audio-processing";
--    rev = "v${version}";
--    hash = "sha256-8CDt4kMt2Owzyv22dqWIcFuHeg4Y3FxB405cLw3FZ+g=";
--  };
--
--  patches = [
--    # Fix an include oppsie that happens to not happen on glibc
--    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/merge_requests/38
--    (fetchurl {
--      url = "https://git.alpinelinux.org/aports/plain/community/webrtc-audio-processing-1/0001-rtc_base-Include-stdint.h-to-fix-build-failures.patch?id=625e19c19972e69e034c0870a31b375833d1ab5d";
--      hash = "sha256-9nI22SJoU0H3CzsPSAObtCFTadtvkzdnqIh6mxmUuds=";
--    })
--    # Add loongarch64 support
--    (fetchurl {
--      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/0630fa25465530c0e7358f00016bdc812894f67f/community/webrtc-audio-processing-1/add-loongarch-support.patch";
--      hash = "sha256-Cn3KwKSSV/QJm1JW0pkEWB6OmeA0fRlVkiMU8OzXNzY=";
--    })
--  ];
--
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--  ];
--
--  propagatedBuildInputs = [
--    abseil-cpp
--  ];
--
--  env = lib.optionalAttrs stdenv.hostPlatform.isx86_32 {
--    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
--    NIX_CFLAGS_COMPILE = "-msse2";
--  };
--
--  meta = with lib; {
--    homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
--    description = "More Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
--    license = licenses.bsd3;
--    platforms =
--      intersectLists
--        # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/meson.build
--        (platforms.darwin ++ platforms.linux ++ platforms.windows)
--        # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
--        (
--          platforms.arm
--          ++ platforms.aarch64
--          ++ platforms.loongarch64
--          ++ platforms.mips
--          ++ platforms.power
--          ++ platforms.riscv
--          ++ platforms.x86
--        );
--    # BE platforms are unsupported
--    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/31
--    badPlatforms = platforms.bigEndian;
--  };
--}
-diff --git a/pkgs/by-name/we/webrtc-audio-processing/enable-powerpc.patch b/pkgs/by-name/we/webrtc-audio-processing/enable-powerpc.patch
-deleted file mode 100644
-index 636cae4df854..000000000000
---- a/pkgs/by-name/we/webrtc-audio-processing/enable-powerpc.patch
-+++ /dev/null
-@@ -1,37 +0,0 @@
--This patch was extracted from the Gentoo powerpc64le-qtwebengine
--patchset, referenced here:
--
--  https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-qt/qtwebengine/qtwebengine-5.15.3_p20220406.ebuild
--
--and downloaded from here:
--
--  https://dev.gentoo.org/~asturm/distfiles/${PN}-5.15.3_p20220406-patchset.tar.xz
--
--From 4bbb4482e14ad27cf0bd5032b1b5d4abba29dc99 Mon Sep 17 00:00:00 2001
--From: Georgy Yakovlev <gyakovlev@gentoo.org>
--Date: Fri, 27 Nov 2020 13:05:45 -0800
--Subject: [PATCH] 5.15.2 ppc64le patchet
--
--diff --git a/webrtc/typedefs.h b/webrtc/typedefs.h
--index ce1f3e8..fd39a16 100644
----- a/webrtc/typedefs.h
--+++ b/webrtc/typedefs.h
--@@ -38,6 +38,18 @@
-- #define WEBRTC_ARCH_X86
-- #define WEBRTC_ARCH_32_BITS
-- #define WEBRTC_ARCH_LITTLE_ENDIAN
--+#elif defined(__PPC__)
--+#define WEBRTC_ARCH_PPC_FAMILY
--+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
--+#define WEBRTC_ARCH_LITTLE_ENDIAN
--+#else
--+#define WEBRTC_ARCH_BIG_ENDIAN
--+#endif
--+#if defined(__LP64__)
--+#define WEBRTC_ARCH_64_BITS
--+#else
--+#define WEBRTC_ARCH_32_BITS
--+#endif
-- #elif defined(__ARMEL__)
-- // TODO(ajm): We'd prefer to control platform defines here, but this is
-- // currently provided by the Android makefiles. Commented to avoid duplicate
-diff --git a/pkgs/by-name/we/webrtc-audio-processing/enable-riscv.patch b/pkgs/by-name/we/webrtc-audio-processing/enable-riscv.patch
-deleted file mode 100644
-index d61c33548a73..000000000000
---- a/pkgs/by-name/we/webrtc-audio-processing/enable-riscv.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
--diff --git a/webrtc/typedefs.h b/webrtc/typedefs.h
--index d875490..ce1f3e8 100644
----- a/webrtc/typedefs.h
--+++ b/webrtc/typedefs.h
--@@ -26,6 +26,13 @@
-- #elif defined(__aarch64__)
-- #define WEBRTC_ARCH_64_BITS
-- #define WEBRTC_ARCH_LITTLE_ENDIAN
--+#elif defined(__riscv) || defined(__riscv__)
--+#define WEBRTC_ARCH_LITTLE_ENDIAN
--+#if __riscv_xlen == 64
--+#define WEBRTC_ARCH_64_BITS
--+#else
--+#define WEBRTC_ARCH_32_BITS
--+#endif
-- #elif defined(_M_IX86) || defined(__i386__)
-- #define WEBRTC_ARCH_X86_FAMILY
-- #define WEBRTC_ARCH_X86
-diff --git a/pkgs/by-name/we/webrtc-audio-processing_0_3/enable-powerpc.patch b/pkgs/by-name/we/webrtc-audio-processing_0_3/enable-powerpc.patch
-new file mode 100644
-index 000000000000..636cae4df854
---- /dev/null
-+++ b/pkgs/by-name/we/webrtc-audio-processing_0_3/enable-powerpc.patch
-@@ -0,0 +1,37 @@
-+This patch was extracted from the Gentoo powerpc64le-qtwebengine
-+patchset, referenced here:
-+
-+  https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-qt/qtwebengine/qtwebengine-5.15.3_p20220406.ebuild
-+
-+and downloaded from here:
-+
-+  https://dev.gentoo.org/~asturm/distfiles/${PN}-5.15.3_p20220406-patchset.tar.xz
-+
-+From 4bbb4482e14ad27cf0bd5032b1b5d4abba29dc99 Mon Sep 17 00:00:00 2001
-+From: Georgy Yakovlev <gyakovlev@gentoo.org>
-+Date: Fri, 27 Nov 2020 13:05:45 -0800
-+Subject: [PATCH] 5.15.2 ppc64le patchet
-+
-+diff --git a/webrtc/typedefs.h b/webrtc/typedefs.h
-+index ce1f3e8..fd39a16 100644
-+--- a/webrtc/typedefs.h
-++++ b/webrtc/typedefs.h
-+@@ -38,6 +38,18 @@
-+ #define WEBRTC_ARCH_X86
-+ #define WEBRTC_ARCH_32_BITS
-+ #define WEBRTC_ARCH_LITTLE_ENDIAN
-++#elif defined(__PPC__)
-++#define WEBRTC_ARCH_PPC_FAMILY
-++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-++#define WEBRTC_ARCH_LITTLE_ENDIAN
-++#else
-++#define WEBRTC_ARCH_BIG_ENDIAN
-++#endif
-++#if defined(__LP64__)
-++#define WEBRTC_ARCH_64_BITS
-++#else
-++#define WEBRTC_ARCH_32_BITS
-++#endif
-+ #elif defined(__ARMEL__)
-+ // TODO(ajm): We'd prefer to control platform defines here, but this is
-+ // currently provided by the Android makefiles. Commented to avoid duplicate
-diff --git a/pkgs/by-name/we/webrtc-audio-processing_0_3/enable-riscv.patch b/pkgs/by-name/we/webrtc-audio-processing_0_3/enable-riscv.patch
-new file mode 100644
-index 000000000000..d61c33548a73
---- /dev/null
-+++ b/pkgs/by-name/we/webrtc-audio-processing_0_3/enable-riscv.patch
-@@ -0,0 +1,18 @@
-+diff --git a/webrtc/typedefs.h b/webrtc/typedefs.h
-+index d875490..ce1f3e8 100644
-+--- a/webrtc/typedefs.h
-++++ b/webrtc/typedefs.h
-+@@ -26,6 +26,13 @@
-+ #elif defined(__aarch64__)
-+ #define WEBRTC_ARCH_64_BITS
-+ #define WEBRTC_ARCH_LITTLE_ENDIAN
-++#elif defined(__riscv) || defined(__riscv__)
-++#define WEBRTC_ARCH_LITTLE_ENDIAN
-++#if __riscv_xlen == 64
-++#define WEBRTC_ARCH_64_BITS
-++#else
-++#define WEBRTC_ARCH_32_BITS
-++#endif
-+ #elif defined(_M_IX86) || defined(__i386__)
-+ #define WEBRTC_ARCH_X86_FAMILY
-+ #define WEBRTC_ARCH_X86
-diff --git a/pkgs/by-name/we/webrtc-audio-processing_0_3/package.nix b/pkgs/by-name/we/webrtc-audio-processing_0_3/package.nix
-new file mode 100644
-index 000000000000..b64d19521905
---- /dev/null
-+++ b/pkgs/by-name/we/webrtc-audio-processing_0_3/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  fetchpatch,
-+  autoreconfHook,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "webrtc-audio-processing";
-+  version = "0.3.1";
-+
-+  src = fetchurl {
-+    url = "https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/webrtc-audio-processing-${version}.tar.xz";
-+    sha256 = "1gsx7k77blfy171b6g3m0k0s0072v6jcawhmx1kjs9w5zlwdkzd0";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  patches = [
-+    ./enable-riscv.patch
-+    ./enable-powerpc.patch
-+    # big-endian support, from https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/127
-+    (fetchpatch {
-+      name = "0001-webrtc-audio-processing-big-endian.patch";
-+      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/uploads/2994c0512aaa76ebf41ce11c7b9ba23e/webrtc-audio-processing-0.2-big-endian.patch";
-+      hash = "sha256-zVAj9H8SJureQd0t5O5v1je4ia8/gHJOXYxuEBEB6gg=";
-+    })
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/2f3c3b1d9dadc25356da4b612130bf4dea27b817/audio/webrtc-audio-processing0/files/patch-configure.ac";
-+      hash = "sha256-IOSW3ZLIuRXY/M+MU813M9o0Vu4mcGoAtdNRlJwESHw=";
-+      extraPrefix = "";
-+    })
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/27f26f19a34755fe4b939a7210d8ba7ee9358a0d/audio/webrtc-audio-processing0/files/patch-webrtc_base_stringutils.h";
-+      hash = "sha256-j85CdFpDIPhhEquwA3P0r5djnMEGVnvfsPM2bYbURt8=";
-+      extraPrefix = "";
-+    })
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/0d316feccaf89c1bd804d6001274426a7135c93a/audio/webrtc-audio-processing0/files/patch-webrtc_base_platform__thread.cc";
-+      hash = "sha256-MsZtNWv3bwxJLxpQaMqj34XIBhqAaO2NkBHjlFWZreA=";
-+      extraPrefix = "";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  patchPhase = lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace webrtc/base/checks.cc --replace 'defined(__UCLIBC__)' 1
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
-+    description = "More Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
-+    license = licenses.bsd3;
-+    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/v0.3.1/webrtc/typedefs.h
-+    # + our patches
-+    platforms = intersectLists platforms.unix (
-+      platforms.arm
-+      ++ platforms.aarch64
-+      ++ platforms.mips
-+      ++ platforms.power
-+      ++ platforms.riscv
-+      ++ platforms.x86
-+    );
-+  };
-+}
-diff --git a/pkgs/by-name/we/webrtc-audio-processing_1/package.nix b/pkgs/by-name/we/webrtc-audio-processing_1/package.nix
-new file mode 100644
-index 000000000000..ccda7ac4af67
---- /dev/null
-+++ b/pkgs/by-name/we/webrtc-audio-processing_1/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  fetchurl,
-+  abseil-cpp,
-+  meson,
-+  ninja,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "webrtc-audio-processing";
-+  version = "1.3";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "pulseaudio";
-+    repo = "webrtc-audio-processing";
-+    rev = "v${version}";
-+    hash = "sha256-8CDt4kMt2Owzyv22dqWIcFuHeg4Y3FxB405cLw3FZ+g=";
-+  };
-+
-+  patches = [
-+    # Fix an include oppsie that happens to not happen on glibc
-+    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/merge_requests/38
-+    (fetchurl {
-+      url = "https://git.alpinelinux.org/aports/plain/community/webrtc-audio-processing-1/0001-rtc_base-Include-stdint.h-to-fix-build-failures.patch?id=625e19c19972e69e034c0870a31b375833d1ab5d";
-+      hash = "sha256-9nI22SJoU0H3CzsPSAObtCFTadtvkzdnqIh6mxmUuds=";
-+    })
-+    # Add loongarch64 support
-+    (fetchurl {
-+      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/0630fa25465530c0e7358f00016bdc812894f67f/community/webrtc-audio-processing-1/add-loongarch-support.patch";
-+      hash = "sha256-Cn3KwKSSV/QJm1JW0pkEWB6OmeA0fRlVkiMU8OzXNzY=";
-+    })
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  propagatedBuildInputs = [
-+    abseil-cpp
-+  ];
-+
-+  env = lib.optionalAttrs stdenv.hostPlatform.isx86_32 {
-+    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/5
-+    NIX_CFLAGS_COMPILE = "-msse2";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
-+    description = "More Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
-+    license = licenses.bsd3;
-+    platforms =
-+      intersectLists
-+        # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/meson.build
-+        (platforms.darwin ++ platforms.linux ++ platforms.windows)
-+        # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
-+        (
-+          platforms.arm
-+          ++ platforms.aarch64
-+          ++ platforms.loongarch64
-+          ++ platforms.mips
-+          ++ platforms.power
-+          ++ platforms.riscv
-+          ++ platforms.x86
-+        );
-+    # BE platforms are unsupported
-+    # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/31
-+    badPlatforms = platforms.bigEndian;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9db4647b34a..ac7b74634091 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9718,9 +9718,6 @@ with pkgs;
-     gtk3 = gtk4;
-   };
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 9e4ad498dc9a..a495a623c4f3 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -28,7 +28,6 @@
+   vulkan-headers,
+   vulkan-loader,
+   webrtc-audio-processing,
+-  webrtc-audio-processing_1,
+   ncurses,
+   readline, # meson can't find <7 as those versions don't have a .pc file
+   lilv,
+@@ -70,14 +69,10 @@
+ }:
  
--  webrtc-audio-processing_1 = callPackage ../by-name/we/webrtc-audio-processing/1.nix { };
--  webrtc-audio-processing_0_3 = callPackage ../by-name/we/webrtc-audio-processing/0.3.nix { };
+ let
+-  webrtc-audio-processings = lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
+-    webrtc-audio-processing_1
+-    webrtc-audio-processing
+-  ];
 -
-   wlr-protocols = callPackage ../development/libraries/wlroots/protocols.nix { };
+   modemmanagerSupport = lib.meta.availableOn stdenv.hostPlatform modemmanager;
+   libcameraSupport = lib.meta.availableOn stdenv.hostPlatform libcamera;
+   ldacbtSupport = lib.meta.availableOn stdenv.hostPlatform ldacbt;
++  webrtcAudioProcessingSupport = lib.meta.availableOn stdenv.hostPlatform webrtc-audio-processing;
+ in
  
-   wt = wt4;
+ stdenv.mkDerivation (finalAttrs: {
+@@ -156,7 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
+       epoll-shim
+       freebsd.libstdthreads
+     ]
+-    ++ lib.take 1 webrtc-audio-processings
++    ++ lib.optional webrtcAudioProcessingSupport webrtc-audio-processing
+     ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
+     ++ lib.optional ldacbtSupport ldacbt
+     ++ lib.optional libcameraSupport libcamera
+@@ -195,7 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "installed_tests" true)
+     (lib.mesonOption "installed_test_prefix" (placeholder "installedTests"))
+     (lib.mesonOption "libjack-path" "${placeholder "jack"}/lib")
+-    (lib.mesonEnable "echo-cancel-webrtc" (webrtc-audio-processings != [ ]))
++    (lib.mesonEnable "echo-cancel-webrtc" webrtcAudioProcessingSupport)
+     (lib.mesonEnable "libcamera" (lib.meta.availableOn stdenv.hostPlatform libcamera))
+     (lib.mesonEnable "libffado" ffadoSupport)
+     (lib.mesonEnable "roc" rocSupport)

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth: 70 -> 71
-Date: Tue, 29 Apr 2025 00:14:57 +0000
-Message-ID: <400320.merged.1745885697@nixpkgs.nixlore.dev>
-In-Reply-To: <400320@nixpkgs.nixlore.dev>
-References: <400320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-bin: enable for darwin
+Date: Tue, 29 Apr 2025 02:19:16 +0000
+Message-ID: <400246.merged.1745893156@nixpkgs.nixlore.dev>
+In-Reply-To: <400246@nixpkgs.nixlore.dev>
+References: <400246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400320
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400246
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26c4e00ee4492cd2d0faaca94a343d77ca6472fe.
+Merged into master as d2d72d3d081423b7250a4e08895ecf0676c3feff.

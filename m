@@ -1,40 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.django-otp: 1.5.4 -> 1.6.0
-Date: Tue, 29 Apr 2025 01:39:15 +0000
-Message-ID: <402703.patch.76e2d0061493@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pretix: 2025.3.0 -> 2025.4.0
+Date: Tue, 29 Apr 2025 01:39:16 +0000
+Message-ID: <402703.patch.c0c7eea70b2a@nixpkgs.nixlore.dev>
 In-Reply-To: <402703@nixpkgs.nixlore.dev>
 References: <402703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402703/commits/76e2d0061493b2869d0a9facb27bc89fc98b5796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402703/commits/c0c7eea70b2a954a81f0be5fbe333c6fbbeed1ec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/django-otp/django-otp/blob/v1.6.0/CHANGES.rst
+https://pretix.eu/about/en/blog/20250428-release-2025-4-0/
 ---
- pkgs/development/python-modules/django-otp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/pretix/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-otp/default.nix b/pkgs/development/python-modules/django-otp/default.nix
-index d58ddda9abdc..bac8bab32a75 100644
---- a/pkgs/development/python-modules/django-otp/default.nix
-+++ b/pkgs/development/python-modules/django-otp/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-otp";
--  version = "1.5.4";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django-otp";
-     repo = "django-otp";
-     tag = "v${version}";
--    hash = "sha256-Hwi0Z5/e91peGbp+GvL/gCtUI4hcJ4kevJMWe9sFvYk=";
-+    hash = "sha256-kK7aU2W89557vrzJF6XtmItIZlOsxibciyMlbRDT93c=";
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index d417a13e161e..0b755a72229d 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -40,13 +40,13 @@ let
    };
  
-   build-system = [ hatchling ];
+   pname = "pretix";
+-  version = "2025.3.0";
++  version = "2025.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-D/j1RzKhRvdqMxcHg/NPZSoroN3etzh6/V38XV9W1cs=";
++    hash = "sha256-K/llv85CWp+V70BiYAR7lT+urGdLbXBhWpCptxUqDrc=";
+   };
+ 
+   npmDeps = buildNpmPackage {
+@@ -54,7 +54,7 @@ let
+     inherit version src;
+ 
+     sourceRoot = "${src.name}/src/pretix/static/npm_dir";
+-    npmDepsHash = "sha256-6qjG0p7pLtTd9CBVVzoeUPv6Vdr5se1wuI5qcKJH2Os=";
++    npmDepsHash = "sha256-FqwgHmIUfcipVbeXmN4uYPHdmnuaSgOQ9LHgKRf16ys=";
+ 
+     dontBuild = true;
+ 

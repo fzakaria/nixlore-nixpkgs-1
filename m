@@ -1,115 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kazumi: 1.6.5 -> 1.6.8
-Date: Tue, 29 Apr 2025 21:03:18 +0000
-Message-ID: <402908.patch.57bebe0f4696@nixpkgs.nixlore.dev>
-In-Reply-To: <402908@nixpkgs.nixlore.dev>
-References: <402908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kohighlights: init at 2.3.1.0
+Date: Tue, 29 Apr 2025 21:04:23 +0000
+Message-ID: <402909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402908/commits/57bebe0f4696f3310f8edca69be32eeee923bfdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402909
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kazumi/package.nix       |  4 ++--
- pkgs/by-name/ka/kazumi/pubspec.lock.json | 22 +++++++++++-----------
- 2 files changed, 13 insertions(+), 13 deletions(-)
+Adds KoHighlights, `Utility for viewing and/or exporting KOReader's highlights`.
 
-diff --git a/pkgs/by-name/ka/kazumi/package.nix b/pkgs/by-name/ka/kazumi/package.nix
-index 44dbf1689a6c..a9383849e889 100644
---- a/pkgs/by-name/ka/kazumi/package.nix
-+++ b/pkgs/by-name/ka/kazumi/package.nix
-@@ -20,13 +20,13 @@
- 
- flutter329.buildFlutterApplication rec {
-   pname = "kazumi";
--  version = "1.6.5";
-+  version = "1.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "Predidit";
-     repo = "Kazumi";
-     tag = version;
--    hash = "sha256-ErOy+YT6bqifwGhorbhrzAtUzMuGUEkFr0Ajn/CK3wQ=";
-+    hash = "sha256-/FaGK1CHo1KUo8gJ0t4lNFdkG7slpskPD/kHhbavi3o=";
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
-diff --git a/pkgs/by-name/ka/kazumi/pubspec.lock.json b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-index bc3262fd65b9..ce0571d5bfc5 100644
---- a/pkgs/by-name/ka/kazumi/pubspec.lock.json
-+++ b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-@@ -220,11 +220,11 @@
-       "dependency": "direct main",
-       "description": {
-         "name": "canvas_danmaku",
--        "sha256": "a6761973c72328c3872fa288d0a943bf3675238a30913cf9cd0155d9b7cea9ca",
-+        "sha256": "98fd90f257ffe93bd6a0bd857d92f40172767fc77ffb48b2379ac692e62150eb",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "0.2.6"
-+      "version": "0.2.7"
-     },
-     "card_settings_ui": {
-       "dependency": "direct main",
-@@ -1949,41 +1949,41 @@
-       "dependency": "direct main",
-       "description": {
-         "name": "webview_flutter",
--        "sha256": "889a0a678e7c793c308c68739996227c9661590605e70b1f6cf6b9a6634f7aec",
-+        "sha256": "caf0f5a1012aa3c2d33c4215adc72dc1194bb59a2d3ed901f457965626805e66",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "4.10.0"
-+      "version": "4.11.0"
-     },
-     "webview_flutter_android": {
-       "dependency": "transitive",
-       "description": {
-         "name": "webview_flutter_android",
--        "sha256": "512c26ccc5b8a571fd5d13ec994b7509f142ff6faf85835e243dde3538fdc713",
-+        "sha256": "3315f1306eb22f98c48fe203fb8a448fb23f9e49d55a4da6e17ab7d795774166",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "4.3.2"
-+      "version": "4.4.0"
-     },
-     "webview_flutter_platform_interface": {
-       "dependency": "transitive",
-       "description": {
-         "name": "webview_flutter_platform_interface",
--        "sha256": "d937581d6e558908d7ae3dc1989c4f87b786891ab47bb9df7de548a151779d8d",
-+        "sha256": "18b1640839cf6546784a524c72aded5b6e86b23e7167dc2311cc96f7658b64bd",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "2.10.0"
-+      "version": "2.11.0"
-     },
-     "webview_flutter_wkwebview": {
-       "dependency": "transitive",
-       "description": {
-         "name": "webview_flutter_wkwebview",
--        "sha256": "8e0593559bfecd35eb1757d6907ed6b995a41ef82607d6113df897c2805ce6be",
-+        "sha256": "c9f9be526fa0d3347374ceaa05c4b3acb85f4f112abd62f7d74b7d301fa515ff",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "3.18.0"
-+      "version": "3.20.0"
-     },
-     "webview_windows": {
-       "dependency": "direct main",
-@@ -2079,6 +2079,6 @@
-   },
-   "sdks": {
-     "dart": ">=3.7.0-0 <4.0.0",
--    "flutter": ">=3.29.2"
-+    "flutter": ">=3.29.3"
-   }
- }
+Fixes #402664
+
+- Homepage URL: https://github.com/noembryo/KoHighlights
+- License: MIT
+- Platforms: linux
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402909
+base-commit: c0724184c149c89559e51965c37a43f19233cc96

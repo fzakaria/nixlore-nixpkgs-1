@@ -1,65 +1,86 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fleet: 4.67.1 -> 4.67.2
-Date: Tue, 29 Apr 2025 18:21:11 +0000
-Message-ID: <402876.patch.4d3c001e7f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fleetctl: keep in sync with fleet
+Date: Tue, 29 Apr 2025 18:21:12 +0000
+Message-ID: <402876.patch.e1b2c7837871@nixpkgs.nixlore.dev>
 In-Reply-To: <402876@nixpkgs.nixlore.dev>
 References: <402876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402876/commits/4d3c001e7f990c77d518ccf363f430247e4d39a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402876/commits/e1b2c7837871f7599128647c5740150a95d00985
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fleetdm/fleet/releases/tag/fleet-v4.67.2
-
-Also fixes gthe hash mismatch because the src hash of a
-previous version was used.
+Both tools are used together they should be kept in sync.
 ---
- pkgs/by-name/fl/fleet/package.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+ pkgs/by-name/fl/fleetctl/package.nix | 29 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index 5aee04b633e4..71338621fefd 100644
---- a/pkgs/by-name/fl/fleet/package.nix
-+++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -1,23 +1,21 @@
+diff --git a/pkgs/by-name/fl/fleetctl/package.nix b/pkgs/by-name/fl/fleetctl/package.nix
+index 8cb6bd248b26..e518e12f8047 100644
+--- a/pkgs/by-name/fl/fleetctl/package.nix
++++ b/pkgs/by-name/fl/fleetctl/package.nix
+@@ -1,44 +1,41 @@
  {
    lib,
--  stdenv,
-   fetchFromGitHub,
    buildGoModule,
--  writableTmpDirAsHomeHook,
+-  fetchFromGitHub,
++  fleet,
+   writableTmpDirAsHomeHook,
    versionCheckHook,
+   stdenv,
  }:
  
- buildGoModule (finalAttrs: {
-   pname = "fleet";
+-buildGoModule rec {
+-  pname = "fleectl";
 -  version = "4.67.1";
-+  version = "4.67.2";
++buildGoModule (finalAttrs: {
++  pname = "fleetctl";
  
-   src = fetchFromGitHub {
-     owner = "fleetdm";
-     repo = "fleet";
-     tag = "fleet-v${finalAttrs.version}";
--    hash = "sha256-cZ0YTFcyPt7NMZUDZCdlVPTuhwRy7mTp7JCdINqiwOM=";
-+    hash = "sha256-iMLD9M4EzXHRxvc5px9UcXEdjRIO1jm+hYwhaYaFON8=";
-   };
--  vendorHash = "sha256-gFAotYho18Jn8MaFK6ShoMA1VLXVENcrASvHWZGFOFg=";
-+  vendorHash = "sha256-UkdHwjCcxNX7maI4QClLm5WWaLXwGlEu80eZXVoYy60=";
+-  src = fetchFromGitHub {
+-    owner = "fleetdm";
+-    repo = "fleet";
+-    tag = "fleet-v${version}";
+-    hash = "sha256-shaOPK7BbIDARopzGehlIA6aPdRiFRP9hrFRNO3kfGA=";
+-  };
+-  vendorHash = "sha256-UkdHwjCcxNX7maI4QClLm5WWaLXwGlEu80eZXVoYy60=";
++  inherit (fleet) version src vendorHash;
  
    subPackages = [
-     "cmd/fleet"
-@@ -28,11 +26,6 @@ buildGoModule (finalAttrs: {
-     "-X github.com/fleetdm/fleet/v4/server/version.version=${finalAttrs.version}"
+     "cmd/fleetctl"
    ];
  
--  doCheck = true;
--  nativeCheckInputs = [
--    writableTmpDirAsHomeHook
--  ];
--
-   doInstallCheck = true;
-   versionCheckProgramArg = "version";
-   nativeInstallCheckInputs = [
+   ldflags = [
+-    "-X github.com/fleetdm/fleet/v4/server/version.appName=${pname}"
+-    "-X github.com/fleetdm/fleet/v4/server/version.version=${version}"
++    "-X github.com/fleetdm/fleet/v4/server/version.appName=fleetctl"
++    "-X github.com/fleetdm/fleet/v4/server/version.version=${finalAttrs.version}"
+   ];
+ 
+   nativeCheckInputs = [
+     writableTmpDirAsHomeHook
+-    versionCheckHook
+   ];
+ 
+   # Try to access /var/empty/.goquery/history subfolders
+   doCheck = !stdenv.hostPlatform.isDarwin;
++  doInstallCheck = !stdenv.hostPlatform.isDarwin;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
+ 
+   meta = {
+     homepage = "https://github.com/fleetdm/fleet";
+-    changelog = "https://github.com/fleetdm/fleet/releases/tag/fleet-v${version}";
++    changelog = "https://github.com/fleetdm/fleet/releases/tag/fleet-v${finalAttrs.version}";
+     description = "CLI tool for managing Fleet";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+@@ -46,4 +43,4 @@ buildGoModule rec {
+     ];
+     mainProgram = "fleetctl";
+   };
+-}
++})

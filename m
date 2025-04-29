@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin: use new yarn-berry_3 fetcher
-Date: Tue, 29 Apr 2025 17:52:01 +0000
-Message-ID: <402519.c2839728808@nixpkgs.nixlore.dev>
-In-Reply-To: <402519@nixpkgs.nixlore.dev>
-References: <402519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: only include arm & x86 in meta.platforms
+Date: Tue, 29 Apr 2025 18:04:46 +0000
+Message-ID: <402541.c2839755805@nixpkgs.nixlore.dev>
+In-Reply-To: <402541@nixpkgs.nixlore.dev>
+References: <402541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402519#issuecomment-2839728808
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402541#issuecomment-2839755805
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5431
+Pretty sure the platform list can just be limited to x86 and arm

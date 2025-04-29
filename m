@@ -1,12 +1,12 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
-Date: Tue, 29 Apr 2025 14:26:22 +0000
-Message-ID: <388514.rc2066691016@nixpkgs.nixlore.dev>
+Date: Tue, 29 Apr 2025 14:26:42 +0000
+Message-ID: <388514.rc2066692730@nixpkgs.nixlore.dev>
 In-Reply-To: <388514.patch.cfe95170f104@nixpkgs.nixlore.dev>
 References: <388514@nixpkgs.nixlore.dev> <388514.patch.cfe95170f104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2066691016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2066692730
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/hardware/fw-fanctrl.nix b/nixos/modules/hardware/fw-fanctrl.nix
 > @@ -0,0 +1,125 @@
 > [...]
-> +
-> +    systemd.services.fw-fanctrl = {
-> +      description = "Framework Fan Controller";
 > +      after = [ "multi-user.target" ];
 > +      serviceConfig = {
 > +        Type = "simple";
 > +        Restart = "always";
 > +        ExecStart = "${lib.getExe pkgs.fw-fanctrl} --output-format JSON run --config /etc/fw-fanctrl/config.json --silent ${lib.optionalString cfg.disableBatteryTempCheck "--no-battery-sensors"}";
+> +        ExecStopPost = "${lib.getExe pkgs.fw-ectool} autofanctrl";
+> +      };
+> +      enable = true;
 
-maybe add an option to specify additional command line args?
+```suggestion
+```

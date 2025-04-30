@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pod2mdoc: 0.0.10 -> 0.2, fix non-BSD build
-Date: Wed, 30 Apr 2025 14:49:06 +0000
-Message-ID: <402376.merged.1746024546@nixpkgs.nixlore.dev>
-In-Reply-To: <402376@nixpkgs.nixlore.dev>
-References: <402376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
+Date: Wed, 30 Apr 2025 15:11:34 +0000
+Message-ID: <402112.c2842322278@nixpkgs.nixlore.dev>
+In-Reply-To: <402112@nixpkgs.nixlore.dev>
+References: <402112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402376
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#issuecomment-2842322278
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d124cf4c0cd41d72c82909cb07e8be3f2cea14f0.
+Other problem has been fixed! Was just a missed folder copy

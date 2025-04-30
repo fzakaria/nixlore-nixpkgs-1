@@ -1,23 +1,17 @@
-From: "asauzeau" <asauzeau@users.noreply.github.com>
+From: "dragospe" <dragospe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fleet: 4.67.1 -> 4.67.2, fleetctl: 4.67.1 -> 4.67.2 and keep in sync with fleet
-Date: Wed, 30 Apr 2025 19:06:03 +0000
-Message-ID: <402876.rc2069290732@nixpkgs.nixlore.dev>
-In-Reply-To: <402876.patch.e1b2c7837871@nixpkgs.nixlore.dev>
-References: <402876@nixpkgs.nixlore.dev> <402876.patch.e1b2c7837871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss_4: add `watchman` run-time dependency
+Date: Wed, 30 Apr 2025 19:08:23 +0000
+Message-ID: <402874.c2843014803@nixpkgs.nixlore.dev>
+In-Reply-To: <402874@nixpkgs.nixlore.dev>
+References: <402874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402876#discussion_r2069290732
-X-GitHub-Login: asauzeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402874#issuecomment-2843014803
+X-GitHub-Login: dragospe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fleetctl/package.nix b/pkgs/by-name/fl/fleetctl/package.nix
-> @@ -1,49 +1,46 @@
->  {
->    lib,
->    buildGoModule,
-> +  fleet,
->    fetchFromGitHub,
+> I think it’s reasonable to add such if there are benefits to using watchman, maybe for large repos? Feel free to amend/reopen in that case.
 
-I think it's no longer necessary to include fetchFromGithub after your modifications.
+Actually, since the bug seems to be in `parcel`, and it seems we're just grabbing binaries here, I think it makes more sense to wait.

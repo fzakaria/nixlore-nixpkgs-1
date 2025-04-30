@@ -1,35 +1,35 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] espansoPlugins.common-phrases: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:19:03 +0000
-Message-ID: <403156.patch.4dc1824038e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] espansoPlugins.contractions-en: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:04 +0000
+Message-ID: <403156.patch.5f272095820b@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/4dc1824038e1e5a3f63b7f08428a1224707e96e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/5f272095820b3b9d1574373bcf4bd34407310893
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/common-phrases/default.nix        | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/common-phrases/default.nix
+ .../plugins/contractions-en/default.nix       | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/contractions-en/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/common-phrases/default.nix b/pkgs/by-name/es/espanso/plugins/common-phrases/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/contractions-en/default.nix b/pkgs/by-name/es/espanso/plugins/contractions-en/default.nix
 new file mode 100644
-index 000000000000..4eb1fd858514
+index 000000000000..8beaf51a4286
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/common-phrases/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/by-name/es/espanso/plugins/contractions-en/default.nix
+@@ -0,0 +1,23 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "common-phrases";
++  pname = "contractions-en";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,8 +40,9 @@ index 000000000000..4eb1fd858514
 +  };
 +
 +  meta = {
-+    description = "A package for most common phrases used in daily communication.";
-+    homepage = "https://github.com/KarimAL-Shamy/common-phrases";
++    description = "This package adds apostrophes to your contractions.";
++    homepage = "https://github.com/sonofhypnos/espanso-contractions-en";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

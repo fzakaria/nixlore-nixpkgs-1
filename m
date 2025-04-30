@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: add darwin support
-Date: Wed, 30 Apr 2025 12:33:11 +0000
-Message-ID: <402861.c2841828527@nixpkgs.nixlore.dev>
-In-Reply-To: <402861@nixpkgs.nixlore.dev>
-References: <402861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: set ozone-platform-hint=auto for wayland
+Date: Wed, 30 Apr 2025 12:35:56 +0000
+Message-ID: <403005.c2841834893@nixpkgs.nixlore.dev>
+In-Reply-To: <403005@nixpkgs.nixlore.dev>
+References: <403005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402861#issuecomment-2841828527
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403005#issuecomment-2841834893
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wgordon17 All good, we've all been there! Please ping me here if you need help!
+I'm not sure, but I've seen the same flags in the vscode package. Plus these are unpacked app images, so do they even use nixpkgs' electron?

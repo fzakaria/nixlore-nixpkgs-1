@@ -1,25 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos-rebuild-ng:_improve_readability_of_error_?= =?utf-8?q?messages_containing_Pa=E2=80=A6?=
-Date: Wed, 30 Apr 2025 08:57:18 +0000
-Message-ID: <402997.rc2068205910@nixpkgs.nixlore.dev>
-In-Reply-To: <402997.patch.f884275d530d@nixpkgs.nixlore.dev>
-References: <402997@nixpkgs.nixlore.dev> <402997.patch.f884275d530d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.highctidh: init at 1.0.2025051200
+Date: Wed, 30 Apr 2025 08:57:28 +0000
+Message-ID: <402850.rc2068206226@nixpkgs.nixlore.dev>
+In-Reply-To: <402850.patch.48ad608c3b41@nixpkgs.nixlore.dev>
+References: <402850@nixpkgs.nixlore.dev> <402850.patch.48ad608c3b41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402997#discussion_r2068205910
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402850#discussion_r2068206226
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-> @@ -127,10 +128,12 @@ def run_wrapper(
->          kwargs,
->          extra_env,
->      )
-> +    # This makes error messages more readable by not having Path objects in the error message.
-> +    stringified_args = [str(arg) if isinstance(arg, Path) else arg for arg in args]
+> diff --git a/pkgs/development/python-modules/highctidh/default.nix b/pkgs/development/python-modules/highctidh/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  lib,
+> +  buildPythonPackage,
+> +  setuptools,
+> +  pytestCheckHook,
+> +  fetchgit,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "python3Packages.highctidh";
 
-I don't like this approach since this means we lose information when we want the full stack traces, like when using `--verbose`.
+When I suggested changing the commit and PR names, I didn't mean to change the `pname` as well. Please revert this:
 
-My suggestion is to move this code to a Exception handler like the ones we have in `__init__.main()`. We already have a `CalledProcessError`, I think we can check if the args in the error includes a Path and stringify there if `logger.level != DEBUG`.
+```suggestion
+  pname = "highctidh";
+```

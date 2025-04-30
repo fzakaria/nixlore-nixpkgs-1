@@ -1,52 +1,72 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.tensordict: 0.8.0 -> 0.8.1
-Date: Wed, 30 Apr 2025 14:28:04 +0000
-Message-ID: <403068.patch.548048e7f115@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.torchrl: 0.7.2 -> 0.8.0
+Date: Wed, 30 Apr 2025 14:28:05 +0000
+Message-ID: <403068.patch.0a6368616cde@nixpkgs.nixlore.dev>
 In-Reply-To: <403068@nixpkgs.nixlore.dev>
 References: <403068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403068/commits/548048e7f1155ee7975d281f2c6b9a005b9f9c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403068/commits/0a6368616cdeca7525b3ea64b086b188c416ee60
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/tensordict/compare/refs/tags/v0.8.0...refs/tags/v0.8.1
+Diff: https://github.com/pytorch/rl/compare/refs/tags/v0.7.2...refs/tags/v0.8.0
 
-Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.8.1
+Changelog: https://github.com/pytorch/rl/releases/tag/v0.8.0
 ---
- .../python-modules/tensordict/default.nix            | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../python-modules/torchrl/default.nix        | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index 29602609fbe4..218ae2bb3456 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -27,16 +27,24 @@
+diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+index 13e8a5870a22..f674b1135080 100644
+--- a/pkgs/development/python-modules/torchrl/default.nix
++++ b/pkgs/development/python-modules/torchrl/default.nix
+@@ -48,14 +48,14 @@
  
  buildPythonPackage rec {
-   pname = "tensordict";
--  version = "0.8.0";
-+  version = "0.8.1";
+   pname = "torchrl";
+-  version = "0.7.2";
++  version = "0.8.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pytorch";
-     repo = "tensordict";
+     repo = "rl";
      tag = "v${version}";
--    hash = "sha256-2S0xpsJNDdIGoLbALAIcSEVqYD5Nq2YXs3mWFtSUvsA=";
-+    hash = "sha256-ZYuu1vKhC5Yi9m3EsPUhA9OXHjmHafUJRCDnQIu5kFk=";
+-    hash = "sha256-hcCZSASAp9jbOhbFLJndridYn76R99K+LxRxQl3uaxM=";
++    hash = "sha256-icT+QeA2FNhZjwD0ykui4aq5WswDv2i1QRh7dNlA4Cg=";
    };
  
-+  # TODO: remove at next release
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        'version = "0.8.0"' \
-+        'version = "0.8.1"'
-+  '';
-+
    build-system = [
-     pybind11
-     setuptools
+@@ -139,6 +139,20 @@ buildPythonPackage rec {
+       # https://github.com/pytorch/rl/discussions/2483
+       "test_resetting_strategies"
+       "test_torchrl_to_gym"
++      "test_vecenvs_nan"
++
++      # gym.error.VersionNotFound: Environment version `v5` for environment `HalfCheetah` doesn't exist.
++      "test_collector_run"
++      "test_transform_inverse"
++
++      # OSError: Unable to synchronously create file (unable to truncate a file which is already open)
++      "test_multi_env"
++      "test_simple_env"
++
++      # ImportWarning: Ignoring non-library in plugin directory:
++      # /nix/store/cy8vwf1dacp3xfwnp9v6a1sz8bic8ylx-python3.12-mujoco-3.3.2/lib/python3.12/site-packages/mujoco/plugin/libmujoco.so.3.3.2
++      "test_auto_register"
++      "test_info_dict_reader"
+ 
+       # mujoco.FatalError: an OpenGL platform library has not been loaded into this process, this most likely means that a valid OpenGL context has not been created before mjr_makeContext was called
+       "test_vecenvs_env"
+@@ -186,8 +200,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/pytorch/rl/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+-    # torhcrl is not compatible with our current version of gymnasium (>=1.0)
+-    # https://github.com/pytorch/rl/pull/2473
+-    broken = true;
+   };
+ }

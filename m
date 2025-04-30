@@ -1,27 +1,27 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] espansoPlugins.contractions-en: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:19:04 +0000
-Message-ID: <403156.patch.5f272095820b@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] espansoPlugins.curl: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:05 +0000
+Message-ID: <403156.patch.8a5990196c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/5f272095820b3b9d1574373bcf4bd34407310893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/8a5990196c6fbf063575232335c34a7ba873fd19
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/contractions-en/default.nix       | 23 +++++++++++++++++++
+ .../es/espanso/plugins/curl/default.nix       | 23 +++++++++++++++++++
  1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/contractions-en/default.nix
+ create mode 100644 pkgs/by-name/es/espanso/plugins/curl/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/contractions-en/default.nix b/pkgs/by-name/es/espanso/plugins/contractions-en/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/curl/default.nix b/pkgs/by-name/es/espanso/plugins/curl/default.nix
 new file mode 100644
-index 000000000000..8beaf51a4286
+index 000000000000..67a91b597545
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/contractions-en/default.nix
++++ b/pkgs/by-name/es/espanso/plugins/curl/default.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -29,7 +29,7 @@ index 000000000000..8beaf51a4286
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "contractions-en";
++  pname = "curl";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,9 +40,9 @@ index 000000000000..8beaf51a4286
 +  };
 +
 +  meta = {
-+    description = "This package adds apostrophes to your contractions.";
-+    homepage = "https://github.com/sonofhypnos/espanso-contractions-en";
-+    license = lib.licenses.gpl3Plus;
++    description = "An package to get curl command code snippets";
++    homepage = "https://github.com/zhangymPerson/espanso-package-curl";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

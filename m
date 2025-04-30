@@ -1,27 +1,27 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] espansoPlugins.german-plz: init at 0.1.1
-Date: Wed, 30 Apr 2025 21:19:35 +0000
-Message-ID: <403156.patch.45cdc653abbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] espansoPlugins.german-words: init at 0.0.4
+Date: Wed, 30 Apr 2025 21:19:36 +0000
+Message-ID: <403156.patch.391bb948a0cf@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/45cdc653abbd3cced7f2f008171d8e959a96d228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/391bb948a0cf90f54c2fb262b9a3a681967ee024
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/german-plz/default.nix | 22 +++++++++++++++++++
+ .../espanso/plugins/german-words/default.nix  | 22 +++++++++++++++++++
  1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/german-plz/default.nix
+ create mode 100644 pkgs/by-name/es/espanso/plugins/german-words/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/german-plz/default.nix b/pkgs/by-name/es/espanso/plugins/german-plz/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/german-words/default.nix b/pkgs/by-name/es/espanso/plugins/german-words/default.nix
 new file mode 100644
-index 000000000000..5e5822c3c8e9
+index 000000000000..eb141f624d59
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/german-plz/default.nix
++++ b/pkgs/by-name/es/espanso/plugins/german-words/default.nix
 @@ -0,0 +1,22 @@
 +{
 +  lib,
@@ -29,8 +29,8 @@ index 000000000000..5e5822c3c8e9
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "german-plz";
-+  version = "0.1.1";
++  pname = "german-words";
++  version = "0.0.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,8 @@ index 000000000000..5e5822c3c8e9
 +  };
 +
 +  meta = {
-+    description = "A package containing the german Postleitzahlen.";
-+    homepage = "https://github.com/cyberfux/german-plz";
++    description = "A Package that includes basic German words.";
++    homepage = "https://github.com/Fatih5252/German-Words";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

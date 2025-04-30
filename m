@@ -1,17 +1,15 @@
-From: "iand675" <iand675@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeyvent: 1.1.0 -> 1.1.3
-Date: Wed, 30 Apr 2025 13:41:37 +0000
-Message-ID: <402988.r2807114268@nixpkgs.nixlore.dev>
-In-Reply-To: <402988@nixpkgs.nixlore.dev>
-References: <402988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmtiles: 1.27.2 -> 1.28.0
+Date: Wed, 30 Apr 2025 13:42:25 +0000
+Message-ID: <403049.merged.1746020545@nixpkgs.nixlore.dev>
+In-Reply-To: <403049@nixpkgs.nixlore.dev>
+References: <403049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402988#pullrequestreview-2807114268
-X-GitHub-Login: iand675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403049
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iand675 <iand675@users.noreply.github.com>
+Merged into master as 512fc481d6eb3523ee6bd365683e1ca94581c0f2.

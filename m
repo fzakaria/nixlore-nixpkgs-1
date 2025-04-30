@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.livekit-protocol: 1.0.2 -> 1.0.6
-Date: Wed, 30 Apr 2025 00:57:37 +0000
-Message-ID: <402946.patch.7350fe655e20@nixpkgs.nixlore.dev>
-In-Reply-To: <402946@nixpkgs.nixlore.dev>
-References: <402946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 135.0.7049.114 -> 136.0.7103.59
+Date: Wed, 30 Apr 2025 01:02:22 +0000
+Message-ID: <402947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402946/commits/7350fe655e205344211041242bfeffcaaf5ca965
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402947
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/livekit-protocol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://chromereleases.googleblog.com/2025/04/stable-channel-update-for-desktop_29.html
 
-diff --git a/pkgs/development/python-modules/livekit-protocol/default.nix b/pkgs/development/python-modules/livekit-protocol/default.nix
-index 14aa92d3e9d0..51e7135e1483 100644
---- a/pkgs/development/python-modules/livekit-protocol/default.nix
-+++ b/pkgs/development/python-modules/livekit-protocol/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "livekit-protocol";
--  version = "1.0.2";
-+  version = "1.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "livekit";
-     repo = "python-sdks";
--    tag = "protocol-v${version}";
--    hash = "sha256-1La7XYTo9onQFNx84CwabPM6N6LXIn/7swH50hFQvB8=";
-+    tag = "rtc-v${version}";
-+    hash = "sha256-iIqyfiWV6lH7t5n4Jk8faOn/HIg3/iWF8D7f9sAjhhg=";
-   };
- 
-   pypaBuildFlags = [ "livekit-protocol" ];
+This update includes 8 security fixes.
+
+CVEs:
+CVE-2025-4096 CVE-2025-4050 CVE-2025-4051 CVE-2025-4052
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/402947
+base-commit: ac95911865b5823bc122be75177b2b187dc65ee4

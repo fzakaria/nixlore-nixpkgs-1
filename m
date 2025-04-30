@@ -1,15 +1,27 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ftb-app: init at 1.27.2
-Date: Wed, 30 Apr 2025 20:33:52 +0000
-Message-ID: <382405.c2843216160@nixpkgs.nixlore.dev>
-In-Reply-To: <382405@nixpkgs.nixlore.dev>
-References: <382405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whisper-cpp: 1.7.2 -> 1.7.5
+Date: Wed, 30 Apr 2025 21:25:18 +0000
+Message-ID: <382394.c2843320321@nixpkgs.nixlore.dev>
+In-Reply-To: <382394@nixpkgs.nixlore.dev>
+References: <382394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382405#issuecomment-2843216160
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382394#issuecomment-2843320321
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance to mark darwin as unsupported platform and figure that out later in subsequent patch? It works fine on Linux
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382394 --extra-nixpkgs-config '{ cudaSupport = true; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- whisper-cpp
+- whisper-cpp-vulkan

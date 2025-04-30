@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcamera: 0.4.0 -> 0.5.0
-Date: Wed, 30 Apr 2025 16:39:11 +0000
-Message-ID: <396318.c2842599704@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 16:42:29 +0000
+Message-ID: <396318.c2842609096@nixpkgs.nixlore.dev>
 In-Reply-To: <396318@nixpkgs.nixlore.dev>
 References: <396318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396318#issuecomment-2842599704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396318#issuecomment-2842609096
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't build.
+Ah perhaps only on aarch64.

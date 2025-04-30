@@ -1,46 +1,51 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openmpi: 5.0.6 -> 5.0.7
-Date: Wed, 30 Apr 2025 08:15:16 +0000
-Message-ID: <402993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openmpi: 5.0.6 -> 5.0.7
+Date: Wed, 30 Apr 2025 08:15:17 +0000
+Message-ID: <402993.patch.f706e88d15c3@nixpkgs.nixlore.dev>
+In-Reply-To: <402993@nixpkgs.nixlore.dev>
+References: <402993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402993/commits/f706e88d15c34c8a2cbd6bc6ecfa28133f0c8e52
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openmpi/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402993
-base-commit: 00afadaba4cf0842c41997cabe75e3b04e232657
+diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
+index 5c72a6dbbc7f..f9408d69dacb 100644
+--- a/pkgs/by-name/op/openmpi/package.nix
++++ b/pkgs/by-name/op/openmpi/package.nix
+@@ -41,21 +41,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openmpi";
+-  version = "5.0.6";
++  version = "5.0.7";
+ 
+   src = fetchurl {
+     url = "https://www.open-mpi.org/software/ompi/v${lib.versions.majorMinor finalAttrs.version}/downloads/openmpi-${finalAttrs.version}.tar.bz2";
+-    sha256 = "sha256-vUGD/LxDR3wlR5m0Kd8abldsBC50otL4s31Tey/5gVc=";
++    sha256 = "sha256-EZ8gCZNqQDM00N88DXTVWVoy2ZSX+bHUHpABn+4vwt0=";
+   };
+ 
+   patches = [
+-    # This patch can be removed with the next openmpi update (>5.0.6)
+-    # See https://github.com/open-mpi/ompi/issues/12784 and https://github.com/open-mpi/ompi/pull/13003
+-    # Fixes issue where the shared memory backing file cannot be created because directory trees are never created
++    # Fixes a compilation error, see:
++    # https://github.com/open-mpi/ompi/issues/13103, and:
++    # https://github.com/open-mpi/ompi/pull/13106
+     (fetchpatch {
+       name = "fix-singletons-session-dir";
+-      url = "https://github.com/open-mpi/ompi/commit/4d4f7212decd0d0ca719688b15dc9b3ee7553a52.patch";
+-      hash = "sha256-Mb8qXtAUhAQ90v0SdL24BoTASsKRq2Gu8nYqoeSc9DI=";
++      url = "https://github.com/open-mpi/ompi/commit/beee36956b7bd4e6b4672f73015d9df3ae6ce44a.patch";
++      hash = "sha256-G3krkhZAH2xhs1KNPYon8faW6KfsAc+4dsh0qmZSt7Q=";
+     })
+   ];
+ 

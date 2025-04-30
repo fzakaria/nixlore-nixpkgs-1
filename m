@@ -1,36 +1,35 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] espansoPlugins.dadjoke: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:19:07 +0000
-Message-ID: <403156.patch.d8da4aab7f12@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] espansoPlugins.date-offset: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:08 +0000
+Message-ID: <403156.patch.0896ed7d7b74@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/d8da4aab7f12ebefb7acd8dbcccd618ee91ebaba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/0896ed7d7b744e2ea55275bd190759e160b5719e
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/dadjoke/default.nix    | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/dadjoke/default.nix
+ .../espanso/plugins/date-offset/default.nix   | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/date-offset/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/dadjoke/default.nix b/pkgs/by-name/es/espanso/plugins/dadjoke/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/date-offset/default.nix b/pkgs/by-name/es/espanso/plugins/date-offset/default.nix
 new file mode 100644
-index 000000000000..378d99a56ac1
+index 000000000000..0422be887821
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/dadjoke/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/by-name/es/espanso/plugins/date-offset/default.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
-+  curl,
 +}:
 +mkEspansoPlugin {
-+  pname = "dadjoke";
++  pname = "date-offset";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,12 +39,9 @@ index 000000000000..378d99a56ac1
 +    hash = "sha256-1cPtknrIi+9uTQt0pMaOBnY3C1GAGXPAA4fIgBh5Wgs=";
 +  };
 +
-+  buildInputs = [ curl ];
-+
 +  meta = {
-+    description = "A random dad joke every time";
-+    homepage = "https://github.com/ivanovyordan/espanso-package-dadjoke";
-+    license = lib.licenses.mit;
++    description = "A package that uses the date-handling facilities of different scripting languages to return dates variably offset from today, as specified in a regex trigger.";
++    homepage = "https://github.com/smeech";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

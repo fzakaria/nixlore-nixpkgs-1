@@ -1,15 +1,37 @@
-From: "davidducos" <davidducos@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mydumper: 0.18.1-1 -> 0.19.1-3
-Date: Wed, 30 Apr 2025 15:16:07 +0000
-Message-ID: <400153.c2842340811@nixpkgs.nixlore.dev>
-In-Reply-To: <400153@nixpkgs.nixlore.dev>
-References: <400153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alan_2: unbreak on gcc 14, modernize; alan: modernize
+Date: Wed, 30 Apr 2025 15:23:28 +0000
+Message-ID: <400242.c2842365003@nixpkgs.nixlore.dev>
+In-Reply-To: <400242@nixpkgs.nixlore.dev>
+References: <400242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400153#issuecomment-2842340811
-X-GitHub-Login: davidducos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400242#issuecomment-2842365003
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Izorkin , I implemented https://github.com/mydumper/mydumper/pull/1860 which starts using the commands in PATH.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 400242`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14758043325
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- alan
+- alan_2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- alan
+- alan_2

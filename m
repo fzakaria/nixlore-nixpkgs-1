@@ -1,114 +1,77 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/programs: add zoom-us module
-Date: Wed, 30 Apr 2025 14:13:06 +0000
-Message-ID: <403064.patch.1a5059ded6ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: simple zoom-us test to verify the module
+Date: Wed, 30 Apr 2025 14:13:07 +0000
+Message-ID: <403064.patch.3d01f3bfe8ec@nixpkgs.nixlore.dev>
 In-Reply-To: <403064@nixpkgs.nixlore.dev>
 References: <403064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064/commits/1a5059ded6ac7993240b5e7c6f4cec44791e6269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064/commits/3d01f3bfe8ec447839ed4f5799371d3c05dd281c
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The zoom-us package can be build with pulseaudio and with
-support for one or more xdg-desktop-portal implementations.
-This new module sets the proper build options
-from the system configuration,
-and adds the resulting package to `systemPackages`.
-If an individual `zoom-us` package is assigned to the
-`package` option with `package = zoom-us.override { ... };`,
-arguments given to `.override` will take precedence
-over the options determined by the module.
-This permits to explicitly enable or disable some zoom-us
-features while keeping the module's choices for other features.
-
-Co-authored-by: Philip Taron <philip.taron@gmail.com>
 ---
- nixos/modules/module-list.nix      |  1 +
- nixos/modules/programs/zoom-us.nix | 63 ++++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 nixos/modules/programs/zoom-us.nix
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/zoom-us.nix             | 18 ++++++++++++++++++
+ pkgs/by-name/zo/zoom-us/package.nix |  2 ++
+ 3 files changed, 21 insertions(+)
+ create mode 100644 nixos/tests/zoom-us.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a0889ddc18b5..8996ad509bcd 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -357,6 +357,7 @@
-   ./programs/ydotool.nix
-   ./programs/yubikey-touch-detector.nix
-   ./programs/zmap.nix
-+  ./programs/zoom-us.nix
-   ./programs/zoxide.nix
-   ./programs/zsh/oh-my-zsh.nix
-   ./programs/zsh/zsh-autoenv.nix
-diff --git a/nixos/modules/programs/zoom-us.nix b/nixos/modules/programs/zoom-us.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 03a736fdd7dc..3be71541b4ed 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1503,6 +1503,7 @@ in
+   zipline = runTest ./zipline.nix;
+   zoneminder = runTest ./zoneminder.nix;
+   zookeeper = runTest ./zookeeper.nix;
++  zoom-us = runTest ./zoom-us.nix;
+   zram-generator = runTest ./zram-generator.nix;
+   zrepl = runTest ./zrepl.nix;
+   zsh-history = runTest ./zsh-history.nix;
+diff --git a/nixos/tests/zoom-us.nix b/nixos/tests/zoom-us.nix
 new file mode 100644
-index 000000000000..22c6e3f8eedd
+index 000000000000..bc9961cf5a86
 --- /dev/null
-+++ b/nixos/modules/programs/zoom-us.nix
-@@ -0,0 +1,63 @@
++++ b/nixos/tests/zoom-us.nix
+@@ -0,0 +1,18 @@
++{ hostPkgs, lib, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++  name = "zoom-us";
 +
-+{
-+  options.programs.zoom-us = {
-+    enable = lib.mkEnableOption "zoom.us video conferencing application";
-+    package = lib.mkPackageOption pkgs "zoom-us" { };
-+  };
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      imports = [ ./common/x11.nix ];
++      programs.zoom-us.enable = true;
++    };
 +
-+  config.environment.systemPackages = lib.mkIf config.programs.zoom-us.enable (
-+    lib.singleton (
-+      # The pattern here is to use the already-overridden value, or provide a default based on the
-+      # configuration elsewhere.
-+      config.programs.zoom-us.package.override (prev: {
-+        # Support pulseaudio if it's enabled on the system.
-+        pulseaudioSupport = prev.pulseaudioSupport or config.services.pulseaudio.enable;
-+
-+        # Support Plasma 6 desktop environment if it's enabled on the system.
-+        plasma6XdgDesktopPortalSupport =
-+          prev.plasma6XdgDesktopPortalSupport or config.services.desktopManager.plasma6.enable;
-+
-+        # Support Plasma 5 desktop environment if it's enabled on the system.
-+        plasma5XdgDesktopPortalSupport =
-+          prev.plasma5XdgDesktopPortalSupport or config.services.xserver.desktopManager.plasma5.enable;
-+
-+        # Support LXQT desktop environment if it's enabled on the system.
-+        # There's also `config.services.xserver.desktopManager.lxqt.enable`
-+        lxqtXdgDesktopPortalSupport = prev.lxqtXdgDesktopPortalSupport or config.xdg.portal.lxqt.enable;
-+
-+        # Support GNOME desktop environment if it's enabled on the system.
-+        gnomeXdgDesktopPortalSupport =
-+          prev.gnomeXdgDesktopPortalSupport or config.services.xserver.desktopManager.gnome.enable;
-+
-+        # Support Hyprland desktop for Wayland if it's enabled on the system.
-+        hyprlandXdgDesktopPortalSupport =
-+          prev.hyprlandXdgDesktopPortalSupport or config.programs.hyprland.enable;
-+
-+        # Support `wlroots` XDG desktop portal support if it's enabled.
-+        wlrXdgDesktopPortalSupport = prev.wlrXdgDesktopPortalSupport or config.xdg.portal.wlr.enable;
-+
-+        # Support xapp XDG desktop portals if the Cinnamon desktop environment is enabled.
-+        # The site claims that it's also used for Xfce4 and MATE; consider adding those to the
-+        # default in the future.
-+        xappXdgDesktopPortalSupport =
-+          prev.xappXdgDesktopPortalSupport or config.services.xserver.desktopManager.cinnamon.enable;
-+
-+        # Finally, if the `xdg.portal.enable` option is set somehow, use the `targetPkgs` function
-+        # to add those relevant packages in.
-+        targetPkgs =
-+          prev.targetPkgs or (
-+            pkgs:
-+            lib.optionals config.xdg.portal.enable (
-+              [ pkgs.xdg-desktop-portal ] ++ config.xdg.portal.extraPortals
-+            )
-+          );
-+      })
-+    )
-+  );
++  testScript = ''
++    machine.succeed("which zoom")  # fail early if this is missing
++    machine.wait_for_x()
++    machine.execute("zoom >&2 &")
++    machine.wait_for_window("Zoom Workplace")
++  '';
 +}
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index d47a3d1e6e7b..ced4d0aab432 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -6,6 +6,7 @@
+   xar,
+   cpio,
+   callPackage,
++  nixosTests,
+   buildFHSEnv,
+ 
+   # Support pulseaudio by default
+@@ -141,6 +142,7 @@ let
+ 
+     passthru.updateScript = ./update.sh;
+     passthru.tests.startwindow = callPackage ./test.nix { };
++    passthru.tests.nixos-module = nixosTests.zoom-us;
+ 
+     meta = {
+       homepage = "https://zoom.us/";

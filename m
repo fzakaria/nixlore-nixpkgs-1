@@ -1,35 +1,35 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] espansoPlugins.gd-and-t: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:19:33 +0000
-Message-ID: <403156.patch.1bf03b340524@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] espansoPlugins.german-accents: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:34 +0000
+Message-ID: <403156.patch.7b907f76a217@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/1bf03b3405249b02efa791689eb63fdd1d11ed20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/7b907f76a21770942fc7dd775d0df29610fbfc5d
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/gd-and-t/default.nix   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/gd-and-t/default.nix
+ .../plugins/german-accents/default.nix        | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/german-accents/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/gd-and-t/default.nix b/pkgs/by-name/es/espanso/plugins/gd-and-t/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/german-accents/default.nix b/pkgs/by-name/es/espanso/plugins/german-accents/default.nix
 new file mode 100644
-index 000000000000..1907bf5bb2a2
+index 000000000000..f65a56d58cee
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/gd-and-t/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/by-name/es/espanso/plugins/german-accents/default.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "gd-and-t";
++  pname = "german-accents";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,7 +40,8 @@ index 000000000000..1907bf5bb2a2
 +  };
 +
 +  meta = {
-+    description = "Common GD&T symbols";
++    description = "Include German Accents substitutions to espanso";
++    homepage = "https://github.com/puven12/espanso-german-accents";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

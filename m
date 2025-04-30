@@ -1,35 +1,35 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] espansoPlugins.curl: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:19:05 +0000
-Message-ID: <403156.patch.8a5990196c6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] espansoPlugins.currency-symbols: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:06 +0000
+Message-ID: <403156.patch.608bef6b808f@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/8a5990196c6fbf063575232335c34a7ba873fd19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/608bef6b808f42835f117a7a0b13d58cd7bd7602
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/curl/default.nix       | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/curl/default.nix
+ .../plugins/currency-symbols/default.nix      | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/currency-symbols/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/curl/default.nix b/pkgs/by-name/es/espanso/plugins/curl/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/currency-symbols/default.nix b/pkgs/by-name/es/espanso/plugins/currency-symbols/default.nix
 new file mode 100644
-index 000000000000..67a91b597545
+index 000000000000..0dc537a53b78
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/curl/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/by-name/es/espanso/plugins/currency-symbols/default.nix
+@@ -0,0 +1,21 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "curl";
++  pname = "currency-symbols";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,9 +40,7 @@ index 000000000000..67a91b597545
 +  };
 +
 +  meta = {
-+    description = "An package to get curl command code snippets";
-+    homepage = "https://github.com/zhangymPerson/espanso-package-curl";
-+    license = lib.licenses.mit;
++    description = "All the unicode currency symbols I could find";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

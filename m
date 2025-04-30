@@ -1,19 +1,17 @@
-From: "Bohreromir" <Bohreromir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artisan: 3.1.0 -> 3.1.2
-Date: Wed, 30 Apr 2025 15:24:44 +0000
-Message-ID: <403071.r2807484635@nixpkgs.nixlore.dev>
-In-Reply-To: <403071@nixpkgs.nixlore.dev>
-References: <403071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.tinted-vim: init at 2025-04-27
+Date: Wed, 30 Apr 2025 15:27:09 +0000
+Message-ID: <403081.r2807492135@nixpkgs.nixlore.dev>
+In-Reply-To: <403081@nixpkgs.nixlore.dev>
+References: <403081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403071#pullrequestreview-2807484635
-X-GitHub-Login: Bohreromir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403081#pullrequestreview-2807492135
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm
-
-Reviewed-by: Bohreromir <Bohreromir@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

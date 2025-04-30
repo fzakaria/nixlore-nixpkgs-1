@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] espansoPlugins.discord-snippet: init at 0.1.1
-Date: Wed, 30 Apr 2025 21:19:10 +0000
-Message-ID: <403156.patch.70d7e8fa7a75@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] espansoPlugins.divination-oracles: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:11 +0000
+Message-ID: <403156.patch.b2ceeeecbf32@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/70d7e8fa7a75d5d9af62018585767d3456de68b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/b2ceeeecbf328121e3d3cea317f060337f20eb55
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/discord-snippet/default.nix       | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/discord-snippet/default.nix
+ .../plugins/divination-oracles/default.nix    | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/divination-oracles/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/discord-snippet/default.nix b/pkgs/by-name/es/espanso/plugins/discord-snippet/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/divination-oracles/default.nix b/pkgs/by-name/es/espanso/plugins/divination-oracles/default.nix
 new file mode 100644
-index 000000000000..a95a89af7ad0
+index 000000000000..1bbf65658456
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/discord-snippet/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/by-name/es/espanso/plugins/divination-oracles/default.nix
+@@ -0,0 +1,21 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "discord-snippet";
-+  version = "0.1.1";
++  pname = "divination-oracles";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,7 @@ index 000000000000..a95a89af7ad0
 +  };
 +
 +  meta = {
-+    description = "A Collection of snippets for Discord Markdown";
-+    homepage = "https://github.com/NathanelM/discord-snippet/tree/main";
++    description = "A package that simulates various divination oracles";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

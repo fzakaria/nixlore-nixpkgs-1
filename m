@@ -1,61 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.highctidh: init at 1.0.2025051200
-Date: Wed, 30 Apr 2025 10:33:41 +0000
-Message-ID: <402850.c2841541688@nixpkgs.nixlore.dev>
-In-Reply-To: <402850@nixpkgs.nixlore.dev>
-References: <402850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime: 25.13.33276.16 -> 25.13.33276.17
+Date: Wed, 30 Apr 2025 10:34:49 +0000
+Message-ID: <403017.c2841544606@nixpkgs.nixlore.dev>
+In-Reply-To: <403017@nixpkgs.nixlore.dev>
+References: <403017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402850#issuecomment-2841541688
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403017#issuecomment-2841544606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 402850`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14752045101
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.highctidh
-- python312Packages.highctidh.dist
-- python313Packages.highctidh
-- python313Packages.highctidh.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.highctidh
-- python312Packages.highctidh.dist
-- python313Packages.highctidh
-- python313Packages.highctidh.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.highctidh
-- python312Packages.highctidh.dist
-- python313Packages.highctidh
-- python313Packages.highctidh.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.highctidh
-- python312Packages.highctidh.dist
-- python313Packages.highctidh
-- python313Packages.highctidh.dist
+not a full release

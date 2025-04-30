@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reflection-cpp: 0.2.0 -> 0.3.0
-Date: Wed, 30 Apr 2025 13:19:16 +0000
-Message-ID: <403047.merged.1746019156@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 13:19:17 +0000
+Message-ID: <403047.c2841948982@nixpkgs.nixlore.dev>
 In-Reply-To: <403047@nixpkgs.nixlore.dev>
 References: <403047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403047#issuecomment-2841948982
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5da93d98bb39edb1fcfaef484bb313197410aa14.
+Merge completed (#306934)

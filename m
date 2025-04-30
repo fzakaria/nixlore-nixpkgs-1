@@ -1,63 +1,50 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tensordict: 0.8.0 -> 0.8.1
-Date: Wed, 30 Apr 2025 17:41:48 +0000
-Message-ID: <403068.c2842811524@nixpkgs.nixlore.dev>
-In-Reply-To: <403068@nixpkgs.nixlore.dev>
-References: <403068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typstyle: 0.13.3 -> 0.13.4
+Date: Wed, 30 Apr 2025 17:52:46 +0000
+Message-ID: <403119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403068#issuecomment-2842811524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403119
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/Enter-tainer/typstyle/compare/refs/tags/v0.13.3...refs/tags/v0.13.4
+Changelog: https://github.com/Enter-tainer/typstyle/blob/v0.13.4/CHANGELOG.md
 
-Command: `nixpkgs-review pr 403068`
+cc @drupol
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/403119
+base-commit: ab08953dd2f1d468331895e8b1f876a4095ad9e3

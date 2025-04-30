@@ -1,27 +1,26 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smctemp: init at 0.6.0
-Date: Tue, 29 Apr 2025 19:31:53 +0000
-Message-ID: <394206.rc2067210859@nixpkgs.nixlore.dev>
-In-Reply-To: <394206.rc2062579638@nixpkgs.nixlore.dev>
-References: <394206@nixpkgs.nixlore.dev> <394206.rc2062579638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: init Pine64 Quartz64 B
+Date: Wed, 30 Apr 2025 02:27:04 +0000
+Message-ID: <394086.rc2067749711@nixpkgs.nixlore.dev>
+In-Reply-To: <394086.rc2066138132@nixpkgs.nixlore.dev>
+References: <394086@nixpkgs.nixlore.dev> <394086.rc2066138132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394206#discussion_r2067210859
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394086#discussion_r2067749711
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smctemp/package.nix b/pkgs/by-name/sm/smctemp/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    darwin.IOKit
-> +  ];
-> +
-> +  patchPhase = ''
-> +    substituteInPlace Makefile \
-> +      --replace 'CXX := g++' 'CXX := c++' \
-> +      --replace 'CXXFLAGS := -Wall -std=c++17 -g -framework IOKit' \
-> +                'CXXFLAGS := -Wall -std=c++17 -g -framework IOKit -Wno-deprecated-declarations -Wno-format-security' \
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -606,6 +607,20 @@ in
+>      filesToInstall = [ "u-boot.rom" ];
+>    };
+>  
+> +  ubootQuartz64B = buildUBoot {
+> +    defconfig = "quartz64-b-rk3566_defconfig";
+> +    extraMeta.platforms = [ "aarch64-linux" ];
+> +    BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
+> +    ROCKCHIP_TPL = rkbin.TPL_RK3568;
 
-Yeah, though the package itself is for Darwin only.
+Oops. Thanks for reporting it. Fixing it with #402958.

@@ -1,35 +1,40 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "Jennings Zhang" <dev@sl.jennin.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] teleport_15: 15.4.31 -> 15.4.33
-Date: Wed, 30 Apr 2025 22:09:26 +0000
-Message-ID: <403162.patch.ff5bf1bb9b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] inv-sig-helper: 0-unstable-2025-04-03 -> 0-unstable-2025-04-23
+Date: Wed, 30 Apr 2025 22:09:27 +0000
+Message-ID: <403162.patch.a1274f7e3248@nixpkgs.nixlore.dev>
 In-Reply-To: <403162@nixpkgs.nixlore.dev>
 References: <403162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403162/commits/ff5bf1bb9b4048209e6a87b9e6c0993a5b771942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403162/commits/a1274f7e3248c43cff19fff83b4b58dc641163f1
 X-GitHub-Login: phicyclist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs: https://github.com/gravitational/teleport/releases/tag/v15.4.32 https://github.com/gravitational/teleport/releases/tag/v15.4.33
-Diff: https://github.com/gravitational/teleport/compare/v15.4.31...v15.4.33
+(cherry picked from commit d9f717f6e153e6f35213cf67c452937e1ae08901)
 ---
- pkgs/servers/teleport/15/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/in/inv-sig-helper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/teleport/15/default.nix b/pkgs/servers/teleport/15/default.nix
-index d20280cebef5..9c88e4c51f69 100644
---- a/pkgs/servers/teleport/15/default.nix
-+++ b/pkgs/servers/teleport/15/default.nix
-@@ -2,8 +2,8 @@
- import ../generic.nix (
-   args
-   // {
--    version = "15.4.31";
--    hash = "sha256-3jbz10ru5SqSGLH9m5rTmPfN9fxSmYJXrbV7B2Bh2Mo=";
-+    version = "15.4.33";
-+    hash = "sha256-glf0JCsUZD0o3C+3lJ9V2wvamZa8bKySVi/sLo11Mvk=";
-     vendorHash = "sha256-J4N2VbiIzfyZJtFvmwW6xZLxB2F9bDRRDfOaWLoHT/4=";
-     yarnHash = "sha256-3Ady46LXa3TSSwmWY+GDiS1j5qR5VIuJ5Z+iW5g0SAA=";
-     cargoHash = "sha256-aXKrUo+Q9gK09TP9W2PQ3TjDwBtIlUopZL6AJVAiszE=";
+diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
+index 1cecccd3ce49..69757859c6cb 100644
+--- a/pkgs/by-name/in/inv-sig-helper/package.nix
++++ b/pkgs/by-name/in/inv-sig-helper/package.nix
+@@ -16,13 +16,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "inv-sig-helper";
+-  version = "0-unstable-2025-04-03";
++  version = "0-unstable-2025-04-23";
+ 
+   src = fetchFromGitHub {
+     owner = "iv-org";
+     repo = "inv_sig_helper";
+-    rev = "9073c15822c33ffefa27b55ef2d05fbddfc03273";
+-    hash = "sha256-HVaux1QzN625f9rS2J1i3es/ZMjvVqKTY6MvBdcgg/o=";
++    rev = "5d3c7a4574fafe0bc5fbed9e7e33483889832fd4";
++    hash = "sha256-WGh62tjKGe9OD19aq+lP9GfYs5PrGqkeT6VvmtNottQ=";
+   };
+ 
+   useFetchCargoVendor = true;

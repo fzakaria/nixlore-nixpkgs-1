@@ -1,31 +1,31 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.langchain-mistralai: init at 0.2.10
-Date: Wed, 30 Apr 2025 18:36:25 +0000
-Message-ID: <403123.patch.ec401eaa3ea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.langchain-fireworks: init at 0.3.0
+Date: Wed, 30 Apr 2025 18:36:26 +0000
+Message-ID: <403123.patch.5d109bd158ee@nixpkgs.nixlore.dev>
 In-Reply-To: <403123@nixpkgs.nixlore.dev>
 References: <403123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403123/commits/ec401eaa3ea85236dd68b9e513434c7529becd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403123/commits/5d109bd158ee0c55d9d70c9e6a6400d86283d578
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/mistralai
+homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/fireworks
 
-changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D0.2.10
+changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D0.3.0
 ---
- .../langchain-mistralai/default.nix           | 79 +++++++++++++++++++
+ .../langchain-fireworks/default.nix           | 79 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/python-modules/langchain-mistralai/default.nix
+ create mode 100644 pkgs/development/python-modules/langchain-fireworks/default.nix
 
-diff --git a/pkgs/development/python-modules/langchain-mistralai/default.nix b/pkgs/development/python-modules/langchain-mistralai/default.nix
+diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
 new file mode 100644
-index 000000000000..55df9f444be7
+index 000000000000..4e32c0473914
 --- /dev/null
-+++ b/pkgs/development/python-modules/langchain-mistralai/default.nix
++++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
 @@ -0,0 +1,79 @@
 +{
 +  lib,
@@ -37,10 +37,10 @@ index 000000000000..55df9f444be7
 +  pdm-backend,
 +
 +  # dependencies
++  aiohttp,
++  fireworks-ai,
 +  langchain-core,
-+  tokenizers,
-+  httpx,
-+  httpx-sse,
++  openai,
 +  pydantic,
 +
 +  # tests
@@ -50,26 +50,26 @@ index 000000000000..55df9f444be7
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "langchain-mistralai";
-+  version = "0.2.10";
++  pname = "langchain-fireworks";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "langchain-ai";
 +    repo = "langchain";
-+    tag = "langchain-mistralai==${version}";
-+    hash = "sha256-1oH9GRvjYv/YzedKXeWgw5nwNgMQ9mSNkmZ2xwPekXc=";
++    tag = "langchain-fireworks==${version}";
++    hash = "sha256-OZou323FAk2I4YuQV7sllbzDwFQWy/90FK3gIHnEBd0=";
 +  };
 +
-+  sourceRoot = "${src.name}/libs/partners/mistralai";
++  sourceRoot = "${src.name}/libs/partners/fireworks";
 +
 +  build-system = [ pdm-backend ];
 +
 +  dependencies = [
++    aiohttp
++    fireworks-ai
 +    langchain-core
-+    tokenizers
-+    httpx
-+    httpx-sse
++    openai
 +    pydantic
 +  ];
 +
@@ -87,19 +87,19 @@ index 000000000000..55df9f444be7
 +
 +  pytestFlagsArray = [ "tests/unit_tests" ];
 +
-+  pythonImportsCheck = [ "langchain_mistralai" ];
++  pythonImportsCheck = [ "langchain_fireworks" ];
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [
 +      "--version-regex"
-+      "langchain-mistralai==([0-9.]+)"
++      "langchain-fireworks==([0-9.]+)"
 +    ];
 +  };
 +
 +  meta = {
-+    changelog = "https://github.com/langchain-ai/langchain-mistralai/releases/tag/langchain-mistralai==${version}";
-+    description = "Build LangChain applications with mistralai";
-+    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/mistralai";
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks==${version}";
++    description = "Build LangChain applications with Fireworks";
++    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/fireworks";
 +    license = lib.licenses.mit;
 +    maintainers = [
 +      lib.maintainers.sarahec
@@ -107,15 +107,15 @@ index 000000000000..55df9f444be7
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6035f79a3255..c58df6038bc6 100644
+index c58df6038bc6..ecef0e0c7358 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7540,6 +7540,8 @@ self: super: with self; {
+@@ -7536,6 +7536,8 @@ self: super: with self; {
+ 
+   langchain-deepseek = callPackage ../development/python-modules/langchain-deepseek { };
+ 
++  langchain-fireworks = callPackage ../development/python-modules/langchain-fireworks { };
++
+   langchain-groq = callPackage ../development/python-modules/langchain-groq { };
  
    langchain-huggingface = callPackage ../development/python-modules/langchain-huggingface { };
- 
-+  langchain-mistralai = callPackage ../development/python-modules/langchain-mistralai { };
-+
-   langchain-mongodb = callPackage ../development/python-modules/langchain-mongodb { };
- 
-   langchain-ollama = callPackage ../development/python-modules/langchain-ollama { };

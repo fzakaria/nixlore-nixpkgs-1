@@ -1,66 +1,122 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.langchain*: Add providers for deepseek, anthropic, perplexity, xai, mistralai, and fireworks-ai
-Date: Wed, 30 Apr 2025 18:36:20 +0000
-Message-ID: <403123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.langchain-deepseek: init at 0.1.3
+Date: Wed, 30 Apr 2025 18:36:21 +0000
+Message-ID: <403123.patch.0cc42f8454aa@nixpkgs.nixlore.dev>
+In-Reply-To: <403123@nixpkgs.nixlore.dev>
+References: <403123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403123/commits/0cc42f8454aa210b270c0d0dc99fae7f3db5ce76
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added multiple providers to Langchain:
-* python3Packages.langchain-deepseek: init at 0.1.3
-  * homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/deepseek
-  * changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-deepseek%3D%3D0.1.3
-* python3Packages.langchain-anthropic: init at 0.3.12
-  * homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic
-  * changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D0.3.12
-* python3Packages.langchain-perplexity: init at 0.1.1
-  * homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/perplexity
-  * changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-perplexity%3D%3D0.1.1
-* python3Packages.langchain-xai: init at 0.2.3
-  * homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/xai
-  * changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-xai%3D%3D0.2.3
-* python3Packages.langchain-mistralai: init at 0.2.10
-  * homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/mistralai
-  * changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D0.2.10
-* python3Packages.langchain-fireworks: init at 0.3.0
-  * homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/fireworks
-  * changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D0.3.0
-* Add above to the bulk update script that runs when langchain-core is updated.
+homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/deepseek
 
-## Things done
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-deepseek%3D%3D0.1.3
 ---
+ .../langchain-deepseek/default.nix            | 79 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/python-modules/langchain-deepseek/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403123
-base-commit: 547c144d7d62d4bda771cc74d7c057dbb3de0226
+diff --git a/pkgs/development/python-modules/langchain-deepseek/default.nix b/pkgs/development/python-modules/langchain-deepseek/default.nix
+new file mode 100644
+index 000000000000..775bda9224e3
+--- /dev/null
++++ b/pkgs/development/python-modules/langchain-deepseek/default.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  pdm-backend,
++  poetry-core,
++
++  # dependencies
++  langchain-core,
++  langchain-openai,
++
++  # testing
++  langchain-tests,
++  pytestCheckHook,
++  pytest-asyncio,
++  syrupy,
++
++  # passthru
++  nix-update-script,
++}:
++
++buildPythonPackage rec {
++  pname = "langchain-deepseek";
++  version = "0.1.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "langchain-ai";
++    repo = "langchain";
++    tag = "langchain-deepseek==${version}";
++    hash = "sha256-nkL8QO1H29sA6g61Hgt7QrRAfwD3t+0m5JEHyPx8B7Y=";
++  };
++
++  sourceRoot = "${src.name}/libs/partners/deepseek";
++
++  build-system = [
++    pdm-backend
++    poetry-core
++  ];
++
++  pythonRelaxDeps = [
++    # Each component release requests the exact latest core.
++    # That prevents us from updating individual components.
++    "langchain-core"
++  ];
++
++  dependencies = [
++    langchain-core
++    langchain-openai
++  ];
++
++  nativeCheckInputs = [
++    langchain-tests
++    pytestCheckHook
++    pytest-asyncio
++    syrupy
++  ];
++
++  pytestFlagsArray = [ "tests/unit_tests" ];
++
++  pythonImportsCheck = [ "langchain_deepseek" ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "langchain-deepseek==([0-9.]+)"
++    ];
++  };
++
++  meta = {
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-deepseek==${version}";
++    description = "Integration package connecting DeepSeek and LangChain";
++    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/deepseek";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sarahec ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 36c2db9e9a03..f2f59a1ee204 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7532,6 +7532,8 @@ self: super: with self; {
+ 
+   langchain-core = callPackage ../development/python-modules/langchain-core { };
+ 
++  langchain-deepseek = callPackage ../development/python-modules/langchain-deepseek { };
++
+   langchain-groq = callPackage ../development/python-modules/langchain-groq { };
+ 
+   langchain-huggingface = callPackage ../development/python-modules/langchain-huggingface { };

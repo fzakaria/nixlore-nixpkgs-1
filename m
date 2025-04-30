@@ -1,31 +1,24 @@
-From: =?utf-8?q?Jakub_Oko=C5=84ski?= <jakub@okonski.org>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-cursor: set ozone-platform-hint=auto for wayland
-Date: Wed, 30 Apr 2025 09:29:13 +0000
-Message-ID: <403005.patch.2719e94ff459@nixpkgs.nixlore.dev>
-In-Reply-To: <403005@nixpkgs.nixlore.dev>
-References: <403005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brigand: remove
+Date: Wed, 30 Apr 2025 09:29:58 +0000
+Message-ID: <403000.rc2068280186@nixpkgs.nixlore.dev>
+In-Reply-To: <403000.patch.e3cbcd67a72a@nixpkgs.nixlore.dev>
+References: <403000@nixpkgs.nixlore.dev> <403000.patch.e3cbcd67a72a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403005/commits/2719e94ff45929e7f8d0976ec365e1a2e0a66f12
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403000#discussion_r2068280186
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -355,6 +355,7 @@ mapAliases {
+>    bpb = throw "bpb has been removed as it is unmaintained and not compatible with recent Rust versions"; # Added 2024-04-30
+>    bpftool = throw "'bpftool' has been renamed to/replaced by 'bpftools'"; # Converted to throw 2024-10-17
+>    brasero-original = lib.warnOnInstantiate "Use 'brasero-unwrapped' instead of 'brasero-original'" brasero-unwrapped; # Added 2024-09-29
+> +  bridgand = throw "'brigand' has been removed due to being unmaintained";
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index ffbb707574f9..93780545c2b8 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -162,7 +162,7 @@ stdenvNoCC.mkDerivation {
- 
-       wrapProgram $out/bin/cursor \
-         --add-flags "--update=false" \
--        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=x11 --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update"
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update"
-     ''}
- 
-     ${lib.optionalString hostPlatform.isDarwin ''
+```suggestion
+  bridgand = throw "'brigand' has been removed due to being unmaintained"; # Added 2025-04-30
+```

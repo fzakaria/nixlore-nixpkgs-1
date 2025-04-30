@@ -1,59 +1,48 @@
-From: "nsfisis" <nsfisis@gmail.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gomi: fetch version information from git repo instead of hard-coding
-Date: Wed, 30 Apr 2025 14:50:16 +0000
-Message-ID: <403076.patch.b305042e477e@nixpkgs.nixlore.dev>
-In-Reply-To: <403076@nixpkgs.nixlore.dev>
-References: <403076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcloud: 1.14.11 -> 1.14.12
+Date: Wed, 30 Apr 2025 15:00:36 +0000
+Message-ID: <403077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403076/commits/b305042e477ed0c8325346de6c9c5775538fc762
-X-GitHub-Login: nsfisis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403077
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomi/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+Changelog: https://www.pcloud.com/release-notes/linux.html:
+  - Bug fixing & stability improvements.
 
-diff --git a/pkgs/by-name/go/gomi/package.nix b/pkgs/by-name/go/gomi/package.nix
-index 44ab56e4ed60..84403bd18a61 100644
---- a/pkgs/by-name/go/gomi/package.nix
-+++ b/pkgs/by-name/go/gomi/package.nix
-@@ -12,21 +12,31 @@ buildGoModule rec {
-     owner = "b4b4r07";
-     repo = "gomi";
-     tag = "v${version}";
--    hash = "sha256-FZCvUG6lQH8CFivV/hbIgGQx4FCk1UtreiWXTQVi4+4=";
-+    hash = "sha256-0C+us4GO8Jd51ATaaf0aRU3NnhmDvu0I3qDDXBoaiXU=";
-+    # populate values that require us to use git. By doing this in postFetch we
-+    # can delete .git afterwards and maintain better reproducibility of the src.
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd $out
-+      git show --format='%h' HEAD --quiet > ldflags_revision
-+      date --utc --date="@$(git show --format='%ct' HEAD --quiet)" +'%Y-%m-%dT%H:%M:%SZ' > ldflags_buildDate
-+      find . -type d -name .git -print0 | xargs -0 rm -rf
-+    '';
-   };
- 
-   vendorHash = "sha256-8aw81DKBmgNsQzgtHCsUkok5e5+LeAC8BUijwKVT/0s=";
- 
-   subPackages = [ "." ];
- 
-+  # Add version information fetched from the repository to ldflags.
-   # https://github.com/babarot/gomi/blob/v1.6.0/.goreleaser.yaml#L20-L22
-   ldflags = [
-     "-X main.version=v${version}"
--    # cd path/to/gomi; git switch -d "v${version}"; git show --format='%h' HEAD --quiet
--    "-X main.revision=da44e9f"
--    # cd path/to/gomi; git switch -d "v${version}"; date --date="@$(git show --format='%ct' HEAD --quiet)" --utc +'%Y-%m-%dT%H:%M:%SZ'
--    "-X main.buildDate=2025-03-17T05:38:26Z"
-   ];
-+  preBuild = ''
-+    ldflags+=" -X main.revision=$(cat ldflags_revision)"
-+    ldflags+=" -X main.buildDate=$(cat ldflags_buildDate)"
-+  '';
- 
-   meta = {
-     description = "Replacement for UNIX rm command";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403077
+base-commit: 55e8dc37a34678bb4da6347ee72f8b3fd8759b7c

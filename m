@@ -1,45 +1,71 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flclash: 0.8.82 -> 0.8.83
-Date: Wed, 30 Apr 2025 17:32:07 +0000
-Message-ID: <403116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flclash: 0.8.82 -> 0.8.83
+Date: Wed, 30 Apr 2025 17:32:08 +0000
+Message-ID: <403116.patch.ee89a9830b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <403116@nixpkgs.nixlore.dev>
+References: <403116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403116/commits/ee89a9830b0c353600cb334e954981d315229711
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flclash/package.nix       | 6 +++---
+ pkgs/by-name/fl/flclash/pubspec.lock.json | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403116
-base-commit: 74928a15776162ecfc60dbe6efa67f3fcbc85770
+diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
+index dc0b1d6052d0..e2775f492f80 100644
+--- a/pkgs/by-name/fl/flclash/package.nix
++++ b/pkgs/by-name/fl/flclash/package.nix
+@@ -12,14 +12,14 @@
+ 
+ let
+   pname = "flclash";
+-  version = "0.8.82";
++  version = "0.8.83";
+ 
+   src =
+     (fetchFromGitHub {
+       owner = "chen08209";
+       repo = "FlClash";
+       tag = "v${version}";
+-      hash = "sha256-vZa/JHnoCHuCGWh9ImdK67uBmqosiDm0LZ+/lszPSlY=";
++      hash = "sha256-vkek2pHeXiIQ8pv5t8mRJDvqojhYW5cTUeKWN/mhGu8=";
+       fetchSubmodules = true;
+     }).overrideAttrs
+       (_: {
+@@ -41,7 +41,7 @@ let
+ 
+     modRoot = "core";
+ 
+-    vendorHash = "sha256-oVgYvRrG7Izr9zlc/76ZKRQgxobzeNzXr9SaIgW1sMY=";
++    vendorHash = "sha256-YrJtvkDpSQnx5AE+3zjCim8lrTjARzJvz6nCkKVOCew=";
+ 
+     env.CGO_ENABLED = 0;
+ 
+diff --git a/pkgs/by-name/fl/flclash/pubspec.lock.json b/pkgs/by-name/fl/flclash/pubspec.lock.json
+index eaf7b7adc530..6011f367d9f0 100644
+--- a/pkgs/by-name/fl/flclash/pubspec.lock.json
++++ b/pkgs/by-name/fl/flclash/pubspec.lock.json
+@@ -347,7 +347,7 @@
+       "version": "0.3.4+2"
+     },
+     "crypto": {
+-      "dependency": "transitive",
++      "dependency": "direct dev",
+       "description": {
+         "name": "crypto",
+         "sha256": "1e445881f28f22d6140f181e07737b22f1e099a5e1ff94b0af2f9e4a463f4855",
+@@ -1051,7 +1051,7 @@
+       "version": "0.12.17"
+     },
+     "material_color_utilities": {
+-      "dependency": "transitive",
++      "dependency": "direct main",
+       "description": {
+         "name": "material_color_utilities",
+         "sha256": "f7142bb1154231d7ea5f96bc7bde4bda2a0945d2806bb11670e30b850d56bdec",

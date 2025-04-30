@@ -1,47 +1,53 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos-rebuild-ng:_improve_readability_of_error_mess?= =?utf-8?q?ages_containing_Pa=E2=80=A6?=
-Date: Wed, 30 Apr 2025 08:48:29 +0000
-Message-ID: <402997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild-ng: improve readability of error messages containing Path objects.
+Date: Wed, 30 Apr 2025 08:48:30 +0000
+Message-ID: <402997.patch.f884275d530d@nixpkgs.nixlore.dev>
+In-Reply-To: <402997@nixpkgs.nixlore.dev>
+References: <402997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402997/commits/f884275d530de66ffe68a1cd6e0c57608d78c89b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…th objects.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/process.py       | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402997
-base-commit: 360e50e1fb66f045f119c88ef4c45387c9e615b3
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+index de37bd615512..87e3c38e3621 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+@@ -6,6 +6,7 @@ import subprocess
+ from collections.abc import Sequence
+ from dataclasses import dataclass
+ from getpass import getpass
++from pathlib import Path
+ from typing import Final, Self, TypedDict, Unpack
+ 
+ from . import tmpdir
+@@ -82,7 +83,7 @@ atexit.register(cleanup_ssh)
+ 
+ 
+ def run_wrapper(
+-    args: Sequence[str | bytes | os.PathLike[str] | os.PathLike[bytes]],
++    args: Sequence[str | bytes | os.PathLike[str]],
+     *,
+     check: bool = True,
+     extra_env: dict[str, str] | None = None,
+@@ -127,10 +128,12 @@ def run_wrapper(
+         kwargs,
+         extra_env,
+     )
++    # This makes error messages more readable by not having Path objects in the error message.
++    stringified_args = [str(arg) if isinstance(arg, Path) else arg for arg in args]
+ 
+     try:
+         r = subprocess.run(
+-            args,
++            stringified_args,
+             check=check,
+             env=env,
+             input=process_input,

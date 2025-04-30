@@ -1,27 +1,27 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] espansoPlugins.aspnetboilerplate-aspzerohub: init at 0.1.1
-Date: Wed, 30 Apr 2025 21:18:45 +0000
-Message-ID: <403156.patch.e56c70075f67@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] espansoPlugins.autocomplete-en: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:18:46 +0000
+Message-ID: <403156.patch.0b568488dce1@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/e56c70075f6729adf3565b580922214411cb204e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/0b568488dce1210e35a0ba0ce2ef41faebaa1a5b
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aspnetboilerplate-aspzerohub/default.nix  | 22 +++++++++++++++++++
+ .../plugins/autocomplete-en/default.nix       | 22 +++++++++++++++++++
  1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix
+ create mode 100644 pkgs/by-name/es/espanso/plugins/autocomplete-en/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix b/pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/autocomplete-en/default.nix b/pkgs/by-name/es/espanso/plugins/autocomplete-en/default.nix
 new file mode 100644
-index 000000000000..4dc05bdf37e1
+index 000000000000..2c754941494e
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix
++++ b/pkgs/by-name/es/espanso/plugins/autocomplete-en/default.nix
 @@ -0,0 +1,22 @@
 +{
 +  lib,
@@ -29,8 +29,8 @@ index 000000000000..4dc05bdf37e1
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "aspnetboilerplate-aspzerohub";
-+  version = "0.1.1";
++  pname = "autocomplete-en";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,8 @@ index 000000000000..4dc05bdf37e1
 +  };
 +
 +  meta = {
-+    description = "A package to include aspnetboilerplate and aspnet zero shortcut code generation in espanso.";
-+    homepage = "https://github.com/canmavi/aspboilerplate-aspzerohub";
++    description = "A package to autocomplete in espanso.";
++    homepage = "https://github.com/8-momo-8/autocomplete-en";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

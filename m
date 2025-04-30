@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] breseq: init at 0.39.0
-Date: Wed, 30 Apr 2025 11:50:56 +0000
-Message-ID: <397587.rc2068507262@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 11:52:32 +0000
+Message-ID: <397587.rc2068509795@nixpkgs.nixlore.dev>
 In-Reply-To: <397587.patch.cadbfc35a563@nixpkgs.nixlore.dev>
 References: <397587@nixpkgs.nixlore.dev> <397587.patch.cadbfc35a563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397587#discussion_r2068507262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397587#discussion_r2068509795
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/br/breseq/package.nix b/pkgs/by-name/br/breseq/package.nix
 > @@ -0,0 +1,84 @@
 > [...]
-> +  pname = "breseq";
-> +  version = "0.39.0";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "barricklab";
-> +    repo = "breseq";
-> +    tag = "v${finalAttrs.version}";
-> +    sha256 = "DsDX2oGn7Ex50Wnp1phJjCziCzZIeeZOHriUGJbejsk=";
+> +  installPhase = ''
+> +    runHook preInstall
+> +    # Copy over binaries
+> +    make install
+> +    # Make wrappers
+> +    wrapProgram $out/bin/breseq --prefix PATH : ${which}/bin:${ghostscript}/bin:${R}/bin:${bowtie2}/bin
+> +    wrapProgram $out/bin/gdtools --prefix PATH : ${which}/bin:${ghostscript}/bin:${R}/bin:${bowtie2}/bin
 
-```suggestion
-    hash = "DsDX2oGn7Ex50Wnp1phJjCziCzZIeeZOHriUGJbejsk=";
-```
-- #325892
+We should be using `lib.getExe`, and `lib.getExe'` to avoid hardcoding `/bin` paths

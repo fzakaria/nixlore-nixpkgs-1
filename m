@@ -1,27 +1,27 @@
 From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
-Date: Wed, 30 Apr 2025 01:12:47 +0000
-Message-ID: <309327.rc2067701009@nixpkgs.nixlore.dev>
-In-Reply-To: <309327@nixpkgs.nixlore.dev>
-References: <309327@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 01:13:29 +0000
+Message-ID: <309327.rc2067701470@nixpkgs.nixlore.dev>
+In-Reply-To: <309327.patch.3be662c31b6c@nixpkgs.nixlore.dev>
+References: <309327@nixpkgs.nixlore.dev> <309327.patch.3be662c31b6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#discussion_r2067701009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#discussion_r2067701470
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/olympus/unwrapped.nix b/pkgs/by-name/ol/olympus/unwrapped.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/by-name/ol/olympus/package.nix b/pkgs/by-name/ol/olympus/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +    install -Dm644 lib-linux/olympus.desktop $out/share/applications/olympus.desktop
-> +    install -Dm644 src/data/icon.png $out/share/icons/hicolor/128x128/apps/olympus.png
-> +    install -Dm644 LICENSE $out/share/licenses/${pname}/LICENSE
-> +  '';
+> +      makeWrapper ${lib.getExe olympus-unwrapped} $out/bin/olympus \
+> +        --set-default OLYMPUS_CELESTE_WRAPPER "${wrapper-to-env celesteWrapper}" \
+> +        --set-default OLYMPUS_LOENN_WRAPPER "${wrapper-to-env loennWrapper}"  \
+> +        --set-default OLYMPUS_MINIINSTALLER_WRAPPER "${miniinstaller-wrapper}" \
+> +        --set-default OLYMPUS_SKIP_SCHEME_HANDLER_CHECK "${if skipHandlerCheck then "1" else "0"}"
 > +
-> +  passthru = {
-> +    updateScript = ./update.sh;
-> +  };
+> +      #not sure we need to do this
+> +      install -Dm644 lib-linux/olympus.desktop $out/share/applications/olympus.desktop
 
-I think this should be moved to the wrapped package. Also I think we need to put the unwrapped package in the `passthru` of the wrapped package (otherwise the unwrapped package is inaccessible from a nix expression). Therefore, remove `passthru` in the unwrapped package, and write `passthru = { unwrapped = olympus-unwrapped; updateScript = ./update.sh; };` in the wrapped package.
+They are not needed because symlinks to those files will be created by `symlinkJoin`.

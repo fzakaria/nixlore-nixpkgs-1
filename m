@@ -1,33 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dpdk: 24.07 -> 25.03
-Date: Wed, 30 Apr 2025 09:12:15 +0000
-Message-ID: <402786.c2841323325@nixpkgs.nixlore.dev>
-In-Reply-To: <402786@nixpkgs.nixlore.dev>
-References: <402786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipywebrtc: init at 0.6.0
+Date: Wed, 30 Apr 2025 09:19:13 +0000
+Message-ID: <402858.c2841340867@nixpkgs.nixlore.dev>
+In-Reply-To: <402858@nixpkgs.nixlore.dev>
+References: <402858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402786#issuecomment-2841323325
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402858#issuecomment-2841340867
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm not entirely sure about this one yet. While I've been able to successfully play the big buck bunny video example with it, I've seen some javascript errors suggesting a version incompatibility - the one a source build currently fails with - see https://github.com/NixOS/nixpkgs/pull/402858/files#diff-514d35a40bb9a49adfd365e0078fc2e3569d3351792e046686f2f653a79f0165R17
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402786`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- dpdk (linuxKernel.packages.linux_5_10.dpdk, linuxKernel.packages.linux_5_10_hardened.dpdk, linuxKernel.packages.linux_5_15.dpdk, linuxKernel.packages.linux_5_15_hardened.dpdk, linuxKernel.packages.linux_5_4.dpdk, linuxKernel.packages.linux_5_4_hardened.dpdk, linuxKernel.packages.linux_6_1.dpdk, linuxKernel.packages.linux_6_12.dpdk, linuxKernel.packages.linux_6_12_hardened.dpdk, linuxKernel.packages.linux_6_13.dpdk, linuxKernel.packages.linux_6_13_hardened.dpdk, linuxKernel.packages.linux_6_14.dpdk, linuxKernel.packages.linux_6_1_hardened.dpdk, linuxKernel.packages.linux_6_6.dpdk, linuxKernel.packages.linux_6_6_hardened.dpdk, linuxKernel.packages.linux_ham.dpdk, linuxKernel.packages.linux_hardened.dpdk, linuxKernel.packages.linux_latest_libre.dpdk, linuxKernel.packages.linux_libre.dpdk, linuxKernel.packages.linux_lqx.dpdk, linuxKernel.packages.linux_xanmod.dpdk, linuxKernel.packages.linux_xanmod_latest.dpdk, linuxKernel.packages.linux_xanmod_stable.dpdk, linuxKernel.packages.linux_zen.dpdk)
-- dpdk.doc (linuxKernel.packages.linux_5_10.dpdk.doc, linuxKernel.packages.linux_5_10_hardened.dpdk.doc, linuxKernel.packages.linux_5_15.dpdk.doc, linuxKernel.packages.linux_5_15_hardened.dpdk.doc, linuxKernel.packages.linux_5_4.dpdk.doc, linuxKernel.packages.linux_5_4_hardened.dpdk.doc, linuxKernel.packages.linux_6_1.dpdk.doc, linuxKernel.packages.linux_6_12.dpdk.doc, linuxKernel.packages.linux_6_12_hardened.dpdk.doc, linuxKernel.packages.linux_6_13.dpdk.doc, linuxKernel.packages.linux_6_13_hardened.dpdk.doc, linuxKernel.packages.linux_6_14.dpdk.doc, linuxKernel.packages.linux_6_1_hardened.dpdk.doc, linuxKernel.packages.linux_6_6.dpdk.doc, linuxKernel.packages.linux_6_6_hardened.dpdk.doc, linuxKernel.packages.linux_ham.dpdk.doc, linuxKernel.packages.linux_hardened.dpdk.doc, linuxKernel.packages.linux_latest_libre.dpdk.doc, linuxKernel.packages.linux_libre.dpdk.doc, linuxKernel.packages.linux_lqx.dpdk.doc, linuxKernel.packages.linux_xanmod.dpdk.doc, linuxKernel.packages.linux_xanmod_latest.dpdk.doc, linuxKernel.packages.linux_xanmod_stable.dpdk.doc, linuxKernel.packages.linux_zen.dpdk.doc)
-- odp-dpdk (linuxKernel.packages.linux_5_4.odp-dpdk)
-- pktgen (linuxKernel.packages.linux_5_4.pktgen)
-- openvswitch-dpdk
-- openvswitch-dpdk.man
-- spdk
-- vpp
+There's a [Jupyter Lab v4 draft PR](https://github.com/maartenbreddels/ipywebrtc/pull/135) upstream, it might make sense to wait until upstream is migrated before adding this, or much more testing is needed.

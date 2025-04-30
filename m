@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "I-Al-Istannen" <I-Al-Istannen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-24.11] electron{-source,-bin,-chromedriver}: updates
-Date: Wed, 30 Apr 2025 13:55:19 +0000
-Message-ID: <403061.c2842073588@nixpkgs.nixlore.dev>
-In-Reply-To: <403061@nixpkgs.nixlore.dev>
-References: <403061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jreleaser-cli: 1.17.0 -> 1.18.0
+Date: Wed, 30 Apr 2025 13:56:05 +0000
+Message-ID: <403059.c2842076296@nixpkgs.nixlore.dev>
+In-Reply-To: <403059@nixpkgs.nixlore.dev>
+References: <403059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403061#issuecomment-2842073588
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403059#issuecomment-2842076296
+X-GitHub-Login: I-Al-Istannen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building electron_{34,35} on aarch64-linux
+@NixOS/nixpkgs-merge-bot merge

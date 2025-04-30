@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] espansoPlugins.foreign-thanks: init at 1.1.0
-Date: Wed, 30 Apr 2025 21:19:29 +0000
-Message-ID: <403156.patch.a47f31dde84f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] espansoPlugins.form-list: init at 0.2.1
+Date: Wed, 30 Apr 2025 21:19:30 +0000
+Message-ID: <403156.patch.92bd8dd65698@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/a47f31dde84f0edccefb05a996b5d7f387e74c87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/92bd8dd65698fc5a238dbd9fa32e3da93a470992
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/foreign-thanks/default.nix        | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/foreign-thanks/default.nix
+ .../es/espanso/plugins/form-list/default.nix  | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/form-list/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/foreign-thanks/default.nix b/pkgs/by-name/es/espanso/plugins/foreign-thanks/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/form-list/default.nix b/pkgs/by-name/es/espanso/plugins/form-list/default.nix
 new file mode 100644
-index 000000000000..39dad032aca0
+index 000000000000..058194dd3471
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/foreign-thanks/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/by-name/es/espanso/plugins/form-list/default.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "foreign-thanks";
-+  version = "1.1.0";
++  pname = "form-list";
++  version = "0.2.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,9 +40,8 @@ index 000000000000..39dad032aca0
 +  };
 +
 +  meta = {
-+    description = "🌐 Espanso package to easy say Thanks in different languages";
-+    homepage = "https://github.com/kopach/espanso-package-foreign-thanks#readme";
-+    license = lib.licenses.mit;
++    description = "Uses a CSV to present a list of links and then pastes the chosen URL.";
++    homepage = "https://github.com/smeech";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

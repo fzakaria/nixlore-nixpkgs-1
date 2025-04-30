@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] espansoPlugins.git: init at 0.2.0
-Date: Wed, 30 Apr 2025 21:19:39 +0000
-Message-ID: <403156.patch.c7d89b1cf9f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] espansoPlugins.github-emojis-latest: init at 1.0.0
+Date: Wed, 30 Apr 2025 21:19:40 +0000
+Message-ID: <403156.patch.a69ffb24de25@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/c7d89b1cf9f165878374730e31d5056f32432eeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/a69ffb24de2544fdacbe34e0bc19715ab63a10f6
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/git/default.nix        | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/git/default.nix
+ .../plugins/github-emojis-latest/default.nix  | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/github-emojis-latest/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/git/default.nix b/pkgs/by-name/es/espanso/plugins/git/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/github-emojis-latest/default.nix b/pkgs/by-name/es/espanso/plugins/github-emojis-latest/default.nix
 new file mode 100644
-index 000000000000..470d68a6432c
+index 000000000000..ee4874513433
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/git/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/by-name/es/espanso/plugins/github-emojis-latest/default.nix
+@@ -0,0 +1,21 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "git";
-+  version = "0.2.0";
++  pname = "github-emojis-latest";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,7 @@ index 000000000000..470d68a6432c
 +  };
 +
 +  meta = {
-+    description = "A package of the most common and important Git commands. Become faster with the Git CLI.";
-+    homepage = "https://github.com/angelorpt/espanso-git";
++    description = "A package that provides the latest emojis supported by GitHub";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

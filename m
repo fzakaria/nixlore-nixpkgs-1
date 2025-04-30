@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langchain*: restore dependency on blockbuster, update
-Date: Wed, 30 Apr 2025 16:49:14 +0000
-Message-ID: <402607.r2807764648@nixpkgs.nixlore.dev>
-In-Reply-To: <402607@nixpkgs.nixlore.dev>
-References: <402607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fireworks-ai: init at 0.15.12
+Date: Wed, 30 Apr 2025 16:53:12 +0000
+Message-ID: <402688.rc2069101608@nixpkgs.nixlore.dev>
+In-Reply-To: <402688.rc2069082289@nixpkgs.nixlore.dev>
+References: <402688@nixpkgs.nixlore.dev> <402688.rc2069082289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402607#pullrequestreview-2807764648
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402688#discussion_r2069101608
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fireworks-ai/default.nix b/pkgs/development/python-modules/fireworks-ai/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +      tqdm
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [
+> +    "fireworks"
+> +  ];
+> +
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Done

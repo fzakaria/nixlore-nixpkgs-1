@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kew: 3.1.2 -> 3.2.0, linux audio fix
-Date: Wed, 30 Apr 2025 10:17:42 +0000
-Message-ID: <401236.merged.1746008262@nixpkgs.nixlore.dev>
-In-Reply-To: <401236@nixpkgs.nixlore.dev>
-References: <401236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: disable native compilation on Darwin
+Date: Wed, 30 Apr 2025 11:05:39 +0000
+Message-ID: <401160.c2841618167@nixpkgs.nixlore.dev>
+In-Reply-To: <401160@nixpkgs.nixlore.dev>
+References: <401160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401236
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401160#issuecomment-2841618167
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96417d8a43911f04b56d14ef49a8a1b6bf2c559d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-darwin-cannot-compile-using-libgccjit/63657/2

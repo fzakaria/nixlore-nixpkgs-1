@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halp: 0.1.7 -> 0.2.0
-Date: Wed, 30 Apr 2025 21:08:46 +0000
-Message-ID: <402851.merged.1746047326@nixpkgs.nixlore.dev>
-In-Reply-To: <402851@nixpkgs.nixlore.dev>
-References: <402851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datasets: 3.5.0 -> 3.5.1
+Date: Wed, 30 Apr 2025 21:09:23 +0000
+Message-ID: <402845.r2808453988@nixpkgs.nixlore.dev>
+In-Reply-To: <402845@nixpkgs.nixlore.dev>
+References: <402845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402845#pullrequestreview-2808453988
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f6eae548962a0f1efc17bbe3917e076073fb087.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

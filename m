@@ -1,27 +1,27 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] espansoPlugins.encircled-letters: init at 1.0.0
-Date: Wed, 30 Apr 2025 21:19:17 +0000
-Message-ID: <403156.patch.ee52d69a093f@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] espansoPlugins.encircled-numbers: init at 1.0.0
+Date: Wed, 30 Apr 2025 21:19:18 +0000
+Message-ID: <403156.patch.93ffce46f4d6@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/ee52d69a093fb460043b57c3247fde0121d03513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/93ffce46f4d6d6051705bc705c182d3162e1a555
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/encircled-letters/default.nix     | 23 +++++++++++++++++++
+ .../plugins/encircled-numbers/default.nix     | 23 +++++++++++++++++++
  1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/encircled-letters/default.nix
+ create mode 100644 pkgs/by-name/es/espanso/plugins/encircled-numbers/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/encircled-letters/default.nix b/pkgs/by-name/es/espanso/plugins/encircled-letters/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/encircled-numbers/default.nix b/pkgs/by-name/es/espanso/plugins/encircled-numbers/default.nix
 new file mode 100644
-index 000000000000..5c4ec3aa4933
+index 000000000000..84ad0510a201
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/encircled-letters/default.nix
++++ b/pkgs/by-name/es/espanso/plugins/encircled-numbers/default.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -29,7 +29,7 @@ index 000000000000..5c4ec3aa4933
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "encircled-letters";
++  pname = "encircled-numbers";
 +  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
@@ -40,8 +40,8 @@ index 000000000000..5c4ec3aa4933
 +  };
 +
 +  meta = {
-+    description = "Easy write enclosed or Ⓔⓝⓒⓘⓡⓒⓛⓔⓓ ⓛⓔⓣⓣⓔⓡⓢ";
-+    homepage = "https://github.com/kopach/espanso-package-encircled-letters";
++    description = "Easy write encircled or enclosed numbers: ①❷③";
++    homepage = "https://github.com/kopach/espanso-package-encircled-numbers";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };

@@ -1,32 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.http: 0.3.0->0.4.0
-Date: Wed, 30 Apr 2025 12:42:28 +0000
-Message-ID: <403033.c2841853371@nixpkgs.nixlore.dev>
-In-Reply-To: <403033@nixpkgs.nixlore.dev>
-References: <403033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] coqPackages.coq-elpi: enable override of ocamlPackages.elpi
+Date: Wed, 30 Apr 2025 12:43:49 +0000
+Message-ID: <403040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403033#issuecomment-2841853371
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #374505.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403033`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- knot-resolver
-- knot-resolver.dev
-- lua51Packages.http
-- luaPackages.http (lua52Packages.http)
-- lua53Packages.http
-- lua54Packages.http
-- luajitPackages.http
+GitHub: https://github.com/NixOS/nixpkgs/pull/403040
+base-commit: 28ccf31b84d1e536b0f5c782cfaf87b67d5eae37

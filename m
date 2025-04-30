@@ -1,19 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: fix update script
-Date: Wed, 30 Apr 2025 14:08:04 +0000
-Message-ID: <403032.c2842112273@nixpkgs.nixlore.dev>
-In-Reply-To: <403032@nixpkgs.nixlore.dev>
-References: <403032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sherlock-launcher: init at 0.1.10
+Date: Wed, 30 Apr 2025 14:10:13 +0000
+Message-ID: <403004.r2807211465@nixpkgs.nixlore.dev>
+In-Reply-To: <403004@nixpkgs.nixlore.dev>
+References: <403004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403032#issuecomment-2842112273
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403004#pullrequestreview-2807211465
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if we can stick to the docs, we should. Just for consistency's sake. But that's just personal preference.
+Approved.
 
-I can refactor code to do less changes. Like, avoid `WORKDIR`. Is that what you want?
-
-Or is it to use `nix-prefetch-url` over `nurl`?
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

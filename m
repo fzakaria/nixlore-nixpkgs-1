@@ -1,37 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.testresources: 2.0.1 -> 2.0.2
-Date: Wed, 30 Apr 2025 16:08:33 +0000
-Message-ID: <403099.patch.c1bbb1d3b183@nixpkgs.nixlore.dev>
-In-Reply-To: <403099@nixpkgs.nixlore.dev>
-References: <403099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.9.2 -> 0.10.2
+Date: Wed, 30 Apr 2025 16:10:12 +0000
+Message-ID: <403082.c2842512051@nixpkgs.nixlore.dev>
+In-Reply-To: <403082@nixpkgs.nixlore.dev>
+References: <403082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403099/commits/c1bbb1d3b18338bd5c8050af937f005bc50e22d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403082#issuecomment-2842512051
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/testresources/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hm, when running the app and clicking `guest` I get this exception:
+>
+> Not sure if its an upstream bug or a packaging issue. Asking on their discord.
 
-diff --git a/pkgs/development/python-modules/testresources/default.nix b/pkgs/development/python-modules/testresources/default.nix
-index 7d4710c74388..d7a22ca5b5e3 100644
---- a/pkgs/development/python-modules/testresources/default.nix
-+++ b/pkgs/development/python-modules/testresources/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "testresources";
--  version = "2.0.1";
-+  version = "2.0.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ee9d1982154a1e212d4e4bac6b610800bfb558e4fb853572a827bc14a96e4417";
-+    sha256 = "sha256-LL89fgCrLp/iS3VKECZE9vM0JEmARkw4IzsYEn8d6uw=";
-   };
- 
-   postPatch = ''
+The upstream devs believe this is related to a fix for path resolution in the new version. It seems I must've had a broken path saved in my existing NexusMods.App config.
+
+> A while ago we've fixed an oversight in our paths library, it's now more strict. I'm guessing you have bad data in the DB which fails to load with the new stricter rules
+> The FOMOD installer was broken for Cyberpunk due to that oversight, the PR to fix that is https://github.com/Nexus-Mods/NexusMods.App/pull/2905
+> You probably added Cyberpunk and installed a FOMOD which the previous version which had the broken code that resulted in now invalid data
+> — @erri120
+
+Running `NexusMods.App uninstall-app` also prints the same exception, however it has successfully un-installed enough of my config to now use the new version without issues.

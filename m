@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.26.4 -> 2.27.2
-Date: Wed, 30 Apr 2025 16:53:37 +0000
-Message-ID: <401970.c2842635317@nixpkgs.nixlore.dev>
-In-Reply-To: <401970@nixpkgs.nixlore.dev>
-References: <401970@nixpkgs.nixlore.dev>
+Subject: Re: i3lock{,-color}: fails to unlock with pam_warn
+Date: Wed, 30 Apr 2025 18:44:09 +0000
+Message-ID: <401891.c2842962525@nixpkgs.nixlore.dev>
+In-Reply-To: <401891@nixpkgs.nixlore.dev>
+References: <401891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401970#issuecomment-2842635317
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401891#issuecomment-2842962525
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> Is it a security issue to have those pam rules deployed by default on every machine if they are completely unused?
+
+That it matter now? It's a theoretical risk against a very real issue. At least I would put the change behind a `system.stateVersion` gate and add a prominent warning in the next release notes.
+
+Personally, I've been using i3lock for a decade and had no idea it required a special pam rule, nor that there was a NixOS module.

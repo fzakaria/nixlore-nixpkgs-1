@@ -1,15 +1,19 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Wed, 30 Apr 2025 09:02:05 +0000
-Message-ID: <388735.c2841298217@nixpkgs.nixlore.dev>
-In-Reply-To: <388735@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove -nostdlibinc flag from clang when building for android-prebuilt
+Date: Wed, 30 Apr 2025 13:01:18 +0000
+Message-ID: <389028.c2841900781@nixpkgs.nixlore.dev>
+In-Reply-To: <389028@nixpkgs.nixlore.dev>
+References: <389028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#issuecomment-2841298217
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389028#issuecomment-2841900781
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone for the thoughtful reviews and helpful suggestions — really appreciate it! 💚
+Oh lint was green when I first opened, didn't notice there were new nix-fmt rules since then.
+
+> make sure to follow the commit convention and PR title, I think this would have been avoided.
+
+Do you mean prefixing with `cc-wrapper:` ? True, I did forget that, but I'm a bit lost on how that relates to the lint issue?

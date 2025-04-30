@@ -1,23 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weasis: hardcode jre to jdk23 to fully encapsulate package
-Date: Wed, 30 Apr 2025 07:26:51 +0000
-Message-ID: <398479.rc2068049445@nixpkgs.nixlore.dev>
-In-Reply-To: <398479.patch.4aac9783f773@nixpkgs.nixlore.dev>
-References: <398479@nixpkgs.nixlore.dev> <398479.patch.4aac9783f773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks: add fix-darwin-duplicate-lc-rpaths
+Date: Wed, 30 Apr 2025 11:05:39 +0000
+Message-ID: <398156.c2841618202@nixpkgs.nixlore.dev>
+In-Reply-To: <398156@nixpkgs.nixlore.dev>
+References: <398156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398479#discussion_r2068049445
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398156#issuecomment-2841618202
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weasis/package.nix b/pkgs/by-name/we/weasis/package.nix
-> @@ -2,7 +2,7 @@
->    lib,
->    stdenv,
->    fetchzip,
-> -  jre,
-> +  jdk23,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@TomaSajt Can you let me know if this change is valid?
+https://discourse.nixos.org/t/nix-darwin-cannot-compile-using-libgccjit/63657/2

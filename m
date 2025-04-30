@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tenant-schemas-celery: 4.0.0 -> 4.0.1
-Date: Wed, 30 Apr 2025 11:39:37 +0000
-Message-ID: <403008.merged.1746013177@nixpkgs.nixlore.dev>
-In-Reply-To: <403008@nixpkgs.nixlore.dev>
-References: <403008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.16.0 -> 0.17.0
+Date: Wed, 30 Apr 2025 11:40:15 +0000
+Message-ID: <403023.merged.1746013215@nixpkgs.nixlore.dev>
+In-Reply-To: <403023@nixpkgs.nixlore.dev>
+References: <403023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403008
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403023
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab13c023fd1326a3a597d33505bad61389f39a9e.
+Merged into master as 47ef6f56d4e473a814c546948f5c2c99f4d522e2.

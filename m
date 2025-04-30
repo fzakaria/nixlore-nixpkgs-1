@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-kwallet: init at 3.03, kwalletcli: autoformat
-Date: Mon, 28 Apr 2025 05:39:53 +0000
-Message-ID: <344299.c2834035312@nixpkgs.nixlore.dev>
-In-Reply-To: <344299@nixpkgs.nixlore.dev>
-References: <344299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Extend rust `import-cargo-lock` tests to include `[workspace.lints]`
+Date: Wed, 30 Apr 2025 07:43:59 +0000
+Message-ID: <344158.closed.1745999039@nixpkgs.nixlore.dev>
+In-Reply-To: <344158@nixpkgs.nixlore.dev>
+References: <344158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344299#issuecomment-2834035312
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344158
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump, see if the new treewide nixfmt allows you to drop the autoformat commit @iFreilicht.
-
-also @peterhoeg
+Closed without merging.

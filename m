@@ -1,17 +1,15 @@
-From: "dragospe" <dragospe@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss_4: add `watchman` run-time dependency
-Date: Wed, 30 Apr 2025 19:08:23 +0000
-Message-ID: <402874.c2843014803@nixpkgs.nixlore.dev>
-In-Reply-To: <402874@nixpkgs.nixlore.dev>
-References: <402874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] codec2: fix pkg-config file, split outputs
+Date: Wed, 30 Apr 2025 19:08:41 +0000
+Message-ID: <403036.c2843015478@nixpkgs.nixlore.dev>
+In-Reply-To: <403036@nixpkgs.nixlore.dev>
+References: <403036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402874#issuecomment-2843014803
-X-GitHub-Login: dragospe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403036#issuecomment-2843015478
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it’s reasonable to add such if there are benefits to using watchman, maybe for large repos? Feel free to amend/reopen in that case.
-
-Actually, since the bug seems to be in `parcel`, and it seems we're just grabbing binaries here, I think it makes more sense to wait.
+@ofborg build freedv

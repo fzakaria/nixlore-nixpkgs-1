@@ -1,32 +1,32 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.langchain-anthropic: init at 0.3.12
-Date: Wed, 30 Apr 2025 18:36:22 +0000
-Message-ID: <403123.patch.33e8de39158b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.langchain-perplexity: init at 0.1.1
+Date: Wed, 30 Apr 2025 18:36:23 +0000
+Message-ID: <403123.patch.5c6b4ce7ad85@nixpkgs.nixlore.dev>
 In-Reply-To: <403123@nixpkgs.nixlore.dev>
 References: <403123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403123/commits/33e8de39158b32525c6231b6dafefaade6c8305b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403123/commits/5c6b4ce7ad852ca087ab7190c900d92bd0c56d13
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic
+homepage: https://github.com/langchain-ai/langchain/tree/master/libs/partners/perplexity
 
-changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D0.3.12
+changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-perplexity%3D%3D0.1.1
 ---
- .../langchain-anthropic/default.nix           | 75 +++++++++++++++++++
+ .../langchain-perplexity/default.nix          | 77 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/langchain-anthropic/default.nix
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/langchain-perplexity/default.nix
 
-diff --git a/pkgs/development/python-modules/langchain-anthropic/default.nix b/pkgs/development/python-modules/langchain-anthropic/default.nix
+diff --git a/pkgs/development/python-modules/langchain-perplexity/default.nix b/pkgs/development/python-modules/langchain-perplexity/default.nix
 new file mode 100644
-index 000000000000..2b45c4018f92
+index 000000000000..6f4a24f9ab2b
 --- /dev/null
-+++ b/pkgs/development/python-modules/langchain-anthropic/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/langchain-perplexity/default.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -37,36 +37,36 @@ index 000000000000..2b45c4018f92
 +  pdm-backend,
 +
 +  # dependencies
-+  anthropic,
 +  langchain-core,
-+  pydantic,
++  openai,
 +
 +  # tests
 +  langchain-tests,
 +  pytest-asyncio,
++  pytest-cov,
++  pytest-mock,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "langchain-anthropic";
-+  version = "0.3.12";
++  pname = "langchain-perplexity";
++  version = "0.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "langchain-ai";
 +    repo = "langchain";
-+    tag = "langchain-anthropic==${version}";
-+    hash = "sha256-UpyACv1cVzvK4A1Up3R6PqVQahy9hAu0LoSkaEen6Sw=";
++    tag = "langchain-perplexity==${version}";
++    hash = "sha256-s20AnDsyLCzpG45QqgZp0WzlbdVrHNfpUQsMPUaF1qs=";
 +  };
 +
-+  sourceRoot = "${src.name}/libs/partners/anthropic";
++  sourceRoot = "${src.name}/libs/partners/perplexity";
 +
 +  build-system = [ pdm-backend ];
 +
 +  dependencies = [
-+    anthropic
 +    langchain-core
-+    pydantic
++    openai
 +  ];
 +
 +  pythonRelaxDeps = [
@@ -78,24 +78,26 @@ index 000000000000..2b45c4018f92
 +  nativeCheckInputs = [
 +    langchain-tests
 +    pytest-asyncio
++    pytest-cov
++    pytest-mock
 +    pytestCheckHook
 +  ];
 +
 +  pytestFlagsArray = [ "tests/unit_tests" ];
 +
-+  pythonImportsCheck = [ "langchain_anthropic" ];
++  pythonImportsCheck = [ "langchain_perplexity" ];
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [
 +      "--version-regex"
-+      "langchain-anthropic==([0-9.]+)"
++      "langchain-perplexity==([0-9.]+)"
 +    ];
 +  };
 +
 +  meta = {
-+    changelog = "https://github.com/langchain-ai/langchain-anthropic/releases/tag/langchain-anthropic==${version}";
-+    description = "Build LangChain applications with Anthropic";
-+    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic";
++    changelog = "https://github.com/langchain-ai/langchain-perplexity/releases/tag/langchain-perplexity==${version}";
++    description = "Build LangChain applications with Perplexity";
++    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/perplexity";
 +    license = lib.licenses.mit;
 +    maintainers = [
 +      lib.maintainers.sarahec
@@ -103,15 +105,15 @@ index 000000000000..2b45c4018f92
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f2f59a1ee204..ee809856f147 100644
+index ee809856f147..87ebf9f508ff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7520,6 +7520,8 @@ self: super: with self; {
+@@ -7546,6 +7546,8 @@ self: super: with self; {
  
-   langchain = callPackage ../development/python-modules/langchain { };
+   langchain-openai = callPackage ../development/python-modules/langchain-openai { };
  
-+  langchain-anthropic = callPackage ../development/python-modules/langchain-anthropic { };
++  langchain-perplexity = callPackage ../development/python-modules/langchain-perplexity { };
 +
-   langchain-aws = callPackage ../development/python-modules/langchain-aws { };
+   langchain-tests = callPackage ../development/python-modules/langchain-tests { };
  
-   langchain-azure-dynamic-sessions =
+   langchain-text-splitters = callPackage ../development/python-modules/langchain-text-splitters { };

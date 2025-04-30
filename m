@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swtpm: 0.10.0 -> 0.10.1
-Date: Wed, 30 Apr 2025 19:12:30 +0000
-Message-ID: <403136.patch.b2e00d068223@nixpkgs.nixlore.dev>
-In-Reply-To: <403136@nixpkgs.nixlore.dev>
-References: <403136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
+Date: Wed, 30 Apr 2025 19:15:51 +0000
+Message-ID: <403098.rc2069302588@nixpkgs.nixlore.dev>
+In-Reply-To: <403098.rc2069200482@nixpkgs.nixlore.dev>
+References: <403098@nixpkgs.nixlore.dev> <403098.rc2069200482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403136/commits/b2e00d06822329648caa88ff88efa55d823435ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#discussion_r2069302588
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swtpm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libsupermesh/package.nix b/pkgs/by-name/li/libsupermesh/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  buildInputs = [
+> +    mpi
+> +    libspatialindex
+> +    gfortran.cc.lib
+> +  ];
+> +
+> +  doCheck = true;
+> +
 
-diff --git a/pkgs/by-name/sw/swtpm/package.nix b/pkgs/by-name/sw/swtpm/package.nix
-index 1aecaf42d476..e339361f440c 100644
---- a/pkgs/by-name/sw/swtpm/package.nix
-+++ b/pkgs/by-name/sw/swtpm/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swtpm";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "stefanberger";
-     repo = "swtpm";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZEpThaLgieTTBJ9Rouklepq6Bvo/h+2sbabNOo++fc0=";
-+    hash = "sha256-N79vuI0FhawLyQtwVF6ABIvCmEaYefq/YkyrafUfUHE=";
-   };
- 
-   nativeBuildInputs = [
+or maybe it is, the docs have led me to believe it was required. But I do see packages without it updated.

@@ -1,27 +1,27 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] espansoPlugins.arrows: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:18:44 +0000
-Message-ID: <403156.patch.4d4a4dad1889@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] espansoPlugins.aspnetboilerplate-aspzerohub: init at 0.1.1
+Date: Wed, 30 Apr 2025 21:18:45 +0000
+Message-ID: <403156.patch.e56c70075f67@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/4d4a4dad1889a6f0dbe43da59ea9074cad3265fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/e56c70075f6729adf3565b580922214411cb204e
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/arrows/default.nix     | 22 +++++++++++++++++++
+ .../aspnetboilerplate-aspzerohub/default.nix  | 22 +++++++++++++++++++
  1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/arrows/default.nix
+ create mode 100644 pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/arrows/default.nix b/pkgs/by-name/es/espanso/plugins/arrows/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix b/pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix
 new file mode 100644
-index 000000000000..e1f48620e3e1
+index 000000000000..4dc05bdf37e1
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/arrows/default.nix
++++ b/pkgs/by-name/es/espanso/plugins/aspnetboilerplate-aspzerohub/default.nix
 @@ -0,0 +1,22 @@
 +{
 +  lib,
@@ -29,8 +29,8 @@ index 000000000000..e1f48620e3e1
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "arrows";
-+  version = "0.1.0";
++  pname = "aspnetboilerplate-aspzerohub";
++  version = "0.1.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,8 @@ index 000000000000..e1f48620e3e1
 +  };
 +
 +  meta = {
-+    description = "Useful arrows and dashes";
-+    homepage = "https://github.com/j6k4m8/espanso-arrows";
++    description = "A package to include aspnetboilerplate and aspnet zero shortcut code generation in espanso.";
++    homepage = "https://github.com/canmavi/aspboilerplate-aspzerohub";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

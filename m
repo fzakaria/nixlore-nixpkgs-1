@@ -1,46 +1,81 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mipmip" <mipmip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dpdk: 24.07 -> 25.03
-Date: Wed, 30 Apr 2025 09:24:06 +0000
-Message-ID: <402786.c2841353102@nixpkgs.nixlore.dev>
-In-Reply-To: <402786@nixpkgs.nixlore.dev>
-References: <402786@nixpkgs.nixlore.dev>
+Subject: hedgedoc-cli: run without arguments gives uninformative error
+Date: Wed, 30 Apr 2025 09:24:08 +0000
+Message-ID: <403003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402786#issuecomment-2841353102
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403003
+X-GitHub-Login: mipmip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 402786`
+### Describe the bug
+
+When I run `nix run nixpkgs#hedgedoc-cli` this error message follows:
+```
+/nix/store/bx4867rnkyz9m230gqjcqs7ml465kfjz-hedgedoc-cli-1.0/bin/.codimd-wrapped: line 374: $1: unbound variable
+```
+
+The upstream version gives the default help text as output.
+
+### Steps to reproduce
+
+nix run nixpkgs#hedgedoc-cli
+
+### Expected behaviour
+
+display default help message: nix run nixpkgs#hedgedoc-cli help
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.13.6, NixOS, 24.11 (Vicuna), 24.11.20250310.ebe2788`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.24.12`
+- nixpkgs: `/nix/store/d1n5ak0xa4d17jld7cpg96a353hiyyvz-source`
+
+
+### Notify maintainers
+
+@drupol
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- dpdk (linuxKernel.packages.linux_5_10.dpdk, linuxKernel.packages.linux_5_10_hardened.dpdk, linuxKernel.packages.linux_5_15.dpdk, linuxKernel.packages.linux_5_15_hardened.dpdk, linuxKernel.packages.linux_5_4.dpdk, linuxKernel.packages.linux_5_4_hardened.dpdk, linuxKernel.packages.linux_6_1.dpdk, linuxKernel.packages.linux_6_12.dpdk, linuxKernel.packages.linux_6_12_hardened.dpdk, linuxKernel.packages.linux_6_13.dpdk, linuxKernel.packages.linux_6_13_hardened.dpdk, linuxKernel.packages.linux_6_14.dpdk, linuxKernel.packages.linux_6_1_hardened.dpdk, linuxKernel.packages.linux_6_6.dpdk, linuxKernel.packages.linux_6_6_hardened.dpdk, linuxKernel.packages.linux_ham.dpdk, linuxKernel.packages.linux_hardened.dpdk, linuxKernel.packages.linux_latest_libre.dpdk, linuxKernel.packages.linux_libre.dpdk, linuxKernel.packages.linux_lqx.dpdk, linuxKernel.packages.linux_xanmod.dpdk, linuxKernel.packages.linux_xanmod_latest.dpdk, linuxKernel.packages.linux_xanmod_stable.dpdk, linuxKernel.packages.linux_zen.dpdk, linuxPackages-libre.dpdk, linuxPackages.dpdk, linuxPackages_5_10_hardened.dpdk, linuxPackages_5_15_hardened.dpdk, linuxPackages_5_4_hardened.dpdk, linuxPackages_6_12_hardened.dpdk, linuxPackages_6_13_hardened.dpdk, linuxPackages_6_1_hardened.dpdk, linuxPackages_6_6_hardened.dpdk, linuxPackages_ham.dpdk, linuxPackages_hardened.dpdk, linuxPackages_latest-libre.dpdk, linuxPackages_latest.dpdk, linuxPackages_lqx.dpdk, linuxPackages_xanmod.dpdk, linuxPackages_xanmod_latest.dpdk, linuxPackages_xanmod_stable.dpdk, linuxPackages_zen.dpdk)
-- dpdk.doc (linuxKernel.packages.linux_5_10.dpdk.doc, linuxKernel.packages.linux_5_10_hardened.dpdk.doc, linuxKernel.packages.linux_5_15.dpdk.doc, linuxKernel.packages.linux_5_15_hardened.dpdk.doc, linuxKernel.packages.linux_5_4.dpdk.doc, linuxKernel.packages.linux_5_4_hardened.dpdk.doc, linuxKernel.packages.linux_6_1.dpdk.doc, linuxKernel.packages.linux_6_12.dpdk.doc, linuxKernel.packages.linux_6_12_hardened.dpdk.doc, linuxKernel.packages.linux_6_13.dpdk.doc, linuxKernel.packages.linux_6_13_hardened.dpdk.doc, linuxKernel.packages.linux_6_14.dpdk.doc, linuxKernel.packages.linux_6_1_hardened.dpdk.doc, linuxKernel.packages.linux_6_6.dpdk.doc, linuxKernel.packages.linux_6_6_hardened.dpdk.doc, linuxKernel.packages.linux_ham.dpdk.doc, linuxKernel.packages.linux_hardened.dpdk.doc, linuxKernel.packages.linux_latest_libre.dpdk.doc, linuxKernel.packages.linux_libre.dpdk.doc, linuxKernel.packages.linux_lqx.dpdk.doc, linuxKernel.packages.linux_xanmod.dpdk.doc, linuxKernel.packages.linux_xanmod_latest.dpdk.doc, linuxKernel.packages.linux_xanmod_stable.dpdk.doc, linuxKernel.packages.linux_zen.dpdk.doc, linuxPackages-libre.dpdk.doc, linuxPackages.dpdk.doc, linuxPackages_5_10_hardened.dpdk.doc, linuxPackages_5_15_hardened.dpdk.doc, linuxPackages_5_4_hardened.dpdk.doc, linuxPackages_6_12_hardened.dpdk.doc, linuxPackages_6_13_hardened.dpdk.doc, linuxPackages_6_1_hardened.dpdk.doc, linuxPackages_6_6_hardened.dpdk.doc, linuxPackages_ham.dpdk.doc, linuxPackages_hardened.dpdk.doc, linuxPackages_latest-libre.dpdk.doc, linuxPackages_latest.dpdk.doc, linuxPackages_lqx.dpdk.doc, linuxPackages_xanmod.dpdk.doc, linuxPackages_xanmod_latest.dpdk.doc, linuxPackages_xanmod_stable.dpdk.doc, linuxPackages_zen.dpdk.doc)
-- odp-dpdk (linuxPackages.odp-dpdk)
-- pktgen (linuxPackages.pktgen)
-- openvswitch-dpdk
-- openvswitch-dpdk.man
-- spdk
-- vpp
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- dpdk (linuxKernel.packages.linux_5_10.dpdk, linuxKernel.packages.linux_5_10_hardened.dpdk, linuxKernel.packages.linux_5_15.dpdk, linuxKernel.packages.linux_5_15_hardened.dpdk, linuxKernel.packages.linux_5_4.dpdk, linuxKernel.packages.linux_5_4_hardened.dpdk, linuxKernel.packages.linux_6_1.dpdk, linuxKernel.packages.linux_6_12.dpdk, linuxKernel.packages.linux_6_12_hardened.dpdk, linuxKernel.packages.linux_6_13.dpdk, linuxKernel.packages.linux_6_13_hardened.dpdk, linuxKernel.packages.linux_6_14.dpdk, linuxKernel.packages.linux_6_1_hardened.dpdk, linuxKernel.packages.linux_6_6.dpdk, linuxKernel.packages.linux_6_6_hardened.dpdk, linuxKernel.packages.linux_ham.dpdk, linuxKernel.packages.linux_hardened.dpdk, linuxKernel.packages.linux_latest_libre.dpdk, linuxKernel.packages.linux_libre.dpdk, linuxKernel.packages.linux_lqx.dpdk, linuxKernel.packages.linux_xanmod.dpdk, linuxKernel.packages.linux_xanmod_latest.dpdk, linuxKernel.packages.linux_xanmod_stable.dpdk, linuxKernel.packages.linux_zen.dpdk, linuxPackages-libre.dpdk, linuxPackages.dpdk, linuxPackages_5_10_hardened.dpdk, linuxPackages_5_15_hardened.dpdk, linuxPackages_5_4_hardened.dpdk, linuxPackages_6_12_hardened.dpdk, linuxPackages_6_13_hardened.dpdk, linuxPackages_6_1_hardened.dpdk, linuxPackages_6_6_hardened.dpdk, linuxPackages_ham.dpdk, linuxPackages_hardened.dpdk, linuxPackages_latest-libre.dpdk, linuxPackages_latest.dpdk, linuxPackages_lqx.dpdk, linuxPackages_xanmod.dpdk, linuxPackages_xanmod_latest.dpdk, linuxPackages_xanmod_stable.dpdk, linuxPackages_zen.dpdk)
-- dpdk.doc (linuxKernel.packages.linux_5_10.dpdk.doc, linuxKernel.packages.linux_5_10_hardened.dpdk.doc, linuxKernel.packages.linux_5_15.dpdk.doc, linuxKernel.packages.linux_5_15_hardened.dpdk.doc, linuxKernel.packages.linux_5_4.dpdk.doc, linuxKernel.packages.linux_5_4_hardened.dpdk.doc, linuxKernel.packages.linux_6_1.dpdk.doc, linuxKernel.packages.linux_6_12.dpdk.doc, linuxKernel.packages.linux_6_12_hardened.dpdk.doc, linuxKernel.packages.linux_6_13.dpdk.doc, linuxKernel.packages.linux_6_13_hardened.dpdk.doc, linuxKernel.packages.linux_6_14.dpdk.doc, linuxKernel.packages.linux_6_1_hardened.dpdk.doc, linuxKernel.packages.linux_6_6.dpdk.doc, linuxKernel.packages.linux_6_6_hardened.dpdk.doc, linuxKernel.packages.linux_ham.dpdk.doc, linuxKernel.packages.linux_hardened.dpdk.doc, linuxKernel.packages.linux_latest_libre.dpdk.doc, linuxKernel.packages.linux_libre.dpdk.doc, linuxKernel.packages.linux_lqx.dpdk.doc, linuxKernel.packages.linux_xanmod.dpdk.doc, linuxKernel.packages.linux_xanmod_latest.dpdk.doc, linuxKernel.packages.linux_xanmod_stable.dpdk.doc, linuxKernel.packages.linux_zen.dpdk.doc, linuxPackages-libre.dpdk.doc, linuxPackages.dpdk.doc, linuxPackages_5_10_hardened.dpdk.doc, linuxPackages_5_15_hardened.dpdk.doc, linuxPackages_5_4_hardened.dpdk.doc, linuxPackages_6_12_hardened.dpdk.doc, linuxPackages_6_13_hardened.dpdk.doc, linuxPackages_6_1_hardened.dpdk.doc, linuxPackages_6_6_hardened.dpdk.doc, linuxPackages_ham.dpdk.doc, linuxPackages_hardened.dpdk.doc, linuxPackages_latest-libre.dpdk.doc, linuxPackages_latest.dpdk.doc, linuxPackages_lqx.dpdk.doc, linuxPackages_xanmod.dpdk.doc, linuxPackages_xanmod_latest.dpdk.doc, linuxPackages_xanmod_stable.dpdk.doc, linuxPackages_zen.dpdk.doc)
-- odp-dpdk (linuxPackages.odp-dpdk)
-- pktgen (linuxPackages.pktgen)
-- openvswitch-dpdk
-- openvswitch-dpdk.man
-- vpp
+GitHub: https://github.com/NixOS/nixpkgs/issues/403003

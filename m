@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] espansoPlugins.blackboardletters: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:18:53 +0000
-Message-ID: <403156.patch.2367b9075a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] espansoPlugins.brand-names: init at 1.0.2
+Date: Wed, 30 Apr 2025 21:18:54 +0000
+Message-ID: <403156.patch.fc4e8f1a2e1a@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/2367b9075a7febbf9b16fc706e0f2c97071ba7ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/fc4e8f1a2e1a4b5e11c5f461ac44fc51431f9bbb
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/blackboardletters/default.nix     | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix
+ .../espanso/plugins/brand-names/default.nix   | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/brand-names/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix b/pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/brand-names/default.nix b/pkgs/by-name/es/espanso/plugins/brand-names/default.nix
 new file mode 100644
-index 000000000000..552b9cf23bb1
+index 000000000000..6e7b24d9cd40
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/by-name/es/espanso/plugins/brand-names/default.nix
+@@ -0,0 +1,23 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "blackboardletters";
-+  version = "0.1.0";
++  pname = "brand-names";
++  version = "1.0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,9 @@ index 000000000000..552b9cf23bb1
 +  };
 +
 +  meta = {
-+    description = "Blackboard or double-barred lettering in Espanso";
-+    homepage = "https://github.com/j6k4m8/espanso-blackboard";
++    description = "Automatically capitalize common brand and product names.";
++    homepage = "https://github.com/joshjhall/espanso-brand-names";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

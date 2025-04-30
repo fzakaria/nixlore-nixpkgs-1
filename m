@@ -1,79 +1,79 @@
 From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fitparse: init at 1.2.0
-Date: Wed, 30 Apr 2025 16:55:13 +0000
-Message-ID: <403107.patch.60593ea7805e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] garmin-grafana: init at 0.3.0
+Date: Wed, 30 Apr 2025 16:55:14 +0000
+Message-ID: <403107.patch.f179b6d645a0@nixpkgs.nixlore.dev>
 In-Reply-To: <403107@nixpkgs.nixlore.dev>
 References: <403107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403107/commits/60593ea7805ed4eaea2272f915d99b02708a178f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403107/commits/f179b6d645a0b25ecec3a175b8ce086d54b6f59b
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fitparse/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/fitparse/default.nix
+ pkgs/by-name/ga/garmin-grafana/package.nix | 54 ++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ga/garmin-grafana/package.nix
 
-diff --git a/pkgs/development/python-modules/fitparse/default.nix b/pkgs/development/python-modules/fitparse/default.nix
+diff --git a/pkgs/by-name/ga/garmin-grafana/package.nix b/pkgs/by-name/ga/garmin-grafana/package.nix
 new file mode 100644
-index 000000000000..7caf8d2b866d
+index 000000000000..262c1adaf30e
 --- /dev/null
-+++ b/pkgs/development/python-modules/fitparse/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/ga/garmin-grafana/package.nix
+@@ -0,0 +1,54 @@
 +{
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  pytestCheckHook,
++  python3Packages,
 +  lib,
-+  setuptools,
 +}:
-+buildPythonPackage rec {
-+  pname = "fitparse";
-+  version = "1.2.0";
++python3Packages.buildPythonPackage rec {
++  pname = "garmin-grafana";
++  version = "0.3.0";
 +
 +  pyproject = true;
-+  build-system = [ setuptools ];
 +
 +  src = fetchFromGitHub {
-+    owner = "dtcooper";
-+    repo = "python-fitparse";
++    owner = "arpanghosh8453";
++    repo = "garmin-grafana";
 +    tag = "v${version}";
-+    hash = "sha256-aO4djG9omc0jogalLitvT5i58cYKXqtvJ5WGBiCv448=";
++    hash = "sha256-nuVT6LK9KIs/FwUbdfI4xpKru4jfAyj1/vmk7ji43zk=";
 +  };
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  build-system = with python3Packages; [
++    setuptools
 +  ];
 +
-+  disabledTests = [
-+    "test_utils"
++  dependencies = with python3Packages; [
++    fitparse
++    garminconnect
++    influxdb
++    influxdb3-python
++    python-dotenv
 +  ];
 +
-+  pythonImportsCheck = [
-+    "fitparse"
-+  ];
++  doCheck = false; # there are no tests
++
++  dontCheckRuntimeDeps = true;
++
++  postInstall = ''
++    install -Dt $out/share/grafana-dashboards -m644 Grafana_Dashboard/Garmin-Grafana-Dashboard.json
++  '';
++
++  passthru.grafana-dashboard = "${placeholder "out"}/share/grafana-dashboards/Garmin-Grafana-Dashboard.json";
 +
 +  meta = {
-+    description = "Python library to parse ANT/Garmin .FIT files";
-+    homepage = "https://pythonhosted.org/fitparse/";
-+    license = lib.licenses.mit;
++    description = "Export Garmin data to InfluxDB";
++    longDescription = ''
++      A Python script to fetch Garmin health data and populate that in an InfluxDB database,
++      for visualizing long-term health trends with Grafana
++    '';
++    homepage = "https://github.com/arpanghosh8453/garmin-grafana";
++    changelog = "https://github.com/arpanghosh8453/garmin-grafana/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ aciceri ];
++    mainProgram = "garmin-fetch";
++    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4bbc973724f6..534638c85e9f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5384,6 +5384,8 @@ self: super: with self; {
- 
-   fitfile = callPackage ../development/python-modules/fitfile { };
- 
-+  fitparse = callPackage ../development/python-modules/fitparse { };
-+
-   fivem-api = callPackage ../development/python-modules/fivem-api { };
- 
-   fixerio = callPackage ../development/python-modules/fixerio { };

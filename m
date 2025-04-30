@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] espansoPlugins.apl: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:18:41 +0000
-Message-ID: <403156.patch.fa2f3b062608@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] espansoPlugins.apple-symbols: init at 1.0.0
+Date: Wed, 30 Apr 2025 21:18:42 +0000
+Message-ID: <403156.patch.f41d9858ffe0@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/fa2f3b062608afedc9d93768d25191babd82e3f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/f41d9858ffe09473347ff877dee88519bb066875
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/apl/default.nix        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/apl/default.nix
+ .../espanso/plugins/apple-symbols/default.nix | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/apple-symbols/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/apl/default.nix b/pkgs/by-name/es/espanso/plugins/apl/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/apple-symbols/default.nix b/pkgs/by-name/es/espanso/plugins/apple-symbols/default.nix
 new file mode 100644
-index 000000000000..d1d0e35a9744
+index 000000000000..1c616f1763de
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/apl/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/by-name/es/espanso/plugins/apple-symbols/default.nix
+@@ -0,0 +1,23 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "apl";
-+  version = "0.1.0";
++  pname = "apple-symbols";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,7 +40,9 @@ index 000000000000..d1d0e35a9744
 +  };
 +
 +  meta = {
-+    description = "A package for writing APL symbols based on Dyalog conventions";
++    description = "Few more or less Apple specific symbols often used in technical writing";
++    homepage = "https://github.com/joshjhall/espanso-apple-symbols";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

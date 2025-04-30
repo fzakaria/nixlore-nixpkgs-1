@@ -1,65 +1,86 @@
-From: "Berk D. Demir" <bdd@mindcast.org>
+From: "ok-nick" <ok-nick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 8.10.72 -> 8.10.75
-Date: Wed, 30 Apr 2025 15:16:11 +0000
-Message-ID: <403083.patch.399325e30a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <403083@nixpkgs.nixlore.dev>
-References: <403083@nixpkgs.nixlore.dev>
+Subject: iina: open from finder closes files immediately
+Date: Wed, 30 Apr 2025 15:16:45 +0000
+Message-ID: <403084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403083/commits/399325e30a4cbfab4f318082da510030b1bcaa18
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403084
+X-GitHub-Login: ok-nick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/1password-gui/sources.json | 16 ++++++++--------
- .../misc/1password-gui/versions.json             |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/misc/1password-gui/sources.json b/pkgs/applications/misc/1password-gui/sources.json
-index 2507f163ebe0..3293aee3fd2c 100644
---- a/pkgs/applications/misc/1password-gui/sources.json
-+++ b/pkgs/applications/misc/1password-gui/sources.json
-@@ -1,20 +1,20 @@
- {
-   "stable": {
-     "x86_64-linux": {
--      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.72.x64.tar.gz",
--      "hash": "sha256-vJJ5Dh3K3B0DAEVMifiITNJmOtkCyn0XYS4tdYxoKjM="
-+      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.75.x64.tar.gz",
-+      "hash": "sha256-HCVTOWRRCyQK0ZoLyxa2QmDE13ZBkK0rgyNGkBjqJlk="
-     },
-     "aarch64-linux": {
--      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.72.arm64.tar.gz",
--      "hash": "sha256-GLDmBiIXGRQVy7wjW/52gIx97E6Q+A3wJwOGQvW29p8="
-+      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.75.arm64.tar.gz",
-+      "hash": "sha256-2Ro04Ky6rs5NBmcdmVpat0dZsHux2YYQFHqW50AMk8s="
-     },
-     "x86_64-darwin": {
--      "url": "https://downloads.1password.com/mac/1Password-8.10.72-x86_64.zip",
--      "hash": "sha256-SijXMG33quuxip2JOkjyB9ITSm9livqXzBPbqMmLVns="
-+      "url": "https://downloads.1password.com/mac/1Password-8.10.75-x86_64.zip",
-+      "hash": "sha256-ymYDF/4o4MKbqPumIv0+CJAHQH/JL1j+1FYMT8ddQJs="
-     },
-     "aarch64-darwin": {
--      "url": "https://downloads.1password.com/mac/1Password-8.10.72-aarch64.zip",
--      "hash": "sha256-y4kK4tL9NjvUT/C6q7WxaX/7LOCr3xkRJTBhqw2jjtQ="
-+      "url": "https://downloads.1password.com/mac/1Password-8.10.75-aarch64.zip",
-+      "hash": "sha256-3YRsZPgHzNVkoc41q+RWwrO9Yz8v8Owhcvpn0aQk5Gg="
-     }
-   },
-   "beta": {
-diff --git a/pkgs/applications/misc/1password-gui/versions.json b/pkgs/applications/misc/1password-gui/versions.json
-index e8a8b868bd07..9a1ba9ae7179 100644
---- a/pkgs/applications/misc/1password-gui/versions.json
-+++ b/pkgs/applications/misc/1password-gui/versions.json
-@@ -1,6 +1,6 @@
- {
--  "stable-linux": "8.10.72",
--  "stable-darwin": "8.10.72",
-+  "stable-linux": "8.10.75",
-+  "stable-darwin": "8.10.75",
-   "beta-linux":"8.10.70-24.BETA",
-   "beta-darwin": "8.10.70-24.BETA"
- }
+- Unstable (25.05)
+
+### Describe the bug
+
+Installing iina through nixpkgs breaks opening a file with iina through finder. The app just opens then closes immediately.
+
+Installing iina through homebrew works perfectly fine.
+
+### Steps to reproduce
+
+- Install iina
+- Go to settings
+- Go to utilities
+- Click "Set IINA as the Default Application" (this can also be done by just doing open with on the file from finder)
+- Attempt to open a file with IINA through finder
+
+### Expected behaviour
+
+Opens files with iina
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Is this an issue with my configuration or a general issue with iina?
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.4.0, macOS 15.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/isfbldda5j8j6x3nbv1zim0c0dpf90v8-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@arkivm  @DontEatOreo  @stepbrobd 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403084

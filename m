@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jtc & jiq: rev -> tag
-Date: Wed, 30 Apr 2025 07:22:52 +0000
-Message-ID: <397557.r2806046832@nixpkgs.nixlore.dev>
-In-Reply-To: <397557@nixpkgs.nixlore.dev>
-References: <397557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] breseq: init at 0.39.0
+Date: Wed, 30 Apr 2025 09:29:03 +0000
+Message-ID: <397587.rc2068277339@nixpkgs.nixlore.dev>
+In-Reply-To: <397587.rc2065400661@nixpkgs.nixlore.dev>
+References: <397587@nixpkgs.nixlore.dev> <397587.rc2065400661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397557#pullrequestreview-2806046832
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397587#discussion_r2068277339
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/br/breseq/package.nix b/pkgs/by-name/br/breseq/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    perl
+> +    libz
+> +    autoconf
+> +    automake
+> +    libtool
+> +  ];
+> +
+> +  buildPhase = ''
 
-No feedback from the author, setting the PR to draft.
+I see!

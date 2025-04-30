@@ -1,80 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: fix update script
-Date: Wed, 30 Apr 2025 13:11:37 +0000
-Message-ID: <403032.c2841928801@nixpkgs.nixlore.dev>
-In-Reply-To: <403032@nixpkgs.nixlore.dev>
-References: <403032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sherlock-launcher: init at 0.1.10
+Date: Wed, 30 Apr 2025 13:13:19 +0000
+Message-ID: <403004.c2841933314@nixpkgs.nixlore.dev>
+In-Reply-To: <403004@nixpkgs.nixlore.dev>
+References: <403004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403032#issuecomment-2841928801
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403004#issuecomment-2841933314
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix. I don't quite understand why it has broken, [as retrieving the vendor hash is still documented](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/go.section.md#vendorhash-var-go-vendorhash) the old way.
+> Using default theme provided by the repository:
 
-To be fair, when grepping around in master, `etcd_3_5` seems to be the only package which updates this way.
+It works on my machine I guess, though I am on KDE Plasma. Must be a GTK icon fallback issue of some sort...
 
-The logs state:
-```
- error: attribute 'rev' missing
-       at pkgs/by-name/ni/ninja/package.nix:20:34:
-           19|   pname = "ninja";
-           20|   version = lib.removePrefix "v" finalAttrs.src.rev;
-             |                                  ^
-```
-So shouldn't ninja be fixed here instead? The following patch also fixes the update script:
-
-fix-ninja-finalAttrs-src-rev.patch
-```patch
-diff --git c/pkgs/by-name/ni/ninja/package.nix i/pkgs/by-name/ni/ninja/package.nix
-index d776c546f1e4..fe89a9c1e670 100644
---- c/pkgs/by-name/ni/ninja/package.nix
-+++ i/pkgs/by-name/ni/ninja/package.nix
-@@ -17,26 +17,25 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ninja";
--  version = lib.removePrefix "v" finalAttrs.src.rev;
--
--  src =
-+  version =
-     {
--      # TODO: Remove Ninja 1.11 as soon as possible.
--      "1.11" = fetchFromGitHub {
--        owner = "ninja-build";
--        repo = "ninja";
--        rev = "v1.11.1";
--        hash = "sha256-LvV/Fi2ARXBkfyA1paCRmLUwCh/rTyz+tGMg2/qEepI=";
--      };
--
--      latest = fetchFromGitHub {
--        owner = "ninja-build";
--        repo = "ninja";
--        rev = "v1.12.1";
--        hash = "sha256-RT5u+TDvWxG5EVQEYj931EZyrHUSAqK73OKDAascAwA=";
--      };
-+      "1.11" = "1.11.1";
-+      latest = "1.12.1";
-     }
--    .${ninjaRelease} or (throw "Unsupported Ninja release: ${ninjaRelease}");
-+    .${ninjaRelease};
-+
-+  src = fetchFromGitHub {
-+    owner = "ninja-build";
-+    repo = "ninja";
-+    rev = "v${finalAttrs.version}";
-+    hash =
-+      {
-+        # TODO: Remove Ninja 1.11 as soon as possible.
-+        "1.11" = "sha256-LvV/Fi2ARXBkfyA1paCRmLUwCh/rTyz+tGMg2/qEepI=";
-+        latest = "sha256-RT5u+TDvWxG5EVQEYj931EZyrHUSAqK73OKDAascAwA=";
-+      }
-+      .${ninjaRelease} or (throw "Unsupported Ninja release: ${ninjaRelease}");
-+  };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-```
-That way we can keep conforming to the docs.
+![image](https://github.com/user-attachments/assets/c64e9c50-514c-4401-a717-c6a85bfa9c3f)

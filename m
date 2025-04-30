@@ -1,74 +1,30 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xscreensaver: password initialization failed
-Date: Wed, 30 Apr 2025 05:21:15 +0000
-Message-ID: <402969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] util-linux: fix build on Darwin
+Date: Wed, 30 Apr 2025 05:22:32 +0000
+Message-ID: <402852.c2840839992@nixpkgs.nixlore.dev>
+In-Reply-To: <402852@nixpkgs.nixlore.dev>
+References: <402852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402969
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402852#issuecomment-2840839992
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Describe the bug
-
-When trying to unlock screensaver, I get a `password initialization failed` error. This broke after updating yesterday.
-
-### Steps to reproduce
-
-Configure xscreensaver and lock your screen, see error when unlocking.
-
-### Expected behaviour
-
-A normal password prompt
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
+Gave it a try and got this error in configurePhase:
 
 ```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.12, NixOS, 25.05 (Warbler), 25.05.20250428.29335f2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.93.0-devpre20250427_dad17a5
-
-### Notify maintainers
-
-@7c6f434c
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/402969
+util-linux> configure: WARNING: non-linux system; not building exch
+util-linux> configure: WARNING: non-linux system; not building fincore
+util-linux> configure: WARNING: non-linux system; not building fsfreeze
+util-linux> configure: WARNING: non-linux system; not building blkdiscard
+util-linux> configure: WARNING: non-linux system; not building blkzone
+util-linux> configure: WARNING: non-linux system; not building blkpr
+util-linux> configure: WARNING: non-linux system; not building ldattach
+util-linux> configure: WARNING: non-linux system; not building rtcwake
+util-linux> configure: WARNING: non-linux system; not building setarch
+util-linux> configure: WARNING: openpty function (libutil) not found; not building script
+util-linux> configure: WARNING: openpty function (libutil) not found; not building scriptlive
+util-linux> configure: error: bits selected, but required cpu_set_t type not available
+```

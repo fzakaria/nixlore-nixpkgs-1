@@ -1,27 +1,27 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] espansoPlugins.espanso-dice: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:19:20 +0000
-Message-ID: <403156.patch.ae98eaadc81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] espansoPlugins.espanso-fractions: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:21 +0000
+Message-ID: <403156.patch.9bf8c5de0f17@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/ae98eaadc81b50fbb3ad16daf75bb61b8e07995e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/9bf8c5de0f176ed0d8266a3e445904c24782f227
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../espanso/plugins/espanso-dice/default.nix  | 22 +++++++++++++++++++
+ .../plugins/espanso-fractions/default.nix     | 22 +++++++++++++++++++
  1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/espanso-dice/default.nix
+ create mode 100644 pkgs/by-name/es/espanso/plugins/espanso-fractions/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/espanso-dice/default.nix b/pkgs/by-name/es/espanso/plugins/espanso-dice/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/espanso-fractions/default.nix b/pkgs/by-name/es/espanso/plugins/espanso-fractions/default.nix
 new file mode 100644
-index 000000000000..91ad9056761e
+index 000000000000..944cfdbdd212
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/espanso-dice/default.nix
++++ b/pkgs/by-name/es/espanso/plugins/espanso-fractions/default.nix
 @@ -0,0 +1,22 @@
 +{
 +  lib,
@@ -29,7 +29,7 @@ index 000000000000..91ad9056761e
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "espanso-dice";
++  pname = "espanso-fractions";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,8 +40,8 @@ index 000000000000..91ad9056761e
 +  };
 +
 +  meta = {
-+    description = "Dice emulator using the espanso random function.";
-+    homepage = "https://github.com/Craftidore/espanso-dice";
++    description = "A package allowing you to use unicode fractions";
++    homepage = "https://github.com/apastuszak/espanso-package-fractions";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

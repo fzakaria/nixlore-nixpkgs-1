@@ -1,49 +1,97 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codex: 0.1.2504161510 -> 0.1.2504251709; use `pnpm`
-Date: Wed, 30 Apr 2025 19:19:24 +0000
-Message-ID: <403137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] codex: 0.1.2504161510 -> 0.1.2504251709; use `pnpm`
+Date: Wed, 30 Apr 2025 19:19:25 +0000
+Message-ID: <403137.patch.d1f42ac6d1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <403137@nixpkgs.nixlore.dev>
+References: <403137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403137/commits/d1f42ac6d1c7a6854b7f04f278a24b93b48836a5
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version and switch to using PNPM since `package-lock.json` was removed but `pnpm-lock.yaml` still exists in the source repository.
-
-Closes: #400827
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/codex/package.nix | 53 ++++++++++++++++++++++++++-----
+ 1 file changed, 45 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403137
-base-commit: a50c627772f0f6dc63eddb989a1ab50ea9f49906
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+index 2f35a543ccd3..8f907e478f52 100644
+--- a/pkgs/by-name/co/codex/package.nix
++++ b/pkgs/by-name/co/codex/package.nix
+@@ -1,24 +1,61 @@
+ {
+   lib,
+-  buildNpmPackage,
++  stdenv,
+   fetchFromGitHub,
++  nodejs_22, # Node ≥22 is required by codex-cli
++  pnpm_10,
++  makeBinaryWrapper,
+   versionCheckHook,
+ }:
+ 
+-buildNpmPackage rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "codex";
+-  version = "0.1.2504161510"; # from codex-cli/package.json
++  version = "0.1.2504251709"; # from codex-cli/package.json
+ 
+   src = fetchFromGitHub {
+     owner = "openai";
+     repo = "codex";
+-    rev = "b0ccca555685b1534a0028cb7bfdcad8fe2e477a";
+-    hash = "sha256-WTnP6HZfrMjUoUZL635cngpfvvjrA2Zvm74T2627GwA=";
++    rev = "103093f79324482020490cb658cc1a696aece3bc";
++    hash = "sha256-GmMQi67HRanGKhiTKX8wgnpUbA1UwkPVe3siU4qC02Y=";
+   };
+ 
+-  sourceRoot = "${src.name}/codex-cli";
++  pnpmWorkspaces = [ "@openai/codex" ];
+ 
+-  npmDepsHash = "sha256-riVXC7T9zgUBUazH5Wq7+MjU1FepLkp9kHLSq+ZVqbs=";
++  nativeBuildInputs = [
++    nodejs_22
++    pnpm_10.configHook
++    makeBinaryWrapper
++  ];
++
++  pnpmDeps = pnpm_10.fetchDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      pnpmWorkspaces
++      ;
++    hash = "sha256-pPwHjtqqaG+Zqmq6x5o+WCT1H9XuXAqFNKMzevp7wTc=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    pnpm --filter @openai/codex run build
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    dest=$out/lib/node_modules/@openai/codex
++    mkdir -p "$dest"
++    cp -r codex-cli/dist codex-cli/bin codex-cli/package.json "$dest"
++    cp LICENSE README.md "$dest"
++
++    mkdir -p $out/bin
++    makeBinaryWrapper ${nodejs_22}/bin/node $out/bin/codex --add-flags "$dest/bin/codex.js"
++
++    runHook postInstall
++  '';
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -30,4 +67,4 @@ buildNpmPackage rec {
+     maintainers = [ lib.maintainers.malo ];
+     mainProgram = "codex";
+   };
+-}
++})

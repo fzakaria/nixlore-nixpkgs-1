@@ -1,22 +1,17 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brigand: remove
-Date: Wed, 30 Apr 2025 13:04:53 +0000
-Message-ID: <403000.rc2068624801@nixpkgs.nixlore.dev>
-In-Reply-To: <403000.rc2068280186@nixpkgs.nixlore.dev>
-References: <403000@nixpkgs.nixlore.dev> <403000.rc2068280186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-modeltranslation: 0.19.13 -> 0.19.14
+Date: Wed, 30 Apr 2025 13:06:56 +0000
+Message-ID: <402651.r2806994465@nixpkgs.nixlore.dev>
+In-Reply-To: <402651@nixpkgs.nixlore.dev>
+References: <402651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403000#discussion_r2068624801
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402651#pullrequestreview-2806994465
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -355,6 +355,7 @@ mapAliases {
->    bpb = throw "bpb has been removed as it is unmaintained and not compatible with recent Rust versions"; # Added 2024-04-30
->    bpftool = throw "'bpftool' has been renamed to/replaced by 'bpftools'"; # Converted to throw 2024-10-17
->    brasero-original = lib.warnOnInstantiate "Use 'brasero-unwrapped' instead of 'brasero-original'" brasero-unwrapped; # Added 2024-09-29
-> +  bridgand = throw "'brigand' has been removed due to being unmaintained";
+Approved.
 
-Added, thanks!
+Reviewed-by: augustebaum <augustebaum@users.noreply.github.com>

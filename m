@@ -1,29 +1,29 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Wed, 30 Apr 2025 15:07:25 +0000
-Message-ID: <401723.rc2068878055@nixpkgs.nixlore.dev>
-In-Reply-To: <401723.patch.6dbec0e85435@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev> <401723.patch.6dbec0e85435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.26.4 -> 2.27.2
+Date: Wed, 30 Apr 2025 16:53:15 +0000
+Message-ID: <401970.c2842634535@nixpkgs.nixlore.dev>
+In-Reply-To: <401970@nixpkgs.nixlore.dev>
+References: <401970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#discussion_r2068878055
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401970#issuecomment-2842634535
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
-> @@ -107,101 +80,38 @@ mkDerivation rec {
-> [...]
-> -  '';
->  
->    postPatch =
->      ''
->        patchShebangs src/
-> +      patchShebangs utils/
-> +
-> +      sed -i 's|/usr/bin/env perl|"${perl}/bin/perl"|' contrib/openssl-cmake/CMakeLists.txt
+## `nixpkgs-review` result
 
-```suggestion
-      sed -i 's|/usr/bin/env perl|"${lib.getExe perl}"|' contrib/openssl-cmake/CMakeLists.txt
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401970`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- awscli2
+- awscli2.dist
+- bash-my-aws
+- liquidsoap

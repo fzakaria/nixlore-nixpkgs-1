@@ -1,58 +1,60 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "ThomasVitale" <ThomasVitale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] codec2: use split outputs -> out, lib, dev
-Date: Wed, 30 Apr 2025 12:12:57 +0000
-Message-ID: <403036.patch.32f80f808c30@nixpkgs.nixlore.dev>
-In-Reply-To: <403036@nixpkgs.nixlore.dev>
-References: <403036@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_kn_1.15.0_=E2=86=92_1.18.0?=
+Date: Wed, 30 Apr 2025 12:14:51 +0000
+Message-ID: <403037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403036/commits/32f80f808c30a229a220b2baf4d58242ba7901ac
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403037
+X-GitHub-Login: ThomasVitale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codec2/package.nix | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/codec2/package.nix b/pkgs/by-name/co/codec2/package.nix
-index af167085d793..5eef7e5c577b 100644
---- a/pkgs/by-name/co/codec2/package.nix
-+++ b/pkgs/by-name/co/codec2/package.nix
-@@ -25,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ./fix-pkg-config.patch
-   ];
- 
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     buildPackages.stdenv.cc # needs to build a C program to run at build time
-@@ -46,10 +52,18 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm0755 src/{c2enc,c2sim,freedv_rx,freedv_tx,cohpsk_*,fdmdv_*,fsk_*,ldpc_*,ofdm_*} -t $out/bin/
-   '';
- 
--  # Swap keyword order to satisfy SWIG parser
--  postFixup = ''
--    sed -r -i 's/(\<_Complex)(\s+)(float|double)/\3\2\1/' $out/include/$pname/freedv_api.h
--  '';
-+  postFixup =
-+    # Swap keyword order to satisfy SWIG parser
-+    ''
-+      sed -r -i 's/(\<_Complex)(\s+)(float|double)/\3\2\1/' $dev/include/$pname/freedv_api.h
-+    ''
-+    +
-+      # generated cmake module is not compatible with multiple outputs
-+      ''
-+        substituteInPlace $dev/lib/cmake/codec2/codec2-config.cmake --replace-fail \
-+          '"''${_IMPORT_PREFIX}/include/codec2' \
-+          "\"$dev/include/codec2"
-+      '';
- 
-   cmakeFlags =
-     [
+- Unstable (25.05)
+
+### Package name
+
+kn
+
+### Upstream version
+
+1.18.0
+
+### Nixpkgs version
+
+1.15.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bryanasdev000
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403037

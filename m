@@ -1,35 +1,35 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] espansoPlugins.arrows-and-pointers: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:18:43 +0000
-Message-ID: <403156.patch.c99c84b6fd61@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] espansoPlugins.arrows: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:18:44 +0000
+Message-ID: <403156.patch.4d4a4dad1889@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/c99c84b6fd6105b68497ce71ea02600d881c44ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/4d4a4dad1889a6f0dbe43da59ea9074cad3265fc
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/arrows-and-pointers/default.nix   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/arrows-and-pointers/default.nix
+ .../es/espanso/plugins/arrows/default.nix     | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/arrows/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/arrows-and-pointers/default.nix b/pkgs/by-name/es/espanso/plugins/arrows-and-pointers/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/arrows/default.nix b/pkgs/by-name/es/espanso/plugins/arrows/default.nix
 new file mode 100644
-index 000000000000..b1a6b14de2fd
+index 000000000000..e1f48620e3e1
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/arrows-and-pointers/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/by-name/es/espanso/plugins/arrows/default.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "arrows-and-pointers";
++  pname = "arrows";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,7 +40,8 @@ index 000000000000..b1a6b14de2fd
 +  };
 +
 +  meta = {
-+    description = "expanded set of arrows and pointers";
++    description = "Useful arrows and dashes";
++    homepage = "https://github.com/j6k4m8/espanso-arrows";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

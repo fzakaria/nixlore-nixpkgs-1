@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "haskell.compiler.*: avoid rebuild on 64-bit for now"
-Date: Wed, 30 Apr 2025 14:05:35 +0000
-Message-ID: <403050.merged.1746021935@nixpkgs.nixlore.dev>
-In-Reply-To: <403050@nixpkgs.nixlore.dev>
-References: <403050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sherlock-launcher: init at 0.1.10
+Date: Wed, 30 Apr 2025 14:06:36 +0000
+Message-ID: <403004.c2842107754@nixpkgs.nixlore.dev>
+In-Reply-To: <403004@nixpkgs.nixlore.dev>
+References: <403004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403050
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403004#issuecomment-2842107754
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 38a95f006e0fc74e09aed8673b797f0e295d2eb9.
+Oh i was showcasing that it works, the icon issue is on my side

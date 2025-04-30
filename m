@@ -1,131 +1,114 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zoom-us: allow to select xdg-desktop-portal packages
-Date: Wed, 30 Apr 2025 14:13:05 +0000
-Message-ID: <403064.patch.b215903865d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/programs: add zoom-us module
+Date: Wed, 30 Apr 2025 14:13:06 +0000
+Message-ID: <403064.patch.1a5059ded6ac@nixpkgs.nixlore.dev>
 In-Reply-To: <403064@nixpkgs.nixlore.dev>
 References: <403064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064/commits/b215903865d6896e3af12f6fe26159626feb57dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064/commits/1a5059ded6ac7993240b5e7c6f4cec44791e6269
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reduce the closure size of the zoom-us package,
-this commit replaces the `xdgDesktopPortalSupport`
-option with several new options that permit to (de-)select
-several XDG desktop portal packages to be used by `zoom-us`.
-Furthermore, two new options permit to inject further packages
-(e.g. individual XDG desktop portal packages) into the virtual
-filesystem that will be prepared by bubblewrap for zoom-us:
-
-* `targetPkgs` is a *function* that maps the `pkgs`
-  packages attrset to a list of packages.
-* `targetPkgsFixed` is a simple list of packages.
-
-`targetPkgs` should be preferred before
-`targetPkgsFixed` if possible, as the `buildFHSEnv`
-mechanism expects a function as explained above:
-It needs to extract a list of dependency
-packages for a `pkgs` package attrset.
-Package injection likely also works if `targetPkgsFixed`
-is used, but that creates a liability
-in that changes of the `buildFHSEnv` implementation might
-(at least more likely) break zoom-us in unexpected ways.
-
-Note: This now *disables* all
-XDG desktop portal packages by default.
+The zoom-us package can be build with pulseaudio and with
+support for one or more xdg-desktop-portal implementations.
+This new module sets the proper build options
+from the system configuration,
+and adds the resulting package to `systemPackages`.
+If an individual `zoom-us` package is assigned to the
+`package` option with `package = zoom-us.override { ... };`,
+arguments given to `.override` will take precedence
+over the options determined by the module.
+This permits to explicitly enable or disable some zoom-us
+features while keeping the module's choices for other features.
 
 Co-authored-by: Philip Taron <philip.taron@gmail.com>
 ---
- pkgs/by-name/zo/zoom-us/package.nix | 65 ++++++++++++++++++++++++-----
- 1 file changed, 54 insertions(+), 11 deletions(-)
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/zoom-us.nix | 63 ++++++++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 nixos/modules/programs/zoom-us.nix
 
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index edcedf74d46a..d47a3d1e6e7b 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -5,10 +5,51 @@
-   makeWrapper,
-   xar,
-   cpio,
--  pulseaudioSupport ? true,
--  xdgDesktopPortalSupport ? true,
-   callPackage,
-   buildFHSEnv,
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a0889ddc18b5..8996ad509bcd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -357,6 +357,7 @@
+   ./programs/ydotool.nix
+   ./programs/yubikey-touch-detector.nix
+   ./programs/zmap.nix
++  ./programs/zoom-us.nix
+   ./programs/zoxide.nix
+   ./programs/zsh/oh-my-zsh.nix
+   ./programs/zsh/zsh-autoenv.nix
+diff --git a/nixos/modules/programs/zoom-us.nix b/nixos/modules/programs/zoom-us.nix
+new file mode 100644
+index 000000000000..22c6e3f8eedd
+--- /dev/null
++++ b/nixos/modules/programs/zoom-us.nix
+@@ -0,0 +1,63 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +
-+  # Support pulseaudio by default
-+  pulseaudioSupport ? true,
++{
++  options.programs.zoom-us = {
++    enable = lib.mkEnableOption "zoom.us video conferencing application";
++    package = lib.mkPackageOption pkgs "zoom-us" { };
++  };
 +
-+  # Whether to support XDG portals at all
-+  xdgDesktopPortalSupport ? (
-+    plasma6XdgDesktopPortalSupport
-+    || plasma5XdgDesktopPortalSupport
-+    || lxqtXdgDesktopPortalSupport
-+    || gnomeXdgDesktopPortalSupport
-+    || hyprlandXdgDesktopPortalSupport
-+    || wlrXdgDesktopPortalSupport
-+    || xappXdgDesktopPortalSupport
-+  ),
++  config.environment.systemPackages = lib.mkIf config.programs.zoom-us.enable (
++    lib.singleton (
++      # The pattern here is to use the already-overridden value, or provide a default based on the
++      # configuration elsewhere.
++      config.programs.zoom-us.package.override (prev: {
++        # Support pulseaudio if it's enabled on the system.
++        pulseaudioSupport = prev.pulseaudioSupport or config.services.pulseaudio.enable;
 +
-+  # This is Plasma 6 (KDE) XDG portal support
-+  plasma6XdgDesktopPortalSupport ? false,
++        # Support Plasma 6 desktop environment if it's enabled on the system.
++        plasma6XdgDesktopPortalSupport =
++          prev.plasma6XdgDesktopPortalSupport or config.services.desktopManager.plasma6.enable;
 +
-+  # This is Plasma 5 (KDE) XDG portal support
-+  plasma5XdgDesktopPortalSupport ? false,
++        # Support Plasma 5 desktop environment if it's enabled on the system.
++        plasma5XdgDesktopPortalSupport =
++          prev.plasma5XdgDesktopPortalSupport or config.services.xserver.desktopManager.plasma5.enable;
 +
-+  # This is LXQT XDG portal support
-+  lxqtXdgDesktopPortalSupport ? false,
++        # Support LXQT desktop environment if it's enabled on the system.
++        # There's also `config.services.xserver.desktopManager.lxqt.enable`
++        lxqtXdgDesktopPortalSupport = prev.lxqtXdgDesktopPortalSupport or config.xdg.portal.lxqt.enable;
 +
-+  # This is GNOME XDG portal support
-+  gnomeXdgDesktopPortalSupport ? false,
++        # Support GNOME desktop environment if it's enabled on the system.
++        gnomeXdgDesktopPortalSupport =
++          prev.gnomeXdgDesktopPortalSupport or config.services.xserver.desktopManager.gnome.enable;
 +
-+  # This is Hyprland XDG portal support
-+  hyprlandXdgDesktopPortalSupport ? false,
++        # Support Hyprland desktop for Wayland if it's enabled on the system.
++        hyprlandXdgDesktopPortalSupport =
++          prev.hyprlandXdgDesktopPortalSupport or config.programs.hyprland.enable;
 +
-+  # This is `wlroots` XDG portal support
-+  wlrXdgDesktopPortalSupport ? false,
++        # Support `wlroots` XDG desktop portal support if it's enabled.
++        wlrXdgDesktopPortalSupport = prev.wlrXdgDesktopPortalSupport or config.xdg.portal.wlr.enable;
 +
-+  # This is Xapp XDG portal support, used for GTK and various Cinnamon/MATE/Xfce4 infrastructure.
-+  xappXdgDesktopPortalSupport ? false,
++        # Support xapp XDG desktop portals if the Cinnamon desktop environment is enabled.
++        # The site claims that it's also used for Xfce4 and MATE; consider adding those to the
++        # default in the future.
++        xappXdgDesktopPortalSupport =
++          prev.xappXdgDesktopPortalSupport or config.services.xserver.desktopManager.cinnamon.enable;
 +
-+  # This function can be overridden to add in extra packages
-+  targetPkgs ? pkgs: [ ],
-+
-+  # This list can be overridden to add in extra packages
-+  # that are independent of the underlying package attrset
-+  targetPkgsFixed ? [ ],
-+
- }:
- 
- let
-@@ -179,17 +220,19 @@ let
-       pkgs.libpulseaudio
-       pkgs.pulseaudio
-     ]
--    ++ lib.optionals xdgDesktopPortalSupport [
--      pkgs.kdePackages.xdg-desktop-portal-kde
--      pkgs.lxqt.xdg-desktop-portal-lxqt
--      pkgs.plasma5Packages.xdg-desktop-portal-kde
--      pkgs.xdg-desktop-portal
-+    ++ lib.optional xdgDesktopPortalSupport pkgs.xdg-desktop-portal
-+    ++ lib.optional plasma6XdgDesktopPortalSupport pkgs.kdePackages.xdg-desktop-portal-kde
-+    ++ lib.optional plasma5XdgDesktopPortalSupport pkgs.plasma5Packages.xdg-desktop-portal-kde
-+    ++ lib.optional lxqtXdgDesktopPortalSupport pkgs.lxqt.xdg-desktop-portal-lxqt
-+    ++ lib.optionals gnomeXdgDesktopPortalSupport [
-       pkgs.xdg-desktop-portal-gnome
-       pkgs.xdg-desktop-portal-gtk
--      pkgs.xdg-desktop-portal-hyprland
--      pkgs.xdg-desktop-portal-wlr
--      pkgs.xdg-desktop-portal-xapp
--    ];
-+    ]
-+    ++ lib.optional hyprlandXdgDesktopPortalSupport pkgs.xdg-desktop-portal-hyprland
-+    ++ lib.optional wlrXdgDesktopPortalSupport pkgs.xdg-desktop-portal-wlr
-+    ++ lib.optional xappXdgDesktopPortalSupport pkgs.xdg-desktop-portal-xapp
-+    ++ targetPkgs pkgs
-+    ++ targetPkgsFixed;
- 
-   # We add the `unpacked` zoom archive to the FHS env
-   # and also bind-mount its `/opt` directory.
++        # Finally, if the `xdg.portal.enable` option is set somehow, use the `targetPkgs` function
++        # to add those relevant packages in.
++        targetPkgs =
++          prev.targetPkgs or (
++            pkgs:
++            lib.optionals config.xdg.portal.enable (
++              [ pkgs.xdg-desktop-portal ] ++ config.xdg.portal.extraPortals
++            )
++          );
++      })
++    )
++  );
++}

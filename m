@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.blis: 1.2.1 -> 1.3.0
-Date: Tue, 29 Apr 2025 21:16:51 +0000
-Message-ID: <398229.merged.1745961411@nixpkgs.nixlore.dev>
-In-Reply-To: <398229@nixpkgs.nixlore.dev>
-References: <398229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Provide `key` attribute for anonymous modules created with mkRemovedOptionModule and mkRenamedOptionModule
+Date: Wed, 30 Apr 2025 06:16:31 +0000
+Message-ID: <398456.c2840916177@nixpkgs.nixlore.dev>
+In-Reply-To: <398456@nixpkgs.nixlore.dev>
+References: <398456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398229
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398456#issuecomment-2840916177
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2001229477b3a343b13e6e7870fa37fedd8e09d.
+Sorry, c00afdff9de50375474f1012824904b2344d49b1 fails formatter checks, breaking checks for this PR (How did PR #389028 got merged without formatter checks?). Reverted to an earlier base commit.

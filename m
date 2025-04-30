@@ -1,49 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumphfdl: init at 1.6.1
-Date: Wed, 30 Apr 2025 16:31:31 +0000
-Message-ID: <402475.c2842580467@nixpkgs.nixlore.dev>
-In-Reply-To: <402475@nixpkgs.nixlore.dev>
-References: <402475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_fprint_grosshack: init at 0.3.0
+Date: Wed, 30 Apr 2025 16:45:00 +0000
+Message-ID: <402506.c2842615016@nixpkgs.nixlore.dev>
+In-Reply-To: <402506@nixpkgs.nixlore.dev>
+References: <402506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402475#issuecomment-2842580467
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402506#issuecomment-2842615016
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> seems like you figured it out, but the files should be formatted with `nixfmt-rfc-style`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 402475`
-
-Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14759457328
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dumphfdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dumphfdl
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- dumphfdl
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- dumphfdl
+I have exactly that installed; if I am not mistaken, the old formatter is in pkgs.nixfmt-legacy

@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] espansoPlugins.julia-completions: init at 1.7.0
-Date: Wed, 30 Apr 2025 21:20:00 +0000
-Message-ID: <403156.patch.1f2f76c17761@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] espansoPlugins.k8s: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:20:01 +0000
+Message-ID: <403156.patch.aa4c179c589d@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/1f2f76c1776175329d3f0c08799437deefdf3898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/aa4c179c589d45378abd8996c39958de0a762f9c
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/julia-completions/default.nix     | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/julia-completions/default.nix
+ .../es/espanso/plugins/k8s/default.nix        | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/k8s/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/julia-completions/default.nix b/pkgs/by-name/es/espanso/plugins/julia-completions/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/k8s/default.nix b/pkgs/by-name/es/espanso/plugins/k8s/default.nix
 new file mode 100644
-index 000000000000..10440e0c5b37
+index 000000000000..648f88f5f291
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/julia-completions/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/by-name/es/espanso/plugins/k8s/default.nix
+@@ -0,0 +1,21 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "julia-completions";
-+  version = "1.7.0";
++  pname = "k8s";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,7 @@ index 000000000000..10440e0c5b37
 +  };
 +
 +  meta = {
-+    description = "Julia latex and emoji completions for espanso";
-+    homepage = "https://github.com/lukeburns/espanso-julia-completions";
++    description = "k8s shortcodes";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.pygitguardian: 1.20.0 -> 1.21.0
-Date: Wed, 30 Apr 2025 23:22:12 +0000
-Message-ID: <402932.c2843659676@nixpkgs.nixlore.dev>
-In-Reply-To: <402932@nixpkgs.nixlore.dev>
-References: <402932@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 23:40:59 +0000
+Message-ID: <402932.rc2069668732@nixpkgs.nixlore.dev>
+In-Reply-To: <402932.patch.734fba45b5b2@nixpkgs.nixlore.dev>
+References: <402932@nixpkgs.nixlore.dev> <402932.patch.734fba45b5b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402932#issuecomment-2843659676
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402932#discussion_r2069668732
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/tools/security/ggshield/default.nix b/pkgs/tools/security/ggshield/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402932`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ggshield
-- ggshield.dist
-- python312Packages.pygitguardian
-- python312Packages.pygitguardian.dist
-- python313Packages.pygitguardian
-- python313Packages.pygitguardian.dist
+Nevermind, it builds as it should without these changes.

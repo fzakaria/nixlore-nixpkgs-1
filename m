@@ -1,15 +1,22 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upscaler: 1.4.1 -> 1.5.0
-Date: Wed, 30 Apr 2025 10:10:33 +0000
-Message-ID: <402882.c2841482747@nixpkgs.nixlore.dev>
-In-Reply-To: <402882@nixpkgs.nixlore.dev>
-References: <402882@nixpkgs.nixlore.dev>
+Subject: Package (upstreaming) request: i8kutils
+Date: Wed, 30 Apr 2025 10:14:51 +0000
+Message-ID: <403013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402882#issuecomment-2841482747
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403013
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed gnome 48 fixes all the issues. The second commit is significantly harder to patch for gnome 47. So i guess we'll wait.
+There is already a module: https://github.com/ruhatch/nixos/blob/master/i8k.nix made by https://github.com/ruhatch/
+
+
+**Homepage:** https://github.com/Wer-Wolf/i8kutils
+**License:** GPL2
+
+This is for the ability to control fans in Dell laptops.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403013

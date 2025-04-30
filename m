@@ -1,22 +1,30 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
-Date: Wed, 30 Apr 2025 19:32:08 +0000
-Message-ID: <403098.rc2069322913@nixpkgs.nixlore.dev>
-In-Reply-To: <403098.rc2069239364@nixpkgs.nixlore.dev>
-References: <403098@nixpkgs.nixlore.dev> <403098.rc2069239364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: fix platform-based condition
+Date: Wed, 30 Apr 2025 19:33:08 +0000
+Message-ID: <403106.rc2069324403@nixpkgs.nixlore.dev>
+In-Reply-To: <403106.rc2069127160@nixpkgs.nixlore.dev>
+References: <403106@nixpkgs.nixlore.dev> <403106.rc2069127160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#discussion_r2069322913
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403106#discussion_r2069324403
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libsupermesh/default.nix b/pkgs/development/python-modules/libsupermesh/default.nix
-> @@ -0,0 +1,58 @@
-> +{
+> diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+> @@ -88,7 +88,7 @@ python.pkgs.buildPythonApplication rec {
+>          --replace-fail "/usr/local/lib/vec0" "${lib.getLib sqlite-vec}/lib/vec0${stdenv.hostPlatform.extensions.sharedLibrary}"
+>  
+>      ''
+> -    + lib.optionalString (stdenv.hostPlatform == "x86_64-linux") ''
+> +    + lib.optionalString stdenv.hostPlatform.isLinux ''
 
-the pythonPackages.libsupermesh use the backend scikit-build-core, and the cmake variable SKBUILD is defined by 2,
-thus the configure settings can be vary different (e.g. SKBUILD  does not build test).
+Unfortunately the check does not work for transitive dependencies.
 
-pythonPackages.libsupermesh install lib under lib/python3.12/site-packages/libsupermesh/lib which is different the outputs of libsupermesh, pythonPackages.libsupermesh also has some addtional dist information for python module libsupermesh.
+```
+$ nix repl --system aarch64-linux
+nix-repl> :l
+Added 24510 variables.
+nix-repl> lib.meta.availableOn stdenv.hostPlatform rocmPackages.clr
+true

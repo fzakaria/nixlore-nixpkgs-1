@@ -1,37 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] espansoPlugins.bib-generator: init at 1.0.0
-Date: Wed, 30 Apr 2025 21:18:52 +0000
-Message-ID: <403156.patch.63b5e1eda651@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] espansoPlugins.blackboardletters: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:18:53 +0000
+Message-ID: <403156.patch.2367b9075a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/63b5e1eda6510e680e9a0a869dc8dc459651e9de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/2367b9075a7febbf9b16fc706e0f2c97071ba7ab
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../espanso/plugins/bib-generator/default.nix | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/bib-generator/default.nix
+ .../plugins/blackboardletters/default.nix     | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/bib-generator/default.nix b/pkgs/by-name/es/espanso/plugins/bib-generator/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix b/pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix
 new file mode 100644
-index 000000000000..4eaa869ba74d
+index 000000000000..552b9cf23bb1
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/bib-generator/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/by-name/es/espanso/plugins/blackboardletters/default.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
-+  python3,
 +}:
 +mkEspansoPlugin {
-+  pname = "bib-generator";
-+  version = "1.0.0";
++  pname = "blackboardletters";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,13 +39,9 @@ index 000000000000..4eaa869ba74d
 +    hash = "sha256-1cPtknrIi+9uTQt0pMaOBnY3C1GAGXPAA4fIgBh5Wgs=";
 +  };
 +
-+  buildInputs = [
-+    python3
-+  ];
-+
 +  meta = {
-+    description = "Generate a BibTex entry by searching through DBLP";
-+    homepage = "https://github.com/Xeophon/hub/tree/main/packages/bib-generator";
++    description = "Blackboard or double-barred lettering in Espanso";
++    homepage = "https://github.com/j6k4m8/espanso-blackboard";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

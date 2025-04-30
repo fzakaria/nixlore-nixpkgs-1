@@ -1,50 +1,48 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snipe-it: 8.1.0 -> 8.1.2
-Date: Wed, 30 Apr 2025 15:03:31 +0000
-Message-ID: <403080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snipe-it: 8.1.0 -> 8.1.2
+Date: Wed, 30 Apr 2025 15:03:32 +0000
+Message-ID: <403080.patch.98f179174fd8@nixpkgs.nixlore.dev>
+In-Reply-To: <403080@nixpkgs.nixlore.dev>
+References: <403080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403080/commits/98f179174fd816f31caed64282874bad08880a2f
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.1.1
-Changelog: https://github.com/grokability/snipe-it/compare/v8.1.0...v8.1.1
+Release notes:
+  - https://github.com/grokability/snipe-it/releases/tag/v8.1.1
+  - https://github.com/grokability/snipe-it/releases/tag/v8.1.2
+Changelog: https://github.com/grokability/snipe-it/compare/v8.1.0...v8.1.2
 
 Mostly contains UI fixes and improvements
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403080
-base-commit: 80587ca6976093c737513a8d3014167c80051623
+diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
+index 23b5928f1888..79b4a7d62a56 100644
+--- a/pkgs/by-name/sn/snipe-it/package.nix
++++ b/pkgs/by-name/sn/snipe-it/package.nix
+@@ -9,16 +9,16 @@
+ 
+ php84.buildComposerProject2 (finalAttrs: {
+   pname = "snipe-it";
+-  version = "8.1.0";
++  version = "8.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "grokability";
+     repo = "snipe-it";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/yIuoyHkONv94J+MOeahVDXhHbwW1scfwNqcO3NaDwA=";
++    hash = "sha256-tF7lTkmowJAEz2BGNWK2yHkPYafS9Rs5Z98snsbCNQU=";
+   };
+ 
+-  vendorHash = "sha256-+TGloF4V/r9lgO5itk2MnQNj3Fsgq8cwUB5zbA1ZQWM=";
++  vendorHash = "sha256-wVRmvxcrsu5ZBPYrIx9p4+ddWTgBBaeLvyqFMPj3iIg=";
+ 
+   postInstall = ''
+     snipe_it_out="$out/share/php/snipe-it"

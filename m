@@ -1,15 +1,15 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spacetimedb: 1.1.0 -> 1.1.1
-Date: Wed, 30 Apr 2025 11:51:52 +0000
-Message-ID: <402879.c2841730555@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 11:52:00 +0000
+Message-ID: <402879.merged.1746013920@nixpkgs.nixlore.dev>
 In-Reply-To: <402879@nixpkgs.nixlore.dev>
 References: <402879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402879#issuecomment-2841730555
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402879
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as eb09b0eb55d5b4ad6e0ac5c5ad11a8f9e925f40a.

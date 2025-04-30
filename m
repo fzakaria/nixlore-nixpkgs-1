@@ -1,27 +1,27 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] espansoPlugins.form-list: init at 0.2.1
-Date: Wed, 30 Apr 2025 21:19:30 +0000
-Message-ID: <403156.patch.92bd8dd65698@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] espansoPlugins.french-accents: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:31 +0000
+Message-ID: <403156.patch.8c617a148704@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/92bd8dd65698fc5a238dbd9fa32e3da93a470992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/8c617a1487043f73a0e0d9acc00a1097178cfdbd
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/form-list/default.nix  | 22 +++++++++++++++++++
+ .../plugins/french-accents/default.nix        | 22 +++++++++++++++++++
  1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/form-list/default.nix
+ create mode 100644 pkgs/by-name/es/espanso/plugins/french-accents/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/form-list/default.nix b/pkgs/by-name/es/espanso/plugins/form-list/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/french-accents/default.nix b/pkgs/by-name/es/espanso/plugins/french-accents/default.nix
 new file mode 100644
-index 000000000000..058194dd3471
+index 000000000000..f16558c92336
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/form-list/default.nix
++++ b/pkgs/by-name/es/espanso/plugins/french-accents/default.nix
 @@ -0,0 +1,22 @@
 +{
 +  lib,
@@ -29,8 +29,8 @@ index 000000000000..058194dd3471
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "form-list";
-+  version = "0.2.1";
++  pname = "french-accents";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,8 @@ index 000000000000..058194dd3471
 +  };
 +
 +  meta = {
-+    description = "Uses a CSV to present a list of links and then pastes the chosen URL.";
-+    homepage = "https://github.com/smeech";
++    description = "A package to type French with a non-French keyboard layout. It works by replacing keywords like e' with é.";
++    homepage = "https://github.com/ottopiramuthu/espanso-package-example";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

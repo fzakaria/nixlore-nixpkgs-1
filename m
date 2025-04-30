@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tinted-vim: init at 2025-04-27
-Date: Wed, 30 Apr 2025 15:32:24 +0000
-Message-ID: <403081.merged.1746027144@nixpkgs.nixlore.dev>
-In-Reply-To: <403081@nixpkgs.nixlore.dev>
-References: <403081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] necesse-server: 0.32.1-18110069 -> 0.32.1-18204230
+Date: Wed, 30 Apr 2025 15:33:12 +0000
+Message-ID: <403088.merged.1746027192@nixpkgs.nixlore.dev>
+In-Reply-To: <403088@nixpkgs.nixlore.dev>
+References: <403088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403081
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403088
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf7fcaf4d97f7243373ada5d767ff8fa2d7ec0bf.
+Merged into release-24.11 as 683aff5cf22c9cab281e4091e2f722a22f21c8f9.

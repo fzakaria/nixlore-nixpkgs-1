@@ -1,95 +1,87 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "ConorHK" <ConorHK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kn: 1.15.0 -> 1.18.0
-Date: Wed, 30 Apr 2025 18:18:32 +0000
-Message-ID: <403121.patch.c2e26b33ae9d@nixpkgs.nixlore.dev>
-In-Reply-To: <403121@nixpkgs.nixlore.dev>
-References: <403121@nixpkgs.nixlore.dev>
+Subject: Build failure: docbook-sgml
+Date: Wed, 30 Apr 2025 18:21:56 +0000
+Message-ID: <403122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403121/commits/c2e26b33ae9d5c191cd1f00871465ab8e227f798
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403122
+X-GitHub-Login: ConorHK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/knative/client/compare/knative-v1.15.0...knative-v1.18.0
+### Nixpkgs version
 
-Changelog: https://github.com/knative/client/releases/tag/v1.18.0
+- Unstable (25.05)
+
+### Steps to reproduce
+
+Try to build the package without ISOEnts.zip cached. The URL is dead.
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+wget http://www.oasis-open.org/cover/ISOEnts.zip
+--2025-04-30 14:45:26--  http://www.oasis-open.org/cover/ISOEnts.zip
+Resolving www.oasis-open.org (www.oasis-open.org)... 172.99.100.168
+Connecting to www.oasis-open.org (www.oasis-open.org)|172.99.100.168|:80... connected.
+HTTP request sent, awaiting response... 301 Moved Permanently
+Could not parse Strict-Transport-Security header
+Location: https://www.oasis-open.org/cover/ISOEnts.zip [following]
+--2025-04-30 14:45:28--  https://www.oasis-open.org/cover/ISOEnts.zip
+Connecting to www.oasis-open.org (www.oasis-open.org)|172.99.100.168|:443... connected.
+HTTP request sent, awaiting response... 301 Moved Permanently
+Could not parse Strict-Transport-Security header
+Location: http://xml.coverpages.org/ISOEnts.zip [following]
+--2025-04-30 14:45:31--  http://xml.coverpages.org/ISOEnts.zip
+Resolving xml.coverpages.org (xml.coverpages.org)... 104.130.124.14
+Connecting to xml.coverpages.org (xml.coverpages.org)|104.130.124.14|:80... failed: No route to host.
+```
+
+### Additional context
+
+Can't verify hydra status as hydra.nixos.org is currently returning a 403.
+
+I have recreated the issue on nix standalone and nixos installs.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.0-34-amd64, Debian GNU/Linux, 11 (bullseye), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/l5nfp8cha5vz02g0962194yhnjyz4946-source`
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/kn/kn/package.nix | 38 +++++++++++++++++++---------------
- 1 file changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/kn/kn/package.nix b/pkgs/by-name/kn/kn/package.nix
-index eee5c96d2cd7..5461596d9ab2 100644
---- a/pkgs/by-name/kn/kn/package.nix
-+++ b/pkgs/by-name/kn/kn/package.nix
-@@ -2,31 +2,30 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  getent,
-   installShellFiles,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "kn";
--  version = "1.15.0";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "knative";
-     repo = "client";
--    rev = "knative-v${version}";
--    sha256 = "sha256-bXICU1UBNPVIumzRPSOWa1I5hUYWEvo6orBpUvbPEvg=";
-+    tag = "knative-v${finalAttrs.version}";
-+    hash = "sha256-Hi5MIzOTL8B1gL+UNv/G18VkBXflSObzCaZZALjWjw0=";
-   };
- 
--  vendorHash = null;
-+  vendorHash = "sha256-bgZi5SdedpqqAdkl+iP1gqXonEMSrHjXKV2QRijvrtE=";
-+
-+  env.GOWORK = "off";
- 
-   subPackages = [ "cmd/kn" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  ldflags = [
--    "-X knative.dev/client/pkg/kn/commands/version.Version=v${version}"
--    "-X knative.dev/client/pkg/kn/commands/version.VersionEventing=v${version}"
--    "-X knative.dev/client/pkg/kn/commands/version.VersionServing=v${version}"
--  ];
-+  ldflags = [ "-X knative.dev/client/pkg/commands/version.Version=v${finalAttrs.version}" ];
- 
-   postInstall = ''
-     installShellCompletion --cmd kn \
-@@ -35,16 +34,21 @@ buildGoModule rec {
-   '';
- 
-   doInstallCheck = true;
-+
-   installCheckPhase = ''
--    $out/bin/kn version | grep ${version} > /dev/null
-+    runHook preInstallCheck
-+
-+    PATH=$PATH:${getent}/bin $out/bin/kn version | grep ${finalAttrs.version} > /dev/null
-+
-+    runHook postInstallCheck
-   '';
- 
--  meta = with lib; {
--    description = "Knative client kn is your door to the Knative world. It allows you to create Knative resources interactively from the command line or from within scripts";
-+  meta = {
-+    description = "Create Knative resources interactively from the command line or from within scripts";
-     mainProgram = "kn";
-     homepage = "https://github.com/knative/client";
--    changelog = "https://github.com/knative/client/releases/tag/v${version}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ bryanasdev000 ];
-+    changelog = "https://github.com/knative/client/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ bryanasdev000 ];
-   };
--}
-+})
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403122

@@ -1,16 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
-Date: Wed, 30 Apr 2025 20:14:36 +0000
-Message-ID: <403098.c2843176754@nixpkgs.nixlore.dev>
-In-Reply-To: <403098@nixpkgs.nixlore.dev>
-References: <403098@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-screensaver: Display power management timeouts not triggering with xf86-video-intel Xorg driver by default
+Date: Wed, 30 Apr 2025 20:16:55 +0000
+Message-ID: <403100.c2843182438@nixpkgs.nixlore.dev>
+In-Reply-To: <403100@nixpkgs.nixlore.dev>
+References: <403100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#issuecomment-2843176754
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403100#issuecomment-2843182438
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm it seems that mpi is not compatible with cross-compilation with how it is setup right now. I tried (`pkgsCross.aarch64-multiplatform.libsupermesh`) and it failed. So I'd just make strictDeps happy for now. There is an issue that mentions it
-#274871
+Thank you for your investigation. Since the most likely culprit is xf86-video-intel I think this issue is not actionable and I am closing it.

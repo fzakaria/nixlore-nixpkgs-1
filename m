@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pygitguardian: 1.20.0 -> 1.21.0
-Date: Wed, 30 Apr 2025 20:32:03 +0000
-Message-ID: <402932.c2843211986@nixpkgs.nixlore.dev>
-In-Reply-To: <402932@nixpkgs.nixlore.dev>
-References: <402932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ray: 2.44.0 -> 2.45.0
+Date: Wed, 30 Apr 2025 20:41:40 +0000
+Message-ID: <402917.c2843230535@nixpkgs.nixlore.dev>
+In-Reply-To: <402917@nixpkgs.nixlore.dev>
+References: <402917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402932#issuecomment-2843211986
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402917#issuecomment-2843230535
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,66 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 402932`
+Command: `nixpkgs-review pr 402917`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- vllm
+- vllm.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- vllm
+- vllm.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
 
 ---
 ### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 6 packages built:
 
-- ggshield
-- ggshield.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pygitguardian
-- python312Packages.pygitguardian.dist
-- python313Packages.pygitguardian
-- python313Packages.pygitguardian.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist

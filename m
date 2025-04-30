@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] espansoPlugins.html-utils-package: init at 2.0.1
-Date: Wed, 30 Apr 2025 21:19:49 +0000
-Message-ID: <403156.patch.07b8884e83ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] espansoPlugins.hugo-shortcodes: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:50 +0000
+Message-ID: <403156.patch.9990faafe24c@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/07b8884e83ae7613296687a0b73f06242c04c553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/9990faafe24c19d78a51d738f834493fc04124f0
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/html-utils-package/default.nix    | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/html-utils-package/default.nix
+ .../plugins/hugo-shortcodes/default.nix       | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/hugo-shortcodes/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/html-utils-package/default.nix b/pkgs/by-name/es/espanso/plugins/html-utils-package/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/hugo-shortcodes/default.nix b/pkgs/by-name/es/espanso/plugins/hugo-shortcodes/default.nix
 new file mode 100644
-index 000000000000..87d324aed883
+index 000000000000..b97690a2367f
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/html-utils-package/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/by-name/es/espanso/plugins/hugo-shortcodes/default.nix
+@@ -0,0 +1,21 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "html-utils-package";
-+  version = "2.0.1";
++  pname = "hugo-shortcodes";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,8 +40,7 @@ index 000000000000..87d324aed883
 +  };
 +
 +  meta = {
-+    description = "A simple package to make coding in HTML5 easier.";
-+    homepage = "https://github.com/woodenbell/html-utils-package";
++    description = "A selection of shortcodes for the Hugo static site generator. platform.";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

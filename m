@@ -1,28 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] flac: don't depend on pandoc for riscv64
-Date: Wed, 30 Apr 2025 10:27:45 +0000
-Message-ID: <399447.rc2068392634@nixpkgs.nixlore.dev>
-In-Reply-To: <399447.patch.4624b24efb1c@nixpkgs.nixlore.dev>
-References: <399447@nixpkgs.nixlore.dev> <399447.patch.4624b24efb1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httpcore: 1.0.7 -> 1.0.9; python3Packages.h11: 0.14.0 -> 0.16.0
+Date: Wed, 30 Apr 2025 11:58:38 +0000
+Message-ID: <399393.r2806811011@nixpkgs.nixlore.dev>
+In-Reply-To: <399393@nixpkgs.nixlore.dev>
+References: <399393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399447#discussion_r2068392634
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399393#pullrequestreview-2806811011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
-> @@ -11,7 +11,9 @@
->    stdenv,
->    versionCheckHook,
->  }:
-> -
-> +let
-> +  enableManpages = !stdenv.buildPlatform.isRiscV64 && stdenv.buildPlatform.system != "loongarch64-linux";
+Approved.
 
-```suggestion
-  enableManpages = !stdenv.buildPlatform.isRiscV64 && stdenv.buildPlatform.isLoongArch64;
-```
+LGTM
 
-Or probably `enableManpages ? !stdenv.buildPlatform.isRiscV64 && stdenv.buildPlatform.isLoongArch64,` so that one can override it?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

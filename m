@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] open-policy-agent: 1.2.0 -> 1.3.0
-Date: Wed, 30 Apr 2025 22:10:09 +0000
-Message-ID: <403162.patch.8d595f10e3ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] open-policy-agent: skip tests that require network
+Date: Wed, 30 Apr 2025 22:10:10 +0000
+Message-ID: <403162.patch.960018361afc@nixpkgs.nixlore.dev>
 In-Reply-To: <403162@nixpkgs.nixlore.dev>
 References: <403162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403162/commits/8d595f10e3ceba90472acdca7d5e57b80d9e5849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403162/commits/960018361afc51a7051f87ba0df71291ea367282
 X-GitHub-Login: phicyclist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6071782774a4e6dbc73c31e49e23e5f7f3bed67)
+These tests do not work in the nix sandbox.
+
+(cherry picked from commit 982ec514ae046b36d6be259e95a2816bd47873cb)
 ---
- pkgs/by-name/op/open-policy-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/open-policy-agent/package.nix | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
-index 517bb13383e7..c076679fef2a 100644
+index c076679fef2a..2285ad4b44c2 100644
 --- a/pkgs/by-name/op/open-policy-agent/package.nix
 +++ b/pkgs/by-name/op/open-policy-agent/package.nix
-@@ -14,13 +14,13 @@ assert
+@@ -43,9 +43,24 @@ buildGoModule rec {
+     ) "opa_wasm"
+   );
  
- buildGoModule rec {
-   pname = "open-policy-agent";
--  version = "1.2.0";
-+  version = "1.3.0";
+-  checkFlags = lib.optionals (!enableWasmEval) [
+-    "-skip=TestRegoTargetWasmAndTargetPluginDisablesIndexingTopdownStages"
+-  ];
++  checkFlags =
++    let
++      skippedTests =
++        [
++          # Skip tests that require network, not available in the nix sandbox
++          "TestInterQueryCache_ClientError"
++          "TestIntraQueryCache_ClientError"
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          # Skip tests that require network, not available in the darwin sandbox
++          "TestHTTPSClient"
++          "TestHTTPSNoClientCerts"
++        ]
++        ++ lib.optionals (!enableWasmEval) [
++          "TestRegoTargetWasmAndTargetPluginDisablesIndexingTopdownStages"
++        ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
  
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-     rev = "v${version}";
--    hash = "sha256-9pLySzYfLyRcbhKz+zusBFHNVnhtGyqlsrNr1AzDQx0=";
-+    hash = "sha256-wWxWpJSDOaZLJ7ULdAzPFJ9YNXX3FyQRod2roaLsuis=";
-   };
- 
-   vendorHash = null;
+   preCheck =
+     ''

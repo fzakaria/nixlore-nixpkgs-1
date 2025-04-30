@@ -1,19 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: 4.0.0 -> 4.0.3; add changelog
-Date: Wed, 30 Apr 2025 19:10:22 +0000
-Message-ID: <403110.r2808147631@nixpkgs.nixlore.dev>
-In-Reply-To: <403110@nixpkgs.nixlore.dev>
-References: <403110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
+Date: Wed, 30 Apr 2025 19:12:25 +0000
+Message-ID: <403098.rc2069298395@nixpkgs.nixlore.dev>
+In-Reply-To: <403098.rc2069200482@nixpkgs.nixlore.dev>
+References: <403098@nixpkgs.nixlore.dev> <403098.rc2069200482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403110#pullrequestreview-2808147631
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#discussion_r2069298395
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libsupermesh/package.nix b/pkgs/by-name/li/libsupermesh/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  buildInputs = [
+> +    mpi
+> +    libspatialindex
+> +    gfortran.cc.lib
+> +  ];
+> +
+> +  doCheck = true;
+> +
 
-Checks out OK on Darwin. LGTM.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I do not believe that is true.

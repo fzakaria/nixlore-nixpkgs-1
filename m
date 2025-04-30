@@ -1,27 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtabmap: 0.21.4.1 -> 0.21.13
-Date: Wed, 30 Apr 2025 15:46:55 +0000
-Message-ID: <403078.rc2068963374@nixpkgs.nixlore.dev>
-In-Reply-To: <403078.patch.d15fa5145d75@nixpkgs.nixlore.dev>
-References: <403078@nixpkgs.nixlore.dev> <403078.patch.d15fa5145d75@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etcd_3_6: init 3.6.0-rc.4
+Date: Wed, 30 Apr 2025 15:48:30 +0000
+Message-ID: <403093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403078#discussion_r2068963374
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403093
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtabmap/package.nix b/pkgs/by-name/rt/rtabmap/package.nix
-> @@ -76,8 +69,35 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
-> +      # Apply our patch script before configuring
-> +      #"-DPRE_CONFIGURE_HOOK=${patchScript}"
-> +      # Make CMake run our script
-> +      "-DCMAKE_POLICY_DEFAULT_CMP0053=NEW"
-> +      #"-DCMAKE_PROJECT_rtabmap_INCLUDE=${builtins.toFile "pre-project-hook.cmake" ''
-> +      #  execute_process(COMMAND sh ${PRE_CONFIGURE_HOOK} WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
-> +      #    ''}"
+etcd_3_6: init 3.6.0-rc.4
 
-Same.
+https://github.com/etcd-io/etcd/releases/tag/v3.6.0-rc.4
+
+https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.6.md
+
+Notes:
+- This is a pre-release version. But this will automatically update fine once the release version lands. So what we are doing here is scaffolding and testing [package & update script] for it.
+
+CC @dtomvan @offline @cafkafk @illustris
+
+Pending:
+- add shell completion
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403093
+base-commit: 6033cb0f6c0da76520545296955e6eb7a5c85a67

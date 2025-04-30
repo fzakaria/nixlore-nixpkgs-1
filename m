@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss_4: add `watchman` run-time dependency
-Date: Wed, 30 Apr 2025 03:30:39 +0000
-Message-ID: <402874.closed.1745983839@nixpkgs.nixlore.dev>
-In-Reply-To: <402874@nixpkgs.nixlore.dev>
-References: <402874@nixpkgs.nixlore.dev>
+Subject: Re: 1password-gui: 1Password changed the distribution URL and deleted old versions
+Date: Wed, 30 Apr 2025 03:37:12 +0000
+Message-ID: <402919.c2840717598@nixpkgs.nixlore.dev>
+In-Reply-To: <402919@nixpkgs.nixlore.dev>
+References: <402919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402874
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402919#issuecomment-2840717598
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That's... frustrating to say the least...

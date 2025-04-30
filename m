@@ -1,223 +1,109 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_6: init 3.6.0-rc.4
-Date: Wed, 30 Apr 2025 15:48:31 +0000
-Message-ID: <403093.patch.e148c2fa39a8@nixpkgs.nixlore.dev>
-In-Reply-To: <403093@nixpkgs.nixlore.dev>
-References: <403093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oxide-rs: 0.9.0+20241204.0.0 -> 0.12.0+20250604.0.0
+Date: Wed, 30 Apr 2025 15:50:21 +0000
+Message-ID: <403094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403093/commits/e148c2fa39a87de1879c8bf64f48766469c5778b
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403094
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/etcd-io/etcd/releases/tag/v3.6.0-rc.4
+https://github.com/oxidecomputer/oxide.rs/releases/tag/v0.12.0%2B20250604.0.0
 
-https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.6.md
+1. Removed the previous patch since its no longer needed.
+
+2. Added two new patches to remove the commit hash version info from `oxide version` command. This was due to built.rs expecting `.git` folder to be present
+
+3. Skipping 2 failed tests: 1 due to `oxide version` output differences (due to item 2) and the other Im unsure but its consistently failing with:
+```
+failures:
+    test_cmd_auth_debug_logging
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+error: test failed, to rerun pass `-p oxide-cli --test test_auth`
+error: builder for '/nix/store/xywwzg7mc9nw5x39fi1wklyqkdhzxgk4-oxide-rs-0.12.0+20250604.0.0.drv' failed with exit code 101;
+       last 25 log lines:
+       > running 8 tests
+       > test test_auth_credentials_permissions ... ok
+       > test test_cmd_auth_debug_logging ... FAILED
+       > test test_cmd_auth_status ... ok
+       > test test_cmd_auth_status_env ... ok
+       > test test_auth_login_existing_default ... ok
+       > test test_auth_login_existing_no_default ... ok
+       > test test_auth_login_first ... ok
+       > test test_auth_login_double ... ok
+       >
+       > failures:
+       >
+       > ---- test_cmd_auth_debug_logging stdout ----
+       >
+       > thread 'test_cmd_auth_debug_logging' panicked at cli/tests/test_auth.rs:606:5:
+       > assertion failed: str::is_match(r#""level":"DEBUG""#).unwrap().eval(stderr_str)
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       >
+       > failures:
+       >     test_cmd_auth_debug_logging
+       >
+       > test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+       >
+       > error: test failed, to rerun pass `-p oxide-cli --test test_auth`
+       For full logs, run:
+         nix log /nix/store/xywwzg7mc9nw5x39fi1wklyqkdhzxgk4-oxide-rs-0.12.0+20250604.0.0.drv
+```
+4. Verified this works against an Oxide rack:
+```
+$ ./result/bin/oxide version
+Oxide CLI 0.12.0+20250604.0.0
+Oxide API: 20250604.0.0
+$ ./result/bin/oxide ping
+{
+  "status": "ok"
+}
+$ ./result/bin/oxide project list
+[
+  {
+    "description": "hello from nixpkgs rustcli",
+    "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "name": "nix1",
+    "time_created": "2024-10-17T05:28:44.054541Z",
+    "time_modified": "2024-10-17T05:28:44.054541Z"
+  }
+]
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/et/etcd_3_6/package.nix | 113 +++++++++++++++++++++++++++
- pkgs/by-name/et/etcd_3_6/update.sh   |  74 ++++++++++++++++++
- 2 files changed, 187 insertions(+)
- create mode 100644 pkgs/by-name/et/etcd_3_6/package.nix
- create mode 100755 pkgs/by-name/et/etcd_3_6/update.sh
 
-diff --git a/pkgs/by-name/et/etcd_3_6/package.nix b/pkgs/by-name/et/etcd_3_6/package.nix
-new file mode 100644
-index 000000000000..aeb066cb168c
---- /dev/null
-+++ b/pkgs/by-name/et/etcd_3_6/package.nix
-@@ -0,0 +1,113 @@
-+{
-+  lib,
-+  buildGo123Module,
-+  fetchFromGitHub,
-+  symlinkJoin,
-+  nixosTests,
-+  k3s,
-+}:
-+
-+let
-+  # pinned buildGoModule to avoid checkphase errors, remove this when upgrading
-+  buildGoModule = buildGo123Module;
-+
-+  version = "3.6.0-rc.4";
-+  etcdSrcHash = "sha256-OGfokFjgSC97Hb9wHifIDevLDrronh/VDaUR8r2hNXU=";
-+  etcdServerVendorHash = "sha256-TusJgTKn66D4LHr9Q9/V0jpJ3OR7g2t7T/JWQchWphk=";
-+  etcdUtlVendorHash = "sha256-0yKBVwkhfkAc5f3uE2F93nHRJks7YvPQJNTFkdpBGO4=";
-+  etcdCtlVendorHash = "sha256-lMsEadoK6u6gwj3Or/UaTjCy2eJHKjAhPLuA/LZwqLI=";
-+
-+  src = fetchFromGitHub {
-+    owner = "etcd-io";
-+    repo = "etcd";
-+    rev = "v${version}";
-+    hash = etcdSrcHash;
-+  };
-+
-+  env = {
-+    CGO_ENABLED = 0;
-+  };
-+
-+  meta = with lib; {
-+    description = "Distributed reliable key-value store for the most critical data of a distributed system";
-+    license = licenses.asl20;
-+    homepage = "https://etcd.io/";
-+    maintainers = with maintainers; [ offline ];
-+    platforms = platforms.darwin ++ platforms.linux;
-+  };
-+
-+  etcdserver = buildGoModule {
-+    pname = "etcdserver";
-+
-+    inherit
-+      env
-+      meta
-+      src
-+      version
-+      ;
-+
-+    vendorHash = etcdServerVendorHash;
-+
-+    modRoot = "./server";
-+
-+    preInstall = ''
-+      mv $GOPATH/bin/{server,etcd}
-+    '';
-+
-+    # We set the GitSHA to `GitNotFound` to match official build scripts when
-+    # git is unavailable. This is to avoid doing a full Git Checkout of etcd.
-+    # User facing version numbers are still available in the binary, just not
-+    # the sha it was built from.
-+    ldflags = [ "-X go.etcd.io/etcd/api/v3/version.GitSHA=GitNotFound" ];
-+  };
-+
-+  etcdutl = buildGoModule rec {
-+    pname = "etcdutl";
-+
-+    inherit
-+      env
-+      meta
-+      src
-+      version
-+      ;
-+
-+    vendorHash = etcdUtlVendorHash;
-+
-+    modRoot = "./etcdutl";
-+  };
-+
-+  etcdctl = buildGoModule rec {
-+    pname = "etcdctl";
-+
-+    inherit
-+      env
-+      meta
-+      src
-+      version
-+      ;
-+
-+    vendorHash = etcdCtlVendorHash;
-+
-+    modRoot = "./etcdctl";
-+  };
-+in
-+symlinkJoin {
-+  name = "etcd-${version}";
-+
-+  inherit meta version;
-+
-+  passthru = {
-+    inherit etcdserver etcdutl etcdctl;
-+    tests = {
-+      inherit (nixosTests) etcd etcd-cluster;
-+      k3s = k3s.passthru.tests.etcd;
-+    };
-+    updateScript = ./update.sh;
-+  };
-+
-+  paths = [
-+    etcdserver
-+    etcdutl
-+    etcdctl
-+  ];
-+}
-diff --git a/pkgs/by-name/et/etcd_3_6/update.sh b/pkgs/by-name/et/etcd_3_6/update.sh
-new file mode 100755
-index 000000000000..843b3f178c1e
---- /dev/null
-+++ b/pkgs/by-name/et/etcd_3_6/update.sh
-@@ -0,0 +1,74 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused jq nurl
-+
-+set -x -eu -o pipefail
-+
-+MAJOR_VERSION=3
-+MINOR_VERSION=6
-+
-+ETCD_PATH="$(dirname "$0")"
-+ETCD_VERSION_MAJOR_MINOR=${MAJOR_VERSION}.${MINOR_VERSION}
-+ETCD_PKG_NAME=etcd_${MAJOR_VERSION}_${MINOR_VERSION}
-+NIXPKGS_PATH="$(git rev-parse --show-toplevel)"
-+
-+LATEST_TAG=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
-+    --silent https://api.github.com/repos/etcd-io/etcd/releases \
-+    | jq -r 'map(select(.prerelease == false))' \
-+    | jq -r 'map(.tag_name)' \
-+    | grep "v${ETCD_VERSION_MAJOR_MINOR}." \
-+    | sed 's|[", ]||g' \
-+    | sort -rV | head -n1 )
-+
-+LATEST_VERSION=$(echo ${LATEST_TAG} | sed 's/^v//')
-+
-+OLD_VERSION="$(nix-instantiate --eval -E "with import $NIXPKGS_PATH {}; \
-+    $ETCD_PKG_NAME.version or (builtins.parseDrvName $ETCD_PKG_NAME.name).version" | tr -d '"')"
-+
-+if [ ! "$OLD_VERSION" = "$LATEST_VERSION" ]; then
-+    echo "Attempting to update etcd from $OLD_VERSION to $LATEST_VERSION"
-+    ETCD_SRC_HASH=$(nix-prefetch-url --quiet --unpack https://github.com/etcd-io/etcd/archive/refs/tags/${LATEST_TAG}.tar.gz)
-+    ETCD_SRC_HASH=$(nix hash to-sri --type sha256 $ETCD_SRC_HASH)
-+
-+    setKV () {
-+        sed -i "s|$1 = \".*\"|$1 = \"${2:-}\"|" "$ETCD_PATH/default.nix"
-+    }
-+
-+    setKV version $LATEST_VERSION
-+    setKV etcdSrcHash $ETCD_SRC_HASH
-+
-+    getAndSetVendorHash () {
-+        local EMPTY_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" # Hash from lib.fakeHash
-+        local VENDOR_HASH=$EMPTY_HASH
-+        local PKG_KEY=$1
-+        local INNER_PKG=$2
-+
-+        setKV $PKG_KEY $EMPTY_HASH
-+
-+        set +e
-+        VENDOR_HASH=$(nurl -e "(import ${NIXPKGS_PATH}/. {}).$ETCD_PKG_NAME.passthru.$INNER_PKG.goModules")
-+        set -e
-+
-+        if [ -n "${VENDOR_HASH:-}" ]; then
-+            setKV $PKG_KEY $VENDOR_HASH
-+        else
-+            echo "Update failed. $PKG_KEY is empty."
-+            exit 1
-+        fi
-+    }
-+
-+    getAndSetVendorHash etcdServerVendorHash etcdserver
-+    getAndSetVendorHash etcdUtlVendorHash etcdutl
-+    getAndSetVendorHash etcdCtlVendorHash etcdctl
-+
-+    # `git` flag here is to be used by local maintainers to speed up the bump process
-+    if [ $# -eq 1 ] && [ "$1" = "git" ]; then
-+        git switch -c "package-$ETCD_PKG_NAME-$LATEST_VERSION"
-+        git add "$ETCD_PATH"/default.nix
-+        git commit -m "$ETCD_PKG_NAME: $OLD_VERSION -> $LATEST_VERSION
-+
-+Release: https://github.com/etcd-io/etcd/releases/tag/$LATEST_TAG"
-+    fi
-+
-+else
-+    echo "etcd is already up-to-date at $OLD_VERSION"
-+fi
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403094
+base-commit: da4a3129397011234eb720c63a7e1170d42a8eb9

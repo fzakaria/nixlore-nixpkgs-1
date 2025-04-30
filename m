@@ -1,47 +1,63 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] codec2: fix pkg-config file, split outputs
-Date: Wed, 30 Apr 2025 12:12:54 +0000
-Message-ID: <403036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] codec2: add testers.testMetaPkgConfig
+Date: Wed, 30 Apr 2025 12:12:55 +0000
+Message-ID: <403036.patch.7624e582f6d6@nixpkgs.nixlore.dev>
+In-Reply-To: <403036@nixpkgs.nixlore.dev>
+References: <403036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403036/commits/7624e582f6d6aa2c466e79fc624192979d319a86
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/403011
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/codec2/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403036
-base-commit: f4b07de37b4cd5c7d0ffdf6447efcc01f0a90596
+diff --git a/pkgs/by-name/co/codec2/package.nix b/pkgs/by-name/co/codec2/package.nix
+index 23e4896dbeca..a05130bfbf01 100644
+--- a/pkgs/by-name/co/codec2/package.nix
++++ b/pkgs/by-name/co/codec2/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  testers,
+   stdenv,
+   buildPackages,
+   fetchFromGitHub,
+@@ -8,14 +9,14 @@
+   lpcnetfreedv,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "codec2";
+   version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "drowe67";
+     repo = "codec2";
+-    rev = "${version}";
++    rev = finalAttrs.version;
+     hash = "sha256-69Mp4o3MgV98Fqfai4txv5jQw2WpoPuoWcwHsNAFPQM=";
+   };
+ 
+@@ -56,6 +57,8 @@ stdenv.mkDerivation rec {
+       "-DLPCNET=ON"
+     ];
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = with lib; {
+     description = "Speech codec designed for communications quality speech at low data rates";
+     homepage = "https://www.rowetel.com/codec2.html";
+@@ -64,5 +67,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ markuskowa ];
+     # generate_codebook only built for host platform
+     broken = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++    pkgConfigModules = [ "codec2" ];
+   };
+-}
++})

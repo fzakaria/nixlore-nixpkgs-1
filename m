@@ -1,17 +1,30 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foot: 1.22.0 -> 1.22.2
-Date: Wed, 30 Apr 2025 17:58:32 +0000
-Message-ID: <403074.r2807982723@nixpkgs.nixlore.dev>
-In-Reply-To: <403074@nixpkgs.nixlore.dev>
-References: <403074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
+Date: Wed, 30 Apr 2025 17:59:08 +0000
+Message-ID: <403098.rc2069197571@nixpkgs.nixlore.dev>
+In-Reply-To: <403098.patch.7a5080241174@nixpkgs.nixlore.dev>
+References: <403098@nixpkgs.nixlore.dev> <403098.patch.7a5080241174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403074#pullrequestreview-2807982723
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#discussion_r2069197571
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libsupermesh/package.nix b/pkgs/by-name/li/libsupermesh/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    homepage = "https://github.com/firedrakeproject/libsupermesh";
+> +    description = "Parallel supermeshing library";
+> +    changelog = "https://github.com/firedrakeproject/libsupermesh/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.lgpl2Plus;
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+```suggestion
+    license = lib.licenses.lgpl2Plus;
+    pkgsConfigModules = [ "libsupermesh" ];
+```

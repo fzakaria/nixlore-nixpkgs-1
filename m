@@ -1,19 +1,77 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove -nostdlibinc flag from clang when building for android-prebuilt
-Date: Wed, 30 Apr 2025 06:31:00 +0000
-Message-ID: <389028.c2840941678@nixpkgs.nixlore.dev>
-In-Reply-To: <389028@nixpkgs.nixlore.dev>
-References: <389028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Wed, 30 Apr 2025 06:59:28 +0000
+Message-ID: <388735.c2840999608@nixpkgs.nixlore.dev>
+In-Reply-To: <388735@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389028#issuecomment-2840941678
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#issuecomment-2840999608
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexfmpe 
+## `nixpkgs-review` result
 
-Thank you for the PR, but next time make sure to follow the commit convention and PR title, I think this would have been avoided.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In the meantime, don't worry, I've fixed it.
+Command: `nixpkgs-review pr 388735`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.cut-cross-entropy
+- python312Packages.cut-cross-entropy.dist
+- python312Packages.trl
+- python312Packages.trl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.cut-cross-entropy
+- python312Packages.cut-cross-entropy.dist
+- python312Packages.trl
+- python312Packages.trl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.trl
+- python312Packages.trl.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.trl
+- python312Packages.trl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python313Packages.trl
+- python313Packages.trl.dist

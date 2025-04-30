@@ -1,47 +1,81 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "Hugo Lageneste" <hugo@testnor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paco: remove
-Date: Wed, 30 Apr 2025 13:04:35 +0000
-Message-ID: <403046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paco: remove
+Date: Wed, 30 Apr 2025 13:04:36 +0000
+Message-ID: <403046.patch.08c3edb17f66@nixpkgs.nixlore.dev>
+In-Reply-To: <403046@nixpkgs.nixlore.dev>
+References: <403046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403046/commits/08c3edb17f661ec141fc7ab199575be12bf41d29
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am the creator of this tool and archived it. it's unused
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/paco/package.nix | 43 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/by-name/pa/paco/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403046
-base-commit: d16ac8d0f8f2c3e15e0bc23b57adaf4b222e7312
+diff --git a/pkgs/by-name/pa/paco/package.nix b/pkgs/by-name/pa/paco/package.nix
+deleted file mode 100644
+index 1aee35c2e486..000000000000
+--- a/pkgs/by-name/pa/paco/package.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  fetchpatch,
+-}:
+-
+-buildGoModule rec {
+-  pname = "paco";
+-  version = "1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "pacolang";
+-    repo = "paco";
+-    rev = "v${version}";
+-    hash = "sha256-sCU7cjmsUTrhf/7Lm3wBPKwk80SAhCfc4lrCBggspw8=";
+-  };
+-
+-  vendorHash = "sha256-J0TKp1df5IWq3Irlzf1lvhWlXnP//MsVqs9M8TtEraw=";
+-
+-  patches = [
+-    # Set correct package path in go.mod
+-    (fetchpatch {
+-      url = "https://github.com/pacolang/paco/pull/1/commits/886f0407e94418d34c7e062c6857834aea3c99ac.patch";
+-      hash = "sha256-HRNJSyWz1OY+kCV+eaRJbaDXkH4n1NaMpFxCuEhocK4=";
+-    })
+-  ];
+-
+-  subPackages = [ "." ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Simple compiled programming language";
+-    mainProgram = "paco";
+-    homepage = "https://github.com/pacolang/paco";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ hugolgst ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1a578c9a45bb..67decb543154 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1331,6 +1331,7 @@ mapAliases {
+   passky-desktop = throw "passky-desktop has been removed, as it was unmaintained and blocking the Electron 29 removal."; # Added 2025-02-24
+   p2pvc = throw "p2pvc has been removed as it is unmaintained upstream and depends on OpenCV 2"; # Added 2024-08-20
+   packet-cli = throw "'packet-cli' has been renamed to/replaced by 'metal-cli'"; # Converted to throw 2024-10-17
++  paco = throw "'paco' has been removed as it has been abandoned"; # Added 2025-04-30
+   inherit (perlPackages) pacup;
+   panopticon = throw "'panopticon' has been removed because it is unmaintained upstream"; # Added 2025-01-25
+   paperoni = throw "paperoni has been removed, because it is unmaintained"; # Added 2024-07-14

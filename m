@@ -1,17 +1,17 @@
-From: "JackPala" <JackPala@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave: no hardware acceleration for nvidia
-Date: Wed, 30 Apr 2025 00:28:08 +0000
-Message-ID: <401907.c2840523931@nixpkgs.nixlore.dev>
-In-Reply-To: <401907@nixpkgs.nixlore.dev>
-References: <401907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 5.0.3 -> 5.0.6
+Date: Wed, 30 Apr 2025 02:06:23 +0000
+Message-ID: <401852.r2805533855@nixpkgs.nixlore.dev>
+In-Reply-To: <401852@nixpkgs.nixlore.dev>
+References: <401852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2840523931
-X-GitHub-Login: JackPala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401852#pullrequestreview-2805533855
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't confirm. Hardware acceleration working for me at least. GL implentation: `(gl=egl-angle,angle=opengl)` Brave 135.0.7. Linux kernel 6.14.4, nvidia 575.51.02. `--use-gl=egl` will break hardware acceleration. I'm not sure if this is NixOS issue, or `use-gl=egl` just not working with nvidia atm. `--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan` also not working with wayland + it will break video player from my testing.
+Approved.
 
-Do you have a working nix brave config you could share? @VeilSilence  I have tried multiple combinations and have not had such luck
+Reviewed-by: sodiboo <sodiboo@users.noreply.github.com>

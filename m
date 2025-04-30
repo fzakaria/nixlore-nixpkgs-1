@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httpcore: 1.0.7 -> 1.0.9; python3Packages.h11: 0.14.0 -> 0.16.0
-Date: Wed, 30 Apr 2025 14:47:26 +0000
-Message-ID: <399393.merged.1746024446@nixpkgs.nixlore.dev>
-In-Reply-To: <399393@nixpkgs.nixlore.dev>
-References: <399393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimageTools: passthru postExtract option to wrapType2
+Date: Wed, 30 Apr 2025 20:19:52 +0000
+Message-ID: <399356.c2843188656@nixpkgs.nixlore.dev>
+In-Reply-To: <399356@nixpkgs.nixlore.dev>
+References: <399356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399393
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399356#issuecomment-2843188656
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c4392decc7ade927ae054533cde00c3478ed9070.
+> For reference, I also created a PR to update the documentation: #402756 (where the pattern of postExtract + wrapType2 is now discouraged)
+
+Nice, I'm good with this. In that case, will close this PR and we can stick with the `wrapAppImage` + `passthru.src` approach.
+
+Quick question - is there a difference between `passthru.src = src` and `inherit src`? Doesn't the latter desugar to `src = src`?

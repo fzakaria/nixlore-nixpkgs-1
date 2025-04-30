@@ -1,75 +1,45 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
-Date: Wed, 30 Apr 2025 21:25:34 +0000
-Message-ID: <403098.c2843320747@nixpkgs.nixlore.dev>
-In-Reply-To: <403098@nixpkgs.nixlore.dev>
-References: <403098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.1 -> 0.7.2
+Date: Wed, 30 Apr 2025 21:33:51 +0000
+Message-ID: <403144.c2843335288@nixpkgs.nixlore.dev>
+In-Reply-To: <403144@nixpkgs.nixlore.dev>
+References: <403144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#issuecomment-2843320747
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403144#issuecomment-2843335288
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 403098`
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14764594260
+Command: `nixpkgs-review pr 403144 --skip-package-regex home-assistant.*`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `aarch64-darwin`
 
-  :white_check_mark: 6 packages built:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- libsupermesh
-- libsupermesh.dev
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
 
----
-### `aarch64-linux` (sandbox = true)
+  :white_check_mark: 13 packages built:
 
-  :white_check_mark: 6 packages built:
-
-- libsupermesh
-- libsupermesh.dev
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- libsupermesh
-- libsupermesh.dev
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- libsupermesh
-- libsupermesh.dev
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
+- hatch
+- hatch.dist
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- uv

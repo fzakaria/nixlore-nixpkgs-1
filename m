@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtbase: fix loongarch64-linux build
-Date: Wed, 30 Apr 2025 04:10:39 +0000
-Message-ID: <402893.merged.1745986239@nixpkgs.nixlore.dev>
-In-Reply-To: <402893@nixpkgs.nixlore.dev>
-References: <402893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] U-Boot and firmware update
+Date: Wed, 30 Apr 2025 04:10:42 +0000
+Message-ID: <402768.c2840752580@nixpkgs.nixlore.dev>
+In-Reply-To: <402768@nixpkgs.nixlore.dev>
+References: <402768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402893
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402768#issuecomment-2840752580
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eff237c65ee1c3ddb65c0ac93a24b5a30cb9df3a.
+Minor changes to rkbin to use the correct version format. Also switch to `stdenvNoCC` to reduce closure size.

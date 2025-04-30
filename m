@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 2.2.26 -> 2.2.27
-Date: Wed, 30 Apr 2025 13:08:25 +0000
-Message-ID: <402051.c2841920063@nixpkgs.nixlore.dev>
-In-Reply-To: <402051@nixpkgs.nixlore.dev>
-References: <402051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] electron{-source,-bin,-chromedriver}: updates
+Date: Wed, 30 Apr 2025 13:51:22 +0000
+Message-ID: <401697.merged.1746021082@nixpkgs.nixlore.dev>
+In-Reply-To: <401697@nixpkgs.nixlore.dev>
+References: <401697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402051#issuecomment-2841920063
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401697
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@3JlOy-PYCCKUi merge not permitted (#305350): 
-pkgs/applications/video/anilibria-winmaclinux/default.nix is not in pkgs/by-name/
+Merged into master as 58072cb5f4d7991df7c609898bd3d951573c87a4.

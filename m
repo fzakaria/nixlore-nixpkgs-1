@@ -1,17 +1,17 @@
-From: "aftix" <aftix@users.noreply.github.com>
+From: "complexspaces" <complexspaces@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] update nushellPlugins to match with nushell upgrade
-Date: Wed, 30 Apr 2025 16:13:08 +0000
-Message-ID: <403092.r2807636443@nixpkgs.nixlore.dev>
-In-Reply-To: <403092@nixpkgs.nixlore.dev>
-References: <403092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.10.72 -> 8.10.75
+Date: Wed, 30 Apr 2025 16:13:22 +0000
+Message-ID: <403083.c2842522100@nixpkgs.nixlore.dev>
+In-Reply-To: <403083@nixpkgs.nixlore.dev>
+References: <403083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403092#pullrequestreview-2807636443
-X-GitHub-Login: aftix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403083#issuecomment-2842522100
+X-GitHub-Login: complexspaces
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey there, 1Password engineer here (not from the release team though, sorry!),
 
-Reviewed-by: aftix <aftix@users.noreply.github.com>
+The release team is working on a `8.10.75` release that will be out later today for all desktop platforms (so both Linux and macOS for `nixpkgs`). It is identical to the previous `.74` release but should smooth over the CDN problems that `.74` had (and continues to have) with a new version identifier and filename. I'd recommend waiting for that just out of caution and to avoid extra churn here.

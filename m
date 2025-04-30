@@ -1,45 +1,45 @@
 From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nushellPlugins.skim: 0.13.0 -> 0.14.0
-Date: Wed, 30 Apr 2025 15:43:16 +0000
-Message-ID: <403092.patch.86ab9fcd5b31@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nushellPlugins.units: 0.1.5 -> 0.1.6
+Date: Wed, 30 Apr 2025 15:43:17 +0000
+Message-ID: <403092.patch.a254a50072cc@nixpkgs.nixlore.dev>
 In-Reply-To: <403092@nixpkgs.nixlore.dev>
 References: <403092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403092/commits/86ab9fcd5b31f4d6362c1f7e7e59b7ff61b4fbac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403092/commits/a254a50072cc89a1f9db6cf013fd298056d2cf79
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/idanarye/nu_plugin_skim/releases/tag/v0.14.0
+https://github.com/JosephTLyons/nu_plugin_units/releases/tag/v0.1.6
 Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/shells/nushell/plugins/skim.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/shells/nushell/plugins/units.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/shells/nushell/plugins/skim.nix b/pkgs/shells/nushell/plugins/skim.nix
-index 4f99cce8e1ac..848ac37a1270 100644
---- a/pkgs/shells/nushell/plugins/skim.nix
-+++ b/pkgs/shells/nushell/plugins/skim.nix
-@@ -13,17 +13,17 @@
+diff --git a/pkgs/shells/nushell/plugins/units.nix b/pkgs/shells/nushell/plugins/units.nix
+index f6aa34a02730..925b57b2ed32 100644
+--- a/pkgs/shells/nushell/plugins/units.nix
++++ b/pkgs/shells/nushell/plugins/units.nix
+@@ -11,16 +11,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "nu_plugin_skim";
--  version = "0.13.0";
-+  version = "0.14.0";
+   pname = "nushell_plugin_units";
+-  version = "0.1.5";
++  version = "0.1.6";
  
    src = fetchFromGitHub {
-     owner = "idanarye";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-cVD/al5KF4y7oV3OwtfhWEytCD+IVmWdSlGub1w6UYk=";
-+    hash = "sha256-bH+llby34lqnxZXdtTEBPiw50tvvY72h+YkRRdiXXTc=";
+     repo = "nu_plugin_units";
+     owner = "JosephTLyons";
+-    rev = "v${version}";
+-    hash = "sha256-Uw8OcfSETRceaoEnJP1B++v0SqGjzaYz1wCMVMe774s=";
++    tag = "v${version}";
++    hash = "sha256-1KyuUaWN+OiGpo8Ohc/8B+nisdb8uT+T3qBu+JbaVYo=";
    };
- 
    useFetchCargoVendor = true;
--  cargoHash = "sha256-CvBBBDi8AkSfCIcUyUH4e5DX5tija1KqE9z05lndNE4=";
-+  cargoHash = "sha256-VTnaEqIuvTalemVhc/GJnTCQh1DCWQrtoo7oGJBZMXs=";
+-  cargoHash = "sha256-3v9jP8nL0JqtC76igsCytkQAVTgWqzHH0KQX3o6bi0c=";
++  cargoHash = "sha256-LYVwFM8znN96LwOwRnauehrucSqHnKNPoMzl2HRczww=";
  
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [

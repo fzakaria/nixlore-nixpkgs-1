@@ -1,60 +1,32 @@
-From: "ThomasVitale" <ThomasVitale@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_kn_1.15.0_=E2=86=92_1.18.0?=
-Date: Wed, 30 Apr 2025 12:14:51 +0000
-Message-ID: <403037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.http: 0.3.0->0.4.0
+Date: Wed, 30 Apr 2025 12:16:25 +0000
+Message-ID: <403033.c2841787555@nixpkgs.nixlore.dev>
+In-Reply-To: <403033@nixpkgs.nixlore.dev>
+References: <403033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403037
-X-GitHub-Login: ThomasVitale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403033#issuecomment-2841787555
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-kn
-
-### Upstream version
-
-1.18.0
-
-### Nixpkgs version
-
-1.15.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@bryanasdev000
+Command: `nixpkgs-review pr 403033`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 7 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/403037
+- knot-resolver
+- knot-resolver.dev
+- lua51Packages.http
+- lua52Packages.http
+- lua53Packages.http
+- lua54Packages.http
+- luajitPackages.http

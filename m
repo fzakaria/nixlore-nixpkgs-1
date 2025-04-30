@@ -1,27 +1,81 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: fix platform-based condition
-Date: Wed, 30 Apr 2025 20:29:02 +0000
-Message-ID: <403106.rc2069395771@nixpkgs.nixlore.dev>
-In-Reply-To: <403106.rc2069127160@nixpkgs.nixlore.dev>
-References: <403106@nixpkgs.nixlore.dev> <403106.rc2069127160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
+Date: Wed, 30 Apr 2025 20:34:31 +0000
+Message-ID: <403098.c2843217280@nixpkgs.nixlore.dev>
+In-Reply-To: <403098@nixpkgs.nixlore.dev>
+References: <403098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403106#discussion_r2069395771
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#issuecomment-2843217280
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
-> @@ -88,7 +88,7 @@ python.pkgs.buildPythonApplication rec {
->          --replace-fail "/usr/local/lib/vec0" "${lib.getLib sqlite-vec}/lib/vec0${stdenv.hostPlatform.extensions.sharedLibrary}"
->  
->      ''
-> -    + lib.optionalString (stdenv.hostPlatform == "x86_64-linux") ''
-> +    + lib.optionalString stdenv.hostPlatform.isLinux ''
+## `nixpkgs-review` result
 
-> I would be reluctant to match on rocm-clang, since other packages in the chain could also be unsupported/broken as well.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-To clarify, `rocmPackages.clang` is the transitive input that only works on x86_64-linux?
+Command: `nixpkgs-review pr 403098`
 
-Sadly, we can't use `availableOn hostPlatform rocmPackages.clang` because that package doesn't declare `meta.platforms`. `availableOn` would always return `true`.
+Logs: https://github.com/RossSmyth/nixpkgs-review-gha/actions/runs/14763729850
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- libsupermesh
+- libsupermesh.dev
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- libsupermesh
+- libsupermesh.dev
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- libsupermesh
+- libsupermesh.dev
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- libsupermesh
+- libsupermesh.dev
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist

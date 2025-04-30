@@ -1,19 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lgogdownloader: disable GUI by default and enable build on darwin
-Date: Tue, 29 Apr 2025 18:57:45 +0000
-Message-ID: <396299.c2839912728@nixpkgs.nixlore.dev>
-In-Reply-To: <396299@nixpkgs.nixlore.dev>
-References: <396299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: 0.4.0 -> 0.5.0
+Date: Wed, 30 Apr 2025 16:39:11 +0000
+Message-ID: <396318.c2842599704@nixpkgs.nixlore.dev>
+In-Reply-To: <396318@nixpkgs.nixlore.dev>
+References: <396318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396299#issuecomment-2839912728
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396318#issuecomment-2842599704
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason for `lgogdownloader` not being able to build without `sandbox = relaxed` is in the Qt5 libraries:
-
-https://github.com/NixOS/nixpkgs/blob/3701dbcbc421a382eb884506120fc2240b026ee4/pkgs/development/libraries/qt-5/modules/qtbase.nix#L193-L195
-
-If `enableGui = false` the package can be built with `sandbox = true`.
+This doesn't build.

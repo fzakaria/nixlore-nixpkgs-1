@@ -1,49 +1,35 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
-Date: Mon, 28 Apr 2025 17:29:17 +0000
-Message-ID: <400088.rc2064152875@nixpkgs.nixlore.dev>
-In-Reply-To: <400088.rc2063584078@nixpkgs.nixlore.dev>
-References: <400088@nixpkgs.nixlore.dev> <400088.rc2063584078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Crossfire: fix python breakage, update server and client, add jxclient and editor
+Date: Wed, 30 Apr 2025 19:29:30 +0000
+Message-ID: <400098.rc2069319343@nixpkgs.nixlore.dev>
+In-Reply-To: <400098.patch.b622ce87a899@nixpkgs.nixlore.dev>
+References: <400098@nixpkgs.nixlore.dev> <400098.patch.b622ce87a899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2064152875
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400098#discussion_r2069319343
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chasemapper/package.nix b/pkgs/by-name/ch/chasemapper/package.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/cr/crossfire-jxclient/package.nix b/pkgs/by-name/cr/crossfire-jxclient/package.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +    mkdir -p $out/bin
-> +    cp -r chasemapper $out/
-> +    cp -r static $out/
-> +    cp -r templates $out/
-> +    install horusmapper.py $out/
-> +    echo "#!${bash}/bin/bash" > $out/bin/chasemapper
-> +    echo $out/horusmapper.py '"$@"' >> $out/bin/chasemapper
-> +    chmod +x $out/bin/chasemapper
+> +  patchPhase = ''
+> +    rm -rf sounds
+> +    ln -s ${sounds} sounds
+> +  '';
+> +
+> +  buildPhase = ''
+> +    gradle :createJar
+> +  '';
 
-Something like this?
-
-```
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin
-    cp -r chasemapper $out/
-    cp -r static $out/
-    cp -r templates $out/
-    install horusmapper.py $out/
-    cp (${
-      writeShellApplication {
-        name = "chasemapper";
-        text = "$out/horusmapper.py \"$@\"";
-      }
-    }) $out/bin/chasemapper
-
-    runHook postInstall
+```suggestion
+  buildPhase = ''
+  	runHook preBuild
+    gradle :createJar
+    runHook postBuild
   '';
 ```
 
-Not really sure how to do this properly. It's not working because `$out` isn't bound in the inner string
+The default phase provides these and so should the overwritten phase. The same holds for all phases you overwrite.

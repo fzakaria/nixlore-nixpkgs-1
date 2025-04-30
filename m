@@ -1,99 +1,153 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.codepy: 2019.1 -> 2025.1
-Date: Wed, 30 Apr 2025 15:39:41 +0000
-Message-ID: <403091.patch.8bef766ef7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.loopy: 2024.1 -> 2025.1
+Date: Wed, 30 Apr 2025 15:39:42 +0000
+Message-ID: <403091.patch.86324024c923@nixpkgs.nixlore.dev>
 In-Reply-To: <403091@nixpkgs.nixlore.dev>
 References: <403091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403091/commits/8bef766ef7ce908f8565f136cff12af7b8400fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403091/commits/86324024c9235db1b3a2dcad42b9721f2e416dc2
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/codepy/default.nix         | 52 +++++++++++++------
- 1 file changed, 36 insertions(+), 16 deletions(-)
+ .../python-modules/loopy/default.nix          | 90 +++++++++++++------
+ 1 file changed, 61 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/codepy/default.nix b/pkgs/development/python-modules/codepy/default.nix
-index edcda2857bc3..1dd2ae2dc370 100644
---- a/pkgs/development/python-modules/codepy/default.nix
-+++ b/pkgs/development/python-modules/codepy/default.nix
-@@ -2,40 +2,60 @@
+diff --git a/pkgs/development/python-modules/loopy/default.nix b/pkgs/development/python-modules/loopy/default.nix
+index f8833a60ddfb..8fb840487914 100644
+--- a/pkgs/development/python-modules/loopy/default.nix
++++ b/pkgs/development/python-modules/loopy/default.nix
+@@ -1,69 +1,101 @@
+ {
    lib,
++  stdenv,
    buildPythonPackage,
+-  codepy,
+-  cgen,
+-  colorama,
++  pythonOlder,
    fetchFromGitHub,
--  pytools,
--  appdirs,
--  six,
-+  hatchling,
-   cgen,
-+  numpy,
-+  pytools,
-+  platformdirs,
-+  typing-extensions,
-+  boost,
-+  ruff,
-+  pytestCheckHook,
 +  writableTmpDirAsHomeHook,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  pytools,
++  pymbolic,
+   genpy,
+-  immutables,
++  numpy,
++  cgen,
+   islpy,
++  codepy,
++  colorama,
+   mako,
+-  numpy,
+-  pymbolic,
+-  pyopencl,
+-  pyrsistent,
+-  pythonOlder,
+-  pytools,
+-  setuptools,
++  constantdict,
+   typing-extensions,
++
++  # optional-dependencies
++  pyopencl,
++  fparser,
++  ply,
++
++  # check
++  pocl,
++  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "codepy";
--  version = "2019.1";
--  format = "setuptools";
+   pname = "loopy";
+-  version = "2024.1";
 +  version = "2025.1";
-+  pyproject = true;
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
  
    src = fetchFromGitHub {
      owner = "inducer";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-viMfB/nDrvDA/IGRZEX+yXylxbbmqbh/fgdYXBzK0zM=";
-+    tag = "v${version}";
-+    hash = "sha256-PHIC3q9jQlRRoUoemVtyrl5hcZXMX28gRkI5Xpk9yBY=";
+     repo = "loopy";
+     tag = "v${version}";
+-    hash = "sha256-mU8vXEPR88QpJpzXZlZdDhMtlwIx5YpeYhXU8Vw2T9g=";
++    hash = "sha256-3Ebnje+EBw2Jdp2xLqffWx592OoUrSdRDXQkw6FpEzc=";
+     fetchSubmodules = true; # submodule at `loopy/target/c/compyte`
    };
  
--  buildInputs = [
--    pytools
--    six
-+  build-system = [
-+    hatchling
-+  ];
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
-+  dependencies = [
-     cgen
-+    numpy
++  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+ 
+   dependencies = [
+-    codepy
+-    cgen
+-    colorama
 +    pytools
-+    platformdirs
-+    typing-extensions
-+    # boost is needed for generating boostPython code
-+    boost
++    pymbolic
+     genpy
+-    immutables
++    numpy
++    cgen
+     islpy
++    codepy
++    colorama
+     mako
+-    numpy
+-    pymbolic
+-    pyopencl
+-    pyrsistent
+-    pytools
++    constantdict
+     typing-extensions
    ];
--  propagatedBuildInputs = [ appdirs ];
  
-   pythonImportsCheck = [ "codepy" ];
+-  postConfigure = ''
+-    export HOME=$(mktemp -d)
+-  '';
++  optional-dependencies = {
++    pyopencl = [
++      pyopencl
++    ];
++    fortran = [
++      fparser
++      ply
++    ];
++  };
  
--  # Tests are broken
+   pythonImportsCheck = [ "loopy" ];
+ 
+-  # pyopencl._cl.LogicError: clGetPlatformIDs failed: PLATFORM_NOT_FOUND_KHR
 -  doCheck = false;
 +  nativeCheckInputs = [
-+    ruff
++    pocl
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
++  ] ++ optional-dependencies.pyopencl;
++
++  disabledTests = [
++    # Fatal Python error: Illegal instruction on some cpus
++    "test_apps"
++    # test_axpy stuck
++    "test_axpy"
++    # https://github.com/inducer/loopy/issues/718
++    "test_local_parallel_scan"
++    "test_argmax"
 +  ];
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/inducer/codepy";
-     description = "Generate and execute native code at run time, from Python";
--    license = licenses.mit;
--    maintainers = with maintainers; [ atila ];
-+    changelog = "https://github.com/inducer/codepy/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    # Dynamic compilation and linking are so far only supported in Linux with the GNU toolchain.
-+    # See https://github.com/inducer/codepy/blob/c23f44dd3986f7d3d116df88dc5097404f639256/README.rst?plain=1#L14.
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ atila ];
+   meta = {
+     description = "Code generator for array-based code on CPUs and GPUs";
+     homepage = "https://github.com/inducer/loopy";
++    changelog = "https://github.com/inducer/loopy/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ tomasajt ];
    };
- }

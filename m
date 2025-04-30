@@ -1,28 +1,74 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrapNeovimUnstable: configure plugins via lua code instead of vimL
-Date: Wed, 30 Apr 2025 05:10:00 +0000
-Message-ID: <402968@nixpkgs.nixlore.dev>
+Subject: xscreensaver: password initialization failed
+Date: Wed, 30 Apr 2025 05:21:15 +0000
+Message-ID: <402969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402968
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402969
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Status Quo
+### Nixpkgs version
 
-The `wrapNeovimUnstable` function creates a lua init file for neovim from the `luaRcContent` parameter since #222907. Inside the `plugins` parameter the function accepts a list of attrsets which may have a `config` key.  But these config snippets are used as vimL code and are written into an extra vimL init file which is then sourced from the lua init file.
+- Unstable (25.05)
 
-# Feature Request
+### Describe the bug
 
-I would like to have the ability to add lua config code to the plugins list that is interpolated into the lua init file for neovim.
+When trying to unlock screensaver, I get a `password initialization failed` error. This broke after updating yesterday.
 
-I am unsure if that should be a new key in the plugins attrsets like `luaConfig` or if the semantics for the old key should be changed.  We could also add another key `vimLConfig` and deprecate the old `config` key.
+### Steps to reproduce
 
-# CC
+Configure xscreensaver and lock your screen, see error when unlocking.
 
-@teto, @NixOS/neovim
+### Expected behaviour
+
+A normal password prompt
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.12, NixOS, 25.05 (Warbler), 25.05.20250428.29335f2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.0-devpre20250427_dad17a5
+
+### Notify maintainers
+
+@7c6f434c
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/402968
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/402969

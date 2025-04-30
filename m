@@ -1,49 +1,57 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] gotosocial: 0.18.3 -> 0.19.0
-Date: Wed, 30 Apr 2025 22:09:12 +0000
-Message-ID: <403162.patch.b6c4e78c491a@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] libblake3: 1.8.0 -> 1.8.2 (fixed nix build)
+Date: Wed, 30 Apr 2025 22:09:13 +0000
+Message-ID: <403162.patch.323cd310c3f1@nixpkgs.nixlore.dev>
 In-Reply-To: <403162@nixpkgs.nixlore.dev>
 References: <403162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403162/commits/b6c4e78c491a0460093dd8a360ddbaf03c5557c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403162/commits/323cd310c3f16da4a577e55187cfda3bc0216cca
 X-GitHub-Login: phicyclist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/superseriousbusiness/gotosocial/releases/tag/v0.19.0
-Full changelog: https://github.com/superseriousbusiness/gotosocial/compare/v0.18.3...v0.19.0
-
-(cherry picked from commit 4880d3ae43d1c813c476ee70766a1132d0a4d3df)
+(cherry picked from commit e4c1dd71baf134ab416015ff675d55a03c9fdc80)
 ---
- pkgs/by-name/go/gotosocial/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libblake3/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 6a6f48c67f6d..639d0718a22b 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -9,11 +9,11 @@ let
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
+diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
+index 610f33071799..38b3f8c14738 100644
+--- a/pkgs/by-name/li/libblake3/package.nix
++++ b/pkgs/by-name/li/libblake3/package.nix
+@@ -10,25 +10,25 @@
  
--  version = "0.18.3";
-+  version = "0.19.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libblake3";
+-  version = "1.8.0";
++  version = "1.8.2";
  
-   web-assets = fetchurl {
-     url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
--    hash = "sha256-60aSiWHHHDxZggreqTVHip2Ld/PyN9T4k+NGjX/ONQc=";
-+    hash = "sha256-Ba497VKK30MWcLlR4CDDUrFZKWf/UXiSgeDr/f7fFkc=";
-   };
- in
- buildGoModule rec {
-@@ -23,7 +23,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
-     inherit owner repo;
-     tag = "v${version}";
--    hash = "sha256-fn3QrfTrKYWABRMF3imyoeVEpARl13fcq6Fu2GwsrcE=";
-+    hash = "sha256-ioIsa2L1w4z1b7tWFhHScmPwRRq0WLngIdm4r2eCveM=";
+     owner = "BLAKE3-team";
+     repo = "BLAKE3";
+     tag = finalAttrs.version;
+-    hash = "sha256-Krh0yVNZKL6Mb0McqWTIMNownsgM3MUEX2IP+F/fu+k=";
++    hash = "sha256-IABVErXWYQFXZcwsFKfQhm3ox7UZUcW5uzVrGwsSp94=";
    };
  
-   vendorHash = null;
+   sourceRoot = finalAttrs.src.name + "/c";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs =
+-    lib.optionals useTBB [
+-      # 2022.0 crashes on macOS at the moment
+-      tbb_2021_11
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ (darwinMinVersionHook "10.13") ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ (darwinMinVersionHook "10.13") ];
++
++  propagatedBuildInputs = lib.optionals useTBB [
++    # 2022.0 crashes on macOS at the moment
++    tbb_2021_11
++  ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "BLAKE3_USE_TBB" useTBB)

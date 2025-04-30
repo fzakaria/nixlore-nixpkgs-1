@@ -1,24 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/stage.nix: move most nixpkgs sets to variants
-Date: Wed, 30 Apr 2025 07:24:16 +0000
-Message-ID: <400351.rc2068045040@nixpkgs.nixlore.dev>
-In-Reply-To: <400351.rc2066125671@nixpkgs.nixlore.dev>
-References: <400351@nixpkgs.nixlore.dev> <400351.rc2066125671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.xgi: init at 0.10
+Date: Wed, 30 Apr 2025 09:27:56 +0000
+Message-ID: <400191.rc2068272672@nixpkgs.nixlore.dev>
+In-Reply-To: <400191.rc2060971124@nixpkgs.nixlore.dev>
+References: <400191@nixpkgs.nixlore.dev> <400191.rc2060971124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400351#discussion_r2068045040
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400191#discussion_r2068272672
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-> @@ -346,6 +346,8 @@
->    There is also a breaking change in the handling of CUDA. Instead of using a CUDA compatible jaxlib
->    as before, you can use plugins like `python3Packages.jax-cuda12-plugin`.
->  
-> +- Added `allowVariants` to gate availability of package sets like `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc.
+> diff --git a/pkgs/development/python-modules/xgi/default.nix b/pkgs/development/python-modules/xgi/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-0QchgZ1Egcx5/8vSJPGLlN13A0KC+Q3dbAhWVB77Hdk=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    hatchling
+> +    setuptools
 
-If this is to be used to build pkgsLLVM in CI, then I feat it will complicate matters if we want to use it to ensure that we don't have any nixpkgs-internal references to it - because the former needs it enabled, while the latter needs it disabled.
-
-The idea to create a different entrypoint for this kind of configuration seems better, hopefully it could allow us to do both.
+Haven't seen it in a while, yeah you are right

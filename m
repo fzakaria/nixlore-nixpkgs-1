@@ -1,36 +1,36 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] espansoPlugins.double-stroke-numbers: init at 1.0.0
-Date: Wed, 30 Apr 2025 21:19:14 +0000
-Message-ID: <403156.patch.c6320bc14b76@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] espansoPlugins.drug-names: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:19:15 +0000
+Message-ID: <403156.patch.98a77379c82f@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/c6320bc14b7694fe48667f4b85ce5e46778bb45b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/98a77379c82ff31e389bb84b780284537403d71d
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/double-stroke-numbers/default.nix | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/double-stroke-numbers/default.nix
+ .../es/espanso/plugins/drug-names/default.nix | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/drug-names/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/double-stroke-numbers/default.nix b/pkgs/by-name/es/espanso/plugins/double-stroke-numbers/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/drug-names/default.nix b/pkgs/by-name/es/espanso/plugins/drug-names/default.nix
 new file mode 100644
-index 000000000000..c37edf60e884
+index 000000000000..deb6104f1279
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/double-stroke-numbers/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/by-name/es/espanso/plugins/drug-names/default.nix
+@@ -0,0 +1,21 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "double-stroke-numbers";
-+  version = "1.0.0";
++  pname = "drug-names";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "espanso";
@@ -40,9 +40,7 @@ index 000000000000..c37edf60e884
 +  };
 +
 +  meta = {
-+    description = "Easy write double stroke numbers: 𝟙𝟚𝟛";
-+    homepage = "https://github.com/kopach/espanso-package-double-stroke-numbers";
-+    license = lib.licenses.mit;
++    description = "A quick autocompleteion which contains all US brand and generic drug names as of July 2022. Sourced from RxTerms202207";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

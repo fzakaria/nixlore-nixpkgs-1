@@ -1,35 +1,35 @@
 From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] espansoPlugins.k8s: init at 0.1.0
-Date: Wed, 30 Apr 2025 21:20:01 +0000
-Message-ID: <403156.patch.aa4c179c589d@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] espansoPlugins.kaimoji: init at 0.1.0
+Date: Wed, 30 Apr 2025 21:20:02 +0000
+Message-ID: <403156.patch.52b0bbf3bf53@nixpkgs.nixlore.dev>
 In-Reply-To: <403156@nixpkgs.nixlore.dev>
 References: <403156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/aa4c179c589d45378abd8996c39958de0a762f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156/commits/52b0bbf3bf53a6d56f8a89e296e650cde793bd7b
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/espanso/plugins/k8s/default.nix        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/es/espanso/plugins/k8s/default.nix
+ .../es/espanso/plugins/kaimoji/default.nix    | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/es/espanso/plugins/kaimoji/default.nix
 
-diff --git a/pkgs/by-name/es/espanso/plugins/k8s/default.nix b/pkgs/by-name/es/espanso/plugins/k8s/default.nix
+diff --git a/pkgs/by-name/es/espanso/plugins/kaimoji/default.nix b/pkgs/by-name/es/espanso/plugins/kaimoji/default.nix
 new file mode 100644
-index 000000000000..648f88f5f291
+index 000000000000..0df654085876
 --- /dev/null
-+++ b/pkgs/by-name/es/espanso/plugins/k8s/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/by-name/es/espanso/plugins/kaimoji/default.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkEspansoPlugin,
 +}:
 +mkEspansoPlugin {
-+  pname = "k8s";
++  pname = "kaimoji";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
@@ -40,7 +40,8 @@ index 000000000000..648f88f5f291
 +  };
 +
 +  meta = {
-+    description = "k8s shortcodes";
++    description = "A package providing Kaimoji expansions";
++    homepage = "https://github.com/pard68/kaimoji";
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +}

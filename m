@@ -1,29 +1,27 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goframe-gf: init at 2.9.3
-Date: Wed, 30 Apr 2025 12:16:47 +0000
-Message-ID: <402425.rc2068543521@nixpkgs.nixlore.dev>
-In-Reply-To: <402425@nixpkgs.nixlore.dev>
-References: <402425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
+Date: Wed, 30 Apr 2025 12:19:04 +0000
+Message-ID: <402086.rc2068546865@nixpkgs.nixlore.dev>
+In-Reply-To: <402086.rc2063641762@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev> <402086.rc2063641762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402425#discussion_r2068543521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2068546865
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goframe-cli/package.nix b/pkgs/by-name/go/goframe-cli/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
+> +    head -n2 ./pkl-cli/build/executable/jpkl | sed 's%java%${jdk}/bin/java%' > "$out/bin/pkl"
+> +    tail -n+3 ./pkl-cli/build/executable/jpkl >> "$out/bin/pkl"
+> +    chmod 755 "$out/bin/pkl"
 > +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
+> +    runHook postInstall
+> +  '';
 > +
-> +  meta = {
-> +    description = "gf is a powerful CLI tool for building GoFrame application with convenience.";
+> +  passthru.updateScript = nix-update-script { };
 
-```suggestion
-    description = "gf is a powerful CLI tool for building GoFrame application with convenience";
-```
+I actually tried and somehow the file was not available. I'll try again later today, maybe I missed something on the first try

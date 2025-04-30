@@ -1,41 +1,43 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python312Packages.python-mistralclient: 5.3.0 -> 5.4.0
-Date: Wed, 30 Apr 2025 22:40:07 +0000
-Message-ID: <403165.patch.b487e1250926@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python312Packages.python-troveclient: 8.6.0 -> 8.8.0
+Date: Wed, 30 Apr 2025 22:40:08 +0000
+Message-ID: <403165.patch.9bd58526cb2d@nixpkgs.nixlore.dev>
 In-Reply-To: <403165@nixpkgs.nixlore.dev>
 References: <403165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403165/commits/b487e125092675bc1e229b014ba0232cc455ad57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403165/commits/9bd58526cb2de2be6bbf6d0e9f74a951ed962834
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/python-mistralclient/compare/5.3.0...5.4.0
+Diff: https://github.com/openstack/python-troveclient/compare/refs/tags/8.6.0...refs/tags/8.8.0
 ---
- .../python-modules/python-mistralclient/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-troveclient/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-mistralclient/default.nix b/pkgs/development/python-modules/python-mistralclient/default.nix
-index dc763e1c54bc..e4af29877349 100644
---- a/pkgs/development/python-modules/python-mistralclient/default.nix
-+++ b/pkgs/development/python-modules/python-mistralclient/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/python-troveclient/default.nix b/pkgs/development/python-modules/python-troveclient/default.nix
+index a97b5a8081dc..1b87fe41f48b 100644
+--- a/pkgs/development/python-modules/python-troveclient/default.nix
++++ b/pkgs/development/python-modules/python-troveclient/default.nix
+@@ -25,16 +25,16 @@
  
  buildPythonPackage rec {
-   pname = "python-mistralclient";
--  version = "5.3.0";
-+  version = "5.4.0";
+   pname = "python-troveclient";
+-  version = "8.6.0";
++  version = "8.8.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
      owner = "openstack";
-     repo = "python-mistralclient";
-     rev = version;
--    hash = "sha256-Vi56+OlFU2Aj7yJ/cH5y0ZbzPhglTciJcTnkbA0S7Qo=";
-+    hash = "sha256-c1kMDyRNMZKnDvL993WvZSsjkXgYLM2+9KBmF+I4vnM=";
+     repo = "python-troveclient";
+     tag = version;
+-    hash = "sha256-6JviPG2ikKRqvW/eqPIHMvpV6GjqbaXYHhcOOpaIS4U=";
++    hash = "sha256-WBMXSZhkrKlEkVpy56zdBRzspUjUsj0dQ4OR250Fo+s=";
    };
  
    env.PBR_VERSION = version;

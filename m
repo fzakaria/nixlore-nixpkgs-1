@@ -1,27 +1,17 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Wed, 30 Apr 2025 14:43:44 +0000
-Message-ID: <402086.rc2068817594@nixpkgs.nixlore.dev>
-In-Reply-To: <402086.rc2063641762@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev> <402086.rc2063641762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pod2mdoc: 0.0.10 -> 0.2, fix non-BSD build
+Date: Wed, 30 Apr 2025 14:48:56 +0000
+Message-ID: <402376.r2807348916@nixpkgs.nixlore.dev>
+In-Reply-To: <402376@nixpkgs.nixlore.dev>
+References: <402376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2068817594
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402376#pullrequestreview-2807348916
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    head -n2 ./pkl-cli/build/executable/jpkl | sed 's%java%${jdk}/bin/java%' > "$out/bin/pkl"
-> +    tail -n+3 ./pkl-cli/build/executable/jpkl >> "$out/bin/pkl"
-> +    chmod 755 "$out/bin/pkl"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
+Approved.
 
-I will try in about 2 hours. Will let you know
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

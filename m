@@ -1,48 +1,22 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedscope: init at 1.22.2
-Date: Wed, 30 Apr 2025 15:13:55 +0000
-Message-ID: <402996.r2807443934@nixpkgs.nixlore.dev>
-In-Reply-To: <402996@nixpkgs.nixlore.dev>
-References: <402996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: fix update script
+Date: Wed, 30 Apr 2025 15:15:37 +0000
+Message-ID: <403032.c2842339382@nixpkgs.nixlore.dev>
+In-Reply-To: <403032@nixpkgs.nixlore.dev>
+References: <403032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402996#pullrequestreview-2807443934
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403032#issuecomment-2842339382
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> so in theory `nurl` shouldn't be used for go packages to do this.
 
-Works 👍 
-![image](https://github.com/user-attachments/assets/2649e53e-ce69-420d-b4a6-d76d2e5e36ef)
+I don't agree with the interpretation of docs making `nix-prefetch` mandatory [forbidding other solutions].
 
-Since there aren't any tests, adding a the version check hook as a smoke-test would be a good idea I think. Something like:
-```patch
-diff --git a/pkgs/by-name/sp/speedscope/package.nix b/pkgs/by-name/sp/speedscope/package.nix
-index 54e36294a34c..eef2bb0e8cc0 100644
---- a/pkgs/by-name/sp/speedscope/package.nix
-+++ b/pkgs/by-name/sp/speedscope/package.nix
-@@ -3,6 +3,7 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   git,
-+  versionCheckHook,
- }:
- 
- buildNpmPackage rec {
-@@ -47,6 +48,11 @@ buildNpmPackage rec {
-     rm lib/node_modules/speedscope/node_modules/.bin/sshpk*
-   '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "A fast, interactive web-based viewer for performance profiles";
-     homepage = "https://github.com/jlfwong/speedscope";
-```
+Since `nurl` works. And `nix-prefetch` requires extra patching for it to work. And `nix-prefetch` is [badly maintained](https://github.com/msteen/nix-prefetch/issues/54) [[4 years](https://github.com/msteen/nix-prefetch/commit/a4773bfd1a799902990419bee5abd7f91b2f64cf) no update].
+I'd rather stick to `nurl` here.
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+CC @figsoda @rorosen

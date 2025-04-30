@@ -1,21 +1,19 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.logrotate: remove deprecated options
-Date: Wed, 30 Apr 2025 06:52:43 +0000
-Message-ID: <402692.c2840986272@nixpkgs.nixlore.dev>
-In-Reply-To: <402692@nixpkgs.nixlore.dev>
-References: <402692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-basedpyright: init at 0-unstable-2025-04-30
+Date: Wed, 30 Apr 2025 06:53:42 +0000
+Message-ID: <402981.r2805932757@nixpkgs.nixlore.dev>
+In-Reply-To: <402981@nixpkgs.nixlore.dev>
+References: <402981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402692#issuecomment-2840986272
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402981#pullrequestreview-2805932757
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I realized this deprecation errors doesnt allow me to run this command:
->
-> `nix eval .#nixosConfigurations.ymir.config.services.logrotate --json`
+Approved.
 
-Why does this fail?
+LGTM
 
-Removing these `mkRemovedOptionModule` won't break anything and will just make any upgrade from very old nixos errors more troublesome to debug, so it's not really a problem, but I think it's just papering over another bug...
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

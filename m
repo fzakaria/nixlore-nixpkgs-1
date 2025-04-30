@@ -1,47 +1,55 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] Reanimate pandoc on i686
-Date: Wed, 30 Apr 2025 17:03:51 +0000
-Message-ID: <403111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.cborg: fix build on 32-bit platforms
+Date: Wed, 30 Apr 2025 17:03:52 +0000
+Message-ID: <403111.patch.423ea6a07c33@nixpkgs.nixlore.dev>
+In-Reply-To: <403111@nixpkgs.nixlore.dev>
+References: <403111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403111/commits/423ea6a07c33d6b87034ac5802ef8b5eb3fd8a1e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hate this ecosystem.
+Otherwise we can't build pandoc (pandoc -> tls -> serialise -> cborg).
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
+ .../haskell-modules/configuration-common.nix  | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403111
-base-commit: b55cf0262f92be12893ca2ab4576a988918af086
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 15aefb6b77c2..28c3d245c935 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2602,7 +2602,28 @@ self: super:
+   # Overly strict bounds on tasty-quickcheck (test suite) (< 0.11)
+   hashable = doJailbreak super.hashable;
+   # https://github.com/well-typed/cborg/issues/340
+-  cborg = doJailbreak super.cborg;
++  cborg = lib.pipe super.cborg [
++    doJailbreak
++    # Fix build on 32-bit: https://github.com/well-typed/cborg/pull/322
++    (appendPatches (
++      lib.optionals pkgs.stdenv.hostPlatform.is32bit [
++        (pkgs.fetchpatch {
++          name = "cborg-i686-1.patch";
++          url = "https://github.com/well-typed/cborg/commit/a4757c46219afe6d235652ae642786f2e2977020.patch";
++          sha256 = "01n0x2l605x7in9hriz9asmzsfb5f8d6zkwgypckfj1r18qbs2hj";
++          includes = [ "**/Codec/CBOR/**" ];
++          stripLen = 1;
++        })
++        (pkgs.fetchpatch {
++          name = "cborg-i686-2.patch";
++          url = "https://github.com/well-typed/cborg/commit/94a856e4e544a5bc7f927cfb728de385d6260af4.patch";
++          sha256 = "03iz85gsll38q5bl3m024iv7yb1k5sisly7jvgf66zic8fbvkhcn";
++          includes = [ "**/Codec/CBOR/**" ];
++          stripLen = 1;
++        })
++      ]
++    ))
++  ];
+   # Doesn't compile with tasty-quickcheck == 0.11 (see issue above)
+   serialise = dontCheck super.serialise;
+   # https://github.com/Bodigrim/data-array-byte/issues/1

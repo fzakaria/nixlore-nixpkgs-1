@@ -1,27 +1,27 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lasuite-docs: init
-Date: Wed, 30 Apr 2025 14:48:56 +0000
-Message-ID: <401798.rc2068835331@nixpkgs.nixlore.dev>
-In-Reply-To: <401798.rc2067589301@nixpkgs.nixlore.dev>
-References: <401798@nixpkgs.nixlore.dev> <401798.rc2067589301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
+Date: Wed, 30 Apr 2025 14:51:53 +0000
+Message-ID: <401723.rc2068843273@nixpkgs.nixlore.dev>
+In-Reply-To: <401723.rc2063584440@nixpkgs.nixlore.dev>
+References: <401723@nixpkgs.nixlore.dev> <401723.rc2063584440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401798#discussion_r2068835331
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#discussion_r2068843273
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
-> @@ -0,0 +1,576 @@
+> diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
+> @@ -107,101 +80,38 @@ mkDerivation rec {
 > [...]
-> +          {
-> +            COLLABORATION_LOGGING = true;
-> +          }
-> +        '';
-> +        description = ''
-> +          Configuration options of collaboration server.
 > +
-> +          See https://github.com/suitenumerique/docs/blob/v${cfg.collaborationServer.package.version}/docs/env.md
+> +      sed -i 's|/usr/bin/env perl|"${perl}/bin/perl"|' contrib/openssl-cmake/CMakeLists.txt
+>  
+>        substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
+> -        --replace 'git rev-parse --show-toplevel' '$src'
+> -      substituteInPlace utils/check-style/check-duplicate-includes.sh \
+> -        --replace 'git rev-parse --show-toplevel' '$src'
+> +        --replace-fail '$(git rev-parse --show-toplevel)' "/build/$sourceRoot"
 
-I agree with you.
+That should do it https://discourse.nixos.org/t/how-to-reference-src-directory-in-nix/18956

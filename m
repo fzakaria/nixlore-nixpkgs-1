@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] frigate: fix platform-based condition
-Date: Wed, 30 Apr 2025 21:02:49 +0000
-Message-ID: <403106.closed.1746046969@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 21:02:52 +0000
+Message-ID: <403106.reopened.1746046972@nixpkgs.nixlore.dev>
 In-Reply-To: <403106@nixpkgs.nixlore.dev>
 References: <403106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

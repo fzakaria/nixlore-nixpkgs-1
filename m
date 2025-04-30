@@ -1,17 +1,15 @@
-From: "complexspaces" <complexspaces@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.10.72 -> 8.10.75
-Date: Wed, 30 Apr 2025 16:13:22 +0000
-Message-ID: <403083.c2842522100@nixpkgs.nixlore.dev>
-In-Reply-To: <403083@nixpkgs.nixlore.dev>
-References: <403083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] google-chrome: 135.0.7049.114 -> 136.0.7103.59
+Date: Wed, 30 Apr 2025 16:19:43 +0000
+Message-ID: <403097.merged.1746029983@nixpkgs.nixlore.dev>
+In-Reply-To: <403097@nixpkgs.nixlore.dev>
+References: <403097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403083#issuecomment-2842522100
-X-GitHub-Login: complexspaces
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403097
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there, 1Password engineer here (not from the release team though, sorry!),
-
-The release team is working on a `8.10.75` release that will be out later today for all desktop platforms (so both Linux and macOS for `nixpkgs`). It is identical to the previous `.74` release but should smooth over the CDN problems that `.74` had (and continues to have) with a new version identifier and filename. I'd recommend waiting for that just out of caution and to avoid extra churn here.
+Merged into release-24.11 as 8be093c54fcb81a2e0d5c7ccd4518516f7d1b9e1.

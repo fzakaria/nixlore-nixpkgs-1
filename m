@@ -1,19 +1,15 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-client-cli: 1.22.2 -> 1.22.3
-Date: Wed, 30 Apr 2025 07:14:33 +0000
-Message-ID: <402951.r2806027899@nixpkgs.nixlore.dev>
-In-Reply-To: <402951@nixpkgs.nixlore.dev>
-References: <402951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-firmware: fix loongarch64-linux build
+Date: Wed, 30 Apr 2025 07:16:03 +0000
+Message-ID: <402778.merged.1745997363@nixpkgs.nixlore.dev>
+In-Reply-To: <402778@nixpkgs.nixlore.dev>
+References: <402778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402951#pullrequestreview-2806027899
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402778
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>
+Merged into master as 4b3d03710d27bbd39a5e6fc2a7ea98071bcd3ab1.

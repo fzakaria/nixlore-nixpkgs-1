@@ -1,19 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: set ozone-platform-hint=auto for wayland
-Date: Wed, 30 Apr 2025 15:40:06 +0000
-Message-ID: <403005.c2842422791@nixpkgs.nixlore.dev>
-In-Reply-To: <403005@nixpkgs.nixlore.dev>
-References: <403005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_28: 2.28.2 -> 2.28.3
+Date: Wed, 30 Apr 2025 15:41:52 +0000
+Message-ID: <402977.r2807541240@nixpkgs.nixlore.dev>
+In-Reply-To: <402977@nixpkgs.nixlore.dev>
+References: <402977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403005#issuecomment-2842422791
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402977#pullrequestreview-2807541240
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tl;dr Cursor breaks under wayland with the "auto" flag -- it never renders the editor. (They've hacked up vscode itself and broke something.)
+Approved.
 
-Thanks for the PR. I recently changed the platform hint away from auto to x11 as "auto" was preventing the editor from opening under wayland. (Some older versions of chromium break under an "auto" platform hint flag; cursor is a bit behind in its vscode base.)
-
-Can you describe the bug for me? Please include details of your system (including window manager and your specific use case.)
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

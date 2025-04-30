@@ -1,57 +1,33 @@
-From: "ilys" <185637611+ilyist@users.noreply.github.com>
+From: "generic-internet-user" <generic-internet-user@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonlight: 1.3.14 -> 1.3.16
-Date: Wed, 30 Apr 2025 19:55:32 +0000
-Message-ID: <403145.patch.0de31cfe1b94@nixpkgs.nixlore.dev>
-In-Reply-To: <403145@nixpkgs.nixlore.dev>
-References: <403145@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-screensaver: Display power management timeouts not triggering with xf86-video-intel Xorg driver by default
+Date: Wed, 30 Apr 2025 19:59:19 +0000
+Message-ID: <403100.c2843133243@nixpkgs.nixlore.dev>
+In-Reply-To: <403100@nixpkgs.nixlore.dev>
+References: <403100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403145/commits/0de31cfe1b94f99a1ead920648374de56a1a9228
-X-GitHub-Login: ilyist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403100#issuecomment-2843133243
+X-GitHub-Login: generic-internet-user
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonlight/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Ok, so I was actually writing a reply to this when this came up; this is `xf86-video-intel` weirdness apparently. On login, `xset q` actually returns this:
+```sh
+$ xset q
+...
+...
+DPMS (Display Power Management Signaling):
+  Standby: 60    Suspend: 0    Off: 120
+  DPMS is Disabled
+```
 
-diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
-index 290b5baba453..0e0c64946b9c 100644
---- a/pkgs/by-name/mo/moonlight/package.nix
-+++ b/pkgs/by-name/mo/moonlight/package.nix
-@@ -6,16 +6,15 @@
-   fetchFromGitHub,
-   nix-update-script,
- }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "moonlight";
--  version = "1.3.14";
-+  version = "1.3.16";
- 
-   src = fetchFromGitHub {
-     owner = "moonlight-mod";
-     repo = "moonlight";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FmQS8DqjgOyfEth8tpUlJoduo6rAv28PwLGv90J3rcM=";
-+    hash = "sha256-aLx/HDrnGTgcRZFs5kiiz173yi/RnARERDKIq+p4OJw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     buildInputs = [ nodejs_22 ];
- 
--    hash = "sha256-I+zRCUqJabpGJRFBGW0NrM9xzyzeCjioF54zlCpynBU=";
-+    hash = "sha256-Z/OypVPARLrSfvp9U2sPdgv194nj/f2VBxcxwtvaU5Q=";
-   };
- 
-   env = {
-     NODE_ENV = "production";
-     MOONLIGHT_BRANCH = "stable";
--    MOONLIGHT_VERSION = "v${finalAttrs.version}";
-+    MOONLIGHT_VERSION = "v${finalAttrs.version} (nixpkgs)";
-   };
- 
-   patches = [
+whereas on my AMD machines (i.e. ones with actually maintained drivers, though really I should be using modesetting on this one too but... no) it gives `DPMS is Enabled`. I can then run `xset dpms force on`, which makes it work, even honors the timeouts and turns off... until you touch the sliders again, then it disables DPMS again, and also the values don't change until the next session.
+
+vm works as expected (hash matches) since it's using modesetting instead; the values changed as expected and the timeouts did indeed take effect.
+
+I'm not going to bother with gpu passthrough to get `xf86-video-intel` in a VM for reproduction purposes so I'll assume that this is either the driver being weird due to being ancient, or `xfce4-screensaver` just not trusting it anymore and breaking it on purpose (might look through [the repo](https://gitlab.xfce.org/apps/xfce4-screensaver/) for it later if I care enough to see if this is the case, probably won't tho).
+
+In the meantime, an autostart script that runs `xset dpms force on` at startup is sufficient enough for me, since I don't _really_ need to change the values all that frequently (actually want to manage that declaratively through home-manager's xfconf module), not closing this though for obvious reasons.
+
+TL;DR This is what I get for using an ancient driver that everybody's sort of assumed is long dead (and it basically is), but which does [that one single thing](https://gitlab.freedesktop.org/xorg/xserver/-/issues/928) better than the "intended" one (just that one thing. modesetting is better in all the other ways), so I'm using it anyway. Surprised that distros still have the thing in their repos to this day anyway.

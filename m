@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openfga-sdk: init at 0.9.1
-Date: Wed, 30 Apr 2025 16:51:19 +0000
-Message-ID: <391096.r2807774100@nixpkgs.nixlore.dev>
-In-Reply-To: <391096@nixpkgs.nixlore.dev>
-References: <391096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
+Date: Wed, 30 Apr 2025 19:35:47 +0000
+Message-ID: <391544.c2843079903@nixpkgs.nixlore.dev>
+In-Reply-To: <391544@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391096#pullrequestreview-2807774100
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#issuecomment-2843079903
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+@roberth @infinisil  I've rebase this PR and added some tests

@@ -1,12 +1,12 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.openai: 1.69.0 -> 1.76.2
-Date: Wed, 30 Apr 2025 18:42:18 +0000
-Message-ID: <397418.c2842958538@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 19:15:29 +0000
+Message-ID: <397418.c2843030360@nixpkgs.nixlore.dev>
 In-Reply-To: <397418@nixpkgs.nixlore.dev>
 References: <397418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397418#issuecomment-2842958538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397418#issuecomment-2843030360
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,28 +19,30 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 397418`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
-  :fast_forward: 96 packages marked as broken and skipped:
+  :fast_forward: 104 packages marked as broken and skipped:
 
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
 - khoj
 - khoj.dist
 - mealie
 - mealie.dist
-- open-webui
-- open-webui.dist
 - private-gpt
 - private-gpt.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
 - python312Packages.great-expectations
 - python312Packages.great-expectations.dist
 - python312Packages.haystack-ai
 - python312Packages.haystack-ai.dist
-- python312Packages.lida
-- python312Packages.lida.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 - python312Packages.llama-index
 - python312Packages.llama-index-agent-openai
 - python312Packages.llama-index-agent-openai.dist
@@ -107,27 +109,39 @@ Command: `nixpkgs-review pr 397418`
 - python312Packages.llama-index.dist
 - python312Packages.llama-parse
 - python312Packages.llama-parse.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
 - python312Packages.private-gpt
 - python312Packages.private-gpt.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
 - python313Packages.great-expectations
 - python313Packages.great-expectations.dist
 - python313Packages.haystack-ai
 - python313Packages.haystack-ai.dist
-- python313Packages.lida
-- python313Packages.lida.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- seagoat
+- seagoat.dist
+- vectorcode
+- vectorcode.dist
+- vllm
+- vllm.dist
 
-  :x: 4 packages failed to build:
+  :x: 10 packages failed to build:
 
 - python312Packages.fnllm
 - python312Packages.fnllm.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
 - python313Packages.fnllm
 - python313Packages.fnllm.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
 
-  :white_check_mark: 222 packages built:
+  :white_check_mark: 221 packages built:
 
 - aider-chat (python312Packages.aider-chat)
 - aider-chat-with-bedrock
@@ -142,8 +156,11 @@ Command: `nixpkgs-review pr 397418`
 - chatblade.dist
 - checkov
 - checkov.dist
+- frigate
+- gnome-frog
 - gpt-cli
 - gpt-cli.dist
+- home-assistant-component-tests.openai_conversation
 - imaginer
 - lacus
 - lacus.dist
@@ -153,14 +170,14 @@ Command: `nixpkgs-review pr 397418`
 - llm.dist (python312Packages.llm.dist)
 - mlflow-server
 - mlflow-server.dist
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
 - openai (python312Packages.openai)
 - openai.dist (python312Packages.openai.dist)
 - pentestgpt
 - pentestgpt.dist
 - python312Packages.banks
 - python312Packages.banks.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
 - python312Packages.databricks-sdk
 - python312Packages.databricks-sdk.dist
 - python312Packages.great-tables
@@ -178,8 +195,6 @@ Command: `nixpkgs-review pr 397418`
 - python312Packages.langchain-aws.dist
 - python312Packages.langchain-azure-dynamic-sessions
 - python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
 - python312Packages.langchain-core
@@ -211,6 +226,8 @@ Command: `nixpkgs-review pr 397418`
 - python312Packages.langgraph.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
+- python312Packages.lida
+- python312Packages.lida.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
 - python312Packages.llm-anthropic
@@ -229,8 +246,6 @@ Command: `nixpkgs-review pr 397418`
 - python312Packages.llm-openai-plugin.dist
 - python312Packages.llmx
 - python312Packages.llmx.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
 - python312Packages.mlflow
 - python312Packages.mlflow.dist
 - python312Packages.ploomber-core
@@ -247,6 +262,8 @@ Command: `nixpkgs-review pr 397418`
 - python312Packages.smolagents.dist
 - python312Packages.speechrecognition
 - python312Packages.speechrecognition.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
 - python313Packages.banks
 - python313Packages.banks.dist
 - python313Packages.databricks-sdk
@@ -285,7 +302,6 @@ Command: `nixpkgs-review pr 397418`
 - python313Packages.langchain-text-splitters
 - python313Packages.langchain-text-splitters.dist
 - python313Packages.langchain.dist
-- python313Packages.langgraph
 - python313Packages.langgraph-checkpoint
 - python313Packages.langgraph-checkpoint-postgres
 - python313Packages.langgraph-checkpoint-postgres.dist
@@ -294,9 +310,10 @@ Command: `nixpkgs-review pr 397418`
 - python313Packages.langgraph-checkpoint.dist
 - python313Packages.langgraph-prebuilt
 - python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
+- python313Packages.lida
+- python313Packages.lida.dist
 - python313Packages.litellm
 - python313Packages.litellm.dist
 - python313Packages.llm
@@ -317,10 +334,10 @@ Command: `nixpkgs-review pr 397418`
 - python313Packages.llm.dist
 - python313Packages.llmx
 - python313Packages.llmx.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
 - python313Packages.mlflow
 - python313Packages.mlflow.dist
+- python313Packages.open-interpreter
+- python313Packages.open-interpreter.dist
 - python313Packages.openai
 - python313Packages.openai.dist
 - python313Packages.ploomber-core
@@ -333,12 +350,10 @@ Command: `nixpkgs-review pr 397418`
 - python313Packages.sagemaker-mlflow.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
 - python313Packages.speechrecognition
 - python313Packages.speechrecognition.dist
-- seagoat
-- seagoat.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
 - shell-genie
 - shell-genie.dist
 - shell-gpt
@@ -349,5 +364,3 @@ Command: `nixpkgs-review pr 397418`
 - textlsp.dist
 - tftui
 - tftui.dist
-- vectorcode
-- vectorcode.dist

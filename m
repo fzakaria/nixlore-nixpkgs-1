@@ -1,15 +1,27 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] zoom-us: use `buildFHSEnv`, update, `xdg-desktop-portal`, minor improvements
-Date: Wed, 30 Apr 2025 00:00:24 +0000
-Message-ID: <397036.c2840488189@nixpkgs.nixlore.dev>
-In-Reply-To: <397036@nixpkgs.nixlore.dev>
-References: <397036@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 00:02:49 +0000
+Message-ID: <397036.rc2067625259@nixpkgs.nixlore.dev>
+In-Reply-To: <397036.rc2067562669@nixpkgs.nixlore.dev>
+References: <397036@nixpkgs.nixlore.dev> <397036.rc2067562669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397036#issuecomment-2840488189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397036#discussion_r2067625259
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll gladly merge changes which reduce the default closure size without impeding the Zoom functionality. If you don't use `xdg-desktop` integration, one fast closure reduction is to override with `xdgDesktopPortalSupport = false`.
+> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+> @@ -2,245 +2,165 @@
+> [...]
+> +      pkgs.lxqt.xdg-desktop-portal-lxqt
+> +      pkgs.plasma5Packages.xdg-desktop-portal-kde
+> +      pkgs.xdg-desktop-portal
+> +      pkgs.xdg-desktop-portal-gnome
+> +      pkgs.xdg-desktop-portal-gtk
+> +      pkgs.xdg-desktop-portal-hyprland
+> +      pkgs.xdg-desktop-portal-wlr
+> +      pkgs.xdg-desktop-portal-xapp
+
+@spiage here's the list that's causing your ⚠️ bloat indicators ⚠️ to go off.

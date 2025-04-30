@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.13.10 -> 0.13.12
-Date: Wed, 30 Apr 2025 11:07:08 +0000
-Message-ID: <403020.merged.1746011228@nixpkgs.nixlore.dev>
-In-Reply-To: <403020@nixpkgs.nixlore.dev>
-References: <403020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodeinfo: 0.3.2 -> 1.0.0
+Date: Wed, 30 Apr 2025 11:09:11 +0000
+Message-ID: <402862.merged.1746011351@nixpkgs.nixlore.dev>
+In-Reply-To: <402862@nixpkgs.nixlore.dev>
+References: <402862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403020
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402862
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 372d58609f64493f296e8b6e8cd8800c1c83259f.
+Merged into master as 983900d81dc56cb37f1bf055090f3a3cc55ba4ac.

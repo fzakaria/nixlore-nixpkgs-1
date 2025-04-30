@@ -1,12 +1,12 @@
 From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] some-sass-language-server: init at 2.1.2
-Date: Wed, 30 Apr 2025 03:40:12 +0000
-Message-ID: <400904.rc2067803359@nixpkgs.nixlore.dev>
-In-Reply-To: <400904.patch.3983e23beb3a@nixpkgs.nixlore.dev>
-References: <400904@nixpkgs.nixlore.dev> <400904.patch.3983e23beb3a@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2025 03:42:46 +0000
+Message-ID: <400904.rc2067804783@nixpkgs.nixlore.dev>
+In-Reply-To: <400904.rc2067803359@nixpkgs.nixlore.dev>
+References: <400904@nixpkgs.nixlore.dev> <400904.rc2067803359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400904#discussion_r2067803359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400904#discussion_r2067804783
 X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    package = lib.importJSON ./package.json;
 > +    packageLock = lib.importJSON ./package-lock.json;
 
-> can we utilize the package-lock.json file in the repository root
-
-I tried and hit https://github.com/nrwl/nx/issues/22445 which breaks building this package. `importNpmLock` and `fetchNpmDeps` did not work well either. I already stripped a few devDependencies from package.json, and I also hate committing package-lock.json. If you have a better approach, I'd be ecstatic.
-
-> Finally, what is the intended purpose of the package.json file in this context?
-
-https://github.com/NixOS/nixpkgs/pull/319501#discussion_r1762615329
+Your reply inspired me to take a look again at https://www.npmjs.com/package/some-sass-language-server?activeTab=code  It already has the compiled js file. May be this pull request should be rewritten.

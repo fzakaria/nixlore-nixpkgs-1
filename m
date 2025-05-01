@@ -1,41 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
-Date: Thu, 01 May 2025 13:37:33 +0000
-Message-ID: <374302.r2809775823@nixpkgs.nixlore.dev>
-In-Reply-To: <374302@nixpkgs.nixlore.dev>
-References: <374302@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 13:40:00 +0000
+Message-ID: <374302.rc2070281165@nixpkgs.nixlore.dev>
+In-Reply-To: <374302.rc2070261046@nixpkgs.nixlore.dev>
+References: <374302@nixpkgs.nixlore.dev> <374302.rc2070261046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#pullrequestreview-2809775823
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#discussion_r2070281165
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/va/vala-panel-appmenu/package.nix b/pkgs/by-name/va/vala-panel-appmenu/package.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "vala-panel-appmenu";
+> +  version = "25.04";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "vala-panel-project";
+> +    repo = "vala-panel-appmenu";
+> +    tag = finalAttrs.version;
 
-I like what you did with the enable flags, but one of them is just broken for now. Why include it? And some other nits.
-
-## `nixpkgs-review` result for [#374302](https://github.com/NixOS/nixpkgs/pull/374302)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 374302`
-
-Logs: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/14776131383
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- astal.tray
-- vala-panel-appmenu
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- astal.tray
-- vala-panel-appmenu
+Why? The recommended approach is the exact opposite

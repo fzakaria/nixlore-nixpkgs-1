@@ -1,95 +1,26 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] petsc: fixup petscvariable; add external package superlu_dist
-Date: Thu, 01 May 2025 17:05:40 +0000
-Message-ID: <400357.c2845264716@nixpkgs.nixlore.dev>
-In-Reply-To: <400357@nixpkgs.nixlore.dev>
-References: <400357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.26.0_=E2=86=92_2.27.0,_patch_for_?= =?utf-8?q?Qt_6.9_compatibility?=
+Date: Thu, 01 May 2025 17:10:29 +0000
+Message-ID: <400297.c2845277562@nixpkgs.nixlore.dev>
+In-Reply-To: <400297@nixpkgs.nixlore.dev>
+References: <400297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400357#issuecomment-2845264716
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400297#issuecomment-2845277562
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400357`
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14779012472
+Command: `nixpkgs-review pr 400297`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 1 package built:
 
-- getdp
-- petsc
-- pflotran
-- precice
-- python312Packages.petsc4py
-- python312Packages.pyprecice
-- python312Packages.pyprecice.dist
-- python312Packages.slepc4py
-- python313Packages.petsc4py
-- python313Packages.pyprecice
-- python313Packages.pyprecice.dist
-- python313Packages.slepc4py
-- slepc
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 13 packages built:
-
-- getdp
-- petsc
-- pflotran
-- precice
-- python312Packages.petsc4py
-- python312Packages.pyprecice
-- python312Packages.pyprecice.dist
-- python312Packages.slepc4py
-- python313Packages.petsc4py
-- python313Packages.pyprecice
-- python313Packages.pyprecice.dist
-- python313Packages.slepc4py
-- slepc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- petsc
-- pflotran
-- precice
-- python312Packages.petsc4py
-- python312Packages.pyprecice
-- python312Packages.pyprecice.dist
-- python312Packages.slepc4py
-- python313Packages.petsc4py
-- python313Packages.pyprecice
-- python313Packages.pyprecice.dist
-- python313Packages.slepc4py
-- slepc
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 12 packages failed to build:
-
-- petsc
-- pflotran
-- precice
-- python312Packages.petsc4py
-- python312Packages.pyprecice
-- python312Packages.pyprecice.dist
-- python312Packages.slepc4py
-- python313Packages.petsc4py
-- python313Packages.pyprecice
-- python313Packages.pyprecice.dist
-- python313Packages.slepc4py
-- slepc
+- mozillavpn

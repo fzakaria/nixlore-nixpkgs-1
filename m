@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowfi: mpris feature only on Linux
-Date: Thu, 01 May 2025 20:11:38 +0000
-Message-ID: <400729.merged.1746130298@nixpkgs.nixlore.dev>
-In-Reply-To: <400729@nixpkgs.nixlore.dev>
-References: <400729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] functiontrace: add functiontrace-server dependency
+Date: Thu, 01 May 2025 20:17:38 +0000
+Message-ID: <400768.c2845681167@nixpkgs.nixlore.dev>
+In-Reply-To: <400768@nixpkgs.nixlore.dev>
+References: <400768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400729
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400768#issuecomment-2845681167
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae6167e05eefae7bf9a8f7c29ed69637f38fa99e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400768`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.functiontrace
+- python312Packages.functiontrace.dist
+- python313Packages.functiontrace
+- python313Packages.functiontrace.dist

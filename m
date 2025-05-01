@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: refactor version,src
-Date: Thu, 01 May 2025 15:58:52 +0000
-Message-ID: <403085.c2845133736@nixpkgs.nixlore.dev>
-In-Reply-To: <403085@nixpkgs.nixlore.dev>
-References: <403085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2025.3.31 -> 2025.4.30
+Date: Thu, 01 May 2025 16:03:41 +0000
+Message-ID: <403178.merged.1746115421@nixpkgs.nixlore.dev>
+In-Reply-To: <403178@nixpkgs.nixlore.dev>
+References: <403178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403085#issuecomment-2845133736
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan : I think all of it, minus the `cc` line and a s/PR/patch/.
+Merged into master as b9395fec3b5e73ab4b83f26ff4dbb1c1cfb5bc15.

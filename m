@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kranich" <kranich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apkid: 2.1.5 -> 3.0.0
-Date: Thu, 01 May 2025 07:20:35 +0000
-Message-ID: <401906.merged.1746084035@nixpkgs.nixlore.dev>
-In-Reply-To: <401906@nixpkgs.nixlore.dev>
-References: <401906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.vim-tmux-navigator: unstable-2022-08-21 -> unstable-2025-04-25
+Date: Thu, 01 May 2025 07:36:11 +0000
+Message-ID: <401761.c2844260769@nixpkgs.nixlore.dev>
+In-Reply-To: <401761@nixpkgs.nixlore.dev>
+References: <401761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401906
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401761#issuecomment-2844260769
+X-GitHub-Login: kranich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb9685b2dc6723273c03c55130892396c2859a93.
+Fixes #158146

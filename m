@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valgrind: 3.24.0 -> 3.25.1
-Date: Thu, 01 May 2025 08:54:39 +0000
-Message-ID: <403251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valgrind: 3.24.0 -> 3.25.1
+Date: Thu, 01 May 2025 08:54:40 +0000
+Message-ID: <403251.patch.7df377ecf54b@nixpkgs.nixlore.dev>
+In-Reply-To: <403251@nixpkgs.nixlore.dev>
+References: <403251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403251/commits/7df377ecf54b9399f49c01fee665ca749273095d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,34 @@ Content-Transfer-Encoding: 8bit
 Changes:
 - https://sourceforge.net/p/valgrind/mailman/message/59177043/
 - https://sourceforge.net/p/valgrind/mailman/message/59185954/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/va/valgrind/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403251
-base-commit: 2f9b7c6c97d4d8e105fa481b1ed7f2e8c6a6ac2a
+diff --git a/pkgs/by-name/va/valgrind/package.nix b/pkgs/by-name/va/valgrind/package.nix
+index c180de124d6b..91a4196fcf63 100644
+--- a/pkgs/by-name/va/valgrind/package.nix
++++ b/pkgs/by-name/va/valgrind/package.nix
+@@ -11,20 +11,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "valgrind";
+-  version = "3.24.0";
++  version = "3.25.1";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/pub/${pname}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-ca7iAr3vGuc4mMz36cMVE0+n22wkYGOvxQOu9wLsA70=";
++    hash = "sha256-Yd640HJ7RcJo79wbO2yeZ5zZfL9e5LKNHerXyLeica8=";
+   };
+ 
+   patches = [
+-    # Fix build on ELFv2 powerpc64
+-    # https://bugs.kde.org/show_bug.cgi?id=398883
+-    (fetchurl {
+-      url = "https://github.com/void-linux/void-packages/raw/3e16b4606235885463fc9ab45b4c120f1a51aa28/srcpkgs/valgrind/patches/elfv2-ppc64-be.patch";
+-      sha256 = "NV/F+5aqFZz7+OF5oN5MUTpThv4H5PEY9sBgnnWohQY=";
+-    })
+     # Fix checks on Musl.
+     # https://bugs.kde.org/show_bug.cgi?id=453929
+     (fetchpatch {

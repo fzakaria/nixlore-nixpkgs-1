@@ -1,15 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_smtp4dev_3.6.1_=E2=86=92_3.8.6?=
-Date: Thu, 01 May 2025 13:22:55 +0000
-Message-ID: <403182.c2844839474@nixpkgs.nixlore.dev>
-In-Reply-To: <403182@nixpkgs.nixlore.dev>
-References: <403182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] Reanimate pandoc on i686
+Date: Thu, 01 May 2025 13:25:57 +0000
+Message-ID: <403111.merged.1746105957@nixpkgs.nixlore.dev>
+In-Reply-To: <403111@nixpkgs.nixlore.dev>
+References: <403111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403182#issuecomment-2844839474
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403111
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR to solve this issue.
+Merged into staging-next as 6e0ce81324f5c184d3430ccf480915037bc51d63.

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zeshi09" <zeshi09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.msprime: 1.3.3 -> 1.3.4
-Date: Thu, 01 May 2025 20:31:18 +0000
-Message-ID: <403370.merged.1746131478@nixpkgs.nixlore.dev>
-In-Reply-To: <403370@nixpkgs.nixlore.dev>
-References: <403370@nixpkgs.nixlore.dev>
+Subject: Re: Package request: jxscout
+Date: Thu, 01 May 2025 20:31:20 +0000
+Message-ID: <403287.c2845708723@nixpkgs.nixlore.dev>
+In-Reply-To: <403287@nixpkgs.nixlore.dev>
+References: <403287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403370
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403287#issuecomment-2845708723
+X-GitHub-Login: zeshi09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a97881789109b9c320ce7304f63ff8d986859f.
+> Please don't assign others in issues unless they've requested to be assigned.
+
+Okay, I'm sorry. it's just that these developers are involved in building burpsuite. and I really hoped that it would be useful to them, as well as that they could help.

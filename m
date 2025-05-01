@@ -1,22 +1,31 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: refactor, support non-crates.io registries
-Date: Thu, 01 May 2025 00:46:19 +0000
-Message-ID: <399775.c2843816433@nixpkgs.nixlore.dev>
-In-Reply-To: <399775@nixpkgs.nixlore.dev>
-References: <399775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rapid-photo-downloader: 0.9.34 -> 0.9.36
+Date: Thu, 01 May 2025 17:57:50 +0000
+Message-ID: <399667.c2845368946@nixpkgs.nixlore.dev>
+In-Reply-To: <399667@nixpkgs.nixlore.dev>
+References: <399667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399775#issuecomment-2843816433
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399667#issuecomment-2845368946
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I couldn't find a public non-crates-io registry
-> 
-> The one I used to test an issue a while back was: https://crates.polomack.eu/ (https://github.com/Hirevo/alexandrie-index)
+## `nixpkgs-review` result
 
-I have also since found https://github.com/rust-lang/staging.crates.io-index
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Sadly, both of these seem to be git-based registry indexes.
-It would be great if I could test the sparse protocol as well...
+Command: `nixpkgs-review pr 399667`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.pymediainfo
+- python312Packages.pymediainfo.dist
+- python313Packages.pymediainfo
+- python313Packages.pymediainfo.dist
+- rapid-photo-downloader
+- rapid-photo-downloader.dist

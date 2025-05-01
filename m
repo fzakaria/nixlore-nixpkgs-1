@@ -1,45 +1,55 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sx: fix cross patching
-Date: Thu, 01 May 2025 00:29:20 +0000
-Message-ID: <403184.patch.8ad110ac304a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] wifi-qr: fix cross patching
+Date: Thu, 01 May 2025 00:29:21 +0000
+Message-ID: <403184.patch.69c74ba1fe7e@nixpkgs.nixlore.dev>
 In-Reply-To: <403184@nixpkgs.nixlore.dev>
 References: <403184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403184/commits/8ad110ac304aa196eebfb3e909ca69fcb79720f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403184/commits/69c74ba1fe7e7ec3ca82d1a3c589df0d530d8dd4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sx/sx/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/wi/wifi-qr/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sx/sx/package.nix b/pkgs/by-name/sx/sx/package.nix
-index 5bbb60e52aba..0bd42715c42e 100644
---- a/pkgs/by-name/sx/sx/package.nix
-+++ b/pkgs/by-name/sx/sx/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   makeDesktopItem,
-   patsh,
+diff --git a/pkgs/by-name/wi/wifi-qr/package.nix b/pkgs/by-name/wi/wifi-qr/package.nix
+index acae6659f6af..8871d0113e74 100644
+--- a/pkgs/by-name/wi/wifi-qr/package.nix
++++ b/pkgs/by-name/wi/wifi-qr/package.nix
+@@ -12,6 +12,10 @@
+   stdenvNoCC,
+   xdg-utils,
+   zbar,
 +  coreutils,
-   xorg,
-   nixosTests,
++  gnused,
++  gnugrep,
++  file,
  }:
-@@ -24,12 +25,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ patsh ];
- 
-   buildInputs = [
-+    coreutils # needed for cross
-     xorg.xauth
-     xorg.xorgserver
+ stdenvNoCC.mkDerivation (finalAttr: {
+   pname = "wifi-qr";
+@@ -37,6 +41,12 @@ stdenvNoCC.mkDerivation (finalAttr: {
+     qrencode
+     xdg-utils
+     zbar
++    # needed for cross
++    # TODO: somehow splice the packages in stdenvNoCC.initialPath and use that
++    coreutils
++    gnugrep
++    gnused
++    file
    ];
  
-   postInstall = ''
--    patsh -f $out/bin/sx -s ${builtins.storeDir}
-+    patsh -f $out/bin/sx -s ${builtins.storeDir} --path "$HOST_PATH"
+   nativeBuildInputs = [
+@@ -74,7 +84,7 @@ stdenvNoCC.mkDerivation (finalAttr: {
+     runHook preFixup
  
-     install -Dm755 -t $out/share/xsessions ${
-       makeDesktopItem {
+     patchShebangs $out/bin/wifi-qr
+-    patsh -f $out/bin/wifi-qr -s ${builtins.storeDir}
++    patsh -f $out/bin/wifi-qr -s ${builtins.storeDir} --path "$HOST_PATH"
+ 
+     runHook postFixup
+   '';

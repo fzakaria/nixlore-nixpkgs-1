@@ -1,59 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.devito: 4.8.15 -> 4.8.16
-Date: Thu, 01 May 2025 14:59:32 +0000
-Message-ID: <403323.c2845010621@nixpkgs.nixlore.dev>
-In-Reply-To: <403323@nixpkgs.nixlore.dev>
-References: <403323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.171.0 -> 1.0.0
+Date: Thu, 01 May 2025 15:01:25 +0000
+Message-ID: <403060.closed.1746111685@nixpkgs.nixlore.dev>
+In-Reply-To: <403060@nixpkgs.nixlore.dev>
+References: <403060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403323#issuecomment-2845010621
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403060
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403323`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
+Closed without merging.

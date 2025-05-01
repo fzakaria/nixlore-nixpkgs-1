@@ -1,30 +1,17 @@
-From: "gilice" <104317939+gilice@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluffychat: maintainers: drop gilice
-Date: Thu, 01 May 2025 15:22:43 +0000
-Message-ID: <403341.patch.f1c80663d385@nixpkgs.nixlore.dev>
-In-Reply-To: <403341@nixpkgs.nixlore.dev>
-References: <403341@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: switch fails in bastion-host scenario
+Date: Thu, 01 May 2025 15:24:01 +0000
+Message-ID: <403282.c2845060892@nixpkgs.nixlore.dev>
+In-Reply-To: <403282@nixpkgs.nixlore.dev>
+References: <403282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403341/commits/f1c80663d38564f37fa1450a1141d3aa6c7f4cca
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403282#issuecomment-2845060892
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluffychat/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> What do you think about supporting both?
 
-diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
-index 0686fb8fb4a5..7973f138768a 100644
---- a/pkgs/by-name/fl/fluffychat/package.nix
-+++ b/pkgs/by-name/fl/fluffychat/package.nix
-@@ -48,7 +48,6 @@ flutter327.buildFlutterApplication (
-       mainProgram = "fluffychat";
-       maintainers = with maintainers; [
-         mkg20001
--        gilice
-         tebriel
-       ];
-       platforms = [
+I think we can just partially restore this code: https://github.com/NixOS/nixpkgs/pull/364698/files#diff-9eab35de8f3c30f0642e4161f02e7362347759ee917c49d07913fd36702e50bfL147-L165. This basically does what we want.

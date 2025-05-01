@@ -1,19 +1,15 @@
-From: "ilyagr" <ilyagr@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: 4.0.0 -> 4.0.3; add changelog
-Date: Thu, 01 May 2025 18:46:03 +0000
-Message-ID: <403110.c2845469936@nixpkgs.nixlore.dev>
-In-Reply-To: <403110@nixpkgs.nixlore.dev>
-References: <403110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/buffybox: 3.2.0-unstable-2025-03-16 -> 3.3.0
+Date: Thu, 01 May 2025 18:47:16 +0000
+Message-ID: <403179.c2845472593@nixpkgs.nixlore.dev>
+In-Reply-To: <403179@nixpkgs.nixlore.dev>
+References: <403179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403110#issuecomment-2845469936
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403179#issuecomment-2845472593
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Update:** I decided to move this question to https://github.com/NixOS/nixpkgs/pull/403390#issuecomment-2845494607.
-
-~~Why didn't some part of Nix or Hydra notice that the hash didn't match the tag? I expected that it would, and was confused.~~
-
-~~In other words, how could the package even build with this PR? How could Nix even find the file with the old hash if it was provided with the new tag, and thus presumably used a new URL?~~
+There seems to be an issue with the agent. You're not getting re-prompted till the unit fails. I'll have to do some changes to the test

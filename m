@@ -1,198 +1,51 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/xen: dehardcode the .pad section from the UKI builder
-Date: Thu, 01 May 2025 22:45:44 +0000
-Message-ID: <403478.patch.31d340501d1e@nixpkgs.nixlore.dev>
-In-Reply-To: <403478@nixpkgs.nixlore.dev>
-References: <403478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libepoxy: propagate buildInputs
+Date: Thu, 01 May 2025 22:45:51 +0000
+Message-ID: <403479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403478/commits/31d340501d1e21ff9fa84f23b1a77c96ba9428b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403479
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream, intentionally or not, no longer appends the EFI image
-with a .pad section for us to hook the rest of the UKI to. This
-simply dehardcodes .pad from the awk script, instead using the
-very last section in the binary. (Currently .reloc)
+Some packages that depend on libepoxy fail to build due to libGL and libX11 not being present during the build. One example is `qemu_xen` (or really any QEMU built with GL support), as it's built with libepoxy, which links against libGL, but since libGL isn't present, the build fails.
 
-Co-authored-by: Yaroslav Bolyukin <iam@lach.pw>
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Going to `staging` due to the NixOS tests (QEMU), as well as literally everything that depends on GTK and Qt.
+
+ZHF: #403336
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../virtualisation/xen-boot-builder.sh        | 166 ++++++++++++++++++
- 1 file changed, 166 insertions(+)
- create mode 100755 nixos/modules/virtualisation/xen-boot-builder.sh
 
-diff --git a/nixos/modules/virtualisation/xen-boot-builder.sh b/nixos/modules/virtualisation/xen-boot-builder.sh
-new file mode 100755
-index 000000000000..d5b0ffdc12ad
---- /dev/null
-+++ b/nixos/modules/virtualisation/xen-boot-builder.sh
-@@ -0,0 +1,166 @@
-+# This script is called by ./xen-dom0.nix to create the Xen boot entries.
-+# shellcheck shell=bash
-+
-+# Handle input argument and exit if the flag is invalid. See virtualisation.xen.efi.bootBuilderVerbosity below.
-+[[ $# -ne 1 ]] && echo -e "\e[1;31merror:\e[0m xenBootBuilder must be called with exactly one verbosity argument. See the \e[1;34mvirtualisation.xen.efi.bootBuilderVerbosity\e[0m option." && exit 1
-+case "$1" in
-+    "quiet") true ;;
-+    "default" | "info") echo -n "Installing Xen Project Hypervisor boot entries..." ;;
-+    "debug") echo -e "\e[1;34mxenBootBuilder:\e[0m called with the '$1' flag" ;;
-+    *)
-+        echo -e "\e[1;31merror:\e[0m xenBootBuilder was called with an invalid argument. See the \e[1;34mvirtualisation.xen.efi.bootBuilderVerbosity\e[0m option."
-+        exit 2
-+        ;;
-+esac
-+
-+# Get the current Xen generations and store them in an array. This will be used
-+# for displaying the diff later, if xenBootBuilder was called with `info`.
-+# We also delete the current Xen entries here, as they'll be rebuilt later if
-+# the corresponding NixOS generation still exists.
-+mapfile -t preGenerations < <(find "$efiMountPoint"/loader/entries -type f -name 'xen-*.conf' | sort -V | sed 's_/loader/entries/nixos_/loader/entries/xen_g;s_^.*/xen_xen_g;s_.conf$__g')
-+if [ "$1" = "debug" ]; then
-+    if ((${#preGenerations[@]} == 0)); then
-+        echo -e "\e[1;34mxenBootBuilder:\e[0m no previous Xen entries."
-+    else
-+        echo -e "\e[1;34mxenBootBuilder:\e[0m deleting the following stale xen entries:" && for debugGen in "${preGenerations[@]}"; do echo "                - $debugGen"; done
-+    fi
-+fi
-+
-+# Cleanup all Xen entries.
-+rm -f "$efiMountPoint"/{loader/entries/xen-*.conf,efi/nixos/xen-*.efi}
-+
-+# Main array for storing which generations exist in $efiMountPoint after
-+# systemd-boot-builder.py builds the main entries.
-+mapfile -t gens < <(find "$efiMountPoint"/loader/entries -type f -name 'nixos-*.conf' | sort -V)
-+[ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m found the following NixOS boot entries:" && for debugGen in "${gens[@]}"; do echo "                - $debugGen"; done
-+
-+# This is the main loop that installs the Xen entries.
-+for gen in "${gens[@]}"; do
-+
-+    # We discover the path to Bootspec through the init attribute in the entries,
-+    # as it is equivalent to $toplevel/init.
-+    bootspecFile="$(sed -nr 's/^options init=(.*)\/init.*$/\1/p' "$gen")/boot.json"
-+    [ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m processing bootspec file $bootspecFile"
-+
-+    # We do nothing if the Bootspec for the current $gen does not contain the Xen
-+    # extension, which is added as a configuration attribute below.
-+    if grep -sq '"org.xenproject.bootspec.v1"' "$bootspecFile"; then
-+        [ "$1" = "debug" ] && echo -e "                \e[1;32msuccess:\e[0m found Xen entries in $gen."
-+
-+        # TODO: Support DeviceTree booting. Xen has some special handling for DeviceTree
-+        # attributes, which will need to be translated in a boot script similar to this
-+        # one. Having a DeviceTree entry is rare, and it is not always required for a
-+        # successful boot, so we don't fail here, only warn with `debug`.
-+        if grep -sq '"devicetree"' "$bootspecFile"; then
-+            echo -e "\n\e[1;33mwarning:\e[0m $gen has a \e[1;34morg.nixos.systemd-boot.devicetree\e[0m Bootspec entry. Xen currently does not support DeviceTree, so this value will be ignored in the Xen boot entries, which may cause them to \e[1;31mfail to boot\e[0m."
-+        else
-+            [ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m no DeviceTree entries found in $gen."
-+        fi
-+
-+        # Prepare required attributes for `xen.cfg/xen.conf`. It inherits the name of
-+        # the corresponding nixos generation, substituting `nixos` with `xen`:
-+        # `xen-$profile-generation-$number-specialisation-$specialisation.{cfg,conf}`
-+        xenGen=$(echo "$gen" | sed 's_/loader/entries/nixos_/loader/entries/xen_g;s_^.*/xen_xen_g;s_.conf$__g')
-+        bootParams=$(jq -re '."org.xenproject.bootspec.v1".xenParams | join(" ")' "$bootspecFile")
-+        kernel=$(jq -re '."org.nixos.bootspec.v1".kernel | sub("^/nix/store/"; "") | sub("/bzImage"; "-bzImage.efi")' "$bootspecFile")
-+        kernelParams=$(jq -re '."org.nixos.bootspec.v1".kernelParams | join(" ")' "$bootspecFile")
-+        initrd=$(jq -re '."org.nixos.bootspec.v1".initrd | sub("^/nix/store/"; "") | sub("/initrd"; "-initrd.efi")' "$bootspecFile")
-+        init=$(jq -re '."org.nixos.bootspec.v1".init' "$bootspecFile")
-+        title=$(sed -nr 's/^title (.*)$/\1/p' "$gen")
-+        version=$(sed -nr 's/^version (.*)$/\1/p' "$gen")
-+        machineID=$(sed -nr 's/^machine-id (.*)$/\1/p' "$gen")
-+        sortKey=$(sed -nr 's/^sort-key (.*)$/\1/p' "$gen")
-+
-+        # Write `xen.cfg` to a temporary location prior to UKI creation.
-+        tmpCfg=$(mktemp)
-+        [ "$1" = "debug" ] && echo -ne "\e[1;34mxenBootBuilder:\e[0m writing $xenGen.cfg to temporary file..."
-+        cat > "$tmpCfg" << EOF
-+[global]
-+default=xen
-+
-+[xen]
-+options=$bootParams
-+kernel=$kernel init=$init $kernelParams
-+ramdisk=$initrd
-+EOF
-+        [ "$1" = "debug" ] && echo -e "done."
-+
-+        # Create Xen UKI for $generation. Most of this is lifted from
-+        # https://xenbits.xenproject.org/docs/unstable/misc/efi.html.
-+        [ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m making Xen UKI..."
-+        xenEfi=$(jq -re '."org.xenproject.bootspec.v1".xen' "$bootspecFile")
-+        finalSection=$(objdump --header "$xenEfi" | tail -n 2 | head -n 1 | grep -Eo '\.[a-z]*')
-+        padding=$(objdump --header --section="$finalSection" "$xenEfi" | awk -v section="$finalSection" '$0 ~ section { printf("0x%016x\n", and(strtonum("0x"$3) + strtonum("0x"$4) + 0xfff, compl(0xfff)))};')
-+        [ "$1" = "debug" ] && echo "               - padding: $padding"
-+        objcopy \
-+            --add-section .config="$tmpCfg" \
-+            --change-section-vma .config="$padding" \
-+            "$xenEfi" \
-+            "$efiMountPoint"/EFI/nixos/"$xenGen".efi
-+        [ "$1" = "debug" ] && echo -e "               - \e[1;32msuccessfully built\e[0m $xenGen.efi"
-+        rm -f "$tmpCfg"
-+
-+        # Write `xen.conf`.
-+        [ "$1" = "debug" ] && echo -ne "\e[1;34mxenBootBuilder:\e[0m writing $xenGen.conf to EFI System Partition..."
-+        cat > "$efiMountPoint"/loader/entries/"$xenGen".conf << EOF
-+title $title (with Xen Hypervisor)
-+version $version
-+efi /EFI/nixos/$xenGen.efi
-+machine-id $machineID
-+sort-key $sortKey
-+EOF
-+        [ "$1" = "debug" ] && echo -e "done."
-+
-+    # Sometimes, garbage collection weirdness causes a generation to still exist in
-+    # the loader entries, but its Bootspec file was deleted. We consider such a
-+    # generation to be invalid, but we don't write extra code to handle this
-+    # situation, as supressing grep's error messages above is quite enough, and the
-+    # error message below is still technically correct, as no Xen can be found in
-+    # something that does not exist.
-+    else
-+        [ "$1" = "debug" ] && echo -e "                \e[1;33mwarning:\e[0m \e[1;31mno Xen found\e[0m in $gen."
-+    fi
-+done
-+
-+# Counterpart to the preGenerations array above. We use it to diff the
-+# generations created/deleted when callled with the `info` argument.
-+mapfile -t postGenerations < <(find "$efiMountPoint"/loader/entries -type f -name 'xen-*.conf' | sort -V | sed 's_/loader/entries/nixos_/loader/entries/xen_g;s_^.*/xen_xen_g;s_.conf$__g')
-+
-+# In the event the script does nothing, guide the user to debug, as it'll only
-+# ever run when Xen is enabled, and it makes no sense to enable Xen and not have
-+# any hypervisor boot entries.
-+if ((${#postGenerations[@]} == 0)); then
-+    case "$1" in
-+        "default" | "info") echo "none found." && echo -e "If you believe this is an error, set the \e[1;34mvirtualisation.xen.efi.bootBuilderVerbosity\e[0m option to \e[1;34m\"debug\"\e[0m and rebuild to print debug logs." ;;
-+        "debug") echo -e "\e[1;34mxenBootBuilder:\e[0m wrote \e[1;31mno generations\e[0m. Most likely, there were no generations with a valid \e[1;34morg.xenproject.bootspec.v1\e[0m entry." ;;
-+    esac
-+
-+# If the script is successful, change the default boot, say "done.", write a
-+# diff, or print the total files written, depending on the argument this script
-+# was called with. We use some dumb dependencies here, like `diff` or `bat` for
-+# colourisation, but they're only included  with the `info` argument.
-+#
-+# It's also fine to change the default here, as this runs after the
-+# `systemd-boot-builder.py` script, which overwrites the file, and this script
-+# does not run after an user disables the Xen module.
-+else
-+    sed --in-place 's/^default nixos-/default xen-/g' "$efiMountPoint"/loader/loader.conf
-+    case "$1" in
-+        "default" | "info") echo "done." ;;
-+        "debug") echo -e "\e[1;34mxenBootBuilder:\e[0m \e[1;32msuccessfully wrote\e[0m the following generations:" && for debugGen in "${postGenerations[@]}"; do echo "                - $debugGen"; done ;;
-+    esac
-+    if [ "$1" = "info" ]; then
-+        if [[ ${#preGenerations[@]} == "${#postGenerations[@]}" ]]; then
-+            echo -e "\e[1;33mNo Change:\e[0m Xen Project Hypervisor boot entries were refreshed, but their contents are identical."
-+        else
-+            echo -e "\e[1;32mSuccess:\e[0m Changed the following boot entries:"
-+            # We briefly unset errexit and pipefail here, as GNU diff has no option to not fail when files differ.
-+            set +o errexit
-+            set +o pipefail
-+            diff <(echo "${preGenerations[*]}" | tr ' ' '\n') <(echo "${postGenerations[*]}" | tr ' ' '\n') -U 0 | grep --invert-match --extended-regexp '^(@@|---|\+\+\+).*' | sed '1{/^-$/d}' | bat --language diff --theme ansi --paging=never --plain
-+            true
-+            set -o errexit
-+            set -o pipefail
-+        fi
-+    fi
-+fi
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403479
+base-commit: dc791e3dbb81095e66e72a30a7f6a10d4d2b88f4

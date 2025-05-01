@@ -1,24 +1,26 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: fix update script
-Date: Thu, 01 May 2025 19:03:03 +0000
-Message-ID: <403379.rc2070671065@nixpkgs.nixlore.dev>
-In-Reply-To: <403379.rc2070650152@nixpkgs.nixlore.dev>
-References: <403379@nixpkgs.nixlore.dev> <403379.rc2070650152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boa: 0.17.3 -> 0.20
+Date: Thu, 01 May 2025 19:04:33 +0000
+Message-ID: <403371.c2845519576@nixpkgs.nixlore.dev>
+In-Reply-To: <403371@nixpkgs.nixlore.dev>
+References: <403371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403379#discussion_r2070671065
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403371#issuecomment-2845519576
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gildas/update.py b/pkgs/by-name/gi/gildas/update.py
-> @@ -85,11 +85,14 @@ def get_hash(srcVersion):
->      """
->  
->      url = f"http://www.iram.fr/~gildas/dist/gildas-src-{srcVersion}.tar.xz"
-> -    srcHash = (
-> -        subprocess.check_output(["nix-prefetch-url", url, "--unpack"]).decode().strip()
-> +    srcHash = subprocess.check_output(["nix-prefetch-url", url]).decode().strip()
+## `nixpkgs-review` result
 
-The new version of the update patch convert the hash returned by `nix-prefetch-url` in SRI format, which is I think what it is required. I did check that the package updates correctly (no more hash mismatch).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403371`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- boa

@@ -1,15 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] navidrome: 0.55.1 -> 0.55.2
-Date: Wed, 30 Apr 2025 18:58:42 +0000
-Message-ID: <400123.closed.1746039522@nixpkgs.nixlore.dev>
-In-Reply-To: <400123@nixpkgs.nixlore.dev>
-References: <400123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] puredata: fix build on darwin
+Date: Thu, 01 May 2025 02:37:22 +0000
+Message-ID: <400553.c2843951806@nixpkgs.nixlore.dev>
+In-Reply-To: <400553@nixpkgs.nixlore.dev>
+References: <400553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400123
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400553#issuecomment-2843951806
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved! Are we just waiting on a maintainer to merge now?

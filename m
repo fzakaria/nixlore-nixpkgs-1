@@ -1,17 +1,42 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.devpi-ldap: init at 2.1.1-unstable 2023-11-28
-Date: Wed, 30 Apr 2025 19:05:48 +0000
-Message-ID: <379434.r2808138029@nixpkgs.nixlore.dev>
-In-Reply-To: <379434@nixpkgs.nixlore.dev>
-References: <379434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ctestCheckHook: init, {pdal,gifticlib,zynaddsubfx}: migrate to ctestCheckHook
+Date: Thu, 01 May 2025 12:27:36 +0000
+Message-ID: <379426.c2844745283@nixpkgs.nixlore.dev>
+In-Reply-To: <379426@nixpkgs.nixlore.dev>
+References: <379426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379434#pullrequestreview-2808138029
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426#issuecomment-2844745283
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ofborg queue for `x86_64-linux` seems overwhelmed. Can we just `nixpkgs-review` this?
 
-Could you add pytestCheckHook? It looks like are are tests in the repo.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379426`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- ctestCheckHook
+- entwine
+- gifticlib
+- grass
+- nixpkgs-manual
+- pdal
+- qgis
+- qgis-ltr
+- saga
+- zynaddsubfx
+- zynaddsubfx-fltk
+- zynaddsubfx-fltk.doc
+- zynaddsubfx-ntk
+- zynaddsubfx-ntk.doc
+- zynaddsubfx.doc

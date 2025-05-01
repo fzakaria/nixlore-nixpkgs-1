@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruffle: 0-nightly-2025-04-22 -> 0-nightly-2025-05-01
-Date: Thu, 01 May 2025 22:29:28 +0000
-Message-ID: <403475.patch.76ec7dee2c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <403475@nixpkgs.nixlore.dev>
-References: <403475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
+Date: Thu, 01 May 2025 22:33:49 +0000
+Message-ID: <403308.r2810871323@nixpkgs.nixlore.dev>
+In-Reply-To: <403308@nixpkgs.nixlore.dev>
+References: <403308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403475/commits/76ec7dee2c7e09210a260d1850cdecd389eee243
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#pullrequestreview-2810871323
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruffle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index b8f8eafd5dbb..76a0c47c198b 100644
---- a/pkgs/by-name/ru/ruffle/package.nix
-+++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -23,17 +23,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
--  version = "0-nightly-2025-04-22";
-+  version = "0-nightly-2025-05-01";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = "ruffle";
-     tag = lib.strings.removePrefix "0-" finalAttrs.version;
--    hash = "sha256-jOTwDH5R1OfsRIeGBo/LquAuQzbKiD8NrHcB76zB5eg=";
-+    hash = "sha256-EHX+S0+RZSOktAqgkczlJPbAoEa+cj2EllvhJRLAbK8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-oDFB4cWcrzXRG5VOIsblf4/mERJQfRew67MDSXyW644=";
-+  cargoHash = "sha256-VwV7REm61mj7IqpX58qm0a8leVBRqJpkB6y1EBsxPaw=";
-   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
- 
-   env =
+tested on `x86_64-linux`
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

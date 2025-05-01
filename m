@@ -1,52 +1,41 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cc-wrapper: add loongarch64 gcc.arch variants to isGccArchSupported
-Date: Thu, 01 May 2025 02:27:12 +0000
-Message-ID: <403201.patch.24df6aa12a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cc-wrapper: add -m{,no-}strict-align and -mcmodel parameter
+Date: Thu, 01 May 2025 02:27:13 +0000
+Message-ID: <403201.patch.ff97a3df3b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <403201@nixpkgs.nixlore.dev>
 References: <403201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201/commits/24df6aa12a4c600e637071cab1efc964d86d5aae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201/commits/ff97a3df3b0fa33d666c49510e582323953d8af6
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cc-wrapper/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/build-support/cc-wrapper/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index b9df3fc1b2b0..5304203e342c 100644
+index 5304203e342c..22109523d312 100644
 --- a/pkgs/build-support/cc-wrapper/default.nix
 +++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -199,6 +199,14 @@ let
-         znver3 = versionAtLeast ccVersion "11.0";
-         znver4 = versionAtLeast ccVersion "13.0";
-         znver5 = versionAtLeast ccVersion "14.0";
-+
-+        # LoongArch64
-+        # https://gcc.gnu.org/gcc-12/changes.html#loongarch
-+        # la464 was added together with loongarch64 support
-+        # https://gcc.gnu.org/gcc-14/changes.html#loongarch
-+        "la64v1.0" = versionAtLeast ccVersion "14.0";
-+        "la64v1.1" = versionAtLeast ccVersion "14.0";
-+        la664 = versionAtLeast ccVersion "14.0";
-       }
-       .${arch} or true
-     else if isClang then
-@@ -223,6 +231,14 @@ let
-         znver3 = versionAtLeast ccVersion "12.0";
-         znver4 = versionAtLeast ccVersion "16.0";
-         znver5 = versionAtLeast ccVersion "19.1";
-+
-+        # LoongArch64
-+        # https://releases.llvm.org/16.0.0/tools/clang/docs/ReleaseNotes.html#loongarch-support
-+        # la464 was added together with loongarch64 support
-+        # https://releases.llvm.org/19.1.0/tools/clang/docs/ReleaseNotes.html#loongarch-support
-+        "la64v1.0" = versionAtLeast ccVersion "19.1";
-+        "la64v1.1" = versionAtLeast ccVersion "19.1";
-+        la664 = versionAtLeast ccVersion "19.1";
-       }
-       .${arch} or true
-     else
+@@ -332,7 +332,17 @@ let
+     ++ optional (targetPlatform ? gcc.fpu) "-mfpu=${targetPlatform.gcc.fpu}"
+     ++ optional (targetPlatform ? gcc.mode) "-mmode=${targetPlatform.gcc.mode}"
+     ++ optional (targetPlatform ? gcc.thumb) "-m${thumb}"
+-    ++ optional (tune != null) "-mtune=${tune}";
++    ++ optional (tune != null) "-mtune=${tune}"
++    ++
++      optional (targetPlatform ? gcc.strict-align)
++        "-m${optionalString (!targetPlatform.gcc.strict-align) "no-"}strict-align"
++    ++ optional (
++      targetPlatform ? gcc.cmodel
++      &&
++        # TODO: clang on powerpcspe also needs a condition: https://github.com/llvm/llvm-project/issues/71356
++        # https://releases.llvm.org/18.1.6/tools/clang/docs/ReleaseNotes.html#loongarch-support
++        ((targetPlatform.isLoongArch64 && isClang) -> versionAtLeast ccVersion "18.1")
++    ) "-mcmodel=${targetPlatform.gcc.cmodel}";
+ 
+   defaultHardeningFlags = bintools.defaultHardeningFlags or [ ];
+ 

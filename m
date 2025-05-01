@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: add MacOS aarch64 support
-Date: Wed, 30 Apr 2025 22:04:07 +0000
-Message-ID: <384296.c2843467701@nixpkgs.nixlore.dev>
-In-Reply-To: <384296@nixpkgs.nixlore.dev>
-References: <384296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-mail: 5.2.3 -> 5.3.0
+Date: Thu, 01 May 2025 18:16:40 +0000
+Message-ID: <384184.merged.1746123400@nixpkgs.nixlore.dev>
+In-Reply-To: <384184@nixpkgs.nixlore.dev>
+References: <384184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384296#issuecomment-2843467701
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384184
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased and removed the passthru (also update the macOS hash)
+Merged into master as d3efbedb7320a11d50e63d08cff4cf7d8d3bff23.

@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
-Date: Thu, 01 May 2025 20:15:11 +0000
-Message-ID: <374302.c2845677068@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 21:39:44 +0000
+Message-ID: <374302.c2845840926@nixpkgs.nixlore.dev>
 In-Reply-To: <374302@nixpkgs.nixlore.dev>
 References: <374302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2845677068
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2845840926
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

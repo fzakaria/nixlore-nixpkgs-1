@@ -1,60 +1,49 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.craft-providers: 2.2.0 -> 2.3.0
-Date: Thu, 01 May 2025 09:54:08 +0000
-Message-ID: <403264.patch.1934a054928e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.pydantic-yaml: 1.4.0 -> 1.5.1
+Date: Thu, 01 May 2025 09:54:09 +0000
+Message-ID: <403264.patch.0160be867cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <403264@nixpkgs.nixlore.dev>
 References: <403264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403264/commits/1934a054928ed455d69e8a25ea71ef60fcbbc1dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403264/commits/0160be867cc929d2fadc4b9fefc6bfab8b46f2c5
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/craft-providers/default.nix        | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pydantic-yaml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-providers/default.nix b/pkgs/development/python-modules/craft-providers/default.nix
-index e2392e0b3531..ab10ed1717b4 100644
---- a/pkgs/development/python-modules/craft-providers/default.nix
-+++ b/pkgs/development/python-modules/craft-providers/default.nix
-@@ -16,11 +16,12 @@
-   freezegun,
-   pytest-subprocess,
-   logassert,
-+  writableTmpDirAsHomeHook,
- }:
+diff --git a/pkgs/development/python-modules/pydantic-yaml/default.nix b/pkgs/development/python-modules/pydantic-yaml/default.nix
+index d9e2eeaff85d..e1c980e55274 100644
+--- a/pkgs/development/python-modules/pydantic-yaml/default.nix
++++ b/pkgs/development/python-modules/pydantic-yaml/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "craft-providers";
--  version = "2.2.0";
-+  version = "2.3.0";
+   pname = "pydantic-yaml";
+-  version = "1.4.0";
++  version = "1.5.1";
  
    pyproject = true;
  
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
-     owner = "canonical";
-     repo = "craft-providers";
-     tag = version;
--    hash = "sha256-HCt6xdUu8+6CtkLeUrY2KYnULLwLLobDDm4O1DAiZrc=";
-+    hash = "sha256-EJoFuESgjEKoI1BKO02jd4iI/DFBphLujR/vGST/JGk=";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "NowanIlfideme";
+     repo = "pydantic-yaml";
+     tag = "v${version}";
+-    hash = "sha256-xlFSczMCEkSDhtzSl8qzZwwZd0IelPmjTEV+Jk9G0fI=";
++    hash = "sha256-UOehghNjPymuZtGp1yM5T15M6/XmK1rgTN9uVCVOst4=";
    };
  
-   patches = [
-@@ -75,13 +76,9 @@ buildPythonPackage rec {
-     pytest-subprocess
-     pytestCheckHook
-     responses
-+    writableTmpDirAsHomeHook
-   ];
- 
--  preCheck = ''
--    mkdir -p check-phase
--    export HOME="$(pwd)/check-phase"
--  '';
--
-   pytestFlagsArray = [ "tests/unit" ];
- 
-   disabledTestPaths = [
+   postPatch = ''
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Small helper library that adds some YAML capabilities to pydantic";
+     homepage = "https://github.com/NowanIlfideme/pydantic-yaml";
+-    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/v${version}";
++    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ jnsgruk ];
+   };

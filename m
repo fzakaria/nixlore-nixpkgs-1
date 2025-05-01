@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teams-for-linux: Sandbox permissions not set correctly when installed via home-manager on Ubuntu 24.04. Fails to launch
-Date: Thu, 01 May 2025 15:08:04 +0000
-Message-ID: <401542.c2845028696@nixpkgs.nixlore.dev>
-In-Reply-To: <401542@nixpkgs.nixlore.dev>
-References: <401542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] NetBox: 4.2.7 -> 4.2.9 + cleanup
+Date: Thu, 01 May 2025 15:56:28 +0000
+Message-ID: <401110.c2845129107@nixpkgs.nixlore.dev>
+In-Reply-To: <401110@nixpkgs.nixlore.dev>
+References: <401110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401542#issuecomment-2845028696
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401110#issuecomment-2845129107
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainer ping: @muscaln @qjoly @chvp @khaneliman
+netbox 4.2.9 was just released: https://github.com/netbox-community/netbox/releases/tag/v4.2.9

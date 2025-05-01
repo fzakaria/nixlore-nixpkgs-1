@@ -1,75 +1,47 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jai: init at 0.2.010
-Date: Thu, 01 May 2025 22:04:17 +0000
-Message-ID: <403469.patch.5c28ddb1e5db@nixpkgs.nixlore.dev>
-In-Reply-To: <403469@nixpkgs.nixlore.dev>
-References: <403469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.looking-glass-obs: fix the build against sdl2-compat
+Date: Thu, 01 May 2025 22:05:00 +0000
+Message-ID: <403470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469/commits/5c28ddb1e5db6e5be108e6e4751b0803a96ffe96
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403470
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jai/package.nix | 50 +++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/ja/jai/package.nix
+zhf https://github.com/NixOS/nixpkgs/issues/403336
 
-diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
-new file mode 100644
-index 000000000000..6ca0060f3c64
---- /dev/null
-+++ b/pkgs/by-name/ja/jai/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  buildFHSEnv,
-+  lib,
-+  requireFile,
-+  runCommand,
-+  stdenv,
-+  unzip,
-+}:
-+let
-+  pname = "jai";
-+  minor = "2";
-+  patch = "010";
-+  version = "0.${minor}.${patch}";
-+  zipName = "jai-beta-${minor}-${patch}.zip";
-+  jai = stdenv.mkDerivation {
-+    name = "jai";
-+    src = requireFile {
-+      message = ''
-+        The language is not yet public. If you are in the closed beta, download the zip file and run the following command:
-+          nix-store --add-fixed sha256 ${zipName}
-+      '';
-+      name = zipName;
-+      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
-+    };
-+    nativeBuildInputs = [ unzip ];
-+    buildCommand = "unzip $src -d $out";
-+  };
-+  meta = {
-+    description = "Powerful language to write efficient reliable software in simple ways";
-+    license = lib.licenses.unfree;
-+    mainProgram = "jai";
-+    maintainers = with lib.maintainers; [ samestep ];
-+    platforms = [
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+  };
-+in
-+if stdenv.isLinux then
-+  buildFHSEnv {
-+    inherit meta pname version;
-+    targetPkgs = pkgs: [ pkgs.zlib ];
-+    runScript = "${jai}/jai/bin/jai-linux";
-+  }
-+else
-+  runCommand "jai" { inherit meta pname version; } ''
-+    mkdir -p $out/bin
-+    ln -s ${jai}/jai/bin/jai-macos $out/bin/jai
-+  ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403470
+base-commit: a3214c59e532265d87c724332f1e9d503bb24654

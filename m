@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scriv: 1.5.1 -> 1.7.0
-Date: Thu, 01 May 2025 10:49:22 +0000
-Message-ID: <394322.c2844634399@nixpkgs.nixlore.dev>
-In-Reply-To: <394322@nixpkgs.nixlore.dev>
-References: <394322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils-unwrapped-all-targets: per-target gas
+Date: Thu, 01 May 2025 11:29:03 +0000
+Message-ID: <394294.c2844677090@nixpkgs.nixlore.dev>
+In-Reply-To: <394294@nixpkgs.nixlore.dev>
+References: <394294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394322#issuecomment-2844634399
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294#issuecomment-2844677090
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This seems to mostly work.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5436
+There is a single issue in that pwntools will not try to look for a multiarch ld. It will only first look for something matching e.g. `cris*linux*-objdump` in `$PATH`. Only if the current architecture matches the target architecture will it try looking for a plain `ld`.
+
+I'm not sure how that should be handled. The most robust way might be to make a symlink from `ld` to `mips-unknown-linux-gnu-ld` (and similarly for the other tools)?
+
+The list of binutils used by pwntools: `as`, `ld`, `objcopy`, `objdump`, `readelf`, `strip`.

@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: fix building on aarch64-linux
-Date: Thu, 01 May 2025 20:36:09 +0000
-Message-ID: <403424.c2845718570@nixpkgs.nixlore.dev>
-In-Reply-To: <403424@nixpkgs.nixlore.dev>
-References: <403424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
+Date: Thu, 01 May 2025 20:36:37 +0000
+Message-ID: <403308.rc2070773809@nixpkgs.nixlore.dev>
+In-Reply-To: <403308.rc2070754449@nixpkgs.nixlore.dev>
+References: <403308@nixpkgs.nixlore.dev> <403308.rc2070754449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403424#issuecomment-2845718570
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#discussion_r2070773809
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically, older versions still need it but newer versions being built on aarch64 also need those flags. Hence the `||` so it's "if it's older than 1.11" or "we're building on Arm".
+> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+> @@ -27,11 +30,20 @@ buildDotnetModule {
+> [...]
+> +    hash = "sha256-Uj0EnnsA+QHq5KHF2B93OG8rwxYrV6sEgMTbd43ttCA=";
+> +    postPatch = ''
+> +      # remove Rnwood.Smtp4dev/ClientApp/ so we can use this patch
+> +      cp ${./smtp4dev-npm-packages.patch} smtp4dev-npm-packages.patch
+> +      sed -i 's|Rnwood.Smtp4dev/ClientApp/||g' smtp4dev-npm-packages.patch
+> +      patch -p1 < smtp4dev-npm-packages.patch
+> +      rm smtp4dev-npm-packages.patch
+> +    '';
+
+Seems like this has already been done here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/rstudio/default.nix#L187-L193

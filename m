@@ -1,12 +1,12 @@
 From: "joshvanl" <me@joshvanl.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Review comments
-Date: Thu, 01 May 2025 18:24:57 +0000
-Message-ID: <403384.patch.ea9b3bb62d87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add previous long description back to cmctl long description
+Date: Thu, 01 May 2025 18:24:58 +0000
+Message-ID: <403384.patch.b7a480e827b4@nixpkgs.nixlore.dev>
 In-Reply-To: <403384@nixpkgs.nixlore.dev>
 References: <403384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403384/commits/ea9b3bb62d871de6e8a9728b83cba039ce1f568b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403384/commits/b7a480e827b4743e79eb6c1b3814a3f3d7edb556
 X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: joshvanl <me@joshvanl.dev>
 ---
- pkgs/by-name/cm/cmctl/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/cm/cmctl/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/cm/cmctl/package.nix b/pkgs/by-name/cm/cmctl/package.nix
-index 1cc5c7706d52..ed2fb521c0bd 100644
+index ed2fb521c0bd..c1c7bdc16b41 100644
 --- a/pkgs/by-name/cm/cmctl/package.nix
 +++ b/pkgs/by-name/cm/cmctl/package.nix
-@@ -35,6 +35,10 @@ buildGoModule rec {
-     go test --race $(go list ./... | grep -v /test/)
-   '';
- 
-+  # Trusted by this computer: no: x509: “cert-manager” certificate is not
-+  # trusted
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd cmctl \
-         --bash <($out/bin/cmctl completion bash) \
-@@ -43,11 +47,11 @@ buildGoModule rec {
-   '';
- 
-   meta = with lib; {
--    description = "`cmctl` is the command line utility that makes cert-manager'ing easier.";
-+    description = "Command line utility to interact with a cert-manager instalation on Kubernetes";
+@@ -50,6 +50,15 @@ buildGoModule rec {
+     description = "Command line utility to interact with a cert-manager instalation on Kubernetes";
      mainProgram = "cmctl";
      longDescription = ''
--      cmctl is a command line tool that can help you manage cert-manager and
--      its resources inside your cluster.
-+      cmctl is a command line tool to help you manage cert-manager and its
-+      resources inside your Kubernetes cluster.
++      cert-manager adds certificates and certificate issuers as resource types
++      in Kubernetes clusters, and simplifies the process of obtaining, renewing
++      and using those certificates.
++
++      It can issue certificates from a variety of supported sources, including
++      Let's Encrypt, HashiCorp Vault, and Venafi as well as private PKI, and it
++      ensures certificates remain valid and up to date, attempting to renew
++      certificates at an appropriate time before expiry.
++
+       cmctl is a command line tool to help you manage cert-manager and its
+       resources inside your Kubernetes cluster.
      '';
-     downloadPage = "https://github.com/cert-manager/cmctl";
-     license = licenses.asl20;

@@ -1,17 +1,26 @@
-From: "ilyagr" <ilyagr@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: update derivation hashes
-Date: Thu, 01 May 2025 18:56:15 +0000
-Message-ID: <403390.c2845499777@nixpkgs.nixlore.dev>
-In-Reply-To: <403390@nixpkgs.nixlore.dev>
-References: <403390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-04-23 -> 2025-04-30
+Date: Thu, 01 May 2025 18:56:48 +0000
+Message-ID: <403385.c2845503237@nixpkgs.nixlore.dev>
+In-Reply-To: <403385@nixpkgs.nixlore.dev>
+References: <403385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403390#issuecomment-2845499777
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403385#issuecomment-2845503237
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but isn't it supposed to build from source that's ultimately downloaded from upstream (GitHub)? How could it find the source with the old SHA-256 hash at the new URL/tag/commit id?
+## `nixpkgs-review` result
 
-I can understand something could be cached on my machine, but what about Hydra/CI/other reviewers' machines?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403385`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- haskellPackages.cabal2nix-unstable

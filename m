@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.benchopt: init at 1.6.0
-Date: Thu, 01 May 2025 05:44:42 +0000
-Message-ID: <401838.r2809199850@nixpkgs.nixlore.dev>
-In-Reply-To: <401838@nixpkgs.nixlore.dev>
-References: <401838@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 06:26:27 +0000
+Message-ID: <401838.rc2069897967@nixpkgs.nixlore.dev>
+In-Reply-To: <401838.patch.024a23d3ed90@nixpkgs.nixlore.dev>
+References: <401838@nixpkgs.nixlore.dev> <401838.patch.024a23d3ed90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401838#pullrequestreview-2809199850
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401838#discussion_r2069897967
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ubelt/default.nix b/pkgs/development/python-modules/ubelt/default.nix
+> @@ -51,11 +51,16 @@ buildPythonPackage rec {
+> [...]
+> +    [
+> +      # fails on python 3.13, see https://github.com/Erotemic/ubelt/issues/157
+> +      "import_module_from_name"
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      # fail due to sandbox environment
+> +      "CacheStamp.expired"
+> +      "userhome"
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Perhaps this test would work by using writableaTmpDirAsHomeHook ?

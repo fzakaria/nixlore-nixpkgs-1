@@ -1,15 +1,16 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs: update
-Date: Thu, 01 May 2025 17:47:40 +0000
-Message-ID: <403258.c2845350668@nixpkgs.nixlore.dev>
-In-Reply-To: <403258@nixpkgs.nixlore.dev>
-References: <403258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boa: 0.17.3 -> 0.20
+Date: Thu, 01 May 2025 17:48:10 +0000
+Message-ID: <403371.c2845351592@nixpkgs.nixlore.dev>
+In-Reply-To: <403371@nixpkgs.nixlore.dev>
+References: <403371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403258#issuecomment-2845350668
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403371#issuecomment-2845351592
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh heck; I can take a look, if a 2 week timeline is OK
+this PR is related to #403336 
+updating the package and removing the rust patch seems to fix the build at least on my system

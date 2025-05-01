@@ -1,85 +1,57 @@
-From: =?utf-8?q?Galder_Zamarre=C3=B1o?= <galder@zamarreno.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] openjdk23{,_headless}: drop
-Date: Thu, 01 May 2025 08:39:37 +0000
-Message-ID: <403247.patch.058600cf06f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] treewide: migrate openjfx23 -> openjfx25
+Date: Thu, 01 May 2025 08:39:38 +0000
+Message-ID: <403247.patch.3af1b1461b36@nixpkgs.nixlore.dev>
 In-Reply-To: <403247@nixpkgs.nixlore.dev>
 References: <403247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247/commits/058600cf06f7246e4021911fe3e459f2b72ee295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247/commits/3af1b1461b36c47e8a19ff80844ca64381868a0f
 X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Leona Maroni <dev@leona.is>
----
- pkgs/development/compilers/openjdk/23/source.json | 6 ------
- pkgs/top-level/aliases.nix                        | 4 ++++
- pkgs/top-level/all-packages.nix                   | 5 -----
- pkgs/top-level/java-packages.nix                  | 1 -
- 4 files changed, 4 insertions(+), 12 deletions(-)
- delete mode 100644 pkgs/development/compilers/openjdk/23/source.json
+While pdfsam-basic maintainer said that they require OpenJFX 23,
+OpenJFX 25 works fine too. As version 23 is EOL, migrate to 25.
 
-diff --git a/pkgs/development/compilers/openjdk/23/source.json b/pkgs/development/compilers/openjdk/23/source.json
-deleted file mode 100644
-index e6d7076744b6..000000000000
---- a/pkgs/development/compilers/openjdk/23/source.json
-+++ /dev/null
-@@ -1,6 +0,0 @@
--{
--  "hash": "sha256-zlL2DV6iOfV3hgq/Ci95gTwVrhcvz5MWsg4/+O2ntE8=",
--  "owner": "openjdk",
--  "repo": "jdk23u",
--  "rev": "refs/tags/jdk-23.0.2+7"
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f0a4542964c8..3a03a55792c6 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -723,6 +723,8 @@ mapAliases {
-   jami-client = throw "'jami-client' has been renamed to/replaced by 'jami'"; # Converted to throw 2025-10-27
-   jami-client-qt = throw "'jami-client-qt' has been renamed to/replaced by 'jami-client'"; # Converted to throw 2025-10-27
-   jami-daemon = throw "'jami-daemon' has been renamed to/replaced by 'jami.daemon'"; # Converted to throw 2025-10-27
-+  jdk23 = throw "OpenJDK 23 was removed as it has reached its end of life"; # Added 2025-11-04
-+  jdk23_headless = throw "OpenJDK 23 was removed as it has reached its end of life"; # Added 2025-11-04
-   jdk24 = throw "OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-10-04
-   jdk24_headless = throw "OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-10-04
-   jikespg = throw "'jikespg' has been removed due to lack of maintenance upstream."; # Added 2025-06-10
-@@ -1143,6 +1145,8 @@ mapAliases {
-   openconnect_gnutls = throw "'openconnect_gnutls' has been renamed to/replaced by 'openconnect'"; # Converted to throw 2025-10-27
-   openexr_3 = throw "'openexr_3' has been renamed to/replaced by 'openexr'"; # Converted to throw 2025-10-27
-   openimageio2 = throw "'openimageio2' has been renamed to/replaced by 'openimageio'"; # Converted to throw 2025-10-27
-+  openjdk23 = throw "OpenJDK 23 was removed as it has reached its end of life"; # Added 2025-11-04
-+  openjdk23_headless = throw "OpenJDK 23 was removed as it has reached its end of life"; # Added 2025-11-04
-   openjdk24 = throw "OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-10-04
-   openjdk24_headless = throw "OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-10-04
-   openjfx24 = throw "OpenJFX 24 was removed as it has reached its end of life"; # Added 2025-10-04
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d26dfce6ce5..b4612fc90845 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5016,11 +5016,6 @@ with pkgs;
-   jdk21 = openjdk21;
-   jdk21_headless = openjdk21_headless;
- 
--  openjdk23 = javaPackages.compiler.openjdk23;
--  openjdk23_headless = javaPackages.compiler.openjdk23.headless;
--  jdk23 = openjdk23;
--  jdk23_headless = openjdk23_headless;
--
-   openjdk25 = javaPackages.compiler.openjdk25;
-   openjdk25_headless = javaPackages.compiler.openjdk25.headless;
-   jdk25 = openjdk25;
-diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index a890010cd152..873599d0e9c4 100644
---- a/pkgs/top-level/java-packages.nix
-+++ b/pkgs/top-level/java-packages.nix
-@@ -52,7 +52,6 @@ in
-       openjdk11 = mkOpenjdk "11";
-       openjdk17 = mkOpenjdk "17";
-       openjdk21 = mkOpenjdk "21";
--      openjdk23 = mkOpenjdk "23";
-       openjdk25 = mkOpenjdk "25";
- 
-       # Legacy aliases
+Co-Authored-By: Galder Zamarreño <galder@zamarreno.com>
+---
+ pkgs/applications/misc/pdfsam-basic/default.nix | 2 +-
+ pkgs/by-name/ja/jabref/package.nix              | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
+index b5c131015efb..f6b12b600ba7 100644
+--- a/pkgs/applications/misc/pdfsam-basic/default.nix
++++ b/pkgs/applications/misc/pdfsam-basic/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+          --set PDFSAM_JAVA_PATH ${temurin-jre-bin-21} \
+          --prefix LD_LIBRARY_PATH : ${
+            lib.makeLibraryPath [
+-             javaPackages.openjfx23 # PDFSam Basic requires JDK 21 and JavaFX 23 https://github.com/torakiki/pdfsam/issues/785#issuecomment-3446564717
++             javaPackages.openjfx25 # PDFSam Basic requires JDK 21 and JavaFX 23 https://github.com/torakiki/pdfsam/issues/785#issuecomment-3446564717
+              xorg.libXxf86vm
+              xorg.libXtst
+              gtk3
+diff --git a/pkgs/by-name/ja/jabref/package.nix b/pkgs/by-name/ja/jabref/package.nix
+index e94423ed57d1..e35decacd0e8 100644
+--- a/pkgs/by-name/ja/jabref/package.nix
++++ b/pkgs/by-name/ja/jabref/package.nix
+@@ -9,14 +9,14 @@
+   xdg-utils,
+   gtk3,
+   jdk21,
+-  openjfx23,
++  openjfx25,
+   gradle_8,
+   python3,
+ }:
+ let
+   jdk = jdk21.override {
+     enableJavaFX = true;
+-    openjfx_jdk = openjfx23;
++    openjfx_jdk = openjfx25;
+   };
+   # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
+   gradle = gradle_8;

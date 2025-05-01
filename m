@@ -1,17 +1,19 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.19.2 -> 1.19.3
-Date: Thu, 01 May 2025 04:20:44 +0000
-Message-ID: <403134.r2809134963@nixpkgs.nixlore.dev>
-In-Reply-To: <403134@nixpkgs.nixlore.dev>
-References: <403134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] thunderbird-bin: add 137.0.2 as thunderbird-latest-bin
+Date: Thu, 01 May 2025 04:21:13 +0000
+Message-ID: <403212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403134#pullrequestreview-2809134963
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403212
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport of #390091 but `thunderbird-bin = thunderbird-esr-bin` instead of `thunderbird-latest-bin`.
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+This will prevent conflicts with backports of future updates.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403212
+base-commit: a8b61905f62148cded3513de89f4aea40ccb3e4b

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: 1.10.3 -> 1.11.0
-Date: Wed, 30 Apr 2025 23:30:47 +0000
-Message-ID: <400841.merged.1746055847@nixpkgs.nixlore.dev>
-In-Reply-To: <400841@nixpkgs.nixlore.dev>
-References: <400841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] some-sass-language-server: init at 2.1.2
+Date: Thu, 01 May 2025 03:24:35 +0000
+Message-ID: <400904.c2843996499@nixpkgs.nixlore.dev>
+In-Reply-To: <400904@nixpkgs.nixlore.dev>
+References: <400904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400904#issuecomment-2843996499
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1053d3a6909a387a2cc92202b08eb039b0538173.
+> need squash commit history
+
+Should it always be the author to keep a single commit? People who have merge privilege can do it as well

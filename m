@@ -1,26 +1,17 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
-Date: Thu, 01 May 2025 21:21:25 +0000
-Message-ID: <403308.c2845808689@nixpkgs.nixlore.dev>
-In-Reply-To: <403308@nixpkgs.nixlore.dev>
-References: <403308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unconvert: 0-unstable-2023-09-07 -> 0-unstable-2025-02-16
+Date: Thu, 01 May 2025 21:21:31 +0000
+Message-ID: <403452.r2810758891@nixpkgs.nixlore.dev>
+In-Reply-To: <403452@nixpkgs.nixlore.dev>
+References: <403452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#issuecomment-2845808689
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403452#pullrequestreview-2810758891
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403308`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- smtp4dev
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>

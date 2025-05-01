@@ -1,15 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.snakemake: 9.3.0 -> 9.3.3
-Date: Thu, 01 May 2025 17:19:34 +0000
-Message-ID: <403335.merged.1746119974@nixpkgs.nixlore.dev>
-In-Reply-To: <403335@nixpkgs.nixlore.dev>
-References: <403335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] morphosis: 48.1 -> 48.2
+Date: Thu, 01 May 2025 17:21:03 +0000
+Message-ID: <403362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403335
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403362
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 140b3a3a59b33d196164666f121071192cac34aa.
+Bot-based backport to `release-24.11`, triggered by a label in #401605.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403362
+base-commit: 4f26308e45fad1ba0596071d3fedb87a206b8ac0

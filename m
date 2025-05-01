@@ -1,17 +1,26 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildNpmPackage: add packageJSON attribute to make npmDeps rebuild
-Date: Thu, 01 May 2025 21:55:36 +0000
-Message-ID: <403450.r2810809882@nixpkgs.nixlore.dev>
-In-Reply-To: <403450@nixpkgs.nixlore.dev>
-References: <403450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.18.12 -> 0.19.00
+Date: Thu, 01 May 2025 21:56:29 +0000
+Message-ID: <403312.c2845868264@nixpkgs.nixlore.dev>
+In-Reply-To: <403312@nixpkgs.nixlore.dev>
+References: <403312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403450#pullrequestreview-2810809882
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403312#issuecomment-2845868264
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-This seems at ends with `importNpmLock`, why not just use that?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403312 --package stress-ng`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stress-ng

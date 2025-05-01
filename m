@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Crossfire: fix python breakage, update server and client, add jxclient and editor
-Date: Wed, 30 Apr 2025 19:29:30 +0000
-Message-ID: <400098.rc2069319343@nixpkgs.nixlore.dev>
-In-Reply-To: <400098.patch.b622ce87a899@nixpkgs.nixlore.dev>
-References: <400098@nixpkgs.nixlore.dev> <400098.patch.b622ce87a899@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 02:02:39 +0000
+Message-ID: <400098.rc2069766716@nixpkgs.nixlore.dev>
+In-Reply-To: <400098.rc2069319343@nixpkgs.nixlore.dev>
+References: <400098@nixpkgs.nixlore.dev> <400098.rc2069319343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400098#discussion_r2069319343
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400098#discussion_r2069766716
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    gradle :createJar
 > +  '';
 
-```suggestion
-  buildPhase = ''
-  	runHook preBuild
-    gradle :createJar
-    runHook postBuild
-  '';
-```
-
-The default phase provides these and so should the overwritten phase. The same holds for all phases you overwrite.
+Done for all packages.

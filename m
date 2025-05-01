@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkl: init at 0.28.2
-Date: Thu, 01 May 2025 13:22:19 +0000
-Message-ID: <402086.rc2070263273@nixpkgs.nixlore.dev>
-In-Reply-To: <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
-References: <402086@nixpkgs.nixlore.dev> <402086.patch.90da7eb1bc0c@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 13:29:20 +0000
+Message-ID: <402086.rc2070270672@nixpkgs.nixlore.dev>
+In-Reply-To: <402086.rc2070263273@nixpkgs.nixlore.dev>
+References: <402086@nixpkgs.nixlore.dev> <402086.rc2070263273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2070263273
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402086#discussion_r2070270672
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      pushd $out
 > +      git rev-parse --short HEAD > .commit-hash
 
-```suggestion
-      git rev-parse HEAD > .commit-hash
-```
-`--short` is not reproducible, the generated hash may get longer if the repository gets more commits.
+https://github.com/NixOS/nixpkgs/pull/402086#issuecomment-2839209649

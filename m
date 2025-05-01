@@ -1,22 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastfetch: additional feature flags; fastfetchMinimal: init at 2.42.0
-Date: Thu, 01 May 2025 04:02:38 +0000
-Message-ID: <403209.rc2069823123@nixpkgs.nixlore.dev>
-In-Reply-To: <403209.rc2069820791@nixpkgs.nixlore.dev>
-References: <403209@nixpkgs.nixlore.dev> <403209.rc2069820791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.9.5 -> 1.10.0
+Date: Thu, 01 May 2025 04:03:49 +0000
+Message-ID: <403135.c2844031151@nixpkgs.nixlore.dev>
+In-Reply-To: <403135@nixpkgs.nixlore.dev>
+References: <403135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403209#discussion_r2069823123
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403135#issuecomment-2844031151
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-> @@ -60,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    nativeBuildInputs = [
-> +    autoPatchelfHook
+## `nixpkgs-review` result
 
-Well, shit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403135 --package talosctl`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- talosctl

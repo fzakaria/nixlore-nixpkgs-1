@@ -1,12 +1,12 @@
 From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openjdk24: init at 24+36
-Date: Thu, 01 May 2025 08:35:36 +0000
-Message-ID: <397129.rc2069991749@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 09:23:51 +0000
+Message-ID: <397129.rc2070064411@nixpkgs.nixlore.dev>
 In-Reply-To: <397129.rc2069605839@nixpkgs.nixlore.dev>
 References: <397129@nixpkgs.nixlore.dev> <397129.rc2069605839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129#discussion_r2069991749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129#discussion_r2070064411
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 >  }:
 > -
 
-I have no idea how it slipped through, but I'll change that. Thanks!
+Ah, I see, I use `difft` as my diff formatter, which parses the nix files using treesitter. After reverting the whitespace changes and staging it, I get:
+```
+[~/repos/nixpkgs/openjdk24]$ git diff --cached 42165fa8
+pkgs/development/compilers/openjdk/generic.nix --- Nix
+No syntactic changes.
+```
+
+Next time I'll review my changes with `--no-ext-diff` 😅

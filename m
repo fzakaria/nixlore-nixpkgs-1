@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: init at 0.5.0-rc.5; nixos/matrix-continuwuity: init
-Date: Thu, 01 May 2025 15:28:46 +0000
-Message-ID: <400637.c2845069871@nixpkgs.nixlore.dev>
-In-Reply-To: <400637@nixpkgs.nixlore.dev>
-References: <400637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lintspec: 0.4.1 -> 0.5.0
+Date: Thu, 01 May 2025 16:27:48 +0000
+Message-ID: <400763.merged.1746116868@nixpkgs.nixlore.dev>
+In-Reply-To: <400763@nixpkgs.nixlore.dev>
+References: <400763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#issuecomment-2845069871
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400763
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5437
+Merged into master as 9d8f12c8bb777ec615c853e47f99b61b3410ca3f.

@@ -1,75 +1,35 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lib.systems.examples: separate loongarch64 for desktop and embedded variants
-Date: Thu, 01 May 2025 02:27:14 +0000
-Message-ID: <403201.patch.54e53047bfc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] doc/rl-2511: document loongarch64 march changes
+Date: Thu, 01 May 2025 02:27:15 +0000
+Message-ID: <403201.patch.89113bbe9fef@nixpkgs.nixlore.dev>
 In-Reply-To: <403201@nixpkgs.nixlore.dev>
 References: <403201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201/commits/54e53047bfc87dc62779c979198e1025f360fc8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201/commits/89113bbe9fefbc1dd4c5735e96d7343b0f0d25ab
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/examples.nix  | 10 +++++++++-
- lib/systems/platforms.nix | 15 +++++++++++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
+ doc/release-notes/rl-2511.section.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 7378b3bc5ecb..bfb7a73d547e 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -170,9 +170,17 @@ rec {
-     libc = "newlib";
-   };
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index da42ae4326de..2b67c593e61d 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -5,6 +5,12 @@
  
--  loongarch64-linux = {
-+  # https://github.com/loongson/la-softdev-convention/blob/master/la-softdev-convention.adoc#10-operating-system-package-build-requirements
-+  loongarch64-linux = lib.recursiveUpdate platforms.loongarch64-multiplatform {
-     config = "loongarch64-unknown-linux-gnu";
-   };
-+  loongarch64-linux-embedded = lib.recursiveUpdate platforms.loongarch64-multiplatform {
-+    config = "loongarch64-unknown-linux-gnu";
-+    gcc = {
-+      arch = "loongarch64";
-+      strict-align = true;
-+    };
-+  };
+ - Added `allowVariants` to gate availability of package sets like `pkgsLLVM`, `pkgsMusl`, `pkgsZig`, etc.
  
-   mmix = {
-     config = "mmix-unknown-mmixware";
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 2df6f5d731cf..8e3f3621698b 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -572,6 +572,19 @@ rec {
-     };
-   };
- 
-+  loongarch64-multiplatform = {
-+    gcc = {
-+      # https://github.com/loongson/la-softdev-convention/blob/master/la-softdev-convention.adoc#10-operating-system-package-build-requirements
-+      arch = "la64v1.0";
-+      strict-align = false;
-+      # Avoid text sections of large apps exceeding default code model
-+      # Will be default behavior in LLVM 21 and hopefully GCC16
-+      # https://github.com/loongson-community/discussions/issues/43
-+      # https://github.com/llvm/llvm-project/pull/132173
-+      cmodel = "medium";
-+    };
-+  };
++- The initial work to support native compilation on LoongArch64 has completed, with further changes currently
++  in preparation. In accordance with the [Software Development and Build Convention for LoongArch Architectures](https://github.com/loongson/la-softdev-convention),
++  this release sets the default march level to `la64v1.0`, covering the desktop and server processors of 3X5000
++  and newer series. However, embedded chips without LSX (Loongson SIMD eXtension), such as 2K0300 SoC, are not
++  supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
 +
-   # This function takes a minimally-valid "platform" and returns an
-   # attrset containing zero or more additional attrs which should be
-   # included in the platform in order to further elaborate it.
-@@ -607,6 +620,8 @@ rec {
-     else if platform.parsed.cpu == lib.systems.parse.cpuTypes.powerpc64le then
-       powernv
+ ## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
  
-+    else if platform.isLoongArch64 then
-+      loongarch64-multiplatform
-     else
-       { };
- }
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

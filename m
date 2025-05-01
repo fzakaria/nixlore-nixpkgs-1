@@ -1,33 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.array-record: 0.7.1 -> 0.7.2
-Date: Thu, 01 May 2025 20:57:35 +0000
-Message-ID: <403326.c2845761136@nixpkgs.nixlore.dev>
-In-Reply-To: <403326@nixpkgs.nixlore.dev>
-References: <403326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
+Date: Thu, 01 May 2025 20:59:25 +0000
+Message-ID: <403308.rc2070802343@nixpkgs.nixlore.dev>
+In-Reply-To: <403308.patch.5c22abdcc1e4@nixpkgs.nixlore.dev>
+References: <403308@nixpkgs.nixlore.dev> <403308.patch.5c22abdcc1e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403326#issuecomment-2845761136
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#discussion_r2070802343
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+> @@ -44,6 +52,8 @@ buildDotnetModule {
+>      mv $out/bin/Rnwood.Smtp4dev $out/bin/smtp4dev
+>    '';
+>  
+> +  passthru.updateScript = nix-update-script { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=^(\\d+\\.\\d+\\.\\d+)$" ];
+  };
+```
 
-Command: `nixpkgs-review pr 403326`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.array-record
-- python312Packages.array-record.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python313Packages.array-record
-- python313Packages.array-record.dist
+to exclude dev releases like https://github.com/rnwood/smtp4dev/releases/tag/3.8.7-ci20250501101

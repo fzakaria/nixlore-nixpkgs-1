@@ -1,83 +1,54 @@
-From: "ScienceMarc" <24737495+ScienceMarc@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gridtracker: 1.24.0922 -> 2.250421.1
-Date: Thu, 01 May 2025 21:44:29 +0000
-Message-ID: <403463.patch.e5e89f308d29@nixpkgs.nixlore.dev>
-In-Reply-To: <403463@nixpkgs.nixlore.dev>
-References: <403463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ardour_7: pin to boost186
+Date: Thu, 01 May 2025 21:46:38 +0000
+Message-ID: <403464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403463/commits/e5e89f308d29c94a7f1ea64de4105e6c1d9d1a2e
-X-GitHub-Login: ScienceMarc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403464
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gridtracker/package.nix | 44 +++++++------------------
- 1 file changed, 11 insertions(+), 33 deletions(-)
+Without the change the build fails as https://hydra.nixos.org/build/294958251:
 
-diff --git a/pkgs/by-name/gr/gridtracker/package.nix b/pkgs/by-name/gr/gridtracker/package.nix
-index 16788295631c..deb6f7d82513 100644
---- a/pkgs/by-name/gr/gridtracker/package.nix
-+++ b/pkgs/by-name/gr/gridtracker/package.nix
-@@ -1,42 +1,17 @@
- {
-   lib,
--  stdenv,
--  fetchFromGitLab,
--  nix-update-script,
--  nwjs,
--  wrapGAppsHook3,
-+  appimageTools,
-+  fetchurl,
- }:
- 
--stdenv.mkDerivation rec {
-+appimageTools.wrapType2 rec {
-   pname = "gridtracker";
--  version = "1.24.0922";
--
--  src = fetchFromGitLab {
--    owner = "gridtracker.org";
--    repo = "gridtracker";
--    rev = "v${version}";
--    hash = "sha256-6WgP13JVOzYnYtCDH3qCQXT70X9j4yqlUb18FFf1aSY=";
-+  version = "2.250421.1";
-+  src = fetchurl {
-+    url = "https://download2.gridtracker.org/GridTracker2-${version}-x86_64.AppImage";
-+    sha256 = "sha256-nb/V50Ds+UojTEHTWeYLg2iI8quU15lcsgtEKdkiTpw=";
-   };
- 
--  nativeBuildInputs = [ wrapGAppsHook3 ];
--
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace '$(DESTDIR)/usr' '$(DESTDIR)/'
--    substituteInPlace gridtracker.sh \
--      --replace "exec nw" "exec ${nwjs}/bin/nw" \
--      --replace "/usr/share/gridtracker" "$out/share/gridtracker"
--    substituteInPlace gridtracker.desktop \
--      --replace "/usr/share/gridtracker/gridview.png" "$out/share/gridtracker/gridview.png"
--  '';
--
--  makeFlags = [
--    "DESTDIR=$(out)"
--    "NO_DIST_INSTALL=1"
--  ];
--
--  passthru.updateScript = nix-update-script { };
--
-   meta = with lib; {
-     description = "Amateur radio companion to WSJT-X or JTDX";
-     mainProgram = "gridtracker";
-@@ -49,6 +24,9 @@ stdenv.mkDerivation rec {
-     homepage = "https://gridtracker.org";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ melling ];
-+    maintainers = with maintainers; [
-+      melling
-+      sciencemarc
-+    ];
-   };
- }
+    In file included from include/boost/math/tools/promotion.hpp:28,
+                     from include/boost/math/special_functions/math_fwd.hpp:28,
+                     from include/boost/math/special_functions/fpclassify.hpp:20:
+    include/boost/math/tools/type_traits.hpp:208:12: error: ‘is_final’ has not been declared in ‘std’
+
+ZHF: #403336
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403464
+base-commit: b257202028223aff9e1f65a7b04c787916cb4a8d

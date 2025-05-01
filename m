@@ -1,15 +1,15 @@
-From: "balloch" <balloch@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: atf
-Date: Thu, 01 May 2025 20:20:15 +0000
-Message-ID: <399767.c2845685396@nixpkgs.nixlore.dev>
-In-Reply-To: <399767@nixpkgs.nixlore.dev>
-References: <399767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgif: 0.3.2 -> 0.5.0
+Date: Thu, 01 May 2025 20:25:05 +0000
+Message-ID: <399620.merged.1746131105@nixpkgs.nixlore.dev>
+In-Reply-To: <399620@nixpkgs.nixlore.dev>
+References: <399620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399767#issuecomment-2845685396
-X-GitHub-Login: balloch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399620
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is happening on my end too, but my productization workflow requires keeping my substituters so I can't mess with that.  did you track down the specific issue? I'm just knocking down my experimental features one by one
+Merged into master as 7f17ecb7ffe7a26dde5fe71336b8dcca68dc630f.

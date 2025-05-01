@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-mono: 0.059 -> 0.060
-Date: Thu, 01 May 2025 20:05:37 +0000
-Message-ID: <403194.merged.1746129937@nixpkgs.nixlore.dev>
-In-Reply-To: <403194@nixpkgs.nixlore.dev>
-References: <403194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] technitium-dns-server: 13.2 -> 13.6
+Date: Thu, 01 May 2025 20:07:00 +0000
+Message-ID: <403387.rc2070737860@nixpkgs.nixlore.dev>
+In-Reply-To: <403387.patch.4d08a051889f@nixpkgs.nixlore.dev>
+References: <403387@nixpkgs.nixlore.dev> <403387.patch.4d08a051889f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403194
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403387#discussion_r2070737860
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3f33127a833cd9b910ce527237b015af6a10142.
+> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+> @@ -9,13 +9,13 @@
+>  }:
+>  buildDotnetModule rec {
+>    pname = "technitium-dns-server";
+> -  version = "13.2";
+> +  version = "13.6";
+
+```suggestion
+  version = "13.6.0";
+```
+Because that seems to be the correct tag to use.

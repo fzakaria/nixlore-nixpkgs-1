@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.array-record: 0.7.1 -> 0.7.2
-Date: Thu, 01 May 2025 20:44:06 +0000
-Message-ID: <403326.rc2070781357@nixpkgs.nixlore.dev>
-In-Reply-To: <403326.rc2070755620@nixpkgs.nixlore.dev>
-References: <403326@nixpkgs.nixlore.dev> <403326.rc2070755620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backward-cpp: use cmake as a build system
+Date: Thu, 01 May 2025 20:44:52 +0000
+Message-ID: <403366.c2845734066@nixpkgs.nixlore.dev>
+In-Reply-To: <403366@nixpkgs.nixlore.dev>
+References: <403366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403326#discussion_r2070781357
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403366#issuecomment-2845734066
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
-> @@ -11,10 +11,10 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "array-record";
-> -  version = "0.7.1";
-> +  version = "0.7.2";
->    format = "wheel";
->  
-> -  disabled = pythonOlder "3.10" || pythonAtLeast "3.13";
-> +  # disabled = pythonOlder "3.10" || pythonAtLeast "3.13";
+## `nixpkgs-review` result
 
-Oops, missed this one. Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403366`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- backward-cpp
+- vengi-tools

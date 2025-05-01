@@ -1,17 +1,15 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] argocd: 2.14.10 -> 2.14.11
-Date: Thu, 01 May 2025 13:13:24 +0000
-Message-ID: <402029.r2809766016@nixpkgs.nixlore.dev>
-In-Reply-To: <402029@nixpkgs.nixlore.dev>
-References: <402029@nixpkgs.nixlore.dev>
+Subject: Re: fastfetch: reduce hard dependencies
+Date: Thu, 01 May 2025 13:29:41 +0000
+Message-ID: <401717.closed.1746106181@nixpkgs.nixlore.dev>
+In-Reply-To: <401717@nixpkgs.nixlore.dev>
+References: <401717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402029#pullrequestreview-2809766016
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401717
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hugolgst <hugolgst@users.noreply.github.com>
+Closed.

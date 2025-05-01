@@ -1,17 +1,30 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roadrunner: 2024.3.5 -> 2025.1.1
-Date: Thu, 01 May 2025 18:07:36 +0000
-Message-ID: <403311.r2810364568@nixpkgs.nixlore.dev>
-In-Reply-To: <403311@nixpkgs.nixlore.dev>
-References: <403311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtcod: fix build
+Date: Thu, 01 May 2025 18:08:55 +0000
+Message-ID: <403376.c2845388922@nixpkgs.nixlore.dev>
+In-Reply-To: <403376@nixpkgs.nixlore.dev>
+References: <403376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403311#pullrequestreview-2810364568
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403376#issuecomment-2845388922
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403376`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- brogue
+
+  :white_check_mark: 1 package built:
+
+- libtcod

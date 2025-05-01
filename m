@@ -1,43 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icewm: 3.7.3 -> 3.7.4
-Date: Thu, 01 May 2025 09:08:31 +0000
-Message-ID: <402970.c2844425943@nixpkgs.nixlore.dev>
-In-Reply-To: <402970@nixpkgs.nixlore.dev>
-References: <402970@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_kn_1.15.0_=E2=86=92_1.18.0?=
+Date: Thu, 01 May 2025 09:09:47 +0000
+Message-ID: <403037.closed.1746090587@nixpkgs.nixlore.dev>
+In-Reply-To: <403037@nixpkgs.nixlore.dev>
+References: <403037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402970#issuecomment-2844425943
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403037
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
-
-**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14772810237
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402970`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- icewm
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402970`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- icewm
+Closed.

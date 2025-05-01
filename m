@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fzf-git-sh: 0-unstable-2024-03-17 -> 0-unstable-2025-02-20
-Date: Wed, 30 Apr 2025 23:19:42 +0000
-Message-ID: <401167.c2843657132@nixpkgs.nixlore.dev>
-In-Reply-To: <401167@nixpkgs.nixlore.dev>
-References: <401167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vmware-horizon-client: 2406 -> 2503, rename to omnissa-horizon-client
+Date: Thu, 01 May 2025 06:02:36 +0000
+Message-ID: <401532.c2844166346@nixpkgs.nixlore.dev>
+In-Reply-To: <401532@nixpkgs.nixlore.dev>
+References: <401532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401167#issuecomment-2843657132
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401532#issuecomment-2844166346
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing and merging :pray:
+Been running this for a week without issues :+1:

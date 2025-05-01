@@ -1,15 +1,17 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: playwright-driver: Can't find webkit
-Date: Thu, 01 May 2025 02:34:06 +0000
-Message-ID: <398324.c2843948553@nixpkgs.nixlore.dev>
-In-Reply-To: <398324@nixpkgs.nixlore.dev>
-References: <398324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: 2.5.1 -> 2.6.2
+Date: Thu, 01 May 2025 10:49:21 +0000
+Message-ID: <398400.c2844634372@nixpkgs.nixlore.dev>
+In-Reply-To: <398400@nixpkgs.nixlore.dev>
+References: <398400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398324#issuecomment-2843948553
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398400#issuecomment-2844634372
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Twiggeh can you test your project with browsers from this PR https://github.com/NixOS/nixpkgs/pull/392971 and `export PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="ubuntu-24.04"`. webkit worked in my test.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5436

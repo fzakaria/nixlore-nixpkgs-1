@@ -1,53 +1,183 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quarto: 1.6.43 -> 1.7.29
-Date: Thu, 01 May 2025 16:26:33 +0000
-Message-ID: <403350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quarto: 1.6.43 -> 1.7.29
+Date: Thu, 01 May 2025 16:26:34 +0000
+Message-ID: <403350.patch.8a8ad47bed73@nixpkgs.nixlore.dev>
+In-Reply-To: <403350@nixpkgs.nixlore.dev>
+References: <403350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403350/commits/8a8ad47bed7301195c77b0eaa240095871ea04fd
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #403278
-
 Changelog: https://github.com/quarto-dev/quarto-cli/releases/tag/v1.7.29
 Diff: https://github.com/quarto-dev/quarto-cli/compare/v1.6.43...v1.7.29
-
-remove patch: didn't build with the patch, so I removed it
-since there was no comment on why it's there, please test if everything works as it should
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/quarto/default.nix |  8 +-
+ pkgs/development/libraries/quarto/deno2.patch | 96 +------------------
+ 2 files changed, 8 insertions(+), 96 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403350
-base-commit: 02a72fa89e492a8bd50978f23e1cbaa46c99efe8
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index c5e9bc24419f..d830b8df7272 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -16,14 +16,15 @@
+   quarto,
+   extraPythonPackages ? ps: [ ],
+   sysctl,
++  which,
+ }:
+ stdenv.mkDerivation (final: {
+   pname = "quarto";
+-  version = "1.6.43";
++  version = "1.7.29";
+ 
+   src = fetchurl {
+     url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${final.version}/quarto-${final.version}-linux-amd64.tar.gz";
+-    hash = "sha256-9cwGPduP0BN0fNtMb8lklK5FftJMuuPaqCFRN8vL+cI=";
++    hash = "sha256-UFXNyovsvRmLTAHQ3P/XYZwL4su9xwmrTQCFy3VXkak=";
+   };
+ 
+   patches = [
+@@ -32,6 +33,7 @@ stdenv.mkDerivation (final: {
+ 
+   nativeBuildInputs = [
+     makeWrapper
++    which
+   ];
+ 
+   dontStrip = true;
+@@ -81,7 +83,7 @@ stdenv.mkDerivation (final: {
+     quarto-check =
+       runCommand "quarto-check"
+         {
+-          nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ sysctl ];
++          nativeBuildInputs = [ which ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ sysctl ];
+         }
+         ''
+           export HOME="$(mktemp -d)"
+diff --git a/pkgs/development/libraries/quarto/deno2.patch b/pkgs/development/libraries/quarto/deno2.patch
+index 1ece9ae95450..aedb93af3d80 100644
+--- a/pkgs/development/libraries/quarto/deno2.patch
++++ b/pkgs/development/libraries/quarto/deno2.patch
+@@ -1,26 +1,5 @@
+ diff --git a/bin/quarto.js b/bin/quarto.js
+-index f854281..0b78f6e 100644
+---- a/bin/quarto.js
+-+++ b/bin/quarto.js
+-@@ -28511,7 +28511,7 @@ function jupyterHubServicePrefix() {
+-     return Deno.env.get("JUPYTERHUB_SERVICE_PREFIX");
+- }
+- function isInteractiveTerminal() {
+--    return Deno.isatty(Deno.stderr.rid);
+-+    return Deno.stderr.isTerminal();
+- }
+- function isInteractiveSession() {
+-     return isRStudio() || isInteractiveTerminal() || isVSCodeOutputChannel();
+-@@ -83562,7 +83562,7 @@ function writeFileToStdout(file) {
+-     });
+-     const contents = readAllSync(df);
+-     writeAllSync1(Deno.stdout, contents);
+--    Deno.close(df.rid);
+-+    df.close();
+- }
+- function clearLine() {
+-     info(ansi.eraseLine.cursorLeft(), {
+-@@ -96154,6 +96154,7 @@ class ParserBase {
++@@ -97360,6 +97360,7 @@
+  class SAXParser extends ParserBase {
+      _listeners = {};
+      _controller;
+@@ -28,7 +7,7 @@ index f854281..0b78f6e 100644
+      fireListeners(event) {
+          const [name, ...args] = event;
+          const list = this._listeners[name] || [];
+-@@ -96189,33 +96190,23 @@ class SAXParser extends ParserBase {
++@@ -97395,33 +97396,23 @@
+      write(chunk, controller) {
+          try {
+              this._controller = controller;
+@@ -68,7 +47,7 @@ index f854281..0b78f6e 100644
+          }
+      }
+      on(event, listener) {
+-@@ -96326,8 +96317,7 @@ async function readSitemap(sitemapPath) {
++@@ -97532,8 +97523,7 @@
+          }
+      });
+      const reader = await Deno.open(sitemapPath);
+@@ -78,72 +57,3 @@ index f854281..0b78f6e 100644
+      return urlset;
+  }
+  function writeSitemap(sitemapPath, urlset, draftMode) {
+-@@ -98407,21 +98397,21 @@ async function generateFeed(feed, feedItems, path) {
+-             feed,
+-             escape: __VIRTUAL_FILE172
+-         });
+--        await Deno.write(feedFile.rid, textEncoder.encode(preamble));
+-+        await feedFile.write(textEncoder.encode(preamble));
+-         for (const feedItem of feedItems){
+-             const item = renderEjs(resourcePath("projects/website/listing/feed/item.ejs.md"), {
+-                 item: feedItem,
+-                 escape: __VIRTUAL_FILE172
+-             });
+--            await Deno.write(feedFile.rid, textEncoder.encode(item));
+-+            await feedFile.write(textEncoder.encode(item));
+-         }
+-         const postamble = renderEjs(resourcePath("projects/website/listing/feed/postamble.ejs.md"), {
+-             feed,
+-             escape: __VIRTUAL_FILE172
+-         });
+--        await Deno.write(feedFile.rid, textEncoder.encode(postamble));
+-+        await feedFile.write(textEncoder.encode(postamble));
+-     } finally{
+--        Deno.close(feedFile.rid);
+-+        feedFile.close();
+-     }
+- }
+- function prepareItems(items, options) {
+-@@ -112277,7 +112267,7 @@ async function renderForPublish(render, providerName, type, title, siteUrl) {
+- }
+- function stageDocumentPublish(title, publishFiles) {
+-     const publishDir = globalTempContext().createDir();
+--    const stagedFiles = window.structuredClone(publishFiles);
+-+    const stagedFiles = globalThis.structuredClone(publishFiles);
+-     stagedFiles.baseDir = publishDir;
+-     for (const file of publishFiles.files){
+-         const src = join2(publishFiles.baseDir, file);
+-@@ -126377,33 +126367,6 @@ function reportPeformanceMetrics() {
+-     console.log("Performance metrics");
+-     console.log("Quarto:");
+-     console.log(JSON.stringify(quartoPerformanceMetrics(), null, 2));
+--    console.log();
+--    console.log("Deno:");
+--    const denoMetrics = JSON.parse(JSON.stringify(Deno.metrics()));
+--    denoMetrics.ops = Object.fromEntries(Object.entries(denoMetrics.ops).map(([key, opMetrics])=>{
+--        for (const key of Object.keys(opMetrics)){
+--            if (opMetrics[key] === 0) {
+--                delete opMetrics[key];
+--            }
+--        }
+--        return [
+--            key,
+--            opMetrics
+--        ];
+--    }).filter(([_key, opMetrics])=>Object.keys(opMetrics).length > 0).map(([key, opMetrics])=>{
+--        if (opMetrics.opsDispatched === opMetrics.opsDispatchedSync && opMetrics.opsDispatched === opMetrics.opsCompleted && opMetrics.opsDispatched === opMetrics.opsCompletedSync || opMetrics.opsDispatched === opMetrics.opsDispatchedAsync && opMetrics.opsDispatched === opMetrics.opsCompleted && opMetrics.opsDispatched === opMetrics.opsCompletedAsync) {
+--            return [
+--                key,
+--                opMetrics.opsDispatched
+--            ];
+--        } else {
+--            return [
+--                key,
+--                opMetrics
+--            ];
+--        }
+--    }));
+--    console.log(JSON.stringify(denoMetrics, null, 2));
+- }
+- async function mainRunner(runner) {
+-     try {

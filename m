@@ -1,119 +1,47 @@
-From: "Mohammed Naser" <mnaser@vexxhost.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stestrCheckHook: init
-Date: Thu, 01 May 2025 21:22:35 +0000
-Message-ID: <403456.patch.8d6beb23f0f1@nixpkgs.nixlore.dev>
-In-Reply-To: <403456@nixpkgs.nixlore.dev>
-References: <403456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harper: 0.31.0 -> 0.32.1
+Date: Thu, 01 May 2025 21:24:42 +0000
+Message-ID: <403457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403456/commits/8d6beb23f0f1b8b901fccf6c44265caa80f03c85
-X-GitHub-Login: mnaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403457
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a useful hook to be used for projects that use stestr,
-it is primiative at the moment but covers most scenarios for using
-it.
+Changelog: https://github.com/Automattic/harper/releases/tag/v0.32.1
 
-This PR also changes a Python module to start using it, once it
-lands, follow up PRs can update all of them to use it tree-wide.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- doc/languages-frameworks/python.section.md    |  1 +
- .../interpreters/python/hooks/default.nix     | 13 +++++++++++++
- .../python/hooks/stestr-check-hook.sh         | 19 +++++++++++++++++++
- .../python-modules/osc-placement/default.nix  | 10 ++--------
- 4 files changed, 35 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/interpreters/python/hooks/stestr-check-hook.sh
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index c80cdc9ad148..e489c668d083 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -568,6 +568,7 @@ are used in [`buildPythonPackage`](#buildpythonpackage-function).
- - `pythonRemoveBinBytecode` to remove bytecode from the `/bin` folder.
- - `setuptoolsBuildHook` to build a wheel using `setuptools`.
- - `sphinxHook` to build documentation and manpages using Sphinx.
-+- `stestrCheckHook` to run tests with `stestr`.
- - `venvShellHook` to source a Python 3 `venv` at the `venvDir` location. A
-   `venv` is created if it does not yet exist. `postVenvCreation` can be used to
-   to run commands only after venv is first created.
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index d80013fa212d..d12d0f82d345 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -438,6 +438,19 @@ in
-     } ./setuptools-rust-hook.sh
-   ) { };
- 
-+  stestrCheckHook = callPackage (
-+    { makePythonHook }:
-+    makePythonHook {
-+      name = "stestr-check-hook";
-+      propagatedBuildInputs = [
-+        stestr
-+      ];
-+      substitutions = {
-+        inherit pythonCheckInterpreter;
-+      };
-+    } ./stestr-check-hook.sh
-+  ) { };
-+
-   unittestCheckHook = callPackage (
-     { makePythonHook }:
-     makePythonHook {
-diff --git a/pkgs/development/interpreters/python/hooks/stestr-check-hook.sh b/pkgs/development/interpreters/python/hooks/stestr-check-hook.sh
-new file mode 100644
-index 000000000000..1965d8d05073
---- /dev/null
-+++ b/pkgs/development/interpreters/python/hooks/stestr-check-hook.sh
-@@ -0,0 +1,19 @@
-+# Setup hook for stestr.
-+# shellcheck shell=bash
-+
-+echo "Sourcing stestr-check-hook"
-+
-+stestrCheckPhase() {
-+    echo "Executing stestrCheckPhase"
-+    runHook preCheck
-+
-+    @pythonCheckInterpreter@ -m stestr run
-+
-+    runHook postCheck
-+    echo "Finished executing stestrCheckPhase"
-+}
-+
-+if [[ -z "${dontUseStestrCheck-}" ]] && [[ -z "${installCheckPhase-}" ]]; then
-+    echo "Using stestrCheckPhase"
-+    appendToVar preDistPhases stestrCheckPhase
-+fi
-diff --git a/pkgs/development/python-modules/osc-placement/default.nix b/pkgs/development/python-modules/osc-placement/default.nix
-index 2a6e26775918..a21a8d383781 100644
---- a/pkgs/development/python-modules/osc-placement/default.nix
-+++ b/pkgs/development/python-modules/osc-placement/default.nix
-@@ -12,7 +12,7 @@
-   pythonOlder,
-   setuptools,
-   sphinxHook,
--  stestr,
-+  stestrCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -53,15 +53,9 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     oslo-serialization
-     oslotest
--    stestr
-+    stestrCheckHook
-   ];
- 
--  checkPhase = ''
--    runHook preCheck
--    stestr run
--    runHook postCheck
--  '';
--
-   pythonImportsCheck = [ "osc_placement" ];
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403457
+base-commit: f149b2b05a36f4bd9659aecba882b5a5211f9a3e

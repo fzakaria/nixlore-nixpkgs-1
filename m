@@ -1,23 +1,26 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu_xen: unbreak, add missing deps
-Date: Thu, 01 May 2025 23:05:24 +0000
-Message-ID: <403483.c2845959932@nixpkgs.nixlore.dev>
-In-Reply-To: <403483@nixpkgs.nixlore.dev>
-References: <403483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boa: 0.17.3 -> 0.20
+Date: Thu, 01 May 2025 23:05:26 +0000
+Message-ID: <403371.c2845959969@nixpkgs.nixlore.dev>
+In-Reply-To: <403371@nixpkgs.nixlore.dev>
+References: <403371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403483#issuecomment-2845959932
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403371#issuecomment-2845959969
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub confuses and frightens me sometimes. Sorry for the accidental deletion; here's the original comment:
+## `nixpkgs-review` result
 
-> I've attempted this through an alternative means here: #403479.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I also wanted to add in a review comment the following:
+Command: `nixpkgs-review pr 403371`
 
-> I'd hate for `qemu_xen` to be the only one with fixes regarding `libepoxy`, especially since Xen doesn't care about X11 or GL at all!
-> 
-> If propagating the inputs isn't the way to go, then I'd rather have `qemu_xen` built with `minimal = true`, but I'm unsure if we'd be leaving something out that Xen depends on.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- boa

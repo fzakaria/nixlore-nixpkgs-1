@@ -1,16 +1,27 @@
-From: "JoshVanL" <JoshVanL@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cmctl_1.14.7_=E2=86=92_2.2.0?=
-Date: Thu, 01 May 2025 16:53:31 +0000
-Message-ID: <403230.c2845239218@nixpkgs.nixlore.dev>
-In-Reply-To: <403230@nixpkgs.nixlore.dev>
-References: <403230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fitparse: init at 1.2.0; garmin-grafana: init at 0.3.0
+Date: Thu, 01 May 2025 16:57:07 +0000
+Message-ID: <403107.rc2070512610@nixpkgs.nixlore.dev>
+In-Reply-To: <403107.rc2070498371@nixpkgs.nixlore.dev>
+References: <403107@nixpkgs.nixlore.dev> <403107.rc2070498371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403230#issuecomment-2845239218
-X-GitHub-Login: JoshVanL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403107#discussion_r2070512610
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code has moved repositories and bumped to v2.
-I'll have a PR for this today.
+> diff --git a/pkgs/development/python-modules/fitparse/default.nix b/pkgs/development/python-modules/fitparse/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  pname = "fitparse";
+> +  version = "1.2.0";
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "fitparse";
+> +    hash = "sha256-LWkQIkUt6m2rrRPMbgF8pGf+ijqJXNOsZ6UKe7cWtKk=";
+> +  };
+
+Had no idea, done.

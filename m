@@ -1,23 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-enhanced: add support for tracker whitelist
-Date: Thu, 01 May 2025 20:36:38 +0000
-Message-ID: <389171.rc2070773814@nixpkgs.nixlore.dev>
-In-Reply-To: <389171.patch.4e9e1f1cce5d@nixpkgs.nixlore.dev>
-References: <389171@nixpkgs.nixlore.dev> <389171.patch.4e9e1f1cce5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL: replace SDL with SDL_compat
+Date: Thu, 01 May 2025 21:42:41 +0000
+Message-ID: <389106.c2845845704@nixpkgs.nixlore.dev>
+In-Reply-To: <389106@nixpkgs.nixlore.dev>
+References: <389106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389171#discussion_r2070773814
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389106#issuecomment-2845845704
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent-enhanced/package.nix b/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
-> @@ -1,8 +1,9 @@
->  {
-> -  lib,
-> +  clientWhitelist ? true,
-
-```suggestion
-  spoofClientNameForWhitelists ? true,
-```
+`hheretic` regressed and lost `libGL`/`libGLU`, proposed the addition as:
+- https://github.com/NixOS/nixpkgs/pull/403458

@@ -1,27 +1,63 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
-Date: Thu, 01 May 2025 20:02:43 +0000
-Message-ID: <374302.rc2070734121@nixpkgs.nixlore.dev>
-In-Reply-To: <374302.rc2070508852@nixpkgs.nixlore.dev>
-References: <374302@nixpkgs.nixlore.dev> <374302.rc2070508852@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 20:08:08 +0000
+Message-ID: <374302.c2845658398@nixpkgs.nixlore.dev>
+In-Reply-To: <374302@nixpkgs.nixlore.dev>
+References: <374302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#discussion_r2070734121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2845658398
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vala-panel-appmenu/package.nix b/pkgs/by-name/va/vala-panel-appmenu/package.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +# single combination to be build by hydra
-> +{
-> +  lib,
-> +  budgie-desktop,
-> +  fetchFromGitLab,
-> +  glib,
-> +  gobject-introspection,
-> +  gtk2,
+## `nixpkgs-review` result
 
-Seems to work, thanks! Didn't know meson needed `:`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 374302 --package vala-panel-appmenu.passthru.tests`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- vala-panel-appmenu.passthru.tests.false-false-false-false-
+- vala-panel-appmenu.passthru.tests.false-false-false-true-
+- vala-panel-appmenu.passthru.tests.false-false-true-false-
+- vala-panel-appmenu.passthru.tests.false-false-true-true-
+- vala-panel-appmenu.passthru.tests.false-true-false-false-
+- vala-panel-appmenu.passthru.tests.false-true-false-true-
+- vala-panel-appmenu.passthru.tests.false-true-true-false-
+- vala-panel-appmenu.passthru.tests.false-true-true-true-
+- vala-panel-appmenu.passthru.tests.true-false-false-false-
+- vala-panel-appmenu.passthru.tests.true-false-false-true-
+- vala-panel-appmenu.passthru.tests.true-false-true-false-
+- vala-panel-appmenu.passthru.tests.true-false-true-true-
+- vala-panel-appmenu.passthru.tests.true-true-false-false-
+- vala-panel-appmenu.passthru.tests.true-true-false-true-
+- vala-panel-appmenu.passthru.tests.true-true-true-false-
+- vala-panel-appmenu.passthru.tests.true-true-true-true-
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- vala-panel-appmenu.passthru.tests.false-false-false-false-
+- vala-panel-appmenu.passthru.tests.false-false-false-true-
+- vala-panel-appmenu.passthru.tests.false-false-true-false-
+- vala-panel-appmenu.passthru.tests.false-false-true-true-
+- vala-panel-appmenu.passthru.tests.false-true-false-false-
+- vala-panel-appmenu.passthru.tests.false-true-false-true-
+- vala-panel-appmenu.passthru.tests.false-true-true-false-
+- vala-panel-appmenu.passthru.tests.false-true-true-true-
+- vala-panel-appmenu.passthru.tests.true-false-false-false-
+- vala-panel-appmenu.passthru.tests.true-false-false-true-
+- vala-panel-appmenu.passthru.tests.true-false-true-false-
+- vala-panel-appmenu.passthru.tests.true-false-true-true-
+- vala-panel-appmenu.passthru.tests.true-true-false-false-
+- vala-panel-appmenu.passthru.tests.true-true-false-true-
+- vala-panel-appmenu.passthru.tests.true-true-true-false-
+- vala-panel-appmenu.passthru.tests.true-true-true-true-

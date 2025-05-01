@@ -1,15 +1,15 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.pyheif
-Date: Thu, 01 May 2025 17:17:39 +0000
-Message-ID: <400064.c2845293314@nixpkgs.nixlore.dev>
-In-Reply-To: <400064@nixpkgs.nixlore.dev>
-References: <400064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Crossfire: fix python breakage, update server and client, add jxclient and editor
+Date: Thu, 01 May 2025 17:55:38 +0000
+Message-ID: <400098.merged.1746122138@nixpkgs.nixlore.dev>
+In-Reply-To: <400098@nixpkgs.nixlore.dev>
+References: <400098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400064#issuecomment-2845293314
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400098
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an issue upstream asking for supporting the latest libheif release. However, looking at the activity there, it doesn´t seem to be very active at the moment.
+Merged into master as 2f3e8c8caa358ab8bfa1ba5dee42e96a69f7c0b9.

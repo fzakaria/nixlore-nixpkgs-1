@@ -1,50 +1,51 @@
-From: "eilvelia" <hi@eilvelia.cat>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtcod: fix build
-Date: Thu, 01 May 2025 17:58:52 +0000
-Message-ID: <403376.patch.8b057ae9d77e@nixpkgs.nixlore.dev>
-In-Reply-To: <403376@nixpkgs.nixlore.dev>
-References: <403376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orbbec: init at 2.3.5
+Date: Thu, 01 May 2025 17:59:21 +0000
+Message-ID: <403377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403376/commits/8b057ae9d77e861413bea6e20f3209044226847e
-X-GitHub-Login: eilvelia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403377
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes missing libX11 dependency after 7aeac03f40021f4b213d460ef5813e52184368db.
+Add Orbbec SDK for interfacing their cameras.
 
-Ignores the implicit-int and incompatible-pointer-types warnings.
+WIP: wipe the `thirdparty` directory and use nixpkgs instead
+
+https://github.com/orbbec/OrbbecSDK_v2/tree/main/3rdparty
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/li/libtcod/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/li/libtcod/package.nix b/pkgs/by-name/li/libtcod/package.nix
-index 78128320f587..75969c606f62 100644
---- a/pkgs/by-name/li/libtcod/package.nix
-+++ b/pkgs/by-name/li/libtcod/package.nix
-@@ -6,6 +6,7 @@
-   SDL,
-   libGLU,
-   libGL,
-+  libX11,
-   upx,
-   zlib,
- }:
-@@ -36,10 +37,16 @@ stdenv.mkDerivation {
-     SDL
-     libGLU
-     libGL
-+    libX11
-     upx
-     zlib
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
-+    "-Wno-error=implicit-int"
-+    "-Wno-error=incompatible-pointer-types"
-+  ];
-+
-   meta = {
-     description = "API for roguelike games";
-     homepage = "http://roguecentral.org/doryen/libtcod/";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403377
+base-commit: ca566ec8da3dac20c5f8e1d345d4e32daba9891d

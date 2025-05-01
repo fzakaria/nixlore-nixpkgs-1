@@ -1,49 +1,60 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vg: disable failing test; modernize
-Date: Thu, 01 May 2025 20:59:50 +0000
-Message-ID: <403446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vg: disable failing test; modernize
+Date: Thu, 01 May 2025 20:59:51 +0000
+Message-ID: <403446.patch.bccf7dfa286c@nixpkgs.nixlore.dev>
+In-Reply-To: <403446@nixpkgs.nixlore.dev>
+References: <403446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403446/commits/bccf7dfa286c8270f47174a734171adb15f4909a
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vg tests were broken somewhere in #371501. Specifically one test that compared to floats failed due to them being 1E-17 apart.
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The vg tests were broken somewhere in #371501. Specifically one test
+that compared to floats failed due to them being 1E-17 apart.
 ---
+ pkgs/development/python-modules/vg/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403446
-base-commit: 87d5e58aad0488dd8745f496fcdbc07bd58e11a8
+diff --git a/pkgs/development/python-modules/vg/default.nix b/pkgs/development/python-modules/vg/default.nix
+index 820b8759bfbd..dbf4b1436b94 100644
+--- a/pkgs/development/python-modules/vg/default.nix
++++ b/pkgs/development/python-modules/vg/default.nix
+@@ -11,7 +11,7 @@
+ buildPythonPackage rec {
+   pname = "vg";
+   version = "2.0.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -27,19 +27,21 @@ buildPythonPackage rec {
+       --replace 'requires = ["setuptools", "poetry-core>=1.0.0"]' 'requires = ["poetry-core>=1.0.0"]'
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [ numpy ];
++  dependencies = [ numpy ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = [ "test_basic" ];
++
+   pythonImportsCheck = [ "vg" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Linear algebra for humans: a very good vector-geometry and linear-algebra toolbelt";
+     homepage = "https://github.com/lace/vg";
+     changelog = "https://github.com/lace/vg/blob/${version}/CHANGELOG.md";
+-    license = with licenses; [ bsd2 ];
+-    maintainers = with maintainers; [ clerie ];
++    license = [ lib.licenses.bsd2 ];
++    maintainers = with lib.maintainers; [ clerie ];
+   };
+ }

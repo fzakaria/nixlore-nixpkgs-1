@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libuv: 1.50.0 fails its test-suite on macOS, breaking nix-darwin builds
-Date: Thu, 01 May 2025 07:47:14 +0000
-Message-ID: <403235.c2844273739@nixpkgs.nixlore.dev>
-In-Reply-To: <403235@nixpkgs.nixlore.dev>
-References: <403235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250428 -> 1.0.2.20250430
+Date: Thu, 01 May 2025 07:47:58 +0000
+Message-ID: <403171.merged.1746085678@nixpkgs.nixlore.dev>
+In-Reply-To: <403171@nixpkgs.nixlore.dev>
+References: <403171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403235#issuecomment-2844273739
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403171
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, can you please get the full log for this? Unfortunately the lines you've provided do not contain the test that failed.
+Merged into master as 264d440a6fedac26f4357f582496bfb6e74eac6c.

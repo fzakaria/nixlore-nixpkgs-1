@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-dnscollector: 1.6.0 -> 1.7.0
-Date: Thu, 01 May 2025 14:03:25 +0000
-Message-ID: <403320.patch.bdd5c5dd60cd@nixpkgs.nixlore.dev>
-In-Reply-To: <403320@nixpkgs.nixlore.dev>
-References: <403320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.8.5 -> 0.8.6
+Date: Thu, 01 May 2025 14:05:15 +0000
+Message-ID: <403300.c2844907946@nixpkgs.nixlore.dev>
+In-Reply-To: <403300@nixpkgs.nixlore.dev>
+References: <403300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403320/commits/bdd5c5dd60cddfc52f534c9658133c8a92429dd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403300#issuecomment-2844907946
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-dnscollector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-dnscollector/package.nix b/pkgs/by-name/go/go-dnscollector/package.nix
-index 1d602c6e24fd..9c5a7f9add01 100644
---- a/pkgs/by-name/go/go-dnscollector/package.nix
-+++ b/pkgs/by-name/go/go-dnscollector/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "go-dnscollector";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "dmachard";
-     repo = "go-dnscollector";
-     rev = "v${version}";
--    sha256 = "sha256-/jc9OEWxwcMFIdihlyxADHgZKumc/uOqkhjjN1mLw1U=";
-+    sha256 = "sha256-antLNQEOA20XxmmZHFQcs0VuLVfgM5V3wyXOYIX4hlk=";
-   };
- 
--  vendorHash = "sha256-koWDlmlabDiwnlx+BTTtSQglu2lpccoTh17fRUC3pvg=";
-+  vendorHash = "sha256-9EQr4lhv6+PkAnMJ6iWnBsK/SzZaOyVkSpqSYsX07LY=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403300`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jjui

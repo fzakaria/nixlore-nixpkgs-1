@@ -1,95 +1,108 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.psycopg: 3.2.6 -> 3.2.7
-Date: Thu, 01 May 2025 18:29:57 +0000
-Message-ID: <403386.patch.9a37e0df7be5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.mirakuru: 2.5.3 -> 2.6.0
+Date: Thu, 01 May 2025 18:29:58 +0000
+Message-ID: <403386.patch.230fac9aa496@nixpkgs.nixlore.dev>
 In-Reply-To: <403386@nixpkgs.nixlore.dev>
 References: <403386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403386/commits/9a37e0df7be5ca02b3b7775af236cc6b3fc1f7a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403386/commits/230fac9aa4961d922c7c29834fde4ad88f9bd85d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/psycopg/psycopg/blob/3.2.7/docs/news.rst#current-release
+https://github.com/ClearcodeHQ/mirakuru/blob/v2.6.0/CHANGES.rst
 ---
- .../python-modules/psycopg/ctypes.patch       | 20 +++++++++----------
- .../python-modules/psycopg/default.nix        |  4 ++--
- 2 files changed, 11 insertions(+), 13 deletions(-)
+ .../python-modules/mirakuru/default.nix       | 20 +++++++++----------
+ .../python-modules/mirakuru/tmpdir.patch      | 19 ------------------
+ 2 files changed, 9 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/mirakuru/tmpdir.patch
 
-diff --git a/pkgs/development/python-modules/psycopg/ctypes.patch b/pkgs/development/python-modules/psycopg/ctypes.patch
-index 98a6ba080f78..2863c9bfbfc2 100644
---- a/pkgs/development/python-modules/psycopg/ctypes.patch
-+++ b/pkgs/development/python-modules/psycopg/ctypes.patch
-@@ -1,30 +1,28 @@
- diff --git a/psycopg/psycopg/pq/_pq_ctypes.py b/psycopg/psycopg/pq/_pq_ctypes.py
--index f3a7b143..1bf935fb 100644
-+index 99e49357..3827d6dd 100644
- --- a/psycopg/psycopg/pq/_pq_ctypes.py
- +++ b/psycopg/psycopg/pq/_pq_ctypes.py
--@@ -13,14 +13,11 @@ from ctypes import Structure, CFUNCTYPE, POINTER
-- from ctypes import c_char, c_char_p, c_int, c_size_t, c_ubyte, c_uint, c_void_p
-+@@ -13,13 +13,10 @@ from ctypes import CFUNCTYPE, POINTER, Structure, c_char, c_char_p, c_int, c_siz
-+ from ctypes import c_ubyte, c_uint, c_void_p
-  from typing import Any, NoReturn
-  
- -from .misc import find_libpq_full_path, version_pretty
- +from .misc import version_pretty
-  from ..errors import NotSupportedError
-  
---libname = find_libpq_full_path()
---if not libname:
-+-if not (libname := find_libpq_full_path()):
- -    raise ImportError("libpq library not found")
-- 
-+-
- -pq = ctypes.cdll.LoadLibrary(libname)
- +pq = ctypes.cdll.LoadLibrary("@libpq@")
-  
-  
-  class FILE(Structure):
--@@ -30,12 +27,7 @@ class FILE(Structure):
-+@@ -29,11 +26,7 @@ class FILE(Structure):
-  FILE_ptr = POINTER(FILE)
-  
-  if sys.platform == "linux":
---    libcname = ctypes.util.find_library("c")
---    if not libcname:
-+-    if not (libcname := ctypes.util.find_library("c")):
- -        # Likely this is a system using musl libc, see the following bug:
- -        # https://github.com/python/cpython/issues/65821
- -        libcname = "libc.so"
-@@ -34,10 +32,10 @@ index f3a7b143..1bf935fb 100644
-      fdopen = libc.fdopen
-      fdopen.argtypes = (c_int, c_char_p)
- diff --git a/tests/fix_pq.py b/tests/fix_pq.py
--index 1cff7e18..218d90a0 100644
-+index 8d7e9ae6..074be456 100644
- --- a/tests/fix_pq.py
- +++ b/tests/fix_pq.py
--@@ -49,18 +49,7 @@ def pytest_runtest_setup(item):
-+@@ -50,18 +50,7 @@ def pytest_runtest_setup(item):
-  @pytest.fixture
-  def libpq():
-      """Return a ctypes wrapper to access the libpq."""
-diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
-index 2e5174552fce..e0fe35eda093 100644
---- a/pkgs/development/python-modules/psycopg/default.nix
-+++ b/pkgs/development/python-modules/psycopg/default.nix
-@@ -35,13 +35,13 @@
+diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
+index 573548da6825..85085c1e6ebc 100644
+--- a/pkgs/development/python-modules/mirakuru/default.nix
++++ b/pkgs/development/python-modules/mirakuru/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   pythonOlder,
+   pytestCheckHook,
++  pytest-rerunfailures,
+   setuptools,
+   psutil,
+   netcat,
+@@ -14,8 +15,8 @@
  
- let
-   pname = "psycopg";
--  version = "3.2.6";
-+  version = "3.2.7";
+ buildPythonPackage rec {
+   pname = "mirakuru";
+-  version = "2.5.3";
+-  format = "pyproject";
++  version = "2.6.0";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "psycopg";
-     repo = "psycopg";
-     tag = version;
--    hash = "sha256-fCiTu6lKFqY7Yl9KfmhRZQIDg5sEkXkQ95kPfIDSGn8=";
-+    hash = "sha256-v4R+5jgC4dTrL+i6O+UCCr7+g673hKi9YmrSeROLpZs=";
+   disabled = pythonOlder "3.9";
+ 
+@@ -23,24 +24,21 @@ buildPythonPackage rec {
+     owner = "ClearcodeHQ";
+     repo = "mirakuru";
+     tag = "v${version}";
+-    hash = "sha256-blk4Oclb3+Cj3RH7BhzacfoPFDBIP/zgv4Ct7fawGnQ=";
++    hash = "sha256-R5prLIub2kVhsKRGWbZMf/v0U7oOBieoLiHwMRDEs0I=";
    };
  
-   patches = [
+-  patches = [
+-    # https://github.com/ClearcodeHQ/mirakuru/pull/810
+-    ./tmpdir.patch
+-  ];
+-
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [ psutil ];
++  dependencies = [ psutil ];
+ 
+   nativeCheckInputs = [
+     netcat.nc
+     ps
+     python-daemon
++    pytest-rerunfailures
+     pytestCheckHook
+   ];
++
+   pythonImportsCheck = [ "mirakuru" ];
+ 
+   # Necessary for the tests to pass on Darwin with sandbox enabled.
+@@ -61,7 +59,7 @@ buildPythonPackage rec {
+     ];
+ 
+   meta = with lib; {
+-    homepage = "https://pypi.org/project/mirakuru";
++    homepage = "https://github.com/dbfixtures/mirakuru";
+     description = "Process orchestration tool designed for functional and integration tests";
+     changelog = "https://github.com/ClearcodeHQ/mirakuru/blob/v${version}/CHANGES.rst";
+     license = licenses.lgpl3Plus;
+diff --git a/pkgs/development/python-modules/mirakuru/tmpdir.patch b/pkgs/development/python-modules/mirakuru/tmpdir.patch
+deleted file mode 100644
+index 2fd6fcfd2741..000000000000
+--- a/pkgs/development/python-modules/mirakuru/tmpdir.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+---- a/tests/executors/test_unixsocket_executor.py
+-+++ b/tests/executors/test_unixsocket_executor.py
+-@@ -4,6 +4,7 @@ Some of these tests run ``nc``: when running Debian, make sure the
+- ``netcat-openbsd`` package is used, not ``netcat-traditional``.
+- """
+- 
+-+import os
+- import sys
+- 
+- import pytest
+-@@ -12,7 +13,7 @@ from mirakuru import TimeoutExpired
+- from mirakuru.unixsocket import UnixSocketExecutor
+- from tests import TEST_SOCKET_SERVER_PATH
+- 
+--SOCKET_PATH = "/tmp/mirakuru.sock"
+-+SOCKET_PATH = os.path.join(os.getenv("TMPDIR", "/tmp"), "mirakuru.sock")
+- 
+- SOCKET_SERVER_CMD = f"{sys.executable} {TEST_SOCKET_SERVER_PATH} {SOCKET_PATH}"
+- 

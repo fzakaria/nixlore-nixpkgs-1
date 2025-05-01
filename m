@@ -1,17 +1,27 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] technitium-dns-server: 13.2 -> 13.6
-Date: Thu, 01 May 2025 21:14:46 +0000
-Message-ID: <403387.c2845793891@nixpkgs.nixlore.dev>
-In-Reply-To: <403387@nixpkgs.nixlore.dev>
-References: <403387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiogram: 3.19.0 -> 3.20.0.post0
+Date: Thu, 01 May 2025 21:15:03 +0000
+Message-ID: <403421.rc2070817932@nixpkgs.nixlore.dev>
+In-Reply-To: <403421.patch.cd34fd6f73f7@nixpkgs.nixlore.dev>
+References: <403421@nixpkgs.nixlore.dev> <403421.patch.cd34fd6f73f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403387#issuecomment-2845793891
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403421#discussion_r2070817932
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, nuget-deps.json needed an update with the new version. I have done that -- sorry that it took so long, I had been waiting for https://github.com/NixOS/nixpkgs/pull/365428, however it's still not merged.
+> diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
+> @@ -76,18 +76,12 @@ buildPythonPackage rec {
+> [...]
+> -
+>    pythonImportsCheck = [ "aiogram" ];
+>  
+> -  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+> +  passthru.updateScript = gitUpdater {
+> +    rev-prefix = "v";
+> +    ignoredVersions = "4.1";
+> +  };
 
-Anyway: Please check out https://github.com/NixOS/nixpkgs/pull/402899 which has already been merged. The package should be up to date now.
+This should be unnecessary as all python packages get the python updater by default (and the gitUpdater is grabbing prereleases incorrectly).

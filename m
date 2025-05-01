@@ -1,19 +1,28 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_soupault:_4.11.0_=E2=86=92_5.0.0;_ocamlPackages?= =?utf-8?q?.tsort:_2.1.0_=E2=86=92_2.2.0?=
-Date: Thu, 01 May 2025 15:15:04 +0000
-Message-ID: <401598.r2810008581@nixpkgs.nixlore.dev>
-In-Reply-To: <401598@nixpkgs.nixlore.dev>
-References: <401598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: 1.10.0 -> 1.11.0
+Date: Thu, 01 May 2025 15:19:08 +0000
+Message-ID: <401623.c2845050888@nixpkgs.nixlore.dev>
+In-Reply-To: <401623@nixpkgs.nixlore.dev>
+References: <401623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401598#pullrequestreview-2810008581
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401623#issuecomment-2845050888
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Straightforward version bump
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+Command: `nixpkgs-review pr 401623`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nickel
+- nickel.nls
+- nls

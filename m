@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weaver: 0.13.2 -> 0.14.0
-Date: Thu, 01 May 2025 16:38:42 +0000
-Message-ID: <397844.merged.1746117522@nixpkgs.nixlore.dev>
-In-Reply-To: <397844@nixpkgs.nixlore.dev>
-References: <397844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.1.4 -> 26.2.5
+Date: Thu, 01 May 2025 16:43:41 +0000
+Message-ID: <397934.c2845220979@nixpkgs.nixlore.dev>
+In-Reply-To: <397934@nixpkgs.nixlore.dev>
+References: <397934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397844
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397934#issuecomment-2845220979
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86912a1777bb68efd79b7e318533b2bd76f3ad38.
+See also #398102

@@ -1,35 +1,51 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geocode-glib_2.updateScript: Fix eval
-Date: Thu, 01 May 2025 09:47:05 +0000
-Message-ID: <403262.patch.9aacab07125f@nixpkgs.nixlore.dev>
-In-Reply-To: <403262@nixpkgs.nixlore.dev>
-References: <403262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lauti: rename from eintopf and update to 1.0.0
+Date: Thu, 01 May 2025 09:49:41 +0000
+Message-ID: <403263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403262/commits/9aacab07125fb688dd159b86d9447d8b09f536c8
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403263
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `maintainers/scripts/update.nix` returning an error when looking for update scripts:
+The project got renamed from "eintopf" to "lauti" and updated from version 0.14.3 to 1.0.0
 
-    error: Cannot find attribute ‘geocode-glib’.
+Changes: https://codeberg.org/Klasse-Methode/lauti/compare/v0.14.3...v1.0.0
 
-Follow up to 8a11a371d9b9cf63d70edbd85fd2344a95da5def.
+Added an alias for the new package but leaving the service name as "eintopf" for now.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ge/geocode-glib_2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ge/geocode-glib_2/package.nix b/pkgs/by-name/ge/geocode-glib_2/package.nix
-index 297cabbe3010..31fc68259b27 100644
---- a/pkgs/by-name/ge/geocode-glib_2/package.nix
-+++ b/pkgs/by-name/ge/geocode-glib_2/package.nix
-@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
-+      attrPath = "geocode-glib_2";
-       packageName = "geocode-glib";
-     };
-     tests = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403263
+base-commit: ee7f754f898c3af22e0bdd5a953ec08cc6cb6c28

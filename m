@@ -1,49 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] csvquote: fix cross patching
-Date: Thu, 01 May 2025 00:29:17 +0000
-Message-ID: <403184.patch.b02060cf8e01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rmate-sh: fix cross patching
+Date: Thu, 01 May 2025 00:29:18 +0000
+Message-ID: <403184.patch.0056729cb596@nixpkgs.nixlore.dev>
 In-Reply-To: <403184@nixpkgs.nixlore.dev>
 References: <403184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403184/commits/b02060cf8e01217d940fa5d52f97e009bccccfc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403184/commits/0056729cb5964c5226885abed2ea57f22b4480b8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cs/csvquote/package.nix | 6 +++++-
+ pkgs/by-name/rm/rmate-sh/package.nix | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cs/csvquote/package.nix b/pkgs/by-name/cs/csvquote/package.nix
-index 7a3b1c8bab15..0342ee16641c 100644
---- a/pkgs/by-name/cs/csvquote/package.nix
-+++ b/pkgs/by-name/cs/csvquote/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
+diff --git a/pkgs/by-name/rm/rmate-sh/package.nix b/pkgs/by-name/rm/rmate-sh/package.nix
+index f3646a33f921..6b20d61484bf 100644
+--- a/pkgs/by-name/rm/rmate-sh/package.nix
++++ b/pkgs/by-name/rm/rmate-sh/package.nix
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
-+  coreutils,
    patsh,
+   hostname,
++  coreutils,
  }:
  
-@@ -25,6 +26,9 @@ stdenv.mkDerivation rec {
-     patsh
-   ];
+ stdenv.mkDerivation rec {
+@@ -19,6 +20,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ patsh ];
  
 +  # needed for cross
 +  buildInputs = [ coreutils ];
 +
-   makeFlags = [
-     "BINDIR=$(out)/bin"
-   ];
-@@ -35,7 +39,7 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
  
-   postInstall = ''
-     substituteAllInPlace $out/bin/csvheader
--    patsh $out/bin/csvheader -fs ${builtins.storeDir}
-+    patsh $out/bin/csvheader -fs ${builtins.storeDir} --path "$HOST_PATH"
+@@ -26,7 +30,7 @@ stdenv.mkDerivation rec {
+       --replace-fail \
+         'echo "hostname"' \
+         'echo "${hostname}/bin/hostname"'
+-    patsh -f rmate -s ${builtins.storeDir}
++    patsh -f rmate -s ${builtins.storeDir} --path "$HOST_PATH"
+ 
+     runHook postBuild
    '';
- 
-   meta = with lib; {

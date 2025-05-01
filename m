@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtree: 1.11.4 -> 1.11.5
-Date: Thu, 01 May 2025 20:46:17 +0000
-Message-ID: <403439.patch.a95d53cc3409@nixpkgs.nixlore.dev>
-In-Reply-To: <403439@nixpkgs.nixlore.dev>
-References: <403439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
+Date: Thu, 01 May 2025 20:46:39 +0000
+Message-ID: <403308.rc2070785276@nixpkgs.nixlore.dev>
+In-Reply-To: <403308.rc2070754449@nixpkgs.nixlore.dev>
+References: <403308@nixpkgs.nixlore.dev> <403308.rc2070754449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403439/commits/a95d53cc34096298e2f21b652a0747da22cc0e71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#discussion_r2070785276
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+> @@ -27,11 +30,20 @@ buildDotnetModule {
+> [...]
+> +    hash = "sha256-Uj0EnnsA+QHq5KHF2B93OG8rwxYrV6sEgMTbd43ttCA=";
+> +    postPatch = ''
+> +      # remove Rnwood.Smtp4dev/ClientApp/ so we can use this patch
+> +      cp ${./smtp4dev-npm-packages.patch} smtp4dev-npm-packages.patch
+> +      sed -i 's|Rnwood.Smtp4dev/ClientApp/||g' smtp4dev-npm-packages.patch
+> +      patch -p1 < smtp4dev-npm-packages.patch
+> +      rm smtp4dev-npm-packages.patch
+> +    '';
 
-diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
-index 48b27869537a..d02df3608dd0 100644
---- a/pkgs/by-name/gt/gtree/package.nix
-+++ b/pkgs/by-name/gt/gtree/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "gtree";
--  version = "1.11.4";
-+  version = "1.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "ddddddO";
-     repo = "gtree";
-     rev = "v${version}";
--    hash = "sha256-a2kQVn/3PyGZliPOB/2hFULK+YJBv7JVv0p7cbmfsN0=";
-+    hash = "sha256-AEzquSbDFy5vXyIjRvVxMp6ArDiPqy0XfPiPVPisobw=";
-   };
- 
--  vendorHash = "sha256-ARmyA8qYKv8xTmpaN77D/NlBfFJFVTGudpBeQG5apso=";
-+  vendorHash = "sha256-N+w8UreFq/SYjZgFh6QNcC/YsCDze/v2jvD0D19dDUs=";
- 
-   subPackages = [
-     "cmd/gtree"
+I see! Updated! Thanks!

@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] video-downloader: 0.12.24 -> 0.12.25
-Date: Thu, 01 May 2025 17:21:54 +0000
-Message-ID: <403363.patch.39831fcece31@nixpkgs.nixlore.dev>
-In-Reply-To: <403363@nixpkgs.nixlore.dev>
-References: <403363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.6.43 -> 1.7.29
+Date: Thu, 01 May 2025 17:23:30 +0000
+Message-ID: <403350.c2845307496@nixpkgs.nixlore.dev>
+In-Reply-To: <403350@nixpkgs.nixlore.dev>
+References: <403350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403363/commits/39831fcece31579e235e9ea2bd7029a3b6612e8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403350#issuecomment-2845307496
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/video-downloader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for opening this PR. I think we need to make an effort to be sure the patch is no longer needed since there's been compatibility issues with quarto and deno 2 in the past (See the comments before https://github.com/NixOS/nixpkgs/pull/349683#issuecomment-2466014739 and the referenced PR where this patch was introduced).
 
-diff --git a/pkgs/by-name/vi/video-downloader/package.nix b/pkgs/by-name/vi/video-downloader/package.nix
-index dfc4d49dfc96..2673c702526d 100644
---- a/pkgs/by-name/vi/video-downloader/package.nix
-+++ b/pkgs/by-name/vi/video-downloader/package.nix
-@@ -18,14 +18,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "video-downloader";
--  version = "0.12.24";
-+  version = "0.12.25";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "Unrud";
-     repo = "video-downloader";
-     tag = "v${version}";
--    hash = "sha256-lgHAO4/dqwwp/PiIFHCBRfDNUw0GfomMvfaobakxFdA=";
-+    hash = "sha256-1riIOYXtiC06n2M/eFjsydqrkCvBtrGkHKEJWiTJ8/8=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Much of the patch is no longer needed (e.g. `Deno.copy` needed to be patched before, but is fixed in this version), but there are a few lines that seem to still apply. 
+
+Here is my current read on what we can still carry over (GitHub isn't allowing me to upload a `.patch` file for some reason): [deno2.txt](https://github.com/user-attachments/files/20002492/deno2.txt) This patch is compatible with the newer version so you shouldn't have trouble building quarto, but let's try to test if `quarto render` still works as expected.
+
+Word documents render just fine AFAICT. I'll try to test PDF and HTML a little later.

@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.coq-elpi: enable override of ocamlPackages.elpi
-Date: Wed, 30 Apr 2025 12:43:49 +0000
-Message-ID: <374505.c2841856635@nixpkgs.nixlore.dev>
-In-Reply-To: <374505@nixpkgs.nixlore.dev>
-References: <374505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
+Date: Thu, 01 May 2025 13:20:07 +0000
+Message-ID: <374302.rc2070261046@nixpkgs.nixlore.dev>
+In-Reply-To: <374302.patch.154b0f290fa8@nixpkgs.nixlore.dev>
+References: <374302@nixpkgs.nixlore.dev> <374302.patch.154b0f290fa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374505#issuecomment-2841856635
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#discussion_r2070261046
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #403040
+> diff --git a/pkgs/by-name/va/vala-panel-appmenu/package.nix b/pkgs/by-name/va/vala-panel-appmenu/package.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "vala-panel-appmenu";
+> +  version = "25.04";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "vala-panel-project";
+> +    repo = "vala-panel-appmenu";
+> +    tag = finalAttrs.version;
+
+```suggestion
+    rev = finalAttrs.version;
+```

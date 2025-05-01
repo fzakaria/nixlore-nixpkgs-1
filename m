@@ -1,15 +1,16 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] edopro: 40.1.4 -> 41.0.2
-Date: Thu, 01 May 2025 08:19:39 +0000
-Message-ID: <400930.merged.1746087579@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 08:20:15 +0000
+Message-ID: <400930.c2844363536@nixpkgs.nixlore.dev>
 In-Reply-To: <400930@nixpkgs.nixlore.dev>
 References: <400930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400930
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400930#issuecomment-2844363536
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2de9e3cc83890c6b8c644537dd5918e4faea3ff8.
+Successfully created backport PR for `release-24.11`:
+- #403242

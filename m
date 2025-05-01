@@ -1,96 +1,77 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] music-player: drop
-Date: Thu, 01 May 2025 22:45:59 +0000
-Message-ID: <403480.patch.5bf3e768c595@nixpkgs.nixlore.dev>
-In-Reply-To: <403480@nixpkgs.nixlore.dev>
-References: <403480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.hieroglyph: fix build failure
+Date: Thu, 01 May 2025 22:47:12 +0000
+Message-ID: <403481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403480/commits/5bf3e768c59547d8ad8185db66f9f2b945feb2aa
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403481
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package was fixed during the 24.11 ZHF, but it stopped working at
-some point during the 25.05 release cycle, and unfortunately, upstream
-no longer seems to maintain this software. Our only recourse is to drop
-it, especially since there are better options currently available in
-Nixpkgs, such as `fum`.
+Hydra was failing on an ancient dependency https://hydra.nixos.org/build/294850021
+```
+Traceback (most recent call last):
+  File "/private/tmp/nix-build-python3.12-hieroglyph-2.1.0.drv-0/hieroglyph-2.1.0/nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 19, in <module>
+    version=versioneer.get_version(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/nix-build-python3.12-hieroglyph-2.1.0.drv-0/hieroglyph-2.1.0/versioneer.py", line 1480, in get_version
+    return get_versions()["version"]
+           ^^^^^^^^^^^^^^
+  File "/private/tmp/nix-build-python3.12-hieroglyph-2.1.0.drv-0/hieroglyph-2.1.0/versioneer.py", line 1412, in get_versions
+    cfg = get_config_from_root(root)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/nix-build-python3.12-hieroglyph-2.1.0.drv-0/hieroglyph-2.1.0/versioneer.py", line 342, in get_config_from_root
+    parser = configparser.SafeConfigParser()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'configparser' has no attribute 'SafeConfigParser'. Did you mean: 'RawConfigParser'?
+```
+Fixes:
+1. Pulled in a patch to fix this
+2. Switched from PyPi to building from source
+3. Added imports check
+4. Removed python2 references
+5. Pulled in an additional patch found when running `make slides`
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Also brought up the imports and python building up to current practice.
+
+ZHF: #403336
+
+P.S. Experimented with getting the tests working, but discovered it would require substantial upstream work.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/mu/music-player/package.nix | 51 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- 2 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/by-name/mu/music-player/package.nix
 
-diff --git a/pkgs/by-name/mu/music-player/package.nix b/pkgs/by-name/mu/music-player/package.nix
-deleted file mode 100644
-index 74b80a8b36cb..000000000000
---- a/pkgs/by-name/mu/music-player/package.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  stdenv,
--  alsa-lib,
--  darwin,
--  fetchFromGitHub,
--  pkg-config,
--  protobuf,
--  rustPlatform,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "music-player";
--  version = "0.2.0-alpha.14-unstable-2024-10-02";
--
--  src = fetchFromGitHub {
--    owner = "tsirysndr";
--    repo = "music-player";
--    rev = "cbf03c3f2f0f9baca831b08ec27d9b31438faa3d";
--    hash = "sha256-BG0MU6IdFQX+C4BxTZlq5I7a4BQmUTvwAQALw5/UPBE=";
--  };
--
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-gWLlsXFrovApYCSlo/jBxPZ7nlBCuGVeh28/Ir12MDo=";
--
--  nativeBuildInputs =
--    [
--      protobuf
--      rustPlatform.bindgenHook
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      pkg-config
--    ];
--
--  buildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [
--      alsa-lib
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      darwin.apple_sdk.frameworks.AudioUnit
--    ];
--
--  meta = {
--    description = "Extensible music player daemon written in Rust";
--    homepage = "https://github.com/tsirysndr/music-player";
--    changelog = "https://github.com/tsirysndr/music-player/releases/tag/v${version}";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.sigmasquadron ];
--    mainProgram = "music-player";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e1c83796f8c8..cd471fdb0bcc 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1202,6 +1202,7 @@ mapAliases {
-   mrkd = throw "'mrkd' has been removed as it is unmaintained since 2021"; # Added 2024-12-21
-   msp430NewlibCross = msp430Newlib; # Added 2024-09-06
-   mupdf_1_17 = throw "'mupdf_1_17' has been removed due to being outdated and insecure. Consider using 'mupdf' instead."; # Added 2024-08-22
-+  music-player = throw "'music-player' has been removed due to lack of maintenance upstream. Consider using 'fum' or 'termusic' instead."; # Added 2025-05-02
-   mustache-tcl = tclPackages.mustache-tcl; # Added 2024-10-02
-   mutt-with-sidebar = mutt; # Added 2022-09-17
-   mutter43 = throw "'mutter43' has been removed since it is no longer used by Pantheon."; # Added 2024-09-22
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403481
+base-commit: 429c338e1585c6f7af1076c3cd3825b2a4a2e1a3

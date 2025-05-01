@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgsl-analyzer: 0.9.8 -> 2025-04-04
-Date: Thu, 01 May 2025 20:59:51 +0000
-Message-ID: <401093.c2845765274@nixpkgs.nixlore.dev>
-In-Reply-To: <401093@nixpkgs.nixlore.dev>
-References: <401093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apko: 0.25.7 -> 0.27.1
+Date: Thu, 01 May 2025 21:46:13 +0000
+Message-ID: <401065.merged.1746135973@nixpkgs.nixlore.dev>
+In-Reply-To: <401065@nixpkgs.nixlore.dev>
+References: <401065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401093#issuecomment-2845765274
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401065
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please take the habit of including the links to the changelog and diff to both the PR description and commit message?
-This helps reviewers a fait bit.
-
-Thanks in advance.
-
-Example: https://github.com/NixOS/nixpkgs/pull/403119
+Merged into master as b257202028223aff9e1f65a7b04c787916cb4a8d.

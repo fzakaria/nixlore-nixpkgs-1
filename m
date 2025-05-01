@@ -1,21 +1,48 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: cancelling a rebuild with --target-host and --build-host
-Date: Thu, 01 May 2025 17:52:35 +0000
-Message-ID: <403269.c2845359418@nixpkgs.nixlore.dev>
-In-Reply-To: <403269@nixpkgs.nixlore.dev>
-References: <403269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.11.7 -> 0.11.8
+Date: Thu, 01 May 2025 17:53:27 +0000
+Message-ID: <403375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403269#issuecomment-2845359418
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403375
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See https://stackoverflow.com/a/44354466 and https://bugzilla.mindrot.org/show_bug.cgi?id=1424. From what I understand, the OpenSSH server supports signals via messages, but the client does not. So it looks like the only way to avoid a PTY and still have signals available would be to use an ssh library instead of the regular `ssh` command. This would of course add a dependency and additional complexity.
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.11.8
+Diff: https://github.com/astral-sh/ruff/compare/0.11.7...0.11.8
 
-My experience with this whole project is that OpenSSH is essentially broken for this kind of usage (basically automating a bunch of requests remotely). There are so many issues like this one that this is not fun, and every "fix" breaks another use case.
+## Things done
 
-Depending on pseudo-TTY will cause other issues like this [one](https://github.com/NixOS/nixpkgs/issues/336967), and even then the only reason `nixos-rebuild` works with pseudo-TTYs is by sheer luck (basically it works right now because all process that we end up capturing the output only outputs what we actually need, this is true for `nix-copy-closure` but not for `nix copy`, and it is the reason `nixos-rebuild-ng` breaks).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I think one possible workaround is to kill the remote process manually. We already do some SSH clean-up because of the usage of Control Path, so it would only basically adding more logic to it. I will see if I can work in a PR.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403375
+base-commit: 1e0aefb495628072d6c289420f172500568347b9

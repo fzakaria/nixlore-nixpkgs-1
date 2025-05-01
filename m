@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ettom" <ettom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.asf-search: 8.1.2 -> 8.1.3
-Date: Thu, 01 May 2025 11:33:58 +0000
-Message-ID: <403286.patch.625d82a0437c@nixpkgs.nixlore.dev>
-In-Reply-To: <403286@nixpkgs.nixlore.dev>
-References: <403286@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: switch fails in bastion-host scenario
+Date: Thu, 01 May 2025 11:41:29 +0000
+Message-ID: <403282.c2844690331@nixpkgs.nixlore.dev>
+In-Reply-To: <403282@nixpkgs.nixlore.dev>
+References: <403282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403286/commits/625d82a0437c9330d2d750584dad13e898acbfe9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403282#issuecomment-2844690331
+X-GitHub-Login: ettom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asf-search/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As I understand it, the `ssh build_host -- nixos-rebuild-ng switch --target-host target_host` workflow would involve rsyncing over the configuration first. If you don't sync the (potentially large) `.git` directory, the build behaviour isn't the same as with `--build-host --target-host`. If you do, you suffer the cost of the sync (worse if you don't want to persist it on the build server). In any case, it would require a custom deploy script.
 
-diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
-index 13676a88c6e7..52053488a039 100644
---- a/pkgs/development/python-modules/asf-search/default.nix
-+++ b/pkgs/development/python-modules/asf-search/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "asf-search";
--  version = "8.1.2";
-+  version = "8.1.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "asfadmin";
-     repo = "Discovery-asf_search";
-     tag = "v${version}";
--    hash = "sha256-/EQpeTFGDbJnC/HnnK9v3eaz1xVvv3i0bSIZ27z9GVU=";
-+    hash = "sha256-r3VsqSfJiwlMP2xc49H4gr4H8XeFjUacefIEpnc4e3o=";
-   };
- 
-   pythonRelaxDeps = [ "tenacity" ];
+>This is why the current approach is preferrable even if it has its known downsides, because it works even if the build and target host doesn't know each other.
+
+As I see it, with `ssh <builder> -- nix copy --to ssh://<target>` + ssh agent forwarding you get the best of both worlds at the cost of a little bit of extra setup. What do you think about supporting both? E.g. via a command line flag to specify that the builder should copy directly to destination (requiring either ssh-agent or it's own keys to be authorized). I could put together a PR if you're not opposed to the idea.

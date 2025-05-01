@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiontfy: init at 0.5.1
-Date: Thu, 01 May 2025 09:43:45 +0000
-Message-ID: <403006.merged.1746092625@nixpkgs.nixlore.dev>
-In-Reply-To: <403006@nixpkgs.nixlore.dev>
-References: <403006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.13.20250205 -> 9.3.20250428
+Date: Thu, 01 May 2025 09:50:35 +0000
+Message-ID: <403002.c2844563691@nixpkgs.nixlore.dev>
+In-Reply-To: <403002@nixpkgs.nixlore.dev>
+References: <403002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403006
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403002#issuecomment-2844563691
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cfc4b6fdc6ae943eacbe1fd2e811f6e00dc1dc4.
+Failing nixfmt seems to be fixed on haskell-updates already.

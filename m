@@ -1,40 +1,32 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nh: update derivation hashes
-Date: Thu, 01 May 2025 18:48:01 +0000
-Message-ID: <403390.patch.77254d0595bb@nixpkgs.nixlore.dev>
-In-Reply-To: <403390@nixpkgs.nixlore.dev>
-References: <403390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: fix update script
+Date: Thu, 01 May 2025 18:48:08 +0000
+Message-ID: <403379.rc2070650152@nixpkgs.nixlore.dev>
+In-Reply-To: <403379.patch.831796f08d4d@nixpkgs.nixlore.dev>
+References: <403379@nixpkgs.nixlore.dev> <403379.patch.831796f08d4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403390/commits/77254d0595bb6a1f40f7dc990279e3fd258c4067
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403379#discussion_r2070650152
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gi/gildas/update.py b/pkgs/by-name/gi/gildas/update.py
+> @@ -85,11 +85,14 @@ def get_hash(srcVersion):
+>      """
+>  
+>      url = f"http://www.iram.fr/~gildas/dist/gildas-src-{srcVersion}.tar.xz"
+> -    srcHash = (
+> -        subprocess.check_output(["nix-prefetch-url", url, "--unpack"]).decode().strip()
+> +    srcHash = subprocess.check_output(["nix-prefetch-url", url]).decode().strip()
 
-diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
-index c90236ca1e85..34c912a8afc1 100644
---- a/pkgs/by-name/nh/nh/package.nix
-+++ b/pkgs/by-name/nh/nh/package.nix
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "nix-community";
-     repo = "nh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Pqff6gVSNP2kA0Oo0t9CUy9cdf2yGnwSfwlOvS5LtKM=";
-+    hash = "sha256-BCD0tfDNlQHFM75THRtXM3GegMg/KbREsYllg7Az9ao=";
-   };
- 
-   strictDeps = true;
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-alZFjeBJskp4vu+uaEy9tMkdS1aXcv8d6AQ8jeJKEOA=";
-+  cargoHash = "sha256-cNYPxM2DOLdyq0YcZ0S/WIa3gAx7aTzPp7Zhbtu4PKg=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+I missed this during initial review:
+
+but for me nix-prefetch-url also returns the path name, so perhaps we need to get the second line from the decoded output?
+
+```
+❯  nix-prefetch-url https://metaschool.so/articles/what-is-block-timestamp-in-solidity 
+path is '/nix/store/1xkpdfqp660n62y7frszlhqlk3jy7bhr-what-is-block-timestamp-in-solidity'
+0hs4gnl8v2g3xyx6184d313wj929wnq3p7qhrk4wczm1b63crmwr
+```

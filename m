@@ -1,19 +1,22 @@
-From: "mnaser" <mnaser@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Update OpenStack clients
-Date: Thu, 01 May 2025 21:26:48 +0000
-Message-ID: <403165.c2845818034@nixpkgs.nixlore.dev>
-In-Reply-To: <403165@nixpkgs.nixlore.dev>
-References: <403165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [haskell-updates] haskellPackages.crux: unbreak
+Date: Thu, 01 May 2025 21:28:02 +0000
+Message-ID: <403343.rc2070831960@nixpkgs.nixlore.dev>
+In-Reply-To: <403343.rc2070785448@nixpkgs.nixlore.dev>
+References: <403343@nixpkgs.nixlore.dev> <403343.rc2070785448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403165#issuecomment-2845818034
-X-GitHub-Login: mnaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403343#discussion_r2070831960
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthonyroussel Is there a way we can determine here why the bot is not auto-updating?
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+> @@ -1082,10 +1082,8 @@ broken-packages:
+>    - crockford # failure in job https://hydra.nixos.org/build/233210759 at 2023-09-02
+>    - crocodile # failure in job https://hydra.nixos.org/build/233222277 at 2023-09-02
+>    - cronus # failure in job https://hydra.nixos.org/build/233225303 at 2023-09-02
+> -  - crucibile-llvm # what4 >=1.7 https://hydra.nixos.org/build/295428376
 
-https://r.ryantm.com/log/python312Packages.osc-placement/2025-04-30.log
-
-It doesn't seem to think that there's an update.
+I think only I add entries manually…

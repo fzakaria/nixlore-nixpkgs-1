@@ -1,37 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.11.3 -> 1.11.4
-Date: Thu, 01 May 2025 21:29:22 +0000
-Message-ID: <397429.c2845822808@nixpkgs.nixlore.dev>
-In-Reply-To: <397429@nixpkgs.nixlore.dev>
-References: <397429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vl-convert-python: init at 1.7.0
+Date: Thu, 01 May 2025 22:17:20 +0000
+Message-ID: <397233.c2845899859@nixpkgs.nixlore.dev>
+In-Reply-To: <397233@nixpkgs.nixlore.dev>
+References: <397233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397429#issuecomment-2845822808
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397233#issuecomment-2845899859
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index b20c1b54dbcf..b87d7d33db22 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   buildGoModule,
-+  buildGo123Module,
-   fetchFromGitHub,
-   fetchFromGitLab,
-   callPackage,
-@@ -96,6 +97,7 @@ let
- 
-   # These are the providers that don't fall in line with the default model
-   special-providers = {
-+    aws = automated-providers.aws.override { mkProviderGoModule = buildGo123Module; };
-     # github api seems to be broken, doesn't just fail to recognize the license, it's ignored entirely.
-     checkly = automated-providers.checkly.override { spdx = "MIT"; };
-     gitlab = automated-providers.gitlab.override {
+## `nixpkgs-review` result
 
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397233`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.vl-convert-python
+- python312Packages.vl-convert-python.dist
+- python313Packages.vl-convert-python
+- python313Packages.vl-convert-python.dist
+
+That also still works. :)

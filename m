@@ -1,97 +1,80 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_gedit:_48.1_=E2=86=92_48.2?=
-Date: Thu, 01 May 2025 10:47:59 +0000
-Message-ID: <403275.patch.7ba7cf0afc1e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_enter-tex:_3.47.0_=E2=86=92_3.48.0?=
+Date: Thu, 01 May 2025 10:48:00 +0000
+Message-ID: <403275.patch.e722f9f8e601@nixpkgs.nixlore.dev>
 In-Reply-To: <403275@nixpkgs.nixlore.dev>
 References: <403275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403275/commits/7ba7cf0afc1e326bbb3bf795a843bf03164720a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403275/commits/e722f9f8e6010bc4b7d21e36032daeecc5cc7068
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/gedit/gedit/-/compare/48.1...48.2
+https://gitlab.gnome.org/World/gedit/enter-tex/-/compare/3.47.0...3.48.0
 ---
- pkgs/by-name/ge/gedit/package.nix | 30 ++++++++++++------------------
- 1 file changed, 12 insertions(+), 18 deletions(-)
+ pkgs/by-name/en/enter-tex/package.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gedit/package.nix b/pkgs/by-name/ge/gedit/package.nix
-index 0a18a3c39c04..d76cfd91456a 100644
---- a/pkgs/by-name/ge/gedit/package.nix
-+++ b/pkgs/by-name/ge/gedit/package.nix
-@@ -3,8 +3,7 @@
+diff --git a/pkgs/by-name/en/enter-tex/package.nix b/pkgs/by-name/en/enter-tex/package.nix
+index f0ee8ce9f387..ba5874c66536 100644
+--- a/pkgs/by-name/en/enter-tex/package.nix
++++ b/pkgs/by-name/en/enter-tex/package.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
    lib,
-   meson,
-   mesonEmulatorHook,
 -  fetchurl,
--  python3,
 +  fetchFromGitLab,
-   pkg-config,
-   gtk3,
-   gtk-mac-integration,
-@@ -20,7 +19,7 @@
-   gobject-introspection,
+   desktop-file-utils,
    docbook-xsl-nons,
-   ninja,
+   gettext,
+@@ -21,16 +21,20 @@
+   libgedit-gtksourceview,
+   libgedit-tepl,
+   libgee,
 -  gnome,
 +  gitUpdater,
-   gspell,
-   itstool,
-   desktop-file-utils,
-@@ -29,16 +28,21 @@
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "48.1";
-+  version = "48.2";
- 
-   outputs = [
-     "out"
-     "devdoc"
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "enter-tex";
+-  version = "3.47.0";
++  version = "3.48.0";
  
 -  src = fetchurl {
--    url = "mirror://gnome/sources/gedit/${lib.versions.major version}/gedit-${version}.tar.xz";
--    hash = "sha256-lx56wmvAo6Pe0np1Y3ckFWh9sOWgkrRUflsQpVhYswo=";
+-    url = "mirror://gnome/sources/enter-tex/${lib.versions.majorMinor finalAttrs.version}/enter-tex-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-oIyuySdcCruVNWdN9bnBa5KxSWjNIZFtb/wvoMud12o=";
 +  src = fetchFromGitLab {
 +    domain = "gitlab.gnome.org";
 +    group = "World";
 +    owner = "gedit";
-+    repo = "gedit";
-+    tag = version;
-+    fetchSubmodules = true;
-+    hash = "sha256-M8ZyjY4wSogEjhEx9sOKfuGkbiypDmZoU0H4ja+TgaY=";
++    repo = "enter-tex";
++    tag = finalAttrs.version;
++    hash = "sha256-OnkP4E1kNWuE9k7SQ/ujnxnFgVyAqIhqHAw04ZA0Tno=";
    };
  
-   patches = [
-@@ -55,7 +59,6 @@ stdenv.mkDerivation rec {
-       meson
-       ninja
-       pkg-config
--      python3
-       vala
-       wrapGAppsHook3
-       gtk-doc
-@@ -81,19 +84,10 @@ stdenv.mkDerivation rec {
-       gtk-mac-integration
-     ];
+   nativeBuildInputs = [
+@@ -60,18 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
  
--  postPatch = ''
--    chmod +x build-aux/meson/post_install.py
--    patchShebangs build-aux/meson/post_install.py
--  '';
--
-   # Reliably fails to generate gedit-file-browser-enum-types.h in time
-   enableParallelBuilding = false;
+   preBuild = ''
+     # Workaround the use case of C code mixed with Vala code.
+-    # https://gitlab.gnome.org/swilmet/enter-tex/-/blob/3.47.0/docs/more-information.md#install-procedure
++    # https://gitlab.gnome.org/World/gedit/enter-tex/-/blob/3.48.0/docs/more-information.md#install-procedure
+     ninja src/gtex/Gtex-1.gir
+   '';
  
--  passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "gedit";
--    };
+   doCheck = true;
+ 
+-  passthru.updateScript = gnome.updateScript {
+-    packageName = "enter-tex";
 -  };
 +  passthru.updateScript = gitUpdater { };
  
    meta = with lib; {
-     homepage = "https://gitlab.gnome.org/World/gedit/gedit";
+-    homepage = "https://gitlab.gnome.org/swilmet/enter-tex";
++    homepage = "https://gitlab.gnome.org/World/gedit/enter-tex";
+     description = "LaTeX editor for the GNOME desktop";
+     maintainers = with maintainers; [
+       manveru

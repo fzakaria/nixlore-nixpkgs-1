@@ -1,42 +1,36 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gcompris: add extra-cmake-modules
-Date: Thu, 01 May 2025 03:11:27 +0000
-Message-ID: <403206.patch.be8e123520bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gcompris: fix absolute path
+Date: Thu, 01 May 2025 03:11:28 +0000
+Message-ID: <403206.patch.753d082a3c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <403206@nixpkgs.nixlore.dev>
 References: <403206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403206/commits/be8e123520bf74c2dfb20b44112633aa87542577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403206/commits/753d082a3c1c52d7470ea49133fa25865c0f85f0
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was removed in #401292, and since then the shortcut disappeared
-from the launcher, because `share/applications/org.kde.gcompris.desktop`
-installation is conditioned to ECM:
-https://invent.kde.org/education/gcompris/-/blob/master/CMakeLists.txt?ref_type=heads#L142
 ---
- pkgs/games/gcompris/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/games/gcompris/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-index 3d533b702114..60d87033272f 100644
+index 60d87033272f..a393faabfdc8 100644
 --- a/pkgs/games/gcompris/default.nix
 +++ b/pkgs/games/gcompris/default.nix
-@@ -15,6 +15,7 @@
-   qtmultimedia,
-   qtsensors,
-   qttools,
-+  extra-cmake-modules,
- }:
+@@ -27,6 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-E3l+5l4rsauidl6Ik5gSWf+SGpVaAVi5X51etl1D05w=";
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
-+    extra-cmake-modules
-     gettext
-     ninja
-     qttools
++  # fix concatenation of absolute paths like
++  # /nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.0/bin/..//nix/store/77zcv3vmndif01d4wh1rh0d1dyvyqzpy-gcompris-25.0/share/gcompris-qt/rcc/core.rcc
++  postPatch = ''
++    substituteInPlace src/core/config.h.in  --replace-fail \
++      "../@_data_dest_dir@" "../share/gcompris-qt"
++  '';
++
+   cmakeFlags = [
+     (lib.cmakeFeature "QML_BOX2D_LIBRARY" "${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.1")
+     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)

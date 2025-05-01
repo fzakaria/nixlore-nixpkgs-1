@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stress-ng: 0.18.12 -> 0.19.00
-Date: Thu, 01 May 2025 13:31:53 +0000
-Message-ID: <403312.patch.e4f2f56d7e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <403312@nixpkgs.nixlore.dev>
-References: <403312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron-{bin,source,chromedriver}_36: init at 36.1.0
+Date: Thu, 01 May 2025 13:32:00 +0000
+Message-ID: <403291.rc2070273477@nixpkgs.nixlore.dev>
+In-Reply-To: <403291.patch.0385425d2480@nixpkgs.nixlore.dev>
+References: <403291@nixpkgs.nixlore.dev> <403291.patch.0385425d2480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403312/commits/e4f2f56d7e7eb8e7f4b355fa4cae5bbe2004f9a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403291#discussion_r2070273477
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stress-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+> @@ -104,7 +104,9 @@ in
+>        echo 'checkout_android = false' >> build/config/gclient_args.gni
+>        echo 'checkout_android_prebuilts_build_tools = false' >> build/config/gclient_args.gni
+>        echo 'checkout_android_native_support = false' >> build/config/gclient_args.gni
+> +      echo 'checkout_glic_e2e_tests = false' >> build/config/gclient_args.gni
 
-diff --git a/pkgs/by-name/st/stress-ng/package.nix b/pkgs/by-name/st/stress-ng/package.nix
-index 882a5b4c0b9c..26073880ed57 100644
---- a/pkgs/by-name/st/stress-ng/package.nix
-+++ b/pkgs/by-name/st/stress-ng/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stress-ng";
--  version = "0.18.12";
-+  version = "0.19.00";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = "stress-ng";
-     rev = "V${version}";
--    hash = "sha256-utMX7bKtE2zdbOjzkwF+0Ry8Og4nSc7s4WIPYfUmQ/I=";
-+    hash = "sha256-CbGbGGWZDil7l04KNuizlAu9IACdtbHR5rrn39AAhio=";
-   };
- 
-   postPatch = ''
+I assume these new args cause rebuilds for other electron versions.
+
+Hopefully they are NOOPs for older versions.
+
+We could also refactor this entire logic so that the key-value pairs which should be appended to gclient_args.gni are constructed on the nix side. That way we could easily make some KVPs conditional on the version.
+
+Just sharing some ideas for later.

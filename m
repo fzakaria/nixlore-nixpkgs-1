@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-public-proxy: 1.9.1 -> 1.10.0
-Date: Thu, 01 May 2025 13:18:34 +0000
-Message-ID: <402807.c2844833271@nixpkgs.nixlore.dev>
-In-Reply-To: <402807@nixpkgs.nixlore.dev>
-References: <402807@nixpkgs.nixlore.dev>
+Subject: Re: nerd-fonts: M+ font package containing invalid character
+Date: Thu, 01 May 2025 14:10:53 +0000
+Message-ID: <402922.c2844917714@nixpkgs.nixlore.dev>
+In-Reply-To: <402922@nixpkgs.nixlore.dev>
+References: <402922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402807#issuecomment-2844833271
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402922#issuecomment-2844917714
+X-GitHub-Login: Th1nkK1D
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Thank you for the clarification. I think it makes sense now. 👍

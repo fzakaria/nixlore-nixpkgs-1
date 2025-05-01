@@ -1,72 +1,18 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
-Date: Thu, 01 May 2025 04:27:59 +0000
-Message-ID: <403098.c2844073553@nixpkgs.nixlore.dev>
-In-Reply-To: <403098@nixpkgs.nixlore.dev>
-References: <403098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/buffybox: 3.2.0-unstable-2025-03-16 -> 3.3.0
+Date: Thu, 01 May 2025 04:31:40 +0000
+Message-ID: <403179.r2809147425@nixpkgs.nixlore.dev>
+In-Reply-To: <403179@nixpkgs.nixlore.dev>
+References: <403179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#issuecomment-2844073553
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403179#pullrequestreview-2809147425
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 403098`
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14769717024
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- libsupermesh
-- libsupermesh.dev
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- libsupermesh
-- libsupermesh.dev
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- libsupermesh
-- libsupermesh.dev
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- libsupermesh
-- libsupermesh.dev
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.libsupermesh
-- python312Packages.libsupermesh.dist
-- python313Packages.libsupermesh
-- python313Packages.libsupermesh.dist
+```nix
+  passthru.updateScript = unstableGitUpdater { };
+```
+probably worth switching back to the default `gitUpdater` now

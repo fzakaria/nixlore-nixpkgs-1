@@ -1,27 +1,22 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
-Date: Thu, 01 May 2025 20:46:39 +0000
-Message-ID: <403308.rc2070785276@nixpkgs.nixlore.dev>
-In-Reply-To: <403308.rc2070754449@nixpkgs.nixlore.dev>
-References: <403308@nixpkgs.nixlore.dev> <403308.rc2070754449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [haskell-updates] haskellPackages.crux: unbreak
+Date: Thu, 01 May 2025 20:46:48 +0000
+Message-ID: <403343.rc2070785448@nixpkgs.nixlore.dev>
+In-Reply-To: <403343.patch.eae7f8f82d10@nixpkgs.nixlore.dev>
+References: <403343@nixpkgs.nixlore.dev> <403343.patch.eae7f8f82d10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#discussion_r2070785276
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403343#discussion_r2070785448
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
-> @@ -27,11 +30,20 @@ buildDotnetModule {
-> [...]
-> +    hash = "sha256-Uj0EnnsA+QHq5KHF2B93OG8rwxYrV6sEgMTbd43ttCA=";
-> +    postPatch = ''
-> +      # remove Rnwood.Smtp4dev/ClientApp/ so we can use this patch
-> +      cp ${./smtp4dev-npm-packages.patch} smtp4dev-npm-packages.patch
-> +      sed -i 's|Rnwood.Smtp4dev/ClientApp/||g' smtp4dev-npm-packages.patch
-> +      patch -p1 < smtp4dev-npm-packages.patch
-> +      rm smtp4dev-npm-packages.patch
-> +    '';
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+> @@ -1082,10 +1082,8 @@ broken-packages:
+>    - crockford # failure in job https://hydra.nixos.org/build/233210759 at 2023-09-02
+>    - crocodile # failure in job https://hydra.nixos.org/build/233222277 at 2023-09-02
+>    - cronus # failure in job https://hydra.nixos.org/build/233225303 at 2023-09-02
+> -  - crucibile-llvm # what4 >=1.7 https://hydra.nixos.org/build/295428376
 
-I see! Updated! Thanks!
+I wonder whether we have more typing mistakes in broken.yaml, that don't actually have any effect (there is an additional `i` in here). Maybe I can check for eval failures in the `unbreak.nu` script...

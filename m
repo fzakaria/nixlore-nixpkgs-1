@@ -1,13 +1,13 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-04-23 -> 2025-04-30
-Date: Thu, 01 May 2025 18:56:48 +0000
-Message-ID: <403385.c2845503237@nixpkgs.nixlore.dev>
-In-Reply-To: <403385@nixpkgs.nixlore.dev>
-References: <403385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.11.7 -> 0.11.8
+Date: Thu, 01 May 2025 18:57:01 +0000
+Message-ID: <403375.c2845504339@nixpkgs.nixlore.dev>
+In-Reply-To: <403375@nixpkgs.nixlore.dev>
+References: <403375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403385#issuecomment-2845503237
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403375#issuecomment-2845504339
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,107 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 403385`
+Command: `nixpkgs-review pr 403375 --skip-package python313Packages.smolagents --skip-package python313Packages.gradio --skip-package python312Packages.smolagents --skip-package python312Packages.gradio`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- haskellPackages.cabal2nix-unstable
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- python312Packages.ifcopenshell
+- python313Packages.ifcopenshell
+
+  :white_check_mark: 88 packages built:
+
+- aider-chat (python312Packages.aider-chat)
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- aider-chat.dist (python312Packages.aider-chat.dist)
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- litellm
+- litellm.dist
+- maigret
+- maigret.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- oterm
+- oterm.dist
+- python312Packages.banks
+- python312Packages.banks.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.mcpadapt
+- python312Packages.mcpadapt.dist
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.banks
+- python313Packages.banks.dist
+- python313Packages.litellm
+- python313Packages.litellm.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- ruff
+- vectorcode
+- vectorcode.dist
+- vscode-extensions.charliermarsh.ruff
+- vunnel
+- vunnel.dist

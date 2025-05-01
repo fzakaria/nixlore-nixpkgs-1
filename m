@@ -1,45 +1,103 @@
-From: "mnaser" <mnaser@users.noreply.github.com>
+From: "Mohammed Naser" <mnaser@vexxhost.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.oslo-metrics: init at 0.11.0
-Date: Thu, 01 May 2025 20:57:18 +0000
-Message-ID: <403445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.oslo-metrics: init at 0.11.0
+Date: Thu, 01 May 2025 20:57:19 +0000
+Message-ID: <403445.patch.c834ee34ac21@nixpkgs.nixlore.dev>
+In-Reply-To: <403445@nixpkgs.nixlore.dev>
+References: <403445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403445/commits/c834ee34ac218bc834aad9ef3f54e42a47e3d383
 X-GitHub-Login: mnaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/oslo-metrics/default.nix   | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oslo-metrics/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403445
-base-commit: b22a35b084d251166b85bc090d723dd0c9ae6998
+diff --git a/pkgs/development/python-modules/oslo-metrics/default.nix b/pkgs/development/python-modules/oslo-metrics/default.nix
+new file mode 100644
+index 000000000000..258838bf591c
+--- /dev/null
++++ b/pkgs/development/python-modules/oslo-metrics/default.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitea,
++
++  # build-system
++  pbr,
++
++  # dependencies
++  oslo-config,
++  oslo-log,
++  oslo-utils,
++  prometheus-client,
++
++  # tests
++  oslotest,
++  stestr,
++}:
++
++buildPythonPackage rec {
++  pname = "oslo-metrics";
++  version = "0.11.0";
++
++  src = fetchFromGitea {
++    domain = "opendev.org";
++    owner = "openstack";
++    repo = "oslo.metrics";
++    tag = version;
++    hash = "sha256-PiMrfVWRV3GQPJ7PnXzhAdTncXcFDPZFd+sMHVr65UU=";
++  };
++
++  env.PBR_VERSION = version;
++
++  build-system = [
++    pbr
++  ];
++
++  dependencies = [
++    oslo-config
++    oslo-log
++    oslo-utils
++    prometheus-client
++  ];
++
++  nativeCheckInputs = [
++    oslotest
++    stestr
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    stestr run
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "oslo_metrics" ];
++
++  meta = with lib; {
++    description = "OpenStack library for collecting metrics from Oslo libraries";
++    homepage = "https://opendev.org/openstack/oslo.metrics";
++    license = licenses.asl20;
++    teams = [ teams.openstack ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 464cfed57f71..a9e1bc105ff7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10598,6 +10598,8 @@ self: super: with self; {
+ 
+   oslo-log = callPackage ../development/python-modules/oslo-log { };
+ 
++  oslo-metrics = callPackage ../development/python-modules/oslo-metrics { };
++
+   oslo-serialization = callPackage ../development/python-modules/oslo-serialization { };
+ 
+   oslo-utils = callPackage ../development/python-modules/oslo-utils { };

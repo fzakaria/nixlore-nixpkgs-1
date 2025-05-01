@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: Add bluezSupport parameter
-Date: Thu, 01 May 2025 21:29:12 +0000
-Message-ID: <403420.merged.1746134952@nixpkgs.nixlore.dev>
-In-Reply-To: <403420@nixpkgs.nixlore.dev>
-References: <403420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wapiti: 3.2.2 -> 3.2.4
+Date: Thu, 01 May 2025 21:30:45 +0000
+Message-ID: <403435.r2810773669@nixpkgs.nixlore.dev>
+In-Reply-To: <403435@nixpkgs.nixlore.dev>
+References: <403435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403420
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403435#pullrequestreview-2810773669
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 377749422a9f142bedbb45f1ab62d2d8a3860ba3.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,29 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-anthropic: init at 0.3.12
-Date: Thu, 01 May 2025 16:52:01 +0000
-Message-ID: <403125.c2845236573@nixpkgs.nixlore.dev>
-In-Reply-To: <403125@nixpkgs.nixlore.dev>
-References: <403125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cmctl_1.14.7_=E2=86=92_2.2.0?=
+Date: Thu, 01 May 2025 16:53:31 +0000
+Message-ID: <403230.c2845239218@nixpkgs.nixlore.dev>
+In-Reply-To: <403230@nixpkgs.nixlore.dev>
+References: <403230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403125#issuecomment-2845236573
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403230#issuecomment-2845239218
+X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403125`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
+The code has moved repositories and bumped to v2.
+I'll have a PR for this today.

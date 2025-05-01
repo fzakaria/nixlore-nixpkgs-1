@@ -1,40 +1,17 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azmq: pin to boost 1.83
-Date: Thu, 01 May 2025 20:24:01 +0000
-Message-ID: <403429.patch.f1734abc898a@nixpkgs.nixlore.dev>
-In-Reply-To: <403429@nixpkgs.nixlore.dev>
-References: <403429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pathlib-abc: 0.4.1 -> 0.4.3
+Date: Thu, 01 May 2025 20:24:28 +0000
+Message-ID: <403359.r2810649518@nixpkgs.nixlore.dev>
+In-Reply-To: <403359@nixpkgs.nixlore.dev>
+References: <403359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403429/commits/f1734abc898a6b3fa143644bf6e30e0e7da47862
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403359#pullrequestreview-2810649518
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azmq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/az/azmq/package.nix b/pkgs/by-name/az/azmq/package.nix
-index 9083b28085bc..85bd155514f2 100644
---- a/pkgs/by-name/az/azmq/package.nix
-+++ b/pkgs/by-name/az/azmq/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  boost,
-+  boost183,
-   cmake,
-   ninja,
-   zeromq,
-@@ -27,7 +27,7 @@ stdenv.mkDerivation {
-   ];
- 
-   buildInputs = [
--    boost
-+    boost183
-     catch2
-     zeromq
-   ];
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,18 +1,26 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumphfdl: init at 1.6.1
-Date: Thu, 01 May 2025 17:10:48 +0000
-Message-ID: <402475.c2845278380@nixpkgs.nixlore.dev>
-In-Reply-To: <402475@nixpkgs.nixlore.dev>
-References: <402475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tla: add patch for gcc14
+Date: Thu, 01 May 2025 19:44:49 +0000
+Message-ID: <402303.c2845607008@nixpkgs.nixlore.dev>
+In-Reply-To: <402303@nixpkgs.nixlore.dev>
+References: <402303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402475#issuecomment-2845278380
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402303#issuecomment-2845607008
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The README of the `dumphfdl` says that the program builds on MacOS.
-However, I don't have a Mac and do not know how to debug the `darwin` build failures.
-Therefore, I've set `platforms = lib.platforms.linux;`
-The package works under Linux and it can be a starting point for anybody who wants to package `dumphfdl` for MacOS.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402303`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tla

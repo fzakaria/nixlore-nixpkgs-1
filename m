@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hheretic: add missing libGL and libGLU depends
-Date: Thu, 01 May 2025 21:54:17 +0000
-Message-ID: <403458.merged.1746136457@nixpkgs.nixlore.dev>
-In-Reply-To: <403458@nixpkgs.nixlore.dev>
-References: <403458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildNpmPackage: add packageJSON attribute to make npmDeps rebuild
+Date: Thu, 01 May 2025 21:55:36 +0000
+Message-ID: <403450.r2810809882@nixpkgs.nixlore.dev>
+In-Reply-To: <403450@nixpkgs.nixlore.dev>
+References: <403450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403458
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403450#pullrequestreview-2810809882
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3214c59e532265d87c724332f1e9d503bb24654.
+Changes requested.
+
+This seems at ends with `importNpmLock`, why not just use that?

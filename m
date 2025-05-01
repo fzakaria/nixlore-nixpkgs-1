@@ -1,16 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrootd: 5.8.0 -> 5.8.1
-Date: Thu, 01 May 2025 15:07:16 +0000
-Message-ID: <403337.c2845027073@nixpkgs.nixlore.dev>
-In-Reply-To: <403337@nixpkgs.nixlore.dev>
-References: <403337@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Zero_Hydra_Failures?=
+Date: Thu, 01 May 2025 15:07:26 +0000
+Message-ID: <403336.c2845027360@nixpkgs.nixlore.dev>
+In-Reply-To: <403336@nixpkgs.nixlore.dev>
+References: <403336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403337#issuecomment-2845027073
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403336#issuecomment-2845027360
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gfal2-util.tests
-@ofborg build root root.tests
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/lets-have-a-great-25-05-release-cycle/61813/4

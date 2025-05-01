@@ -1,15 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: 1.10.0 -> 1.11.0
-Date: Thu, 01 May 2025 15:31:54 +0000
-Message-ID: <401623.merged.1746113514@nixpkgs.nixlore.dev>
-In-Reply-To: <401623@nixpkgs.nixlore.dev>
-References: <401623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.copilot: 0.1.27->0.2.0
+Date: Thu, 01 May 2025 17:07:13 +0000
+Message-ID: <401943.r2810247266@nixpkgs.nixlore.dev>
+In-Reply-To: <401943@nixpkgs.nixlore.dev>
+References: <401943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401623
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401943#pullrequestreview-2810247266
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e794ab144139082e102c209768c5f471a0251f5.
+Approved.
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>

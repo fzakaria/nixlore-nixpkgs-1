@@ -1,39 +1,40 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] signal-desktop-bin: adjust update-script for aarch64-linux The COPR build adds `-1` to it's build version. This removes it to match our versioning format.
-Date: Thu, 01 May 2025 09:14:31 +0000
-Message-ID: <403255.patch.f36c564937b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] signal-desktop-bin: fix update script for darwin
+Date: Thu, 01 May 2025 09:14:32 +0000
+Message-ID: <403255.patch.28eb5dec4b03@nixpkgs.nixlore.dev>
 In-Reply-To: <403255@nixpkgs.nixlore.dev>
 References: <403255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403255/commits/f36c564937b99661a74e2343b4291043b33079a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403255/commits/28eb5dec4b034989cf758f74a1ea976c9c43594d
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signal-desktop-bin/update.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/si/signal-desktop-bin/update.sh | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/si/signal-desktop-bin/update.sh b/pkgs/by-name/si/signal-desktop-bin/update.sh
-index cca3e29ae12c..3205a41a1abf 100755
+index 3205a41a1abf..10b73d331c91 100755
 --- a/pkgs/by-name/si/signal-desktop-bin/update.sh
 +++ b/pkgs/by-name/si/signal-desktop-bin/update.sh
-@@ -15,6 +15,7 @@ latestBuildInfoAarch64=$(curl \
-   | jq '.builds.latest_succeeded')
- latestBuildAarch64=$(jq '.id' <<< $latestBuildInfoAarch64)
+@@ -17,6 +17,8 @@ latestBuildAarch64=$(jq '.id' <<< $latestBuildInfoAarch64)
  latestVersionAarch64=$(jq -r '.source_package.version' <<< $latestBuildInfoAarch64)
-+latestPrettyVersionAarch64="${latestVersionAarch64%-*}"
+ latestPrettyVersionAarch64="${latestVersionAarch64%-*}"
  
++darwinHash="$(nix hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url "https://updates.signal.org/desktop/signal-desktop-mac-universal-${latestVersion}.dmg")")"
++
  echo "Updating signal-desktop for x86_64-linux"
  update-source-version signal-desktop-bin "$latestVersion" \
-@@ -22,7 +23,7 @@ update-source-version signal-desktop-bin "$latestVersion" \
-   --file="$SCRIPT_DIR/signal-desktop.nix"
- 
- echo "Updating signal-desktop for aarch64-linux"
--update-source-version signal-desktop-bin "$latestVersionAarch64" "" \
-+update-source-version signal-desktop-bin "$latestPrettyVersionAarch64" "" \
-   "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/$(printf "%08d" $latestBuildAarch64)-signal-desktop/signal-desktop-$latestVersionAarch64.fc42.aarch64.rpm" \
-   --system=aarch64-linux \
+   --system=x86_64-linux \
+@@ -29,6 +31,5 @@ update-source-version signal-desktop-bin "$latestPrettyVersionAarch64" "" \
    --file="$SCRIPT_DIR/signal-desktop-aarch64.nix"
+ 
+ echo "Updating signal-desktop for darwin"
+-update-source-version signal-desktop-bin "$latestVersion" \
+-  --system=aarch64-darwin \
+-  --file="$SCRIPT_DIR/signal-desktop-darwin.nix"
++sed -i "s|version = \".*\";|version = \"${latestVersion}\";|" "$SCRIPT_DIR/signal-desktop-darwin.nix"
++sed -i "s|hash = \"sha256-[^\"]*\";|hash = \"${darwinHash}\";|" "$SCRIPT_DIR/signal-desktop-darwin.nix"

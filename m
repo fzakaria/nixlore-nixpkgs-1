@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libconfig: 1.7.3 -> 1.8
-Date: Thu, 01 May 2025 13:15:49 +0000
-Message-ID: <402940.c2844829175@nixpkgs.nixlore.dev>
-In-Reply-To: <402940@nixpkgs.nixlore.dev>
-References: <402940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.9.1 -> 1.10.0
+Date: Thu, 01 May 2025 13:18:24 +0000
+Message-ID: <402807.c2844833050@nixpkgs.nixlore.dev>
+In-Reply-To: <402807@nixpkgs.nixlore.dev>
+References: <402807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402940#issuecomment-2844829175
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402807#issuecomment-2844833050
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says this update broke tests on `i686-linux` (`pkgsi686Linux.libconfig`). Filed upstream bug as:
-- https://github.com/hyperrealm/libconfig/issues/259
+@NixOS/nixpkgs-merge-bot merge

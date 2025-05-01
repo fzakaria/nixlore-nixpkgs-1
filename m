@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoqt: 4.8.1 -> 4.9
-Date: Thu, 01 May 2025 19:07:07 +0000
-Message-ID: <401218.c2845524521@nixpkgs.nixlore.dev>
-In-Reply-To: <401218@nixpkgs.nixlore.dev>
-References: <401218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.21.1.9799 -> 5.24.1.10017
+Date: Thu, 01 May 2025 19:21:39 +0000
+Message-ID: <401274.c2845563544@nixpkgs.nixlore.dev>
+In-Reply-To: <401274@nixpkgs.nixlore.dev>
+References: <401274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401218#issuecomment-2845524521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401274#issuecomment-2845563544
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 401218`
+Command: `nixpkgs-review pr 401274 --package nixosTests.radarr --package radarr`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.radarr
 
   :white_check_mark: 1 package built:
 
-- photoqt
+- radarr

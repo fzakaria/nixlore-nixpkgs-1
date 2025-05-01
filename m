@@ -1,15 +1,30 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
-Date: Thu, 01 May 2025 16:41:07 +0000
-Message-ID: <403308.c2845216457@nixpkgs.nixlore.dev>
-In-Reply-To: <403308@nixpkgs.nixlore.dev>
-References: <403308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.0.0b2
+Date: Thu, 01 May 2025 16:41:17 +0000
+Message-ID: <403166.rc2070494677@nixpkgs.nixlore.dev>
+In-Reply-To: <403166.patch.e5fb644a7a2c@nixpkgs.nixlore.dev>
+References: <403166@nixpkgs.nixlore.dev> <403166.patch.e5fb644a7a2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#issuecomment-2845216457
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403166#discussion_r2070494677
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-P.S.: we should look into adding an `updateScript` entry for this sometime, although it'd probably be even better if we could also convince the upstream to have a CI check that ensures the package lock is consistent too :)
+> diff --git a/pkgs/development/python-modules/dspy/default.nix b/pkgs/development/python-modules/dspy/default.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +    "test_pdf_from_file"
+> +    "test_image_input_formats"
+> +    "test_predictor_save_load"
+> +  ];
+> +
+> +  meta = {
+> +    description = "DSPy: The framework for programming—not prompting—language models";
+> +    homepage = "https://github.com/stanfordnlp/dspy";
+
+```suggestion
+    homepage = "https://github.com/stanfordnlp/dspy";
+    changelog = "https://github.com/stanfordnlp/dspy/releases/tag/${version}";
+```

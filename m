@@ -1,26 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhexen2: fix the build against SDL_compat
-Date: Thu, 01 May 2025 11:24:32 +0000
-Message-ID: <403284.c2844672645@nixpkgs.nixlore.dev>
-In-Reply-To: <403284@nixpkgs.nixlore.dev>
-References: <403284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httptap: 0.0.8 -> 0.1.1
+Date: Thu, 01 May 2025 11:27:50 +0000
+Message-ID: <403211.r2809634314@nixpkgs.nixlore.dev>
+In-Reply-To: <403211@nixpkgs.nixlore.dev>
+References: <403211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403284#issuecomment-2844672645
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403211#pullrequestreview-2809634314
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403284`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uhexen2
+Reviewed-by: jpetrucciani <jpetrucciani@users.noreply.github.com>

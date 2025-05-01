@@ -1,22 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [haskell-updates] haskellPackages.crux: unbreak
-Date: Thu, 01 May 2025 21:28:02 +0000
-Message-ID: <403343.rc2070831960@nixpkgs.nixlore.dev>
-In-Reply-To: <403343.rc2070785448@nixpkgs.nixlore.dev>
-References: <403343@nixpkgs.nixlore.dev> <403343.rc2070785448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: Add bluezSupport parameter
+Date: Thu, 01 May 2025 21:29:05 +0000
+Message-ID: <403420.r2810771378@nixpkgs.nixlore.dev>
+In-Reply-To: <403420@nixpkgs.nixlore.dev>
+References: <403420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403343#discussion_r2070831960
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403420#pullrequestreview-2810771378
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-> @@ -1082,10 +1082,8 @@ broken-packages:
->    - crockford # failure in job https://hydra.nixos.org/build/233210759 at 2023-09-02
->    - crocodile # failure in job https://hydra.nixos.org/build/233222277 at 2023-09-02
->    - cronus # failure in job https://hydra.nixos.org/build/233225303 at 2023-09-02
-> -  - crucibile-llvm # what4 >=1.7 https://hydra.nixos.org/build/295428376
+Approved.
 
-I think only I add entries manually…
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

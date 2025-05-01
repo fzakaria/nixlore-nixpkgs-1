@@ -1,17 +1,24 @@
-From: "ilyagr" <ilyagr@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: update derivation hashes
-Date: Thu, 01 May 2025 19:02:05 +0000
-Message-ID: <403390.c2845514791@nixpkgs.nixlore.dev>
-In-Reply-To: <403390@nixpkgs.nixlore.dev>
-References: <403390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: fix update script
+Date: Thu, 01 May 2025 19:03:03 +0000
+Message-ID: <403379.rc2070671065@nixpkgs.nixlore.dev>
+In-Reply-To: <403379.rc2070650152@nixpkgs.nixlore.dev>
+References: <403379@nixpkgs.nixlore.dev> <403379.rc2070650152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403390#issuecomment-2845514791
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403379#discussion_r2070671065
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the caching is just too aggressive for this situation; both Hydra and the binary builder must have not even tried the new URL once they realized they had an artifact with the "correct" SHA.
+> diff --git a/pkgs/by-name/gi/gildas/update.py b/pkgs/by-name/gi/gildas/update.py
+> @@ -85,11 +85,14 @@ def get_hash(srcVersion):
+>      """
+>  
+>      url = f"http://www.iram.fr/~gildas/dist/gildas-src-{srcVersion}.tar.xz"
+> -    srcHash = (
+> -        subprocess.check_output(["nix-prefetch-url", url, "--unpack"]).decode().strip()
+> +    srcHash = subprocess.check_output(["nix-prefetch-url", url]).decode().strip()
 
-I find this quite counter-intuitive, but it might be an OK trade-off to save some of bandwidth/money. Perhaps a CI check that builds the formula without the cache is just too expensive, unfortunately.
+The new version of the update patch convert the hash returned by `nix-prefetch-url` in SRI format, which is I think what it is required. I did check that the package updates correctly (no more hash mismatch).

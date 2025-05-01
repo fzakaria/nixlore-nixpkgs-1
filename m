@@ -1,26 +1,19 @@
-From: "Lagoja" <Lagoja@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] devbox: 0.14.0 -> 0.14.2
-Date: Thu, 01 May 2025 22:51:50 +0000
-Message-ID: <402615.c2845942091@nixpkgs.nixlore.dev>
-In-Reply-To: <402615@nixpkgs.nixlore.dev>
-References: <402615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta: wrap maintainers attribute to include team members
+Date: Thu, 01 May 2025 22:52:28 +0000
+Message-ID: <402991.c2845943049@nixpkgs.nixlore.dev>
+In-Reply-To: <402991@nixpkgs.nixlore.dev>
+References: <402991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402615#issuecomment-2845942091
-X-GitHub-Login: Lagoja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402991#issuecomment-2845943049
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+OK. Regardless we should just make sure that we don't duplicate pings, because it will (in the current state).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Long term I definitely agree with s.n.o listing teams. However, I don't think Repology much cares. The maintainers attribute is an external API contract that we have effectively created with them to display maintainers, so "maintainers are just inclusive of members of all teams" is the way to avoid breaking it. And we should generally try to avoid breaking external API contracts.
 
-Command: `nixpkgs-review pr 402615`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- devbox
+Speaking of which, we may want to also deduplicate maintainers in the eval in case someone is on more than one team maintaining something.

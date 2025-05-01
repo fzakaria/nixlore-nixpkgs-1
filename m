@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mcpadapt: 0.1.3 -> 0.1.4
-Date: Thu, 01 May 2025 07:16:50 +0000
-Message-ID: <403174.c2844240562@nixpkgs.nixlore.dev>
-In-Reply-To: <403174@nixpkgs.nixlore.dev>
-References: <403174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.odp-amsterdam: 6.0.2 -> 6.1.1
+Date: Thu, 01 May 2025 07:16:55 +0000
+Message-ID: <403173.c2844240653@nixpkgs.nixlore.dev>
+In-Reply-To: <403173@nixpkgs.nixlore.dev>
+References: <403173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403174#issuecomment-2844240562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403173#issuecomment-2844240653
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 403174`
+Command: `nixpkgs-review pr 403173`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 5 packages built:
 
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
+- home-assistant-component-tests.garages_amsterdam
+- python312Packages.odp-amsterdam
+- python312Packages.odp-amsterdam.dist
+- python313Packages.odp-amsterdam
+- python313Packages.odp-amsterdam.dist

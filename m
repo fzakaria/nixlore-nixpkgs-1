@@ -1,19 +1,17 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pygsl: 2.5.1 -> 2.6.2
-Date: Thu, 01 May 2025 17:47:14 +0000
-Message-ID: <398400.r2810329695@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 18:27:06 +0000
+Message-ID: <398400.r2810406764@nixpkgs.nixlore.dev>
 In-Reply-To: <398400@nixpkgs.nixlore.dev>
 References: <398400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398400#pullrequestreview-2810329695
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398400#pullrequestreview-2810406764
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! I guess this is now also relevant for #403336.
-
-Reviewed-by: PhiliPdB <PhiliPdB@users.noreply.github.com>
+Reviewed-by: hugolgst <hugolgst@users.noreply.github.com>

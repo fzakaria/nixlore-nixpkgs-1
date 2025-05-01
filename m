@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.celery: 5.5.0 -> 5.5.2
-Date: Thu, 01 May 2025 11:04:57 +0000
-Message-ID: <400654.merged.1746097497@nixpkgs.nixlore.dev>
-In-Reply-To: <400654@nixpkgs.nixlore.dev>
-References: <400654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddm: 4.0.0 -> 4.1.0
+Date: Thu, 01 May 2025 14:25:08 +0000
+Message-ID: <400935.c2844943223@nixpkgs.nixlore.dev>
+In-Reply-To: <400935@nixpkgs.nixlore.dev>
+References: <400935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400654
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400935#issuecomment-2844943223
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 065d0bdb99e651f7d4a99ea45ea1d716150a8802.
+Patch updated. Still unsure about the supposed update mechanism, but we'll get there when it hits us ig.

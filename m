@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brigand: remove
-Date: Thu, 01 May 2025 15:35:02 +0000
-Message-ID: <403000.r2810051302@nixpkgs.nixlore.dev>
-In-Reply-To: <403000@nixpkgs.nixlore.dev>
-References: <403000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta: wrap maintainers attribute to include team members
+Date: Thu, 01 May 2025 15:52:02 +0000
+Message-ID: <402991.c2845115074@nixpkgs.nixlore.dev>
+In-Reply-To: <402991@nixpkgs.nixlore.dev>
+References: <402991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403000#pullrequestreview-2810051302
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402991#issuecomment-2845115074
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maintainers wasn't explicitly a formally stable API, but we should treat it that way at this point).
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+If you don't specify what is part of your API and what isn't then everything becomes your API. That actually happens a lot with nixpkgs.

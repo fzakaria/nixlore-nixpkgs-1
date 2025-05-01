@@ -1,49 +1,28 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-fame: Migrate to by-name
-Date: Thu, 01 May 2025 14:52:53 +0000
-Message-ID: <403333.c2844995851@nixpkgs.nixlore.dev>
-In-Reply-To: <403333@nixpkgs.nixlore.dev>
-References: <403333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.183.11 -> 0.184.8
+Date: Thu, 01 May 2025 14:58:47 +0000
+Message-ID: <403329.c2845009124@nixpkgs.nixlore.dev>
+In-Reply-To: <403329@nixpkgs.nixlore.dev>
+References: <403329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403333#issuecomment-2844995851
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403329#issuecomment-2845009124
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 403333`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14777438757
+Command: `nixpkgs-review pr 403329`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- git-fame
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- git-fame
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- git-fame
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- git-fame
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server

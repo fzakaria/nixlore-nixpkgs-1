@@ -1,60 +1,47 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lightning: drop tensorboardx dep as it's now optional
-Date: Thu, 01 May 2025 16:06:50 +0000
-Message-ID: <403346.c2845151358@nixpkgs.nixlore.dev>
-In-Reply-To: <403346@nixpkgs.nixlore.dev>
-References: <403346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/doc/rl2505: fix typos
+Date: Thu, 01 May 2025 16:14:56 +0000
+Message-ID: <403348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403346#issuecomment-2845151358
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403348
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Finds and fixes typos in the 25.05 release notes. I also plan to revisit the manual to revise confusing or incorrect wording.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 403346`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- piper-train
-- piper-train.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 30 packages built:
-
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- whisperx (python312Packages.whisperx)
-- whisperx.dist (python312Packages.whisperx.dist)
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.whisperx
-- python313Packages.whisperx.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403348
+base-commit: 9c9a69d13bf2a30d2cf68d276cc60fd2ab4c1ed1

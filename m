@@ -1,45 +1,75 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "ferres" <justferres@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add python3Packages.nncf package
-Date: Thu, 01 May 2025 23:18:01 +0000
-Message-ID: <403486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.openvino-telemetry: init at 2025.1.0
+Date: Thu, 01 May 2025 23:18:02 +0000
+Message-ID: <403486.patch.15079d0b0789@nixpkgs.nixlore.dev>
+In-Reply-To: <403486@nixpkgs.nixlore.dev>
+References: <403486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403486/commits/15079d0b0789105589e2422aaf6f173ba4cb306b
 X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+required by nncf
 ---
+ .../openvino-telemetry/default.nix            | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openvino-telemetry/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403486
-base-commit: 14736ae590e8835272d6ef367210543161ad2ac8
+diff --git a/pkgs/development/python-modules/openvino-telemetry/default.nix b/pkgs/development/python-modules/openvino-telemetry/default.nix
+new file mode 100644
+index 000000000000..a10853831554
+--- /dev/null
++++ b/pkgs/development/python-modules/openvino-telemetry/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "openvino-telemetry";
++  version = "2025.1.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "openvino_telemetry";
++    inherit version;
++    hash = "sha256-EqKwTNGOg8w9gYuf/1QnSSLhnsokNGFrjz6ykEqctDo=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [
++    "openvino_telemetry"
++  ];
++
++  meta = {
++    description = "OpenVINO™ Telemetry package for sending statistics with user's consent, used in combination with other OpenVINO™ packages";
++    homepage = "https://pypi.org/project/openvino-telemetry/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ferrine ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abbdf0421c2f..d1aefbcc94be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10498,6 +10498,8 @@ self: super: with self; {
+     openvino-native = pkgs.openvino.override { python3Packages = self; };
+   };
+ 
++  openvino-telemetry = callPackage ../development/python-modules/openvino-telemetry { };
++
+   openwebifpy = callPackage ../development/python-modules/openwebifpy { };
+ 
+   openwrt-luci-rpc = callPackage ../development/python-modules/openwrt-luci-rpc { };

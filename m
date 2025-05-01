@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim-unwrapped: attribute 'maintainers' missing
-Date: Thu, 01 May 2025 21:38:56 +0000
-Message-ID: <402998.closed.1746135536@nixpkgs.nixlore.dev>
-In-Reply-To: <402998@nixpkgs.nixlore.dev>
-References: <402998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mitmproxy: 11.1.3 -> 12.0.0
+Date: Thu, 01 May 2025 21:40:00 +0000
+Message-ID: <403044.r2810788024@nixpkgs.nixlore.dev>
+In-Reply-To: <403044@nixpkgs.nixlore.dev>
+References: <403044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402998
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403044#pullrequestreview-2810788024
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

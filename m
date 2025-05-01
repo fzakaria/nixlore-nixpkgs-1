@@ -1,12 +1,12 @@
 From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
-Date: Sun, 27 Apr 2025 08:48:08 +0000
-Message-ID: <323231.rc2062566228@nixpkgs.nixlore.dev>
-In-Reply-To: <323231.patch.8814ab8ab5a0@nixpkgs.nixlore.dev>
-References: <323231@nixpkgs.nixlore.dev> <323231.patch.8814ab8ab5a0@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 11:06:11 +0000
+Message-ID: <323231.rc2070158021@nixpkgs.nixlore.dev>
+In-Reply-To: <323231.rc2062566228@nixpkgs.nixlore.dev>
+References: <323231@nixpkgs.nixlore.dev> <323231.rc2062566228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#discussion_r2062566228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#discussion_r2070158021
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.str;
 > +        default = "(poster|cover|folder|board)\.[^\.]+$";
 
-The default value has a wrong regex. `\.` in a Nix string is just `.`, so it will match on any characters instead of just dot. You want `\\.` instead.
+Fix in #403279

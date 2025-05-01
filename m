@@ -1,43 +1,23 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bolt-launcher: fix building on aarch64-linux
-Date: Thu, 01 May 2025 17:45:04 +0000
-Message-ID: <403372.patch.c5ed48c8fabe@nixpkgs.nixlore.dev>
-In-Reply-To: <403372@nixpkgs.nixlore.dev>
-References: <403372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.6.43 -> 1.7.29
+Date: Thu, 01 May 2025 17:46:34 +0000
+Message-ID: <403350.c2845348877@nixpkgs.nixlore.dev>
+In-Reply-To: <403350@nixpkgs.nixlore.dev>
+References: <403350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403372/commits/c5ed48c8fabe5763c0e5c52713fc9991d083b380
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403350#issuecomment-2845348877
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bolt-launcher/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+> Thanks for opening this PR. I think we need to make an effort to be sure the patch is no longer needed since there's been compatibility issues with quarto and deno 2 in the past (See the comments before [#349683 (comment)](https://github.com/NixOS/nixpkgs/pull/349683#issuecomment-2466014739) and the referenced PR where this patch was introduced).
+> 
+> Much of the patch is no longer needed (e.g. `Deno.copy` needed to be patched before, but is fixed in this version), but there's are a few lines that seem to still apply.
+> 
+> Here is my current read on what we can still carry over (GitHub isn't allowing me to upload a `.patch` file for some reason): [deno2.txt](https://github.com/user-attachments/files/20002492/deno2.txt) This patch is compatible with the newer version so you shouldn't have trouble building quarto, but let's try to test if `quarto render` still works as expected.
+> 
+> Word documents render just fine AFAICT. I'll try to test PDF and HTML a little later.
 
-diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
-index b5d4a1dc11e0..6c6466acc1aa 100644
---- a/pkgs/by-name/bo/bolt-launcher/package.nix
-+++ b/pkgs/by-name/bo/bolt-launcher/package.nix
-@@ -65,11 +65,15 @@ let
-       jdk17
-     ];
- 
--    cmakeFlags = [
--      "-D CMAKE_BUILD_TYPE=Release"
--      "-D BOLT_LUAJIT_INCLUDE_DIR=${luajit}/include"
--      "-G Ninja"
--    ];
-+    cmakeFlags =
-+      [
-+        "-D CMAKE_BUILD_TYPE=Release"
-+        "-D BOLT_LUAJIT_INCLUDE_DIR=${luajit}/include"
-+        "-G Ninja"
-+      ]
-+      ++ lib.optionals (stdenv.hostPlatform.isAarch64) [
-+        (lib.cmakeFeature "PROJECT_ARCH" "arm64")
-+      ];
- 
-     preConfigure = ''
-       mkdir -p cef
+Thanks! I have added your version of the patch back.

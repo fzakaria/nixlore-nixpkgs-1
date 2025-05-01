@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pygitguardian: 1.20.0 -> 1.21.0
-Date: Thu, 01 May 2025 07:19:20 +0000
-Message-ID: <402932.merged.1746083960@nixpkgs.nixlore.dev>
-In-Reply-To: <402932@nixpkgs.nixlore.dev>
-References: <402932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] util-linux: fix build on Darwin
+Date: Thu, 01 May 2025 07:21:49 +0000
+Message-ID: <402852.c2844245779@nixpkgs.nixlore.dev>
+In-Reply-To: <402852@nixpkgs.nixlore.dev>
+References: <402852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402932
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402852#issuecomment-2844245779
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9b57dfbef8fed38431b21ace41a2cd107017b41.
+Then autoreconf it is.

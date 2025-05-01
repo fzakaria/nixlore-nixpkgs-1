@@ -1,15 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.12.10-zen1 -> 6.13.1-zen1
-Date: Wed, 23 Apr 2025 12:12:47 +0000
-Message-ID: <378925.c2824084328@nixpkgs.nixlore.dev>
-In-Reply-To: <378925@nixpkgs.nixlore.dev>
-References: <378925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.digimend: fix build with kernel >= 6.12
+Date: Thu, 01 May 2025 21:53:04 +0000
+Message-ID: <378830.closed.1746136384@nixpkgs.nixlore.dev>
+In-Reply-To: <378830@nixpkgs.nixlore.dev>
+References: <378830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378925#issuecomment-2824084328
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378830
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, thank you for doing all the work this time. Now I know and will do myself when I notice it again.
+Closed without merging.

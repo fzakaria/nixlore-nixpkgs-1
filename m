@@ -1,19 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 10.05.0 -> 10.05.1
-Date: Thu, 01 May 2025 04:23:26 +0000
-Message-ID: <403001.r2809138505@nixpkgs.nixlore.dev>
-In-Reply-To: <403001@nixpkgs.nixlore.dev>
-References: <403001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.9.1 -> 1.10.0
+Date: Thu, 01 May 2025 05:14:46 +0000
+Message-ID: <402807.r2809179596@nixpkgs.nixlore.dev>
+In-Reply-To: <402807@nixpkgs.nixlore.dev>
+References: <402807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403001#pullrequestreview-2809138505
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402807#pullrequestreview-2809179596
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for the fast PR!
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Reviewed-by: Jaculabilis <Jaculabilis@users.noreply.github.com>

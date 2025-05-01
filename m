@@ -1,17 +1,41 @@
-From: "rastarr" <rastarr@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nodebox
+Subject: [PATCH 2/3] xen: 4.19.1 -> 4.19.2
 Date: Thu, 01 May 2025 22:45:43 +0000
-Message-ID: <403272.c2845934723@nixpkgs.nixlore.dev>
-In-Reply-To: <403272@nixpkgs.nixlore.dev>
-References: <403272@nixpkgs.nixlore.dev>
+Message-ID: <403478.patch.54bf1d566374@nixpkgs.nixlore.dev>
+In-Reply-To: <403478@nixpkgs.nixlore.dev>
+References: <403478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403272#issuecomment-2845934723
-X-GitHub-Login: rastarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403478/commits/54bf1d566374a54e8dbced9e8524e5107e61df8d
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+Since we won't be upgrading to 4.20 due to the unresolved issues
+regarding `xen.efi`, we'll track the 4.19 maintenance updates during
+this release cycle.
 
-that's completely outside my skill set, sorry. do i need to close this if I can't contribute anything as I'm just a simple end-user?
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+---
+ pkgs/by-name/xe/xen/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+ create mode 100644 pkgs/by-name/xe/xen/package.nix
+
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+new file mode 100644
+index 000000000000..bf759f009630
+--- /dev/null
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -0,0 +1,11 @@
++{
++  buildXenPackage,
++  python3Packages,
++}:
++
++buildXenPackage.override { inherit python3Packages; } {
++  pname = "xen";
++  version = "4.19.2";
++  rev = "f3362182e028119e5ca2ab37e5628b9fa6d21254";
++  hash = "sha256-c6LXYJ61umJb/r5/utwBWLAfy+tIvpK7QLjI3zKfr6Y=";
++}

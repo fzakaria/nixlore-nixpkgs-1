@@ -1,17 +1,25 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gucci: 1.6.10 -> 1.9.0
-Date: Thu, 01 May 2025 01:26:48 +0000
-Message-ID: <402838.r2808954353@nixpkgs.nixlore.dev>
-In-Reply-To: <402838@nixpkgs.nixlore.dev>
-References: <402838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamrs-pro: 2.33.0 -> 2.37.1
+Date: Thu, 01 May 2025 01:30:21 +0000
+Message-ID: <402860.rc2069744942@nixpkgs.nixlore.dev>
+In-Reply-To: <402860.rc2067035611@nixpkgs.nixlore.dev>
+References: <402860@nixpkgs.nixlore.dev> <402860.rc2067035611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402838#pullrequestreview-2808954353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402860#discussion_r2069744942
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ha/hamrs-pro/update.sh b/pkgs/by-name/ha/hamrs-pro/update.sh
+> @@ -0,0 +1,23 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p bash nix-update common-updater-scripts nix
+> +
+> +set -euo pipefail
+> +
+> +currentVersion=$(nix-instantiate --eval -E "with import ./. {}; hamrs-pro.version or (lib.getVersion hamrs-pro)" | tr -d '"')
+> +latestVersion=$(curl -sL https://hamrs.app | grep -E 'Download v[0-9]+\.[0-9]+\.[0-9]+' | grep -o -E '[0-9]+\.[0-9]+\.[0-9]+')
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+@ethancedwards8 and @jhollowe, what do you think? Ultimately, you're the ones who get to maintain this.

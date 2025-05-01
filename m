@@ -1,15 +1,15 @@
-From: "stelcodes" <stelcodes@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/k3b: remove, refer users to k3b 24.08 (Qt 6)
-Date: Thu, 01 May 2025 02:52:02 +0000
-Message-ID: <351093.c2843966234@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 04:45:12 +0000
+Message-ID: <351093.c2844096714@nixpkgs.nixlore.dev>
 In-Reply-To: <351093@nixpkgs.nixlore.dev>
 References: <351093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351093#issuecomment-2843966234
-X-GitHub-Login: stelcodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351093#issuecomment-2844096714
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 Sorry, I was grumpy because I needed to burn a CD last minute. In order to write CD's, you need the suid wrappers that were removed from the module. I had to add them to my config. Were those removed because of the security concern? Does anyone know a way to use authenticate with polkit or kauth stuff instead? I tried adding kauth to my user packages and it had no effect.
+That's, uh, strange. There is already a kauth helper that should give you access to the devices.

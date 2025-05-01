@@ -1,53 +1,39 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kryptor: mark as broken on darwin
-Date: Thu, 01 May 2025 20:47:56 +0000
-Message-ID: <403440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kryptor: mark as broken on darwin
+Date: Thu, 01 May 2025 20:47:57 +0000
+Message-ID: <403440.patch.aa006e004a8f@nixpkgs.nixlore.dev>
+In-Reply-To: <403440@nixpkgs.nixlore.dev>
+References: <403440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403440/commits/aa006e004a8fa5236e46d292ae75a906e02bc2bd
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #403336
-
-Kryptor has been broken on darwin since January without anyone raising an issue, so I propose to mark it as broken for the next NixOS release.
-
-The fix seems to be simple: copy `libsodium.dylib` next to the final binary. Unfortunately I don't have a darwin machine to inspect the files and test a fix.
-
-cc @arthsmn, and anyone is welcome to fix this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/kr/kryptor/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403440
-base-commit: de515c09c88f9e4cf02cfb651f7cdd657b4ae056
+diff --git a/pkgs/by-name/kr/kryptor/package.nix b/pkgs/by-name/kr/kryptor/package.nix
+index f1b548ca0fb4..bab6ed45f9ae 100644
+--- a/pkgs/by-name/kr/kryptor/package.nix
++++ b/pkgs/by-name/kr/kryptor/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildDotnetModule,
+   fetchFromGitHub,
+   dotnetCorePackages,
+@@ -42,5 +43,9 @@ buildDotnetModule rec {
+       gepbird
+     ];
+     platforms = lib.platforms.all;
++    # https://hydra.nixos.org/build/286325419
++    # a libsodium.dylib file should be kept as per https://github.com/samuel-lucas6/Kryptor/releases/tag/v4.1.1
++    # upstream issue: https://github.com/dotnet/sdk/issues/45903
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }

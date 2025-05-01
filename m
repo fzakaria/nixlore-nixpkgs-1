@@ -1,32 +1,60 @@
-From: =?utf-8?q?Dennis_F=C3=B6lster?= <3sr3vn1@gmail.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cloudflared: fix certFile path credential
-Date: Thu, 01 May 2025 10:51:03 +0000
-Message-ID: <403277.patch.32167620461f@nixpkgs.nixlore.dev>
-In-Reply-To: <403277@nixpkgs.nixlore.dev>
-References: <403277@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_quarto_1.6.43_=E2=86=92_1.7.29?=
+Date: Thu, 01 May 2025 10:57:22 +0000
+Message-ID: <403278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403277/commits/32167620461fcbfc44de5bfb7ba480bc1acc0af7
-X-GitHub-Login: inv3rse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403278
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing string interpolation.
----
- nixos/modules/services/networking/cloudflared.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
-index dd03daefe710..0a6a09dabf2b 100644
---- a/nixos/modules/services/networking/cloudflared.nix
-+++ b/nixos/modules/services/networking/cloudflared.nix
-@@ -369,7 +369,7 @@ in
-           RuntimeDirectoryMode = "0400";
-           LoadCredential = [
-             "credentials.json:${tunnel.credentialsFile}"
--          ] ++ (lib.optional (certFile != null) "cert.pem:certFile");
-+          ] ++ (lib.optional (certFile != null) "cert.pem:${certFile}");
- 
-           ExecStart = "${cfg.package}/bin/cloudflared tunnel --config=${mkConfigFile} --no-autoupdate run";
-           Restart = "on-failure";
+- Unstable (25.05)
+
+### Package name
+
+quarto
+
+### Upstream version
+
+1.7.29
+
+### Nixpkgs version
+
+1.6.43
+
+### Changelog
+
+https://github.com/quarto-dev/quarto-cli/blob/v1.7.29/news/changelog-1.7.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@minijackson @MrTarantoga 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403278

@@ -1,53 +1,48 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.langchain-aws: 0.2.15 -> 0.2.22
-Date: Thu, 01 May 2025 23:21:19 +0000
-Message-ID: <403487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.langchain-aws: 0.2.15 -> 0.2.22
+Date: Thu, 01 May 2025 23:21:20 +0000
+Message-ID: <403487.patch.02924ed59bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <403487@nixpkgs.nixlore.dev>
+References: <403487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403487/commits/02924ed59bf23b1d55e4476a961b3bfcd6671aa4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-langchain-aws changed their tag naming format to be compatible with the other langchain projects and automatic updates fell behind.
-
-1. Fixed tag expression in `fetchFromGitHub`
-2. Updated updateScript regex
-3. Version bump
-
 diff: https://github.com/langchain-ai/langchain-aws/compare/langchain-aws==0.2.15...langchain-aws==0.2.22
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/langchain-aws/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403487
-base-commit: f02fddb8acef29a8b32f10a335d44828d7825b78
+diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+index 28668989a89d..eb2f53bcb3f3 100644
+--- a/pkgs/development/python-modules/langchain-aws/default.nix
++++ b/pkgs/development/python-modules/langchain-aws/default.nix
+@@ -21,13 +21,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "langchain-aws";
+-  version = "0.2.15";
++  version = "0.2.22";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain-aws";
+-    tag = "v${version}";
++    tag = "langchain-aws==${version}";
+     hash = "sha256-tEkwa+rpitGxstci754JH5HCqD7+WX0No6ielJJnbxk=";
+   };
+ 
+@@ -71,7 +71,7 @@ buildPythonPackage rec {
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+       "--version-regex"
+-      "^langchain-aws==([0-9.]+)$"
++      "langchain-aws==([0-9.]+)"
+     ];
+   };
+ 

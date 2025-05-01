@@ -1,31 +1,31 @@
 From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/doc: fix typos in settings-options section
-Date: Thu, 01 May 2025 16:15:00 +0000
-Message-ID: <403348.patch.ce5cf79e2185@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/borgbackup: fix typo in example passphrase
+Date: Thu, 01 May 2025 16:15:01 +0000
+Message-ID: <403348.patch.d4cda46d75aa@nixpkgs.nixlore.dev>
 In-Reply-To: <403348@nixpkgs.nixlore.dev>
 References: <403348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403348/commits/ce5cf79e21853b8bb46ae21b5efec731a8a49624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403348/commits/d4cda46d75aa3b1765a72a8567ad823b704ca458
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/development/settings-options.section.md | 2 +-
+ nixos/modules/services/backup/borgbackup.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index 4b49a1e82090..736662ad7ed9 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -412,7 +412,7 @@ have a predefined type and string generator already declared under
- 
-     `multiline` (default `true`)
- 
--    :   Whether to procude a multiline output. The output may still wrap across
-+    :   Whether to produce a multiline output. The output may still wrap across
-         multiple lines if it would otherwise exceed `columnWidth`.
- 
-     `columnWidth` (default `100`)
+diff --git a/nixos/modules/services/backup/borgbackup.md b/nixos/modules/services/backup/borgbackup.md
+index 8ae869308bb8..23f0e5c934ed 100644
+--- a/nixos/modules/services/backup/borgbackup.md
++++ b/nixos/modules/services/backup/borgbackup.md
+@@ -105,7 +105,7 @@ The following few commands (run as root) let you test your backup.
+ > systemctl restart borgbackup-job-backupToLocalServer
+ > sleep 10
+ > systemctl restart borgbackup-job-backupToLocalServer
+-> export BORG_PASSPHRASE=topSecrect
++> export BORG_PASSPHRASE=topSecret
+ > borg list --rsh='ssh -i /run/keys/id_ed25519_my_borg_repo' borg@nixos:.
+ nixos-backupToLocalServer-2020-03-30T21:46:17 Mon, 2020-03-30 21:46:19 [84feb97710954931ca384182f5f3cb90665f35cef214760abd7350fb064786ac]
+ nixos-backupToLocalServer-2020-03-30T21:46:30 Mon, 2020-03-30 21:46:32 [e77321694ecd160ca2228611747c6ad1be177d6e0d894538898de7a2621b6e68]

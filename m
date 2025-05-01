@@ -1,17 +1,15 @@
-From: "zeshi09" <zeshi09@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jxscout
-Date: Thu, 01 May 2025 20:31:20 +0000
-Message-ID: <403287.c2845708723@nixpkgs.nixlore.dev>
-In-Reply-To: <403287@nixpkgs.nixlore.dev>
-References: <403287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: update derivation hashes
+Date: Thu, 01 May 2025 20:31:30 +0000
+Message-ID: <403390.c2845708992@nixpkgs.nixlore.dev>
+In-Reply-To: <403390@nixpkgs.nixlore.dev>
+References: <403390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403287#issuecomment-2845708723
-X-GitHub-Login: zeshi09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403390#issuecomment-2845708992
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please don't assign others in issues unless they've requested to be assigned.
-
-Okay, I'm sorry. it's just that these developers are involved in building burpsuite. and I really hoped that it would be useful to them, as well as that they could help.
+![image](https://github.com/user-attachments/assets/491fedb9-6b5a-44af-b26f-a1e24aaa23db)

@@ -1,26 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.23.4 -> 0.23.5
-Date: Thu, 01 May 2025 18:40:02 +0000
-Message-ID: <403295.c2845457847@nixpkgs.nixlore.dev>
-In-Reply-To: <403295@nixpkgs.nixlore.dev>
-References: <403295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: fix build on aarch64-linux and x86_64-linux
+Date: Thu, 01 May 2025 18:40:45 +0000
+Message-ID: <403353.merged.1746124845@nixpkgs.nixlore.dev>
+In-Reply-To: <403353@nixpkgs.nixlore.dev>
+References: <403353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403295#issuecomment-2845457847
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403353
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403295`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freetube
+Merged into master as ca52c152838b76bd3883eba4789d4ee98bf41844.

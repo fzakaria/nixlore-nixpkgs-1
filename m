@@ -1,35 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.polyfactory: disable failing test
-Date: Thu, 01 May 2025 18:29:59 +0000
-Message-ID: <403386.patch.53c642b62ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <403386@nixpkgs.nixlore.dev>
-References: <403386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: fix build on aarch64-linux and x86_64-linux
+Date: Thu, 01 May 2025 18:30:27 +0000
+Message-ID: <403353.c2845438705@nixpkgs.nixlore.dev>
+In-Reply-To: <403353@nixpkgs.nixlore.dev>
+References: <403353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403386/commits/53c642b62ed8968371819df9087c553e138ecdd3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403353#issuecomment-2845438705
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was supposdely fixed in 2.14, but still broken the same way for us.
----
- pkgs/development/python-modules/polyfactory/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
-index dccb8016bd49..cf306e040710 100644
---- a/pkgs/development/python-modules/polyfactory/default.nix
-+++ b/pkgs/development/python-modules/polyfactory/default.nix
-@@ -48,6 +48,11 @@ buildPythonPackage rec {
-     pytest-asyncio
-   ];
- 
-+  disabledTests = [
-+    # Unsupported type: LiteralAlias
-+    "test_type_alias"
-+  ];
-+
-   pythonImporeCheck = [ "polyfactory" ];
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 403353`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14779544260
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gildas
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gildas

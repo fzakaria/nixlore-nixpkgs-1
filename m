@@ -1,44 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mitmproxy: 11.1.3 -> 12.0.0
-Date: Thu, 01 May 2025 16:26:48 +0000
-Message-ID: <403044.c2845188961@nixpkgs.nixlore.dev>
-In-Reply-To: <403044@nixpkgs.nixlore.dev>
-References: <403044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-linguist: init at 9.1.0
+Date: Thu, 01 May 2025 16:51:36 +0000
+Message-ID: <402831.rc2070505297@nixpkgs.nixlore.dev>
+In-Reply-To: <402831.patch.da898c72cd82@nixpkgs.nixlore.dev>
+References: <402831@nixpkgs.nixlore.dev> <402831.patch.da898c72cd82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403044#issuecomment-2845188961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402831#discussion_r2070505297
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gi/github-linguist/package.nix b/pkgs/by-name/gi/github-linguist/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +let
+> +  gemName = "github-linguist";
+> +  version = "9.1.0";
+> +  src = fetchFromGitHub {
+> +    owner = "github-linguist";
+> +    repo = "linguist";
+> +    rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403044`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- wapiti
-- wapiti.dist
-
-  :white_check_mark: 14 packages built:
-
-- mitmproxy (python312Packages.mitmproxy)
-- mitmproxy.dist (python312Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python312Packages.mitmproxy-linux
-- python312Packages.mitmproxy-linux.dist
-- python312Packages.mitmproxy-rs
-- python312Packages.mitmproxy-rs.dist
-- python313Packages.mitmproxy
-- python313Packages.mitmproxy-linux
-- python313Packages.mitmproxy-linux.dist
-- python313Packages.mitmproxy-rs
-- python313Packages.mitmproxy-rs.dist
-- python313Packages.mitmproxy.dist
+```suggestion
+    tag = "v${version}";
+```

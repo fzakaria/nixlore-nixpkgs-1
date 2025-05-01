@@ -1,27 +1,95 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualbox: 7.1.6a -> 7.1.8
-Date: Thu, 01 May 2025 17:02:23 +0000
-Message-ID: <400278.rc2070522709@nixpkgs.nixlore.dev>
-In-Reply-To: <400278.rc2056199850@nixpkgs.nixlore.dev>
-References: <400278@nixpkgs.nixlore.dev> <400278.rc2056199850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] petsc: fixup petscvariable; add external package superlu_dist
+Date: Thu, 01 May 2025 17:05:40 +0000
+Message-ID: <400357.c2845264716@nixpkgs.nixlore.dev>
+In-Reply-To: <400357@nixpkgs.nixlore.dev>
+References: <400357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400278#discussion_r2070522709
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400357#issuecomment-2845264716
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-> @@ -74,9 +74,9 @@ let
-> [...]
-> -  virtualboxVersion = "7.1.6";
-> -  virtualboxSubVersion = "a";
-> -  virtualboxSha256 = "5a7b13066ec71990af0cc00a5eea9c7ec3c71ca5ed99bb549c85494ce2ea395d";
-> +  virtualboxVersion = "7.1.8";
-> +  virtualboxSubVersion = "";
-> +  virtualboxSha256 = "3f7132c55ac6c5f50585bfaa115d29e30b47ccf535cb0a12ff50214ddae2f63d";
->  
->    kvmPatchVersion = "20250207";
+## `nixpkgs-review` result
 
-Pushed the change to re-use the 7.1.6 patch for `virtualboxKvm` so we do not break it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 400357`
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14779012472
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 13 packages built:
+
+- getdp
+- petsc
+- pflotran
+- precice
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 13 packages built:
+
+- getdp
+- petsc
+- pflotran
+- precice
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- petsc
+- pflotran
+- precice
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 12 packages failed to build:
+
+- petsc
+- pflotran
+- precice
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc

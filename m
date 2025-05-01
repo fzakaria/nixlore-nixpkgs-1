@@ -1,49 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
-Date: Thu, 01 May 2025 22:00:29 +0000
-Message-ID: <400417.c2845874680@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 22:05:17 +0000
+Message-ID: <400417.c2845882416@nixpkgs.nixlore.dev>
 In-Reply-To: <400417@nixpkgs.nixlore.dev>
 References: <400417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#issuecomment-2845874680
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#issuecomment-2845882416
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 400417`
-
-Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14784253233
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sui
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- sui
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- sui
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sui
+that workflow is super cool

@@ -1,87 +1,52 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lib.systems.architectures: add loongarch64
-Date: Thu, 01 May 2025 02:27:11 +0000
-Message-ID: <403201.patch.b6b5125d0332@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cc-wrapper: add loongarch64 gcc.arch variants to isGccArchSupported
+Date: Thu, 01 May 2025 02:27:12 +0000
+Message-ID: <403201.patch.24df6aa12a4c@nixpkgs.nixlore.dev>
 In-Reply-To: <403201@nixpkgs.nixlore.dev>
 References: <403201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201/commits/b6b5125d03321af79fe3d25a191c613f87c8003a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201/commits/24df6aa12a4c600e637071cab1efc964d86d5aae
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/architectures.nix | 45 +++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ pkgs/build-support/cc-wrapper/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index 615e5f6af56f..f061b0d1b266 100644
---- a/lib/systems/architectures.nix
-+++ b/lib/systems/architectures.nix
-@@ -329,6 +329,39 @@ rec {
-       "avx512"
-       "fma"
-     ];
-+    # LoongArch64
-+    # https://github.com/loongson/la-toolchain-conventions
-+    loongarch64 = [
-+      "fpu64"
-+    ];
-+    la464 = [
-+      "fpu64"
-+      "lsx"
-+      "lasx"
-+    ];
-+    la664 = [
-+      "fpu64"
-+      "lsx"
-+      "lasx"
-+      "div32"
-+      "frecipe"
-+      "lam-bh"
-+      "lamcas"
-+      "ld-seq-sa"
-+    ];
-+    "la64v1.0" = [
-+      "fpu64"
-+      "lsx"
-+    ];
-+    "la64v1.1" = [
-+      "fpu64"
-+      "lsx"
-+      "div32"
-+      "frecipe"
-+      "lam-bh"
-+      "lamcas"
-+      "ld-seq-sa"
-+    ];
-     # other
-     armv5te = [ ];
-     armv6 = [ ];
-@@ -486,6 +519,16 @@ rec {
-       ampere1a = [ "ampere1" ] ++ inferiors.ampere1;
-       ampere1b = [ "ampere1a" ] ++ inferiors.ampere1a;
- 
-+      # LoongArch64
-+      loongarch64 = [ ];
-+      "la64v1.0" = [ "loongarch64" ];
-+      la464 = [ "la64v1.0" ] ++ inferiors."la64v1.0";
-+      "la64v1.1" = [ "la64v1.0" ] ++ inferiors."la64v1.0";
-+      la664 = withInferiors [
-+        "la464"
-+        "la64v1.1"
-+      ];
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index b9df3fc1b2b0..5304203e342c 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -199,6 +199,14 @@ let
+         znver3 = versionAtLeast ccVersion "11.0";
+         znver4 = versionAtLeast ccVersion "13.0";
+         znver5 = versionAtLeast ccVersion "14.0";
 +
-       # other
-       armv5te = [ ];
-       armv6 = [ ];
-@@ -510,5 +553,7 @@ rec {
-       aesSupport = featureSupport "aes";
-       fmaSupport = featureSupport "fma";
-       fma4Support = featureSupport "fma4";
-+      lsxSupport = featureSupport "lsx";
-+      lasxSupport = featureSupport "lasx";
-     };
- }
++        # LoongArch64
++        # https://gcc.gnu.org/gcc-12/changes.html#loongarch
++        # la464 was added together with loongarch64 support
++        # https://gcc.gnu.org/gcc-14/changes.html#loongarch
++        "la64v1.0" = versionAtLeast ccVersion "14.0";
++        "la64v1.1" = versionAtLeast ccVersion "14.0";
++        la664 = versionAtLeast ccVersion "14.0";
+       }
+       .${arch} or true
+     else if isClang then
+@@ -223,6 +231,14 @@ let
+         znver3 = versionAtLeast ccVersion "12.0";
+         znver4 = versionAtLeast ccVersion "16.0";
+         znver5 = versionAtLeast ccVersion "19.1";
++
++        # LoongArch64
++        # https://releases.llvm.org/16.0.0/tools/clang/docs/ReleaseNotes.html#loongarch-support
++        # la464 was added together with loongarch64 support
++        # https://releases.llvm.org/19.1.0/tools/clang/docs/ReleaseNotes.html#loongarch-support
++        "la64v1.0" = versionAtLeast ccVersion "19.1";
++        "la64v1.1" = versionAtLeast ccVersion "19.1";
++        la664 = versionAtLeast ccVersion "19.1";
+       }
+       .${arch} or true
+     else

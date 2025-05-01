@@ -1,16 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "shuvashish76" <shuvashish76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.13.2 -> 0.13.3
-Date: Thu, 01 May 2025 07:08:31 +0000
-Message-ID: <403225.c2844232141@nixpkgs.nixlore.dev>
-In-Reply-To: <403225@nixpkgs.nixlore.dev>
-References: <403225@nixpkgs.nixlore.dev>
+Subject: Package request: ebook2audiobook
+Date: Thu, 01 May 2025 07:09:55 +0000
+Message-ID: <403227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403225#issuecomment-2844232141
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403227
+X-GitHub-Login: shuvashish76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer merge not permitted (#305350): 
-pkgs/development/tools/rust/cargo-edit/default.nix is not in pkgs/by-name/
+### Project description
+
+CPU/GPU Converter from eBooks to audiobooks with chapters and metadata using dynamic AI models and voice cloning.
+
+### Metadata
+
+- Homepage URL: https://github.com/DrewThomasson/ebook2audiobook
+- License: Apache-2.0
+- Platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403227

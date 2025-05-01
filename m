@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pastedeploy: fix hash
-Date: Wed, 30 Apr 2025 20:34:25 +0000
-Message-ID: <368915.c2843217120@nixpkgs.nixlore.dev>
-In-Reply-To: <368915@nixpkgs.nixlore.dev>
-References: <368915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cbor-diag: 0.8.8 -> 0.9.6
+Date: Thu, 01 May 2025 10:49:23 +0000
+Message-ID: <368903.c2844634411@nixpkgs.nixlore.dev>
+In-Reply-To: <368903@nixpkgs.nixlore.dev>
+References: <368903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368915#issuecomment-2843217120
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368903#issuecomment-2844634411
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late rebase, I haven't been very available since the beginning of the year for NixOS.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5436

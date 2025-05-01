@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirit: 0.7.0 -> 0.8.0
-Date: Thu, 01 May 2025 16:38:19 +0000
-Message-ID: <397384.merged.1746117499@nixpkgs.nixlore.dev>
-In-Reply-To: <397384@nixpkgs.nixlore.dev>
-References: <397384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.69.0 -> 1.76.2
+Date: Thu, 01 May 2025 17:40:41 +0000
+Message-ID: <397418.c2845337933@nixpkgs.nixlore.dev>
+In-Reply-To: <397418@nixpkgs.nixlore.dev>
+References: <397418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397384
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397418#issuecomment-2845337933
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b1a1ee12b86bcd52e07512dbd265c5976885d03.
+Yeah, I did notice that and I did run the formatter, but it didn't do, anything which confused me. It could very well be that I just did something wrong through ¯\_(ツ)_/¯

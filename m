@@ -1,28 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camilladsp: init at 3.0.1
-Date: Thu, 01 May 2025 09:17:29 +0000
-Message-ID: <403234.rc2070047930@nixpkgs.nixlore.dev>
-In-Reply-To: <403234.patch.222b02efef34@nixpkgs.nixlore.dev>
-References: <403234@nixpkgs.nixlore.dev> <403234.patch.222b02efef34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fitparse: init at 1.2.0; garmin-grafana: init at 0.3.0
+Date: Thu, 01 May 2025 09:18:00 +0000
+Message-ID: <403107.c2844444931@nixpkgs.nixlore.dev>
+In-Reply-To: <403107@nixpkgs.nixlore.dev>
+References: <403107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403234#discussion_r2070047930
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403107#issuecomment-2844444931
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/camilladsp/package.nix b/pkgs/by-name/ca/camilladsp/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      darwin.apple_sdk.frameworks.Security
-> +    ]
-> +    ++ lib.optionals stdenv.isLinux [ alsa-lib ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  doInstallCheck = true;
-> +  versionCheckProgram = "${placeholder "out"}/bin/${pname}";
+Thank you! I also just added the dashboard's JSON file to the derivatin's `passthru` attribute, this way it can be directly referenced when using `services.grafana.provision.dashboards.settings.providers.*.options.path`.
 
-```suggestion
-```
+I'm marking it as ready now.

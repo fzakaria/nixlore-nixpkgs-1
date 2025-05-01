@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoqt: 4.8.1 -> 4.9
-Date: Thu, 01 May 2025 19:34:14 +0000
-Message-ID: <401218.merged.1746128054@nixpkgs.nixlore.dev>
-In-Reply-To: <401218@nixpkgs.nixlore.dev>
-References: <401218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] haskellPackages: Stackage 23.17 -> 23.19
+Date: Thu, 01 May 2025 20:04:16 +0000
+Message-ID: <401105.c2845648539@nixpkgs.nixlore.dev>
+In-Reply-To: <401105@nixpkgs.nixlore.dev>
+References: <401105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401218
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105#issuecomment-2845648539
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 346e8c0b5af2a6a13bf8c97ec5a62cdb40f1e1c2.
+Wondering if it's worth fixing `quic` and friends. Does anything use that? Needs `tls >= 2.1` which is going to be a big pain before Stackage LTS 24 probably. Downgrading it also doesn't quite feel right as there are a lot of bug fixes in each release…

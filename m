@@ -1,19 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
-Date: Thu, 01 May 2025 17:59:42 +0000
-Message-ID: <402787.r2810351158@nixpkgs.nixlore.dev>
-In-Reply-To: <402787@nixpkgs.nixlore.dev>
-References: <402787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta: wrap maintainers attribute to include team members
+Date: Thu, 01 May 2025 18:05:57 +0000
+Message-ID: <402991.c2845383293@nixpkgs.nixlore.dev>
+In-Reply-To: <402991@nixpkgs.nixlore.dev>
+References: <402991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#pullrequestreview-2810351158
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402991#issuecomment-2845383293
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> adding a team to meta.teams, would add their members to meta.maintainers
 
-Looks good, thanks!
+Instead of merging this one, @SigmaSquadron perhaps we can open a PR doing what has been suggested and discussed above?
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Then there would be no need to revert this.

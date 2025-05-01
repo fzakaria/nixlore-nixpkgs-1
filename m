@@ -1,77 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pycrdt: 0.12.14 -> 0.12.15
-Date: Thu, 01 May 2025 16:33:02 +0000
-Message-ID: <403352.patch.5fa75784e862@nixpkgs.nixlore.dev>
-In-Reply-To: <403352@nixpkgs.nixlore.dev>
-References: <403352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gildas: fix build on aarch64-linux and x86_64-linux
+Date: Thu, 01 May 2025 16:33:43 +0000
+Message-ID: <403353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403352/commits/5fa75784e8628af328e298ccbd5fa9b31454b408
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403353
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycrdt/Cargo.lock  | 10 +++++-----
- pkgs/development/python-modules/pycrdt/default.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Remove unused dependency on lesstif, which does not build on *-linux.
 
-diff --git a/pkgs/development/python-modules/pycrdt/Cargo.lock b/pkgs/development/python-modules/pycrdt/Cargo.lock
-index dc8a4f92e63a..df210480f7bd 100644
---- a/pkgs/development/python-modules/pycrdt/Cargo.lock
-+++ b/pkgs/development/python-modules/pycrdt/Cargo.lock
-@@ -115,9 +115,9 @@ dependencies = [
- 
- [[package]]
- name = "getrandom"
--version = "0.2.15"
-+version = "0.2.16"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c4567c8db10ae91089c99af84c68c38da3ec2f087c3f82960bcdbf3656b6f4d7"
-+checksum = "335ff9f135e4384c8150d6f27c6daed433577f86b4750418338c01a1a2528592"
- dependencies = [
-  "cfg-if",
-  "js-sys",
-@@ -245,7 +245,7 @@ dependencies = [
- 
- [[package]]
- name = "pycrdt"
--version = "0.12.14"
-+version = "0.12.15"
- dependencies = [
-  "pyo3",
-  "yrs",
-@@ -393,9 +393,9 @@ checksum = "8917285742e9f3e1683f0a9c4e6b57960b7314d0b08d30d1ecd426713ee2eee9"
- 
- [[package]]
- name = "syn"
--version = "2.0.100"
-+version = "2.0.101"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b09a44accad81e1ba1cd74a32461ba89dee89095ba17b32f5d03683b1b1fc2a0"
-+checksum = "8ce2b7fc941b3a24138a0a7cf8e858bfc6a992e7978a068a5c760deb0ed43caf"
- dependencies = [
-  "proc-macro2",
-  "quote",
-diff --git a/pkgs/development/python-modules/pycrdt/default.nix b/pkgs/development/python-modules/pycrdt/default.nix
-index a51cacc66692..8f71484697bd 100644
---- a/pkgs/development/python-modules/pycrdt/default.nix
-+++ b/pkgs/development/python-modules/pycrdt/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycrdt";
--  version = "0.12.14";
-+  version = "0.12.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-server";
-     repo = "pycrdt";
-     tag = version;
--    hash = "sha256-QPA9ek0szYgN6R0mnnU5MN4cYa8DVqIw10DxQ/TzaH0=";
-+    hash = "sha256-+DRHOX4X2ez+G/nHYnXfANNzdPU7QDbq6lBWBwLJoP4=";
-   };
- 
-   postPatch = ''
+ZHF: #403336
+
+Hydra logs:
+- https://hydra.nixos.org/job/nixpkgs/trunk/gildas.aarch64-linux
+- https://hydra.nixos.org/job/nixpkgs/trunk/gildas.x86_64-linux
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403353
+base-commit: 349fe914c7cace3874aae34d37028ee2a0e3b1a7

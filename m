@@ -1,37 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-04-21 -> 2025-04-28
-Date: Thu, 01 May 2025 03:48:29 +0000
-Message-ID: <403155.r2809098285@nixpkgs.nixlore.dev>
-In-Reply-To: <403155@nixpkgs.nixlore.dev>
-References: <403155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartmontools: 7.4 -> 7.5
+Date: Thu, 01 May 2025 03:50:38 +0000
+Message-ID: <403210.c2844018111@nixpkgs.nixlore.dev>
+In-Reply-To: <403210@nixpkgs.nixlore.dev>
+References: <403210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403155#pullrequestreview-2809098285
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403210#issuecomment-2844018111
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Built and tested on neovim/coc.nvim.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403155`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+It would be great to get it into 25.05

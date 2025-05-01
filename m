@@ -1,19 +1,29 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
-Date: Thu, 01 May 2025 16:40:23 +0000
-Message-ID: <403308.r2810180364@nixpkgs.nixlore.dev>
-In-Reply-To: <403308@nixpkgs.nixlore.dev>
-References: <403308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.0.0b2
+Date: Thu, 01 May 2025 16:40:50 +0000
+Message-ID: <403166.rc2070494237@nixpkgs.nixlore.dev>
+In-Reply-To: <403166.patch.e5fb644a7a2c@nixpkgs.nixlore.dev>
+References: <403166@nixpkgs.nixlore.dev> <403166.patch.e5fb644a7a2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#pullrequestreview-2810180364
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403166#discussion_r2070494237
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/dspy/default.nix b/pkgs/development/python-modules/dspy/default.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +    pytestCheckHook
+> +    datamodel-code-generator
+> +    litellm
+> +    pillow
+> +  ] ++ litellm.optional-dependencies.proxy;
+> +
+> +  # Don't try to write to default cache dir (~/.dspy_cache) during import check
+> +  DSPY_CACHEDIR = "$(TMPDIR)/dummy";
 
-Tested and working. Thanks for taking care of this.
-
-Reviewed-by: jchv <jchv@users.noreply.github.com>
+```suggestion
+  env.DSPY_CACHEDIR = "$(TMPDIR)/dummy";
+```

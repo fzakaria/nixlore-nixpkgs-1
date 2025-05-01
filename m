@@ -1,17 +1,35 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Depthaiv3 alpha15
-Date: Thu, 01 May 2025 22:20:56 +0000
-Message-ID: <402019.c2845905553@nixpkgs.nixlore.dev>
-In-Reply-To: <402019@nixpkgs.nixlore.dev>
-References: <402019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
+Date: Thu, 01 May 2025 23:27:22 +0000
+Message-ID: <401584.c2845987492@nixpkgs.nixlore.dev>
+In-Reply-To: <401584@nixpkgs.nixlore.dev>
+References: <401584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#issuecomment-2845905553
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#issuecomment-2845987492
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Porting basalt is still WIP, biggest issue is the large dependency on third party packages from ROS.
+## `nixpkgs-review` result for [#401584](https://github.com/NixOS/nixpkgs/pull/401584)
 
-I was working on ROS stuff at https://github.com/NixOS/nixpkgs/pull/355629, but it stalled because it was noted that ROS is pretty actively developed. If you want I can restart the effort.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 401584`
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/14785280273
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opencloud-desktop
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opencloud-desktop

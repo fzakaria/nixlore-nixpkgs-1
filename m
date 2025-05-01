@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pygount: 1.8.0 -> 2.0.0
-Date: Thu, 01 May 2025 20:52:29 +0000
-Message-ID: <403442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pygount: 1.8.0 -> 2.0.0
+Date: Thu, 01 May 2025 20:52:30 +0000
+Message-ID: <403442.patch.ac0e30753c43@nixpkgs.nixlore.dev>
+In-Reply-To: <403442@nixpkgs.nixlore.dev>
+References: <403442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403442/commits/ac0e30753c43147574566ac25df45025c6517bc4
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,79 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/roskakori/pygount/compare/refs/tags/v1.8.0...refs/tags/v2.0.0
 
 Changelog: https://github.com/roskakori/pygount/blob/refs/tags/v2.0.0/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pygount/default.nix        | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403442
-base-commit: b22a35b084d251166b85bc090d723dd0c9ae6998
+diff --git a/pkgs/development/python-modules/pygount/default.nix b/pkgs/development/python-modules/pygount/default.nix
+index f6d8cd3d55e2..e6cc42c4a6b9 100644
+--- a/pkgs/development/python-modules/pygount/default.nix
++++ b/pkgs/development/python-modules/pygount/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
+   chardet,
+   gitpython,
+   pygments,
+@@ -12,28 +12,34 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygount";
+-  version = "1.8.0";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "roskakori";
+     repo = "pygount";
+     tag = "v${version}";
+-    hash = "sha256-PFqcSnJoGL4bXFy3hu3Iurbb8QK1NqCDs8aJmMxP4Hc=";
++    hash = "sha256-l2Rq+4u6NwUIwMYWY/qfne7DrG0guv6hwnqVq5wszAo=";
+   };
+ 
+-  pythonRelaxDeps = [ "rich" ];
++  build-system = [
++    hatchling
++  ];
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  pythonRelaxDeps = [
++    "rich"
++  ];
+ 
+-  propagatedBuildInputs = [
+-    chardet
+-    gitpython
++  dependencies = [
+     pygments
++    chardet
+     rich
++    gitpython
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   disabledTests = [
+     # requires network access
+@@ -43,12 +49,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pygount" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Count lines of code for hundreds of languages using pygments";
+     mainProgram = "pygount";
+     homepage = "https://github.com/roskakori/pygount";
+     changelog = "https://github.com/roskakori/pygount/blob/${src.rev}/CHANGES.md";
+-    license = with licenses; [ bsd3 ];
+-    maintainers = with maintainers; [ nickcao ];
++    license = with lib.licenses; [ bsd3 ];
++    maintainers = with lib.maintainers; [ nickcao ];
+   };
+ }

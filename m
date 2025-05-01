@@ -1,27 +1,25 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smtp4dev: 3.6.1 -> 3.8.6
-Date: Thu, 01 May 2025 20:36:37 +0000
-Message-ID: <403308.rc2070773809@nixpkgs.nixlore.dev>
-In-Reply-To: <403308.rc2070754449@nixpkgs.nixlore.dev>
-References: <403308@nixpkgs.nixlore.dev> <403308.rc2070754449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] technitium-dns-server: 13.2 -> 13.6
+Date: Thu, 01 May 2025 20:38:17 +0000
+Message-ID: <403387.c2845722729@nixpkgs.nixlore.dev>
+In-Reply-To: <403387@nixpkgs.nixlore.dev>
+References: <403387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403308#discussion_r2070773809
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403387#issuecomment-2845722729
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
-> @@ -27,11 +30,20 @@ buildDotnetModule {
-> [...]
-> +    hash = "sha256-Uj0EnnsA+QHq5KHF2B93OG8rwxYrV6sEgMTbd43ttCA=";
-> +    postPatch = ''
-> +      # remove Rnwood.Smtp4dev/ClientApp/ so we can use this patch
-> +      cp ${./smtp4dev-npm-packages.patch} smtp4dev-npm-packages.patch
-> +      sed -i 's|Rnwood.Smtp4dev/ClientApp/||g' smtp4dev-npm-packages.patch
-> +      patch -p1 < smtp4dev-npm-packages.patch
-> +      rm smtp4dev-npm-packages.patch
-> +    '';
+> Welcome to nixpkgs :)
+> 
+> Could you change your commit message, so it adheres to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)?
+> 
+> Unfortunately, this does not build for me. I think `./nuget-deps.json` also needs updating, which means that following [this](https://nixos.org/manual/nixpkgs/stable/#generating-and-updating-nuget-dependencies) should fix it.
+> 
+> Let me know if you have any questions or need help!
 
-Seems like this has already been done here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/rstudio/default.nix#L187-L193
+Thanks for the feedback. I've updated the commit message. Hope that is better. 
+
+Not sure on `nuget-deps.json`, it was already empty. I don't know the next streps to be honest. A little out of my depth to be honest. I was hoping it was two simple changes. If it requires more, I may need to wait for someone more experienced to help.

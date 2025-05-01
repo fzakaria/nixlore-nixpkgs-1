@@ -1,31 +1,30 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] doc/rl2505: mention addition of `packageJSON` to `buildNpmPackage`
-Date: Thu, 01 May 2025 21:07:12 +0000
-Message-ID: <403450.patch.8621f5cf3f88@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] docs: update JS section after the addition of `packageJSON` attribute
+Date: Thu, 01 May 2025 21:07:13 +0000
+Message-ID: <403450.patch.cf9e5bad4d70@nixpkgs.nixlore.dev>
 In-Reply-To: <403450@nixpkgs.nixlore.dev>
 References: <403450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403450/commits/8621f5cf3f882d0912d6eadfd537d98ce75e4c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403450/commits/cf9e5bad4d7070fa487bd6fa603c47157c9543da
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2505.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ doc/languages-frameworks/javascript.section.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index 3cacdba9d051..aba538550fe8 100644
---- a/doc/release-notes/rl-2505.section.md
-+++ b/doc/release-notes/rl-2505.section.md
-@@ -361,6 +361,8 @@
-   There is also a breaking change in the handling of CUDA. Instead of using a CUDA compatible jaxlib
-   as before, you can use plugins like `python3Packages.jax-cuda12-plugin`.
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 0de89aa81b46..a41c0200964f 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -245,6 +245,7 @@ If these are not defined, `npm pack` may miss some files, and no binaries will b
+ * `makeWrapperArgs`: Flags to pass to `makeWrapper`, added to executable calling the generated `.js` with `node` as an interpreter. These scripts are defined in `package.json`.
+ * `nodejs`: The `nodejs` package to build against, using the corresponding `npm` shipped with that version of `node`. Defaults to `pkgs.nodejs`.
+ * `npmDeps`: The dependencies used to build the npm package. Especially useful to not have to recompute workspace dependencies.
++* `packageJSON`: Optional path to the `package.json` to trigger rebuilds on source changes.
  
-+- `buildNpmPackage` now supports a `packageJSON` attribute (`null` by default) to optionally provide a path to `package.json` and correctly enabling rebuilds when the file changes.
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ #### prefetch-npm-deps {#javascript-buildNpmPackage-prefetch-npm-deps}
  
- ## Other Notable Changes {#sec-nixpkgs-release-25.05-notable-changes}

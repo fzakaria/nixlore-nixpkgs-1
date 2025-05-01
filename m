@@ -1,28 +1,17 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.75.1 -> 0.76.0
-Date: Thu, 01 May 2025 17:51:09 +0000
-Message-ID: <403357.c2845356724@nixpkgs.nixlore.dev>
-In-Reply-To: <403357@nixpkgs.nixlore.dev>
-References: <403357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
+Date: Thu, 01 May 2025 17:51:41 +0000
+Message-ID: <403098.r2810336004@nixpkgs.nixlore.dev>
+In-Reply-To: <403098@nixpkgs.nixlore.dev>
+References: <403098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403357#issuecomment-2845356724
-X-GitHub-Login: LoCrealloc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#pullrequestreview-2810336004
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- ## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 403357`
-
-Logs: https://github.com/LoCrealloc/nixpkgs-review-gha/actions/runs/14780317562
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- portfolio
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>

@@ -1,55 +1,116 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hdbscan: fix build error
-Date: Thu, 01 May 2025 20:45:34 +0000
-Message-ID: <403437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hdbscan: fix build error
+Date: Thu, 01 May 2025 20:45:35 +0000
+Message-ID: <403437.patch.4640bdd3cd0b@nixpkgs.nixlore.dev>
+In-Reply-To: <403437@nixpkgs.nixlore.dev>
+References: <403437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403437/commits/4640bdd3cd0bc09b7e57bddb9da098023aadbfa6
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## ZHF
-
-1. Tests were failing due to the use of scikit-learn's `assert_raises` which was removed years ago. Applied an upstream patch to use `pytest.raises` instead.
-2. Disabled test with an "unknown keyword argument" in __init__
-3. Disabled text path where all tests were failing with a broken process pool
-
-Hydra: https://hydra.nixos.org/build/294849904
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hdbscan/default.nix        | 48 ++++++++++++++-----
+ 1 file changed, 37 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403437
-base-commit: 87d5e58aad0488dd8745f496fcdbc07bd58e11a8
+diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+index 509921eb6d7b..0312436eaf95 100644
+--- a/pkgs/development/python-modules/hdbscan/default.nix
++++ b/pkgs/development/python-modules/hdbscan/default.nix
+@@ -1,14 +1,18 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++
+   cython,
+   numpy,
+-  pytestCheckHook,
+   scipy,
+   scikit-learn,
+-  fetchPypi,
+   joblib,
+   six,
++
++  # test
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,27 +20,40 @@ buildPythonPackage rec {
+   version = "0.8.40";
+   format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-yeOD/xe+7gWRB1/2XVJL2ltaNd+wHSGCRae6MMjUihc=";
++  src = fetchFromGitHub {
++    owner = "scikit-learn-contrib";
++    repo = "hdbscan";
++    tag = "release-${version}";
++    hash = "sha256-xsBlmSQU47e+M+nRqUXdWKS7Rtj2QZ1UWLAvjSQOJ0Q=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Replace obsolete use of assert_raises with pytest.raises
++      name = "replace-assert_raises";
++      url = "https://github.com/scikit-learn-contrib/hdbscan/pull/667/commits/04d6a4dcdcd2bb2597419b8aa981d7620765809f.patch";
++      hash = "sha256-z/u5b2rNPKOCe+3/GVE8rMB5ajeU5PrvLVesjEgj9TA=";
++    })
++  ];
++
+   pythonRemoveDeps = [ "cython" ];
++
+   nativeBuildInputs = [
+     cython
+-  ];
+-  propagatedBuildInputs = [
++    joblib
+     numpy
+-    scipy
+     scikit-learn
+-    joblib
++    scipy
+     six
+   ];
++
+   preCheck = ''
+     cd hdbscan/tests
+     rm __init__.py
+   '';
++
+   nativeCheckInputs = [ pytestCheckHook ];
++
+   disabledTests = [
+     # known flaky tests: https://github.com/scikit-learn-contrib/hdbscan/issues/420
+     "test_mem_vec_diff_clusters"
+@@ -47,13 +64,22 @@ buildPythonPackage rec {
+     # more flaky tests https://github.com/scikit-learn-contrib/hdbscan/issues/570
+     "test_hdbscan_boruvka_balltree"
+     "test_hdbscan_best_balltree_metric"
++    # "got an unexpected keyword argument"
++    "test_hdbscan_badargs"
++  ];
++
++  disabledTestPaths = [
++    # joblib.externals.loky.process_executor.BrokenProcessPool:
++    "test_branches.py"
+   ];
+ 
+   pythonImportsCheck = [ "hdbscan" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Hierarchical Density-Based Spatial Clustering of Applications with Noise, a clustering algorithm with a scikit-learn compatible API";
+     homepage = "https://github.com/scikit-learn-contrib/hdbscan";
+-    license = licenses.bsd3;
++    changelog = "https://github.com/scikit-learn-contrib/hdbscan/releases/tag/release-${version}";
++    license = lib.licenses.bsd3;
++    maintainers = [ ];
+   };
+ }

@@ -1,79 +1,85 @@
 From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.griffe: 1.6.0 -> 1.7.3
-Date: Thu, 01 May 2025 16:34:01 +0000
-Message-ID: <403354.patch.d923e62ef138@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.mkdocs-autorefs: 1.3.1 -> 1.4.1
+Date: Thu, 01 May 2025 16:34:02 +0000
+Message-ID: <403354.patch.c1a5068d8e48@nixpkgs.nixlore.dev>
 In-Reply-To: <403354@nixpkgs.nixlore.dev>
 References: <403354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403354/commits/d923e62ef138717e57b0ead1c3316201d2575498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403354/commits/c1a5068d8e4828cc2191f603e0a9cfb375318ab1
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/griffe/default.nix         | 24 +++++++++----------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ .../mkdocs-autorefs/default.nix               | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
-index ce2028fc7e4a..5d8a72e80448 100644
---- a/pkgs/development/python-modules/griffe/default.nix
-+++ b/pkgs/development/python-modules/griffe/default.nix
-@@ -6,32 +6,25 @@
+diff --git a/pkgs/development/python-modules/mkdocs-autorefs/default.nix b/pkgs/development/python-modules/mkdocs-autorefs/default.nix
+index 7d9f410ddae6..2a1aa809d38b 100644
+--- a/pkgs/development/python-modules/mkdocs-autorefs/default.nix
++++ b/pkgs/development/python-modules/mkdocs-autorefs/default.nix
+@@ -3,24 +3,22 @@
+   buildPythonPackage,
    fetchFromGitHub,
-   git,
-   jsonschema,
--  mkdocstrings,
-   pdm-backend,
+   markdown,
+-  mkdocs,
++  mkdocs-material,
    pytestCheckHook,
+   pdm-backend,
 -  pythonOlder,
++  markupsafe,
  }:
  
  buildPythonPackage rec {
-   pname = "griffe";
--  version = "1.6.0";
-+  version = "1.7.3";
+   pname = "mkdocs-autorefs";
+-  version = "1.3.1";
++  version = "1.4.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.9";
 -
    src = fetchFromGitHub {
      owner = "mkdocstrings";
-     repo = "griffe";
+     repo = "autorefs";
      tag = version;
--    hash = "sha256-Cs3qJlF1k1cKmbH7bXkn8+XDRC0sZqVdrMPIw0dSWD8=";
-+    hash = "sha256-H5bkS8NK96M2W+kH1KijmzVL5Y04KY9xc5Vw5l1lfws=";
+-    hash = "sha256-YVkj4D7JK0GOqnGlg5L3uqFsBB5C0OnlXX+wYW4GpkQ=";
++    hash = "sha256-l8COGf4EWDvIQcrf8lQF/TROhp1uCb+mv0CDND3xiUg=";
    };
  
-   build-system = [ pdm-backend ];
+   postPatch = ''
+@@ -32,11 +30,17 @@ buildPythonPackage rec {
  
--  dependencies = [
--    colorama
--    mkdocstrings
--  ];
-+  dependencies = [ colorama ];
+   dependencies = [
+     markdown
+-    mkdocs
++    markupsafe
++    mkdocs-material
+   ];
  
-   nativeCheckInputs = [
-     git
-@@ -45,12 +38,17 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   pythonImportsCheck = [ "griffe" ];
- 
--  meta = with lib; {
 +  disabledTestPaths = [
 +    # Circular dependencies
 +    "tests/test_api.py"
 +  ];
 +
+   disabledTests = [
+     # missing pymdownx
+     "test_reference_implicit_with_code_inlinehilite_plain"
+@@ -45,11 +49,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "mkdocs_autorefs" ];
+ 
+-  meta = with lib; {
 +  meta = {
-     description = "Signatures for entire Python programs";
-     homepage = "https://github.com/mkdocstrings/griffe";
-     changelog = "https://github.com/mkdocstrings/griffe/blob/${src.tag}/CHANGELOG.md";
+     description = "Automatically link across pages in MkDocs";
+     homepage = "https://github.com/mkdocstrings/autorefs/";
+     changelog = "https://github.com/mkdocstrings/autorefs/blob/${src.tag}/CHANGELOG.md";
 -    license = licenses.isc;
 -    maintainers = with maintainers; [ fab ];
 +    license = lib.licenses.isc;
 +    maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "griffe";
    };
  }

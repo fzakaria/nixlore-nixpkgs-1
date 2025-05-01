@@ -1,37 +1,40 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] signal-desktop-bin: 7.52.0 -> 7.55.0
-Date: Thu, 01 May 2025 09:14:28 +0000
-Message-ID: <403255.patch.0a51a163ca3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] signal-desktop(aarch64-linux): 7.52.0 -> 7.55.0
+Date: Thu, 01 May 2025 09:14:29 +0000
+Message-ID: <403255.patch.1ca8ec60b04d@nixpkgs.nixlore.dev>
 In-Reply-To: <403255@nixpkgs.nixlore.dev>
 References: <403255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403255/commits/0a51a163ca3eea7483244decefeee662dcde2694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403255/commits/1ca8ec60b04d7c274be11d9f8e1858ac469fc85b
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../si/signal-desktop-bin/signal-desktop-aarch64.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
-index af5d27764c0d..31e3b0c7dc08 100644
---- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
+index d2e989160658..40c707422afe 100644
+--- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
++++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
+@@ -1,7 +1,7 @@
  { callPackage }:
- callPackage ./generic.nix { } rec {
+ callPackage ./generic.nix { } {
    pname = "signal-desktop-bin";
 -  version = "7.52.0";
 +  version = "7.55.0";
  
-   libdir = "opt/Signal";
-   bindir = libdir;
-   extractPkg = "dpkg-deb -x $downloadedFile $out";
+   libdir = "usr/lib64/signal-desktop";
+   bindir = "usr/bin";
+@@ -10,6 +10,6 @@ callPackage ./generic.nix { } {
+     bsdtar -xf $downloadedFile -C "$out"
+   '';
  
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-SOe0BAEE5ljBb/OM3F7ejQQk8/KROFf7kfs/Gtp+bSY=";
-+  hash = "sha256-uc623M/GiIfED1mTFnXUggnFdvDBmngrsdTIlq6QxqM=";
+-  url = "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/08956500-signal-desktop/signal-desktop-7.52.0-1.fc42.aarch64.rpm";
+-  hash = "sha256-kQbCkswCNRnz/K6KpZKJ55bCaM2YFL9wW+erVA+3Nok=";
++  url = "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/09073923-signal-desktop/signal-desktop-7.55.0-1.fc42.aarch64.rpm";
++  hash = "sha256-rRt2hYyj6kyN0RCupy+hpRJuzq0aaUzP2tsVr2Qd5V4=";
  }

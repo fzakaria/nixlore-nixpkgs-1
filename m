@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastfetch: additional feature flags; fastfetchMinimal: init at 2.42.0
-Date: Thu, 01 May 2025 11:03:07 +0000
-Message-ID: <403209.rc2070156290@nixpkgs.nixlore.dev>
-In-Reply-To: <403209.rc2070006561@nixpkgs.nixlore.dev>
-References: <403209@nixpkgs.nixlore.dev> <403209.rc2070006561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] Reanimate pandoc on i686
+Date: Thu, 01 May 2025 11:03:58 +0000
+Message-ID: <403111.c2844650356@nixpkgs.nixlore.dev>
+In-Reply-To: <403111@nixpkgs.nixlore.dev>
+References: <403111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403209#discussion_r2070156290
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403111#issuecomment-2844650356
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1868,6 +1868,19 @@ with pkgs;
-> [...]
-> +    imageSupport = false;
-> +    openclSupport = false;
-> +    rpmSupport = false;
-> +    sqliteSupport = false;
-> +    vulkanSupport = false;
-> +    waylandSupport = false;
-> +    x11Support = false;
-> +  };
-
-Yeah I like that more. Will change when I get back to my computer
+The problem with fetching Github PRs is that if the PR is ever deleted, Github will GC the actual commits, and then poof.

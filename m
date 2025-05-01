@@ -1,48 +1,77 @@
-From: "Rodev007" <Rodev007@users.noreply.github.com>
+From: "Alexander" <blue.coral070@slmails.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freediameter: init at 1.5.0-unstable-2025-03-16
-Date: Thu, 01 May 2025 05:03:07 +0000
-Message-ID: <403214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freediameter: init at 1.5.0-unstable-2025-03-16
+Date: Thu, 01 May 2025 05:03:08 +0000
+Message-ID: <403214.patch.b791dac98f77@nixpkgs.nixlore.dev>
+In-Reply-To: <403214@nixpkgs.nixlore.dev>
+References: <403214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403214/commits/b791dac98f7736f04307cd9c36abbeaae92ac0b3
 X-GitHub-Login: Rodev007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Addition of freediameter: Implementation of the Diameter Protocol
-- To fix https://github.com/ngi-nix/projects/issues/1902
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fr/freediameter/package.nix | 52 ++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freediameter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403214
-base-commit: 70646658006b726e0c7a664de260e4ceb584602d
+diff --git a/pkgs/by-name/fr/freediameter/package.nix b/pkgs/by-name/fr/freediameter/package.nix
+new file mode 100644
+index 000000000000..594de4833189
+--- /dev/null
++++ b/pkgs/by-name/fr/freediameter/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bison,
++  cmake,
++  flex,
++  pkg-config,
++  gnutls,
++  libgcrypt,
++  libidn2,
++  lksctp-tools,
++  unstableGitUpdater,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "freediameter";
++  version = "1.5.0-unstable-2025-03-16";
++
++  src = fetchFromGitHub {
++    owner = "freeDiameter";
++    repo = "freeDiameter";
++    rev = "8e525acdfd439995f3e8e26d5a802fc4ad95d24c";
++    hash = "sha256-ai2R8scP++tdPh303RAl0qdIpehzFoyykAuAyl2w3MA=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    bison
++    cmake
++    flex
++    pkg-config
++  ];
++
++  buildInputs = [
++    gnutls
++    libgcrypt
++    libidn2
++    lksctp-tools
++  ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Implementation of the Diameter Protocol";
++    homepage = "https://github.com/freeDiameter/freeDiameter";
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.unix;
++    teams = with lib.teams; [ ngi ];
++    maintainers = with lib.maintainers; [ ];
++  };
++})

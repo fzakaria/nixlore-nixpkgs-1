@@ -1,26 +1,40 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "ilyagr" <ilyagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcc: 0.0.7-unstable-2025-01-13 -> 0.0.7-unstable-2025-04-30
-Date: Thu, 01 May 2025 18:36:12 +0000
-Message-ID: <403181.c2845450362@nixpkgs.nixlore.dev>
-In-Reply-To: <403181@nixpkgs.nixlore.dev>
-References: <403181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: 4.0.0 -> 4.0.3; add changelog
+Date: Thu, 01 May 2025 18:36:35 +0000
+Message-ID: <403110.c2845451039@nixpkgs.nixlore.dev>
+In-Reply-To: <403110@nixpkgs.nixlore.dev>
+References: <403110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403181#issuecomment-2845450362
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403110#issuecomment-2845451039
+X-GitHub-Login: ilyagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+There is something weird about this PR; I think for some reason `nh 4.0.0` is still packaged.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I am using https://github.com/NixOS/nixpkgs/commit/3afd19146cac33ed242fc0fc87481c67c758a59e on Darwin-ARM, though I doubt it matters.
 
-Command: `nixpkgs-review pr 403181`
+`nh --version` still reports 4.0.0:
 
----
-### `x86_64-linux`
+```console
+$ realpath (which -a nh)
+/nix/store/fxrcxqygagdjsjkn0c21q89rjq25xx1b-nh-4.0.3/bin/nh
+$ nh --version
+nh 4.0.0
+$ /nix/store/fxrcxqygagdjsjkn0c21q89rjq25xx1b-nh-4.0.3/bin/nh --version
+nh 4.0.0
+```
 
-  :white_check_mark: 1 package built:
+Meanwhile, this works correctly:
 
-- wcc
+```console
+$ nix run github:nix-community/nh/v4.0.3 -- --version
+nh 4.0.3
+```
+
+
+Moreover, I noticed that the hashes inside `pkgs/by-name/nh/nh/package.nix` are unchanged by this PR, e.g.
+
+https://github.com/NixOS/nixpkgs/blame/3afd19146cac33ed242fc0fc87481c67c758a59e/pkgs/by-name/nh/nh/package.nix#L28

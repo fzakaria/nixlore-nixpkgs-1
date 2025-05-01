@@ -1,31 +1,83 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.greatfet: relax dependency on ipython #zhf
-Date: Thu, 01 May 2025 21:08:18 +0000
-Message-ID: <403451.patch.6a93340438ba@nixpkgs.nixlore.dev>
-In-Reply-To: <403451@nixpkgs.nixlore.dev>
-References: <403451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wapiti: 3.2.2 -> 3.2.4
+Date: Thu, 01 May 2025 21:08:56 +0000
+Message-ID: <403435.c2845782677@nixpkgs.nixlore.dev>
+In-Reply-To: <403435@nixpkgs.nixlore.dev>
+References: <403435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403451/commits/6a93340438ba874a88c21718cc0e3ccba22a07b1
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403435#issuecomment-2845782677
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/greatfet/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/greatfet/default.nix b/pkgs/development/python-modules/greatfet/default.nix
-index bbe8269f1203..9d55399d9b09 100644
---- a/pkgs/development/python-modules/greatfet/default.nix
-+++ b/pkgs/development/python-modules/greatfet/default.nix
-@@ -39,6 +39,8 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [ "ipython" ];
-+
-   dependencies = [
-     cmsis-svd
-     future
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403435`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.wapiti-arsenic
+- python312Packages.wapiti-arsenic.dist
+- python312Packages.wapiti-swagger
+- python312Packages.wapiti-swagger.dist
+- python313Packages.wapiti-arsenic
+- python313Packages.wapiti-arsenic.dist
+- python313Packages.wapiti-swagger
+- python313Packages.wapiti-swagger.dist
+- wapiti
+- wapiti.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.wapiti-arsenic
+- python312Packages.wapiti-arsenic.dist
+- python312Packages.wapiti-swagger
+- python312Packages.wapiti-swagger.dist
+- python313Packages.wapiti-arsenic
+- python313Packages.wapiti-arsenic.dist
+- python313Packages.wapiti-swagger
+- python313Packages.wapiti-swagger.dist
+- wapiti
+- wapiti.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.wapiti-arsenic
+- python312Packages.wapiti-arsenic.dist
+- python312Packages.wapiti-swagger
+- python312Packages.wapiti-swagger.dist
+- python313Packages.wapiti-arsenic
+- python313Packages.wapiti-arsenic.dist
+- python313Packages.wapiti-swagger
+- python313Packages.wapiti-swagger.dist
+- wapiti
+- wapiti.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.wapiti-arsenic
+- python312Packages.wapiti-arsenic.dist
+- python312Packages.wapiti-swagger
+- python312Packages.wapiti-swagger.dist
+- python313Packages.wapiti-arsenic
+- python313Packages.wapiti-arsenic.dist
+- python313Packages.wapiti-swagger
+- python313Packages.wapiti-swagger.dist
+- wapiti
+- wapiti.dist

@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libphonenumber: 9.0.3 -> 9.0.5
-Date: Thu, 01 May 2025 19:00:50 +0000
-Message-ID: <403394.patch.02d7e13fbd06@nixpkgs.nixlore.dev>
-In-Reply-To: <403394@nixpkgs.nixlore.dev>
-References: <403394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: fix update script
+Date: Thu, 01 May 2025 19:01:10 +0000
+Message-ID: <403379.rc2070666361@nixpkgs.nixlore.dev>
+In-Reply-To: <403379.rc2070650152@nixpkgs.nixlore.dev>
+References: <403379@nixpkgs.nixlore.dev> <403379.rc2070650152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403394/commits/02d7e13fbd06ce0f4f63d282c8dd931c1b932643
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403379#discussion_r2070666361
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libphonenumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gi/gildas/update.py b/pkgs/by-name/gi/gildas/update.py
+> @@ -85,11 +85,14 @@ def get_hash(srcVersion):
+>      """
+>  
+>      url = f"http://www.iram.fr/~gildas/dist/gildas-src-{srcVersion}.tar.xz"
+> -    srcHash = (
+> -        subprocess.check_output(["nix-prefetch-url", url, "--unpack"]).decode().strip()
+> +    srcHash = subprocess.check_output(["nix-prefetch-url", url]).decode().strip()
 
-diff --git a/pkgs/by-name/li/libphonenumber/package.nix b/pkgs/by-name/li/libphonenumber/package.nix
-index c54375d471fa..5e329d4faa02 100644
---- a/pkgs/by-name/li/libphonenumber/package.nix
-+++ b/pkgs/by-name/li/libphonenumber/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libphonenumber";
--  version = "9.0.3";
-+  version = "9.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "libphonenumber";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5sstZ9wxZrZPMCN4/KAXWFDXdFSsF2FL7aSsLn3wJ1I=";
-+    hash = "sha256-CVT0HBT4WnlTrT8mhapJjyIbd+pp7uxrZxa9ZlXVm3c=";
-   };
- 
-   patches = [
+Thanks for the feedback .
+
+The path is sent to stderr:
+
+```
+> nix-prefetch-url https://metaschool.so/articles/what-is-block-timestamp-in-solidity > test
+path is '/nix/store/1xkpdfqp660n62y7frszlhqlk3jy7bhr-what-is-block-timestamp-in-solidity'
+> cat test
+0hs4gnl8v2g3xyx6184d313wj929wnq3p7qhrk4wczm1b63crmwr
+```
+
+Indeed the previous version of the script updated the `hash` attribute correctly (in the sense that the value was the same as the one returned by `nix-prefetch-url`), but the update failed because of a hash mismatch.

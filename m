@@ -1,49 +1,40 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.pydantic-yaml: 1.4.0 -> 1.5.1
-Date: Thu, 01 May 2025 09:54:09 +0000
-Message-ID: <403264.patch.0160be867cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] snapcraft: 8.8.1 -> 8.9.0
+Date: Thu, 01 May 2025 09:54:10 +0000
+Message-ID: <403264.patch.20166b536c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <403264@nixpkgs.nixlore.dev>
 References: <403264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403264/commits/0160be867cc929d2fadc4b9fefc6bfab8b46f2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403264/commits/20166b536c7c9a569521d9ac549e1f921240b876
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydantic-yaml/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sn/snapcraft/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-yaml/default.nix b/pkgs/development/python-modules/pydantic-yaml/default.nix
-index d9e2eeaff85d..e1c980e55274 100644
---- a/pkgs/development/python-modules/pydantic-yaml/default.nix
-+++ b/pkgs/development/python-modules/pydantic-yaml/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
+index de6d5b213dd4..86ca64c861c4 100644
+--- a/pkgs/by-name/sn/snapcraft/package.nix
++++ b/pkgs/by-name/sn/snapcraft/package.nix
+@@ -14,7 +14,7 @@
  
- buildPythonPackage rec {
-   pname = "pydantic-yaml";
--  version = "1.4.0";
-+  version = "1.5.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "snapcraft";
+-  version = "8.8.1";
++  version = "8.9.2";
  
    pyproject = true;
  
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "NowanIlfideme";
-     repo = "pydantic-yaml";
-     tag = "v${version}";
--    hash = "sha256-xlFSczMCEkSDhtzSl8qzZwwZd0IelPmjTEV+Jk9G0fI=";
-+    hash = "sha256-UOehghNjPymuZtGp1yM5T15M6/XmK1rgTN9uVCVOst4=";
+@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "canonical";
+     repo = "snapcraft";
+     tag = version;
+-    hash = "sha256-gn2roiwNLUFJsuen2qGPvl4DyE6gPUQibS1Cn7cj2L8=";
++    hash = "sha256-4Dv2q/aKWnQkQ6ANYev/5fT1fFKh1MytYJtHK0iAzhk=";
    };
  
-   postPatch = ''
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Small helper library that adds some YAML capabilities to pydantic";
-     homepage = "https://github.com/NowanIlfideme/pydantic-yaml";
--    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/v${version}";
-+    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jnsgruk ];
-   };
+   patches = [

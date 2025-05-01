@@ -1,13 +1,13 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
-Date: Thu, 01 May 2025 17:13:41 +0000
-Message-ID: <374302.rc2070540841@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 19:02:55 +0000
+Message-ID: <374302.rc2070670789@nixpkgs.nixlore.dev>
 In-Reply-To: <374302.rc2070508852@nixpkgs.nixlore.dev>
 References: <374302@nixpkgs.nixlore.dev> <374302.rc2070508852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#discussion_r2070540841
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#discussion_r2070670789
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,18 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  gobject-introspection,
 > +  gtk2,
 
-Upstream docs do mention "gtk2 support": https://github.com/rilian-la-te/vala-panel-appmenu/blob/master/subprojects/appmenu-gtk-module
+It doesn't build
 
-> **REQUIRED DEPENDENCES**
-> 
-> *All:*
->  * GLib (>= 2.50.0)
->  * GTK+ (>= 3.22.0)
-> 
-> *GTK2 Support*
->  * GTK+ (>= 2.24.0)
-> 
-> *Demos*
->  * valac (>= 0.24.0)
-
-But I don't think it's worth it to compile with gtk2 support, as it will probably end up unused.
+ERROR: Dependency "gtk+-2.0" not found, tried pkgconfig

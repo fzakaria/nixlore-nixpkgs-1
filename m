@@ -1,212 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] venera: 1.4.0 -> 1.4.2
-Date: Thu, 01 May 2025 02:24:16 +0000
-Message-ID: <403200.patch.7f95df54fdfa@nixpkgs.nixlore.dev>
-In-Reply-To: <403200@nixpkgs.nixlore.dev>
-References: <403200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lib.systems: raise minimum loongarch64 feature support
+Date: Thu, 01 May 2025 02:27:10 +0000
+Message-ID: <403201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403200/commits/7f95df54fdfafa93275ff20a38c8c1f3ac0bd1af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/venera/package.nix       |  4 +-
- pkgs/by-name/ve/venera/pubspec.lock.json | 64 ++++++++++++------------
- 2 files changed, 34 insertions(+), 34 deletions(-)
+(folks, please don't cherry-pick this)
+```
+nix-repl> pkgsCross.loongarch64-linux.stdenv.hostPlatform.gcc  
+{
+  arch = "la64v1.0";
+  strict-align = false;
+}
 
-diff --git a/pkgs/by-name/ve/venera/package.nix b/pkgs/by-name/ve/venera/package.nix
-index 8f2fa7bc72c9..8977b4aaf74e 100644
---- a/pkgs/by-name/ve/venera/package.nix
-+++ b/pkgs/by-name/ve/venera/package.nix
-@@ -14,13 +14,13 @@
- 
- flutter329.buildFlutterApplication rec {
-   pname = "venera";
--  version = "1.4.0";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "venera-app";
-     repo = "venera";
-     tag = "v${version}";
--    hash = "sha256-kjSjXIeQh+XT9J3qmmwNw75462VGfdykUZ4XeWphVH8=";
-+    hash = "sha256-YiiR4CvOOzsFiSZ2VDVwibhimVwUJDkEu+TXWmf3/S0=";
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
-diff --git a/pkgs/by-name/ve/venera/pubspec.lock.json b/pkgs/by-name/ve/venera/pubspec.lock.json
-index b822fa939f77..dc982097da9b 100644
---- a/pkgs/by-name/ve/venera/pubspec.lock.json
-+++ b/pkgs/by-name/ve/venera/pubspec.lock.json
-@@ -54,11 +54,11 @@
-       "dependency": "transitive",
-       "description": {
-         "name": "async",
--        "sha256": "758e6d74e971c3e5aceb4110bfd6698efc7f501675bcfe0c775459a8140750eb",
-+        "sha256": "d2872f9c19731c2e5f10444b14686eb7cc85c76274bd6c16e1816bff9a3bab63",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "2.13.0"
-+      "version": "2.12.0"
-     },
-     "battery_plus": {
-       "dependency": "direct main",
-@@ -225,11 +225,11 @@
-       "dependency": "transitive",
-       "description": {
-         "name": "fake_async",
--        "sha256": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44",
-+        "sha256": "6a95e56b2449df2273fd8c45a662d6947ce1ebb7aafe80e550a3f68297f3cacc",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "1.3.3"
-+      "version": "1.3.2"
-     },
-     "ffi": {
-       "dependency": "transitive",
-@@ -382,9 +382,9 @@
-       "dependency": "direct main",
-       "description": {
-         "path": "flutter_inappwebview",
--        "ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "resolved-ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "url": "https://github.com/pichillilorenzo/flutter_inappwebview"
-+        "ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "resolved-ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "url": "https://github.com/venera-app/flutter_inappwebview"
-       },
-       "source": "git",
-       "version": "6.2.0-beta.3"
-@@ -393,9 +393,9 @@
-       "dependency": "transitive",
-       "description": {
-         "path": "flutter_inappwebview_android",
--        "ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "resolved-ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "url": "https://github.com/pichillilorenzo/flutter_inappwebview"
-+        "ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "resolved-ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "url": "https://github.com/venera-app/flutter_inappwebview"
-       },
-       "source": "git",
-       "version": "1.2.0-beta.3"
-@@ -414,9 +414,9 @@
-       "dependency": "transitive",
-       "description": {
-         "path": "flutter_inappwebview_ios",
--        "ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "resolved-ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "url": "https://github.com/pichillilorenzo/flutter_inappwebview"
-+        "ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "resolved-ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "url": "https://github.com/venera-app/flutter_inappwebview"
-       },
-       "source": "git",
-       "version": "1.2.0-beta.3"
-@@ -425,9 +425,9 @@
-       "dependency": "transitive",
-       "description": {
-         "path": "flutter_inappwebview_macos",
--        "ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "resolved-ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "url": "https://github.com/pichillilorenzo/flutter_inappwebview"
-+        "ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "resolved-ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "url": "https://github.com/venera-app/flutter_inappwebview"
-       },
-       "source": "git",
-       "version": "1.2.0-beta.3"
-@@ -436,9 +436,9 @@
-       "dependency": "transitive",
-       "description": {
-         "path": "flutter_inappwebview_platform_interface",
--        "ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "resolved-ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "url": "https://github.com/pichillilorenzo/flutter_inappwebview"
-+        "ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "resolved-ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "url": "https://github.com/venera-app/flutter_inappwebview"
-       },
-       "source": "git",
-       "version": "1.4.0-beta.3"
-@@ -447,9 +447,9 @@
-       "dependency": "transitive",
-       "description": {
-         "path": "flutter_inappwebview_web",
--        "ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "resolved-ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "url": "https://github.com/pichillilorenzo/flutter_inappwebview"
-+        "ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "resolved-ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "url": "https://github.com/venera-app/flutter_inappwebview"
-       },
-       "source": "git",
-       "version": "1.2.0-beta.3"
-@@ -458,9 +458,9 @@
-       "dependency": "transitive",
-       "description": {
-         "path": "flutter_inappwebview_windows",
--        "ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "resolved-ref": "0aaf7a0bfc01d61a4d1453cefb57fb6783b6e676",
--        "url": "https://github.com/pichillilorenzo/flutter_inappwebview"
-+        "ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "resolved-ref": "3ef899b3db57c911b080979f1392253b835f98ab",
-+        "url": "https://github.com/venera-app/flutter_inappwebview"
-       },
-       "source": "git",
-       "version": "0.7.0-beta.3"
-@@ -639,11 +639,11 @@
-       "dependency": "direct main",
-       "description": {
-         "name": "intl",
--        "sha256": "3df61194eb431efc39c4ceba583b95633a403f46c9fd341e550ce0bfa50e9aa5",
-+        "sha256": "d6f56758b7d3014a48af9701c085700aac781a92a87a62b1333b46d8879661cf",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "0.20.2"
-+      "version": "0.19.0"
-     },
-     "io": {
-       "dependency": "transitive",
-@@ -669,11 +669,11 @@
-       "dependency": "transitive",
-       "description": {
-         "name": "leak_tracker",
--        "sha256": "6bb818ecbdffe216e81182c2f0714a2e62b593f4a4f13098713ff1685dfb6ab0",
-+        "sha256": "c35baad643ba394b40aac41080300150a4f08fd0fd6a10378f8f7c6bc161acec",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "10.0.9"
-+      "version": "10.0.8"
-     },
-     "leak_tracker_flutter_testing": {
-       "dependency": "transitive",
-@@ -1279,11 +1279,11 @@
-       "dependency": "transitive",
-       "description": {
-         "name": "vm_service",
--        "sha256": "ddfa8d30d89985b96407efce8acbdd124701f96741f2d981ca860662f1c0dc02",
-+        "sha256": "0968250880a6c5fe7edc067ed0a13d4bae1577fe2771dcf3010d52c4a9d3ca14",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "15.0.0"
-+      "version": "14.3.1"
-     },
-     "web": {
-       "dependency": "transitive",
-@@ -1369,6 +1369,6 @@
-   },
-   "sdks": {
-     "dart": ">=3.7.0 <4.0.0",
--    "flutter": ">=3.29.2"
-+    "flutter": ">=3.29.3"
-   }
- }
+nix-repl> pkgsCross.loongarch64_nosimd-linux.stdenv.hostPlatform.gcc
+{
+  arch = "loongarch64";
+  strict-align = true;
+}
+
+nix-repl> (lib.systems.elaborate "loongarch64-linux").gcc
+{
+  arch = "la64v1.0";
+  strict-align = false;
+}
+```
+The situation is all loongarch64 desktop and server CPUs support la64v1.0, mainly lsx 128-bit vector instruction set; however, there are still cheap SBCs with 2K0300 on the market, and they don't support lsx. Given their cost-effectiveness and widespread adoption in various college competitions, they may not be out of the market for the time being. Considering that the performance of 2K0300 is approximately equivalent to 0.6 times of one cortex A53, most of these SBCs are only equipped with 512MB of memory, and are mainly used as embedded comtrollers, they are less likely to benefit from native compilation,
+
+The current plan is that our native bootstrap tarball and cache (in preparation!) are only for users of la64v1.0, and users of loongarch64 baseline (if any) should use `pkgsCross.loongarch64_nosimd-linux` to build the software and systems.
+
+Loongson community has not obtained a formal name for this special kind of CPU yet, so we follow the "loongarch64-nosimd" name coming from AOSC OS.
+
+See https://github.com/loongson/la-softdev-convention/blob/master/la-softdev-convention.adoc#10-operating-system-package-build-requirements
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403201
+base-commit: 583eef75e722741878b186f5bdf5a826d638f868

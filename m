@@ -1,19 +1,15 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buffer: 0.9.7 -> 0.9.10
-Date: Thu, 01 May 2025 06:53:09 +0000
-Message-ID: <399093.r2809251449@nixpkgs.nixlore.dev>
-In-Reply-To: <399093@nixpkgs.nixlore.dev>
-References: <399093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: 0.12.0-unstable-2025-03-25 -> 0.13.0-unstable-2025-05-02
+Date: Thu, 01 May 2025 16:37:42 +0000
+Message-ID: <399260.c2845210552@nixpkgs.nixlore.dev>
+In-Reply-To: <399260@nixpkgs.nixlore.dev>
+References: <399260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399093#pullrequestreview-2809251449
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399260#issuecomment-2845210552
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks! :smile:
-
-Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
+I guess config needs another update

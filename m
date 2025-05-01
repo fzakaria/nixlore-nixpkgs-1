@@ -1,17 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [staging-next] Reanimate pandoc on i686
-Date: Thu, 01 May 2025 11:02:06 +0000
-Message-ID: <403111.r2809611751@nixpkgs.nixlore.dev>
+Date: Thu, 01 May 2025 11:02:42 +0000
+Message-ID: <403111.c2844648904@nixpkgs.nixlore.dev>
 In-Reply-To: <403111@nixpkgs.nixlore.dev>
 References: <403111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403111#pullrequestreview-2809611751
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403111#issuecomment-2844648904
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @LordGrimmauld we do that quite frequently in the Haskell world. 😆 Otherwise we would often be stuck.
 
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+My point was more about vendoring patches instead of fetching (as K900 had it initially), i wasn't debating the need to actually apply unmerged patches

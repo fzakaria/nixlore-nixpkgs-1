@@ -1,31 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pygitguardian: 1.20.0 -> 1.21.0
-Date: Wed, 30 Apr 2025 23:42:05 +0000
-Message-ID: <402932.c2843740244@nixpkgs.nixlore.dev>
-In-Reply-To: <402932@nixpkgs.nixlore.dev>
-References: <402932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_20: 20.1.3 -> 20.1.4
+Date: Thu, 01 May 2025 00:25:55 +0000
+Message-ID: <402959.r2808882878@nixpkgs.nixlore.dev>
+In-Reply-To: <402959@nixpkgs.nixlore.dev>
+References: <402959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402932#issuecomment-2843740244
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402959#pullrequestreview-2808882878
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+works
 
-Command: `nixpkgs-review pr 402932`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- ggshield
-- ggshield.dist
-- python312Packages.pygitguardian
-- python312Packages.pygitguardian.dist
-- python313Packages.pygitguardian
-- python313Packages.pygitguardian.dist
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

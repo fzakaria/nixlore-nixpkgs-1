@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SmolPatches" <SmolPatches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.26.0_=E2=86=92_2.27.0,_patch_for_?= =?utf-8?q?Qt_6.9_compatibility?=
-Date: Thu, 01 May 2025 17:11:18 +0000
-Message-ID: <400297.c2845280401@nixpkgs.nixlore.dev>
-In-Reply-To: <400297@nixpkgs.nixlore.dev>
-References: <400297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
+Date: Thu, 01 May 2025 18:09:17 +0000
+Message-ID: <400417.rc2070601715@nixpkgs.nixlore.dev>
+In-Reply-To: <400417.rc2065023614@nixpkgs.nixlore.dev>
+References: <400417@nixpkgs.nixlore.dev> <400417.rc2065023614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400297#issuecomment-2845280401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#discussion_r2070601715
+X-GitHub-Login: SmolPatches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #403360
+> diff --git a/pkgs/by-name/su/sui/package.nix b/pkgs/by-name/su/sui/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      };
+> +      sourceRoot = ".";
+> +      nativeBuildInputs = [ autoPatchelfHook ];
+> +      buildInputs = [ gccForLibs.lib ];
+> +      installPhase = ''
+> +        runHook preInstall
+> +        mkdir -p $out/bin
+> +        install -m 755 sui* move-analyzer $out/bin
+
+I looked at the source code for installBin its a neat function but in this case I think it  becomes necessary for more complicated builds.
+Its ultimately just a helper function, but this build is so simple I dont think it requires adding `installShellFiles` as a nativeBuildInput.
+It does some dynamic checking and looping but all of that is extra in this case.

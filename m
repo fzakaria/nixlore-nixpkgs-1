@@ -1,47 +1,70 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] is-fast: 0.8.5 -> 0.16.2
-Date: Fri, 02 May 2025 17:36:23 +0000
-Message-ID: <403691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] is-fast: 0.8.5 -> 0.16.2
+Date: Fri, 02 May 2025 17:36:24 +0000
+Message-ID: <403691.patch.765f400d3039@nixpkgs.nixlore.dev>
+In-Reply-To: <403691@nixpkgs.nixlore.dev>
+References: <403691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403691/commits/765f400d3039ed78362b76d29487341554de1e72
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Magic-JD/is-fast/compare/refs/tags/v0.8.5...refs/tags/v0.16.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/is/is-fast/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403691
-base-commit: c6aa14fd873d0390326798a482865dc6d0ae4c14
+diff --git a/pkgs/by-name/is/is-fast/package.nix b/pkgs/by-name/is/is-fast/package.nix
+index 47e93a82797d..c1cad113e46c 100644
+--- a/pkgs/by-name/is/is-fast/package.nix
++++ b/pkgs/by-name/is/is-fast/package.nix
+@@ -4,39 +4,36 @@
+   fetchFromGitHub,
+   stdenv,
+   pkg-config,
+-  openssl,
+   oniguruma,
++  writableTmpDirAsHomeHook,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "is-fast";
+-  version = "0.8.5";
++  version = "0.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Magic-JD";
+     repo = "is-fast";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6gMXYOgPlVaN5UM+U55Jtbva8/i9BFghBaqboqTwdPg=";
++    hash = "sha256-Wzpd8yA3IpCN3sye1Fk3CUkCihEP6trqPI+oskULS7c=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-EQdO4K3AQL0BR9hnoViiCMhDbcg2db8Ho2Ilvysr1dU=";
++  cargoHash = "sha256-+v1cxH1NKF1tjyc7Bqpd77q6Le8CqvtQ5p0H2ICqc1I=";
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [
+-    openssl
+-    oniguruma
+-  ];
++  buildInputs = [ oniguruma ];
+ 
+   env = {
+     OPENSSL_NO_VENDOR = true;
+     RUSTONIG_SYSTEM_LIBONIG = true;
+   };
+ 
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
+   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+     # Error creating config directory: Operation not permitted (os error 1)
+     # Using writableTmpDirAsHomeHomeHook is not working

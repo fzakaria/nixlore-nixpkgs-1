@@ -1,41 +1,117 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grap: unbreak by pinning boost
-Date: Fri, 02 May 2025 23:03:27 +0000
-Message-ID: <403775.patch.a4c367999c70@nixpkgs.nixlore.dev>
-In-Reply-To: <403775@nixpkgs.nixlore.dev>
-References: <403775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.13.3 -> 0.13.4
+Date: Fri, 02 May 2025 23:06:12 +0000
+Message-ID: <403773.c2848251159@nixpkgs.nixlore.dev>
+In-Reply-To: <403773@nixpkgs.nixlore.dev>
+References: <403773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403775/commits/a4c367999c708a45e47df66eb033dbc1a454af00
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403773#issuecomment-2848251159
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/294974634
----
- pkgs/by-name/gr/grap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grap/package.nix b/pkgs/by-name/gr/grap/package.nix
-index e4589322a0fe..b51ce8452a0c 100644
---- a/pkgs/by-name/gr/grap/package.nix
-+++ b/pkgs/by-name/gr/grap/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  boost,
-+  boost183,
-   libseccomp,
-   flex,
-   swig,
-@@ -38,7 +38,7 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   buildInputs = [
--    boost.all
-+    boost183.all
-     libseccomp
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403773`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.mizani
+- python312Packages.mizani.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.mizani
+- python313Packages.mizani.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.mizani
+- python312Packages.mizani.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.mizani
+- python313Packages.mizani.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.lida
+- python312Packages.lida.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.mizani
+- python312Packages.mizani.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.mizani
+- python313Packages.mizani.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.lida
+- python312Packages.lida.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.mizani
+- python312Packages.mizani.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.mizani
+- python313Packages.mizani.dist
+- python313Packages.plotnine
+- python313Packages.plotnine.dist

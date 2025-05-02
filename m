@@ -1,46 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python313Packages.home-assistant-bluetooth: fix tests with habluetooth 3.42.0
-Date: Fri, 02 May 2025 15:56:30 +0000
-Message-ID: <403659.patch.b558b5de522b@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python313Packages.bluetooth-sensor-state-data: 1.7.5 -> 1.8.0
+Date: Fri, 02 May 2025 15:56:31 +0000
+Message-ID: <403659.patch.a758eccb5833@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/b558b5de522b9b787718db325b6159684ec3dc80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/a758eccb5833a482e8a016de4cbfae45e3aa0cc0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant-bluetooth/default.nix               | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Diff: https://github.com/Bluetooth-Devices/bluetooth-sensor-state-data/compare/refs/tags/v1.7.5...refs/tags/v1.8.0
 
-diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-index 8b0e834a7534..b11ccf9e991b 100644
---- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pythonOlder,
+Changelog: https://github.com/Bluetooth-Devices/bluetooth-sensor-state-data/releases/tag/v1.8.0
+---
+ .../python-modules/bluetooth-sensor-state-data/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix b/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
+index cd888a28b16b..dd0e9df2edaf 100644
+--- a/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
++++ b/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
+@@ -12,16 +12,16 @@
  
-   # build-system
-@@ -31,6 +32,15 @@ buildPythonPackage rec {
-     hash = "sha256-piX812Uzd2F8A8+IF/17N+xy6ENpfRVJ1BxsAxL5aj0=";
+ buildPythonPackage rec {
+   pname = "bluetooth-sensor-state-data";
+-  version = "1.7.5";
++  version = "1.8.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "Bluetooth-Devices";
+     repo = "bluetooth-sensor-state-data";
+     tag = "v${version}";
+-    hash = "sha256-W+gU9YlxoCh5zRht44Ovq3Doms8UtCvUNLlSUpzsQwA=";
++    hash = "sha256-XWSdPFhoCuIkQR/tXDhEFUsxpoDoiebI73MqRjtAvFo=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-tests-with-habluetooth-3.42.0.patch";
-+      url = "https://github.com/home-assistant-libs/home-assistant-bluetooth/commit/515516bf9b2577c5d4af25cd2f052023ccb8b108.patch";
-+      includes = [ "tests/test_models.py" ];
-+      hash = "sha256-9t8VRKQSDxSYiy7bFII62B4O5w5Hx9AbRgvzcT6z1BQ=";
-+    })
-+  ];
-+
-   build-system = [
-     poetry-core
-     setuptools
+   build-system = [ poetry-core ];

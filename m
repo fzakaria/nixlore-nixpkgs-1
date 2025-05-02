@@ -1,17 +1,36 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "wezzle" <wezzle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencpn: remove unused pcre dependencies
-Date: Fri, 02 May 2025 07:45:02 +0000
-Message-ID: <402245.r2811377238@nixpkgs.nixlore.dev>
-In-Reply-To: <402245@nixpkgs.nixlore.dev>
-References: <402245@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs 20.19.0
+Date: Fri, 02 May 2025 09:14:25 +0000
+Message-ID: <402079.c2846741344@nixpkgs.nixlore.dev>
+In-Reply-To: <402079@nixpkgs.nixlore.dev>
+References: <402079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402245#pullrequestreview-2811377238
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402079#issuecomment-2846741344
+X-GitHub-Login: wezzle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Applied workround (globally used newer version of nodejs as default nodejs package ) by using overlays in my config:
+> 
+>          modules = [
+>            {
+>               nixpkgs.overlays = [
+>                 (self: super: {
+>                   #nixfmt-latest = nixfmt.packages."x86_64-darwin".nixfmt;
+>                   nodejs = super.nodejs_22;
+>                 })
+>               ];
+>            }
+> 
+>            ./configuration.nix
+>            ...
+>          ]
 
-Reviewed-by: kragniz <kragniz@users.noreply.github.com>
+You might need to add:
+```
+nodejs-slim = super.nodejs-slim_22;
+```
+
+Depending on what packages you have installed. Some seem to be dependent on `nodejs-slim`

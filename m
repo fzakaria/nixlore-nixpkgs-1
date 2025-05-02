@@ -1,48 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python312Packages.apsystems-ez1: 2.4.0 -> 2.6.0
-Date: Fri, 02 May 2025 15:56:13 +0000
-Message-ID: <403659.patch.061ce1c04b0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python313Packages.imeon-inverter-api: init at 0.3.12
+Date: Fri, 02 May 2025 15:56:14 +0000
+Message-ID: <403659.patch.ba4bfd7dbe95@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/061ce1c04b0bfb9629b57d7666a7963deaf97b6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/ba4bfd7dbe959caa4874216d48fb75d4da50d8ad
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apsystems-ez1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../imeon-inverter-api/default.nix            | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imeon-inverter-api/default.nix
 
-diff --git a/pkgs/development/python-modules/apsystems-ez1/default.nix b/pkgs/development/python-modules/apsystems-ez1/default.nix
-index fe90d1d9db6f..255f33b8b188 100644
---- a/pkgs/development/python-modules/apsystems-ez1/default.nix
-+++ b/pkgs/development/python-modules/apsystems-ez1/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/imeon-inverter-api/default.nix b/pkgs/development/python-modules/imeon-inverter-api/default.nix
+new file mode 100644
+index 000000000000..49b34c34d9f7
+--- /dev/null
++++ b/pkgs/development/python-modules/imeon-inverter-api/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pdm-pep517,
++  aiohttp,
++  async-timeout,
++}:
++
++buildPythonPackage rec {
++  pname = "imeon-inverter-api";
++  version = "0.3.12";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Imeon-Inverters-for-Home-Assistant";
++    repo = "inverter-api";
++    tag = version;
++    hash = "sha256-creGva8ZC20yfgjO4XhvXerGuhVnXbshUvoexxjSHFU=";
++  };
++
++  build-system = [ pdm-pep517 ];
++
++  dependencies = [
++    aiohttp
++    async-timeout
++  ];
++
++  pythonImportsCheck = [ "imeon_inverter_api" ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/Imeon-Inverters-for-Home-Assistant/inverter-api/releases/tag/${src.tag}";
++    description = "Standalone API to collect data from the Imeon Energy Inverters that uses HTTP POST/GET";
++    homepage = "https://github.com/Imeon-Inverters-for-Home-Assistant/inverter-api";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1df25bc30548..b6e86fbb6c43 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6652,6 +6652,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "apsystems-ez1";
--  version = "2.4.0";
-+  version = "2.6.0";
-   pyproject = true;
+   imbalanced-learn = callPackage ../development/python-modules/imbalanced-learn { };
  
-   src = fetchFromGitHub {
-     owner = "SonnenladenGmbH";
-     repo = "APsystems-EZ1-API";
-     tag = version;
--    hash = "sha256-H4vhF4CgZmKmBF+v6SpnpIOlPBkFLL50W+Ua+gDr/7I=";
-+    hash = "sha256-/dseMzi92qlual+L6v6Cl5Xd4U9c7SPdclmTSQTVor0=";
-   };
++  imeon-inverter-api = callPackage ../development/python-modules/imeon-inverter-api { };
++
+   img2pdf = callPackage ../development/python-modules/img2pdf { };
  
-   build-system = [ poetry-core ];
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/SonnenladenGmbH/APsystems-EZ1-API/releases/tag/${version}";
-+    changelog = "https://github.com/SonnenladenGmbH/APsystems-EZ1-API/releases/tag/${src.tag}";
-     description = "Streamlined interface for interacting with the local API of APsystems EZ1 Microinverters.";
-     homepage = "https://github.com/SonnenladenGmbH/APsystems-EZ1-API";
-     license = lib.licenses.mit;
+   imgcat = callPackage ../development/python-modules/imgcat { };

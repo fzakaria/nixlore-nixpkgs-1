@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.postgrest: 12.2.11 -> 12.2.12
-Date: Fri, 02 May 2025 06:35:33 +0000
-Message-ID: <403553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.postgrest: 12.2.11 -> 12.2.12
+Date: Fri, 02 May 2025 06:35:34 +0000
+Message-ID: <403553.patch.54c671d3703d@nixpkgs.nixlore.dev>
+In-Reply-To: <403553@nixpkgs.nixlore.dev>
+References: <403553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403553/commits/54c671d3703d9f26c4474187f6bb96541a934a62
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Release notes:
 https://github.com/PostgREST/postgrest/releases/tag/v12.2.12
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403553
-base-commit: 1eab52fe3cfbc7bf8b5d44278acd5d6d99c98fda
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5074fd6cd091..ffc25d1a300c 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2709,12 +2709,12 @@ self: super:
+         doJailbreak
+         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
+         (overrideSrc rec {
+-          version = "12.2.11";
++          version = "12.2.12";
+           src = pkgs.fetchFromGitHub {
+             owner = "PostgREST";
+             repo = "postgrest";
+             rev = "v${version}";
+-            hash = "sha256-ArKq+IDkGOPwGT42unwPogx+xVdK4iFcJh2GCO8eLXE=";
++            hash = "sha256-A/3JQc9h/FKX+xZvOVMwhXsKxdkRS783I/1EiZ3e73Y=";
+           };
+         })
+         # 2024-11-03: Fixes build on aarch64-darwin. Can be removed after updating to 13+.

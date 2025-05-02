@@ -1,52 +1,71 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.proxsuite: pybind11 -> nanobind
-Date: Fri, 02 May 2025 12:37:34 +0000
-Message-ID: <403612.patch.bb051b65d7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] aligator: clean
+Date: Fri, 02 May 2025 12:37:35 +0000
+Message-ID: <403612.patch.5333a03e39fd@nixpkgs.nixlore.dev>
 In-Reply-To: <403612@nixpkgs.nixlore.dev>
 References: <403612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403612/commits/bb051b65d7bdbc479956c28e4cd6bc755d87aea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403612/commits/5333a03e39fd09973cea20a8b72d9bd2989a461f
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/proxsuite/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/by-name/al/aligator/package.nix | 31 ++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proxsuite/package.nix b/pkgs/by-name/pr/proxsuite/package.nix
-index 39ddcdeafe9d..433654d2232e 100644
---- a/pkgs/by-name/pr/proxsuite/package.nix
-+++ b/pkgs/by-name/pr/proxsuite/package.nix
-@@ -50,18 +50,23 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/al/aligator/package.nix b/pkgs/by-name/al/aligator/package.nix
+index 7c26ac68aa57..98c1e82576e0 100644
+--- a/pkgs/by-name/al/aligator/package.nix
++++ b/pkgs/by-name/al/aligator/package.nix
+@@ -1,21 +1,29 @@
+ {
+-  cmake,
+-  crocoddyl,
+-  doxygen,
++  lib,
++  stdenv,
+   fetchFromGitHub,
+-  fmt,
+   fontconfig,
+-  gbenchmark,
+-  graphviz,
+-  lib,
+   llvmPackages,
+-  pinocchio,
+-  pkg-config,
+-  proxsuite-nlp,
+   python3Packages,
+   pythonSupport ? false,
+-  stdenv,
++
++  # nativeBuildInputs
++  doxygen,
++  cmake,
++  graphviz,
++  pkg-config,
++
++  # buildInputs
++  fmt,
++
++  # propagatedBuildInputs
+   suitesparse,
++  crocoddyl,
++  pinocchio,
++  proxsuite-nlp,
++
++  # checkInputs
++  gbenchmark,
+ }:
  
-   strictDeps = true;
- 
--  nativeBuildInputs = [
--    cmake
--    doxygen
--    graphviz
--  ] ++ lib.optional pythonSupport python3Packages.pythonImportsCheckHook;
-+  nativeBuildInputs =
-+    [
-+      cmake
-+      doxygen
-+      graphviz
-+    ]
-+    ++ lib.optionals pythonSupport [
+ stdenv.mkDerivation (finalAttrs: {
+@@ -44,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pkg-config
+     ]
+     ++ lib.optionals pythonSupport [
 +      python3Packages.python
-+      python3Packages.pythonImportsCheckHook
-+    ];
- 
-   propagatedBuildInputs = [
-     cereal_1_3_2
-     eigen
-     jrl-cmakemodules
-     simde
--  ] ++ lib.optionals pythonSupport [ python3Packages.pybind11 ];
-+  ] ++ lib.optionals pythonSupport [ python3Packages.nanobind ];
- 
-   checkInputs =
-     [ matio ]
+       python3Packages.pythonImportsCheckHook
+     ];
+   buildInputs =

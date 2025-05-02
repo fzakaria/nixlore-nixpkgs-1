@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.kanagawa-paper-nvim: init at 2025-04-27
-Date: Fri, 02 May 2025 16:23:14 +0000
-Message-ID: <403656.merged.1746202994@nixpkgs.nixlore.dev>
-In-Reply-To: <403656@nixpkgs.nixlore.dev>
-References: <403656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encrypted-dns-server: 0.9.16 -> 0.9.17
+Date: Fri, 02 May 2025 16:29:12 +0000
+Message-ID: <403623.r2812435902@nixpkgs.nixlore.dev>
+In-Reply-To: <403623@nixpkgs.nixlore.dev>
+References: <403623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403656
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403623#pullrequestreview-2812435902
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc1044ce2ec1ac94519aa372c257a1b8c4da0d02.
+Approved.
+
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>

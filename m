@@ -1,21 +1,26 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tailscale: interface should be up prior to service finish
-Date: Fri, 02 May 2025 04:39:10 +0000
-Message-ID: <396399.c2846297029@nixpkgs.nixlore.dev>
-In-Reply-To: <396399@nixpkgs.nixlore.dev>
-References: <396399@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 20:25:26 +0000
+Message-ID: <396399.rc2072114208@nixpkgs.nixlore.dev>
+In-Reply-To: <396399.patch.b67bf1607c96@nixpkgs.nixlore.dev>
+References: <396399@nixpkgs.nixlore.dev> <396399.patch.b67bf1607c96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396399#issuecomment-2846297029
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396399#discussion_r2072114208
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I removed `ActivationPolicy = "manual"` as it is redundant per `systemd.network(5)` when the link is `Unmanaged`.
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -78,6 +78,9 @@ in
+>        description = ''
+>          A file containing the auth key.
+>          Tailscale will be automatically started if provided.
+> +
+> +        Services that bind to Tailscale IPs should order using {option}`systemd.services.<name>.after`
+> +        `networking-online.target`.
 
-```
-Unmanaged=
-           Takes a boolean. When "yes", no attempts are made to bring up or configure matching links, equivalent to when
-           there are no matching network files. Defaults to "no".
+```suggestion
+        `network-online.target`.
 ```

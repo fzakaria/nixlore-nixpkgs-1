@@ -1,52 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python313Packages.vacuum-map-parser-roborock: 0.1.2 -> 0.1.4
-Date: Fri, 02 May 2025 15:56:56 +0000
-Message-ID: <403659.patch.81efa9a5bdb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python313Packages.velbus-aio: 2025.3.1 -> 2025.4.2
+Date: Fri, 02 May 2025 15:56:57 +0000
+Message-ID: <403659.patch.e70a5aca7e67@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/81efa9a5bdb17784faf3287ccab59444db5ea04d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/e70a5aca7e67353e4252888b81aa6c447058e697
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock/compare/refs/tags/v0.1.2...refs/tags/v0.1.4
+Diff: https://github.com/Cereal2nd/velbus-aio/compare/refs/tags/2025.3.1...refs/tags/2025.4.2
 
-Changelog: https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock/releases/tag/v0.1.4
+Changelog: https://github.com/Cereal2nd/velbus-aio/releases/tag/2025.4.2
 ---
- .../python-modules/vacuum-map-parser-roborock/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/velbus-aio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix b/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix
-index ef579255e1db..d2bd88d1783e 100644
---- a/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix
-+++ b/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/velbus-aio/default.nix b/pkgs/development/python-modules/velbus-aio/default.nix
+index 6e6360e7ddd7..7e42c6d2b82b 100644
+--- a/pkgs/development/python-modules/velbus-aio/default.nix
++++ b/pkgs/development/python-modules/velbus-aio/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "vacuum-map-parser-roborock";
--  version = "0.1.2";
-+  version = "0.1.4";
+   pname = "velbus-aio";
+-  version = "2025.3.1";
++  version = "2025.4.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "PiotrMachowski";
-     repo = "Python-package-${pname}";
-     tag = "v${version}";
--    hash = "sha256-y7Q8C7ZvOn/KSUMJ7A/oH+HZMVBpuPitsXqsqHvvYHE=";
-+    hash = "sha256-MqsLvAs4PU/K2yBxEhVJucstZg9QFPYgOTCbgT2Uq/A=";
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Cereal2nd";
+     repo = "velbus-aio";
+     tag = version;
+-    hash = "sha256-4lfxY8+EUtTAyRB40p+nShzmC3Qbxu6MJn9Zo7bImyk=";
++    hash = "sha256-3H5lFIMLHyucX0h7JagGPsqGyO1RMVPJ1L91iDbdEww=";
+     fetchSubmodules = true;
    };
  
-   postPatch = ''
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Functionalities for Roborock vacuum map parsing";
-     homepage = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock";
--    changelog = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock/releases/tag/v${version}";
-+    changelog = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock/releases/tag/${src.tag}";
-     maintainers = with maintainers; [ jamiemagee ];
-     license = licenses.asl20;
-   };

@@ -1,47 +1,52 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "aoli-al" <aoli.al@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add aoli-al
-Date: Fri, 02 May 2025 00:51:30 +0000
-Message-ID: <403500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add aoli-al
+Date: Fri, 02 May 2025 00:51:31 +0000
+Message-ID: <403500.patch.ea1585a7ff9c@nixpkgs.nixlore.dev>
+In-Reply-To: <403500@nixpkgs.nixlore.dev>
+References: <403500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403500/commits/ea1585a7ff9cd588096aba4a297451d29d61b5ff
 X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use jetbrains-jdk regularly and I have access to both NixOS and macOS. I recently added macOS support to this package: #398564
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                      | 6 ++++++
+ pkgs/development/compilers/jetbrains-jdk/default.nix | 5 ++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403500
-base-commit: 3b3d7db6a66a69e080ffa36970701e4957d3b789
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2a95930545f9..2edc4d4121a0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1789,6 +1789,12 @@
+     githubId = 19378309;
+     name = "Simon Struck";
+   };
++  aoli-al = {
++    email = "aoli.al@hotmail.com";
++    github = "aoli-al";
++    githubId = 5557706;
++    name = "Ao Li";
++  };
+   aorith = {
+     email = "aomanu+nixpkgs@gmail.com";
+     github = "aorith";
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index 05878b579703..49182468edd8 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -172,7 +172,10 @@ jdk.overrideAttrs (oldAttrs: rec {
+     '';
+     homepage = "https://confluence.jetbrains.com/display/JBR/JetBrains+Runtime";
+     inherit (jdk.meta) license platforms mainProgram;
+-    maintainers = with maintainers; [ edwtjo ];
++    maintainers = with maintainers; [
++      edwtjo
++      aoli-al
++    ];
+ 
+     broken = stdenv.hostPlatform.isDarwin;
+   };

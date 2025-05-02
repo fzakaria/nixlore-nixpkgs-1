@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] morphosis: 48.1 -> 48.2
-Date: Fri, 02 May 2025 20:46:18 +0000
-Message-ID: <403362.merged.1746218778@nixpkgs.nixlore.dev>
-In-Reply-To: <403362@nixpkgs.nixlore.dev>
-References: <403362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.hieroglyph: fix build failure
+Date: Fri, 02 May 2025 20:49:25 +0000
+Message-ID: <403481.c2848096301@nixpkgs.nixlore.dev>
+In-Reply-To: <403481@nixpkgs.nixlore.dev>
+References: <403481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403362
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403481#issuecomment-2848096301
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b4e45f8237b0fa13a7bef1300ca4021fa0e0fdad.
+> Sorry to bother you 😅
+
+No problem. I'm used to cursed packages.

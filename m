@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smlfmt: 1.1.0 -> 1.2.0
-Date: Fri, 02 May 2025 19:00:28 +0000
-Message-ID: <403717.patch.b6d01940dbb1@nixpkgs.nixlore.dev>
-In-Reply-To: <403717@nixpkgs.nixlore.dev>
-References: <403717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nushellPlugins.highlight_1.4.4+0.103.0_?= =?utf-8?q?=E2=86=92_1.4.5+0.104.0?=
+Date: Fri, 02 May 2025 19:07:03 +0000
+Message-ID: <403718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403717/commits/b6d01940dbb13b4412473dd42696cac251e8c968
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403718
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smlfmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sm/smlfmt/package.nix b/pkgs/by-name/sm/smlfmt/package.nix
-index 6eed84bd0bb5..cfe0692d79ec 100644
---- a/pkgs/by-name/sm/smlfmt/package.nix
-+++ b/pkgs/by-name/sm/smlfmt/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "smlfmt";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "shwestrick";
-     repo = "smlfmt";
-     rev = "v${version}";
--    hash = "sha256-qwhYOZrck028NliPDnqFZel3IxopQzouhHq6R7DkfPE=";
-+    hash = "sha256-QdpEsypkCzR/OwllKFLjz3/JvzV0OlGiqXUnS7iGD5A=";
-   };
- 
-   nativeBuildInputs = [ mlton ];
+- Unstable (25.05)
+
+### Package name
+
+nushellPlugins.highlight
+
+### Upstream version
+
+v1.4.5+0.104.0
+
+### Nixpkgs version
+
+1.4.4+0.103.0
+
+### Changelog
+
+https://github.com/cptpiepmatz/nu-plugin-highlight/releases/tag/v1.4.5%2B0.104.0
+
+### Additional context
+
+Just a version bump of Nu.
+
+### Notify maintainers
+
+@mgttlinger
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403718

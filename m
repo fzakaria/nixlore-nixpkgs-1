@@ -1,17 +1,15 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumphfdl: init at 1.6.1
-Date: Fri, 02 May 2025 09:21:05 +0000
-Message-ID: <402475.c2846767001@nixpkgs.nixlore.dev>
-In-Reply-To: <402475@nixpkgs.nixlore.dev>
-References: <402475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: remove unused pcre dependencies
+Date: Fri, 02 May 2025 09:46:44 +0000
+Message-ID: <402245.merged.1746179204@nixpkgs.nixlore.dev>
+In-Reply-To: <402245@nixpkgs.nixlore.dev>
+References: <402245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402475#issuecomment-2846767001
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402245
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it's supported upstream but not in nixpkgs then platforms should be `linux ++ darwin` and set bad platforms to darwin.
-
-Thanks for the info.
+Merged into master as 975d96a92718e87cb5c60d3e3077816060a706cf.

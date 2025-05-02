@@ -1,45 +1,82 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insync-nautilus: 3.8.7.50516 -> 3.9.5.60024
-Date: Fri, 02 May 2025 16:35:38 +0000
-Message-ID: <403671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insync-nautilus: 3.8.7.50516 -> 3.9.5.60024
+Date: Fri, 02 May 2025 16:35:39 +0000
+Message-ID: <403671.patch.600a0d76d385@nixpkgs.nixlore.dev>
+In-Reply-To: <403671@nixpkgs.nixlore.dev>
+References: <403671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403671/commits/600a0d76d385e0d3b3f7816b4fdd2d1c58328c78
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/insync-nautilus/package.nix | 29 +++++++++------------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403671
-base-commit: 02a72fa89e492a8bd50978f23e1cbaa46c99efe8
+diff --git a/pkgs/by-name/in/insync-nautilus/package.nix b/pkgs/by-name/in/insync-nautilus/package.nix
+index d0e3b3d934e4..e6d6b5e7cc87 100644
+--- a/pkgs/by-name/in/insync-nautilus/package.nix
++++ b/pkgs/by-name/in/insync-nautilus/package.nix
+@@ -1,47 +1,42 @@
+ {
++  lib,
+   stdenv,
+   fetchurl,
+-  lib,
+   dpkg,
+   nautilus-python,
+-  insync-emblem-icons,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "insync-nautilus";
+-  version = lib.getVersion insync-emblem-icons;
++  version = "3.9.5.60024";
+   pyproject = true;
+ 
+   # Download latest from: https://www.insynchq.com/downloads/linux#nautilus
+-
+   src = fetchurl rec {
+     urls = [
+-      "https://cdn.insynchq.com/builds/linux/insync-nautilus_${finalAttrs.version}_all.deb"
+-      "https://web.archive.org/web/20240409080611/${builtins.elemAt urls 0}"
++      "https://cdn.insynchq.com/builds/linux/${finalAttrs.version}/insync-nautilus_${finalAttrs.version}_all.deb"
++      "https://web.archive.org/web/20250502162242/${builtins.elemAt urls 0}"
+     ];
+-    hash = "sha256-aB1/ZzcQH3T1lviMZO8jXbtdbe4TW20f0TAcv4HDOGI=";
++    hash = "sha256-yfPZ58xWZknpCqE8cJ7e7fR4+nzsCdprgBFRL0U0LvM=";
+   };
+ 
+   nativeBuildInputs = [ dpkg ];
+ 
+-  buildInputs = [
+-    nautilus-python
+-    insync-emblem-icons
+-  ];
++  buildInputs = [ nautilus-python ];
+ 
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p $out
+-    cp -R usr/share $out/
+-    cp -rs "${insync-emblem-icons}"/share/icons $out/share/icons
++
++    cp -r usr $out
++
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ hellwolf ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ hellwolf ];
+     homepage = "https://www.insynchq.com";
+     description = "This package contains the Python extension and icons for integrating Insync with Nautilus";
+   };

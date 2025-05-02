@@ -1,16 +1,15 @@
-From: "atimofeev" <atimofeev@users.noreply.github.com>
+From: "khorben" <khorben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xone-dongle driver is not loading
-Date: Wed, 23 Apr 2025 12:43:33 +0000
-Message-ID: <308028.c2824164442@nixpkgs.nixlore.dev>
-In-Reply-To: <308028@nixpkgs.nixlore.dev>
-References: <308028@nixpkgs.nixlore.dev>
+Subject: Re: Package request: makepasswd
+Date: Fri, 02 May 2025 23:53:06 +0000
+Message-ID: <308030.c2848289043@nixpkgs.nixlore.dev>
+In-Reply-To: <308030@nixpkgs.nixlore.dev>
+References: <308030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308028#issuecomment-2824164442
-X-GitHub-Login: atimofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308030#issuecomment-2848289043
+X-GitHub-Login: khorben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that #400938 works as expected with both genuine and counterfeit dongles! 🔥 
-Guys, thank you for your contributions! @fxzzi @evilwombat
+I'm the author of this version of makepasswd by the way; let me know if I can help with anything.

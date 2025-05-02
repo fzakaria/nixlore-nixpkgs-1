@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugrep: 7.3.0 -> 7.4.2
-Date: Fri, 02 May 2025 06:47:59 +0000
-Message-ID: <403555.patch.83946015011b@nixpkgs.nixlore.dev>
-In-Reply-To: <403555@nixpkgs.nixlore.dev>
-References: <403555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
+Date: Fri, 02 May 2025 06:48:22 +0000
+Message-ID: <403126.c2846495153@nixpkgs.nixlore.dev>
+In-Reply-To: <403126@nixpkgs.nixlore.dev>
+References: <403126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403555/commits/83946015011b091fb13cd440cec73e35ca255fbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#issuecomment-2846495153
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ug/ugrep/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ug/ugrep/package.nix b/pkgs/by-name/ug/ugrep/package.nix
-index 8ca719b609f2..eb81a3531cb5 100644
---- a/pkgs/by-name/ug/ugrep/package.nix
-+++ b/pkgs/by-name/ug/ugrep/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ugrep";
--  version = "7.3.0";
-+  version = "7.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "ugrep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-GwBXjHUXp5iTfTsGELkJISPOsP70xzx8XJcarhrQRtM=";
-+    hash = "sha256-ZUjUqSDzcrbYXYqQjRfiNy2bCm2bUUmbBnn9YtpFSzo=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+In the meantime, 8.2 has been released yesterday. I only need 8.1+ so this version is fine for me, but I'm also happy to update this PR to 8.2 if that'd be better.

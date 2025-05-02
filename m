@@ -1,24 +1,24 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.pytubefix: 8.12.3 -> 8.13.1
-Date: Fri, 02 May 2025 13:09:40 +0000
-Message-ID: <403624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golden-cheetah: 3.7-DEV2408 -> 3.7
+Date: Fri, 02 May 2025 13:09:59 +0000
+Message-ID: <403625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403624
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403625
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/JuanBindez/pytubefix/releases/tag/v8.13.1
+https://github.com/GoldenCheetah/GoldenCheetah/releases/tag/v3.7
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
@@ -43,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/403624
-base-commit: a4b6cee9ab63822643e108f67da016aa800ea099
+GitHub: https://github.com/NixOS/nixpkgs/pull/403625
+base-commit: 9c55bb40530ecb733598ca8f78b24a24ec3f131c

@@ -1,21 +1,77 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pyopengl: Unable to find an OpenGL or GL library
-Date: Fri, 02 May 2025 20:52:29 +0000
-Message-ID: <403733.c2848100638@nixpkgs.nixlore.dev>
-In-Reply-To: <403733@nixpkgs.nixlore.dev>
-References: <403733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyeclib: disable flaky memory usage test
+Date: Fri, 02 May 2025 20:58:59 +0000
+Message-ID: <403701.c2848110207@nixpkgs.nixlore.dev>
+In-Reply-To: <403701@nixpkgs.nixlore.dev>
+References: <403701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403733#issuecomment-2848100638
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403701#issuecomment-2848110207
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it worked for me with my nix-ld setup, but i managed to reproduce your error with 
+## `nixpkgs-review` result
 
-    env -i nix-shell -I nixpkgs=./. -p python3Packages.pyopengl --run "python3 -c 'from OpenGL import GL, GLX'"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-please view
+Command: `nixpkgs-review pr 403701`
 
-* https://github.com/NixOS/nixpkgs/pull/403739
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14803193511
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.pyeclib.dist
+- python312Packages.swift
+- python312Packages.swift.dist
+- python313Packages.pyeclib
+- python313Packages.pyeclib.dist
+- python313Packages.swift
+- python313Packages.swift.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.pyeclib.dist
+- python312Packages.swift
+- python312Packages.swift.dist
+- python313Packages.pyeclib
+- python313Packages.pyeclib.dist
+- python313Packages.swift
+- python313Packages.swift.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.pyeclib.dist
+- python312Packages.swift
+- python312Packages.swift.dist
+- python313Packages.pyeclib
+- python313Packages.pyeclib.dist
+- python313Packages.swift
+- python313Packages.swift.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyeclib
+- python312Packages.pyeclib.dist
+- python312Packages.swift
+- python312Packages.swift.dist
+- python313Packages.pyeclib
+- python313Packages.pyeclib.dist
+- python313Packages.swift
+- python313Packages.swift.dist

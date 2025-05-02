@@ -1,15 +1,21 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anytype: 0.45.3 -> 0.46.4
-Date: Fri, 02 May 2025 08:34:39 +0000
-Message-ID: <399709.c2846666531@nixpkgs.nixlore.dev>
-In-Reply-To: <399709@nixpkgs.nixlore.dev>
-References: <399709@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: godot_4
+Date: Fri, 02 May 2025 13:44:28 +0000
+Message-ID: <399818.c2847248803@nixpkgs.nixlore.dev>
+In-Reply-To: <399818@nixpkgs.nixlore.dev>
+References: <399818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709#issuecomment-2846666531
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399818#issuecomment-2847248803
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds I do, I haven't encountered any issues when using the official server. Moreover, we are not doing anything unusual with the packaging - most of the code is self-contained Rust and Go, so any bugs should be the same as upstream builds. My issues stem from using a very experimental self-hosted setup, and I take that as a signal that I will not be upstreaming that part of the Anytype stack into nixpkgs anytime soon.
+Sorry for the ping, but is anyone here interested in being looped in on changes to godot in nixpkgs, I've created a PR to add a godot team:
+
+https://github.com/NixOS/nixpkgs/pull/403631
+
+Even if you don't want to be part of the team, but are interested in reviewing godot changes, feel free to post on there to let me know and I'll try to make sure you get pinged directly for review.
+
+If you have any suggestions for improving godot in nixpkgs, feel free to open issues and @ me (or the team if it ends up being created).

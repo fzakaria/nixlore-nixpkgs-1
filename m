@@ -1,18 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] redis: 7.2.7 -> 7.4.2
-Date: Fri, 02 May 2025 06:57:04 +0000
-Message-ID: <399462.c2846507660@nixpkgs.nixlore.dev>
-In-Reply-To: <399462@nixpkgs.nixlore.dev>
-References: <399462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2024.3.1 -> 2025.1
+Date: Fri, 02 May 2025 09:41:24 +0000
+Message-ID: <399364.c2846807024@nixpkgs.nixlore.dev>
+In-Reply-To: <399364@nixpkgs.nixlore.dev>
+References: <399364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399462#issuecomment-2846507660
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399364#issuecomment-2846807024
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So how does it work now?
-https://redis.io/blog/agplv3/
-https://github.com/redis/redis/blob/d65102861f51af48241f607afa678c4c2a0f894c/LICENSE.txt
-Do we put all three or just AGPLv3?
+Since 2025.01 (CLion and RustRover), every time I open the IDE terminal, I get this:
+
+```
+tr: command not found
+perl: command not found
+tr: command not found
+perl: command not found
+... (indefinitely)
+```
+
+Any one else experiencing this? What's the right way to fix this? This happens with the classic and the new terminal engine.
+
+I can workaround it by pressing CTRL+C and entering zsh afterwards.

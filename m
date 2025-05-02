@@ -1,50 +1,40 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "Willy" <jemand771@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/graphite: fix test, use lib.getExe
-Date: Fri, 02 May 2025 20:16:20 +0000
-Message-ID: <403732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/graphite: fix django-admin executable name
+Date: Fri, 02 May 2025 20:16:21 +0000
+Message-ID: <403732.patch.9ce87bd9118e@nixpkgs.nixlore.dev>
+In-Reply-To: <403732@nixpkgs.nixlore.dev>
+References: <403732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403732/commits/9ce87bd9118e49fb167699e3837a3293818f660e
 X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #403336
-https://hydra.nixos.org/build/296055449
-
-`nix-build -A nixosTests.graphite` runs fine now, `nixpkgs-review` not applicable
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/graphite.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403732
-base-commit: 5f0322c330cfac28195c67b8070b342877880d13
+diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
+index 162d9ce679be..dcdb473efb27 100644
+--- a/nixos/modules/services/monitoring/graphite.nix
++++ b/nixos/modules/services/monitoring/graphite.nix
+@@ -397,7 +397,7 @@ in
+             mkdir -p ${dataDir}/{whisper/,log/webapp/}
+             chmod 0700 ${dataDir}/{whisper/,log/webapp/}
+ 
+-            ${pkgs.python3Packages.django}/bin/django-admin.py migrate --noinput
++            ${pkgs.python3Packages.django}/bin/django-admin migrate --noinput
+ 
+             chown -R graphite:graphite ${dataDir}
+ 
+@@ -407,7 +407,7 @@ in
+           # Only collect static files when graphite_web changes.
+           if ! [ "${dataDir}/current_graphite_web" -ef "${pkgs.python3Packages.graphite-web}" ]; then
+             mkdir -p ${staticDir}
+-            ${pkgs.python3Packages.django}/bin/django-admin.py collectstatic  --noinput --clear
++            ${pkgs.python3Packages.django}/bin/django-admin collectstatic  --noinput --clear
+             chown -R graphite:graphite ${staticDir}
+             ln -sfT "${pkgs.python3Packages.graphite-web}" "${dataDir}/current_graphite_web"
+           fi

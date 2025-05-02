@@ -1,85 +1,81 @@
-From: "Willy" <jemand771@gmx.net>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/graphite: use lib.getExe
-Date: Fri, 02 May 2025 20:16:22 +0000
-Message-ID: <403732.patch.67a22705e746@nixpkgs.nixlore.dev>
-In-Reply-To: <403732@nixpkgs.nixlore.dev>
-References: <403732@nixpkgs.nixlore.dev>
+Subject: python3Packages.pyopengl: Unable to find an OpenGL or GL library
+Date: Fri, 02 May 2025 20:16:55 +0000
+Message-ID: <403733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403732/commits/67a22705e746ca7026561a950f925d8f98d98929
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403733
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/graphite.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
-index dcdb473efb27..fc65c07e5dfa 100644
---- a/nixos/modules/services/monitoring/graphite.nix
-+++ b/nixos/modules/services/monitoring/graphite.nix
-@@ -292,7 +292,7 @@ in
-           serviceConfig = {
-             Slice = "system-graphite.slice";
-             RuntimeDirectory = name;
--            ExecStart = "${pkgs.python3Packages.twisted}/bin/twistd ${carbonOpts name}";
-+            ExecStart = "${lib.getExe' pkgs.python3Packages.twisted "twistd"} ${carbonOpts name}";
-             User = "graphite";
-             Group = "graphite";
-             PermissionsStartOnly = true;
-@@ -319,7 +319,7 @@ in
-           serviceConfig = {
-             Slice = "system-graphite.slice";
-             RuntimeDirectory = name;
--            ExecStart = "${pkgs.python3Packages.twisted}/bin/twistd ${carbonOpts name}";
-+            ExecStart = "${lib.getExe' pkgs.python3Packages.twisted "twistd"} ${carbonOpts name}";
-             User = "graphite";
-             Group = "graphite";
-             PIDFile = "/run/${name}/${name}.pid";
-@@ -340,7 +340,7 @@ in
-           serviceConfig = {
-             Slice = "system-graphite.slice";
-             RuntimeDirectory = name;
--            ExecStart = "${pkgs.python3Packages.twisted}/bin/twistd ${carbonOpts name}";
-+            ExecStart = "${lib.getExe' pkgs.python3Packages.twisted "twistd"} ${carbonOpts name}";
-             User = "graphite";
-             Group = "graphite";
-             PIDFile = "/run/${name}/${name}.pid";
-@@ -384,7 +384,7 @@ in
-         };
-         serviceConfig = {
-           ExecStart = ''
--            ${pkgs.python3Packages.waitress-django}/bin/waitress-serve-django \
-+            ${lib.getExe pkgs.python3Packages.waitress-django} \
-               --host=${cfg.web.listenAddress} --port=${toString cfg.web.port}
-           '';
-           User = "graphite";
-@@ -397,7 +397,7 @@ in
-             mkdir -p ${dataDir}/{whisper/,log/webapp/}
-             chmod 0700 ${dataDir}/{whisper/,log/webapp/}
- 
--            ${pkgs.python3Packages.django}/bin/django-admin migrate --noinput
-+            ${lib.getExe' pkgs.python3Packages.django "django-admin"} migrate --noinput
- 
-             chown -R graphite:graphite ${dataDir}
- 
-@@ -407,7 +407,7 @@ in
-           # Only collect static files when graphite_web changes.
-           if ! [ "${dataDir}/current_graphite_web" -ef "${pkgs.python3Packages.graphite-web}" ]; then
-             mkdir -p ${staticDir}
--            ${pkgs.python3Packages.django}/bin/django-admin collectstatic  --noinput --clear
-+            ${lib.getExe' pkgs.python3Packages.django "django-admin"} collectstatic  --noinput --clear
-             chown -R graphite:graphite ${staticDir}
-             ln -sfT "${pkgs.python3Packages.graphite-web}" "${dataDir}/current_graphite_web"
-           fi
-@@ -427,7 +427,7 @@ in
-         ];
-         environment = seyrenConfig;
-         serviceConfig = {
--          ExecStart = "${pkgs.seyren}/bin/seyren -httpPort ${toString cfg.seyren.port}";
-+          ExecStart = "${lib.getExe pkgs.seyren} -httpPort ${toString cfg.seyren.port}";
-           WorkingDirectory = dataDir;
-           User = "graphite";
-           Group = "graphite";
+- Unstable (25.05)
+
+### Describe the bug
+
+When import `pyopengl`, the following occurs:
+```
+>>> from OpenGL import GL, GLX
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/j9911b9fcyfai08v7qx0hcj0qs7jzql6-python3-3.12.9-env/lib/python3.12/site-packages/OpenGL/GL/__init__.py", line 4, in <module>
+    from OpenGL.GL.VERSION.GL_1_1 import *
+  File "/nix/store/j9911b9fcyfai08v7qx0hcj0qs7jzql6-python3-3.12.9-env/lib/python3.12/site-packages/OpenGL/GL/VERSION/GL_1_1.py", line 14, in <module>
+    from OpenGL.raw.GL.VERSION.GL_1_1 import *
+  File "/nix/store/j9911b9fcyfai08v7qx0hcj0qs7jzql6-python3-3.12.9-env/lib/python3.12/site-packages/OpenGL/raw/GL/VERSION/GL_1_1.py", line 7, in <module>
+    from OpenGL.raw.GL import _errors
+  File "/nix/store/j9911b9fcyfai08v7qx0hcj0qs7jzql6-python3-3.12.9-env/lib/python3.12/site-packages/OpenGL/raw/GL/_errors.py", line 4, in <module>
+    _error_checker = _ErrorChecker( _p, _p.GL.glGetError )
+                                        ^^^^^
+  File "/nix/store/j9911b9fcyfai08v7qx0hcj0qs7jzql6-python3-3.12.9-env/lib/python3.12/site-packages/OpenGL/platform/baseplatform.py", line 19, in __get__
+    value = self.fget(obj)
+            ^^^^^^^^^^^^^^
+  File "/nix/store/j9911b9fcyfai08v7qx0hcj0qs7jzql6-python3-3.12.9-env/lib/python3.12/site-packages/OpenGL/platform/glx.py", line 21, in GL
+    raise ImportError("Unable to find an OpenGL or GL library")
+ImportError: Unable to find an OpenGL or GL library
+>>> 
+```
+### Steps to reproduce
+
+1. `nix-shell -p "python312.withPackages (p: [p.pyopengl])"`
+2. `python3.12`
+3. `from OpenGL import GL, GLX`
+
+### Expected behaviour
+
+It should import the module content properly
+
+### System metadata
+```
+[nix-shell:~/nixpkgs]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.3, NixOS, 25.05 (Warbler), 25.05.20250424.f771eb4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.2`
+ - nixpkgs: `/nix/store/707m8gfbdyxhg1sgkiw5x9zh84ya012r-source`
+```
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403733

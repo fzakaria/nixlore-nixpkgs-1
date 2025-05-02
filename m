@@ -1,68 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python313Packages.aiohasupervisor: 0.3.0 -> 0.3.1
-Date: Fri, 02 May 2025 15:56:37 +0000
-Message-ID: <403659.patch.f319e264f422@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.pymiele: 0.2.0 -> 0.4.3
+Date: Fri, 02 May 2025 15:56:38 +0000
+Message-ID: <403659.patch.73d2143f77bf@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/f319e264f4224458e7498f105171a403bebcda05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/73d2143f77bfe75dfc0cac58696594d4fd7c90eb
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-supervisor-client/compare/refs/tags/0.3.0...refs/tags/0.3.1
-
-Changelog: https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/0.3.1
 ---
- .../python-modules/aiohasupervisor/default.nix      | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pymiele/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohasupervisor/default.nix b/pkgs/development/python-modules/aiohasupervisor/default.nix
-index 91f9a5229160..d1025c881c86 100644
---- a/pkgs/development/python-modules/aiohasupervisor/default.nix
-+++ b/pkgs/development/python-modules/aiohasupervisor/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
+index 46025035e6a2..5e6c01a2612b 100644
+--- a/pkgs/development/python-modules/pymiele/default.nix
++++ b/pkgs/development/python-modules/pymiele/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "aiohasupervisor";
--  version = "0.3.0";
-+  version = "0.3.1";
+   pname = "pymiele";
+-  version = "0.2.0";
++  version = "0.4.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -26,14 +26,12 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-supervisor-client";
-     tag = version;
--    hash = "sha256-72YRaTlgRJ8liQ1q+Hx1iCG8Av7wWk61t306fYT9gss=";
-+    hash = "sha256-CrcLyG8fpThYHFHH2w+UAlGxuqwpUCWsYUx2gaW9RLw=";
-   };
+   disabled = pythonOlder "3.11";
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
--      --replace-fail "setuptools~=68.0.0" "setuptools>=68.0.0" \
--      --replace-fail "wheel~=0.40.0" "wheel>=0.40.0"
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-   '';
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-/iUpbvD77MURTltnStm47PEqXnfVuHf4m3+h9V2cn68=";
++    hash = "sha256-o3G8+TdjPzctlq/CHYsac7aEx0hVLo1M1JLos3S9ek0=";
+   };
  
    build-system = [ setuptools ];
-@@ -53,15 +51,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  # Import issue, check with next release
--  doCheck = false;
--
-   pythonImportsCheck = [ "aiohasupervisor" ];
- 
-   meta = {
--    changelog = "https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/${src.tag}";
-     description = "Client for Home Assistant Supervisor";
-     homepage = "https://github.com/home-assistant-libs/python-supervisor-client";
-+    changelog = "https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };

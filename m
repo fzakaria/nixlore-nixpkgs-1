@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.bloat-nvim: init at 2025-04-30
-Date: Fri, 02 May 2025 06:58:53 +0000
-Message-ID: <403512.merged.1746169133@nixpkgs.nixlore.dev>
-In-Reply-To: <403512@nixpkgs.nixlore.dev>
-References: <403512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.greatfet: relax dependency on ipython
+Date: Fri, 02 May 2025 06:59:42 +0000
+Message-ID: <403451.r2811306651@nixpkgs.nixlore.dev>
+In-Reply-To: <403451@nixpkgs.nixlore.dev>
+References: <403451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403512
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403451#pullrequestreview-2811306651
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ecea3e61ee1a447c9447386e4df3596d53dd7e1.
+Approved.
+
+Reviewed-by: msanft <msanft@users.noreply.github.com>

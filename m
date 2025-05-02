@@ -1,47 +1,45 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.2.3 -> 2025.4.1
-Date: Fri, 02 May 2025 17:45:05 +0000
-Message-ID: <403694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-kadmin-rs: 0.5.3 -> 0.6.0
+Date: Fri, 02 May 2025 17:45:06 +0000
+Message-ID: <403694.patch.f77be466ad3f@nixpkgs.nixlore.dev>
+In-Reply-To: <403694@nixpkgs.nixlore.dev>
+References: <403694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403694/commits/f77be466ad3f7166cb9159fe3f07f417242283de
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.goauthentik.io/docs/releases/2025.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/python-kadmin-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403694
-base-commit: fa9ba6041862c93b96f4223cee62efb11429be6f
+diff --git a/pkgs/development/python-modules/python-kadmin-rs/default.nix b/pkgs/development/python-modules/python-kadmin-rs/default.nix
+index f7cd9f0e3980..c28412da0068 100644
+--- a/pkgs/development/python-modules/python-kadmin-rs/default.nix
++++ b/pkgs/development/python-modules/python-kadmin-rs/default.nix
+@@ -17,19 +17,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-kadmin-rs";
+-  version = "0.5.3";
++  version = "0.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "authentik-community";
+     repo = "kadmin-rs";
+     rev = "kadmin/version/${version}";
+-    hash = "sha256-JK1BwPtIdfp6fleEPyRxMBCFP2njtQebr/Wt+Dc9CYs=";
++    hash = "sha256-dtHLhiUjFqINrkIcx72tIRnaWEl15iA/q7DJ28/gPJk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+-    hash = "sha256-9LCtsX3fuRXCHu5Gd+7OB5JQZ0h6KjSOSan83KUivLQ=";
++    hash = "sha256-E/AQrhLsp86cBWz6SOukA1hbpuTogkFzDXlbH+tpInQ=";
+   };
+ 
+   buildInputs = [

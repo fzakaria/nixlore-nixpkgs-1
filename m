@@ -1,20 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: pass check-related args whenever specified
-Date: Tue, 29 Apr 2025 22:38:05 +0000
-Message-ID: <376060.c2840389864@nixpkgs.nixlore.dev>
-In-Reply-To: <376060@nixpkgs.nixlore.dev>
-References: <376060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flitter: 1.1.1 -> 1.1.3
+Date: Fri, 02 May 2025 21:39:27 +0000
+Message-ID: <376371.merged.1746221967@nixpkgs.nixlore.dev>
+In-Reply-To: <376371@nixpkgs.nixlore.dev>
+References: <376371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376060#issuecomment-2840389864
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376371
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.pygments
-@ofborg build python3Packages.torchmetrics
-@ofborg build python3Packages.mlflow
-@ofborg build python3Packages.libcst
-@ofborg build python3Packages.build
-@ofborg build python3Packages.opentelemetry-sdk
+Merged into master as 22bf0a213faa7d0308fc006447d543cfb71ad12a.

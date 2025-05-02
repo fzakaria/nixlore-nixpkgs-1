@@ -1,61 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vg: disable failing test; modernize
-Date: Fri, 02 May 2025 19:34:14 +0000
-Message-ID: <403446.c2847958615@nixpkgs.nixlore.dev>
-In-Reply-To: <403446@nixpkgs.nixlore.dev>
-References: <403446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.21.2 -> 0.21.3
+Date: Fri, 02 May 2025 19:37:37 +0000
+Message-ID: <403552.r2812773690@nixpkgs.nixlore.dev>
+In-Reply-To: <403552@nixpkgs.nixlore.dev>
+References: <403552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403446#issuecomment-2847958615
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403552#pullrequestreview-2812773690
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Works great!
 
-Command: `nixpkgs-review pr 403446`
+![icon](https://github.com/user-attachments/assets/0bb339e8-b5bd-4560-906d-25adc40e32dd)
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14801721281
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.vg
-- python312Packages.vg.dist
-- python313Packages.vg
-- python313Packages.vg.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.vg
-- python312Packages.vg.dist
-- python313Packages.vg
-- python313Packages.vg.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.vg
-- python312Packages.vg.dist
-- python313Packages.vg
-- python313Packages.vg.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.vg
-- python312Packages.vg.dist
-- python313Packages.vg
-- python313Packages.vg.dist
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

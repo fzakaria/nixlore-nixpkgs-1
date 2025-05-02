@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sbcl: 2.5.2 -> 2.5.4
-Date: Fri, 02 May 2025 18:57:48 +0000
-Message-ID: <394767.c2847891372@nixpkgs.nixlore.dev>
-In-Reply-To: <394767@nixpkgs.nixlore.dev>
-References: <394767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eigenpy: run unit tests
+Date: Fri, 02 May 2025 19:52:55 +0000
+Message-ID: <395037.rc2072083085@nixpkgs.nixlore.dev>
+In-Reply-To: <395037.patch.d5072052afd8@nixpkgs.nixlore.dev>
+References: <395037@nixpkgs.nixlore.dev> <395037.patch.d5072052afd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767#issuecomment-2847891372
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395037#discussion_r2072083085
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, like we drop old GCC versions… oh wait (we keep some EOL ones for a long time until the more picky rev-deps are all upgraded or dropped). I think it's cost-benefit all the way down, with a bit of «do old versions tend to accumulate severe vulnerabilities»
+> diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
+> @@ -31,6 +31,7 @@ buildPythonPackage rec {
+>  
+>    cmakeFlags = [
+>      "-DINSTALL_DOCUMENTATION=ON"
+
+Building this package shows a lot of
+```
+eigenpy> /nix/store/bhlxbydiiasxicqxyd3vzh502dx421ql-cmake-3.31.6/bin/ctest --force-new-ctest-process 
+eigenpy> sh: dot: command not found // <--- this x100
+```
+is it of interest to add `graphviz` to an `*inputs`? Doxygen requests it [here](https://github.com/stack-of-tasks/eigenpy/blob/a1c8ee5cfdebafaf1af8dc959f880b44bc0f7323/doc/Doxyfile.extra.in#L33) but I don't know why the output appears when the tests are run. (It could also be that nixpkgs-review is building docs for one package and testing the other package, leading to their output interleaving)

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tclPackages.vectcl,tclPackages.tcl-opencl: init
-Date: Fri, 02 May 2025 21:41:19 +0000
-Message-ID: <379191.c2848166891@nixpkgs.nixlore.dev>
-In-Reply-To: <379191@nixpkgs.nixlore.dev>
-References: <379191@nixpkgs.nixlore.dev>
+Subject: Re: google-cloud-sdk: pyopenssl >= 24.3.0 not supported
+Date: Fri, 02 May 2025 21:46:54 +0000
+Message-ID: <379291.c2848173239@nixpkgs.nixlore.dev>
+In-Reply-To: <379291@nixpkgs.nixlore.dev>
+References: <379291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379191#issuecomment-2848166891
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379291#issuecomment-2848173239
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5127
+Some components also vendor `pyOpenSSL` 24.2, which still has the old API. The problem is the `python.withPackages` in `google-cloud-sdk` which brings in a newer `pyOpenSSL`.

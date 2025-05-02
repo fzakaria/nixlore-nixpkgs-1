@@ -1,27 +1,27 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Wed, 30 Apr 2025 13:15:20 +0000
-Message-ID: <354032.rc2068642656@nixpkgs.nixlore.dev>
-In-Reply-To: <354032.rc2068054897@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev> <354032.rc2068054897@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 12:10:17 +0000
+Message-ID: <354032.rc2071522589@nixpkgs.nixlore.dev>
+In-Reply-To: <354032.rc2068078345@nixpkgs.nixlore.dev>
+References: <354032@nixpkgs.nixlore.dev> <354032.rc2068078345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r2068642656
-X-GitHub-Login: LoCrealloc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r2071522589
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird/proxy.nix b/nixos/modules/services/networking/netbird/proxy.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
+> @@ -58,10 +58,14 @@ let
 > [...]
-> +    ;
-> +  inherit (lib.types) str;
-> +  cfg = config.services.netbird.server.proxy;
-> +in
-> +{
-> +  options.services.netbird.server.proxy = {
-> +
-> +    enableNginx = mkEnableOption "Nginx reverse-proxy for the netbird signal service";
+> +      Addresses = [ cfg.relay.settings.NB_EXPOSED_ADDRESS ];
+> +      CredentialsTTL = "24h";
+> +      Secret._secret = cfg.relay.authSecretFile;
+> +    };
+>  
+>      Signal = {
+>        Proto = "https";
+> -      URI = "${cfg.domain}:443";
 
-Alright, thanks. Still, the current description focusses on the signal module, though the proxy module adds proxy functionality for all netbird components.
+This was just copied from the upstream definitions. If you enable the whole stack this will get set in `server.nix`. If you don't enable the whole stack I don't think we can set a sane default there.

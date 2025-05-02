@@ -1,22 +1,16 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unblob: 25.1.8 -> 25.4.14
-Date: Fri, 02 May 2025 06:14:32 +0000
-Message-ID: <401146.rc2071147170@nixpkgs.nixlore.dev>
-In-Reply-To: <401146.rc2070916323@nixpkgs.nixlore.dev>
-References: <401146@nixpkgs.nixlore.dev> <401146.rc2070916323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.raylib: clean & fix
+Date: Fri, 02 May 2025 07:27:01 +0000
+Message-ID: <401338.c2846551055@nixpkgs.nixlore.dev>
+In-Reply-To: <401338@nixpkgs.nixlore.dev>
+References: <401338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401146#discussion_r2071147170
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401338#issuecomment-2846551055
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -18367,8 +18367,6 @@ self: super: with self; {
->  
->    unasync = callPackage ../development/python-modules/unasync { };
->  
-> -  unblob-native = callPackage ../development/python-modules/unblob-native { };
-
-Added
+@vbgl Do you have a simple game to test the core functionalities of the bindings?
+It could be great to add it has a passthru for future maintenance

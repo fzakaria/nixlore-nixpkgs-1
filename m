@@ -1,17 +1,20 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs: update
-Date: Fri, 02 May 2025 16:03:15 +0000
-Message-ID: <403258.c2847585409@nixpkgs.nixlore.dev>
-In-Reply-To: <403258@nixpkgs.nixlore.dev>
-References: <403258@nixpkgs.nixlore.dev>
+Subject: Re: poetry: Cannot use tkinter in a poetry environment
+Date: Fri, 02 May 2025 16:08:22 +0000
+Message-ID: <403518.c2847596121@nixpkgs.nixlore.dev>
+In-Reply-To: <403518@nixpkgs.nixlore.dev>
+References: <403518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403258#issuecomment-2847585409
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403518#issuecomment-2847596121
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood, oh shoot, do you have merge permissions? Or is that separate from backporting
-
-@wegank I think we're good to merge
+```
+let
+  poetry' = poetry.override { python3 = python313; };
+in
+poetry'.withPlugins (ps: with poetry'.python.pkgs; [ tkinter ])
+```

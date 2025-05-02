@@ -1,30 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmpi: 5.0.6 -> 5.0.7
-Date: Fri, 02 May 2025 09:08:12 +0000
-Message-ID: <402993.c2846728944@nixpkgs.nixlore.dev>
-In-Reply-To: <402993@nixpkgs.nixlore.dev>
-References: <402993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pencil2d: init at 0.7.0
+Date: Fri, 02 May 2025 10:51:10 +0000
+Message-ID: <402895.rc2071440783@nixpkgs.nixlore.dev>
+In-Reply-To: <402895.rc2070511934@nixpkgs.nixlore.dev>
+References: <402895@nixpkgs.nixlore.dev> <402895.rc2070511934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402993#issuecomment-2846728944
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402895#discussion_r2071440783
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ofborg timed-out on Darwin, so I tested locally and there are a few test failure in `mpi4py`, and indeed it is stuck for me too:
-> 
-> ```
-> ython3.12-mpi4py> test/test_spawn.py FFFFFFFFFFFFFFFF.FFFFFF.FFFFFF.FFFFFF.FFFFFF          [ 74%]
-> python3.12-mpi4py> test/test_status.py ..........                                           [ 74%]
-> python3.12-mpi4py> test/test_subclass.py .......................................            [ 76%]
-> python3.12-mpi4py> test/test_threads.py ...                                                 [ 76%]
-> python3.12-mpi4py> test/test_toplevel.py .......                                            [ 77%]
-> python3.12-mpi4py> test/test_ulfm.py ................ssssssss                               [ 78%]
-> python3.12-mpi4py> test/test_util_dtlib.py .........s.........ss...                         [ 79%]
-> python3.12-mpi4py> test/test_util_pkl5.py s.s..s.ss................s.....s.s..s.ss......... [ 81%]
-> python3.12-mpi4py> .......s.....s.s..s.ss...........s.....s.....s.s..s.ss...........s.....s [ 84%]
-> python3.12-mpi4py> .....                                                                    [ 84%]
-> ```
+> diff --git a/pkgs/by-name/pe/pencil2d/package.nix b/pkgs/by-name/pe/pencil2d/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    qtmultimedia
+> +    qtsvg
+> +    qtwayland
+> +  ];
+> +
+> +  meta = {
+> +    description = "An easy, intuitive tool to make 2D hand-drawn animations";
+> +    homepage = "https://www.pencil2d.org/";
 
-This is still the same problem we had in the last attempt to update openmpi (i.e. one of the spawn tests just hangs)?
+That would be a bit redundant because the homepage links to the same site. In my experience if the app has a homepage site then download page will be its GitHub or gitlab repo.

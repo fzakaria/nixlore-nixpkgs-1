@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup_3: 3.6.4 -> 3.6.5
-Date: Fri, 02 May 2025 21:56:54 +0000
-Message-ID: <403714.merged.1746223014@nixpkgs.nixlore.dev>
-In-Reply-To: <403714@nixpkgs.nixlore.dev>
-References: <403714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobang: 1.6.1 -> 1.6.2
+Date: Fri, 02 May 2025 21:58:22 +0000
+Message-ID: <403736.r2812971035@nixpkgs.nixlore.dev>
+In-Reply-To: <403736@nixpkgs.nixlore.dev>
+References: <403736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403714
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403736#pullrequestreview-2812971035
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8baa33a8bf7457d4523fe69e57fb8bcb36c1e0cf.
+Approved.
+
+Work for me on aarch64 and x86_64
+
+Reviewed-by: dvaerum <dvaerum@users.noreply.github.com>

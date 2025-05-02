@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] benthos: 4.46.0 -> 4.51.0
-Date: Fri, 02 May 2025 20:22:27 +0000
-Message-ID: <403735.patch.5673ceb15afe@nixpkgs.nixlore.dev>
-In-Reply-To: <403735@nixpkgs.nixlore.dev>
-References: <403735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.5 -> 14.5.1
+Date: Fri, 02 May 2025 20:26:16 +0000
+Message-ID: <403730.r2812851347@nixpkgs.nixlore.dev>
+In-Reply-To: <403730@nixpkgs.nixlore.dev>
+References: <403730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403735/commits/5673ceb15afe8facd35501cb47bdc8ee932a35fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403730#pullrequestreview-2812851347
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/benthos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/be/benthos/package.nix b/pkgs/by-name/be/benthos/package.nix
-index 3be50eab068b..d68e21988b29 100644
---- a/pkgs/by-name/be/benthos/package.nix
-+++ b/pkgs/by-name/be/benthos/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "benthos";
--  version = "4.46.0";
-+  version = "4.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "redpanda-data";
-     repo = "benthos";
-     tag = "v${version}";
--    hash = "sha256-txIzW6qU4XZyvt5ndIjmYwo4D2gWlD4CjEI591k3b8s=";
-+    hash = "sha256-GOI878JBRXrJsy0MRFyW6pH4UGj6ZOOqBElLUesqZ24=";
-   };
- 
-   proxyVendor = true;
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     "cmd/benthos"
-   ];
- 
--  vendorHash = "sha256-1XEIZemPo8IuSpakTr7Zy4Jqd/vukL5ORuW/5tA6otw=";
-+  vendorHash = "sha256-S3rxNRr1O8+90VTUEFBPdo3uUftqSj8lvCNAdQNs7SQ=";
- 
-   #  doCheck = false;
- 
+Reviewed-by: felschr <felschr@users.noreply.github.com>

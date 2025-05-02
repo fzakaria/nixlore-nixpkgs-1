@@ -1,47 +1,93 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pyopengl: update libgl patching
-Date: Fri, 02 May 2025 20:52:20 +0000
-Message-ID: <403739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pyopengl: update libgl patching
+Date: Fri, 02 May 2025 20:52:21 +0000
+Message-ID: <403739.patch.79992345f466@nixpkgs.nixlore.dev>
+In-Reply-To: <403739@nixpkgs.nixlore.dev>
+References: <403739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403739/commits/79992345f46631e9016451abf69bb87af3e24423
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/403733
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyopengl/default.nix       | 48 +++++++++++--------
+ 1 file changed, 28 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403739
-base-commit: cddfd3f63663a331dff13c865be0f293ab6ffdb8
+diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
+index 6029e7f188f4..f69770c7dfac 100644
+--- a/pkgs/development/python-modules/pyopengl/default.nix
++++ b/pkgs/development/python-modules/pyopengl/default.nix
+@@ -31,26 +31,27 @@ buildPythonPackage rec {
+       # Theses lines are patching the name of dynamic libraries
+       # so pyopengl can find them at runtime.
+       substituteInPlace OpenGL/platform/glx.py \
+-        --replace '"OpenGL",' '"${pkgs.libGL}/lib/libOpenGL${ext}",' \
+-        --replace '"GL",' '"${pkgs.libGL}/lib/libGL${ext}",' \
+-        --replace '"GLU",' '"${pkgs.libGLU}/lib/libGLU${ext}",' \
+-        --replace '"GLX",' '"${pkgs.libglvnd}/lib/libGLX${ext}",' \
+-        --replace '"glut",' '"${pkgs.libglut}/lib/libglut${ext}",' \
+-        --replace '"GLESv1_CM",' '"${pkgs.libGL}/lib/libGLESv1_CM${ext}",' \
+-        --replace '"GLESv2",' '"${pkgs.libGL}/lib/libGLESv2${ext}",' \
+-        --replace '"gle",' '"${pkgs.gle}/lib/libgle${ext}",' \
+-        --replace "'EGL'" "'${pkgs.libGL}/lib/libEGL${ext}'"
++        --replace-fail "'OpenGL'"  '"${pkgs.libGL}/lib/libOpenGL${ext}"' \
++        --replace-fail '"GL",' '"${pkgs.libGL}/lib/libGL${ext}",' \
++        --replace-fail "'GL'"  '"${pkgs.libGL}/lib/libGL${ext}"' \
++        --replace-fail '"GLU",' '"${pkgs.libGLU}/lib/libGLU${ext}",' \
++        --replace-fail "'GLX'" '"${pkgs.libglvnd}/lib/libGLX${ext}"' \
++        --replace-fail '"glut",' '"${pkgs.libglut}/lib/libglut${ext}",' \
++        --replace-fail '"GLESv1_CM",' '"${pkgs.libGL}/lib/libGLESv1_CM${ext}",' \
++        --replace-fail '"GLESv2",' '"${pkgs.libGL}/lib/libGLESv2${ext}",' \
++        --replace-fail '"gle",' '"${pkgs.gle}/lib/libgle${ext}",' \
++        --replace-fail "'EGL'" "'${pkgs.libGL}/lib/libEGL${ext}'"
+       substituteInPlace OpenGL/platform/egl.py \
+-        --replace "('OpenGL','GL')" "('${pkgs.libGL}/lib/libOpenGL${ext}', '${pkgs.libGL}/lib/libGL${ext}')" \
+-        --replace "'GLU'," "'${pkgs.libGLU}/lib/libGLU${ext}'," \
+-        --replace "'glut'," "'${pkgs.libglut}/lib/libglut${ext}'," \
+-        --replace "'GLESv1_CM'," "'${pkgs.libGL}/lib/libGLESv1_CM${ext}'," \
+-        --replace "'GLESv2'," "'${pkgs.libGL}/lib/libGLESv2${ext}'," \
+-        --replace "'gle'," '"${pkgs.gle}/lib/libgle${ext}",' \
+-        --replace "'EGL'," "'${pkgs.libGL}/lib/libEGL${ext}',"
++        --replace-fail "('OpenGL','GL')" "('${pkgs.libGL}/lib/libOpenGL${ext}', '${pkgs.libGL}/lib/libGL${ext}')" \
++        --replace-fail "'GLU'," "'${pkgs.libGLU}/lib/libGLU${ext}'," \
++        --replace-fail "'glut'," "'${pkgs.libglut}/lib/libglut${ext}'," \
++        --replace-fail "'GLESv1_CM'," "'${pkgs.libGL}/lib/libGLESv1_CM${ext}'," \
++        --replace-fail "'GLESv2'," "'${pkgs.libGL}/lib/libGLESv2${ext}'," \
++        --replace-fail "'gle'," '"${pkgs.gle}/lib/libgle${ext}",' \
++        --replace-fail "'EGL'," "'${pkgs.libGL}/lib/libEGL${ext}',"
+       substituteInPlace OpenGL/platform/darwin.py \
+-        --replace "'OpenGL'," "'${pkgs.libGL}/lib/libGL${ext}'," \
+-        --replace "'GLUT'," "'${pkgs.libglut}/lib/libglut${ext}',"
++        --replace-fail "'OpenGL'," "'${pkgs.libGL}/lib/libGL${ext}'," \
++        --replace-fail "'GLUT'," "'${pkgs.libglut}/lib/libglut${ext}',"
+     ''
+     + ''
+       # https://github.com/NixOS/nixpkgs/issues/76822
+@@ -61,7 +62,7 @@ buildPythonPackage rec {
+       # The following patch put back the "name" (i.e. the path) in the
+       # list of possible files.
+       substituteInPlace OpenGL/platform/ctypesloader.py \
+-        --replace "filenames_to_try = [base_name]" "filenames_to_try = [name]"
++        --replace-fail "filenames_to_try = [base_name]" "filenames_to_try = [name]"
+     '';
+ 
+   # Need to fix test runner
+@@ -71,7 +72,14 @@ buildPythonPackage rec {
+   doCheck = false; # does not affect pythonImportsCheck
+ 
+   # OpenGL looks for libraries during import, making this a somewhat decent test of the flaky patching above.
+-  pythonImportsCheck = "OpenGL";
++  pythonImportsCheck =
++    [
++      "OpenGL"
++      "OpenGL.GL"
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      "OpenGL.GLX"
++    ];
+ 
+   meta = with lib; {
+     homepage = "https://mcfletch.github.io/pyopengl/";

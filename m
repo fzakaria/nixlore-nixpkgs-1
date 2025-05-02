@@ -1,17 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
-Date: Fri, 02 May 2025 11:52:39 +0000
-Message-ID: <402787.r2811832544@nixpkgs.nixlore.dev>
-In-Reply-To: <402787@nixpkgs.nixlore.dev>
-References: <402787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.40.0 -> 0.41.1
+Date: Fri, 02 May 2025 12:47:29 +0000
+Message-ID: <402738.c2847124680@nixpkgs.nixlore.dev>
+In-Reply-To: <402738@nixpkgs.nixlore.dev>
+References: <402738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#pullrequestreview-2811832544
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402738#issuecomment-2847124680
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+https://github.com/Infisical/infisical/releases/tag/infisical-cli%2Fv0.41.1 released

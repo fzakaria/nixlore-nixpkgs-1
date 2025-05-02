@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "kenshineto" <kenshineto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unofficial-homestuck-collection: init at 2.7.2
-Date: Fri, 02 May 2025 15:01:36 +0000
-Message-ID: <395534.rc2071745295@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 15:03:57 +0000
+Message-ID: <395534.rc2071748488@nixpkgs.nixlore.dev>
 In-Reply-To: <395534.rc2071724945@nixpkgs.nixlore.dev>
 References: <395534@nixpkgs.nixlore.dev> <395534.rc2071724945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#discussion_r2071745295
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#discussion_r2071748488
+X-GitHub-Login: kenshineto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +appimageTools.wrapType2 {
 
-So, can't we wait for the rewrite before adding this to Nixpkgs? We'd avoid adding a known-vulnerable package that way.
+The rewrite was announced. There is no information if it was even started, or how long it's along. This package is already in active use by the entire homestuck community, as its the only way to truly be part of it. The official website has been broken for years, so without this program users cannot read the web comic.

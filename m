@@ -1,26 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yojimbo: 1.1 -> 1.2.3
-Date: Fri, 02 May 2025 22:28:01 +0000
-Message-ID: <403573.c2848218074@nixpkgs.nixlore.dev>
-In-Reply-To: <403573@nixpkgs.nixlore.dev>
-References: <403573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.46 -> 0.6.47
+Date: Fri, 02 May 2025 22:30:02 +0000
+Message-ID: <403642.r2813002952@nixpkgs.nixlore.dev>
+In-Reply-To: <403642@nixpkgs.nixlore.dev>
+References: <403642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403573#issuecomment-2848218074
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403642#pullrequestreview-2813002952
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403573`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yojimbo
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

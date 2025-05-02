@@ -1,48 +1,63 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vinegar: fix missing wine binary from PATH
-Date: Fri, 02 May 2025 12:48:34 +0000
-Message-ID: <403617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vinegar: use finalAttrs
+Date: Fri, 02 May 2025 12:48:35 +0000
+Message-ID: <403617.patch.d4f59b601f38@nixpkgs.nixlore.dev>
+In-Reply-To: <403617@nixpkgs.nixlore.dev>
+References: <403617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403617/commits/d4f59b601f38106454a4b7e59e8ceabcdabc9724
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wine64 binary is not available on the latest versions
-of wine64 staging, but vinegar still looks for it
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vi/vinegar/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403617
-base-commit: 4be4d7a7758d92d60a092a503c93a381f95c71b1
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 8a6bb7daf1fc..63351c4c8787 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -53,14 +53,14 @@ let
+         ];
+       });
+ in
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "vinegar";
+   version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7rc6LKZx0OOZDedtTpHIQT4grx1FejRiVnJnVDUddy4=";
+   };
+ 
+@@ -133,7 +133,7 @@ buildGoModule rec {
+           winetricks
+         ]
+       } \
+-      --prefix PUREGOTK_LIB_FOLDER : ${passthru.libraryPath}/lib
++      --prefix PUREGOTK_LIB_FOLDER : ${finalAttrs.passthru.libraryPath}/lib
+   '';
+ 
+   passthru = {
+@@ -155,7 +155,7 @@ buildGoModule rec {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/vinegarhq/vinegar/releases/tag/v${version}";
++    changelog = "https://github.com/vinegarhq/vinegar/releases/tag/v${finalAttrs.version}";
+     description = "Open-source, minimal, configurable, fast bootstrapper for running Roblox Studio on Linux";
+     homepage = "https://github.com/vinegarhq/vinegar";
+     license = lib.licenses.gpl3Only;
+@@ -164,4 +164,4 @@ buildGoModule rec {
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = [ lib.sourceTypes.fromSource ];
+   };
+-}
++})

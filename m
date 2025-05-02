@@ -1,15 +1,17 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: open-webui
-Date: Fri, 02 May 2025 21:32:20 +0000
-Message-ID: <403524.c2848155488@nixpkgs.nixlore.dev>
-In-Reply-To: <403524@nixpkgs.nixlore.dev>
-References: <403524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.tcl-lmdb: init at 0.5.0
+Date: Fri, 02 May 2025 21:41:19 +0000
+Message-ID: <403399.c2848166905@nixpkgs.nixlore.dev>
+In-Reply-To: <403399@nixpkgs.nixlore.dev>
+References: <403399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403524#issuecomment-2848155488
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403399#issuecomment-2848166905
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interestingly enough this pr https://github.com/NixOS/nixpkgs/pull/367756 seems to be done for python312. is your flake pointing to unstable?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5127

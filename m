@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crawlTiles: 0.32.1 -> 0.33.0
-Date: Fri, 02 May 2025 17:01:36 +0000
-Message-ID: <403676.patch.3d849a9f7375@nixpkgs.nixlore.dev>
-In-Reply-To: <403676@nixpkgs.nixlore.dev>
-References: <403676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] freetube: 0.23.4 -> 0.23.5
+Date: Fri, 02 May 2025 17:01:51 +0000
+Message-ID: <403677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403676/commits/3d849a9f73757e28974890062ab66fe342740fc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403677
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/crawl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #403295.
 
-diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-index 81e8f826e509..11b4fd74bc07 100644
---- a/pkgs/games/crawl/default.nix
-+++ b/pkgs/games/crawl/default.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crawl${lib.optionalString tileMode "-tiles"}";
--  version = "0.32.1";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "crawl";
-     repo = "crawl";
-     rev = version;
--    hash = "sha256-jhjFC8+A2dQomMwKZPSiEViXeQpty2Dk9alDcNsLvq0=";
-+    hash = "sha256-aMLUHh2LVCztMsywHWz5bEF9mB3oA5iWSBZsK6lLcTk=";
-   };
- 
-   # Patch hard-coded paths and remove force library builds
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403677
+base-commit: 464d4316a5725f9a5e8ea2aea59bab78283861c3

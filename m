@@ -1,15 +1,19 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elektroid: 3.2 -> 3.2.3
-Date: Fri, 02 May 2025 15:43:55 +0000
-Message-ID: <403566.c2847545204@nixpkgs.nixlore.dev>
-In-Reply-To: <403566@nixpkgs.nixlore.dev>
-References: <403566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: refactor lib.attrsets.{mapAttrs', mapAttrsToList} and mapAttrs'' in the strongswan-swanctl module
+Date: Fri, 02 May 2025 15:47:24 +0000
+Message-ID: <403581.r2812348610@nixpkgs.nixlore.dev>
+In-Reply-To: <403581@nixpkgs.nixlore.dev>
+References: <403581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403566#issuecomment-2847545204
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403581#pullrequestreview-2812348610
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still builds, still opens the GUI (I no longer use this package in anger).
+Approved.
+
+If it looks good to at least one of @Artturin or @infinisil let's merge. I suspect it will.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

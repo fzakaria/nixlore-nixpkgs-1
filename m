@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-utils: disable flaky test
-Date: Fri, 02 May 2025 21:10:59 +0000
-Message-ID: <403727.merged.1746220259@nixpkgs.nixlore.dev>
-In-Reply-To: <403727@nixpkgs.nixlore.dev>
-References: <403727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: Add enable option
+Date: Fri, 02 May 2025 21:14:09 +0000
+Message-ID: <403687.r2812917119@nixpkgs.nixlore.dev>
+In-Reply-To: <403687@nixpkgs.nixlore.dev>
+References: <403687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403687#pullrequestreview-2812917119
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f915728485077da2418215bfe0c58f0123446083.
+Approved.
+
+Ran on real arm machine closure, worked as expected.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

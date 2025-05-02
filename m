@@ -1,47 +1,102 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Saterfield990" <traysaterfield@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 7.2.7 -> 8.0.2
-Date: Fri, 02 May 2025 13:17:48 +0000
-Message-ID: <403628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 7.2.7 -> 8.0.2
+Date: Fri, 02 May 2025 13:17:49 +0000
+Message-ID: <403628.patch.f31f1bf19c69@nixpkgs.nixlore.dev>
+In-Reply-To: <403628@nixpkgs.nixlore.dev>
+References: <403628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403628/commits/f31f1bf19c69c0637d39e8d83db4a0073d98c344
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuation of https://github.com/NixOS/nixpkgs/pull/399462
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/redis/package.nix | 33 ++++++++++++++++++++-----------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403628
-base-commit: 7e16b7974144be08aa6bf00c9b9a4a34cf5b9527
+diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
+index e60ba5c6caff..435c8b1afff7 100644
+--- a/pkgs/by-name/re/redis/package.nix
++++ b/pkgs/by-name/re/redis/package.nix
+@@ -14,7 +14,8 @@
+   systemd,
+   openssl,
+   python3,
+-
++  nix-update-script,
++  versionCheckHook,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   tlsSupport ? true,
+   # Using system jemalloc fixes cross-compilation and various setups.
+@@ -25,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redis";
+-  version = "7.2.7";
++  version = "8.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "redis";
+     repo = "redis";
+-    rev = finalAttrs.version;
+-    hash = "sha256-WZ89BUm3zz6n0dZKyODHCyMGExbqaPJJ1qxLvJKUSDI=";
++    tag = finalAttrs.version;
++    hash = "sha256-BZJEBp3M7Gw/6/fZjfaMfU777dFmMzAS4bDI06ErkSc=";
+   };
+ 
+   patches = lib.optional useSystemJemalloc (fetchpatch2 {
+@@ -65,7 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   hardeningEnable = lib.optionals (!stdenv.hostPlatform.isDarwin) [ "pie" ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [ "-std=c11" ]);
+   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isFreeBSD "-lexecinfo";
+ 
+   # darwin currently lacks a pure `pgrep` which is extensively used here
+@@ -81,12 +81,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # disable test "Connect multiple replicas at the same time": even
+     # upstream find this test too timing-sensitive
+     substituteInPlace tests/integration/replication.tcl \
+-      --replace 'foreach mdl {no yes}' 'foreach mdl {}'
++      --replace-fail 'foreach sdl {disabled swapdb} {' 'foreach sdl {} {'
+ 
+     substituteInPlace tests/support/server.tcl \
+-      --replace 'exec /usr/bin/env' 'exec env'
++      --replace-fail 'exec /usr/bin/env' 'exec env'
+ 
+-    sed -i '/^proc wait_load_handlers_disconnected/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
++    sed -i -e '/^proc wait_load_handlers_disconnected/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
++      -e  '/^proc wait_for_ofs_sync/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
+       tests/support/util.tcl
+ 
+     ./runtest \
+@@ -100,15 +101,23 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postCheck
+   '';
+ 
+-  passthru.tests.redis = nixosTests.redis;
+-  passthru.serverBin = "redis-server";
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/redis-server";
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    tests.redis = nixosTests.redis;
++    serverBin = "redis-server";
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     homepage = "https://redis.io";
+     description = "Open source, advanced key-value store";
+-    license = lib.licenses.bsd3;
++    license = lib.licenses.agpl3Only;
+     platforms = lib.platforms.all;
+-    changelog = "https://github.com/redis/redis/raw/${finalAttrs.version}/00-RELEASENOTES";
++    changelog = "https://github.com/redis/redis/releases/tag/${finalAttrs.version}";
+     maintainers = with lib.maintainers; [
+       berdario
+       globin

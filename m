@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python313Packages.bluetooth-auto-recovery: 1.4.5 -> 1.5.1
-Date: Fri, 02 May 2025 15:56:28 +0000
-Message-ID: <403659.patch.797d7c9363a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python313Packages.habluetooth: 3.38.0 -> 3.48.2
+Date: Fri, 02 May 2025 15:56:29 +0000
+Message-ID: <403659.patch.672a93d7041b@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/797d7c9363a2d0df35622be8009e105516ffd7ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/672a93d7041bdd770212f38cd316436710c06262
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/compare/refs/tags/v1.4.5...refs/tags/v1.5.1
+Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.38.0...refs/tags/v3.48.2
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.5.1/CHANGELOG.md
+Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.48.2/CHANGELOG.md
 ---
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
+ pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index 877565fdb7c4..a31b14d33aa6 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
+index 010934f47b71..895aaa2ba5a6 100644
+--- a/pkgs/development/python-modules/habluetooth/default.nix
++++ b/pkgs/development/python-modules/habluetooth/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "1.4.5";
-+  version = "1.5.1";
+   pname = "habluetooth";
+-  version = "3.38.0";
++  version = "3.48.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.11";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
-     repo = "bluetooth-auto-recovery";
+     repo = "habluetooth";
      tag = "v${version}";
--    hash = "sha256-yh0Gf8veT5VCk05Y7QyxoCz0NHnVRj8HJLTbnvi+9C8=";
-+    hash = "sha256-p8xuYmU0gXQYnPdTzzJTyQTYuShzPa/twD8r5HNEsN4=";
+-    hash = "sha256-eqsWm5g/D94NgoBbfh3uudcUOs4aekg4nHw2fODtTOA=";
++    hash = "sha256-zhvsw8b4IkD0hB0Mhn/AKEYhFyPbOMbouEbpHbwNTo8=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [

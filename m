@@ -1,58 +1,65 @@
 From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] gnomeExtensions/update: introduce `--skip-fetch` option
-Date: Fri, 02 May 2025 10:01:41 +0000
-Message-ID: <403591.patch.183ac16f95d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] gnomeExtensions/README: Split adding a new set and GNOME bumps
+Date: Fri, 02 May 2025 10:01:42 +0000
+Message-ID: <403591.patch.cbf5af8d7fa4@nixpkgs.nixlore.dev>
 In-Reply-To: <403591@nixpkgs.nixlore.dev>
 References: <403591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591/commits/183ac16f95d8ac1e092ac7de1366492333a5818d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591/commits/cbf5af8d7fa42389e9af5fc2702039ce9332c303
 X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The former can be done independently on `master`.
+The latter might be a longer process in a separate branch.
 ---
- .../gnome/extensions/update-extensions.py     | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome/extensions/README.md | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-index 9e9a4a988c55..d5f450c92ac7 100755
---- a/pkgs/desktops/gnome/extensions/update-extensions.py
-+++ b/pkgs/desktops/gnome/extensions/update-extensions.py
-@@ -4,6 +4,7 @@
- import base64
- import json
- import logging
-+import argparse
- import subprocess
- import urllib.error
- import urllib.request
-@@ -350,14 +351,22 @@ def find_collisions(
+diff --git a/pkgs/desktops/gnome/extensions/README.md b/pkgs/desktops/gnome/extensions/README.md
+index 5586aae403dd..3401efa6f739 100644
+--- a/pkgs/desktops/gnome/extensions/README.md
++++ b/pkgs/desktops/gnome/extensions/README.md
+@@ -1,6 +1,6 @@
+ # GNOME Shell extensions
  
- def main() -> None:
-     logging.basicConfig(level=logging.DEBUG)
-+    parser = argparse.ArgumentParser()
-+    parser.add_argument(
-+        "--skip-fetch",
-+        action="store_true",
-+        help="Skip fetching extensions. When this option is set, the script does not fetch extensions from the internet, but checks for name collisions.",
-+    )
-+    args = parser.parse_args()
+-All extensions are packaged automatically. They can be found in the `pkgs.gnomeXYExtensions` for XY being a GNOME version. The package names are the extension’s UUID, which can be a bit unwieldy to use. `pkgs.gnomeExtensions` is a set of manually curated extensions that match the current `gnome.gnome-shell` versions. Their name is human-friendly, compared to the other extensions sets. Some of its extensions are manually packaged.
++All extensions are packaged automatically. They can be found in the `pkgs.gnomeXYExtensions` for XY being a GNOME version. The package names are the extension’s UUID, which can be a bit unwieldy to use. `pkgs.gnomeExtensions` is a set of manually curated extensions that match the current `pkgs.gnome-shell` versions. Their name is human-friendly, compared to the other extensions sets. Some of its extensions are manually packaged.
  
--    processed_extensions = fetch_extensions()
-+    if not args.skip_fetch:
-+        processed_extensions = fetch_extensions()
+ ## Automatically packaged extensions
  
--    serialize_extensions(processed_extensions)
-+        serialize_extensions(processed_extensions)
+@@ -8,19 +8,24 @@ The actual packages are created by `buildGnomeExtension.nix`, provided the corre
  
--    logging.info(
--        f"Done. Writing results to extensions.json ({len(processed_extensions)} extensions in total)"
--    )
-+        logging.info(
-+            f"Done. Writing results to extensions.json ({len(processed_extensions)} extensions in total)"
-+        )
+ ### Extensions updates
  
-     with open(updater_dir_path / "extensions.json", "r") as out:
-         extensions = json.load(out)
+-For everyday updates,
++#### For everyday updates,
+ 
+ 1. Run `update-extensions.py`.
+ 2. Update `extensionRenames.nix` according to the comment at the top.
+ 
+-For GNOME updates,
++#### To package the extensions for new GNOME version,
+ 
+-1. Add a new `gnomeXYExtensions` set
+-2. Remove old ones for GNOME versions we don’t want to support any more
+-3. Update `supported_versions` in `./update-extensions.py` and re-run it
+-4. Change `gnomeExtensions` to the new version
+-5. Update `./extensionsRenames.nix` accordingly
+-6. Update `all-packages.nix` accordingly (grep for `gnomeExtensions`)
++1. Add a new `gnomeXYExtensions` set in `default.nix`.
++2. Update `all-packages.nix` accordingly. (grep for `gnomeExtensions`)
++3. Update `supported_versions` in `update-extensions.py`.
++4. Follow the [For everyday updates](#for-everyday-updates) section.
++
++#### For GNOME updates,
++
++1. Follow the [To package the extensions for new GNOME version](#to-package-the-extensions-for-new-gnome-version) section if required.
++2. Update `versions_to_merge` variable in `./update-extensions.py`.
++3. Run `update-extensions.py --skip-fetch`, and update `extensionRenames.nix` according to the comment at the top.
++4. Update `gnomeExtensions` in `default.nix` to the new versions.
+ 
+ ## Manually packaged extensions
+ 

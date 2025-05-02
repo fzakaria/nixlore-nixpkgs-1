@@ -1,17 +1,21 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.22.2 -> 1.22.3
-Date: Fri, 02 May 2025 16:43:22 +0000
-Message-ID: <403568.r2812466399@nixpkgs.nixlore.dev>
-In-Reply-To: <403568@nixpkgs.nixlore.dev>
-References: <403568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] maintainers: add superherointj
+Date: Fri, 02 May 2025 16:44:37 +0000
+Message-ID: <403649.c2847663731@nixpkgs.nixlore.dev>
+In-Reply-To: <403649@nixpkgs.nixlore.dev>
+References: <403649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403568#pullrequestreview-2812466399
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403649#issuecomment-2847663731
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> why did you include yourself as a maintainer of those extensions?
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+I want to maintain packages I am actively using.
+
+> I'm the sole maintainer of the C# and C# DevKit extensions 
+
+Thanks for your continued work.

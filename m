@@ -1,47 +1,54 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] blender: 4.4.1 -> 4.4.3; add updateScript; update OptiX to match upstream
-Date: Fri, 02 May 2025 22:46:15 +0000
-Message-ID: <403769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] blender: add updateScript
+Date: Fri, 02 May 2025 22:46:16 +0000
+Message-ID: <403769.patch.c680dc2c3c61@nixpkgs.nixlore.dev>
+In-Reply-To: <403769@nixpkgs.nixlore.dev>
+References: <403769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403769/commits/c680dc2c3c614e59876b86f1cf3aad4687549822
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Tested CUDA build and render
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change srcs -> src otherwise nix-update does not update the hash; we
+don’t need srcs anymore, anyway, as there is now only one.
 ---
+ pkgs/by-name/bl/blender/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403769
-base-commit: 429c338e1585c6f7af1076c3cd3825b2a4a2e1a3
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index 95f7ca7ddfc8..a58eb975eefc 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -53,6 +53,7 @@
+   llvmPackages,
+   makeWrapper,
+   mesa,
++  nix-update-script,
+   openUsdSupport ? !stdenv.hostPlatform.isDarwin,
+   openal,
+   opencollada-blender,
+@@ -114,7 +115,7 @@ stdenv'.mkDerivation (finalAttrs: {
+   pname = "blender";
+   version = "4.4.1";
+ 
+-  srcs = fetchzip {
++  src = fetchzip {
+     name = "source";
+     url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
+     hash = "sha256-5MsJ7UFpwwtaq905CiTkas/qPYOaeiacSSl3qu9h5w0=";
+@@ -414,6 +415,12 @@ stdenv'.mkDerivation (finalAttrs: {
+         }], check=True)  # noqa: E501
+       '';
+     };
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--url=https://projects.blender.org/blender/blender"
++      ];
++    };
+   };
+ 
+   meta = {

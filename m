@@ -1,19 +1,37 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.1 -> 2.3.2
-Date: Fri, 02 May 2025 13:03:28 +0000
-Message-ID: <403467.r2811960206@nixpkgs.nixlore.dev>
-In-Reply-To: <403467@nixpkgs.nixlore.dev>
-References: <403467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: 2.24.1 -> 2.24.2
+Date: Fri, 02 May 2025 13:08:00 +0000
+Message-ID: <403509.r2811969585@nixpkgs.nixlore.dev>
+In-Reply-To: <403509@nixpkgs.nixlore.dev>
+References: <403509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403467#pullrequestreview-2811960206
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403509#pullrequestreview-2811969585
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I've been looking forward to Linux 6.14 support!
+## `nixpkgs-review` result
 
-Reviewed-by: aij <aij@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403509`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vuetorrent
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vuetorrent
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

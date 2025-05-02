@@ -1,43 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python313Packages.uiprotect: 7.5.5 -> 7.6.0
-Date: Fri, 02 May 2025 15:56:54 +0000
-Message-ID: <403659.patch.97bddcc5716e@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python313Packages.vacuum-map-parser-base: 0.1.3 -> 0.1.5
+Date: Fri, 02 May 2025 15:56:55 +0000
+Message-ID: <403659.patch.15bde76e5cab@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/97bddcc5716ee423ed67213711d9c757b6bfcf74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/15bde76e5cabbfc7797a96148e2834853cce2ce9
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uilibs/uiprotect/compare/refs/tags/v7.5.5...refs/tags/v7.6.0
+Diff: https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base/compare/refs/tags/v0.1.3...refs/tags/v0.1.5
 
-Changelog: https://github.com/uilibs/uiprotect/blob/v7.6.0/CHANGELOG.md
+Changelog: https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base/releases/tag/v0.1.5
 ---
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/vacuum-map-parser-base/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index c8f296084fc3..a0b53af1269e 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -40,7 +40,7 @@
+diff --git a/pkgs/development/python-modules/vacuum-map-parser-base/default.nix b/pkgs/development/python-modules/vacuum-map-parser-base/default.nix
+index 10b2af6260e8..4470581880f3 100644
+--- a/pkgs/development/python-modules/vacuum-map-parser-base/default.nix
++++ b/pkgs/development/python-modules/vacuum-map-parser-base/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "uiprotect";
--  version = "7.5.5";
-+  version = "7.6.0";
+   pname = "vacuum-map-parser-base";
+-  version = "0.1.3";
++  version = "0.1.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "uilibs";
-     repo = "uiprotect";
+   disabled = pythonOlder "3.11";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "PiotrMachowski";
+     repo = "Python-package-${pname}";
      tag = "v${version}";
--    hash = "sha256-+acG6vNBOLSIoM8wFQjWOh3PhwUI+/wcjMf7InDt8IA=";
-+    hash = "sha256-jFRBupuP0T/6e07qdJmzcz7P/IAYbY1+QxF6ErsFox0=";
+-    hash = "sha256-wX7RsJKSNZmi6uIDqsKxWe8VaYJPg4I3pwHHckMUOw4=";
++    hash = "sha256-jB3/m2qlaDnc9fVTlM0wR2ROZmJQ1h6a+awauOa312g=";
    };
  
-   build-system = [ poetry-core ];
+   postPatch = ''
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     homepage = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base";
+     description = "Common code for vacuum map parsers";
+-    changelog = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base/releases/tag/v${version}";
++    changelog = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base/releases/tag/${src.tag}";
+     maintainers = with maintainers; [ jamiemagee ];
+     license = licenses.asl20;
+   };

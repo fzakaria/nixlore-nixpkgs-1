@@ -1,54 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libconfig: backport test fix for 32-bit systems
-Date: Fri, 02 May 2025 05:33:23 +0000
-Message-ID: <403543.patch.8c70e1a831da@nixpkgs.nixlore.dev>
-In-Reply-To: <403543@nixpkgs.nixlore.dev>
-References: <403543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.essentials: disable broken tests on darwin
+Date: Fri, 02 May 2025 05:33:56 +0000
+Message-ID: <403529.c2846398932@nixpkgs.nixlore.dev>
+In-Reply-To: <403529@nixpkgs.nixlore.dev>
+References: <403529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403543/commits/8c70e1a831da8455b70260ac51bcc7e248fc04ae
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403529#issuecomment-2846398932
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change testsuite fails on
-`i686Linux.libconfig` as:
+## `nixpkgs-review` result
 
-    files "temp.cfg" and "./testdata/binhex.cfg" differ starting at line 5, char 12
-    tests.c:55: failed assert: ("temp.cfg") ["temp.cfg"] ==txtfile (output_file) ["./testdata/binhex.cfg"]
-    [FAIL] BinaryAndHex
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403529`
+
 ---
- pkgs/by-name/li/libconfig/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libconfig/package.nix b/pkgs/by-name/li/libconfig/package.nix
-index dcca5671a92a..97a81eb7456b 100644
---- a/pkgs/by-name/li/libconfig/package.nix
-+++ b/pkgs/by-name/li/libconfig/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   # This also disables building tests.
-   # on static windows cross-compile they fail to build
-   doCheck ? with stdenv.hostPlatform; !(isWindows && isStatic),
-@@ -16,6 +17,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-BR4V3Q6QfESQXzF5M/VIcxTypW6MZybIMEzpkIhIUKo=";
-   };
- 
-+  patches = [
-+    # Fix tests on i686-linux:
-+    #   https://github.com/hyperrealm/libconfig/pull/260
-+    # TODO: remove with a next release
-+    (fetchpatch {
-+      name = "32-bit-tests.patch";
-+      url = "https://github.com/hyperrealm/libconfig/commit/b90c45a18110fcca415d00a98ff79c908c42544b.patch";
-+      hash = "sha256-8CihXbpKx0Rn0CFxyP6+f6m8vUYehCl/1EtTo98VpfM=";
-+    })
-+  ];
-+
-   inherit doCheck;
- 
-   configureFlags =
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist

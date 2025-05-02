@@ -1,19 +1,17 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olm: unbreak on clang
-Date: Fri, 02 May 2025 20:29:25 +0000
-Message-ID: <403630.r2812856048@nixpkgs.nixlore.dev>
-In-Reply-To: <403630@nixpkgs.nixlore.dev>
-References: <403630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.165.0 -> 3.167.0
+Date: Fri, 02 May 2025 20:30:50 +0000
+Message-ID: <403633.r2812858123@nixpkgs.nixlore.dev>
+In-Reply-To: <403633@nixpkgs.nixlore.dev>
+References: <403633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403630#pullrequestreview-2812856048
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403633#pullrequestreview-2812858123
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The effective change seems to be a duplicate of #381493. As wrote in the other PR, I am generally fine with this. Since the other PR has stalled, let's continue with this one.
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 12.1.3 -> 12.1.4
-Date: Fri, 02 May 2025 21:52:51 +0000
-Message-ID: <403753.patch.554b3ffbf1df@nixpkgs.nixlore.dev>
-In-Reply-To: <403753@nixpkgs.nixlore.dev>
-References: <403753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poptracker: fix sdl2-compat compat, unbreak
+Date: Fri, 02 May 2025 21:54:36 +0000
+Message-ID: <403679.c2848182117@nixpkgs.nixlore.dev>
+In-Reply-To: <403679@nixpkgs.nixlore.dev>
+References: <403679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403753/commits/554b3ffbf1dfa196ae7232c5fa6fc4469d18d992
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403679#issuecomment-2848182117
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index 8d8ecd0c4da1..a2bb45fbe751 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -10,16 +10,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "12.1.3";
-+  version = "12.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-JwEeH3oMiiIa1awLwOrtGfkwN3srhPErkpHaAJ2IFVE=";
-+    hash = "sha256-qFjDbrCqX68ZU+l7ZDADbEyulGk6VY5s92PyfSAum00=";
-   };
- 
--  vendorHash = "sha256-3wwv+g9VsNzqgj1m9fea6OhWzbU203I8CPXcJRyWEpg=";
-+  vendorHash = "sha256-JEi6r5jmXBah+aPr12GxRtLCqJOH/t+zzSDmWqkzHIk=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403679`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- poptracker

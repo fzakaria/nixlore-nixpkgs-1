@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/53] haskellPackages: Stackage 23.17 -> 23.19
-Date: Fri, 02 May 2025 10:24:20 +0000
-Message-ID: <401105.rc2071413659@nixpkgs.nixlore.dev>
-In-Reply-To: <401105.patch.bc05eaf7360c@nixpkgs.nixlore.dev>
-References: <401105@nixpkgs.nixlore.dev> <401105.patch.bc05eaf7360c@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 10:27:06 +0000
+Message-ID: <401105.rc2071416482@nixpkgs.nixlore.dev>
+In-Reply-To: <401105.rc2071413659@nixpkgs.nixlore.dev>
+References: <401105@nixpkgs.nixlore.dev> <401105.rc2071413659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105#discussion_r2071413659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401105#discussion_r2071416482
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  - accelerate-random # failure in job https://hydra.nixos.org/build/296049869 at 2025-05-02
 > +  - accelerate-utility # failure in job https://hydra.nixos.org/build/296049871 at 2025-05-02
 
-Seems like those are actually maintained packages, that only showed up as failed very recently. Should we ping the maintainer / try to fix them first? Not sure whether anyone did look into them, I did not.
+Ah, this was part of #401552, which says that it was 4 years outdated. So I'd say it's fine that those break for now, they don't *really* seem to be maintained...
+
+(and they were transitively broken before, so no difference)

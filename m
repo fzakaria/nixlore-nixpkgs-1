@@ -1,15 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.peek-nvim: build JS
-Date: Fri, 02 May 2025 17:44:04 +0000
-Message-ID: <403252.r2812573183@nixpkgs.nixlore.dev>
-In-Reply-To: <403252@nixpkgs.nixlore.dev>
-References: <403252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ypy-websocket: disable failing test
+Date: Fri, 02 May 2025 17:46:08 +0000
+Message-ID: <403461.rc2071951430@nixpkgs.nixlore.dev>
+In-Reply-To: <403461.rc2071135489@nixpkgs.nixlore.dev>
+References: <403461@nixpkgs.nixlore.dev> <403461.rc2071135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403252#pullrequestreview-2812573183
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403461#discussion_r2071951430
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to check this actually works in practice, but the diff looks good.
+> diff --git a/pkgs/development/python-modules/ypy-websocket/default.nix b/pkgs/development/python-modules/ypy-websocket/default.nix
+> @@ -18,8 +18,6 @@ buildPythonPackage rec {
+>    version = "0.12.4";
+>    format = "pyproject";
+>  
+> -  disabled = pythonOlder "3.7";
+
+Done

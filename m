@@ -1,37 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "orsolli" <orsolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Thu, 01 May 2025 19:39:46 +0000
-Message-ID: <386513.rc2070710326@nixpkgs.nixlore.dev>
-In-Reply-To: <386513.patch.e1e072bf0395@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev> <386513.patch.e1e072bf0395@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
+Date: Fri, 02 May 2025 07:27:43 +0000
+Message-ID: <386514.rc2071213635@nixpkgs.nixlore.dev>
+In-Reply-To: <386514@nixpkgs.nixlore.dev>
+References: <386514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r2070710326
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#discussion_r2071213635
+X-GitHub-Login: orsolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-> @@ -3,22 +3,64 @@
+> diff --git a/pkgs/by-name/de/decibels/package.nix b/pkgs/by-name/de/decibels/package.nix
+> @@ -60,16 +55,18 @@ stdenv.mkDerivation rec {
 > [...]
-> +    concatTo _pathsArray enabledTestPaths
-> +    for path in "${_pathsArray[@]}"; do
-> +        if [[ "$path" =~ "::" ]]; then
-> +            flagsArray+=("$path")
-> +        else
-> +            # The `|| kill "$$"` trick propagates the errors from the process substitutiton subshell,
-> +            # which is suggested by a StackOverflow answer: https://unix.stackexchange.com/a/217643
-> +            readarray -t -O"${#flagsArray[@]}" flagsArray < <(@pythonCheckInterpreter@ - "$path" <<EOF || kill "$$")
+>      description = "Play audio files";
+> -    homepage = "https://gitlab.gnome.org/GNOME/Incubator/decibels";
+> -    changelog = "https://gitlab.gnome.org/GNOME/decibels/-/blob/${version}/NEWS?ref_type=tags";
+> +    homepage = "https://gitlab.gnome.org/GNOME/decibels";
+> +    changelog = "https://gitlab.gnome.org/GNOME/decibels/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
+>      license = lib.licenses.gpl3Only;
+> -    teams = [ lib.teams.gnome-circle ];
+> +    teams = [ lib.teams.gnome lib.teams.gnome-circle ];
 
-I'm afraid this doesn't work as expected,
-
-In a [random hydra log](https://hydra.nixos.org/build/296020849/nixlog/1), I found this error:
-
+Formatter is complaining.
+amend! decibels: Add GNOME team as maintainers
+```suggestion
+    teams = [
+      lib.teams.gnome
+      lib.teams.gnome-circle
+    ];
 ```
-/nix/store/l3797z8ybpgk14ara7z0ld4hsnrpnvyv-pytest-check-hook/nix-support/setup-hook: line 41: warning: command substitution: 1 unterminated here-document
-```
-
-This makes sense - the here doc starts in the subshell, but ends outside.
-
-What I am confused about even more is the fact that this doesn't break the build at this stage, yet.
+I think this is the correct formatting according to the logs I read yesterday

@@ -1,29 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.parfive: build from source
-Date: Fri, 02 May 2025 19:39:33 +0000
-Message-ID: <403720.c2847970634@nixpkgs.nixlore.dev>
-In-Reply-To: <403720@nixpkgs.nixlore.dev>
-References: <403720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport: modernize
+Date: Fri, 02 May 2025 19:44:21 +0000
+Message-ID: <403721.c2847978923@nixpkgs.nixlore.dev>
+In-Reply-To: <403721@nixpkgs.nixlore.dev>
+References: <403721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403720#issuecomment-2847970634
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403721#issuecomment-2847978923
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403720`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.parfive
-- python312Packages.parfive.dist
-- python313Packages.parfive
-- python313Packages.parfive.dist
+Considering it has multiple exposed derivation, i am not entirely sure :thinking:

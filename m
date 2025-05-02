@@ -1,44 +1,44 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pytyhon3Packages.essentials-openapi: fix tests on sandboxed darwin
-Date: Fri, 02 May 2025 03:55:56 +0000
-Message-ID: <403529.patch.b20d91a4898e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.neoteroi-mkdocs: fix tests on sandboxed darwin
+Date: Fri, 02 May 2025 03:55:57 +0000
+Message-ID: <403529.patch.b302633dbabd@nixpkgs.nixlore.dev>
 In-Reply-To: <403529@nixpkgs.nixlore.dev>
 References: <403529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403529/commits/b20d91a4898e7b5ab38fe546a88b098dbc0ec735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403529/commits/b302633dbabdadc8dcf012cb2b21682ec8c28641
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/essentials-openapi/default.nix         | 8 ++++++++
+ .../python-modules/neoteroi-mkdocs/default.nix            | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/essentials-openapi/default.nix b/pkgs/development/python-modules/essentials-openapi/default.nix
-index cc31f97a17bb..450aedcca5b2 100644
---- a/pkgs/development/python-modules/essentials-openapi/default.nix
-+++ b/pkgs/development/python-modules/essentials-openapi/default.nix
-@@ -14,6 +14,7 @@
-   pyyaml,
+diff --git a/pkgs/development/python-modules/neoteroi-mkdocs/default.nix b/pkgs/development/python-modules/neoteroi-mkdocs/default.nix
+index ad9f8ef42bd9..cc7fd7dc4542 100644
+--- a/pkgs/development/python-modules/neoteroi-mkdocs/default.nix
++++ b/pkgs/development/python-modules/neoteroi-mkdocs/default.nix
+@@ -12,6 +12,7 @@
+   pytestCheckHook,
    rich,
    setuptools,
 +  stdenv,
  }:
  buildPythonPackage rec {
-   pname = "essentials-openapi";
-@@ -59,6 +60,13 @@ buildPythonPackage rec {
+   pname = "neoteroi-mkdocs";
+@@ -48,6 +49,13 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "openapidocs" ];
+   pythonImportsCheck = [ "neoteroi.mkdocs" ];
  
 +  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
 +    # These tests start a server using a hardcoded port, and since
 +    # multiple Python versions are always built simultaneously, this
 +    # failure is quite likely to occur.
-+    "tests/test_cli.py"
++    "tests/test_http.py"
 +  ];
 +
-   meta = {
-     homepage = "https://github.com/Neoteroi/essentials-openapi";
-     description = "Functions to handle OpenAPI Documentation";
+   meta = with lib; {
+     homepage = "https://github.com/Neoteroi/mkdocs-plugins";
+     description = "Plugins for MkDocs";

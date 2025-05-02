@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] home-assistant-custom-components.frigidaire: 0.1.1 -> 0.1.2
-Date: Fri, 02 May 2025 15:57:18 +0000
-Message-ID: <403659.patch.3de2b1885153@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] home-assistant-custom-components.localtuya: 2025.3.2 -> 2025.5.1
+Date: Fri, 02 May 2025 15:57:19 +0000
+Message-ID: <403659.patch.d9f38db479f8@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/3de2b18851536b4c4dd15e024d94bd79e00e3eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/d9f38db479f868f6ed721078dbbc33a5d1e5e2b5
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bm1549/home-assistant-frigidaire/compare/refs/tags/0.1.1...refs/tags/0.1.2
+https://github.com/xZetsubou/hass-localtuya/releases/tag/2025.5.1
 ---
- .../home-assistant/custom-components/frigidaire/package.nix   | 4 ++--
+ .../home-assistant/custom-components/localtuya/package.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix b/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
-index 8e74450717f8..aa1d8c201d45 100644
---- a/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
+index 5c4e63386784..1c0c15609b5c 100644
+--- a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
 @@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "bm1549";
-   domain = "frigidaire";
--  version = "0.1.1";
-+  version = "0.1.2";
+   owner = "xZetsubou";
+   domain = "localtuya";
+-  version = "2025.3.2";
++  version = "2025.5.1";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "home-assistant-frigidaire";
-     tag = version;
--    hash = "sha256-Jynm0e5y/mSgyd5Pyus+nIVV3XSjsm5z+oNuGIhCu9s=";
-+    hash = "sha256-7SyOsB16P0O0RHEUXy79cqil+QFO2PilyWWlpv428g0=";
+     owner = "xZetsubou";
+     repo = "hass-localtuya";
+     rev = version;
+-    hash = "sha256-6JE2hVD650YE7pSrLt+Ie1QpvHcG0bJ2yrTpwTukBG0=";
++    hash = "sha256-cYaMHh16dmjO8UrpBZScGoHDNqvmQ5ceAq/lP6qazxA=";
    };
  
-   dependencies = [ frigidaire ];
+   meta = with lib; {

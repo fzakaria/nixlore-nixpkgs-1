@@ -1,29 +1,30 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
+Subject: Re: [PATCH 0/2] Iotools: fix werror + add psb_status package
 Date: Fri, 02 May 2025 19:14:48 +0000
-Message-ID: <401753.rc2072044960@nixpkgs.nixlore.dev>
-In-Reply-To: <401753.patch.5c150cdfc914@nixpkgs.nixlore.dev>
-References: <401753@nixpkgs.nixlore.dev> <401753.patch.5c150cdfc914@nixpkgs.nixlore.dev>
+Message-ID: <401975.rc2072044970@nixpkgs.nixlore.dev>
+In-Reply-To: <401975.patch.1aa767cd3571@nixpkgs.nixlore.dev>
+References: <401975@nixpkgs.nixlore.dev> <401975.patch.1aa767cd3571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2072044960
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401975#discussion_r2072044970
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/by-name/ps/psb_status/package.nix b/pkgs/by-name/ps/psb_status/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +    swig
-> +  ];
+> +    hash = "sha256-4anPyjO8y3FgnYWa4bGFxI8Glk9srw/XF552tnixc8I=";
+> +  };
 > +
-> +  doCheck = true;
+> +  dontBuild = true;
 > +
-> +  nativeCheckInputs = [ python3 ];
+> +  nativeBuildInputs = [ makeWrapper ];
 > +
-> +  checkInputs = [ gtest ];
+> +  installPhase = ''
 
-This `gtest` dependency is not used.
-See https://github.com/gazebosim/gz-math/blob/297ba737672ab6d36732b2d54b7b31d662d8bffc/test/CMakeLists.txt#L8.
-https://github.com/NixOS/nixpkgs/pull/401787 also accounted for this.
+```suggestion
+  installPhase = ''
+    runHook preInstall
+```

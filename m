@@ -1,53 +1,279 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <jolars@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.radian: convert to application
-Date: Fri, 02 May 2025 13:38:10 +0000
-Message-ID: <403632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.radian: convert to application
+Date: Fri, 02 May 2025 13:38:11 +0000
+Message-ID: <403632.patch.a244d161ffac@nixpkgs.nixlore.dev>
+In-Reply-To: <403632@nixpkgs.nixlore.dev>
+References: <403632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403632/commits/a244d161ffacb0873d252768de4d820141f0cb04
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Radian is not used as a library, so it should be built using
+`buildPythonApplication` and should be promoted to a top-level
+attribute.
 
-Radian is not used as a library, so it should be built using `buildPythonApplication` and should be promoted to a top-level attribute.
+Update pkgs/top-level/all-packages.nix
 
-## Things done
-
-- Use `buildPythonApplication` instead of `buildPythonPackage`
-- Update `python-aliases.nix` with an error thrown is the old name is used.
-- Changed `vscode-extensions.reditorsupport.r` to use the new package attribute
-- Moved module to `pkgs/by-name`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Gavin John <gavinnjohn@gmail.com>
 ---
+ .../extensions/reditorsupport.r/default.nix   |  8 +-
+ pkgs/by-name/ra/radian/package.nix            | 75 ++++++++++++++++
+ .../python-modules/radian/default.nix         | 88 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 6 files changed, 80 insertions(+), 95 deletions(-)
+ create mode 100644 pkgs/by-name/ra/radian/package.nix
+ delete mode 100644 pkgs/development/python-modules/radian/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403632
-base-commit: 0a4b49b09846295e5d533e29275abd628454db86
+diff --git a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
+index 86b8bd729f71..595d67443c5f 100644
+--- a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
+@@ -3,9 +3,9 @@
+   vscode-utils,
+   jq,
+   moreutils,
+-  python311Packages,
+   R,
+   rPackages,
++  radian,
+ }:
+ 
+ vscode-utils.buildVscodeMarketplaceExtension {
+@@ -20,7 +20,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     moreutils
+   ];
+   buildInputs = [
+-    python311Packages.radian
++    radian
+     R
+     rPackages.languageserver
+   ];
+@@ -28,8 +28,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     cd "$out/$installPrefix"
+     jq '.contributes.configuration.properties."r.rpath.mac".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+     jq '.contributes.configuration.properties."r.rpath.linux".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+-    jq '.contributes.configuration.properties."r.rterm.mac".default = "${lib.getExe python311Packages.radian}"' package.json | sponge package.json
+-    jq '.contributes.configuration.properties."r.rterm.linux".default = "${lib.getExe python311Packages.radian}"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."r.rterm.mac".default = "${lib.getExe radian}"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."r.rterm.linux".default = "${lib.getExe radian}"' package.json | sponge package.json
+   '';
+   meta = {
+     changelog = "https://marketplace.visualstudio.com/items/REditorSupport.r/changelog";
+diff --git a/pkgs/by-name/ra/radian/package.nix b/pkgs/by-name/ra/radian/package.nix
+new file mode 100644
+index 000000000000..07b1bc68d156
+--- /dev/null
++++ b/pkgs/by-name/ra/radian/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  git,
++  R,
++  rPackages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "radian";
++  version = "0.6.13";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "randy3k";
++    repo = "radian";
++    tag = "v${version}";
++    hash = "sha256-gz2VczAgVbvISzvY/v0GvZ/Erv6ipZwPU61r6OJ+3Fo=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"pytest-runner"' ""
++  '';
++
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
++  ];
++
++  nativeBuildInputs = [
++    R # needed at setup time to detect R_HOME
++  ];
++
++  propagatedBuildInputs =
++    (with python3Packages; [
++      lineedit
++      prompt-toolkit
++      pygments
++      rchitect
++    ])
++    ++ (with rPackages; [
++      reticulate
++      askpass
++    ]);
++
++  nativeCheckInputs =
++    (with python3Packages; [
++      pytestCheckHook
++      pyte
++      pexpect
++      ptyprocess
++      jedi
++    ])
++    ++ [ git ];
++
++  makeWrapperArgs = [ "--set R_HOME ${R}/lib/R" ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${R}/lib/R/lib
++  '';
++
++  pythonImportsCheck = [ "radian" ];
++
++  meta = with lib; {
++    description = "21 century R console";
++    mainProgram = "radian";
++    homepage = "https://github.com/randy3k/radian";
++    changelog = "https://github.com/randy3k/radian/blob/v${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ savyajha ];
++  };
++}
+diff --git a/pkgs/development/python-modules/radian/default.nix b/pkgs/development/python-modules/radian/default.nix
+deleted file mode 100644
+index ad83654c3ab3..000000000000
+--- a/pkgs/development/python-modules/radian/default.nix
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pytestCheckHook,
+-  pyte,
+-  pexpect,
+-  ptyprocess,
+-  pythonOlder,
+-  jedi,
+-  git,
+-  lineedit,
+-  prompt-toolkit,
+-  pygments,
+-  rchitect,
+-  R,
+-  rPackages,
+-  setuptools,
+-  setuptools-scm,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "radian";
+-  version = "0.6.13";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "randy3k";
+-    repo = "radian";
+-    tag = "v${version}";
+-    hash = "sha256-gz2VczAgVbvISzvY/v0GvZ/Erv6ipZwPU61r6OJ+3Fo=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace '"pytest-runner"' ""
+-  '';
+-
+-  build-system = [
+-    setuptools
+-    setuptools-scm
+-  ];
+-
+-  nativeBuildInputs = [
+-    R # needed at setup time to detect R_HOME
+-  ];
+-
+-  propagatedBuildInputs =
+-    [
+-      lineedit
+-      prompt-toolkit
+-      pygments
+-      rchitect
+-    ]
+-    ++ (with rPackages; [
+-      reticulate
+-      askpass
+-    ]);
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pyte
+-    pexpect
+-    ptyprocess
+-    jedi
+-    git
+-  ];
+-
+-  makeWrapperArgs = [ "--set R_HOME ${R}/lib/R" ];
+-
+-  preCheck = ''
+-    export HOME=$TMPDIR
+-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${R}/lib/R/lib
+-  '';
+-
+-  pythonImportsCheck = [ "radian" ];
+-
+-  meta = with lib; {
+-    description = "21 century R console";
+-    mainProgram = "radian";
+-    homepage = "https://github.com/randy3k/radian";
+-    changelog = "https://github.com/randy3k/radian/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ savyajha ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68f275e9a295..9b662e59b350 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10175,7 +10175,6 @@ with pkgs;
+       spatial
+       survival
+     ];
+-    radian = python3Packages.radian;
+     # Override this attribute to register additional libraries.
+     packages = [ ];
+     # Override this attribute if you want to expose R with the same set of
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index deae43830fe0..c0923ebe753a 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -665,6 +665,7 @@ mapAliases ({
+   qcodes-loop = throw "qcodes-loop has been removed due to deprecation"; # added 2023-11-30
+   qiskit-aqua = throw "qiskit-aqua has been removed due to deprecation, with its functionality moved to different qiskit packages";
+   rabbitpy = throw "rabbitpy has been removed, since it is unmaintained and broken"; # added 2023-07-01
++  radian = throw "radian has been promoted to a top-level attribute name: `pkgs.radian`"; # added 2025-05-02
+   radicale_infcloud = radicale-infcloud; # added 2024-01-07
+   radio_beam = radio-beam; # added 2023-11-04
+   ratelimiter = throw "ratelimiter has been removed, since it is unmaintained and broken"; # added 2023-10-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbd80431a5b1..bbd60ac8effc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14844,8 +14844,6 @@ self: super: with self; {
+ 
+   rachiopy = callPackage ../development/python-modules/rachiopy { };
+ 
+-  radian = callPackage ../development/python-modules/radian { };
+-
+   radicale-infcloud = callPackage ../development/python-modules/radicale-infcloud {
+     radicale = pkgs.radicale.override { python3 = python; };
+   };

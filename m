@@ -1,38 +1,27 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sherlock: fix build
-Date: Fri, 02 May 2025 12:34:31 +0000
-Message-ID: <403611.patch.9849e6fc7660@nixpkgs.nixlore.dev>
-In-Reply-To: <403611@nixpkgs.nixlore.dev>
-References: <403611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goto: init at 2.1.0-unstable-2020-11-15
+Date: Fri, 02 May 2025 12:35:16 +0000
+Message-ID: <403594.rc2071550486@nixpkgs.nixlore.dev>
+In-Reply-To: <403594.rc2071533157@nixpkgs.nixlore.dev>
+References: <403594@nixpkgs.nixlore.dev> <403594.rc2071533157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403611/commits/9849e6fc7660e70cd1eae7769fa5ee9408bc78d4
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403594#discussion_r2071550486
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/sherlock/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/go/goto/package.nix b/pkgs/by-name/go/goto/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  nix-update-script,
+> +  runCommand,
+> +  stdenvNoCC,
+> +}:
+> +
+> +let
+> +  owner = "iridakos";
+> +  rev = "b7fda54e0817b9cb47e22a78bd00b4571011cf58";
 
-diff --git a/pkgs/by-name/sh/sherlock/package.nix b/pkgs/by-name/sh/sherlock/package.nix
-index 436066f9e30a..196a15ad6963 100644
---- a/pkgs/by-name/sh/sherlock/package.nix
-+++ b/pkgs/by-name/sh/sherlock/package.nix
-@@ -3,7 +3,6 @@
-   fetchFromGitHub,
-   makeWrapper,
-   python3,
--  poetry,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -59,7 +58,6 @@ python3.pkgs.buildPythonApplication rec {
- 
-   nativeCheckInputs = with python3.pkgs; [
-     pytestCheckHook
--    poetry
-     poetry-core
-     jsonschema
-     openpyxl
+Just add `# no tags` comment, but you can move the 2 two within `fetchFromGithub`

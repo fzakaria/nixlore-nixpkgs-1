@@ -1,47 +1,72 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/i18n: support "all" for extraLocales
-Date: Fri, 02 May 2025 07:35:50 +0000
-Message-ID: <403567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/i18n: support "all" for extraLocales
+Date: Fri, 02 May 2025 07:35:51 +0000
+Message-ID: <403567.patch.b94a794a6e5b@nixpkgs.nixlore.dev>
+In-Reply-To: <403567@nixpkgs.nixlore.dev>
+References: <403567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403567/commits/b94a794a6e5b9d0529440b31a82192a9a195f891
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`i18n.extraLocales` now supports the special value `"all"`, intended for users who wants to install all locales. The warning also will never be triggered anymore if `i18n.supportedLocales` contains `"all"` at all.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/i18n.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403567
-base-commit: 3febc9365c20d3157323d5e288904df0ed51443a
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index 782d645cab07..42b91ff9628a 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -6,13 +6,15 @@
+ }:
+ let
+   aggregatedLocales =
+-    builtins.map
++    (builtins.map
+       (l: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8")
+       (
+         [ config.i18n.defaultLocale ]
+-        ++ config.i18n.extraLocales
++        ++ (lib.optionals (builtins.isList config.i18n.extraLocales) config.i18n.extraLocales)
+         ++ (lib.attrValues (lib.filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
+-      );
++      )
++    )
++    ++ (lib.optional (builtins.isString config.i18n.extraLocales) config.i18n.extraLocales);
+ in
+ {
+   ###### interface
+@@ -53,13 +55,14 @@ in
+       };
+ 
+       extraLocales = lib.mkOption {
+-        type = lib.types.listOf lib.types.str;
++        type = lib.types.either (lib.types.listOf lib.types.str) (lib.types.enum [ "all" ]);
+         default = [ ];
+         example = [ "nl_NL.UTF-8" ];
+         description = ''
+           Additional locales that the system should support, besides the ones
+           configured with {option}`i18n.defaultLocale` and
+           {option}`i18n.extraLocaleSettings`.
++          Set this to `"all"` to install all available locales.
+         '';
+       };
+ 
+@@ -108,7 +111,13 @@ in
+ 
+   config = {
+     warnings =
+-      lib.optional ((lib.subtractLists config.i18n.supportedLocales aggregatedLocales) != [ ])
++      lib.optional
++        (
++          !(
++            (lib.subtractLists config.i18n.supportedLocales aggregatedLocales) == [ ]
++            || lib.any (x: x == "all") config.i18n.supportedLocales
++          )
++        )
+         ''
+           `i18n.supportedLocales` is deprecated in favor of `i18n.extraLocales`,
+           and it seems you are using `i18n.supportedLocales` and forgot to

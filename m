@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.1.0 to 31.2.0
-Date: Fri, 02 May 2025 18:12:10 +0000
-Message-ID: <400521.c2847814783@nixpkgs.nixlore.dev>
-In-Reply-To: <400521@nixpkgs.nixlore.dev>
-References: <400521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
+Date: Fri, 02 May 2025 21:59:56 +0000
+Message-ID: <400417.r2812972415@nixpkgs.nixlore.dev>
+In-Reply-To: <400417@nixpkgs.nixlore.dev>
+References: <400417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400521#issuecomment-2847814783
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#pullrequestreview-2812972415
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #403702
+Approved.
+
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

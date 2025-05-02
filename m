@@ -1,44 +1,23 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pokerth: unbreak by pinning boost
-Date: Fri, 02 May 2025 23:15:07 +0000
-Message-ID: <403779.patch.27b7653bc65c@nixpkgs.nixlore.dev>
-In-Reply-To: <403779@nixpkgs.nixlore.dev>
-References: <403779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] opencv: fix `!= "x86_64-darwin"` check; also use `lib.systems.equals`
+Date: Fri, 02 May 2025 23:17:35 +0000
+Message-ID: <403629.rc2072231161@nixpkgs.nixlore.dev>
+In-Reply-To: <403629.patch.4d9dcf7ac28d@nixpkgs.nixlore.dev>
+References: <403629@nixpkgs.nixlore.dev> <403629.patch.4d9dcf7ac28d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403779/commits/27b7653bc65ce3f66a05fff698334a65bca47aee
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403629#discussion_r2072231161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/295030184
-fixes https://hydra.nixos.org/build/295030187
----
- pkgs/games/pokerth/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -628,7 +631,8 @@ effectiveStdenv.mkDerivation {
+>          withIpp = opencv4.override { enableIpp = true; };
+>        }
+>        // optionalAttrs (!enablePython) { pythonEnabled = pythonPackages.opencv4; }
+> -      // optionalAttrs (effectiveStdenv.buildPlatform != "x86_64-darwin") {
+> +      # FIXME: is !(isx86_64 && isDarwin) correct, or should it be more general, like !isDarwin ?
 
-diff --git a/pkgs/games/pokerth/default.nix b/pkgs/games/pokerth/default.nix
-index f8ef4e598d0f..1f3e43e02d1f 100644
---- a/pkgs/games/pokerth/default.nix
-+++ b/pkgs/games/pokerth/default.nix
-@@ -7,7 +7,7 @@
-   qtbase,
-   SDL,
-   SDL_mixer,
--  boost,
-+  boost181,
-   curl,
-   gsasl,
-   libgcrypt,
-@@ -19,6 +19,10 @@
-   target ? "client",
- }:
- 
-+let
-+  boost = boost181;
-+in
-+
- mkDerivation rec {
-   pname = "pokerth-${target}";
-   version = "1.1.2";
+Maybe https://github.com/NixOS/nixpkgs/pull/208351 can answer that?

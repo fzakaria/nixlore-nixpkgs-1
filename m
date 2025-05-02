@@ -1,91 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python313Packages.aiokem: init at 0.5.10
-Date: Fri, 02 May 2025 15:56:33 +0000
-Message-ID: <403659.patch.66093bb81768@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python313Packages.inkbird-ble: 0.10.1 -> 0.16.1
+Date: Fri, 02 May 2025 15:56:34 +0000
+Message-ID: <403659.patch.4b5687bfafc9@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/66093bb81768017b9fe0bd58207722c51818e5a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/4b5687bfafc9a2c339811ca8ba43d7db1ada60f2
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiokem/default.nix         | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiokem/default.nix
+Diff: https://github.com/Bluetooth-Devices/inkbird-ble/compare/refs/tags/v0.10.1...refs/tags/v0.16.1
 
-diff --git a/pkgs/development/python-modules/aiokem/default.nix b/pkgs/development/python-modules/aiokem/default.nix
-new file mode 100644
-index 000000000000..c22bb8805e13
---- /dev/null
-+++ b/pkgs/development/python-modules/aiokem/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pyjwt,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  syrupy,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiokem";
-+  version = "0.5.10";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "kohlerlibs";
-+    repo = "aiokem";
-+    tag = "v${version}";
-+    hash = "sha256-C9px2Gooh6Ob3rGGhKtRdScuA+PCU93xDvOjk7+q3e8=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+    pyjwt
-+  ];
-+
-+  pythonImportsCheck = [ "aiokem" ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/kohlerlibs/aiokem/blob/${src.tag}/CHANGELOG.md";
-+    description = "Async API for Kohler Energy Management";
-+    homepage = "https://github.com/kohlerlibs/aiokem";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b2105accad4c..1442580ed36e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -343,6 +343,8 @@ self: super: with self; {
+Changelog: https://github.com/Bluetooth-Devices/inkbird-ble/blob/v0.16.1/CHANGELOG.md
+---
+ pkgs/development/python-modules/inkbird-ble/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/inkbird-ble/default.nix b/pkgs/development/python-modules/inkbird-ble/default.nix
+index 62397baf4f0d..58068cfec1ed 100644
+--- a/pkgs/development/python-modules/inkbird-ble/default.nix
++++ b/pkgs/development/python-modules/inkbird-ble/default.nix
+@@ -14,16 +14,16 @@
  
-   aiokef = callPackage ../development/python-modules/aiokef { };
+ buildPythonPackage rec {
+   pname = "inkbird-ble";
+-  version = "0.10.1";
++  version = "0.16.1";
+   pyproject = true;
  
-+  aiokem = callPackage ../development/python-modules/aiokem { };
-+
-   aiolifx = callPackage ../development/python-modules/aiolifx { };
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
  
-   aiolifx-connection = callPackage ../development/python-modules/aiolifx-connection { };
+   src = fetchFromGitHub {
+     owner = "Bluetooth-Devices";
+     repo = "inkbird-ble";
+     tag = "v${version}";
+-    hash = "sha256-i6Vr8dl0svMew7uJrWp11EkVFU01uAHkGvUUr1ecfRw=";
++    hash = "sha256-mSXDSMzBFF2WS+G4VxTzZtKXradxEQyoYR9G/ys+z/M=";
+   };
+ 
+   build-system = [ poetry-core ];

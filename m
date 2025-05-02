@@ -1,103 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python313Packages.devolo-home-control-api: 0.18.3 -> 0.19.0
-Date: Fri, 02 May 2025 15:56:41 +0000
-Message-ID: <403659.patch.695085494db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python313Packages.hass-nabucasa: 0.95.0 -> 0.96.0
+Date: Fri, 02 May 2025 15:56:42 +0000
+Message-ID: <403659.patch.c76a5cefc086@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/695085494db84f13b8ab7a9505abda03e9570009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/c76a5cefc086776463b6800d139d9dcad0ad58b8
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/2Fake/devolo_home_control_api/blob/v0.19.0/docs/CHANGELOG.md
----
- .../devolo-home-control-api/default.nix       | 38 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 10 deletions(-)
+Diff: https://github.com/nabucasa/hass-nabucasa/compare/refs/tags/0.95.0...refs/tags/0.96.0
 
-diff --git a/pkgs/development/python-modules/devolo-home-control-api/default.nix b/pkgs/development/python-modules/devolo-home-control-api/default.nix
-index b4f3ea395e0f..292138a10e7a 100644
---- a/pkgs/development/python-modules/devolo-home-control-api/default.nix
-+++ b/pkgs/development/python-modules/devolo-home-control-api/default.nix
-@@ -2,43 +2,60 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pytest-freezer,
-   pytest-mock,
-   pytestCheckHook,
-+  python-dateutil,
-   pythonOlder,
-   requests,
-+  requests-mock,
-   setuptools-scm,
-+  setuptools,
-+  syrupy,
-   websocket-client,
-   zeroconf,
- }:
+Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.96.0
+---
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 4ce17430f524..007c9e2862d0 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "devolo-home-control-api";
--  version = "0.18.3";
--  format = "setuptools";
--  disabled = pythonOlder "3.6";
-+  version = "0.19.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.12";
+   pname = "hass-nabucasa";
+-  version = "0.95.0";
++  version = "0.96.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "2Fake";
-     repo = "devolo_home_control_api";
--    rev = "v${version}";
--    hash = "sha256-4AyC1DDYtKl8SwJf75BbzoOAhbZXmBZ05ma9YmLzksM=";
-+    tag = "v${version}";
-+    hash = "sha256-eBJ6hdxUplc1poh7WFACWkyfReSdRSyCEoq2A6Sudgg=";
+   disabled = pythonOlder "3.13";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
+     tag = version;
+-    hash = "sha256-KSGEgMgZ0fHot7hfT0sDl/4aZOsWT8CE+R5ebCqhLAA=";
++    hash = "sha256-U6rxX1VgSpOkmd/kyf2thYF/0TtsguWbVxXaeuq/wvs=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-+    python-dateutil
-     requests
-     zeroconf
-     websocket-client
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-+    pytest-freezer
-     pytest-mock
-+    pytestCheckHook
-+    requests-mock
-+    syrupy
-+  ];
-+
-+  pytestFlags = [
-+    "--snapshot-update"
-   ];
- 
--  # Disable test that requires network access
-   disabledTests = [
-+    # Disable test that requires network access
-     "test__on_pong"
-     "TestMprm"
-   ];
-@@ -48,7 +65,8 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library to work with devolo Home Control";
-     homepage = "https://github.com/2Fake/devolo_home_control_api";
--    license = with licenses; [ gpl3Only ];
-+    changelog = "https://github.com/2Fake/devolo_home_control_api/blob/${src.tag}/docs/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+   pythonRelaxDeps = [ "acme" ];

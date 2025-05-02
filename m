@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "kenshineto" <kenshineto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unofficial-homestuck-collection: init at 2.7.2
-Date: Fri, 02 May 2025 14:52:47 +0000
-Message-ID: <395534.rc2071732861@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 14:55:40 +0000
+Message-ID: <395534.rc2071737051@nixpkgs.nixlore.dev>
 In-Reply-To: <395534.rc2071724945@nixpkgs.nixlore.dev>
 References: <395534@nixpkgs.nixlore.dev> <395534.rc2071724945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#discussion_r2071732861
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#discussion_r2071737051
+X-GitHub-Login: kenshineto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +appimageTools.wrapType2 {
 
-Uhh, if so, I don't think this should be in Nixpkgs at all. The outdated Electron would mean this is vulnerable to several security issues, warranting a `knownVulnerabilities` at the very least. Can we ask upstream to update their dependency chain?
+Sure I can add a `knownVulnerabilities`. The upstream is currently being fully rewritten, but its completely unknown when that will be finished. This program is what the entire community currently uses.

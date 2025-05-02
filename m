@@ -1,78 +1,52 @@
-From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.oidc: init at 0.2.0
-Date: Fri, 02 May 2025 21:43:20 +0000
-Message-ID: <403751.patch.9cbc53b01945@nixpkgs.nixlore.dev>
-In-Reply-To: <403751@nixpkgs.nixlore.dev>
-References: <403751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] init multiple yuzu forks
+Date: Fri, 02 May 2025 21:45:46 +0000
+Message-ID: <403752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403751/commits/9cbc53b019459f3c61ec8c88a90cc6937a5ce6f2
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403752
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/oidc/default.nix            | 39 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/oidc/default.nix
+I wanted to support Citron as it is a maintained fork of Yuzu according to the [Emulation General Wiki](https://emulation.gametechwiki.com/index.php/Yuzu#Forks). I tried to mutualize code with torzu as it is very similar.
 
-diff --git a/pkgs/development/ocaml-modules/oidc/default.nix b/pkgs/development/ocaml-modules/oidc/default.nix
-new file mode 100644
-index 000000000000..90984824ff40
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/oidc/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildDunePackage,
-+  fetchurl,
-+  jose,
-+  uri,
-+  junit_alcotest,
-+}:
-+
-+buildDunePackage rec {
-+  pname = "oidc";
-+  version = "0.2.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ulrikstrid/ocaml-oidc/releases/download/v${version}/${pname}-v${version}.tbz";
-+    hash = "sha256-NE/OW5BesVWhYfTmh3jP+A0TGML7m/Nw+tnafjMCIFo=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    jose
-+    uri
-+  ];
-+
-+  doCheck = true;
-+  checkInputs = [
-+    junit_alcotest
-+  ];
-+
-+  meta = {
-+    description = "OpenID Connect implementation in OCaml.";
-+    homepage = "https://github.com/ulrikstrid/ocaml-oidc";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-+      ulrikstrid
-+      toastal
-+      marijanp
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 268c8b399e34..14175767c1db 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1616,6 +1616,8 @@ let
- 
-         ohex = callPackage ../development/ocaml-modules/ohex { };
- 
-+        oidc = callPackage ../development/ocaml-modules/oidc { };
-+
-         ojs = callPackage ../development/ocaml-modules/gen_js_api/ojs.nix { };
- 
-         omd = callPackage ../development/ocaml-modules/omd { };
+It still need some work:
+- [x] citron cannot build latest tag because of submodule URL changes (I built latest working commit as a poc)
+- [x] metadata are wrong
+- [ ] sudachi submodules needs to all be fixed manually to some reference or maybe we don't support sudachi as the fixes needed to build it are tedious
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403752
+base-commit: 38f4d3e9c97065c78418b9b1c1c8504aaf877a2b

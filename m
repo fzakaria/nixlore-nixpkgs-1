@@ -1,58 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python313Packages.renault-api: 0.2.10 -> 0.3.1
-Date: Fri, 02 May 2025 15:56:48 +0000
-Message-ID: <403659.patch.8d863bc3370d@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python313Packages.sensorpro-ble: 0.5.3 -> 0.7.0
+Date: Fri, 02 May 2025 15:56:49 +0000
+Message-ID: <403659.patch.33b7d20e82a3@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/8d863bc3370d0483e77ce8c1f03371f625bd09fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/33b7d20e82a3c0db12200b5f766017b25b23a739
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hacf-fr/renault-api/compare/refs/tags/v0.2.10...refs/tags/v0.3.1
+Diff: https://github.com/Bluetooth-Devices/sensorpro-ble/compare/refs/tags/v0.5.3...refs/tags/v0.7.0
 
-Changelog: https://github.com/hacf-fr/renault-api/releases/tag/v0.3.1
+Changelog: https://github.com/Bluetooth-Devices/sensorpro-ble/blob/v0.7.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/renault-api/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sensorpro-ble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
-index 1dfea81f95cd..52f913d23557 100644
---- a/pkgs/development/python-modules/renault-api/default.nix
-+++ b/pkgs/development/python-modules/renault-api/default.nix
-@@ -13,13 +13,14 @@
-   pythonOlder,
-   pytest-asyncio,
-   pytestCheckHook,
-+  syrupy,
-   tabulate,
-   typeguard,
- }:
+diff --git a/pkgs/development/python-modules/sensorpro-ble/default.nix b/pkgs/development/python-modules/sensorpro-ble/default.nix
+index e86fdec69a34..7fb91f04c097 100644
+--- a/pkgs/development/python-modules/sensorpro-ble/default.nix
++++ b/pkgs/development/python-modules/sensorpro-ble/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "renault-api";
--  version = "0.2.10";
-+  version = "0.3.1";
+   pname = "sensorpro-ble";
+-  version = "0.5.3";
++  version = "0.7.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
-     owner = "hacf-fr";
-     repo = "renault-api";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "sensorpro-ble";
      tag = "v${version}";
--    hash = "sha256-d+1H4hu8Mqj2oKrS5C1QnoIJePlQdBKLCHTfcNcZBWI=";
-+    hash = "sha256-xnlFt6K7SOpeT4yXxLnep5NvNaP6REteUhBpcT7ipN0=";
+-    hash = "sha256-Zqa6qa0Jw79Iu4VEw6KN0GsZcC1X7OpiYUiyT4zwKyY=";
++    hash = "sha256-YMcpe4daM4X23nOMubYNcmqlW8PttwDGC4WL9g4P+4I=";
    };
  
    build-system = [ poetry-core ];
-@@ -52,6 +53,7 @@ buildPythonPackage rec {
-     aioresponses
-     pytest-asyncio
-     pytestCheckHook
-+    syrupy
-     typeguard
-   ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 

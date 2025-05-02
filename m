@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python313Packages.leaone-ble: 0.1.0 -> 0.3.0
-Date: Fri, 02 May 2025 15:56:44 +0000
-Message-ID: <403659.patch.83906e913678@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python313Packages.pysmartthings: 3.2.0 -> 3.2.1
+Date: Fri, 02 May 2025 15:56:45 +0000
+Message-ID: <403659.patch.569492180e71@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/83906e9136782ae0875219024d5150345904c70a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/569492180e71f451a1a785784b347646c4e8412e
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bluetooth-devices/leaone-ble/compare/refs/tags/v0.1.0...refs/tags/v0.3.0
+Diff: https://github.com/andrewsayre/pysmartthings/compare/refs/tags/v3.2.0...refs/tags/v3.2.1
 
-Changelog: https://github.com/bluetooth-devices/leaone-ble/blob/refs/tags/v0.3.0/CHANGELOG.md
+Changelog: https://github.com/andrewsayre/pysmartthings/releases/tag/v3.2.1
 ---
- pkgs/development/python-modules/leaone-ble/default.nix | 4 ++--
+ pkgs/development/python-modules/pysmartthings/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/leaone-ble/default.nix b/pkgs/development/python-modules/leaone-ble/default.nix
-index fa8246f35f45..9dfab5e264ca 100644
---- a/pkgs/development/python-modules/leaone-ble/default.nix
-+++ b/pkgs/development/python-modules/leaone-ble/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
+index 347a7e0b280a..61453f087d00 100644
+--- a/pkgs/development/python-modules/pysmartthings/default.nix
++++ b/pkgs/development/python-modules/pysmartthings/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "leaone-ble";
--  version = "0.1.0";
-+  version = "0.3.0";
+   pname = "pysmartthings";
+-  version = "3.2.0";
++  version = "3.2.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "bluetooth-devices";
-     repo = "leaone-ble";
+   disabled = pythonOlder "3.12";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "andrewsayre";
+     repo = "pysmartthings";
      tag = "v${version}";
--    hash = "sha256-usFjI0zU89dEAbmx9mVemoxlYS8mmLTKIMhH26Rvkeg=";
-+    hash = "sha256-96TOjjz4EkHAnzL53BIR+PifkyrEig/0r+mIfnwc0hE=";
+-    hash = "sha256-b8DUptzmXGGjuQrNRHp9KC4aQnoVj+Wu7ixyiNjuvqk=";
++    hash = "sha256-KgwNXIzQWae91R0qmInlm6m+NwrSJgP9SY80WSneTY4=";
    };
  
    build-system = [ poetry-core ];

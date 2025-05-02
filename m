@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.peek-nvim: build JS
-Date: Fri, 02 May 2025 16:35:10 +0000
-Message-ID: <403252.rc2071871057@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 16:37:14 +0000
+Message-ID: <403252.rc2071875344@nixpkgs.nixlore.dev>
 In-Reply-To: <403252.rc2071771473@nixpkgs.nixlore.dev>
 References: <403252@nixpkgs.nixlore.dev> <403252.rc2071771473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403252#discussion_r2071871057
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403252#discussion_r2071875344
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +        # wrapperArgs = "--prefix PATH : ${lib.makeBinPath [ deno ]}";
 
-The whole example can probably go, unless you think there's value in having it in nixpkgs.
-
-But yes, I intended to remove that line when I started patching `getExe deno` into the lua source code.
+Ok, let's go for simplicity then.

@@ -1,16 +1,35 @@
-From: "SmolPatches" <SmolPatches@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
-Date: Fri, 02 May 2025 09:47:22 +0000
-Message-ID: <400417.c2846817212@nixpkgs.nixlore.dev>
-In-Reply-To: <400417@nixpkgs.nixlore.dev>
-References: <400417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmopolitan: 2.2 -> 4.0.2
+Date: Fri, 02 May 2025 18:03:04 +0000
+Message-ID: <400333.c2847798361@nixpkgs.nixlore.dev>
+In-Reply-To: <400333@nixpkgs.nixlore.dev>
+References: <400333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#issuecomment-2846817212
-X-GitHub-Login: SmolPatches
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400333#issuecomment-2847798361
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SmolPatches above comment not resolved ^
-lol this is sleep is important
+My build of this ran into:
+```shell
+dbg
+cosmopolitan> test/tool/net/lunix_test.lua:123: assertion failed!
+cosmopolitan> redbean: test/tool/net/lunix_test.lua:161: UnixTest failed (o/tmp/o/tmp/lunix_test.54380)
+cosmopolitan> stack traceback:
+cosmopolitan>   [C]: in function 'error'
+cosmopolitan>   test/tool/net/lunix_test.lua:161: in function 'main'
+cosmopolitan>   test/tool/net/lunix_test.lua:165: in main chunk
+cosmopolitan>
+cosmopolitan> `make MODE= -j12 o//test/tool/net/lunix_test.lua.runs` exited with 2:
+cosmopolitan> o//tool/net/redbean -i test/tool/net/lunix_test.lua
+cosmopolitan> consumed 256,502µs wall time
+cosmopolitan> ballooned to 1,796kb in size
+cosmopolitan> needed 4,888us cpu (42% kernel)
+cosmopolitan> caused 449 page faults (96% memcpy)
+cosmopolitan> 11 context switches (63% consensual)
+cosmopolitan> performed 27 read and 0 write i/o operations
+cosmopolitan>
+cosmopolitan> make: *** [build/rules.mk:92: o//test/tool/net/lunix_test.lua.runs] Error 2
+```

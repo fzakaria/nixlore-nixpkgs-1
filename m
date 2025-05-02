@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocaml: add loongarch64-linux support
-Date: Fri, 02 May 2025 10:03:45 +0000
-Message-ID: <402087.merged.1746180225@nixpkgs.nixlore.dev>
-In-Reply-To: <402087@nixpkgs.nixlore.dev>
-References: <402087@nixpkgs.nixlore.dev>
+Subject: Re: netdata: 2.4.0 upgrade broken
+Date: Fri, 02 May 2025 10:12:51 +0000
+Message-ID: <402135.c2846860944@nixpkgs.nixlore.dev>
+In-Reply-To: <402135@nixpkgs.nixlore.dev>
+References: <402135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402087
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402135#issuecomment-2846860944
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8306c6a5916e5e143aa92f94cb6fcff5b65b06a9.
+Sorry, but I don't understand why the UI can't be accessible if the cloud connection is incorrect.
+If we want to use netdata without any cloud connection, we would not need to set up a token for this.

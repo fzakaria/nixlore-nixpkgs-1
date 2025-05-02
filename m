@@ -1,15 +1,24 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "99jte" <99jte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
-Date: Thu, 01 May 2025 16:06:51 +0000
-Message-ID: <389933.merged.1746115611@nixpkgs.nixlore.dev>
-In-Reply-To: <389933@nixpkgs.nixlore.dev>
-References: <389933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix khelpcenter manpages
+Date: Fri, 02 May 2025 04:04:14 +0000
+Message-ID: <389602.rc2071066676@nixpkgs.nixlore.dev>
+In-Reply-To: <389602.rc2011332874@nixpkgs.nixlore.dev>
+References: <389602@nixpkgs.nixlore.dev> <389602.rc2011332874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2071066676
+X-GitHub-Login: 99jte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c9a69d13bf2a30d2cf68d276cc60fd2ab4c1ed1.
+> diff --git a/pkgs/kde/gear/kio-extras/default.nix b/pkgs/kde/gear/kio-extras/default.nix
+> @@ -19,6 +19,10 @@
+>  mkKdeDerivation {
+>    pname = "kio-extras";
+>  
+> +  patches = [
+> +    # An upstream merge request is pending for this https://invent.kde.org/network/kio-extras/-/merge_requests/422
+> +    ./add-nixos-man-db-config-path.patch
+
+Good now?

@@ -1,88 +1,49 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jailer: 16.2 -> 16.6.1
-Date: Fri, 02 May 2025 17:42:59 +0000
-Message-ID: <403692.patch.bd833f859166@nixpkgs.nixlore.dev>
-In-Reply-To: <403692@nixpkgs.nixlore.dev>
-References: <403692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zcash: don't use custom vendoring logic
+Date: Fri, 02 May 2025 17:44:09 +0000
+Message-ID: <403693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403692/commits/bd833f85916619f179aaa919c1c0c9c7e07ce3d1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403693
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jailer/package.nix | 29 ++++++++++++++++-------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+Originally part of https://github.com/NixOS/nixpkgs/pull/387337
 
-diff --git a/pkgs/by-name/ja/jailer/package.nix b/pkgs/by-name/ja/jailer/package.nix
-index 3f465f002c01..62e1c2d36cab 100644
---- a/pkgs/by-name/ja/jailer/package.nix
-+++ b/pkgs/by-name/ja/jailer/package.nix
-@@ -1,34 +1,28 @@
- {
-   lib,
-+  stdenv,
-+  fetchFromGitHub,
-   ant,
-   copyDesktopItems,
--  fetchFromGitHub,
-   jdk,
-   jre,
-   makeDesktopItem,
-   makeWrapper,
--  stdenv,
-   stripJavaArchivesHook,
-   wrapGAppsHook4,
- }:
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jailer";
--  version = "16.2";
-+  version = "16.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "Wisser";
-     repo = "Jailer";
--    rev = "bc00c6883bac0d09b549e35a10e202da477e4cb1";
--    hash = "sha256-nXxTKbhvrBlorNqiF3wZDEgf1VrBamWw8ZSQSUqpGT8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HyhozW8lMsC/LxExKfxG64L6ZKKqrgYQ8PX0606B6O0=";
-   };
- 
--  buildPhase = ''
--    runHook preBuild
--    rm jailer.jar
--    ant
--    runHook postBuild
--  '';
--
-   nativeBuildInputs = [
-     ant
-     jdk
-@@ -38,6 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
-     copyDesktopItems
-   ];
- 
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    rm jailer.jar
-+    ant
-+
-+    runHook postBuild
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-@@ -82,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Tool for database subsetting and relational data browsing";
-     license = lib.licenses.asl20;
-     homepage = "https://github.com/Wisser/Jailer";
--    changelog = "https://github.com/Wisser/Jailer/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/Wisser/Jailer/releases/tag/v${finalAttrs.version}";
-     maintainers = with lib.maintainers; [ guillaumematheron ];
-     mainProgram = "jailer";
-   };
+This PR facilitates an easier migration to a non-standard cargo vendor director layout (see the PR above)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403693
+base-commit: 9883d4715c9873b48a6bff2b9230a453be90e8d3

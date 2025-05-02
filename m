@@ -1,27 +1,33 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.21.9 -> 1.0.0
-Date: Fri, 02 May 2025 04:05:14 +0000
-Message-ID: <402082.rc2071067067@nixpkgs.nixlore.dev>
-In-Reply-To: <402082.patch.84c08ae05398@nixpkgs.nixlore.dev>
-References: <402082@nixpkgs.nixlore.dev> <402082.patch.84c08ae05398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossia-score: 3.5.0 -> 3.5.1
+Date: Fri, 02 May 2025 04:17:49 +0000
+Message-ID: <402193.c2846274258@nixpkgs.nixlore.dev>
+In-Reply-To: <402193@nixpkgs.nixlore.dev>
+References: <402193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402082#discussion_r2071067067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402193#issuecomment-2846274258
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xp/xplr/package.nix b/pkgs/by-name/xp/xplr/package.nix
-> @@ -7,28 +7,23 @@
-> [...]
->      TARGET_STRIP = "${stdenv.cc.targetPrefix}strip";
->    };
->  
-> -  # error: linker `aarch64-linux-gnu-gcc` not found
-> -  postPatch = ''
-> -    rm .cargo/config
-> -  '';
-> -
+## `nixpkgs-review` result
 
-Looks like this was removed and broke aarch64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402193`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ossia-score
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ossia-score

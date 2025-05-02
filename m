@@ -1,43 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python313Packages.habluetooth: 3.38.0 -> 3.48.2
-Date: Fri, 02 May 2025 15:56:29 +0000
-Message-ID: <403659.patch.672a93d7041b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python313Packages.home-assistant-bluetooth: fix tests with habluetooth 3.42.0
+Date: Fri, 02 May 2025 15:56:30 +0000
+Message-ID: <403659.patch.b558b5de522b@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/672a93d7041bdd770212f38cd316436710c06262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/b558b5de522b9b787718db325b6159684ec3dc80
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.38.0...refs/tags/v3.48.2
-
-Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.48.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant-bluetooth/default.nix               | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 010934f47b71..895aaa2ba5a6 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+index 8b0e834a7534..b11ccf9e991b 100644
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
++++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonOlder,
  
- buildPythonPackage rec {
-   pname = "habluetooth";
--  version = "3.38.0";
-+  version = "3.48.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
-     tag = "v${version}";
--    hash = "sha256-eqsWm5g/D94NgoBbfh3uudcUOs4aekg4nHw2fODtTOA=";
-+    hash = "sha256-zhvsw8b4IkD0hB0Mhn/AKEYhFyPbOMbouEbpHbwNTo8=";
+   # build-system
+@@ -31,6 +32,15 @@ buildPythonPackage rec {
+     hash = "sha256-piX812Uzd2F8A8+IF/17N+xy6ENpfRVJ1BxsAxL5aj0=";
    };
  
++  patches = [
++    (fetchpatch {
++      name = "fix-tests-with-habluetooth-3.42.0.patch";
++      url = "https://github.com/home-assistant-libs/home-assistant-bluetooth/commit/515516bf9b2577c5d4af25cd2f052023ccb8b108.patch";
++      includes = [ "tests/test_models.py" ];
++      hash = "sha256-9t8VRKQSDxSYiy7bFII62B4O5w5Hx9AbRgvzcT6z1BQ=";
++    })
++  ];
++
    build-system = [
+     poetry-core
+     setuptools

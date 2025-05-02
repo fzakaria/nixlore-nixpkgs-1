@@ -1,189 +1,69 @@
-From: "almino" <almino@users.noreply.github.com>
+From: "thegleich" <thegleich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextcloud: Can't write to `config` or `apps` directory
-Date: Fri, 02 May 2025 23:43:49 +0000
-Message-ID: <403785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrazer-daemon: Add missing dependency
+Date: Fri, 02 May 2025 23:51:10 +0000
+Message-ID: <403786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403785
-X-GitHub-Login: almino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403786
+X-GitHub-Login: thegleich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (24.11)
-
-### Describe the bug
-
-Nextcloud simply stopped working after a `sudo nixos-rebuild test --upgrade-all`.
-
-I was testing some obscure integrations with Paperless and suddenly Nextcloud wouldn't work anymore.
-
-I grabbed a new SSD, plugged it, installed a brand new version of NixOS, commented everything on my configuration.nix that wasn't required to make the system boot and still I can't make Nextcloud work.
-
-I tried with and without `services.nextcloud.datadir` or `services.nextcloud.appstoreEnable`. I've been trying to get it back working since yesterday. I even tweaked the `config.php` file directly, without success.
-
-I also tried `services.nextcloud.package = pkgs.nextcloud29`.
-
-### Steps to reproduce
-
-```nix
-  services.nextcloud = {
-    autoUpdateApps.enable = true;
-    appstoreEnable = true;
-    caching.redis = true;
-    config = {
-      adminpassFile = "/etc/${pass}";
-      adminuser = "almino";
-      dbtype = "pgsql";
-      dbhost = "/var/run/postgresql";
-    };
-    configureRedis = true;
-    enable = true;
-    datadir = "/mnt/another-hdd/Nextcloud";
-    hostName = hostName;
-    https = true;
-    # package = pkgs.nextcloud30;
-    phpExtraExtensions = all: [ all.pdlib ];
-    phpOptions = {
-      memory_limit = lib.mkForce "10G";
-      "opcache.revalidate_freq" = "60";
-      "opcache.validate_timestamps" = "0";
-      "opcache.save_comments" = "1";
-      "opcache.jit" = "1255";
-      "opcache.jit_buffer_size" = "8M";
-      "opcache.interned_strings_buffer" = 20;
-    };
-    settings =
-      let
-        prot = "https"; # or http
-      in
-      {
-        dbtype = "pgsql";
-        dbhost = "/var/run/postgresql";
-        default_phone_region = "BR";
-        enabledPreviewProviders = [
-          "OC\\Preview\\BMP"
-          "OC\\Preview\\GIF"
-          "OC\\Preview\\JPEG"
-          "OC\\Preview\\Krita"
-          "OC\\Preview\\MarkDown"
-          "OC\\Preview\\Movie"
-          "OC\\Preview\\MP3"
-          "OC\\Preview\\OpenDocument"
-          "OC\\Preview\\PNG"
-          "OC\\Preview\\TXT"
-          "OC\\Preview\\XBitmap"
-          "OC\\Preview\\HEIC"
-        ];
-        mail_smtpmode = "sendmail";
-        mail_sendmailmode = "pipe";
-        maintenance_window_start = 1;
-        # "memories.vod.ffmpeg" = "${ffmpeg}/bin/ffmpeg";
-        # "memories.vod.ffprobe" = "${ffmpeg}/bin/ffprobe";
-        overwriteprotocol = prot;
-        overwritehost = hostName;
-        "overwrite.cli.url" = "${prot}://${hostName}/";
-        preview_ffmpeg_path = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
-        trusted_domains = [ localhost oldHostName ];
-        trusted_proxies = import ../../net/cloudflare.ips.nix;
-      };
-  };
+Daemon was not able to notify user because of a missing `notify-send` executable.
 ```
-
-### Expected behaviour
-
-Nextcloud should be fully functional
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/88b3259f-2e0a-4af8-9bf9-073098192510)
-
-### Relevant log output
-
-```console
-reloading user units for gdm...
-restarting sysinit-reactivation.target
-reloading the following units: dbus.service, firewall.service
-restarting the following units: polkit.service
-starting the following units: accounts-daemon.service, systemd-sysctl.service, systemd-tmpfiles-resetup.service
-the following new units were started: cloudflare.service, nextcloud-cron.timer, nextcloud-update-plugins.timer, phpfpm-nextcloud.service, phpfpm.target, postgresql.service, postgresqlBackup-nextcloud.timer, redis-nextcloud.service, system-phpfpm.slice, systemd-localed.service
-warning: the following units failed: nextcloud-setup.service
-× nextcloud-setup.service
-     Loaded: loaded (/etc/systemd/system/nextcloud-setup.service; enabled; preset: ignored)
-     Active: failed (Result: exit-code) since Fri 2025-05-02 20:21:53 -03; 2s ago
- Invocation: 2edc731021cf45128e9d04bf55660865
-    Process: 138236 ExecStart=/nix/store/g3sby441yff4gwdn0ijk3f471yl4aqzb-unit-script-nextcloud-setup-start/bin/nextcloud-setup-start (code=exited, status=1/FAILURE)
-   Main PID: 138236 (code=exited, status=1/FAILURE)
-         IP: 0B in, 0B out
-         IO: 0B read, 0B written
-   Mem peak: 20.1M
-        CPU: 128ms
-
-mai 02 20:21:53 host nextcloud-setup-start[138248]: This can usually be fixed by giving the web server write access to the apps directory or disabling the App Store in the config file.
-mai 02 20:21:53 host nextcloud-setup-start[138248]: An unhandled exception has been thrown:
-mai 02 20:21:53 host nextcloud-setup-start[138248]: Exception: Environment not properly prepared. in /nix/store/dn7876i1shqfwdnbnkrqpxyw0i1a6qxg-nextcloud-30.0.10/lib/private/Console/Application.php:137
-mai 02 20:21:53 host nextcloud-setup-start[138248]: Stack trace:
-mai 02 20:21:53 host nextcloud-setup-start[138248]: #0 /nix/store/dn7876i1shqfwdnbnkrqpxyw0i1a6qxg-nextcloud-30.0.10/console.php(81): OC\Console\Application->loadCommands(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
-mai 02 20:21:53 host nextcloud-setup-start[138248]: #1 /nix/store/dn7876i1shqfwdnbnkrqpxyw0i1a6qxg-nextcloud-30.0.10/occ(33): require_once('/nix/store/dn78...')
-mai 02 20:21:53 host nextcloud-setup-start[138248]: #2 {main}
-mai 02 20:21:53 host systemd[1]: nextcloud-setup.service: Main process exited, code=exited, status=1/FAILURE
-mai 02 20:21:53 host systemd[1]: nextcloud-setup.service: Failed with result 'exit-code'.
-mai 02 20:21:53 host systemd[1]: Failed to start nextcloud-setup.service.
-warning: error(s) occurred while switching to the new configuration
+> 2025-05-03 01:47:46 | razer                          | INFO     | Serving DBus
+> Exception in thread Thread-1:
+> Traceback (most recent call last):
+>   File "/nix/store/fqm9bqqlmaqqr02qbalm1bazp810qfiw-python3-3.12.9/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+>     self.run()
+>   File "/nix/store/4422hksm0livy0n12kab6s5fgc6r4y6q-python3.12-openrazer-daemon-3.10.1/lib/python3.12/site-packages/openrazer_daemon/misc/battery_notifier.py", line 107, in run
+>     self.notify_battery()
+>   File "/nix/store/4422hksm0livy0n12kab6s5fgc6r4y6q-python3.12-openrazer-daemon-3.10.1/lib/python3.12/site-packages/openrazer_daemon/misc/battery_notifier.py", line 98, in notify_battery
+>     self.show_notification(summary=title, message=message, icon=icon)
+>   File "/nix/store/4422hksm0livy0n12kab6s5fgc6r4y6q-python3.12-openrazer-daemon-3.10.1/lib/python3.12/site-packages/openrazer_daemon/misc/battery_notifier.py", line 53, in show_notification
+>     subprocess.run(["notify-send", "-a", "OpenRazer", "-i", icon, "-t", "4000", summary, message],
+>   File "/nix/store/fqm9bqqlmaqqr02qbalm1bazp810qfiw-python3-3.12.9/lib/python3.12/subprocess.py", line 550, in run
+>     with Popen(*popenargs, **kwargs) as process:
+>          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>   File "/nix/store/fqm9bqqlmaqqr02qbalm1bazp810qfiw-python3-3.12.9/lib/python3.12/subprocess.py", line 1028, in __init__
+>     self._execute_child(args, executable, preexec_fn, close_fds,
+>   File "/nix/store/fqm9bqqlmaqqr02qbalm1bazp810qfiw-python3-3.12.9/lib/python3.12/subprocess.py", line 1963, in _execute_child
+>     raise child_exception_type(errno_num, err_msg, err_filename)
+> FileNotFoundError: [Errno 2] No such file or directory: 'notify-send'
 ```
+After adding the library which contains the said executable, execution works as expected (without errors).
 
-### Additional context
+## Things done
 
-Outuput of the `nextcloud-occ --version` command:
-```
-Nextcloud is not installed - only a limited number of commands are available
-Cannot write into "apps" directory.
-This can usually be fixed by giving the web server write access to the apps directory or disabling the App Store in the config file.
-
-An unhandled exception has been thrown:
-Exception: Environment not properly prepared. in /nix/store/dn7876i1shqfwdnbnkrqpxyw0i1a6qxg-nextcloud-30.0.10/lib/private/Console/Application.php:137
-Stack trace:
-#0 /nix/store/dn7876i1shqfwdnbnkrqpxyw0i1a6qxg-nextcloud-30.0.10/console.php(81): OC\Console\Application->loadCommands(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
-#1 /nix/store/dn7876i1shqfwdnbnkrqpxyw0i1a6qxg-nextcloud-30.0.10/occ(33): require_once('/nix/store/dn78...')
-#2 {main}
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.88, NixOS, 24.11 (Vicuna), 24.11.717586.3e362ce63e16`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.14`
- - channels(root): `"home-manager-24.11.tar.gz, nixos-24.11, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-@schneefux 
-@bachp
-@globin 
-@Ma27 
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/403785
+GitHub: https://github.com/NixOS/nixpkgs/pull/403786
+base-commit: 429c338e1585c6f7af1076c3cd3825b2a4a2e1a3

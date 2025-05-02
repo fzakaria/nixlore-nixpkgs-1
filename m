@@ -1,40 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal: move umockdev to checkInputs
-Date: Fri, 02 May 2025 12:17:26 +0000
-Message-ID: <403608.patch.ab262e583bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <403608@nixpkgs.nixlore.dev>
-References: <403608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goto: init at 2.1.0-unstable-2020-11-15
+Date: Fri, 02 May 2025 12:19:22 +0000
+Message-ID: <403594.rc2071533157@nixpkgs.nixlore.dev>
+In-Reply-To: <403594.patch.c4419e283bd7@nixpkgs.nixlore.dev>
+References: <403594@nixpkgs.nixlore.dev> <403594.patch.c4419e283bd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403608/commits/ab262e583bb2720c210d87054bf8e6ab785dc8eb
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403594#discussion_r2071533157
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is only required if the tests are enabled.
----
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/go/goto/package.nix b/pkgs/by-name/go/goto/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  nix-update-script,
+> +  runCommand,
+> +  stdenvNoCC,
+> +}:
+> +
+> +let
+> +  owner = "iridakos";
+> +  rev = "b7fda54e0817b9cb47e22a78bd00b4571011cf58";
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 69f97a833a47..7d98544f4cb6 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -92,7 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
-       pipewire
-       gst_all_1.gst-plugins-base
-       libgudev
--      umockdev
- 
-       # For icon validator
-       gdk-pixbuf
-@@ -125,6 +124,8 @@ stdenv.mkDerivation (finalAttrs: {
-     umockdev
-   ];
- 
-+  checkInputs = [ umockdev ];
-+
-   mesonFlags =
-     [
-       "--sysconfdir=/etc"
+Move this to `fetchFromGithub`

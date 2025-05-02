@@ -1,35 +1,49 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vinegar: fix missing wine binary from PATH
-Date: Fri, 02 May 2025 12:48:36 +0000
-Message-ID: <403617.patch.ebe9d746a249@nixpkgs.nixlore.dev>
-In-Reply-To: <403617@nixpkgs.nixlore.dev>
-References: <403617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goto: init at 2.1.0-unstable-2020-11-15
+Date: Fri, 02 May 2025 12:53:28 +0000
+Message-ID: <403594.c2847135709@nixpkgs.nixlore.dev>
+In-Reply-To: <403594@nixpkgs.nixlore.dev>
+References: <403594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403617/commits/ebe9d746a2499b7415565a19835475938371c895
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403594#issuecomment-2847135709
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wine64 binary is not available on the latest versions
-of wine64 staging, but vinegar still looks for it
----
- pkgs/by-name/vi/vinegar/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
-index 63351c4c8787..f0b229ce690d 100644
---- a/pkgs/by-name/vi/vinegar/package.nix
-+++ b/pkgs/by-name/vi/vinegar/package.nix
-@@ -51,6 +51,10 @@ let
-             hash = "sha256-89wnr2rIbyw490hHwckB9g1GKCXm6BERnplfwEUlNOg=";
-           })
-         ];
-+
-+        postInstall = ''
-+          cp $out/bin/wine $out/bin/wine64
-+        '';
-       });
- in
- buildGoModule (finalAttrs: {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 403594`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14795448652
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goto
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goto
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- goto
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- goto

@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kew: fix cross builds
-Date: Fri, 02 May 2025 00:06:48 +0000
-Message-ID: <403223.merged.1746144408@nixpkgs.nixlore.dev>
-In-Reply-To: <403223@nixpkgs.nixlore.dev>
-References: <403223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: disable crash reporter support on loongarch64-linux
+Date: Fri, 02 May 2025 00:10:12 +0000
+Message-ID: <403489.merged.1746144612@nixpkgs.nixlore.dev>
+In-Reply-To: <403489@nixpkgs.nixlore.dev>
+References: <403489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403223
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403489
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52bf0dc09513c401b633b1e88c611a0592f79457.
+Merged into master as 61dcba2e475790ea0ea78f540ac4d04d752b3d55.

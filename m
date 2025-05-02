@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch: 2.19.1 -> 2.19.2
-Date: Fri, 02 May 2025 20:19:46 +0000
-Message-ID: <403501.merged.1746217186@nixpkgs.nixlore.dev>
-In-Reply-To: <403501@nixpkgs.nixlore.dev>
-References: <403501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.62 -> 1.0.63
+Date: Fri, 02 May 2025 20:22:02 +0000
+Message-ID: <403554.merged.1746217322@nixpkgs.nixlore.dev>
+In-Reply-To: <403554@nixpkgs.nixlore.dev>
+References: <403554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403554
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc4f372f1b43667d225aa8c93d0991240cf8fe8.
+Merged into master as db6ad30c5af5f04e30be7818aaaf95f148b19df0.

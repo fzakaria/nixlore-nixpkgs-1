@@ -1,15 +1,15 @@
-From: "ProggerX" <ProggerX@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rexi-bin: init at 1.2.0
-Date: Thu, 01 May 2025 13:43:26 +0000
-Message-ID: <392696.closed.1746107006@nixpkgs.nixlore.dev>
-In-Reply-To: <392696@nixpkgs.nixlore.dev>
-References: <392696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnop: init at 0-unstable-2022-09-04
+Date: Fri, 02 May 2025 18:32:45 +0000
+Message-ID: <393017.c2847849097@nixpkgs.nixlore.dev>
+In-Reply-To: <393017@nixpkgs.nixlore.dev>
+References: <393017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392696
-X-GitHub-Login: ProggerX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393017#issuecomment-2847849097
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@JohnRTitor so can we merge this?

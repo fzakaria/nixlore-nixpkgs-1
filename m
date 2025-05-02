@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.165.0 -> 3.167.0
-Date: Fri, 02 May 2025 20:30:59 +0000
-Message-ID: <403633.merged.1746217859@nixpkgs.nixlore.dev>
-In-Reply-To: <403633@nixpkgs.nixlore.dev>
-References: <403633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastfetch: refactor dependencies more
+Date: Fri, 02 May 2025 20:31:44 +0000
+Message-ID: <403707.c2848067677@nixpkgs.nixlore.dev>
+In-Reply-To: <403707@nixpkgs.nixlore.dev>
+References: <403707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403633
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403707#issuecomment-2848067677
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c559fd2800af23323574b9d902c810690990de1.
+Looks like I moved a few things around to the wrong spots. Going to clean it up some more.

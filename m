@@ -1,29 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Fri, 02 May 2025 18:13:53 +0000
-Message-ID: <386513.rc2071981611@nixpkgs.nixlore.dev>
-In-Reply-To: <386513.rc2070710326@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev> <386513.rc2070710326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
+Date: Fri, 02 May 2025 18:22:48 +0000
+Message-ID: <386514.rc2071990840@nixpkgs.nixlore.dev>
+In-Reply-To: <386514.rc2071213635@nixpkgs.nixlore.dev>
+References: <386514@nixpkgs.nixlore.dev> <386514.rc2071213635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r2071981611
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#discussion_r2071990840
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-> @@ -3,22 +3,64 @@
+> diff --git a/pkgs/by-name/de/decibels/package.nix b/pkgs/by-name/de/decibels/package.nix
+> @@ -60,16 +55,18 @@ stdenv.mkDerivation rec {
 > [...]
-> +    concatTo _pathsArray enabledTestPaths
-> +    for path in "${_pathsArray[@]}"; do
-> +        if [[ "$path" =~ "::" ]]; then
-> +            flagsArray+=("$path")
-> +        else
-> +            # The `|| kill "$$"` trick propagates the errors from the process substitutiton subshell,
-> +            # which is suggested by a StackOverflow answer: https://unix.stackexchange.com/a/217643
-> +            readarray -t -O"${#flagsArray[@]}" flagsArray < <(@pythonCheckInterpreter@ - "$path" <<EOF || kill "$$")
+>      description = "Play audio files";
+> -    homepage = "https://gitlab.gnome.org/GNOME/Incubator/decibels";
+> -    changelog = "https://gitlab.gnome.org/GNOME/decibels/-/blob/${version}/NEWS?ref_type=tags";
+> +    homepage = "https://gitlab.gnome.org/GNOME/decibels";
+> +    changelog = "https://gitlab.gnome.org/GNOME/decibels/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
+>      license = lib.licenses.gpl3Only;
+> -    teams = [ lib.teams.gnome-circle ];
+> +    teams = [ lib.teams.gnome lib.teams.gnome-circle ];
 
-> I guess it's because the syntax error require a missing EOF for the heredoc, which is only valid when taking account the whole line. Since it the doesn't happen before the `||` operator, it isn't caught by the kill command.
+> I think this is the correct formatting according to the logs I read yesterday
 
-Ah, ok! So it's a demonstration of why we need the `kill`:) (for other, non-syntax errors, that is)
+The simplest option is usually to run `nix-shell --run treefmt`, rather than attempting to fix the formatting manually.

@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] iotop-c: 1.27 -> 1.28
-Date: Fri, 02 May 2025 19:44:37 +0000
-Message-ID: <403726.patch.4f0ce6f7d493@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iotop-c: simplify postInstall
+Date: Fri, 02 May 2025 19:44:38 +0000
+Message-ID: <403726.patch.1c851f12e8e0@nixpkgs.nixlore.dev>
 In-Reply-To: <403726@nixpkgs.nixlore.dev>
 References: <403726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403726/commits/4f0ce6f7d493842908075467a29a126c9f16d664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403726/commits/1c851f12e8e08008f9d314c61a77123e28e2722a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/io/iotop-c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/io/iotop-c/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/io/iotop-c/package.nix b/pkgs/by-name/io/iotop-c/package.nix
-index 4cd9f5a47049..c160e692da18 100644
+index c160e692da18..3afe7dc65691 100644
 --- a/pkgs/by-name/io/iotop-c/package.nix
 +++ b/pkgs/by-name/io/iotop-c/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iotop-c";
--  version = "1.27";
-+  version = "1.28";
- 
-   src = fetchFromGitHub {
-     owner = "Tomas-M";
-     repo = "iotop";
-     rev = "v${version}";
--    sha256 = "sha256-o8OJnZjrDbzzhwfzRWmyCmhBWxMVKRDeDWWBCXy3C90=";
-+    sha256 = "sha256-Cauy6q587M/VhMsr1vFlNaEJfteDJmNTjE81m0u+OBc=";
+@@ -18,16 +18,16 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [ ncurses ];
++
+   makeFlags = [
+-    "DESTDIR=$(out)"
+-    "TARGET=iotop-c"
++    "PREFIX=${placeholder "out"}"
++    "BINDIR=${placeholder "out"}/bin"
+   ];
+ 
+   postInstall = ''
+-    mv $out/usr/share/man/man8/{iotop,iotop-c}.8
+-    ln -s $out/usr/sbin $out/bin
+-    ln -s $out/usr/share $out/share
++    mv $out/share/man/man8/{iotop,iotop-c}.8
+   '';
+ 
+   meta = with lib; {

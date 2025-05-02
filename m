@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-24.11] firefox-unwrapped: 138.0 -> 138.0.1
-Date: Fri, 02 May 2025 11:03:58 +0000
-Message-ID: <403526.merged.1746183838@nixpkgs.nixlore.dev>
-In-Reply-To: <403526@nixpkgs.nixlore.dev>
-References: <403526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoom-us: allow to select xdg-desktop-portal packages
+Date: Fri, 02 May 2025 11:10:53 +0000
+Message-ID: <403064.rc2071460412@nixpkgs.nixlore.dev>
+In-Reply-To: <403064.rc2069099092@nixpkgs.nixlore.dev>
+References: <403064@nixpkgs.nixlore.dev> <403064.rc2069099092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403526
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403064#discussion_r2071460412
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as bf3287dac860542719fe7554e21e686108716879.
+> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+> @@ -3,7 +3,19 @@
+>    lib,
+>    fetchurl,
+>    pulseaudioSupport ? true,
+> -  xdgDesktopPortalSupport ? true,
+> +  xdgDesktopPortalPkgs ? (
+
+That works fine too 👍🏽

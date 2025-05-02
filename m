@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-cloud-bigtable: 2.30.0 -> 2.30.1
-Date: Fri, 02 May 2025 21:12:16 +0000
-Message-ID: <403423.c2848129157@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 21:12:21 +0000
+Message-ID: <403423.c2848129259@nixpkgs.nixlore.dev>
 In-Reply-To: <403423@nixpkgs.nixlore.dev>
 References: <403423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403423#issuecomment-2848129157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403423#issuecomment-2848129259
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 403423`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: Improve module request form
-Date: Fri, 02 May 2025 19:02:15 +0000
-Message-ID: <386288.rc2072032944@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 19:08:19 +0000
+Message-ID: <386288.rc2072038725@nixpkgs.nixlore.dev>
 In-Reply-To: <386288.rc1976526545@nixpkgs.nixlore.dev>
 References: <386288@nixpkgs.nixlore.dev> <386288.rc1976526545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386288#discussion_r2072032944
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386288#discussion_r2072038725
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +        - label: "I assert that this module does not yet exist in [NixOS Unstable](https://search.nixos.org/options?channel=unstable)."
 > +          required: true
 
-Not sure why this thread is resolved, because this line **is** clearly a duplicate line.
+***OH***, now I see it. I guess I must be blind.

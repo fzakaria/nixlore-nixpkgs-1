@@ -1,23 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: Improve module request form
-Date: Fri, 02 May 2025 19:21:38 +0000
-Message-ID: <386288.rc2072052181@nixpkgs.nixlore.dev>
-In-Reply-To: <386288.rc2072043304@nixpkgs.nixlore.dev>
-References: <386288@nixpkgs.nixlore.dev> <386288.rc2072043304@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
+Date: Fri, 02 May 2025 19:44:34 +0000
+Message-ID: <386514.rc2072074966@nixpkgs.nixlore.dev>
+In-Reply-To: <386514.rc2071818580@nixpkgs.nixlore.dev>
+References: <386514@nixpkgs.nixlore.dev> <386514.rc2071818580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386288#discussion_r2072052181
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#discussion_r2072074966
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/07_module_request.yml b/.github/ISSUE_TEMPLATE/07_module_request.yml
-> @@ -59,7 +42,7 @@ body:
->      attributes:
->        label: "Notify maintainers"
->        description: |
-> -        Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
-> +        Please mention the people who are in the **Maintainers** list of any related packages. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
+> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+> @@ -282,7 +287,7 @@ async def commit_changes(
+>          # Git can only handle a single index operation at a time
+>          async with merge_lock:
+>              await check_subprocess_output("git", "add", *change["files"], cwd=worktree)
+> -            commit_message = "{attrPath}: {oldVersion} -> {newVersion}".format(**change)
+> +            commit_message = "{attrPath}: {oldVersion} → {newVersion}".format(**change)
 
-Eh, right, my bad - I missed the context of "new module" here :D
+This will need to be removed before merging https://github.com/NixOS/nixpkgs/pull/224746

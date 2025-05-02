@@ -1,48 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.diffsync: 2.0.1 -> 2.1.0
-Date: Fri, 02 May 2025 05:31:42 +0000
-Message-ID: <403542.patch.cff26cf833ce@nixpkgs.nixlore.dev>
-In-Reply-To: <403542@nixpkgs.nixlore.dev>
-References: <403542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensearch: 2.19.1 -> 2.19.2
+Date: Fri, 02 May 2025 05:33:20 +0000
+Message-ID: <403501.r2811202256@nixpkgs.nixlore.dev>
+In-Reply-To: <403501@nixpkgs.nixlore.dev>
+References: <403501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403542/commits/cff26cf833ce8ca041605d9cbb4dafe69dfa8b23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403501#pullrequestreview-2811202256
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diffsync/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/diffsync/default.nix b/pkgs/development/python-modules/diffsync/default.nix
-index 4259cc5dee86..8d7cbfd37e6f 100644
---- a/pkgs/development/python-modules/diffsync/default.nix
-+++ b/pkgs/development/python-modules/diffsync/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "diffsync";
--  version = "2.0.1";
-+  version = "2.1.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "networktocode";
-     repo = "diffsync";
-     tag = "v${version}";
--    hash = "sha256-T3kcZcRm28WeXZTXBBCpaMxjgB0KmqvWO4gdILH5hCA=";
-+    hash = "sha256-UZpGWa/UjHXp6jD0fPNWTMl1DZ1AWmILRX/5XRIpLdE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Utility library for comparing and synchronizing different datasets";
-     homepage = "https://github.com/networktocode/diffsync";
--    changelog = "https://github.com/networktocode/diffsync/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/networktocode/diffsync/blob/${src.tag}/CHANGELOG.md";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ clerie ];
-   };
+Reviewed-by: shyim <shyim@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkttyagent not found by machinectl
-Date: Fri, 02 May 2025 10:25:58 +0000
-Message-ID: <403358.closed.1746181558@nixpkgs.nixlore.dev>
-In-Reply-To: <403358@nixpkgs.nixlore.dev>
-References: <403358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangerine: fix the build against sdl2-compat
+Date: Fri, 02 May 2025 10:27:20 +0000
+Message-ID: <403471.merged.1746181640@nixpkgs.nixlore.dev>
+In-Reply-To: <403471@nixpkgs.nixlore.dev>
+References: <403471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403358
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403471
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6701847cb4196d9b62014cb09cc64039ee0d6b69.

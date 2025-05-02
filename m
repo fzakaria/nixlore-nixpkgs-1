@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.textual: 3.1.1 -> 3.2.0
-Date: Fri, 02 May 2025 16:57:00 +0000
-Message-ID: <403643.merged.1746205020@nixpkgs.nixlore.dev>
-In-Reply-To: <403643@nixpkgs.nixlore.dev>
-References: <403643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.110 -> 3.111
+Date: Fri, 02 May 2025 16:58:05 +0000
+Message-ID: <403666.merged.1746205085@nixpkgs.nixlore.dev>
+In-Reply-To: <403666@nixpkgs.nixlore.dev>
+References: <403666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403643
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403666
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6cda36bd64352ac6a65fdd6ce4150ab7fd38c04.
+Merged into master as 4ad8dfd97d88b7f305b770e0ae3b4ce52b630c1b.

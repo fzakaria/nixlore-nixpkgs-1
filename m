@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tor-browser_14.5_=E2=86=92_14.5.1?=
-Date: Fri, 02 May 2025 13:50:13 +0000
-Message-ID: <403496.c2847260727@nixpkgs.nixlore.dev>
-In-Reply-To: <403496@nixpkgs.nixlore.dev>
-References: <403496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: fix tray icon
+Date: Fri, 02 May 2025 13:56:44 +0000
+Message-ID: <403494.merged.1746194204@nixpkgs.nixlore.dev>
+In-Reply-To: <403494@nixpkgs.nixlore.dev>
+References: <403494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403496#issuecomment-2847260727
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403494
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes some security fixes backported from Firefox 138.
+Merged into master as 6254dedb39104e35e524e293bb14ba646057b054.

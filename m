@@ -1,42 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python313Packages.bleak-esphome: 2.13.1 -> 2.15.1
-Date: Fri, 02 May 2025 15:56:25 +0000
-Message-ID: <403659.patch.b483cfd3ae19@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python313Packages.bluemaestro-ble: 0.2.3 -> 0.4.1
+Date: Fri, 02 May 2025 15:56:26 +0000
+Message-ID: <403659.patch.e0b96070bb07@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/b483cfd3ae19abbc7c70b4d6a02d4429cd59084c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/e0b96070bb07d94dff88b135d5f4333846616e85
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bluetooth-devices/bleak-esphome/compare/refs/tags/v2.13.1...refs/tags/v2.15.1
+Diff: https://github.com/Bluetooth-Devices/bluemaestro-ble/compare/refs/tags/v0.2.3...refs/tags/v0.4.1
 
-Changelog: https://github.com/bluetooth-devices/bleak-esphome/blob/v2.15.1/CHANGELOG.md
+Changelog: https://github.com/Bluetooth-Devices/bluemaestro-ble/blob/v0.4.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/bleak-esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bluemaestro-ble/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
-index 89d74bc36a3f..13a95473f2e2 100644
---- a/pkgs/development/python-modules/bleak-esphome/default.nix
-+++ b/pkgs/development/python-modules/bleak-esphome/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/bluemaestro-ble/default.nix b/pkgs/development/python-modules/bluemaestro-ble/default.nix
+index a5cf37597746..a474f8cb7e85 100644
+--- a/pkgs/development/python-modules/bluemaestro-ble/default.nix
++++ b/pkgs/development/python-modules/bluemaestro-ble/default.nix
+@@ -13,16 +13,16 @@
  
  buildPythonPackage rec {
-   pname = "bleak-esphome";
--  version = "2.13.1";
-+  version = "2.15.1";
+   pname = "bluemaestro-ble";
+-  version = "0.2.3";
++  version = "0.4.1";
    pyproject = true;
  
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
+ 
    src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "bleak-esphome";
+     owner = "Bluetooth-Devices";
+     repo = "bluemaestro-ble";
      tag = "v${version}";
--    hash = "sha256-ziUSqIox5tWp64EJ+Hacy1Wbh8NMpH/GUY9TUaN7Y3M=";
-+    hash = "sha256-Q+W7i0+Qsm1wfVNC+ub9J9DOcP7D4gZkjw3j37aHhYc=";
+-    hash = "sha256-mJ5JNGN4F9U3WMJQDwiZwuxE0zOirwo1sWF3/bVwXhY=";
++    hash = "sha256-44HUcp8CKQMcaIMKsi3AXdCJlIUGvRrVd2JxGeh1498=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];

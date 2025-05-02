@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noti: Migrate and refactor
-Date: Fri, 02 May 2025 05:21:24 +0000
-Message-ID: <402696.r2811190847@nixpkgs.nixlore.dev>
-In-Reply-To: <402696@nixpkgs.nixlore.dev>
-References: <402696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mitmproxy: 11.1.3 -> 12.0.0
+Date: Fri, 02 May 2025 05:25:19 +0000
+Message-ID: <403044.merged.1746163519@nixpkgs.nixlore.dev>
+In-Reply-To: <403044@nixpkgs.nixlore.dev>
+References: <403044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402696#pullrequestreview-2811190847
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403044
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits are now correct, thanks.
-
-I just noticed a build issue on Darwin, can you have a look ?
+Merged into master as 78be2f87191fd852f2983d10f7caa137c43aff73.

@@ -1,44 +1,38 @@
 From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sdcc: fix build on Darwin
-Date: Fri, 02 May 2025 03:40:59 +0000
-Message-ID: <403523.patch.35f0d327acdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sdcc: add reminder to remove .PHONY patch with next release
+Date: Fri, 02 May 2025 03:41:00 +0000
+Message-ID: <403523.patch.313fbbd10157@nixpkgs.nixlore.dev>
 In-Reply-To: <403523@nixpkgs.nixlore.dev>
 References: <403523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403523/commits/35f0d327acdd7ed221604749f3568cf15669c2a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403523/commits/313fbbd101578311789276203cba0cbe044bdd2d
 X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sdcc 4.5.0 massively rewrote sim/ucsim/Makefile.in, and lost the `.PHONY`
-rule in the process. As a result, on macOS (which uses a case-insensitive
-filesystem), the INSTALL file keeps the `install` target in the ucsim
-directory from running. Nothing else creates the `man` output, causing
-the entire build to fail.
 ---
- pkgs/by-name/sd/sdcc/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/sd/sdcc/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/sd/sdcc/package.nix b/pkgs/by-name/sd/sdcc/package.nix
-index cc9e0512dcb4..82df34e70a2d 100644
+index 82df34e70a2d..d8361e04a744 100644
 --- a/pkgs/by-name/sd/sdcc/package.nix
 +++ b/pkgs/by-name/sd/sdcc/package.nix
-@@ -63,6 +63,16 @@ stdenv.mkDerivation (finalAttrs: {
-       gputils
-     ];
+@@ -68,8 +68,15 @@ stdenv.mkDerivation (finalAttrs: {
+   # filesystem), the INSTALL file keeps the `install` target in the ucsim
+   # directory from running. Nothing else creates the `man` output, causing the
+   # entire build to fail.
++  #
++  # TODO: remove this when updating to the next release - it's been fixed in
++  # upstream sdcc r15384 <https://sourceforge.net/p/sdcc/code/15384/>.
  
-+  # sdcc 4.5.0 massively rewrote sim/ucsim/Makefile.in, and lost the `.PHONY`
-+  # rule in the process. As a result, on macOS (which uses a case-insensitive
-+  # filesystem), the INSTALL file keeps the `install` target in the ucsim
-+  # directory from running. Nothing else creates the `man` output, causing the
-+  # entire build to fail.
-+
-+  postPatch = ''
-+    echo '.PHONY: install' >> sim/ucsim/Makefile.in
-+  '';
-+
-   configureFlags =
-     let
-       excludedPorts =
+   postPatch = ''
++    if grep -q '\.PHONY:.*install' sim/ucsim/Makefile.in; then
++      echo 'Upstream has added `.PHONY: install` rule; must remove `postPatch` from the Nix file.' >&2
++      exit 1
++    fi
+     echo '.PHONY: install' >> sim/ucsim/Makefile.in
+   '';
+ 

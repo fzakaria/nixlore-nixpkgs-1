@@ -1,8 +1,8 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.32 -> 1.5.34
-Date: Fri, 02 May 2025 15:39:47 +0000
-Message-ID: <394936.closed.1746200387@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 15:39:51 +0000
+Message-ID: <394936.reopened.1746200391@nixpkgs.nixlore.dev>
 In-Reply-To: <394936@nixpkgs.nixlore.dev>
 References: <394936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

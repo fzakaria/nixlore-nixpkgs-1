@@ -1,80 +1,91 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python313Packages.pyephember2: init at 0.4.12
-Date: Fri, 02 May 2025 15:56:32 +0000
-Message-ID: <403659.patch.bc99911f2af7@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python313Packages.aiokem: init at 0.5.10
+Date: Fri, 02 May 2025 15:56:33 +0000
+Message-ID: <403659.patch.66093bb81768@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/bc99911f2af75e64319e013824ddfc8957510e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/66093bb81768017b9fe0bd58207722c51818e5a0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyephember2/default.nix    | 41 +++++++++++++++++++
+ .../python-modules/aiokem/default.nix         | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyephember2/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiokem/default.nix
 
-diff --git a/pkgs/development/python-modules/pyephember2/default.nix b/pkgs/development/python-modules/pyephember2/default.nix
+diff --git a/pkgs/development/python-modules/aiokem/default.nix b/pkgs/development/python-modules/aiokem/default.nix
 new file mode 100644
-index 000000000000..35af2f5e8da1
+index 000000000000..c22bb8805e13
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyephember2/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/aiokem/default.nix
+@@ -0,0 +1,52 @@
 +{
++  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
-+  paho-mqtt,
-+  requests,
++  pyjwt,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
++  pythonOlder,
 +  setuptools,
++  syrupy,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyephember2";
-+  version = "0.4.12";
++  pname = "aiokem";
++  version = "0.5.10";
 +  pyproject = true;
 +
++  disabled = pythonOlder "3.12";
++
 +  src = fetchFromGitHub {
-+    owner = "roberty99";
-+    repo = "pyephember2";
-+    tag = version;
-+    hash = "sha256-R63Ts+1620QQOFF8o2/6CFNZi5jAeWTQkElgqZhNA7c=";
++    owner = "kohlerlibs";
++    repo = "aiokem";
++    tag = "v${version}";
++    hash = "sha256-C9px2Gooh6Ob3rGGhKtRdScuA+PCU93xDvOjk7+q3e8=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    paho-mqtt
-+    requests
++    aiohttp
++    pyjwt
 +  ];
 +
-+  pythonImportsCheck = [ "pyephember2" ];
++  pythonImportsCheck = [ "aiokem" ];
 +
-+  # upstream has no tests
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++    syrupy
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/roberty99/pyephember2/releases/tag/${src.tag}";
-+    description = "Python library to work with ember from EPH Controls";
-+    homepage = "https://github.com/ttroy50/pyephember";
++    changelog = "https://github.com/kohlerlibs/aiokem/blob/${src.tag}/CHANGELOG.md";
++    description = "Async API for Kohler Energy Management";
++    homepage = "https://github.com/kohlerlibs/aiokem";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6e86fbb6c43..b2105accad4c 100644
+index b2105accad4c..1442580ed36e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12258,6 +12258,8 @@ self: super: with self; {
+@@ -343,6 +343,8 @@ self: super: with self; {
  
-   pyephember = callPackage ../development/python-modules/pyephember { };
+   aiokef = callPackage ../development/python-modules/aiokef { };
  
-+  pyephember2 = callPackage ../development/python-modules/pyephember2 { };
++  aiokem = callPackage ../development/python-modules/aiokem { };
 +
-   pyepsg = callPackage ../development/python-modules/pyepsg { };
+   aiolifx = callPackage ../development/python-modules/aiolifx { };
  
-   pyerfa = callPackage ../development/python-modules/pyerfa { };
+   aiolifx-connection = callPackage ../development/python-modules/aiolifx-connection { };

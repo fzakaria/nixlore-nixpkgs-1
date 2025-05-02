@@ -1,52 +1,66 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tm: unbreak
-Date: Fri, 02 May 2025 02:53:58 +0000
-Message-ID: <403519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tm: unbreak
+Date: Fri, 02 May 2025 02:53:59 +0000
+Message-ID: <403519.patch.08b5c11cb56e@nixpkgs.nixlore.dev>
+In-Reply-To: <403519@nixpkgs.nixlore.dev>
+References: <403519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403519/commits/08b5c11cb56e63ca6eb8908044e4f84c5618d280
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- tm: unbreak
-- tm: mordenize
-
-Fixes: https://hydra.nixos.org/build/294933889
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/tm/tm/missing-string-header.patch | 24 +++++++++++++++++++
+ pkgs/by-name/tm/tm/package.nix                |  5 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/tm/tm/missing-string-header.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403519
-base-commit: 032bc6539bd5f14e9d0c51bd79cfe9a055b094c3
+diff --git a/pkgs/by-name/tm/tm/missing-string-header.patch b/pkgs/by-name/tm/tm/missing-string-header.patch
+new file mode 100644
+index 000000000000..134102400a6d
+--- /dev/null
++++ b/pkgs/by-name/tm/tm/missing-string-header.patch
+@@ -0,0 +1,24 @@
++diff --git a/unix_client.c b/unix_client.c
++index 920910a..6d608fd 100644
++--- a/unix_client.c
+++++ b/unix_client.c
++@@ -8,6 +8,7 @@
++ #include <sys/socket.h>
++ #include <unistd.h>
++ #include <assert.h>
+++#include <string.h>
++ 
++ #include "main.h"
++ #include "handlers.h"
++diff --git a/unix_server.c b/unix_server.c
++index 5cf93ed..d3c51c9 100644
++--- a/unix_server.c
+++++ b/unix_server.c
++@@ -8,6 +8,7 @@
++ #include <assert.h>
++ #include <unistd.h>
++ #include <stdio.h>
+++#include <string.h>
++ #include <sys/un.h>
++ #include <sys/socket.h>
++ #include <sys/select.h>
+diff --git a/pkgs/by-name/tm/tm/package.nix b/pkgs/by-name/tm/tm/package.nix
+index 45208fa35399..48c40568fdbc 100644
+--- a/pkgs/by-name/tm/tm/package.nix
++++ b/pkgs/by-name/tm/tm/package.nix
+@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
++  patches = [
++    # fix using strncpy and strlen without including string.h
++    ./missing-string-header.patch
++  ];
++
+   postPatch = ''
+     sed -i 's@/usr/bin/install@install@g ; s/gcc/cc/g' Makefile
+   '';

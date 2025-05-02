@@ -1,17 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sbcl: 2.5.2 -> 2.5.4
-Date: Fri, 02 May 2025 18:05:37 +0000
-Message-ID: <394767.c2847803008@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 18:57:48 +0000
+Message-ID: <394767.c2847891372@nixpkgs.nixlore.dev>
 In-Reply-To: <394767@nixpkgs.nixlore.dev>
 References: <394767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767#issuecomment-2847803008
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767#issuecomment-2847891372
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair although that feels like an argument for why you'd want to pin one version vs another as a _consumer_ of nixpkgs. Based on nothing but intuition so this might be wrong: keeping older versions of a derivation in nixpkgs itself seems like it's based only on the release cadence of the upstream package itself. It makes sense to keep supporting a previous major of nodejs for a while because it's considered LTS and actively supported upstream. Afaik SBCL doesn't do this with patch versions. (They also don't do it with minors / majors I guess, but if anything that'd be an argument against keeping _any_ old versions around unless explicitly needed by another derivation.)
-
-Example: `go_1_20` was removed when upstream deprecated the `1.20.*` branch.
+Right, like we drop old GCC versions… oh wait (we keep some EOL ones for a long time until the more picky rev-deps are all upgraded or dropped). I think it's cost-benefit all the way down, with a bit of «do old versions tend to accumulate severe vulnerabilities»

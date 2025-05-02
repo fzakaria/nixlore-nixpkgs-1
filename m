@@ -1,27 +1,15 @@
-From: "goodylove" <goodylove@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hypercore: init at 11.7.0
-Date: Fri, 02 May 2025 11:50:05 +0000
-Message-ID: <403381.rc2071501694@nixpkgs.nixlore.dev>
-In-Reply-To: <403381.rc2071221430@nixpkgs.nixlore.dev>
-References: <403381@nixpkgs.nixlore.dev> <403381.rc2071221430@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: oil-git-status
+Date: Fri, 02 May 2025 11:51:31 +0000
+Message-ID: <403546.c2847029417@nixpkgs.nixlore.dev>
+In-Reply-To: <403546@nixpkgs.nixlore.dev>
+References: <403546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403381#discussion_r2071501694
-X-GitHub-Login: goodylove
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403546#issuecomment-2847029417
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hypercore/package.nix b/pkgs/by-name/hy/hypercore/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +    update-source-version hypercore "$version"
-> +  '';
-> +
-> +  meta = {
-> +    description = "Hypercore is a secure, distributed append-only log.";
-> +    homepage = "https://github.com/holepunchto/hypercore.git";
-> +    license = lib.licenses.gpl3Plus;
-
-yes...updated
+created the PR here: #403602

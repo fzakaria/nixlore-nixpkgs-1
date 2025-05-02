@@ -1,47 +1,70 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mealie: add 'database.createLocally'
-Date: Fri, 02 May 2025 16:34:40 +0000
-Message-ID: <403670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mealie: add 'database.createLocally'
+Date: Fri, 02 May 2025 16:34:41 +0000
+Message-ID: <403670.patch.2e44a3dd76a6@nixpkgs.nixlore.dev>
+In-Reply-To: <403670@nixpkgs.nixlore.dev>
+References: <403670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403670/commits/2e44a3dd76a6b38a15c4384d5f113a993de8ea8f
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Unfortunately the package is currently broken so that makes testing annoying...
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/mealie.nix | 29 +++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403670
-base-commit: 70646658006b726e0c7a664de260e4ceb584602d
+diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+index e1fce845caa6..46571fea4617 100644
+--- a/nixos/modules/services/web-apps/mealie.nix
++++ b/nixos/modules/services/web-apps/mealie.nix
+@@ -50,13 +50,24 @@ in
+         Expects the format of an `EnvironmentFile=`, as described by {manpage}`systemd.exec(5)`.
+       '';
+     };
++
++    database = {
++      createLocally = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Configure local PostgreSQL database server for Mealie.
++        '';
++      };
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+     systemd.services.mealie = {
+       description = "Mealie, a self hosted recipe manager and meal planner";
+ 
+-      after = [ "network-online.target" ];
++      after = [ "network-online.target" ] ++ lib.optional cfg.database.createLocally "postgresql.service";
++      requires = lib.optional cfg.database.createLocally "postgresql.service";
+       wants = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
+ 
+@@ -78,5 +89,21 @@ in
+         StandardOutput = "journal";
+       };
+     };
++
++    services.mealie.settings = lib.mkIf cfg.database.createLocally {
++      DB_ENGINE = "postgres";
++      POSTGRES_URL_OVERRIDE = "postgresql://mealie:@/mealie?host=/run/postgresql";
++    };
++
++    services.postgresql = lib.mkIf cfg.database.createLocally {
++      enable = true;
++      ensureDatabases = [ "mealie" ];
++      ensureUsers = [
++        {
++          name = "mealie";
++          ensureDBOwnership = true;
++        }
++      ];
++    };
+   };
+ }

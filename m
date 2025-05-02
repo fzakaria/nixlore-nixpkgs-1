@@ -1,15 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 1.3.0 -> 1.4.0
-Date: Fri, 02 May 2025 07:25:45 +0000
-Message-ID: <403415.merged.1746170745@nixpkgs.nixlore.dev>
-In-Reply-To: <403415@nixpkgs.nixlore.dev>
-References: <403415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hypercore: init at 11.7.0
+Date: Fri, 02 May 2025 07:26:15 +0000
+Message-ID: <403381.rc2071212101@nixpkgs.nixlore.dev>
+In-Reply-To: <403381.patch.5c45af7c479b@nixpkgs.nixlore.dev>
+References: <403381@nixpkgs.nixlore.dev> <403381.patch.5c45af7c479b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403415
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403381#discussion_r2071212101
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3febc9365c20d3157323d5e288904df0ed51443a.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+
+Adding yourself to maintainers should be in its separate commit and the very first commit in the history (see [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)). Please rebase and change this.

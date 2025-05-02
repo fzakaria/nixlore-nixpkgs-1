@@ -1,58 +1,118 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.oslo-utils: disable flaky test
-Date: Fri, 02 May 2025 19:50:43 +0000
-Message-ID: <403727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.oslo-utils: disable flaky test
+Date: Fri, 02 May 2025 19:50:44 +0000
+Message-ID: <403727.patch.14e52aca5d68@nixpkgs.nixlore.dev>
+In-Reply-To: <403727@nixpkgs.nixlore.dev>
+References: <403727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403727/commits/14e52aca5d68be092249fee3b9d5ae8533b05dde
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra failed with a test that depends on the speed of the build machine.
-
-https://hydra.nixos.org/build/296020817
-
-Fixes:
-1. Disabled the test
-2. Modernized the python build
-3. Fixed `meta`
-
-Note: Tried building from source, but `setup.py` will need additional patching to make that work.
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/oslo-utils/default.nix     | 41 +++++++++++--------
+ 1 file changed, 24 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403727
-base-commit: 5c156d98db3581b757eaff5f4c5d3d3ff4252703
+diff --git a/pkgs/development/python-modules/oslo-utils/default.nix b/pkgs/development/python-modules/oslo-utils/default.nix
+index b174efdb298e..74df3646dab8 100644
+--- a/pkgs/development/python-modules/oslo-utils/default.nix
++++ b/pkgs/development/python-modules/oslo-utils/default.nix
+@@ -2,31 +2,37 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  ddt,
++
++  # build-system
++  pbr,
++  setuptools,
++
++  # dependencies
+   debtcollector,
+-  eventlet,
+-  fixtures,
+   iso8601,
+-  libxcrypt-legacy,
+   netaddr,
+   netifaces,
+   oslo-i18n,
+-  oslotest,
+   packaging,
+-  pbr,
+   psutil,
+   pyparsing,
+   pytz,
++  tzdata,
++
++  # tests
++  ddt,
++  eventlet,
++  fixtures,
++  iana-etc,
++  libredirect,
++  libxcrypt-legacy,
++  oslotest,
++  pyyaml,
+   qemu-utils,
+   replaceVars,
+-  setuptools,
+   stdenv,
+   stestr,
+   testscenarios,
+-  tzdata,
+-  pyyaml,
+-  iana-etc,
+-  libredirect,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -52,12 +58,12 @@ buildPythonPackage rec {
+     rm test-requirements.txt
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     pbr
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     debtcollector
+     iso8601
+     netaddr
+@@ -76,10 +82,10 @@ buildPythonPackage rec {
+     fixtures
+     libredirect.hook
+     oslotest
++    pyyaml
+     qemu-utils
+     stestr
+     testscenarios
+-    pyyaml
+   ];
+ 
+   # disabled tests:
+@@ -92,15 +98,16 @@ buildPythonPackage rec {
+     stestr run -e <(echo "
+       oslo_utils.tests.test_netutils.NetworkUtilsTest.test_is_valid_ip
+       oslo_utils.tests.test_netutils.NetworkUtilsTest.test_is_valid_ipv4
++      oslo_utils.tests.test_eventletutils.EventletUtilsTest.test_event_set_clear_timeout
+     ")
+   '';
+ 
+   pythonImportsCheck = [ "oslo_utils" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Oslo Utility library";
+     homepage = "https://github.com/openstack/oslo.utils";
+-    license = licenses.asl20;
+-    teams = [ teams.openstack ];
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.openstack ];
+   };
+ }

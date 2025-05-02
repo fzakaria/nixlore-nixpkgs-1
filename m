@@ -1,27 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Iotools: fix werror + add psb_status package
-Date: Fri, 02 May 2025 19:12:03 +0000
-Message-ID: <401975.rc2072042276@nixpkgs.nixlore.dev>
-In-Reply-To: <401975.patch.1aa767cd3571@nixpkgs.nixlore.dev>
-References: <401975@nixpkgs.nixlore.dev> <401975.patch.1aa767cd3571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
+Date: Fri, 02 May 2025 19:14:48 +0000
+Message-ID: <401753.rc2072044960@nixpkgs.nixlore.dev>
+In-Reply-To: <401753.patch.5c150cdfc914@nixpkgs.nixlore.dev>
+References: <401753@nixpkgs.nixlore.dev> <401753.patch.5c150cdfc914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401975#discussion_r2072042276
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2072044960
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ps/psb_status/package.nix b/pkgs/by-name/ps/psb_status/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +      --prefix PATH : ${lib.makeBinPath [ iotools ]}
-> +  '';
+> +    swig
+> +  ];
 > +
-> +  meta = {
-> +    description = "A script to check Platform Secure Boot enablement on Zen based AMD CPUs";
-> +    homepage = "https://github.com/mkopec/psb_status";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ ];
+> +  doCheck = true;
+> +
+> +  nativeCheckInputs = [ python3 ];
+> +
+> +  checkInputs = [ gtest ];
 
-Are you willing to maintain the package? It would be nice to avoid adding one more orphaned package :sweat_smile:
+This `gtest` dependency is not used.
+See https://github.com/gazebosim/gz-math/blob/297ba737672ab6d36732b2d54b7b31d662d8bffc/test/CMakeLists.txt#L8.
+https://github.com/NixOS/nixpkgs/pull/401787 also accounted for this.

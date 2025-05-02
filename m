@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmsquic: 2.4.9 -> 2.4.10
-Date: Fri, 02 May 2025 15:20:36 +0000
-Message-ID: <403650.patch.f80fb94d1ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <403650@nixpkgs.nixlore.dev>
-References: <403650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.165.0 -> 3.167.0
+Date: Fri, 02 May 2025 15:21:10 +0000
+Message-ID: <403633.c2847461416@nixpkgs.nixlore.dev>
+In-Reply-To: <403633@nixpkgs.nixlore.dev>
+References: <403633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403650/commits/f80fb94d1ca8ae99229cb4b4282d508fde4b3403
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403633#issuecomment-2847461416
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmsquic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
-index 8e81434c8b4d..48bce894edfb 100644
---- a/pkgs/by-name/li/libmsquic/package.nix
-+++ b/pkgs/by-name/li/libmsquic/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmsquic";
--  version = "2.4.9";
-+  version = "2.4.10";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "msquic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XcqSM4Kt6YuLsbqYcMd+g4pfBjoMMfX9xA85fWQhcck=";
-+    hash = "sha256-lAiBS5DQISeu9ZbBOAxBSlAJ9Xn0kq7HI+eMw4nHt/E=";
-     fetchSubmodules = true;
-   };
- 
+Something is not right here - the bot says `0` packages will be rebuilt and the same happens if I run `nixpkgs-review pr 403633` on both macOS and Linux. Am I missing anything?

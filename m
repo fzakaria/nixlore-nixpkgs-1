@@ -1,57 +1,161 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] labels: keep them sorted
-Date: Fri, 02 May 2025 17:50:18 +0000
-Message-ID: <403696.patch.e357e6e1f941@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] labels: run keep-sorted
+Date: Fri, 02 May 2025 17:50:19 +0000
+Message-ID: <403696.patch.f1b0c199ea5d@nixpkgs.nixlore.dev>
 In-Reply-To: <403696@nixpkgs.nixlore.dev>
 References: <403696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403696/commits/e357e6e1f941b01821a996924a81bcd365991085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403696/commits/f1b0c199ea5d43bb5d02f7442b69b969f7da6e4b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already tried and mostly succeeded - but we can do better.
 ---
- .github/labeler-no-sync.yml | 3 +++
- .github/labeler.yml         | 4 ++++
- 2 files changed, 7 insertions(+)
+ .github/labeler-no-sync.yml | 37 +++++++++++++++---------------
+ .github/labeler.yml         | 45 +++++++++++++++++++------------------
+ 2 files changed, 42 insertions(+), 40 deletions(-)
 
 diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
-index 34f87b91e179..b0e7e65edea0 100644
+index b0e7e65edea0..013156bf26a3 100644
 --- a/.github/labeler-no-sync.yml
 +++ b/.github/labeler-no-sync.yml
-@@ -1,6 +1,8 @@
- # This file is used by .github/workflows/labels.yml
- # This version uses `sync-labels: false`, meaning that a non-match will NOT remove the label
+@@ -3,6 +3,25 @@
  
-+# keep-sorted start case=no numeric=yes newline_separated=yes skip_lines=1
+ # keep-sorted start case=no numeric=yes newline_separated=yes skip_lines=1
+ 
++"6.topic: policy discussion":
++  - any:
++    - changed-files:
++      - any-glob-to-any-file:
++        - .github/**/*
++        - CONTRIBUTING.md
++        - pkgs/README.md
++        - nixos/README.md
++        - maintainers/README.md
++        - lib/README.md
++        - doc/README.md
++
++"8.has: documentation":
++  - any:
++    - changed-files:
++      - any-glob-to-any-file:
++        - doc/**/*
++        - nixos/doc/**/*
 +
  "backport release-24.11":
    - any:
      - changed-files:
-@@ -59,3 +61,4 @@
-       - any-glob-to-any-file:
-         - doc/**/*
-         - nixos/doc/**/*
-+# keep-sorted end
+@@ -43,22 +62,4 @@
+         - pkgs/kde/gear/falkon/**/*
+         - pkgs/kde/gear/konqueror/**/*
+ 
+-"6.topic: policy discussion":
+-  - any:
+-    - changed-files:
+-      - any-glob-to-any-file:
+-        - .github/**/*
+-        - CONTRIBUTING.md
+-        - pkgs/README.md
+-        - nixos/README.md
+-        - maintainers/README.md
+-        - lib/README.md
+-        - doc/README.md
+-
+-"8.has: documentation":
+-  - any:
+-    - changed-files:
+-      - any-glob-to-any-file:
+-        - doc/**/*
+-        - nixos/doc/**/*
+ # keep-sorted end
 diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 4c86c6efa30b..f5fe7700a5af 100644
+index f5fe7700a5af..78bfb4483c2b 100644
 --- a/.github/labeler.yml
 +++ b/.github/labeler.yml
-@@ -1,6 +1,8 @@
- # This file is used by .github/workflows/labels.yml
- # This version uses `sync-labels: true`, meaning that a non-match will remove the label
+@@ -322,6 +322,16 @@
+       - any-glob-to-any-file:
+         - pkgs/os-specific/linux/musl/**/*
  
-+# keep-sorted start case=no numeric=yes newline_separated=yes skip_lines=1
++"6.topic: nim":
++  - any:
++    - changed-files:
++      - any-glob-to-any-file:
++        - doc/languages-frameworks/nim.section.md
++        - pkgs/build-support/build-nim-package.nix
++        - pkgs/build-support/build-nim-sbom.nix
++        - pkgs/by-name/ni/nim*
++        - pkgs/top-level/nim-overrides.nix
 +
- # NOTE: bsd, darwin and cross-compilation labels are handled by ofborg
- "6.topic: agda":
+ "6.topic: nixos":
    - any:
-@@ -589,3 +591,5 @@
+     - changed-files:
+@@ -338,16 +348,6 @@
+         - nixos/modules/virtualisation/nixos-containers.nix
+         - pkgs/tools/virtualization/nixos-container/**/*
+ 
+-"6.topic: nim":
+-  - any:
+-    - changed-files:
+-      - any-glob-to-any-file:
+-        - doc/languages-frameworks/nim.section.md
+-        - pkgs/build-support/build-nim-package.nix
+-        - pkgs/build-support/build-nim-sbom.nix
+-        - pkgs/by-name/ni/nim*
+-        - pkgs/top-level/nim-overrides.nix
+-
+ "6.topic: nodejs":
+   - any:
+     - changed-files:
+@@ -494,14 +494,6 @@
+       - any-glob-to-any-file:
+           - maintainers/team-list.nix
+ 
+-"6.topic: TeX":
+-  - any:
+-    - changed-files:
+-      - any-glob-to-any-file:
+-        - doc/languages-frameworks/texlive.section.md
+-        - pkgs/test/texlive/**
+-        - pkgs/tools/typesetting/tex/**/*
+-
+ "6.topic: testing":
+   - any:
+     - changed-files:
+@@ -518,6 +510,14 @@
+         - nixos/tests/make-test-python.nix  # legacy
+         # lib/debug.nix has a test framework (runTests) but it's not the main focus
+ 
++"6.topic: TeX":
++  - any:
++    - changed-files:
++      - any-glob-to-any-file:
++        - doc/languages-frameworks/texlive.section.md
++        - pkgs/test/texlive/**
++        - pkgs/tools/typesetting/tex/**/*
++
+ "6.topic: updaters":
+   - any:
+     - changed-files:
+@@ -581,15 +581,16 @@
+       - any-glob-to-any-file:
+         - nixos/doc/manual/release-notes/**/*
+ 
+-"8.has: module (update)":
++"8.has: maintainer-list (update)":
+   - any:
      - changed-files:
        - any-glob-to-any-file:
-         - maintainers/maintainer-list.nix
+-        - nixos/modules/**/*
+-"8.has: maintainer-list (update)":
++        - maintainers/maintainer-list.nix
 +
-+# keep-sorted end
++"8.has: module (update)":
+   - any:
+     - changed-files:
+       - any-glob-to-any-file:
+-        - maintainers/maintainer-list.nix
++        - nixos/modules/**/*
+ 
+ # keep-sorted end

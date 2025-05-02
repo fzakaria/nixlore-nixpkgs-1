@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.essentials: disable broken tests on darwin
-Date: Fri, 02 May 2025 17:29:10 +0000
-Message-ID: <403529.c2847740450@nixpkgs.nixlore.dev>
-In-Reply-To: <403529@nixpkgs.nixlore.dev>
-References: <403529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transitions: disable broken test on darwin
+Date: Fri, 02 May 2025 17:31:14 +0000
+Message-ID: <403532.c2847744072@nixpkgs.nixlore.dev>
+In-Reply-To: <403532@nixpkgs.nixlore.dev>
+References: <403532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403529#issuecomment-2847740450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403532#issuecomment-2847744072
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,84 +16,93 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 403529`
+Command: `nixpkgs-review pr 403532`
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14800102725
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.essentials
-- python312Packages.essentials-openapi
-- python312Packages.essentials-openapi.dist
-- python312Packages.essentials.dist
-- python312Packages.neoteroi-mkdocs
-- python312Packages.neoteroi-mkdocs.dist
-- python313Packages.essentials
-- python313Packages.essentials-openapi
-- python313Packages.essentials-openapi.dist
-- python313Packages.essentials.dist
-- python313Packages.neoteroi-mkdocs
-- python313Packages.neoteroi-mkdocs.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.essentials
-- python312Packages.essentials-openapi
-- python312Packages.essentials-openapi.dist
-- python312Packages.essentials.dist
-- python312Packages.neoteroi-mkdocs
-- python312Packages.neoteroi-mkdocs.dist
-- python313Packages.essentials
-- python313Packages.essentials-openapi
-- python313Packages.essentials-openapi.dist
-- python313Packages.essentials.dist
-- python313Packages.neoteroi-mkdocs
-- python313Packages.neoteroi-mkdocs.dist
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14800099360
 
 ---
 ### `x86_64-darwin`
 
-  :x: 4 packages failed to build:
+  :x: 22 packages failed to build:
 
-- python313Packages.essentials-openapi
-- python313Packages.essentials-openapi.dist
-- python313Packages.neoteroi-mkdocs
-- python313Packages.neoteroi-mkdocs.dist
+- napalm
+- napalm.dist
+- python312Packages.amqtt
+- python312Packages.amqtt.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.dissononce
+- python312Packages.dissononce.dist
+- python312Packages.junos-eznc
+- python312Packages.junos-eznc.dist
+- python312Packages.napalm
+- python312Packages.napalm-hp-procurve
+- python312Packages.napalm-hp-procurve.dist
+- python312Packages.napalm.dist
+- python312Packages.roombapy
+- python312Packages.roombapy.dist
+- python312Packages.transitions
+- python312Packages.transitions.dist
+- python312Packages.volvooncall
+- python312Packages.volvooncall.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 14 packages built:
 
-- python312Packages.essentials
-- python312Packages.essentials-openapi
-- python312Packages.essentials-openapi.dist
-- python312Packages.essentials.dist
-- python312Packages.neoteroi-mkdocs
-- python312Packages.neoteroi-mkdocs.dist
-- python313Packages.essentials
-- python313Packages.essentials.dist
+- python313Packages.amqtt
+- python313Packages.amqtt.dist
+- python313Packages.consonance
+- python313Packages.consonance.dist
+- python313Packages.dissononce
+- python313Packages.dissononce.dist
+- python313Packages.roombapy
+- python313Packages.roombapy.dist
+- python313Packages.transitions
+- python313Packages.transitions.dist
+- python313Packages.volvooncall
+- python313Packages.volvooncall.dist
+- python313Packages.yowsup
+- python313Packages.yowsup.dist
 
 ---
 ### `aarch64-darwin`
 
-  :x: 4 packages failed to build:
+  :x: 36 packages failed to build:
 
-- python313Packages.essentials-openapi
-- python313Packages.essentials-openapi.dist
-- python313Packages.neoteroi-mkdocs
-- python313Packages.neoteroi-mkdocs.dist
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.essentials
-- python312Packages.essentials-openapi
-- python312Packages.essentials-openapi.dist
-- python312Packages.essentials.dist
-- python312Packages.neoteroi-mkdocs
-- python312Packages.neoteroi-mkdocs.dist
-- python313Packages.essentials
-- python313Packages.essentials.dist
+- napalm
+- napalm.dist
+- python312Packages.amqtt
+- python312Packages.amqtt.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.dissononce
+- python312Packages.dissononce.dist
+- python312Packages.junos-eznc
+- python312Packages.junos-eznc.dist
+- python312Packages.napalm
+- python312Packages.napalm-hp-procurve
+- python312Packages.napalm-hp-procurve.dist
+- python312Packages.napalm.dist
+- python312Packages.roombapy
+- python312Packages.roombapy.dist
+- python312Packages.transitions
+- python312Packages.transitions.dist
+- python312Packages.volvooncall
+- python312Packages.volvooncall.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist
+- python313Packages.amqtt
+- python313Packages.amqtt.dist
+- python313Packages.consonance
+- python313Packages.consonance.dist
+- python313Packages.dissononce
+- python313Packages.dissononce.dist
+- python313Packages.roombapy
+- python313Packages.roombapy.dist
+- python313Packages.transitions
+- python313Packages.transitions.dist
+- python313Packages.volvooncall
+- python313Packages.volvooncall.dist
+- python313Packages.yowsup
+- python313Packages.yowsup.dist

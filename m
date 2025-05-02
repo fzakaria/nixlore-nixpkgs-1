@@ -1,15 +1,19 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-03-27 -> 0-unstable-2025-05-07
-Date: Fri, 02 May 2025 14:39:03 +0000
-Message-ID: <403413.c2847371062@nixpkgs.nixlore.dev>
-In-Reply-To: <403413@nixpkgs.nixlore.dev>
-References: <403413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs: update
+Date: Fri, 02 May 2025 14:39:49 +0000
+Message-ID: <403258.r2812188996@nixpkgs.nixlore.dev>
+In-Reply-To: <403258@nixpkgs.nixlore.dev>
+References: <403258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403413#issuecomment-2847371062
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403258#pullrequestreview-2812188996
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build seems to hang for me.
+Approved.
+
+Looks good.  Thanks for the quick fix
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

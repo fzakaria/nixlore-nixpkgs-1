@@ -1,15 +1,16 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build logseq from source (wip)
-Date: Sun, 27 Apr 2025 11:04:43 +0000
-Message-ID: <340128.c2833390191@nixpkgs.nixlore.dev>
-In-Reply-To: <340128@nixpkgs.nixlore.dev>
-References: <340128@nixpkgs.nixlore.dev>
+Subject: Re: mounting /run/etc-metadata fails with overlay based `/etc`
+Date: Fri, 02 May 2025 09:57:10 +0000
+Message-ID: <340511.c2846833659@nixpkgs.nixlore.dev>
+In-Reply-To: <340511@nixpkgs.nixlore.dev>
+References: <340511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340128#issuecomment-2833390191
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340511#issuecomment-2846833659
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#389363
+Can reproduce, also running tmpfs on /
+(nixos master from yesterday)

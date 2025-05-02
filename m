@@ -1,27 +1,71 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goto: init at 2.1.0-unstable-2020-11-15
-Date: Fri, 02 May 2025 12:32:18 +0000
-Message-ID: <403594.rc2071547349@nixpkgs.nixlore.dev>
-In-Reply-To: <403594.rc2071534581@nixpkgs.nixlore.dev>
-References: <403594@nixpkgs.nixlore.dev> <403594.rc2071534581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sherlock: fix build
+Date: Fri, 02 May 2025 12:34:30 +0000
+Message-ID: <403611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403594#discussion_r2071547349
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403611
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goto/package.nix b/pkgs/by-name/go/goto/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +let
-> +  owner = "iridakos";
-> +  rev = "b7fda54e0817b9cb47e22a78bd00b4571011cf58";
-> +
-> +in
-> +stdenvNoCC.mkDerivation {
-> +  pname = "goto";
-> +  version = "2.1.0";
+Removes the `poetry` dependency in `nativeCheckInputs`, as poetry-core
+suffices. `poetry` has 4 tests failing right now, which is the next thing I'll
+take a look at.
 
-Right it should be `2.1.0-unstable-2020-11-15` then
+Hydra build: https://hydra.nixos.org/build/295980258
+
+ZHF: #403336
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review rev HEAD`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- dialect
+- lambdabot
+- lambdabot.data
+- lambdabot.doc
+- sherlock
+- sherlock.dist
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403611
+base-commit: 4be4d7a7758d92d60a092a503c93a381f95c71b1

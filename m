@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/labeler.yml: add COSMIC topic
-Date: Fri, 02 May 2025 17:51:30 +0000
-Message-ID: <402913.rc2071957276@nixpkgs.nixlore.dev>
-In-Reply-To: <402913.patch.83247c0d415a@nixpkgs.nixlore.dev>
-References: <402913@nixpkgs.nixlore.dev> <402913.patch.83247c0d415a@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 18:10:59 +0000
+Message-ID: <402913.rc2071978555@nixpkgs.nixlore.dev>
+In-Reply-To: <402913.rc2071957276@nixpkgs.nixlore.dev>
+References: <402913@nixpkgs.nixlore.dev> <402913.rc2071957276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402913#discussion_r2071957276
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402913#discussion_r2071978555
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +"6.topic: COSMIC":
 
-I noticed this is not sorted correctly - `COSMIC` should be after `coq`.
-
-To make this easier, I opened #403696, which adds keep-sorted comments to this file.
+you're right, fixed it

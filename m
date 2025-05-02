@@ -1,15 +1,22 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beeper: should not try to autoupdate
-Date: Fri, 02 May 2025 04:16:52 +0000
-Message-ID: <401086.closed.1746159412@nixpkgs.nixlore.dev>
-In-Reply-To: <401086@nixpkgs.nixlore.dev>
-References: <401086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unblob: 25.1.8 -> 25.4.14
+Date: Fri, 02 May 2025 06:14:32 +0000
+Message-ID: <401146.rc2071147170@nixpkgs.nixlore.dev>
+In-Reply-To: <401146.rc2070916323@nixpkgs.nixlore.dev>
+References: <401146@nixpkgs.nixlore.dev> <401146.rc2070916323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401086
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401146#discussion_r2071147170
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -18367,8 +18367,6 @@ self: super: with self; {
+>  
+>    unasync = callPackage ../development/python-modules/unasync { };
+>  
+> -  unblob-native = callPackage ../development/python-modules/unblob-native { };
+
+Added

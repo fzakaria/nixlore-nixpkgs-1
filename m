@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ihm: 2.4 -> 2.5
-Date: Fri, 02 May 2025 05:52:07 +0000
-Message-ID: <403548.patch.ebc65ddcebc6@nixpkgs.nixlore.dev>
-In-Reply-To: <403548@nixpkgs.nixlore.dev>
-References: <403548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.systems.elaborate.canExecute: handle different gcc.arch
+Date: Fri, 02 May 2025 05:57:53 +0000
+Message-ID: <403549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403548/commits/ebc65ddcebc61bed6df28a0c1e10defca51fe47d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403549
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ihm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As the comment https://github.com/NixOS/nixpkgs/blob/master/lib/systems/architectures.nix#L341 suggests, `canExecute` will get `gcc.arch` into consideration now.
 
-diff --git a/pkgs/development/python-modules/ihm/default.nix b/pkgs/development/python-modules/ihm/default.nix
-index 902bdf44b985..7edb25f7a472 100644
---- a/pkgs/development/python-modules/ihm/default.nix
-+++ b/pkgs/development/python-modules/ihm/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "ihm";
--  version = "2.4";
-+  version = "2.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ihmwg";
-     repo = "python-ihm";
-     tag = version;
--    hash = "sha256-vlt1YDF8TiWOfql/pasHU1Q7N0EU1wz60yh3+KAVnvM=";
-+    hash = "sha256-U9Ytb2v9gzOu6MMz6HFn+yY5N+qCi692bN602Rt13S8=";
-   };
- 
-   nativeBuildInputs = [ swig ];
+This is helpful for e.g. https://github.com/NixOS/nixpkgs/pull/403201, where if `stdenv.buildPlatform` is `loongarch64`, and `stdenv.hostPlatform` is `loongarch64_nosimd`, `stdenv.buildPlatform.canExecute stdenv.hostPlatform` should be `true`, but not vice-versa. By incorporating this PR into the above PR and testing eval, we can get results that are consistent with expectations said. This will also help us in the later work of raising x86_64 feature level.
+
+Please check carefully whether the logic here matches our expectations.
+
+I'm not sure if this is a breaking change or not.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403549
+base-commit: 3b4aeada8fb72e3a7089e68b873ed8baaae8456b

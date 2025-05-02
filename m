@@ -1,26 +1,17 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory: 0.3.4 -> v1.1.0
-Date: Fri, 02 May 2025 23:20:06 +0000
-Message-ID: <403778.c2848265471@nixpkgs.nixlore.dev>
-In-Reply-To: <403778@nixpkgs.nixlore.dev>
-References: <403778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.13.3 -> 0.13.4
+Date: Fri, 02 May 2025 23:25:22 +0000
+Message-ID: <403773.r2813036096@nixpkgs.nixlore.dev>
+In-Reply-To: <403773@nixpkgs.nixlore.dev>
+References: <403773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403778#issuecomment-2848265471
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403773#pullrequestreview-2813036096
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403778`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ory
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

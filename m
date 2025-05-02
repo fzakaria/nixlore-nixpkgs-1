@@ -1,17 +1,17 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sqruff:_0.20.2_=E2=86=92_0.25.28?=
-Date: Thu, 01 May 2025 10:02:55 +0000
-Message-ID: <387266.c2844578472@nixpkgs.nixlore.dev>
-In-Reply-To: <387266@nixpkgs.nixlore.dev>
-References: <387266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
+Date: Fri, 02 May 2025 10:15:33 +0000
+Message-ID: <387363.c2846865341@nixpkgs.nixlore.dev>
+In-Reply-To: <387363@nixpkgs.nixlore.dev>
+References: <387363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387266#issuecomment-2844578472
-X-GitHub-Login: Hasnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#issuecomment-2846865341
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Hasnep maybe we could coordinate with upstream to get those tests behind the feature-flag?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@betaboon That was my original plan, I just applied the patches to get the build working and then forgot my original plan 😅 thanks for reminding me, I'll try and see if upstream are open to that 👍
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5439

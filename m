@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] SDL2: point alias to sdl2-compat
-Date: Thu, 01 May 2025 22:30:53 +0000
-Message-ID: <393386.c2845917181@nixpkgs.nixlore.dev>
-In-Reply-To: <393386@nixpkgs.nixlore.dev>
-References: <393386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zenmap: init at 7.95
+Date: Fri, 02 May 2025 07:23:07 +0000
+Message-ID: <393262.r2811342066@nixpkgs.nixlore.dev>
+In-Reply-To: <393262@nixpkgs.nixlore.dev>
+References: <393262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393386#issuecomment-2845917181
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393262#pullrequestreview-2811342066
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far I am not yet sure whether going deeper recursively helps (I suspect that in some cases yes, at least for pygames-sdl2)
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

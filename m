@@ -1,40 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python313Packages.pypglab: 0.0.3 -> 0.0.5
-Date: Fri, 02 May 2025 15:56:15 +0000
-Message-ID: <403659.patch.cbf435fc34ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python313Packages.deebot-client: 12.5.0 -> 13.0.1
+Date: Fri, 02 May 2025 15:56:16 +0000
+Message-ID: <403659.patch.003e582bec97@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/cbf435fc34ada9705c74c85e7feb1792d6531d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/003e582bec97f56402f653190c955eaa75d95290
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pglab-electronics/pypglab/compare/refs/tags/0.0.3...refs/tags/0.0.5
----
- pkgs/development/python-modules/pypglab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/DeebotUniverse/client.py/compare/refs/tags/12.5.0...refs/tags/13.0.1
 
-diff --git a/pkgs/development/python-modules/pypglab/default.nix b/pkgs/development/python-modules/pypglab/default.nix
-index 12048ddc0a4d..44af3188b211 100644
---- a/pkgs/development/python-modules/pypglab/default.nix
-+++ b/pkgs/development/python-modules/pypglab/default.nix
-@@ -9,14 +9,14 @@
+Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/13.0.1
+---
+ pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 37bb1860fe77..6aac57b14787 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "pypglab";
--  version = "0.0.3";
-+  version = "0.0.5";
+   pname = "deebot-client";
+-  version = "12.5.0";
++  version = "13.0.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pglab-electronics";
-     repo = "pypglab";
+   disabled = pythonOlder "3.13";
+@@ -29,12 +29,12 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
      tag = version;
--    hash = "sha256-b+o98DrTK1HBKvRfTjdJ1MkdUHEg/TaQZhoLR7URZ0c=";
-+    hash = "sha256-nnLGFVV+aWkaE7RnAzLHji/tKxIiA9qJS/BUTv3KNeo=";
+-    hash = "sha256-+Tc4YZucd1P7g2jD2iQzYurQ7hjcUQyst8SUgXTtUsg=";
++    hash = "sha256-QLigl8OSbMnIjQ6+O2npKLDtgJErVmo7DluY3pW91eM=";
    };
  
-   build-system = [ hatchling ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-dxq/3TYqMm4ckE0En3iskt0OL71XN0bc9VsFUuaefp8=";
++    hash = "sha256-WYWrfNigmu18yEa2QstJ5RfjLWS/Tckem48j8JK2NHk=";
+   };
+ 
+   pythonRelaxDeps = [

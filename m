@@ -1,128 +1,67 @@
 From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] gnomeExtensions/update: Split into functions
-Date: Fri, 02 May 2025 10:01:35 +0000
-Message-ID: <403591.patch.10921695107c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] gnomeExtensions/update: Enumerate GNOME versions to merge
+Date: Fri, 02 May 2025 10:01:36 +0000
+Message-ID: <403591.patch.4bd50116ccaa@nixpkgs.nixlore.dev>
 In-Reply-To: <403591@nixpkgs.nixlore.dev>
 References: <403591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591/commits/10921695107c8f4847bca66c78eb034652e9ce84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591/commits/4bd50116ccaa94b9e5f4d65cced91b166278bbd0
 X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make it easier to reason about the code and test it.
+Previously, we automatically used the last three versions listed
+in `supported_versions` to produce the `collisions.json` file.
+In the definition of the `gnomeExtensions` attribute set,
+the versions are, however, listed explicitly.
 
-There are no functional or other changes.
+Let’s list them explicitly in the updater as well.
 ---
- .../gnome/extensions/update-extensions.py     | 71 ++++++++++++-------
- 1 file changed, 44 insertions(+), 27 deletions(-)
+ .../gnome/extensions/update-extensions.py       | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-index 9ad61e358f42..b23fa7b5487c 100755
+index b23fa7b5487c..70b9de8307b3 100755
 --- a/pkgs/desktops/gnome/extensions/update-extensions.py
 +++ b/pkgs/desktops/gnome/extensions/update-extensions.py
-@@ -291,9 +291,7 @@ def scrape_extensions_index() -> list[dict[str, Any]]:
-     return extensions
+@@ -26,6 +26,9 @@ supported_versions = {
+     "47": "47",
+ }
  
- 
--if __name__ == "__main__":
--    logging.basicConfig(level=logging.DEBUG)
--
-+def fetch_extensions() -> list[dict[str, Any]]:
-     raw_extensions = scrape_extensions_index()
- 
-     logging.info(f"Downloaded {len(raw_extensions)} extensions. Processing …")
-@@ -304,6 +302,10 @@ if __name__ == "__main__":
-             processed_extensions.append(processed_extension)
-             logging.debug(f"Processed {num + 1} / {len(raw_extensions)}")
- 
-+    return processed_extensions
++# shell versions that we want to put into the gnomeExtensions attr set
++versions_to_merge = ["45", "46", "47"]
 +
-+
-+def serialize_extensions(processed_extensions: list[dict[str, Any]]) -> None:
-     # We micro-manage a lot of the serialization process to keep the diffs optimal.
-     # We generally want most of the attributes of an extension on one line,
-     # but then each of its supported versions with metadata on a new line.
-@@ -335,6 +337,39 @@ if __name__ == "__main__":
-             out.write("\n")
+ # Some type alias to increase readability of complex compound types
+ PackageName = str
+ ShellVersion = str
+@@ -338,15 +341,11 @@ def serialize_extensions(processed_extensions: list[dict[str, Any]]) -> None:
          out.write("]\n")
  
-+
-+def find_collisions() -> dict[PackageName, list[Uuid]]:
-+    # Find the name collisions only for the last 3 shell versions
-+    last_3_versions = sorted(
-+        supported_versions.keys(),
-+        key=lambda v: float(v),
-+        reverse=True,
-+    )[:3]
-+    package_name_registry_for_versions = [
-+        v for k, v in package_name_registry.items() if k in last_3_versions
-+    ]
-+    # Merge all package names into a single dictionary
-+    package_name_registry_filtered: dict[PackageName, set[Uuid]] = {}
-+    for pkgs in package_name_registry_for_versions:
-+        for pname, uuids in pkgs.items():
-+            if pname not in package_name_registry_filtered:
-+                package_name_registry_filtered[pname] = set()
-+            package_name_registry_filtered[pname].update(uuids)
-+    # Filter out those that are not duplicates
-+    package_name_registry_filtered = {
-+        k: v for k, v in package_name_registry_filtered.items() if len(v) > 1
-+    }
-+    # Convert set to list
-+    return {k: list(v) for k, v in package_name_registry_filtered.items()}
-+
-+
-+def main() -> None:
-+    logging.basicConfig(level=logging.DEBUG)
-+
-+    processed_extensions = fetch_extensions()
-+
-+    serialize_extensions(processed_extensions)
-+
-     logging.info(
-         f"Done. Writing results to extensions.json ({len(processed_extensions)} extensions in total)"
-     )
-@@ -343,34 +378,16 @@ if __name__ == "__main__":
+ 
+-def find_collisions() -> dict[PackageName, list[Uuid]]:
+-    # Find the name collisions only for the last 3 shell versions
+-    last_3_versions = sorted(
+-        supported_versions.keys(),
+-        key=lambda v: float(v),
+-        reverse=True,
+-    )[:3]
++def find_collisions(
++    versions: list[str],
++) -> dict[PackageName, list[Uuid]]:
+     package_name_registry_for_versions = [
+-        v for k, v in package_name_registry.items() if k in last_3_versions
++        v for k, v in package_name_registry.items() if k in versions
+     ]
+     # Merge all package names into a single dictionary
+     package_name_registry_filtered: dict[PackageName, set[Uuid]] = {}
+@@ -378,7 +377,7 @@ def main() -> None:
          # Check that the generated file actually is valid JSON, just to be sure
          json.load(out)
  
-+    collisions = find_collisions()
-+
-     with open(updater_dir_path / "collisions.json", "w") as out:
--        # Find the name collisions only for the last 3 shell versions
--        last_3_versions = sorted(
--            supported_versions.keys(),
--            key=lambda v: float(v),
--            reverse=True,
--        )[:3]
--        package_name_registry_for_versions = [
--            v for k, v in package_name_registry.items() if k in last_3_versions
--        ]
--        # Merge all package names into a single dictionary
--        package_name_registry_filtered: dict[PackageName, set[Uuid]] = {}
--        for pkgs in package_name_registry_for_versions:
--            for pname, uuids in pkgs.items():
--                if pname not in package_name_registry_filtered:
--                    package_name_registry_filtered[pname] = set()
--                package_name_registry_filtered[pname].update(uuids)
--        # Filter out those that are not duplicates
--        package_name_registry_filtered = {
--            k: v for k, v in package_name_registry_filtered.items() if len(v) > 1
--        }
--        # Convert set to list
--        collisions: dict[PackageName, list[Uuid]] = {
--            k: list(v) for k, v in package_name_registry_filtered.items()
--        }
-         json.dump(collisions, out, indent=2, ensure_ascii=False)
-         out.write("\n")
+-    collisions = find_collisions()
++    collisions = find_collisions(versions_to_merge)
  
-     logging.info(
-         "Done. Writing name collisions to collisions.json (please check manually)"
-     )
-+
-+
-+if __name__ == "__main__":
-+    main()
+     with open(updater_dir_path / "collisions.json", "w") as out:
+         json.dump(collisions, out, indent=2, ensure_ascii=False)

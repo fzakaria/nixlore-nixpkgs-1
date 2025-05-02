@@ -1,45 +1,71 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "FKouhai" <frandres00@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.oil-git-status-nvim: init at 2025-04-03
-Date: Fri, 02 May 2025 11:50:54 +0000
-Message-ID: <403602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.oil-git-status-nvim: init at 2025-04-03
+Date: Fri, 02 May 2025 11:50:55 +0000
+Message-ID: <403602.patch.15c7d2f622bc@nixpkgs.nixlore.dev>
+In-Reply-To: <403602@nixpkgs.nixlore.dev>
+References: <403602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403602/commits/15c7d2f622bcc38b02df7aa1933608a7a96305bc
 X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403602
-base-commit: de515c09c88f9e4cf02cfb651f7cdd657b4ae056
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1ab5959ed15b..1890f5f1893d 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11453,6 +11453,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  oil-git-status-nvim = buildVimPlugin {
++    pname = "oil-git-status.nvim";
++    version = "2025-04-03";
++    src = fetchFromGitHub {
++      owner = "refractalize";
++      repo = "oil-git-status.nvim";
++      rev = "4b5cf53842c17a09420919e655a6a559da3112d7";
++      sha256 = "1jzw6lkvi9xxzqy8xz056xlb45byr1arklh87zmyf0nj9plm2nsp";
++    };
++    meta.homepage = "https://github.com/refractalize/oil-git-status.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   ollama-nvim = buildVimPlugin {
+     pname = "ollama.nvim";
+     version = "2024-06-09";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index a3a822ab1baf..35f1bf7be7cd 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2623,6 +2623,10 @@ in
+     ];
+   };
+ 
++  oil-git-status-nvim = super.oil-git-status-nvim.overrideAttrs {
++    dependencies = [ self.oil-nvim ];
++  };
++
+   ollama-nvim = super.ollama-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b296c0478293..bed1d242ae07 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -879,6 +879,7 @@ https://github.com/obsidian-nvim/obsidian.nvim/,HEAD,
+ https://github.com/nvimdev/oceanic-material/,,
+ https://github.com/mhartington/oceanic-next/,,
+ https://github.com/pwntester/octo.nvim/,,
++https://github.com/refractalize/oil-git-status.nvim/,HEAD,
+ https://github.com/nomnivore/ollama.nvim/,HEAD,
+ https://github.com/yonlu/omni.vim/,,
+ https://github.com/Hoffs/omnisharp-extended-lsp.nvim/,HEAD,

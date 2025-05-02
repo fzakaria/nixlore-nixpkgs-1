@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encrypted-dns-server: 0.9.16 -> 0.9.17
-Date: Fri, 02 May 2025 16:30:06 +0000
-Message-ID: <403623.c2847637274@nixpkgs.nixlore.dev>
-In-Reply-To: <403623@nixpkgs.nixlore.dev>
-References: <403623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satty: 0.16.0 -> 0.17.0
+Date: Fri, 02 May 2025 16:30:38 +0000
+Message-ID: <403657.r2812438770@nixpkgs.nixlore.dev>
+In-Reply-To: <403657@nixpkgs.nixlore.dev>
+References: <403657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403623#issuecomment-2847637274
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403657#pullrequestreview-2812438770
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.oslo-utils: disable flaky test
-Date: Fri, 02 May 2025 20:02:04 +0000
-Message-ID: <403727.c2848011697@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 20:02:46 +0000
+Message-ID: <403727.c2848012982@nixpkgs.nixlore.dev>
 In-Reply-To: <403727@nixpkgs.nixlore.dev>
 References: <403727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403727#issuecomment-2848011697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403727#issuecomment-2848012982
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 403727`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :fast_forward: 2 packages marked as broken and skipped:
 

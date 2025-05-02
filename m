@@ -1,45 +1,100 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] proxsuite: 0.6.7 -> 0.7.2, aligator: 0.12.0 -> 0.13.0, jrl-cmakemodules: 0-unstable-2025-01-29 -> 0-unstable-2025-05-21
-Date: Fri, 02 May 2025 12:37:31 +0000
-Message-ID: <403612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] proxsuite: clean
+Date: Fri, 02 May 2025 12:37:32 +0000
+Message-ID: <403612.patch.d3402765327e@nixpkgs.nixlore.dev>
+In-Reply-To: <403612@nixpkgs.nixlore.dev>
+References: <403612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403612/commits/d3402765327e862d996ac1f13eef1ddf4862492a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/proxsuite/package.nix | 34 ++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403612
-base-commit: 8a2b1ea115f696904d5b8e2960867adc0f697426
+diff --git a/pkgs/by-name/pr/proxsuite/package.nix b/pkgs/by-name/pr/proxsuite/package.nix
+index 0acf7886422f..f7274158a0fa 100644
+--- a/pkgs/by-name/pr/proxsuite/package.nix
++++ b/pkgs/by-name/pr/proxsuite/package.nix
+@@ -2,18 +2,25 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+-  cereal_1_3_2,
++  fontconfig,
++  nix-update-script,
++  pythonSupport ? false,
++  python3Packages,
++
++  # nativeBuildInputs
+   cmake,
+   doxygen,
+-  eigen,
+-  fontconfig,
+   graphviz,
++
++  # propagatedBuildInputs
++  cereal_1_3_2,
++  eigen,
+   jrl-cmakemodules,
+   simde,
++
++  # checkInputs
+   matio,
+-  pythonSupport ? false,
+-  python3Packages,
++
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "proxsuite";
+@@ -26,15 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-iKc55WDHArmmIM//Wir6FHrNV84HnEDcBUlwnsbtMME=";
+   };
+ 
+-  patches = [
+-    # Fix use of system cereal
+-    # This was merged upstream and can be removed on next release
+-    (fetchpatch {
+-      url = "https://github.com/Simple-Robotics/proxsuite/pull/352/commits/8305864f13ca7dff7210f89004a56652b71f8891.patch";
+-      hash = "sha256-XMS/zHFVrEp1P6aDlGrLbrcmuKq42+GdZRH9ObewNCY=";
+-    })
+-  ];
+-
+   outputs = [
+     "doc"
+     "out"
+@@ -57,12 +55,14 @@ stdenv.mkDerivation (finalAttrs: {
+     doxygen
+     graphviz
+   ] ++ lib.optional pythonSupport python3Packages.pythonImportsCheckHook;
++
+   propagatedBuildInputs = [
+     cereal_1_3_2
+     eigen
+     jrl-cmakemodules
+     simde
+   ] ++ lib.optionals pythonSupport [ python3Packages.pybind11 ];
++
+   checkInputs =
+     [ matio ]
+     ++ lib.optionals pythonSupport [
+@@ -85,11 +85,13 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+   pythonImportsCheck = [ "proxsuite" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "The Advanced Proximal Optimization Toolbox";
+     homepage = "https://github.com/Simple-Robotics/proxsuite";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ nim65s ];
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
+   };
+ })

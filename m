@@ -1,15 +1,27 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rpy2: add zstd
-Date: Fri, 02 May 2025 19:28:52 +0000
-Message-ID: <403646.c2847947152@nixpkgs.nixlore.dev>
-In-Reply-To: <403646@nixpkgs.nixlore.dev>
-References: <403646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pystemd: unbreak
+Date: Fri, 02 May 2025 19:29:31 +0000
+Message-ID: <403719.rc2072060135@nixpkgs.nixlore.dev>
+In-Reply-To: <403719.patch.a719fb17be95@nixpkgs.nixlore.dev>
+References: <403719@nixpkgs.nixlore.dev> <403719.patch.a719fb17be95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403646#issuecomment-2847947152
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403719#discussion_r2072060135
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built sage on both x86-linux and aarch64-darwin. It’s ok on linux, but the build failed on aarch64-darwin due to some test. Tried it again, and the second time it worked. So there seems to be some flaky test for sage on darwin. So I don’t know if that’s an issue that the maintainers of sage are already aware of or not.
+> diff --git a/pkgs/development/python-modules/pystemd/default.nix b/pkgs/development/python-modules/pystemd/default.nix
+> @@ -8,20 +8,30 @@
+> [...]
+>    pkg-config,
+> +  cython,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pystemd";
+>    version = "0.13.2";
+>    format = "setuptools";
+
+We should probably update the package to use `pyproject = true;`

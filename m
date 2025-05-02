@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] poptracker: fix sdl2-compat compat, unbreak
-Date: Fri, 02 May 2025 21:56:43 +0000
-Message-ID: <403756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poptracker: fix sdl2-compat compat, unbreak
+Date: Fri, 02 May 2025 21:56:44 +0000
+Message-ID: <403679.c2848185043@nixpkgs.nixlore.dev>
+In-Reply-To: <403679@nixpkgs.nixlore.dev>
+References: <403679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403679#issuecomment-2848185043
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #403679.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403756
-base-commit: b4e45f8237b0fa13a7bef1300ca4021fa0e0fdad
+Successfully created backport PR for `release-24.11`:
+- #403756

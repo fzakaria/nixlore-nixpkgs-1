@@ -1,45 +1,80 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] instead: 3.3.2 -> 3.5.2
-Date: Fri, 02 May 2025 15:01:34 +0000
-Message-ID: <403644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] instead: 3.3.2 -> 3.5.2
+Date: Fri, 02 May 2025 15:01:35 +0000
+Message-ID: <403644.patch.60c8081932c4@nixpkgs.nixlore.dev>
+In-Reply-To: <403644@nixpkgs.nixlore.dev>
+References: <403644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403644/commits/60c8081932c417f6fe37f964e3e7b0ce92532bf5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/instead/package.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403644
-base-commit: dbe5ce7db0c5181f6af507c42a0ea7c1a101b9f3
+diff --git a/pkgs/by-name/in/instead/package.nix b/pkgs/by-name/in/instead/package.nix
+index d5dd0588c017..3dee5046b5c1 100644
+--- a/pkgs/by-name/in/instead/package.nix
++++ b/pkgs/by-name/in/instead/package.nix
+@@ -38,13 +38,13 @@ let
+   ];
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "instead";
+-  version = "3.3.2";
++  version = "3.5.2";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/instead/instead/${version}/instead_${version}.tar.gz";
+-    sha256 = "u5j2kDKRvMQPsG8iA6uOBScuyE/e1BJIK2+qVL6jqQs=";
++    url = "mirror://sourceforge/project/instead/instead/${finalAttrs.version}/instead_${finalAttrs.version}.tar.gz";
++    hash = "sha256-d5BvzZCZ3P5CLptuCuJ4KxfEp4CDbtmIZDIbGDcyV3o=";
+   };
+ 
+   NIX_LDFLAGS = "-llua -lgcc_s";
+@@ -53,6 +53,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     unzip
+   ];
++
+   buildInputs = [
+     SDL2
+     SDL2_ttf
+@@ -64,11 +65,15 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace configure.sh \
+-      --replace "/tmp/sdl-test" $(mktemp)
++      --replace-fail "/tmp/sdl-test" $(mktemp)
+   '';
+ 
+   configurePhase = ''
++    runHook preConfigure
++
+     { echo 2; echo $out; } | ./configure.sh
++
++    runHook postConfigure
+   '';
+ 
+   inherit games;
+@@ -83,11 +88,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Simple text adventure interpreter for Unix and Windows";
+     homepage = "https://instead.syscall.ru/";
+     license = lib.licenses.mit;
+     platforms = with lib.platforms; linux;
+-    maintainers = with maintainers; [ pSub ];
++    maintainers = with lib.maintainers; [ pSub ];
+   };
+-}
++})

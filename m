@@ -1,63 +1,27 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] LPCNet: unbreak on clang
-Date: Fri, 02 May 2025 14:14:07 +0000
-Message-ID: <403639.patch.4a48f9d497ef@nixpkgs.nixlore.dev>
-In-Reply-To: <403639@nixpkgs.nixlore.dev>
-References: <403639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olm: unbreak on clang
+Date: Fri, 02 May 2025 14:20:57 +0000
+Message-ID: <403630.rc2071687928@nixpkgs.nixlore.dev>
+In-Reply-To: <403630.rc2071663092@nixpkgs.nixlore.dev>
+References: <403630@nixpkgs.nixlore.dev> <403630.rc2071663092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403639/commits/4a48f9d497ef818a1f86157a5773dc9c55075e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403630#discussion_r2071687928
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Zexin Yuan <git@yzx9.xyz>
----
- pkgs/by-name/lp/LPCNet/package.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ol/olm/package.nix b/pkgs/by-name/ol/olm/package.nix
+> @@ -21,11 +21,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ''
+> +      substituteInPlace olm.pc.in \
+> +        --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +        --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+> +    ''
+> +    # Clang 19 has become more strict about assigning to const variables
+> +    # Patch from https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=281497
+> +    + lib.optionalString stdenv.cc.isClang ''
 
-diff --git a/pkgs/by-name/lp/LPCNet/package.nix b/pkgs/by-name/lp/LPCNet/package.nix
-index 0fe4dbff872c..c7bf42a7d7e9 100644
---- a/pkgs/by-name/lp/LPCNet/package.nix
-+++ b/pkgs/by-name/lp/LPCNet/package.nix
-@@ -7,6 +7,7 @@
-   codec2,
-   # for tests
-   octave,
-+  sox,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -47,13 +48,30 @@ stdenv.mkDerivation (finalAttrs: {
-     codec2
-   ];
- 
-+  cmakeFlags = lib.optionals (stdenv.cc.isClang && stdenv.hostPlatform.isAarch64) [
-+    # unsupported option '-mfpu=' for target 'x86_64-apple-darwin'
-+    "-DNEON=OFF"
-+  ];
-+
-   nativeCheckInputs = [
-     octave
-+    sox
-+  ];
-+
-+  disabledTests = lib.optionals (stdenv.cc.isClang && stdenv.hostPlatform.isAarch64) [
-+    # disable tests that require NEON
-+    "SIMD_functions"
-   ];
- 
-   doCheck = true;
--  preCheck = ''
-+  checkPhase = ''
-+    runHook preCheck
-+
-     export LD_LIBRARY_PATH="$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}/build/source/build/src"
-+
-+    ctest -j 1 --output-on-failure -E '^${lib.concatStringsSep "|" finalAttrs.disabledTests}$'
-+
-+    runHook postCheck
-   '';
- 
-   meta = {
+Thanks for the suggestion, got it! ZHF is such an interesting initiative and sometimes even a bit competitive, which makes it all the more fun!

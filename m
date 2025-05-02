@@ -1,19 +1,26 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 25.03.0 -> 25.05.0
-Date: Fri, 02 May 2025 12:35:19 +0000
-Message-ID: <403203.r2811907978@nixpkgs.nixlore.dev>
-In-Reply-To: <403203@nixpkgs.nixlore.dev>
-References: <403203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwax: add missing dependency, unbreak
+Date: Fri, 02 May 2025 12:43:33 +0000
+Message-ID: <403474.c2847117928@nixpkgs.nixlore.dev>
+In-Reply-To: <403474@nixpkgs.nixlore.dev>
+References: <403474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403203#pullrequestreview-2811907978
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403474#issuecomment-2847117928
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Command: `nixpkgs-review pr 403474`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xwax

@@ -1,52 +1,252 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python313Packages.mne: 1.9.0 -> 1.9.0-unstable-2025-05-01, unbreak
-Date: Fri, 02 May 2025 19:37:49 +0000
-Message-ID: <403725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python313Packages.mne-python: rename to mne
+Date: Fri, 02 May 2025 19:37:50 +0000
+Message-ID: <403725.patch.46cfe704a637@nixpkgs.nixlore.dev>
+In-Reply-To: <403725@nixpkgs.nixlore.dev>
+References: <403725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403725/commits/46cfe704a637f1eff8f5a3d60780ccd3a75a3342
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python313Packages.mne-python: rename to mne**
-- **python313Packages.mne: 1.9.0 -> 1.9.0-unstable-2025-05-01**
-
-supersedes and closes https://github.com/NixOS/nixpkgs/pull/370107
-
-zhf https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mne-python/default.nix     | 96 -------------------
+ .../python-modules/mne/default.nix            | 96 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 98 insertions(+), 97 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/mne-python/default.nix
+ create mode 100644 pkgs/development/python-modules/mne/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403725
-base-commit: 61f968627eaba23f587fb9166df3fe5d50f4132c
+diff --git a/pkgs/development/python-modules/mne-python/default.nix b/pkgs/development/python-modules/mne-python/default.nix
+deleted file mode 100644
+index b36d06a2793f..000000000000
+--- a/pkgs/development/python-modules/mne-python/default.nix
++++ /dev/null
+@@ -1,96 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  hatchling,
+-  hatch-vcs,
+-  numpy,
+-  scipy,
+-  pytestCheckHook,
+-  pytest-timeout,
+-  matplotlib,
+-  decorator,
+-  jinja2,
+-  pooch,
+-  tqdm,
+-  packaging,
+-  lazy-loader,
+-  h5io,
+-  pymatreader,
+-  pythonOlder,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "mne-python";
+-  version = "1.9.0";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "mne-tools";
+-    repo = "mne-python";
+-    tag = "v${version}";
+-    hash = "sha256-Y9xkp1tji0+muP8+HqogRj5TGKCtpJzapKYWtmGw+F0=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml  \
+-      --replace-fail "--cov-report=" ""  \
+-      --replace-fail "--cov-branch" ""
+-  '';
+-
+-  build-system = [
+-    hatchling
+-    hatch-vcs
+-  ];
+-
+-  dependencies = [
+-    numpy
+-    scipy
+-    matplotlib
+-    tqdm
+-    pooch
+-    decorator
+-    packaging
+-    jinja2
+-    lazy-loader
+-  ];
+-
+-  optional-dependencies.hdf5 = [
+-    h5io
+-    pymatreader
+-  ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-timeout
+-  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-    export MNE_SKIP_TESTING_DATASET_TESTS=true
+-    export MNE_SKIP_NETWORK_TESTS=1
+-  '';
+-
+-  disabledTests = [
+-    # requires qtbot which is unmaintained/not in Nixpkgs:
+-    "test_plotting_scalebars"
+-    # tries to write a datetime object to hdf5, which fails:
+-    "test_hitachi_basic"
+-  ];
+-
+-  pythonImportsCheck = [ "mne" ];
+-
+-  meta = with lib; {
+-    description = "Magnetoencephelography and electroencephalography in Python";
+-    mainProgram = "mne";
+-    homepage = "https://mne.tools";
+-    changelog = "https://mne.tools/stable/changes/${src.tag}.html";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
+-      bcdarwin
+-      mbalatsko
+-    ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/mne/default.nix b/pkgs/development/python-modules/mne/default.nix
+new file mode 100644
+index 000000000000..13aacef6f8bf
+--- /dev/null
++++ b/pkgs/development/python-modules/mne/default.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  hatch-vcs,
++  numpy,
++  scipy,
++  pytestCheckHook,
++  pytest-timeout,
++  matplotlib,
++  decorator,
++  jinja2,
++  pooch,
++  tqdm,
++  packaging,
++  lazy-loader,
++  h5io,
++  pymatreader,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "mne";
++  version = "1.9.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "mne-tools";
++    repo = "mne-python";
++    tag = "v${version}";
++    hash = "sha256-Y9xkp1tji0+muP8+HqogRj5TGKCtpJzapKYWtmGw+F0=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml  \
++      --replace-fail "--cov-report=" ""  \
++      --replace-fail "--cov-branch" ""
++  '';
++
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
++
++  dependencies = [
++    numpy
++    scipy
++    matplotlib
++    tqdm
++    pooch
++    decorator
++    packaging
++    jinja2
++    lazy-loader
++  ];
++
++  optional-dependencies.hdf5 = [
++    h5io
++    pymatreader
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-timeout
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    export MNE_SKIP_TESTING_DATASET_TESTS=true
++    export MNE_SKIP_NETWORK_TESTS=1
++  '';
++
++  disabledTests = [
++    # requires qtbot which is unmaintained/not in Nixpkgs:
++    "test_plotting_scalebars"
++    # tries to write a datetime object to hdf5, which fails:
++    "test_hitachi_basic"
++  ];
++
++  pythonImportsCheck = [ "mne" ];
++
++  meta = with lib; {
++    description = "Magnetoencephelography and electroencephalography in Python";
++    mainProgram = "mne";
++    homepage = "https://mne.tools";
++    changelog = "https://mne.tools/stable/changes/${src.tag}.html";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [
++      bcdarwin
++      mbalatsko
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4d1a941a6b64..ca6053d139c9 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -415,6 +415,7 @@ mapAliases ({
+   mitmproxy-wireguard = throw "mitmproxy-wireguard has been removed because it was replaced by upstream with mitmproxy-rs"; # added 2023-11-06
+   mkdocs-awesome-pages-plugin = mkdocs-awesome-nav; # added 2025-03-10
+   mkdocs-minify = mkdocs-minify-plugin; # added 2023-11-28
++  mne-python = mne; # added 2025-05-02
+   modestmaps = throw "modestmaps is unmaintained and was never enabled for anything except Python27"; # Added 2025-03-23
+   mox = throw "mox was removed because it is unmaintained"; # added 2023-02-21
+   mox3 = throw "mox3 was removed because it is unmaintained"; # added 2024-08-30
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0734da15d409..5412394c4ac1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8973,7 +8973,7 @@ self: super: with self; {
+ 
+   mmtf-python = callPackage ../development/python-modules/mmtf-python { };
+ 
+-  mne-python = callPackage ../development/python-modules/mne-python { };
++  mne = callPackage ../development/python-modules/mne { };
+ 
+   mnemonic = callPackage ../development/python-modules/mnemonic { };
+ 

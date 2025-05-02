@@ -1,49 +1,44 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sdcc: fix build on Darwin
-Date: Fri, 02 May 2025 03:40:58 +0000
-Message-ID: <403523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sdcc: fix build on Darwin
+Date: Fri, 02 May 2025 03:40:59 +0000
+Message-ID: <403523.patch.35f0d327acdd@nixpkgs.nixlore.dev>
+In-Reply-To: <403523@nixpkgs.nixlore.dev>
+References: <403523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403523/commits/35f0d327acdd7ed221604749f3568cf15669c2a4
 X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sdcc 4.5.0 massively rewrote sim/ucsim/Makefile.in, and lost the `.PHONY` rule in the process. As a result, on macOS (which uses a case-insensitive filesystem), the INSTALL file keeps the `install` target in the ucsim directory from running. Nothing else creates the `man` output, causing the entire build to fail.
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+sdcc 4.5.0 massively rewrote sim/ucsim/Makefile.in, and lost the `.PHONY`
+rule in the process. As a result, on macOS (which uses a case-insensitive
+filesystem), the INSTALL file keeps the `install` target in the ucsim
+directory from running. Nothing else creates the `man` output, causing
+the entire build to fail.
 ---
+ pkgs/by-name/sd/sdcc/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403523
-base-commit: 4997b19d39934cce6a9e827630d876f4ef145f85
+diff --git a/pkgs/by-name/sd/sdcc/package.nix b/pkgs/by-name/sd/sdcc/package.nix
+index cc9e0512dcb4..82df34e70a2d 100644
+--- a/pkgs/by-name/sd/sdcc/package.nix
++++ b/pkgs/by-name/sd/sdcc/package.nix
+@@ -63,6 +63,16 @@ stdenv.mkDerivation (finalAttrs: {
+       gputils
+     ];
+ 
++  # sdcc 4.5.0 massively rewrote sim/ucsim/Makefile.in, and lost the `.PHONY`
++  # rule in the process. As a result, on macOS (which uses a case-insensitive
++  # filesystem), the INSTALL file keeps the `install` target in the ucsim
++  # directory from running. Nothing else creates the `man` output, causing the
++  # entire build to fail.
++
++  postPatch = ''
++    echo '.PHONY: install' >> sim/ucsim/Makefile.in
++  '';
++
+   configureFlags =
+     let
+       excludedPorts =

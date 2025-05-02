@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.ypy-websocket: disable failing test
-Date: Fri, 02 May 2025 17:46:08 +0000
-Message-ID: <403461.rc2071951430@nixpkgs.nixlore.dev>
-In-Reply-To: <403461.rc2071135489@nixpkgs.nixlore.dev>
-References: <403461@nixpkgs.nixlore.dev> <403461.rc2071135489@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 17:46:16 +0000
+Message-ID: <403461.rc2071951573@nixpkgs.nixlore.dev>
+In-Reply-To: <403461.rc2071136078@nixpkgs.nixlore.dev>
+References: <403461@nixpkgs.nixlore.dev> <403461.rc2071136078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403461#discussion_r2071951430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403461#discussion_r2071951573
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,5 @@ Content-Transfer-Encoding: 8bit
 > @@ -18,8 +18,6 @@ buildPythonPackage rec {
 >    version = "0.12.4";
 >    format = "pyproject";
->  
-> -  disabled = pythonOlder "3.7";
 
 Done

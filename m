@@ -1,15 +1,17 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 8.13 -> 8.14
-Date: Fri, 02 May 2025 12:56:47 +0000
-Message-ID: <402606.c2847141601@nixpkgs.nixlore.dev>
-In-Reply-To: <402606@nixpkgs.nixlore.dev>
-References: <402606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler.yml: add COSMIC topic
+Date: Fri, 02 May 2025 14:33:59 +0000
+Message-ID: <402913.r2812173102@nixpkgs.nixlore.dev>
+In-Reply-To: <402913@nixpkgs.nixlore.dev>
+References: <402913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402606#issuecomment-2847141601
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402913#pullrequestreview-2812173102
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs https://github.com/NixOS/nixpkgs/pull/403620 before being merged.
+Approved.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

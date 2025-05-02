@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pystemd: unbreak
-Date: Fri, 02 May 2025 19:27:34 +0000
-Message-ID: <403719.c2847944703@nixpkgs.nixlore.dev>
-In-Reply-To: <403719@nixpkgs.nixlore.dev>
-References: <403719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rpy2: add zstd
+Date: Fri, 02 May 2025 19:28:52 +0000
+Message-ID: <403646.c2847947152@nixpkgs.nixlore.dev>
+In-Reply-To: <403646@nixpkgs.nixlore.dev>
+References: <403646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403719#issuecomment-2847944703
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403646#issuecomment-2847947152
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no quick way to do that in `gh pr create`, i just search with the term `"403336"` anyway, and don't really see the need for the tag
+Built sage on both x86-linux and aarch64-darwin. It’s ok on linux, but the build failed on aarch64-darwin due to some test. Tried it again, and the second time it worked. So there seems to be some flaky test for sage on darwin. So I don’t know if that’s an issue that the maintainers of sage are already aware of or not.

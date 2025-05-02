@@ -1,15 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tm: unbreak
-Date: Fri, 02 May 2025 10:01:08 +0000
-Message-ID: <403519.merged.1746180068@nixpkgs.nixlore.dev>
-In-Reply-To: <403519@nixpkgs.nixlore.dev>
-References: <403519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.52.0 -> 11.53.2
+Date: Fri, 02 May 2025 10:21:05 +0000
+Message-ID: <403535.r2811667602@nixpkgs.nixlore.dev>
+In-Reply-To: <403535@nixpkgs.nixlore.dev>
+References: <403535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403519
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403535#pullrequestreview-2811667602
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe4521b9c06c9983f306dd613f9f551e233ec677.
+Approved.
+
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

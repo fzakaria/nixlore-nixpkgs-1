@@ -1,17 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "mr-cheffy" <mr-cheffy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Zen Browser
-Date: Fri, 02 May 2025 19:27:14 +0000
-Message-ID: <327982.c2847944106@nixpkgs.nixlore.dev>
+Date: Fri, 02 May 2025 19:35:23 +0000
+Message-ID: <327982.c2847960881@nixpkgs.nixlore.dev>
 In-Reply-To: <327982@nixpkgs.nixlore.dev>
 References: <327982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2847944106
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2847960881
+X-GitHub-Login: mr-cheffy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Zen was updated to [138.0](https://github.com/zen-browser/desktop/commit/be54733b13105af8aaf3f64ee74d6f473a6a4326) on that same day, but the version was not released. Instead, we now have a bump to [138.0.1](https://github.com/zen-browser/desktop/commit/16c2ff844945ce8036fc087b80f850aed1d57c33) from yesterday and still no release.
+It's being released today due to a technical difficulty. we've been on 138 on twilight for 2 weeks now. We knew 138.0.1 was going to be released a bit later so we are just joining both in a single release instead of 2 releases on the same week 
 
-@mauro-balades, can I recommend that you just create a release any time you bump the firefox version? If Mozilla thought there were enough changes to justify a release, you should too.
+https://github.com/zen-browser/desktop/actions/runs/14803913371

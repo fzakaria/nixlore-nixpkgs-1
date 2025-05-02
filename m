@@ -1,15 +1,19 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "Vortriz" <Vortriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stardrop: init at 1.2.1
-Date: Fri, 02 May 2025 05:30:29 +0000
-Message-ID: <350713.c2846355834@nixpkgs.nixlore.dev>
-In-Reply-To: <350713@nixpkgs.nixlore.dev>
-References: <350713@nixpkgs.nixlore.dev>
+Subject: Re: GLMakie.jl fails to precompile / Graphics wont work
+Date: Fri, 02 May 2025 12:11:19 +0000
+Message-ID: <350790.c2847062530@nixpkgs.nixlore.dev>
+In-Reply-To: <350790@nixpkgs.nixlore.dev>
+References: <350790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350713#issuecomment-2846355834
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350790#issuecomment-2847062530
+X-GitHub-Login: Vortriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah well, I'll revert Avalonia to 10
+It has been a long time since the last msg here. Apologies for the late reply.
+
+I had to use GLMakie just today and tried the steps you mentioned @NickCao, works great, didn't even need to unset `WAYLAND_DISPLAY`.
+
+While this workaround is great, will there be a fix in nixpkgs?

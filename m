@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.attrsets: refactor mapAttrsToList
-Date: Fri, 02 May 2025 07:20:49 +0000
-Message-ID: <402855.c2846541480@nixpkgs.nixlore.dev>
-In-Reply-To: <402855@nixpkgs.nixlore.dev>
-References: <402855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] coqPackages.coq-elpi: enable override of ocamlPackages.elpi
+Date: Fri, 02 May 2025 07:26:50 +0000
+Message-ID: <403040.merged.1746170810@nixpkgs.nixlore.dev>
+In-Reply-To: <403040@nixpkgs.nixlore.dev>
+References: <403040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402855#issuecomment-2846541480
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403040
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please link the new PR here too.
+Merged into release-24.11 as 06997bcdc16be53cb6c672242d1a3c7fdadb7781.

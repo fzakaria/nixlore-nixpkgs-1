@@ -1,65 +1,49 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] killport: 0.9.2 -> 1.1.0
-Date: Fri, 02 May 2025 23:27:42 +0000
-Message-ID: <403782.patch.a4d865a9c28d@nixpkgs.nixlore.dev>
-In-Reply-To: <403782@nixpkgs.nixlore.dev>
-References: <403782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.jh2: 5.0.8 -> 5.0.9
+Date: Fri, 02 May 2025 23:29:23 +0000
+Message-ID: <403783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403782/commits/a4d865a9c28d08c9d60a0753d06bac94e25cf55e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403783
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/killport/package.nix | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+Diff: https://github.com/jawah/h2/compare/refs/tags/v5.0.8...refs/tags/v5.0.9
 
-diff --git a/pkgs/by-name/ki/killport/package.nix b/pkgs/by-name/ki/killport/package.nix
-index 91565de392ae..729c2617d088 100644
---- a/pkgs/by-name/ki/killport/package.nix
-+++ b/pkgs/by-name/ki/killport/package.nix
-@@ -4,25 +4,33 @@
-   fetchCrate,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "killport";
--  version = "0.9.2";
-+  version = "1.1.0";
- 
-   src = fetchCrate {
--    inherit pname version;
--    hash = "sha256-eyRI4ZVp9HPMvpzyV9sQdh2r966pCdyUPnEhxGkzH3Q=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-7bENyg/KR4oI//jvG6bw+3UX3j9ITAXCMTpc+65VBZ8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-rJgbTJGRZNev5hPyH7NuRB0Utpdbh6zoYQL4rbfhn2Y=";
-+  cargoHash = "sha256-+PhaRVpsM/6GOnGkGDROoOGasrZsagK1LqBZTo9IbSI=";
- 
-   nativeBuildInputs = [ rustPlatform.bindgenHook ];
- 
--  meta = with lib; {
-+  checkFlags = [
-+    # assertion failed: re.is_match(data)
-+    "--skip=test_mode_option"
-+    "--skip=test_signal_handling"
-+    "--skip=test_dry_run_option"
-+    "--skip=test_basic_kill_process"
-+  ];
-+
-+  meta = {
-     description = "Command-line tool to easily kill processes running on a specified port";
-     homepage = "https://github.com/jkfran/killport";
--    license = licenses.mit;
--    maintainers = with maintainers; [ sno2wman ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sno2wman ];
-     mainProgram = "killport";
-   };
--}
-+})
+Changelog: https://github.com/jawah/h2/blob/refs/tags/v5.0.9/CHANGELOG.rst
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403783
+base-commit: 9820f232b16c3cfd8529da070079c11f558ccb24

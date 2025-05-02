@@ -1,93 +1,45 @@
 From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] gnomeExtensions: Add unit tests and development instructions
-Date: Fri, 02 May 2025 10:01:43 +0000
-Message-ID: <403591.patch.011661bdd3bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] gnome48Extensions: init
+Date: Fri, 02 May 2025 10:01:44 +0000
+Message-ID: <403591.patch.b34b339d4e7c@nixpkgs.nixlore.dev>
 In-Reply-To: <403591@nixpkgs.nixlore.dev>
 References: <403591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591/commits/011661bdd3bd1d3e8a9550eea7d03709022d36f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591/commits/b34b339d4e7c6066c23b232aa43e54cbec04e90e
 X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/update-extensions.py     | 56 +++++++++++++++++++
- 1 file changed, 56 insertions(+)
+Updating `gnomeExtensions.gtk4-desktop-icons-ng-ding` broke the patch so it was rebased.
+Additionally, there were some more programs that needed to be patched in:
+- `update-desktop-database` and `gtk-update-icon-cache`: https://gitlab.com/smedius/desktop-icons-ng/commit/0a8e21b105967af28e0b1c085561e7e3bfa3cced
+- `xdg-user-dirs`: https://gitlab.com/smedius/desktop-icons-ng/commit/e4c237ddf147f8e95789db4c93f40cceba7ef21d
+Not adding the following, users will probably need to have them installed if they expect to work with those files:
+- `7z` and `zipinfo`: https://gitlab.com/smedius/desktop-icons-ng/commit/b67c3ef94e64dd4ae2e0eac745e6f340df800335
 
+Co-Authored-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ .../desktops/gnome/extensions/collisions.json |   25 +-
+ pkgs/desktops/gnome/extensions/default.nix    |    1 +
+ .../gnome/extensions/extensionOverrides.nix   |    8 +-
+ .../gtk4-ding_at_smedius.gitlab.com.patch     |  104 +-
+ .../gnome/extensions/extensionRenames.nix     |    1 +
+ .../desktops/gnome/extensions/extensions.json | 2932 ++++++++++-------
+ .../gnome/extensions/update-extensions.py     |    1 +
+ pkgs/top-level/all-packages.nix               |    1 +
+ 8 files changed, 1895 insertions(+), 1178 deletions(-)
+
+[nixlore: this patch is 4022434 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/gtk4-ding_at_smedius.gitlab.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/gtk4-ding_at_smedius.gitlab.com.patch
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
 diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-index d5f450c92ac7..56b70cc56b54 100755
---- a/pkgs/desktops/gnome/extensions/update-extensions.py
-+++ b/pkgs/desktops/gnome/extensions/update-extensions.py
-@@ -1,10 +1,16 @@
- #!/usr/bin/env nix-shell
- #!nix-shell -I nixpkgs=../../../.. -i python3 -p python3
- 
-+### After making change:
-+### - Format the script by running: nix run nixpkgs#black pkgs/desktops/gnome/extensions/update-extensions.py
-+### - Run the unit test by running: python3 -m unittest pkgs/desktops/gnome/extensions/update-extensions.py
-+### - Run the type checking by running: nix run nixpkgs#mypy pkgs/desktops/gnome/extensions/update-extensions.py
-+
- import base64
- import json
- import logging
- import argparse
-+import unittest
- import subprocess
- import urllib.error
- import urllib.request
-@@ -384,3 +390,53 @@ def main() -> None:
- 
- if __name__ == "__main__":
-     main()
-+
-+
-+class FindCollisions(unittest.TestCase):
-+    extensions = [
-+        {
-+            "pname": "foo",
-+            "uuid": "foo_38_to_40@doe.example",
-+            "shell_version_map": {
-+                "38": {},
-+                "40": {},
-+            },
-+        },
-+        {
-+            "pname": "bar",
-+            "uuid": "bar_42_to_45@chulsoo.example",
-+            "shell_version_map": {
-+                "42": {},
-+                "43": {},
-+                "44": {},
-+                "45": {},
-+            },
-+        },
-+        {
-+            "pname": "bar",
-+            "uuid": "bar_44_to_47@younghee.example",
-+            "shell_version_map": {
-+                "44": {},
-+                "45": {},
-+                "46": {},
-+                "47": {},
-+            },
-+        },
-+    ]
-+
-+    def test_no_collision(self) -> None:
-+        self.assertEqual(
-+            {},
-+            find_collisions(self.extensions, ["40", "41", "42"]),
-+        )
-+
-+    def test_collision(self) -> None:
-+        self.assertEqual(
-+            {
-+                "bar": [
-+                    "bar_42_to_45@chulsoo.example",
-+                    "bar_44_to_47@younghee.example",
-+                ],
-+            },
-+            find_collisions(self.extensions, ["45", "46", "47"]),
-+        )
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b34b339d4e7c6066c23b232aa43e54cbec04e90e.patch

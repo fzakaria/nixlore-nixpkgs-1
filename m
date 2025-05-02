@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] liblzf: init at 3.6
-Date: Tue, 29 Apr 2025 14:49:48 +0000
-Message-ID: <385666.merged.1745938188@nixpkgs.nixlore.dev>
-In-Reply-To: <385666@nixpkgs.nixlore.dev>
-References: <385666@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.python3 (aarch64-darwin)
+Date: Fri, 02 May 2025 21:54:58 +0000
+Message-ID: <385670.c2848182580@nixpkgs.nixlore.dev>
+In-Reply-To: <385670@nixpkgs.nixlore.dev>
+References: <385670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385670#issuecomment-2848182580
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da6f4b186ae3e0e69d370e03f6b89566b527af01.
+> I'm wondering if -static is being passed, which is only to be used for compiling the kernel on macOS.
+
+It is. I tried to fix Python static when I worked on the SDK stuff last fall, but it failed later in the build.

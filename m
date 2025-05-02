@@ -1,80 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python313Packages.imeon-inverter-api: init at 0.3.12
-Date: Fri, 02 May 2025 15:56:14 +0000
-Message-ID: <403659.patch.ba4bfd7dbe95@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python313Packages.pypglab: 0.0.3 -> 0.0.5
+Date: Fri, 02 May 2025 15:56:15 +0000
+Message-ID: <403659.patch.cbf435fc34ad@nixpkgs.nixlore.dev>
 In-Reply-To: <403659@nixpkgs.nixlore.dev>
 References: <403659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/ba4bfd7dbe959caa4874216d48fb75d4da50d8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403659/commits/cbf435fc34ada9705c74c85e7feb1792d6531d32
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/pglab-electronics/pypglab/compare/refs/tags/0.0.3...refs/tags/0.0.5
 ---
- .../imeon-inverter-api/default.nix            | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/imeon-inverter-api/default.nix
+ pkgs/development/python-modules/pypglab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imeon-inverter-api/default.nix b/pkgs/development/python-modules/imeon-inverter-api/default.nix
-new file mode 100644
-index 000000000000..49b34c34d9f7
---- /dev/null
-+++ b/pkgs/development/python-modules/imeon-inverter-api/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pdm-pep517,
-+  aiohttp,
-+  async-timeout,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "imeon-inverter-api";
-+  version = "0.3.12";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Imeon-Inverters-for-Home-Assistant";
-+    repo = "inverter-api";
-+    tag = version;
-+    hash = "sha256-creGva8ZC20yfgjO4XhvXerGuhVnXbshUvoexxjSHFU=";
-+  };
-+
-+  build-system = [ pdm-pep517 ];
-+
-+  dependencies = [
-+    aiohttp
-+    async-timeout
-+  ];
-+
-+  pythonImportsCheck = [ "imeon_inverter_api" ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    changelog = "https://github.com/Imeon-Inverters-for-Home-Assistant/inverter-api/releases/tag/${src.tag}";
-+    description = "Standalone API to collect data from the Imeon Energy Inverters that uses HTTP POST/GET";
-+    homepage = "https://github.com/Imeon-Inverters-for-Home-Assistant/inverter-api";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1df25bc30548..b6e86fbb6c43 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6652,6 +6652,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pypglab/default.nix b/pkgs/development/python-modules/pypglab/default.nix
+index 12048ddc0a4d..44af3188b211 100644
+--- a/pkgs/development/python-modules/pypglab/default.nix
++++ b/pkgs/development/python-modules/pypglab/default.nix
+@@ -9,14 +9,14 @@
  
-   imbalanced-learn = callPackage ../development/python-modules/imbalanced-learn { };
+ buildPythonPackage rec {
+   pname = "pypglab";
+-  version = "0.0.3";
++  version = "0.0.5";
+   pyproject = true;
  
-+  imeon-inverter-api = callPackage ../development/python-modules/imeon-inverter-api { };
-+
-   img2pdf = callPackage ../development/python-modules/img2pdf { };
+   src = fetchFromGitHub {
+     owner = "pglab-electronics";
+     repo = "pypglab";
+     tag = version;
+-    hash = "sha256-b+o98DrTK1HBKvRfTjdJ1MkdUHEg/TaQZhoLR7URZ0c=";
++    hash = "sha256-nnLGFVV+aWkaE7RnAzLHji/tKxIiA9qJS/BUTv3KNeo=";
+   };
  
-   imgcat = callPackage ../development/python-modules/imgcat { };
+   build-system = [ hatchling ];

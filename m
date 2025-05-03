@@ -1,35 +1,80 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saleae-logic-2: 2.4.22 -> 2.4.29
-Date: Sat, 03 May 2025 17:01:15 +0000
-Message-ID: <403964.patch.10c87907f4f4@nixpkgs.nixlore.dev>
-In-Reply-To: <403964@nixpkgs.nixlore.dev>
-References: <403964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spacecookie: 1.0.0.2 -> 1.0.0.3
+Date: Sat, 03 May 2025 17:04:06 +0000
+Message-ID: <403927.c2848714427@nixpkgs.nixlore.dev>
+In-Reply-To: <403927@nixpkgs.nixlore.dev>
+References: <403927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403964/commits/10c87907f4f45afa3db5ec594809cca08b0691b8
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403927#issuecomment-2848714427
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saleae-logic-2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/saleae-logic-2/package.nix b/pkgs/by-name/sa/saleae-logic-2/package.nix
-index 037a299a2054..329acb4ac709 100644
---- a/pkgs/by-name/sa/saleae-logic-2/package.nix
-+++ b/pkgs/by-name/sa/saleae-logic-2/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "saleae-logic-2";
--  version = "2.4.22";
-+  version = "2.4.29";
-   src = fetchurl {
-     url = "https://downloads2.saleae.com/logic2/Logic-${version}-linux-x64.AppImage";
--    hash = "sha256-MMuuSYOVw4O/JDsXz9OneUyJMNLUUCBpAMRqCs64khk=";
-+    hash = "sha256-eCG2Al6MmWTCiYtaO6qIoNji4QreMryoZRcfKjk5d1c=";
-   };
-   desktopItem = makeDesktopItem {
-     name = "saleae-logic-2";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403927`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- haskellPackages.spacecookie
+- haskellPackages.spacecookie.doc
+- spacecookie
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- haskellPackages.spacecookie
+- haskellPackages.spacecookie.doc
+- spacecookie
+
+---
+### `x86_64-darwin`
+
+  :x: 3 packages failed to build:
+
+- haskellPackages.spacecookie
+- haskellPackages.spacecookie.doc
+- spacecookie
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- haskellPackages.spacecookie
+- haskellPackages.spacecookie.doc
+- spacecookie
+
+---
+
+second run (only x86_64-darwin):
+
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- haskellPackages.spacecookie
+- haskellPackages.spacecookie.doc
+
+  :white_check_mark: 1 package built:
+
+- spacecookie
+
+third run:
+
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- haskellPackages.spacecookie
+- haskellPackages.spacecookie.doc
+- spacecookie

@@ -1,50 +1,54 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cargo-seek: add `versionCheckDontIgnoreEnvironment = true;`
-Date: Sat, 03 May 2025 17:30:15 +0000
-Message-ID: <403971.patch.d28271d7ef04@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] crc: add `versionCheckDontIgnoreEnvironment = true;`
+Date: Sat, 03 May 2025 17:30:16 +0000
+Message-ID: <403971.patch.c3b3bec2cba1@nixpkgs.nixlore.dev>
 In-Reply-To: <403971@nixpkgs.nixlore.dev>
 References: <403971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403971/commits/d28271d7ef04ec3caad2e9a244c2eb06ea48bd7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403971/commits/c3b3bec2cba1df1180b1d5e6a9197683881ce668
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-seek/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/cr/crc/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-seek/package.nix b/pkgs/by-name/ca/cargo-seek/package.nix
-index 6c4fa885f51d..e3f44a9c565f 100644
---- a/pkgs/by-name/ca/cargo-seek/package.nix
-+++ b/pkgs/by-name/ca/cargo-seek/package.nix
-@@ -5,6 +5,7 @@
-   openssl,
-   pkg-config,
-   rustPlatform,
+diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
+index 1e127e3d9d6e..9cc8c078bbda 100644
+--- a/pkgs/by-name/cr/crc/package.nix
++++ b/pkgs/by-name/cr/crc/package.nix
+@@ -3,6 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   coreutils,
 +  versionCheckHook,
    writableTmpDirAsHomeHook,
  }:
  
-@@ -30,13 +31,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -45,17 +46,13 @@ buildGoModule (finalAttrs: {
+     "-X github.com/crc-org/crc/v2/pkg/crc/segment.WriteKey=${writeKey}"
    ];
  
+-  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+-
    doInstallCheck = true;
--  nativeInstallCheckInputs = [ writableTmpDirAsHomeHook ];
--  # We cannot use `versionCheckHook` here since access to the $HOME directory is required.
+-
 -  installCheckPhase = ''
 -    runHook preInstallCheck
--    $out/bin/cargo-seek --version | grep "${finalAttrs.version}"
+-
+-    HOME=$(mktemp -d) $out/bin/crc version | grep ${finalAttrs.version} > /dev/null
+-
 -    runHook postInstallCheck
 -  '';
-+  nativeInstallCheckInputs = [
++  nativeCheckInputs = [
 +    versionCheckHook
 +    writableTmpDirAsHomeHook
 +  ];
-+  versionCheckProgramArg = "--version";
++  versionCheckProgramArg = "version";
 +  versionCheckDontIgnoreEnvironment = true;
  
-   passthru.updateScript = nix-update-script { };
+   passthru.updateScript = ./update.sh;
  

@@ -2,14 +2,14 @@ From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvdb_11: fix clang template erros
 Date: Sat, 03 May 2025 09:48:35 +0000
-Message-ID: <399141.c2848546162@nixpkgs.nixlore.dev>
+Message-ID: <399141.closed.1746265715@nixpkgs.nixlore.dev>
 In-Reply-To: <399141@nixpkgs.nixlore.dev>
 References: <399141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399141#issuecomment-2848546162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399141
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of #403854.
+Closed without merging.

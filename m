@@ -1,49 +1,27 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] noti: Migrate and refactor
-Date: Sat, 03 May 2025 13:09:42 +0000
-Message-ID: <402696.c2848621952@nixpkgs.nixlore.dev>
-In-Reply-To: <402696@nixpkgs.nixlore.dev>
-References: <402696@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 14:10:38 +0000
+Message-ID: <402696.rc2072403081@nixpkgs.nixlore.dev>
+In-Reply-To: <402696.patch.d57be0558465@nixpkgs.nixlore.dev>
+References: <402696@nixpkgs.nixlore.dev> <402696.patch.d57be0558465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402696#issuecomment-2848621952
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402696#discussion_r2072403081
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/no/noti/package.nix b/pkgs/by-name/no/noti/package.nix
+> @@ -1,28 +1,26 @@
+> [...]
+>    lib,
+>    buildGoModule,
+>    fetchFromGitHub,
+> -  Cocoa,
+>    installShellFiles,
+>  }:
+>  
+>  buildGoModule rec {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 402696`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14811137686
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- noti
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- noti
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- noti
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- noti
+Btw, finalAttrs pattern can be used here.

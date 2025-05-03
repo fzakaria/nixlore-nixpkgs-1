@@ -1,15 +1,27 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python313Packages.pytubefix: 8.12.3 -> 8.13.1
-Date: Sat, 03 May 2025 14:41:30 +0000
-Message-ID: <403624.c2848656086@nixpkgs.nixlore.dev>
-In-Reply-To: <403624@nixpkgs.nixlore.dev>
-References: <403624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postgresql: move postStart into separate unit
+Date: Sat, 03 May 2025 14:47:38 +0000
+Message-ID: <403645.rc2072408795@nixpkgs.nixlore.dev>
+In-Reply-To: <403645.patch.9656e1aa9d46@nixpkgs.nixlore.dev>
+References: <403645@nixpkgs.nixlore.dev> <403645.patch.9656e1aa9d46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403624#issuecomment-2848656086
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#discussion_r2072408795
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I have closed this by mistake. Can't reopen so I have opened a new PR: https://github.com/NixOS/nixpkgs/pull/403928
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -718,12 +718,23 @@ in
+> [...]
+>      systemd.services.postgresql = {
+>        description = "PostgreSQL Server";
+>  
+> -      wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>  
+> +      # To trigger the .target also on "systemctl start postgresql".
+> +      bindsTo = [ "postgresql.target" ];
+
+Doesn't this result in a dependency cycle?

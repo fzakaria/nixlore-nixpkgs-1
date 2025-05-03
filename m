@@ -1,30 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiogram: 3.19.0 -> 3.20.0.post0
-Date: Sat, 03 May 2025 11:55:11 +0000
-Message-ID: <403421.rc2072381120@nixpkgs.nixlore.dev>
-In-Reply-To: <403421.rc2070817932@nixpkgs.nixlore.dev>
-References: <403421@nixpkgs.nixlore.dev> <403421.rc2070817932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencolorio_1: unbreak, use gitMinimal
+Date: Sat, 03 May 2025 12:02:35 +0000
+Message-ID: <403515.c2848593623@nixpkgs.nixlore.dev>
+In-Reply-To: <403515@nixpkgs.nixlore.dev>
+References: <403515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403421#discussion_r2072381120
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403515#issuecomment-2848593623
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-> @@ -76,18 +76,12 @@ buildPythonPackage rec {
-> [...]
-> -
->    pythonImportsCheck = [ "aiogram" ];
->  
-> -  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-> +  passthru.updateScript = gitUpdater {
-> +    rev-prefix = "v";
-> +    ignoredVersions = "4.1";
-> +  };
-
-So, you are suggesting this instead?
-
-```suggestion
-```
+@wolfgangwalther I’ve fixed the issue. I also misunderstood your point earlier (my bad English 😅), so I’ve updated the PR title accordingly. If there’s anything else that needs to be addressed, please let me know!

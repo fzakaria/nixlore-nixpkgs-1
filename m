@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lukaswrz" <lukaswrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferron: 1.0.0 -> 1.2.0
-Date: Sat, 03 May 2025 16:20:32 +0000
-Message-ID: <403893.merged.1746289232@nixpkgs.nixlore.dev>
-In-Reply-To: <403893@nixpkgs.nixlore.dev>
-References: <403893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rsync: init module
+Date: Sat, 03 May 2025 16:23:27 +0000
+Message-ID: <403759.rc2072423820@nixpkgs.nixlore.dev>
+In-Reply-To: <403759.rc2072421130@nixpkgs.nixlore.dev>
+References: <403759@nixpkgs.nixlore.dev> <403759.rc2072421130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403759#discussion_r2072423820
+X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cf684969002447868a6a5eeda0dd266eb3ca55d.
+> diff --git a/nixos/modules/services/misc/rsync.nix b/nixos/modules/services/misc/rsync.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +
+> +          services.${systemdName} = {
+> +            inherit description;
+> +
+> +            serviceConfig = {
+> +              Type = "oneshot";
+> +              User = "root";
+> +              Group = "root";
+
+I'm not sure, but the best approach is probably to make this configurable, with `root` as the default.

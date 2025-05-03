@@ -1,41 +1,44 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] rojo: remove `with lib` from meta
-Date: Sat, 03 May 2025 15:41:20 +0000
-Message-ID: <403942.patch.ca2fa1ccd73c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] rojo: update meta attributes
+Date: Sat, 03 May 2025 15:41:21 +0000
+Message-ID: <403942.patch.5d7f4573eac0@nixpkgs.nixlore.dev>
 In-Reply-To: <403942@nixpkgs.nixlore.dev>
 References: <403942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403942/commits/ca2fa1ccd73c1385caaade4a747df12f061863f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403942/commits/5d7f4573eac0769c9e7951f6017cebb8ebeca989
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/rojo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ro/rojo/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ro/rojo/package.nix b/pkgs/by-name/ro/rojo/package.nix
-index a0849be55e55..951d82f7c531 100644
+index 951d82f7c531..8c2434f16fed 100644
 --- a/pkgs/by-name/ro/rojo/package.nix
 +++ b/pkgs/by-name/ro/rojo/package.nix
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
-   # tests flaky on darwin on hydra
+@@ -37,15 +37,15 @@ rustPlatform.buildRustPackage rec {
    doCheck = !stdenv.hostPlatform.isDarwin;
  
--  meta = with lib; {
-+  meta = {
+   meta = {
++    changelog = "https://github.com/rojo-rbx/rojo/blob/v${version}/CHANGELOG.md";
      description = "Project management tool for Roblox";
-     mainProgram = "rojo";
-     longDescription = ''
-@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://rojo.space";
+-    mainProgram = "rojo";
+-    longDescription = ''
+-      Rojo is a tool designed to enable Roblox developers to use professional-grade software engineering tools.
+-    '';
+-    homepage = "https://rojo.space";
      downloadPage = "https://github.com/rojo-rbx/rojo/releases/tag/v${version}";
-     changelog = "https://github.com/rojo-rbx/rojo/raw/v${version}/CHANGELOG.md";
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ wackbyte ];
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ wackbyte ];
+-    changelog = "https://github.com/rojo-rbx/rojo/raw/v${version}/CHANGELOG.md";
++    homepage = "https://rojo.space";
+     license = lib.licenses.mpl20;
++    longDescription = ''
++      Tool designed to enable Roblox developers to use professional-grade software engineering tools.
++    '';
++    mainProgram = "rojo";
+     maintainers = with lib.maintainers; [ wackbyte ];
    };
  }

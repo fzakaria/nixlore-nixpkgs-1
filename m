@@ -1,96 +1,82 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] broot: modernise, cleanup, use `versionCheckHook`
-Date: Sat, 03 May 2025 20:59:09 +0000
-Message-ID: <404005.patch.f783f655af72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] metal-cli: use `versionCheckHook`
+Date: Sat, 03 May 2025 20:59:10 +0000
+Message-ID: <404005.patch.21d9d56c17a3@nixpkgs.nixlore.dev>
 In-Reply-To: <404005@nixpkgs.nixlore.dev>
 References: <404005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/f783f655af72fc765f666a611b4105aa9625e06d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/21d9d56c17a3f3a7ade2189d0ac71134332ed78a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/broot/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/me/metal-cli/package.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index 4a17c10874ff..0d458da4f6b9 100644
---- a/pkgs/by-name/br/broot/package.nix
-+++ b/pkgs/by-name/br/broot/package.nix
-@@ -4,23 +4,24 @@
-   rustPlatform,
+diff --git a/pkgs/by-name/me/metal-cli/package.nix b/pkgs/by-name/me/metal-cli/package.nix
+index b13d6bb0d162..3f1e570e567d 100644
+--- a/pkgs/by-name/me/metal-cli/package.nix
++++ b/pkgs/by-name/me/metal-cli/package.nix
+@@ -3,16 +3,17 @@
+   buildGoModule,
    fetchFromGitHub,
    installShellFiles,
--  makeWrapper,
-+  makeBinaryWrapper,
-   pkg-config,
-   libgit2,
-   zlib,
-   buildPackages,
 +  versionCheckHook,
-   withClipboard ? true,
-   withTrash ? !stdenv.hostPlatform.isDarwin,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "broot";
-   version = "1.46.3";
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "metal-cli";
+   version = "0.25.0";
  
    src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "broot";
+     owner = "equinix";
+-    repo = pname;
 -    rev = "v${version}";
++    repo = "metal-cli";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-MfBlJ7SokBKkAkmBSj4NsE2hKVqYeGN3z/xiq2VK3vU=";
+     hash = "sha256-+hpsGFZHuVhh+fKVcap0vhoUmRs3xPgUwW8SD56m6uI=";
    };
  
-@@ -29,7 +30,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [
-     installShellFiles
--    makeWrapper
-+    makeBinaryWrapper
-     pkg-config
+@@ -21,7 +22,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/equinix/metal-cli/cmd.Version=${version}"
++    "-X github.com/equinix/metal-cli/cmd.Version=${finalAttrs.version}"
    ];
  
-@@ -43,13 +44,13 @@ rustPlatform.buildRustPackage rec {
- 
-   buildFeatures = lib.optionals withTrash [ "trash" ] ++ lib.optionals withClipboard [ "clipboard" ];
- 
--  RUSTONIG_SYSTEM_LIBONIG = true;
-+  env.RUSTONIG_SYSTEM_LIBONIG = true;
- 
-   postPatch = ''
-     # Fill the version stub in the man page. We can't fill the date
-     # stub reproducibly.
-     substitute man/page man/broot.1 \
--      --replace "#version" "${version}"
-+      --replace-fail "#version" "${finalAttrs.version}"
-   '';
- 
-   postInstall =
-@@ -84,16 +85,15 @@ rustPlatform.buildRustPackage rec {
-     '';
+   nativeBuildInputs = [
+@@ -38,21 +39,20 @@ buildGoModule rec {
+   doCheck = false;
  
    doInstallCheck = true;
--  installCheckPhase = ''
--    $out/bin/broot --version | grep "${version}"
--  '';
 +  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/metal";
 +  versionCheckProgramArg = "--version";
  
-   meta = with lib; {
-     description = "Interactive tree view, a fuzzy search, a balanced BFS descent and customizable commands";
-     homepage = "https://dystroy.org/broot/";
--    changelog = "https://github.com/Canop/broot/releases/tag/v${version}";
-+    changelog = "https://github.com/Canop/broot/releases/tag/v${finalAttrs.version}";
-     maintainers = with maintainers; [ dywedir ];
-     license = with licenses; [ mit ];
-     mainProgram = "broot";
+-  installCheckPhase = ''
+-    $out/bin/metal --version | grep ${version}
+-  '';
+-
+-  meta = with lib; {
++  meta = {
+     description = "Official Equinix Metal CLI";
+     homepage = "https://github.com/equinix/metal-cli/";
+-    changelog = "https://github.com/equinix/metal-cli/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    changelog = "https://github.com/equinix/metal-cli/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       Br1ght0ne
+       nshalman
+       teutat3s
+     ];
+     mainProgram = "metal";
    };
 -}
 +})

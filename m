@@ -1,15 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-cloud-sdk: pyopenssl >= 24.3.0 not supported
-Date: Fri, 02 May 2025 21:46:54 +0000
-Message-ID: <379291.c2848173239@nixpkgs.nixlore.dev>
-In-Reply-To: <379291@nixpkgs.nixlore.dev>
-References: <379291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ctestCheckHook: init, {pdal,gifticlib,zynaddsubfx}: migrate to ctestCheckHook
+Date: Sat, 03 May 2025 09:26:41 +0000
+Message-ID: <379426.c2848538791@nixpkgs.nixlore.dev>
+In-Reply-To: <379426@nixpkgs.nixlore.dev>
+References: <379426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379291#issuecomment-2848173239
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426#issuecomment-2848538791
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some components also vendor `pyOpenSSL` 24.2, which still has the old API. The problem is the `python.withPackages` in `google-cloud-sdk` which brings in a newer `pyOpenSSL`.
+@alyssais, yay ofborg is done :)

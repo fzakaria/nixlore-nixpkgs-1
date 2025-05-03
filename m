@@ -1,61 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.hieroglyph: fix build failure
-Date: Sat, 03 May 2025 10:08:52 +0000
-Message-ID: <403481.c2848553121@nixpkgs.nixlore.dev>
-In-Reply-To: <403481@nixpkgs.nixlore.dev>
-References: <403481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stork: fix build
+Date: Sat, 03 May 2025 10:20:28 +0000
+Message-ID: <403466.rc2072366726@nixpkgs.nixlore.dev>
+In-Reply-To: <403466.rc2072295391@nixpkgs.nixlore.dev>
+References: <403466@nixpkgs.nixlore.dev> <403466.rc2072295391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403481#issuecomment-2848553121
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403466#discussion_r2072366726
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/misc/stork/default.nix b/pkgs/applications/misc/stork/default.nix
+> @@ -6,21 +6,26 @@
+> [...]
+> -  useFetchCargoVendor = true;
+> -  cargoHash = "sha256-nN2aNNBq2YDOY9H9682hvwrlI5WTg7s1EPi68UuBTBM=";
+> +  patches = [ ./update-wasm-bindgen.patch ];
+> +
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit (finalAttrs) src patches;
+> +    hash = "sha256-d6PLrs/n9riQ9oQTWn+6Ec1E5JhJZ7akDg8/UB21GzI=";
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 403481`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14809847568
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.hieroglyph
-- python312Packages.hieroglyph.dist
-- python313Packages.hieroglyph
-- python313Packages.hieroglyph.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.hieroglyph
-- python312Packages.hieroglyph.dist
-- python313Packages.hieroglyph
-- python313Packages.hieroglyph.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.hieroglyph
-- python312Packages.hieroglyph.dist
-- python313Packages.hieroglyph
-- python313Packages.hieroglyph.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.hieroglyph
-- python312Packages.hieroglyph.dist
-- python313Packages.hieroglyph
-- python313Packages.hieroglyph.dist
+either way is okay. `useFetchCargoVendor` isn't needed but isn't deprecated either

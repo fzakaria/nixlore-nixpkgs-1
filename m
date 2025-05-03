@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mkspiffs: add Darwin support, modernize derivation
-Date: Sat, 03 May 2025 08:02:59 +0000
-Message-ID: <401924.c2848496027@nixpkgs.nixlore.dev>
-In-Reply-To: <401924@nixpkgs.nixlore.dev>
-References: <401924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix epson-201401w to be built
+Date: Sat, 03 May 2025 08:08:17 +0000
+Message-ID: <401896.c2848501857@nixpkgs.nixlore.dev>
+In-Reply-To: <401896@nixpkgs.nixlore.dev>
+References: <401896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401924#issuecomment-2848496027
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401896#issuecomment-2848501857
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I've removed your assignment since you can't review your own PR.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5441
+Sorry, didn't realize assignments were for code review
+
+I've rebased and recommitted the changes

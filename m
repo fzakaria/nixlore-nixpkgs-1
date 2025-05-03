@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pymiele: 0.2.0 -> 0.4.3
-Date: Sat, 03 May 2025 17:29:39 +0000
-Message-ID: <403969.patch.5accb6b41598@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pymiele: update disabled
+Date: Sat, 03 May 2025 17:29:40 +0000
+Message-ID: <403969.patch.398460c6e293@nixpkgs.nixlore.dev>
 In-Reply-To: <403969@nixpkgs.nixlore.dev>
 References: <403969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403969/commits/5accb6b41598268e8b124de1bf9501c3c75c3fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403969/commits/398460c6e2935413fe9d6c1e792fb886e6abbc98
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymiele/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pymiele/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
-index 46025035e6a2..5e6c01a2612b 100644
+index 5e6c01a2612b..ad6e86ff9cc5 100644
 --- a/pkgs/development/python-modules/pymiele/default.nix
 +++ b/pkgs/development/python-modules/pymiele/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymiele";
--  version = "0.2.0";
-+  version = "0.4.3";
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+   version = "0.4.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.13";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-/iUpbvD77MURTltnStm47PEqXnfVuHf4m3+h9V2cn68=";
-+    hash = "sha256-o3G8+TdjPzctlq/CHYsac7aEx0hVLo1M1JLos3S9ek0=";
-   };
- 
-   build-system = [ setuptools ];

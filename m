@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.xdg-desktop-portal-pantheon: 8.0.0 -> 8.0.1
-Date: Sat, 03 May 2025 12:32:43 +0000
-Message-ID: <403763.merged.1746275563@nixpkgs.nixlore.dev>
-In-Reply-To: <403763@nixpkgs.nixlore.dev>
-References: <403763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] artisan: 3.1.2 -> 3.1.4 to fix build
+Date: Sat, 03 May 2025 12:32:49 +0000
+Message-ID: <403636.c2848608440@nixpkgs.nixlore.dev>
+In-Reply-To: <403636@nixpkgs.nixlore.dev>
+References: <403636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403763
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403636#issuecomment-2848608440
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6cf10d97fc5c4917e0b1f75536c04465a1794ec.
+Thanks all, I agree building from source is the ideal solution. :pray:

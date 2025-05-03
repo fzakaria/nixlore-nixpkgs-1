@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jorikvanveen" <jorikvanveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koodo-reader: 1.7.4 -> 2.0.9
-Date: Sat, 03 May 2025 02:38:00 +0000
-Message-ID: <395560.r2813122193@nixpkgs.nixlore.dev>
-In-Reply-To: <395560@nixpkgs.nixlore.dev>
-References: <395560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] posting: 2.6.0 -> 2.7.0
+Date: Sat, 03 May 2025 13:03:33 +0000
+Message-ID: <395888.c2848619612@nixpkgs.nixlore.dev>
+In-Reply-To: <395888@nixpkgs.nixlore.dev>
+References: <395888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395560#pullrequestreview-2813122193
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395888#issuecomment-2848619612
+X-GitHub-Login: jorikvanveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yep, works fine
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

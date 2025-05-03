@@ -1,28 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cachecontrol: 0.14.2 -> 0.14.3
-Date: Sat, 03 May 2025 17:25:06 +0000
-Message-ID: <403931.rc2072433965@nixpkgs.nixlore.dev>
-In-Reply-To: <403931.patch.bc4da83c8d3d@nixpkgs.nixlore.dev>
-References: <403931@nixpkgs.nixlore.dev> <403931.patch.bc4da83c8d3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.mne: 1.9.0 -> 1.9.0-unstable-2025-05-01, unbreak
+Date: Sat, 03 May 2025 17:29:03 +0000
+Message-ID: <403725.c2848723272@nixpkgs.nixlore.dev>
+In-Reply-To: <403725@nixpkgs.nixlore.dev>
+References: <403725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403931#discussion_r2072433965
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403725#issuecomment-2848723272
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cachecontrol/default.nix b/pkgs/development/python-modules/cachecontrol/default.nix
-> @@ -15,7 +15,7 @@
->  
->  buildPythonPackage rec {
->    pname = "cachecontrol";
-> -  version = "0.14.2";
-> +  version = "0.14.3";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+> h5io/_h5io.py:885: in _setstate
+>     setattr(obj, k, v)
+> E   AttributeError: property '_raw_path' of 'PosixPath' object has no setter
+> ------------- generated xml file: /build/source/junit-results.xml --------------
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
+The fixed h5io was just merged, so maybe check again.

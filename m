@@ -1,30 +1,17 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] premake5: addd sarahec as maintainer
-Date: Sat, 03 May 2025 03:34:59 +0000
-Message-ID: <403805.patch.5471af1bc7b0@nixpkgs.nixlore.dev>
-In-Reply-To: <403805@nixpkgs.nixlore.dev>
-References: <403805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jet-pilot: 1.31.1 -> 1.35.0
+Date: Sat, 03 May 2025 03:35:01 +0000
+Message-ID: <403765.r2813138638@nixpkgs.nixlore.dev>
+In-Reply-To: <403765@nixpkgs.nixlore.dev>
+References: <403765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805/commits/5471af1bc7b07948f5df64cb162320764c9a68a1
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403765#pullrequestreview-2813138638
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/premake/5.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
-index 56cf1062c7fd..8a60b708fc78 100644
---- a/pkgs/development/tools/misc/premake/5.nix
-+++ b/pkgs/development/tools/misc/premake/5.nix
-@@ -80,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Simple build configuration and project generation tool using lua";
-     mainProgram = "premake5";
-     license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.sarahec ];
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

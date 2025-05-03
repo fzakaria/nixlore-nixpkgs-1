@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-05-03
-Date: Sat, 03 May 2025 07:41:35 +0000
-Message-ID: <401828.c2848488924@nixpkgs.nixlore.dev>
-In-Reply-To: <401828@nixpkgs.nixlore.dev>
-References: <401828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mkspiffs: add Darwin support, modernize derivation
+Date: Sat, 03 May 2025 08:02:59 +0000
+Message-ID: <401924.c2848496027@nixpkgs.nixlore.dev>
+In-Reply-To: <401924@nixpkgs.nixlore.dev>
+References: <401924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401828#issuecomment-2848488924
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401924#issuecomment-2848496027
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, GitHub is [rate-limiting x86_64-linux](https://github.com/NixOS/nixpkgs/actions/runs/14808578414/job/41580421330#step:6:48)?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5441

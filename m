@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new package: Sui mainnet 1.46.3 to close #303467
-Date: Fri, 02 May 2025 21:59:56 +0000
-Message-ID: <400417.r2812972415@nixpkgs.nixlore.dev>
-In-Reply-To: <400417@nixpkgs.nixlore.dev>
-References: <400417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conky: 1.19.6 -> 1.22.1, fix cross and docs, and modernize
+Date: Sat, 03 May 2025 08:03:01 +0000
+Message-ID: <400497.c2848496041@nixpkgs.nixlore.dev>
+In-Reply-To: <400497@nixpkgs.nixlore.dev>
+References: <400497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400417#pullrequestreview-2812972415
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400497#issuecomment-2848496041
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5441

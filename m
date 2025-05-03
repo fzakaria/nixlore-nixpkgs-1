@@ -1,117 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.13.4 -> 0.13.5
-Date: Sat, 03 May 2025 08:07:20 +0000
-Message-ID: <403831.c2848500489@nixpkgs.nixlore.dev>
-In-Reply-To: <403831@nixpkgs.nixlore.dev>
-References: <403831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.2.0 -> 0.2.1
+Date: Sat, 03 May 2025 08:07:25 +0000
+Message-ID: <403832.merged.1746259645@nixpkgs.nixlore.dev>
+In-Reply-To: <403832@nixpkgs.nixlore.dev>
+References: <403832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403831#issuecomment-2848500489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403832
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403831`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.lida
-- python312Packages.lida.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.lida
-- python312Packages.lida.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.lida
-- python312Packages.lida.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.lida
-- python312Packages.lida.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python313Packages.bsuite
-- python313Packages.bsuite.dist
-- python313Packages.mizani
-- python313Packages.mizani.dist
-- python313Packages.plotnine
-- python313Packages.plotnine.dist
+Merged into master as 61df0c0c2e37f22b03e15249ddf3ae7de40b774b.

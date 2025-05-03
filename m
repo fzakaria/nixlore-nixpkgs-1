@@ -1,15 +1,15 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-03-12 -> 0-unstable-2025-04-14
-Date: Sat, 03 May 2025 03:24:48 +0000
-Message-ID: <402973.c2848399360@nixpkgs.nixlore.dev>
-In-Reply-To: <402973@nixpkgs.nixlore.dev>
-References: <402973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.156 -> 2.173
+Date: Sat, 03 May 2025 08:44:24 +0000
+Message-ID: <402566.c2848524447@nixpkgs.nixlore.dev>
+In-Reply-To: <402566@nixpkgs.nixlore.dev>
+References: <402566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402973#issuecomment-2848399360
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402566#issuecomment-2848524447
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a rebase since format check ci fixed.
+I think I've managed to fix the updatescript: nix-update only updates the version and hash, but I added a step after to generate a new lockfile too.

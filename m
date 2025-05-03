@@ -1,36 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weblate: 5.11.1 -> 5.11.3
-Date: Sat, 03 May 2025 22:54:22 +0000
-Message-ID: <403860.r2813317348@nixpkgs.nixlore.dev>
-In-Reply-To: <403860@nixpkgs.nixlore.dev>
-References: <403860@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Dev Edition: Fails to set WM_CLASS correctly
+Date: Sat, 03 May 2025 23:07:23 +0000
+Message-ID: <404018.c2848849483@nixpkgs.nixlore.dev>
+In-Reply-To: <404018@nixpkgs.nixlore.dev>
+References: <404018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403860#pullrequestreview-2813317348
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404018#issuecomment-2848849483
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I am cursed to be forever stomping on this bug.
 
-## `nixpkgs-review` result
+> I think the solution for this bug is to just add `--class ${wmClass}` to the `makeDesktopItem` `exec` field on line 210.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403860 --package weblate --package nixosTests.weblate`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.weblate
-
-  :white_check_mark: 3 packages built:
-
-- weblate
-- weblate.dist (weblate.dist.dist, weblate.dist.static)
-- weblate.static (weblate.static.dist, weblate.static.static)
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+I hope it doesn't come to this. The correct fix for our build should be to set `MOZ_APP_REMOTINGNAME`, which is what we're doing [here](https://github.com/NixOS/nixpkgs/blob/b440606b4212f01eac9d24e5fbb9ab0b281b5548/pkgs/applications/networking/browsers/firefox/common.nix#L442), and for the bin build to keep our `wmClass` in all-packages.nix in sync with whatever Firefox uses (which I guess is `firefox-dev` now?). The latter seems like an easy fix, but if the former isn't working we should figure out why and change our configure script accordingly.

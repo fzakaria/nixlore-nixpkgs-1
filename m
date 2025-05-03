@@ -1,15 +1,31 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.essentials: disable broken tests on darwin
-Date: Sat, 03 May 2025 02:41:51 +0000
-Message-ID: <403529.c2848381963@nixpkgs.nixlore.dev>
-In-Reply-To: <403529@nixpkgs.nixlore.dev>
-References: <403529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stork: fix build
+Date: Sat, 03 May 2025 02:48:57 +0000
+Message-ID: <403466.rc2072295391@nixpkgs.nixlore.dev>
+In-Reply-To: <403466.patch.b7106a66b92e@nixpkgs.nixlore.dev>
+References: <403466@nixpkgs.nixlore.dev> <403466.patch.b7106a66b92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403529#issuecomment-2848381963
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403466#discussion_r2072295391
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient could you test again?
+> diff --git a/pkgs/applications/misc/stork/default.nix b/pkgs/applications/misc/stork/default.nix
+> @@ -6,21 +6,26 @@
+> [...]
+> -  useFetchCargoVendor = true;
+> -  cargoHash = "sha256-nN2aNNBq2YDOY9H9682hvwrlI5WTg7s1EPi68UuBTBM=";
+> +  patches = [ ./update-wasm-bindgen.patch ];
+> +
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit (finalAttrs) src patches;
+> +    hash = "sha256-d6PLrs/n9riQ9oQTWn+6Ec1E5JhJZ7akDg8/UB21GzI=";
+> +  };
+
+```suggestion
+  cargoPatches = [ ./update-wasm-bindgen.patch ];
+
+  cargoHash = "";
+```

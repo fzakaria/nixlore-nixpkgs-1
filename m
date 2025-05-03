@@ -1,17 +1,19 @@
-From: "puyral" <puyral@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable: Incomplete photo export in darktable-cli without OpenCL
-Date: Sat, 03 May 2025 19:32:04 +0000
-Message-ID: <403954.c2848774165@nixpkgs.nixlore.dev>
-In-Reply-To: <403954@nixpkgs.nixlore.dev>
-References: <403954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LPCNet: drop
+Date: Sat, 03 May 2025 19:32:20 +0000
+Message-ID: <403914.r2813292931@nixpkgs.nixlore.dev>
+In-Reply-To: <403914@nixpkgs.nixlore.dev>
+References: <403914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403954#issuecomment-2848774165
-X-GitHub-Login: puyral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403914#pullrequestreview-2813292931
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if it is relevant, but I've found [this](https://github.com/NixOS/nixpkgs/issues/381941) issue that talks about discrepancies between nixos's openmp and ubuntu using `gcc`.
+Changes requested.
 
-It doesn't have any comment, so I guess it's not very helpful, but that's the only potentially relevant already open issue I could find on the nixos repository...
+This is so weird - @illdefined has contributed `lpcnetfreedv` in #142368 and I'm surprised they missed that LPCNet was already available in Nixpkgs since #316920 ...
+
+I have several comments on the `lpcnetfreedv` expression, and I think that _it_ should be removed and LPCNet should be kept and potentially could be updated to `0.5-unstable-2025-01-19`.

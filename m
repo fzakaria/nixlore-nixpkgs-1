@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: replace SDL with SDL_compat
-Date: Thu, 01 May 2025 22:16:34 +0000
-Message-ID: <389106.c2845898649@nixpkgs.nixlore.dev>
-In-Reply-To: <389106@nixpkgs.nixlore.dev>
-References: <389106@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hvm
+Date: Sat, 03 May 2025 05:25:55 +0000
+Message-ID: <389150.c2848441670@nixpkgs.nixlore.dev>
+In-Reply-To: <389150@nixpkgs.nixlore.dev>
+References: <389150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389106#issuecomment-2845898649
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389150#issuecomment-2848441670
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had grepped through hydra failures at the time, and fixed the ~30 that i found. Those that are left are those that had dependency failures at the time that were fixed since. I am honestly surprised its that many! Thanks for going through these :)
+Looks like it was fixed in https://github.com/NixOS/nixpkgs/pull/403404

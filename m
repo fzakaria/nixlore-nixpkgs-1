@@ -1,35 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ibm-watson: fix build
-Date: Sat, 03 May 2025 17:38:55 +0000
-Message-ID: <403972.patch.d9bcc50a0434@nixpkgs.nixlore.dev>
-In-Reply-To: <403972@nixpkgs.nixlore.dev>
-References: <403972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Sat, 03 May 2025 17:38:59 +0000
+Message-ID: <403805.rc2072435933@nixpkgs.nixlore.dev>
+In-Reply-To: <403805.rc2072342193@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev> <403805.rc2072342193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403972/commits/d9bcc50a0434a795c8655c84511ef0783654e4aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#discussion_r2072435933
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ibm-watson/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+> @@ -30,29 +34,33 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  # We need to specify x86_64/aarch and linux/osx
+>    buildPhase =
+>      if stdenv.hostPlatform.isDarwin then
+>        ''
+> -        make -f Bootstrap.mak osx
+> +        make PREMAKE_OPTS="--zlib-src=none" \
+> +             PLATFORM=${if stdenv.hostPlatform.isx86_64 then "x86" else "ARM64"} \
 
-diff --git a/pkgs/development/python-modules/ibm-watson/default.nix b/pkgs/development/python-modules/ibm-watson/default.nix
-index 182fb24cc2d9..dce3970acb19 100644
---- a/pkgs/development/python-modules/ibm-watson/default.nix
-+++ b/pkgs/development/python-modules/ibm-watson/default.nix
-@@ -44,6 +44,12 @@ buildPythonPackage rec {
-     responses
-   ];
- 
-+  # FileNotFoundError: [Errno 2] No such file or directory: './auth.json'
-+  disabledTestPaths = [
-+    "test/integration/test_assistant_v2.py"
-+    "test/integration/test_natural_language_understanding_v1.py"
-+  ];
-+
-   pythonImportsCheck = [ "ibm_watson" ];
- 
-   meta = with lib; {
+Love it. Done.

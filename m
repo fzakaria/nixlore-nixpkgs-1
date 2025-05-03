@@ -1,17 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
-Date: Sat, 03 May 2025 17:48:22 +0000
-Message-ID: <403407.c2848730493@nixpkgs.nixlore.dev>
-In-Reply-To: <403407@nixpkgs.nixlore.dev>
-References: <403407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azmq: update and pin boost
+Date: Sat, 03 May 2025 18:13:00 +0000
+Message-ID: <403429.c2848742547@nixpkgs.nixlore.dev>
+In-Reply-To: <403429@nixpkgs.nixlore.dev>
+References: <403429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#issuecomment-2848730493
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403429#issuecomment-2848742547
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought google only allowed requests from web browsers.
-
-Worst case we make it require a prefetch
+can you force push so eval will rerun, it seems to be having issues currently

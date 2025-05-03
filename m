@@ -1,33 +1,30 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conky: 1.19.6 -> 1.22.1, fix cross and docs, and modernize
-Date: Sat, 03 May 2025 10:16:19 +0000
-Message-ID: <400497.c2848555681@nixpkgs.nixlore.dev>
-In-Reply-To: <400497@nixpkgs.nixlore.dev>
-References: <400497@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-mocket
+Date: Sat, 03 May 2025 12:54:05 +0000
+Message-ID: <400373.c2848616226@nixpkgs.nixlore.dev>
+In-Reply-To: <400373@nixpkgs.nixlore.dev>
+References: <400373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400497#issuecomment-2848555681
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400373#issuecomment-2848616226
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+for the time being, this overlay also does the trick:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400497`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- conky
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- conky
+```nix
+final: prev: rec {
+  python312 = prev.python312.override {
+    packageOverrides = final: prev: {
+      mocket = prev.mocket.overridePythonAttrs (oldAttrs: rec {
+        disabledTests = oldAttrs.disabledTests ++ [
+          "test_httprettish_httpx_session"
+        ];
+      });
+    };
+  };
+  python312Packages = python312.pkgs;
+}
+```

@@ -1,47 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newsraft: 0.29 -> 0.30
-Date: Sat, 03 May 2025 23:28:11 +0000
-Message-ID: <404011.c2848856494@nixpkgs.nixlore.dev>
-In-Reply-To: <404011@nixpkgs.nixlore.dev>
-References: <404011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7-segment-font: init at 3.0-unstable-2025-06-03
+Date: Sat, 03 May 2025 23:29:10 +0000
+Message-ID: <403915.rc2072483847@nixpkgs.nixlore.dev>
+In-Reply-To: <403915.patch.45422b8ec1d2@nixpkgs.nixlore.dev>
+References: <403915@nixpkgs.nixlore.dev> <403915.patch.45422b8ec1d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404011#issuecomment-2848856494
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403915#discussion_r2072483847
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/_7/_7-segment-font/package.nix b/pkgs/by-name/_7/_7-segment-font/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  lib,
+> +}:
+> +stdenvNoCC.mkDerivation {
+> +  pname = "7-segment-font";
+> +  version = "0-unstable-2025-02-09";
+> +
+> +  src = fetchurl {
+> +    url = "https://web.archive.org/web/20250209170057/https://torinak.com/font/7segment.ttf";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404011`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- newsraft
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- newsraft
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- newsraft
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- newsraft
+Is the original source `https://torinak.com/font/7segment.ttf` problematic? It seems to download fine for me

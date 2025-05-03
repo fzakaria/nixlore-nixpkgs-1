@@ -1,51 +1,79 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmni: drop
-Date: Sat, 03 May 2025 03:18:30 +0000
-Message-ID: <403802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmni: drop
+Date: Sat, 03 May 2025 03:18:31 +0000
+Message-ID: <403802.patch.8ce4abb100ed@nixpkgs.nixlore.dev>
+In-Reply-To: <403802@nixpkgs.nixlore.dev>
+References: <403802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403802/commits/8ce4abb100ed8140bc79d0be74bc4ad7fc3a73d6
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- previously had to be fixed with update to gcc 13 https://github.com/NixOS/nixpkgs/pull/287220
-- fails to build https://github.com/NixOS/nixpkgs/issues/388196
-- no maintenance upstream for 2 years
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gm/gmni/package.nix | 41 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/by-name/gm/gmni/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403802
-base-commit: 4ab1f1f181b8fb0149e8aa00fac9def591174ed6
+diff --git a/pkgs/by-name/gm/gmni/package.nix b/pkgs/by-name/gm/gmni/package.nix
+deleted file mode 100644
+index 47d3487767ae..000000000000
+--- a/pkgs/by-name/gm/gmni/package.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromSourcehut,
+-  bearssl,
+-  scdoc,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gmni";
+-  version = "1.0";
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "gmni";
+-    rev = version;
+-    sha256 = "sha256-3MFNAI/SfFigNfitfFs3o9kkz7JeEflMHiH7iJpLfi4=";
+-  };
+-
+-  nativeBuildInputs = [ scdoc ];
+-  buildInputs = [ bearssl ];
+-
+-  # Fix build on `gcc-13`:
+-  #       inlined from 'xt_end_chain' at src/tofu.c:82:3,
+-  #   ...-glibc-2.38-27-dev/include/bits/stdio2.h:54:10: error: '__builtin___snprintf_chk' specified bound 4 exceeds destination size 3 [-Werror=stringop-overflow]
+-  #
+-  # The overflow will not happen in practice, but `snprintf()` gets
+-  # passed one more byte than available.
+-  hardeningDisable = [ "fortify3" ];
+-
+-  meta = with lib; {
+-    description = "Gemini client";
+-    homepage = "https://git.sr.ht/~sircmpwn/gmni";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [
+-      bsima
+-      jb55
+-    ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 88f642fd6f50..eb025aa0c1b5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -707,6 +707,7 @@ mapAliases {
+   gg = go-graft; # Added 2025-03-07
+   ghostwriter = makePlasma5Throw "ghostwriter"; # Added 2023-03-18
+   git-codeowners = throw "'git-codeowners' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
++  gmni = throw "gmni has been removed as it is no longer maintained upstream"; # Added 2025-05-02
+   gmp5 = throw "'gmp5' has been removed as it is unmaintained. Consider using 'gmp' instead"; # Added 2024-10-28
+   gmpc = throw "'gmpc' has been removed due to lack of maintenance upstream. Consider using 'plattenalbum' instead"; # Added 2024-09-14
+   gmtk = throw "'gmtk' has been removed due to lack of maintenance upstream"; # Added 2024-09-14

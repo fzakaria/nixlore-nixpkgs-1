@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nb-cli: unbreak by relaxin watchfiles
-Date: Sat, 03 May 2025 10:21:05 +0000
-Message-ID: <403695.merged.1746267665@nixpkgs.nixlore.dev>
-In-Reply-To: <403695@nixpkgs.nixlore.dev>
-References: <403695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weblate: 5.11.1 -> 5.11.3
+Date: Sat, 03 May 2025 10:24:34 +0000
+Message-ID: <403860.r2813205759@nixpkgs.nixlore.dev>
+In-Reply-To: <403860@nixpkgs.nixlore.dev>
+References: <403860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403695
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403860#pullrequestreview-2813205759
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a8bda2b0d9c5e8464714a3f66a02f1f4c801930.
+Approved.
+
+Thanks!
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>

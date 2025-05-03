@@ -1,15 +1,18 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-downloader: 0.12.24 -> 0.12.25
-Date: Sat, 03 May 2025 17:00:02 +0000
-Message-ID: <403363.merged.1746291602@nixpkgs.nixlore.dev>
-In-Reply-To: <403363@nixpkgs.nixlore.dev>
-References: <403363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.systems: raise minimum loongarch64 feature support
+Date: Sat, 03 May 2025 17:13:21 +0000
+Message-ID: <403201.c2848717740@nixpkgs.nixlore.dev>
+In-Reply-To: <403201@nixpkgs.nixlore.dev>
+References: <403201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403363
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201#issuecomment-2848717740
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0654f4a5e97dde5d565074b73951b821a36a8015.
+I'm sorry, but **I can't comment on that in any form**.
+I'm not an expert on LoongArch. In fact, **I have never owned or tested any LoongArch embedded boards or motherboards**.
+
+The original submission was a preliminary support implementation I developed when I intended to join a project related to LoongArch. However, as I eventually not involved in the project and had no opportunity to conduct specific testing or development on actual LoongArch devices, I do not have any additional useful information to provide.

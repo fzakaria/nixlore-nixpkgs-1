@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mythtv: update src hash to fix build
-Date: Sat, 03 May 2025 08:14:10 +0000
-Message-ID: <403835.merged.1746260050@nixpkgs.nixlore.dev>
-In-Reply-To: <403835@nixpkgs.nixlore.dev>
-References: <403835@nixpkgs.nixlore.dev>
+Subject: Re: Error attempting to update to nix 2.28.2 "Package 'tbb', required by 'libblake3', not found"
+Date: Sat, 03 May 2025 08:14:38 +0000
+Message-ID: <403840.c2848509653@nixpkgs.nixlore.dev>
+In-Reply-To: <403840@nixpkgs.nixlore.dev>
+References: <403840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403835
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403840#issuecomment-2848509653
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a5ae6ec6a877cbf09ce3e47a918c514dc1b28f5.
+As far as I know this has been fixed in nixpkgs. Please re-open otherwise.

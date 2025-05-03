@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvdb_11: fix clang template erros
-Date: Sat, 03 May 2025 04:04:42 +0000
-Message-ID: <399141.rc2072312774@nixpkgs.nixlore.dev>
-In-Reply-To: <399141.patch.8fc08301ce00@nixpkgs.nixlore.dev>
-References: <399141@nixpkgs.nixlore.dev> <399141.patch.8fc08301ce00@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 07:45:32 +0000
+Message-ID: <399141.rc2072343507@nixpkgs.nixlore.dev>
+In-Reply-To: <399141.rc2072312774@nixpkgs.nixlore.dev>
+References: <399141@nixpkgs.nixlore.dev> <399141.rc2072312774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399141#discussion_r2072312774
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399141#discussion_r2072343507
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "fix-clang-template-errors.patch";
 > +      url = "https://github.com/AcademySoftwareFoundation/openvdb/commit/930c3acb8e0c7c2f1373f3a70dc197f5d04dfe74";
 
-```suggestion
-      url = "https://github.com/AcademySoftwareFoundation/openvdb/commit/930c3acb8e0c7c2f1373f3a70dc197f5d04dfe74.patch";
-```
+got it!

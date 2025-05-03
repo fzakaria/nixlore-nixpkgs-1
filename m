@@ -1,99 +1,105 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.asyncpraw: init at 7.8.1
-Date: Sat, 03 May 2025 14:52:39 +0000
-Message-ID: <403929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.asyncprawcore: init at 2.4.0 https://github.com/praw-dev/asyncprawcore/blob/main/CHANGES.rst\#240-20231127
+Date: Sat, 03 May 2025 14:52:40 +0000
+Message-ID: <403929.patch.054da5f255ff@nixpkgs.nixlore.dev>
+In-Reply-To: <403929@nixpkgs.nixlore.dev>
+References: <403929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403929/commits/054da5f255ff99e86baf4d3951be1d62309d28f5
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add asyncpraw and it's dependency asyncprawcore.
-
-Also manually tested with a simple script
-
-Show
-```python
-import asyncio
-
-import asyncpraw
-
-
-async def main():
-    client = asyncpraw.Reddit(
-        client_id="/",
-        client_secret="/",
-        user_agent="/",
-    )
-
-    submission = await client.submission(url='https://old.reddit.com/r/NixOS/comments/1fjtv4j/my_spaghetti_looks_like_nixos/')
-
-    print(f'''Title: {submission.title}
-Author: {submission.author.name}
-Score: {submission.score}
-Comments: {submission.num_comments}
-Spoiler: {submission.spoiler}
-Created at: {submission.created_utc}
-URL: {submission.url}
-    ''')
-
-    await client.close()
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
-```
-```bash
-nix-repl> let      
-          venv = pkgs.mkShell {
-          buildInputs = [(pkgs.python313.withPackages(ps: [ps.asyncpraw]))];
-          };
-          in
-          venv
-«derivation /nix/store/831s0bnig9kr7gm0c21q8gvmz8w96g2w-nix-shell.drv»
-
-› nix-shell /nix/store/831s0bnig9kr7gm0c21q8gvmz8w96g2w-nix-shell.drv
-[nix-shell:~/Documents/nixpkgs]$ python test.py 
-Title: My Spaghetti looks like NixOS
-Author: gnuzius
-Score: 888
-Comments: 46
-Spoiler: False
-Created at: 1726668893.0
-URL: https://i.redd.it/u3hrv0nxskpd1.jpeg
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/asyncprawcore/default.nix  | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asyncprawcore/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403929
-base-commit: 669deec73864f9e6c6649b970f79d65bb2eb2c6d
+diff --git a/pkgs/development/python-modules/asyncprawcore/default.nix b/pkgs/development/python-modules/asyncprawcore/default.nix
+new file mode 100644
+index 000000000000..133d74aefb7c
+--- /dev/null
++++ b/pkgs/development/python-modules/asyncprawcore/default.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  mock,
++  pytestCheckHook,
++  pytest-asyncio,
++  pytest-vcr,
++  pythonOlder,
++  requests,
++  requests-toolbelt,
++  testfixtures,
++  vcrpy,
++  yarl,
++}:
++
++buildPythonPackage rec {
++  pname = "asyncprawcore";
++  version = "2.4.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "praw-dev";
++    repo = "asyncprawcore";
++    tag = "v${version}";
++    hash = "sha256-FDQdtnNjsbiEp9BUYdQFMC/hkyJDhCh2WHhQWSQwrFY=";
++  };
++
++  nativeBuildInputs = [ flit-core ];
++
++  propagatedBuildInputs = [
++    requests
++    aiohttp
++    yarl
++  ];
++
++  nativeCheckInputs = [
++    testfixtures
++    mock
++    requests-toolbelt
++    pytestCheckHook
++    pytest-asyncio
++    pytest-vcr
++    vcrpy
++  ];
++
++  disabledTestPaths = [
++    # Ignored due to error with request cannot pickle 'BufferedReader' instances
++    # Upstream issue: https://github.com/kevin1024/vcrpy/issues/737
++    "tests/integration/test_sessions.py"
++  ];
++
++  pythonImportsCheck = [ "asyncprawcore" ];
++
++  meta = {
++    description = "Low-level asynchronous communication layer for Async PRAW";
++    homepage = "https://asyncpraw.readthedocs.io/";
++    changelog = "https://github.com/praw-dev/asyncprawcore/blob/v${version}/CHANGES.rst";
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.amadejkastelic ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e9491af636c..1b7690485257 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1020,6 +1020,8 @@ self: super: with self; {
+ 
+   asyncpg = callPackage ../development/python-modules/asyncpg { };
+ 
++  asyncprawcore = callPackage ../development/python-modules/asyncprawcore { };
++
+   asyncserial = callPackage ../development/python-modules/asyncserial { };
+ 
+   asyncsleepiq = callPackage ../development/python-modules/asyncsleepiq { };

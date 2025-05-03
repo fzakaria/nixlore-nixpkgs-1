@@ -1,21 +1,27 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] example-robot-data: submodule is no longer required
-Date: Sat, 03 May 2025 10:14:22 +0000
-Message-ID: <395461.rc2072365833@nixpkgs.nixlore.dev>
-In-Reply-To: <395461.patch.bb4ad61b5100@nixpkgs.nixlore.dev>
-References: <395461@nixpkgs.nixlore.dev> <395461.patch.bb4ad61b5100@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 10:14:27 +0000
+Message-ID: <395461.c2848555072@nixpkgs.nixlore.dev>
+In-Reply-To: <395461@nixpkgs.nixlore.dev>
+References: <395461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395461#discussion_r2072365833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395461#issuecomment-2848555072
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/example-robot-data/package.nix b/pkgs/by-name/ex/example-robot-data/package.nix
-> @@ -17,8 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
->      owner = "Gepetto";
->      repo = "example-robot-data";
->      rev = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-Should we take this opportunity to switch this to using `tag`? Non-blocking 😄
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395461 --package example-robot-data`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- example-robot-data
+- example-robot-data.doc (example-robot-data.doc.doc)

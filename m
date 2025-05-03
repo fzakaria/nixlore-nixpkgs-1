@@ -1,18 +1,15 @@
-From: "JackPala" <JackPala@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave: no hardware acceleration for nvidia
-Date: Sat, 03 May 2025 00:13:02 +0000
-Message-ID: <401907.c2848303254@nixpkgs.nixlore.dev>
-In-Reply-To: <401907@nixpkgs.nixlore.dev>
-References: <401907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-05-03
+Date: Sat, 03 May 2025 07:41:35 +0000
+Message-ID: <401828.c2848488924@nixpkgs.nixlore.dev>
+In-Reply-To: <401828@nixpkgs.nixlore.dev>
+References: <401828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-2848303254
-X-GitHub-Login: JackPala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401828#issuecomment-2848488924
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A similar bug existed in an older version of KWin, iirc. I can't reproduce your resizing issue though.
-
-That resizing bug that requires Ozone to be set to wayland to fix can be seen here:
-https://community.brave.com/t/moving-window-full-screen-issues-on-wayland/572800
+Uh, GitHub is [rate-limiting x86_64-linux](https://github.com/NixOS/nixpkgs/actions/runs/14808578414/job/41580421330#step:6:48)?

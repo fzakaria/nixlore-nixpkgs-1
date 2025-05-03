@@ -1,15 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb_11: fix clang template erros
-Date: Sat, 03 May 2025 09:48:35 +0000
-Message-ID: <399141.closed.1746265715@nixpkgs.nixlore.dev>
-In-Reply-To: <399141@nixpkgs.nixlore.dev>
-References: <399141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] flac: don't depend on pandoc for riscv64
+Date: Sat, 03 May 2025 10:58:13 +0000
+Message-ID: <399447.r2813210663@nixpkgs.nixlore.dev>
+In-Reply-To: <399447@nixpkgs.nixlore.dev>
+References: <399447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399141
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399447#pullrequestreview-2813210663
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

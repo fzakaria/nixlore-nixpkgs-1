@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-call: 0.9.0 -> 0.10.0
-Date: Sat, 03 May 2025 16:33:09 +0000
-Message-ID: <402024.merged.1746289989@nixpkgs.nixlore.dev>
-In-Reply-To: <402024@nixpkgs.nixlore.dev>
-References: <402024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_soupault:_4.11.0_=E2=86=92_5.0.0;_ocamlPackages?= =?utf-8?q?.tsort:_2.1.0_=E2=86=92_2.2.0?=
+Date: Sat, 03 May 2025 16:45:26 +0000
+Message-ID: <401598.c2848706794@nixpkgs.nixlore.dev>
+In-Reply-To: <401598@nixpkgs.nixlore.dev>
+References: <401598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402024
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401598#issuecomment-2848706794
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79a8f6199a093704aa53eea8ea22a70f1ae15c88.
+@ulrikstrid could you take a look at these?

@@ -1,49 +1,60 @@
-From: "Bauke" <Bauke@users.noreply.github.com>
+From: "Bauke" <me@bauke.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n8n: 1.75.2 -> 1.91.0
-Date: Sat, 03 May 2025 15:01:32 +0000
-Message-ID: <403934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: 1.75.2 -> 1.91.0
+Date: Sat, 03 May 2025 15:01:33 +0000
+Message-ID: <403934.patch.9cf2cf9cfe9e@nixpkgs.nixlore.dev>
+In-Reply-To: <403934@nixpkgs.nixlore.dev>
+References: <403934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403934/commits/9cf2cf9cfe9e2f8b62a820c3794194cb5dba450d
 X-GitHub-Login: Bauke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the hashes and pnpm_9 to pnpm_10.
-
-Fixes #395182
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/n8/n8n/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403934
-base-commit: f7b8f1b4c50094eb140eef3e3d346b1e6186f463
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index 2b2ffc2aeec3..594b5b6c1573 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -4,7 +4,7 @@
+   nixosTests,
+   fetchFromGitHub,
+   nodejs,
+-  pnpm_9,
++  pnpm_10,
+   python3,
+   node-gyp,
+   cctools,
+@@ -17,23 +17,23 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "1.75.2";
++  version = "1.91.0";
+ 
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+     repo = "n8n";
+     tag = "n8n@${finalAttrs.version}";
+-    hash = "sha256-fIdwciI4QUNr2wNWiq7qT4c6aZeUnkaVhSkIgFO4Svw=";
++    hash = "sha256-YbN1i1c/AhLczpX5Zp3x+4mX0R6pwre47Pr5/YzzhYw=";
+   };
+ 
+-  pnpmDeps = pnpm_9.fetchDeps {
++  pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-rtXTAHZUeitQFTa1Tw6l4el+xWD2hLT+2wu2LXW80cE=";
++    hash = "sha256-tYUbCAb2FI9NXyViDEYcpOST2LwZGx66Zwqy9sl2V1A=";
+   };
+ 
+   nativeBuildInputs =
+     [
+-      pnpm_9.configHook
++      pnpm_10.configHook
+       python3 # required to build sqlite3 bindings
+       node-gyp # required to build sqlite3 bindings
+       makeWrapper

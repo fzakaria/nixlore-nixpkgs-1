@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.28.0 -> 2.29.0
-Date: Sat, 03 May 2025 07:02:20 +0000
-Message-ID: <403829.merged.1746255740@nixpkgs.nixlore.dev>
-In-Reply-To: <403829@nixpkgs.nixlore.dev>
-References: <403829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.oidc: init at 0.2.0
+Date: Sat, 03 May 2025 07:05:08 +0000
+Message-ID: <403751.c2848476235@nixpkgs.nixlore.dev>
+In-Reply-To: <403751@nixpkgs.nixlore.dev>
+References: <403751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403829
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403751#issuecomment-2848476235
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a0e08c28a566121755bac18b5f276303d35d14.
+`jose` misses `astring` as a propagated build input.
+
+Would you like to add yourself as maintainer of these packages?

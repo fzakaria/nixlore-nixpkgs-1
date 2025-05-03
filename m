@@ -1,54 +1,109 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
-Date: Sat, 03 May 2025 03:34:57 +0000
-Message-ID: <403805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] premake5: fix build on Darwin and arm64
+Date: Sat, 03 May 2025 03:34:58 +0000
+Message-ID: <403805.patch.a5766a100cc1@nixpkgs.nixlore.dev>
+In-Reply-To: <403805@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805/commits/a5766a100cc12f84972258586cf4d7d04b7ee086
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra (aarch64): https://hydra.nixos.org/build/294837337
-Hydra (x86-64): https://hydra.nixos.org/build/294837341
-
-1. Set make options properly for aarch64 on linux and osx.
-2. Replace `rec` with `finalAttrs` to allow overriding.
-3. Adopt the package.
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/premake/5.nix | 36 ++++++++++++++++-------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403805
-base-commit: 9278da50555a8d0c992c0ebd31845ddf4ccf8405
+diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+index 9e7497fde4bf..56cf1062c7fd 100644
+--- a/pkgs/development/tools/misc/premake/5.nix
++++ b/pkgs/development/tools/misc/premake/5.nix
+@@ -2,24 +2,30 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  libuuid,
++
++  # build inputs
+   cacert,
++  libuuid,
++
++  # build inputs (darwin)
+   readline,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "premake5";
+   version = "5.0.0-beta4";
+ 
+   src = fetchFromGitHub {
+     owner = "premake";
+     repo = "premake-core";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-sNLCyIHWDW/8jIrMFCZAqtWsh4SRugqtPR4HaoW/Vzk=";
+   };
+ 
+   buildInputs =
+-    [ libuuid ]
++    [
++      libuuid
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       readline
+     ];
+@@ -28,11 +34,10 @@ stdenv.mkDerivation rec {
+   postPatch =
+     ''
+       substituteInPlace contrib/curl/premake5.lua \
+-        --replace "ca = nil" "ca = '${cacert}/etc/ssl/certs/ca-bundle.crt'"
++        --replace-fail "ca = nil" "ca = '${cacert}/etc/ssl/certs/ca-bundle.crt'"
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       substituteInPlace premake5.lua \
+-        --replace -mmacosx-version-min=10.4 -mmacosx-version-min=10.5 \
+         --replace-fail '"-arch arm64"' '""' \
+         --replace-fail '"-arch x86_64"' '""'
+     ''
+@@ -40,17 +45,21 @@ stdenv.mkDerivation rec {
+       substituteInPlace \
+         binmodules/example/premake5.lua \
+         binmodules/luasocket/premake5.lua \
+-        --replace SharedLib StaticLib
++        --replace-fail SharedLib StaticLib
+     '';
+ 
+   buildPhase =
+     if stdenv.hostPlatform.isDarwin then
++      # Error compiling the builtin zlib source, but it's not used currently
+       ''
+-        make -f Bootstrap.mak osx
++        make PREMAKE_OPTS="--zlib-src=none" \
++             PLATFORM="Universal" \
++             -f Bootstrap.mak osx
+       ''
+     else
+       ''
+-        make -f Bootstrap.mak linux
++        make PLATFORM=${stdenv.hostPlatform.linuxArch} \
++          -f Bootstrap.mak linux
+       '';
+ 
+   env.NIX_CFLAGS_COMPILE = toString (
+@@ -71,6 +80,11 @@ stdenv.mkDerivation rec {
+     description = "Simple build configuration and project generation tool using lua";
+     mainProgram = "premake5";
+     license = lib.licenses.bsd3;
+-    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
+   };
+-}
++})

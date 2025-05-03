@@ -1,86 +1,59 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] openclonk: fix build
-Date: Sat, 03 May 2025 10:40:44 +0000
-Message-ID: <403871.patch.3a2b29685533@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] openclonk: unstable-2023-10-30 -> 9.0-unstable-2025-01-11
+Date: Sat, 03 May 2025 10:40:45 +0000
+Message-ID: <403871.patch.04e1cd780ead@nixpkgs.nixlore.dev>
 In-Reply-To: <403871@nixpkgs.nixlore.dev>
 References: <403871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403871/commits/3a2b29685533af75e754f2cbdd5631c00089856e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403871/commits/04e1cd780ead351327def20f3a760375461c5ffa
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cmake complained about not finding X11_LIBRARIES, which is fixed by
-providing libXrandr.
-
-Adding ninja fixes the installPhase which fails randomly. There is a
-hack in upstream's CMakeLists.txt file that reads:
-
-  USES_TERMINAL # Hack: prevent parallel execution (for ninja), c4group
-tends to fail otherwise
-
-This only works with ninja, though. Also enable parallel install phase
-again, since this seems to work with ninja now.
-
-This also fixes the build for aarch64-linux.
+This fixes the game at run-time.
 ---
- pkgs/by-name/op/openclonk/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/op/openclonk/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/op/openclonk/package.nix b/pkgs/by-name/op/openclonk/package.nix
-index 373be399769d..3da07ca1be7f 100644
+index 3da07ca1be7f..92d9ada39a5b 100644
 --- a/pkgs/by-name/op/openclonk/package.nix
 +++ b/pkgs/by-name/op/openclonk/package.nix
-@@ -9,6 +9,7 @@
+@@ -42,14 +42,14 @@ let
+   };
+ in
+ stdenv.mkDerivation {
+-  version = "unstable-2023-10-30";
++  version = "9.0-unstable-2025-01-11";
+   pname = "openclonk";
  
-   # nativeBuildInputs
-   cmake,
-+  ninja,
-   pkg-config,
+   src = fetchFromGitHub {
+     owner = "openclonk";
+     repo = "openclonk";
+-    rev = "5275334a11ef7c23ce809f35d6b443abd91b415f";
+-    sha256 = "14x5b2rh739156l4072rbsnv9n862jz1zafi6ng158ja5fwl16l2";
++    rev = "db975b4a887883f4413d1ce3181f303d83ee0ab5";
++    hash = "sha256-Vt7umsfe2TVZAeKJOXCi2ZCbSv6wAotuMflS7ii7Y/E=";
+   };
  
-   gcc-unwrapped,
-@@ -24,6 +25,7 @@
-   libogg,
-   libpng,
-   libvorbis,
-+  libXrandr,
-   openal,
-   readline,
-   SDL2,
-@@ -60,14 +62,13 @@ stdenv.mkDerivation {
+   patches = [
+@@ -62,9 +62,14 @@ stdenv.mkDerivation {
      })
    ];
  
--  enableParallelInstalling = false;
--
-   postInstall = lib.optionalString enableSoundtrack ''
-     ln -sv ${soundtrack_src} $out/share/games/openclonk/Music.ocg
-   '';
+-  postInstall = lib.optionalString enableSoundtrack ''
+-    ln -sv ${soundtrack_src} $out/share/games/openclonk/Music.ocg
+-  '';
++  postInstall =
++    ''
++      mv $out/games/openclonk $out/bin
++      rm -r $out/games
++    ''
++    + lib.optionalString enableSoundtrack ''
++      ln -sv ${soundtrack_src} $out/share/games/openclonk/Music.ocg
++    '';
  
    nativeBuildInputs = [
      cmake
-+    ninja
-     pkg-config
-   ];
- 
-@@ -82,6 +83,7 @@ stdenv.mkDerivation {
-     libogg
-     libpng
-     libvorbis
-+    libXrandr
-     openal
-     readline
-     SDL2
-@@ -101,9 +103,6 @@ stdenv.mkDerivation {
-     license = if enableSoundtrack then licenses.unfreeRedistributable else licenses.isc;
-     mainProgram = "openclonk";
-     maintainers = [ ];
--    platforms = [
--      "x86_64-linux"
--      "i686-linux"
--    ];
-+    platforms = lib.platforms.linux;
-   };
- }

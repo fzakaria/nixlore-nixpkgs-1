@@ -1,35 +1,33 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtreemfs: unbreak by pinning boost
-Date: Sat, 03 May 2025 23:24:06 +0000
-Message-ID: <403995.c2848855425@nixpkgs.nixlore.dev>
-In-Reply-To: <403995@nixpkgs.nixlore.dev>
-References: <403995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oakctl: init at 0.2.12
+Date: Sat, 03 May 2025 23:26:33 +0000
+Message-ID: <403889.rc2072483546@nixpkgs.nixlore.dev>
+In-Reply-To: <403889.patch.6dd743e44f45@nixpkgs.nixlore.dev>
+References: <403889@nixpkgs.nixlore.dev> <403889.patch.6dd743e44f45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403995#issuecomment-2848855425
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403889#discussion_r2072483546
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/oa/oakctl/package.nix b/pkgs/by-name/oa/oakctl/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +        chmod -w+x oakctl
+> +
+> +        cp oakctl $out/bin/oakctl
+> +      '';
+> +
+> +  # Note: The command 'oakctl self-update' won't work as the binary is located in the nix/store
+> +  meta = {
+> +    description = "oakctl CLI tool for Luxonis devices";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
+    description = "Tool to interact with Luxonis OAK4 cameras";
+```
 
-Command: `nixpkgs-review pr 403995`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14815455529
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xtreemfs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xtreemfs
+As per [conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes), description must:
+- be capitalized
+- not start with the package name (and not refer to it)

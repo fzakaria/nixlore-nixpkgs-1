@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.156 -> 2.173
-Date: Sat, 03 May 2025 16:44:29 +0000
-Message-ID: <402566.c2848706319@nixpkgs.nixlore.dev>
-In-Reply-To: <402566@nixpkgs.nixlore.dev>
-References: <402566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.13.20250205 -> 9.3.20250428
+Date: Sat, 03 May 2025 20:01:04 +0000
+Message-ID: <403002.merged.1746302464@nixpkgs.nixlore.dev>
+In-Reply-To: <403002@nixpkgs.nixlore.dev>
+References: <403002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402566#issuecomment-2848706319
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403002
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval failed, but that seems to be a CI issue, not a issue with the PR itself.
+Merged into haskell-updates as fd6f5af29df4ae8e2ae1a9065c47d655d8d62331.

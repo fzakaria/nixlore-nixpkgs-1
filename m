@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiohttp-swagger: fix build and modernize
-Date: Sat, 03 May 2025 10:51:13 +0000
-Message-ID: <403428.merged.1746269473@nixpkgs.nixlore.dev>
-In-Reply-To: <403428@nixpkgs.nixlore.dev>
-References: <403428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transitions: disable broken test on darwin
+Date: Sat, 03 May 2025 11:02:15 +0000
+Message-ID: <403532.c2848571535@nixpkgs.nixlore.dev>
+In-Reply-To: <403532@nixpkgs.nixlore.dev>
+References: <403532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403428
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403532#issuecomment-2848571535
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f842d99737383c3a2852ecc972bc2af99af9777f.
+Perform a force push to re-trigger CI

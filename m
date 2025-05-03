@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.authlib: 1.5.1 -> 1.5.2
-Date: Sat, 03 May 2025 12:15:49 +0000
-Message-ID: <403906.patch.5b8adbf87943@nixpkgs.nixlore.dev>
-In-Reply-To: <403906@nixpkgs.nixlore.dev>
-References: <403906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratman: fix src hash
+Date: Sat, 03 May 2025 12:18:09 +0000
+Message-ID: <403897.r2813222863@nixpkgs.nixlore.dev>
+In-Reply-To: <403897@nixpkgs.nixlore.dev>
+References: <403897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403906/commits/5b8adbf87943654cfc6c7dc9476f3fdb8f8fd935
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403897#pullrequestreview-2813222863
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/authlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
-index fbea944cad91..e7297058ec04 100644
---- a/pkgs/development/python-modules/authlib/default.nix
-+++ b/pkgs/development/python-modules/authlib/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "authlib";
--  version = "1.5.1";
-+  version = "1.5.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "lepture";
-     repo = "authlib";
-     tag = "v${version}";
--    hash = "sha256-VMihaWqR4FbnTJ50fVf5e5B9GfVwRguq5UAC+D4bpxs=";
-+    hash = "sha256-ra1RKprUAqhax0z1osl0lFgFENQZuSW/5FxSmsCdKNY=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
-Date: Fri, 02 May 2025 23:21:02 +0000
-Message-ID: <386514.rc2072232571@nixpkgs.nixlore.dev>
-In-Reply-To: <386514.rc2071899565@nixpkgs.nixlore.dev>
-References: <386514@nixpkgs.nixlore.dev> <386514.rc2071899565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
+Date: Sat, 03 May 2025 17:50:29 +0000
+Message-ID: <386513.rc2072437759@nixpkgs.nixlore.dev>
+In-Reply-To: <386513.rc2070710326@nixpkgs.nixlore.dev>
+References: <386513@nixpkgs.nixlore.dev> <386513.rc2070710326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#discussion_r2072232571
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r2072437759
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-keyring/package.nix b/pkgs/by-name/gn/gnome-keyring/package.nix
-> @@ -61,32 +66,37 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+> @@ -3,22 +3,64 @@
 > [...]
-> -    "--enable-ssh-agent"
-> -    # cross compilation requires these paths to be explicitly declared:
-> -    "LIBGCRYPT_CONFIG=${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}"
-> -    "SSH_ADD=${lib.getExe' openssh "ssh-add"}"
-> -    "SSH_AGENT=${lib.getExe' openssh "ssh-agent"}"
-> +    "-Dssh-agent=true"
-> +    # TODO: enable socket activation
-> +    "-Dsystemd=disabled"
+> +    concatTo _pathsArray enabledTestPaths
+> +    for path in "${_pathsArray[@]}"; do
+> +        if [[ "$path" =~ "::" ]]; then
+> +            flagsArray+=("$path")
+> +        else
+> +            # The `|| kill "$$"` trick propagates the errors from the process substitutiton subshell,
+> +            # which is suggested by a StackOverflow answer: https://unix.stackexchange.com/a/217643
+> +            readarray -t -O"${#flagsArray[@]}" flagsArray < <(@pythonCheckInterpreter@ - "$path" <<EOF || kill "$$")
 
-Thanks, subscribed.
+@wolfgangwalther Here is the fix: #403973.

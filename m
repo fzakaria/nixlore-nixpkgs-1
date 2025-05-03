@@ -1,18 +1,27 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems: raise minimum loongarch64 feature support
-Date: Sat, 03 May 2025 17:13:21 +0000
-Message-ID: <403201.c2848717740@nixpkgs.nixlore.dev>
-In-Reply-To: <403201@nixpkgs.nixlore.dev>
-References: <403201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiogram: 3.19.0 -> 3.20.0.post0
+Date: Sat, 03 May 2025 17:18:08 +0000
+Message-ID: <403421.rc2072432815@nixpkgs.nixlore.dev>
+In-Reply-To: <403421.rc2070817932@nixpkgs.nixlore.dev>
+References: <403421@nixpkgs.nixlore.dev> <403421.rc2070817932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403201#issuecomment-2848717740
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403421#discussion_r2072432815
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, but **I can't comment on that in any form**.
-I'm not an expert on LoongArch. In fact, **I have never owned or tested any LoongArch embedded boards or motherboards**.
+> diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
+> @@ -76,18 +76,12 @@ buildPythonPackage rec {
+> [...]
+> -
+>    pythonImportsCheck = [ "aiogram" ];
+>  
+> -  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+> +  passthru.updateScript = gitUpdater {
+> +    rev-prefix = "v";
+> +    ignoredVersions = "4.1";
+> +  };
 
-The original submission was a preliminary support implementation I developed when I intended to join a project related to LoongArch. However, as I eventually not involved in the project and had no opportunity to conduct specific testing or development on actual LoongArch devices, I do not have any additional useful information to provide.
+Yes. The built-in Python updater will handle it.

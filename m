@@ -1,19 +1,27 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix epson-201401w to be built
-Date: Sat, 03 May 2025 08:08:17 +0000
-Message-ID: <401896.c2848501857@nixpkgs.nixlore.dev>
-In-Reply-To: <401896@nixpkgs.nixlore.dev>
-References: <401896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
+Date: Sat, 03 May 2025 08:17:05 +0000
+Message-ID: <401753.rc2072348141@nixpkgs.nixlore.dev>
+In-Reply-To: <401753.rc2072048366@nixpkgs.nixlore.dev>
+References: <401753@nixpkgs.nixlore.dev> <401753.rc2072048366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401896#issuecomment-2848501857
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2072348141
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've removed your assignment since you can't review your own PR.
+> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    gz-cmake
+> +  ];
+> +
+> +  buildInputs = [
+> +    gz-utils
+> +    eigen
+> +    ruby
+> +    swig
 
-Sorry, didn't realize assignments were for code review
-
-I've rebased and recommitted the changes
+what do you mean, i'm planning this? the build crashes if it can't find the bindings

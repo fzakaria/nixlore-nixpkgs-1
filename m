@@ -1,48 +1,16 @@
-From: "Gurjaka" <esartia.gurika@gmail.com>
+From: "zeshi09" <zeshi09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dwl: add nixosTests.dwl to passthru.tests
-Date: Sat, 03 May 2025 18:24:07 +0000
-Message-ID: <403978.patch.425b52950706@nixpkgs.nixlore.dev>
-In-Reply-To: <403978@nixpkgs.nixlore.dev>
-References: <403978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jxscout: init at 0.8.2
+Date: Sat, 03 May 2025 18:26:00 +0000
+Message-ID: <403921.c2848747607@nixpkgs.nixlore.dev>
+In-Reply-To: <403921@nixpkgs.nixlore.dev>
+References: <403921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978/commits/425b529507064ce489321abb04e83ac182bb1f59
-X-GitHub-Login: Gurjaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403921#issuecomment-2848747607
+X-GitHub-Login: zeshi09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dw/dwl/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
-index e30827a71774..ac4845a42ee3 100644
---- a/pkgs/by-name/dw/dwl/package.nix
-+++ b/pkgs/by-name/dw/dwl/package.nix
-@@ -10,6 +10,7 @@
-   pkg-config,
-   stdenv,
-   testers,
-+  nixosTests,
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
-@@ -103,10 +104,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   passthru = {
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--      # `dwl -v` emits its version string to stderr and returns 1
--      command = "dwl -v 2>&1; return 0";
-+    tests = {
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        # `dwl -v` emits its version string to stderr and returns 1
-+        command = "dwl -v 2>&1; return 0";
-+      };
-+      basic = nixosTests.dwl;
-     };
-   };
- 
+Friend, tell me, please. When I was trying to build this package, I ran into some problems. I haven't fully figured out how to implement javascript dependencies support when building a package. Since even the installation of dependencies is built into the functionality of the utility. But your version doesn't do that, as I understand it. Is it not necessary to do this? Sorry for the newbie question.
+And thank you so much for taking this job.

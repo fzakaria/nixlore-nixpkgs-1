@@ -1,47 +1,38 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] skypeexport: cleanup
-Date: Sat, 03 May 2025 19:16:41 +0000
-Message-ID: <403990.patch.48d4d2dc4b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] skypeexport: fix build against Boost >= 1.85
+Date: Sat, 03 May 2025 19:16:42 +0000
+Message-ID: <403990.patch.2545e768530d@nixpkgs.nixlore.dev>
 In-Reply-To: <403990@nixpkgs.nixlore.dev>
 References: <403990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403990/commits/48d4d2dc4b0d03f15f1b7a8e64cf340038eb45ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403990/commits/2545e768530daee1521dcb83dc1913d412e1b42b
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sk/skypeexport/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sk/skypeexport/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/sk/skypeexport/package.nix b/pkgs/by-name/sk/skypeexport/package.nix
-index 430d45c731c6..0fa6e418d7bc 100644
+index 0fa6e418d7bc..5ed838986f30 100644
 --- a/pkgs/by-name/sk/skypeexport/package.nix
 +++ b/pkgs/by-name/sk/skypeexport/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "Temptin";
-     repo = "SkypeExport";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Uy3bmylDm/3T7T48zBkuk3lbnWW6Ps4Huqz8NjSAk8Y=";
-   };
+@@ -26,6 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
  
-@@ -32,12 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
-   preConfigure = "cd src/SkypeExport/_gccbuild/linux";
-   installPhase = "install -Dt $out/bin SkypeExport";
++  # fix build against Boost >= 1.85
++  # https://github.com/Temptin/SkypeExport/pull/24
++  postPatch = ''
++    substituteInPlace src/SkypeExport/main.cpp \
++      --replace-fail \
++        '.leaf()' \
++        '.filename()'
++  '';
++
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ boost ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Export Skype history to HTML";
-     mainProgram = "SkypeExport";
-     homepage = "https://github.com/Temptin/SkypeExport";
--    license = licenses.gpl2;
--    platforms = platforms.unix;
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.unix;
-     maintainers = [ ];
-   };
- })

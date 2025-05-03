@@ -1,17 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 10.2.0 -> 11.2.1
-Date: Sat, 03 May 2025 12:49:08 +0000
-Message-ID: <399662.c2848614522@nixpkgs.nixlore.dev>
-In-Reply-To: <399662@nixpkgs.nixlore.dev>
-References: <399662@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: atf
+Date: Sat, 03 May 2025 15:38:56 +0000
+Message-ID: <399767.c2848679213@nixpkgs.nixlore.dev>
+In-Reply-To: <399767@nixpkgs.nixlore.dev>
+References: <399767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399662#issuecomment-2848614522
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399767#issuecomment-2848679213
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails the checkPhase when called with `withCoreText = true`, which happens as a dependency of `pango` on darwin. I couldn't figure out whether we need adjustments in nixpkgs or whether that's an upstream issue.
+> You know what, I just tried to build `atf` again and got the error... I'm gonna reopen this since others are having the same problem.
+> 
+> Just curious [@balloch](https://github.com/balloch) [@btobolaski](https://github.com/btobolaski) , are you getting the exact same hash as me?
+> 
+> `sha256-Uvi2/iZM1AfmBX+05fzNUlfSBSrGw0c3SE1qKyLa2Zo=`
 
-CC @NixOS/darwin-maintainers
+I am:
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/hv8s593bnfdslcazyylmg2g5g03d0rsk-source.drv':
+         specified: sha256-vZfBk/lH+04d3NbTUYjAaxwGFHtnagl/kY04hgkE4Iw=
+            got:    sha256-Uvi2/iZM1AfmBX+05fzNUlfSBSrGw0c3SE1qKyLa2Zo=
+error: 1 dependencies of derivation '/nix/store/7ay25rm7dkx1fcy09ikxpf11mnlywrcp-atf-0.22.drv' failed to build
+```

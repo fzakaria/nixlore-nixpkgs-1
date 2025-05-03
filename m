@@ -1,35 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratman: fix src hash
-Date: Sat, 03 May 2025 11:51:41 +0000
-Message-ID: <403897.c2848588611@nixpkgs.nixlore.dev>
-In-Reply-To: <403897@nixpkgs.nixlore.dev>
-References: <403897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kompute: unbreak
+Date: Sat, 03 May 2025 11:51:48 +0000
+Message-ID: <403900.c2848588646@nixpkgs.nixlore.dev>
+In-Reply-To: <403900@nixpkgs.nixlore.dev>
+References: <403900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403897#issuecomment-2848588611
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403900#issuecomment-2848588646
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 403897`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14810518458
+Command: `nixpkgs-review pr 403900`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ratman
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ratman
+- kompute

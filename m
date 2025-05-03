@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/importNpmLock.buildNodeModules: Add note regarding package-lock-only
-Date: Fri, 02 May 2025 18:50:32 +0000
-Message-ID: <393699.merged.1746211832@nixpkgs.nixlore.dev>
-In-Reply-To: <393699@nixpkgs.nixlore.dev>
-References: <393699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.ezdxf: 1.3.2 -> 1.4.3, add updateScript, add withGui argument
+Date: Sat, 03 May 2025 08:34:12 +0000
+Message-ID: <393920.c2848521203@nixpkgs.nixlore.dev>
+In-Reply-To: <393920@nixpkgs.nixlore.dev>
+References: <393920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393699
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393920#issuecomment-2848521203
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4166518a869aab28b6c34e0c6a58309aa0f3cafe.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5442

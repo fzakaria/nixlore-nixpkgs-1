@@ -1,45 +1,66 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "Neyts Zupan" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paretosecurity: 0.2.13 -> 0.2.14
-Date: Sat, 03 May 2025 11:43:58 +0000
-Message-ID: <403899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paretosecurity: 0.2.13 -> 0.2.14
+Date: Sat, 03 May 2025 11:43:59 +0000
+Message-ID: <403899.patch.a6d0ad89d72a@nixpkgs.nixlore.dev>
+In-Reply-To: <403899@nixpkgs.nixlore.dev>
+References: <403899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403899/commits/a6d0ad89d72a288337e432126d34cf7b5cd70487
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, improve the URL handler test
 ---
+ nixos/tests/paretosecurity.nix             | 10 ++++++----
+ pkgs/by-name/pa/paretosecurity/package.nix |  4 ++--
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403899
-base-commit: bec54ccbf21209f66604a4ca1ba4641c0d460a88
+diff --git a/nixos/tests/paretosecurity.nix b/nixos/tests/paretosecurity.nix
+index bafdffaddecb..5f9562013011 100644
+--- a/nixos/tests/paretosecurity.nix
++++ b/nixos/tests/paretosecurity.nix
+@@ -117,15 +117,17 @@
+     xfce.succeed("xdotool click 1")
+     xfce.wait_for_text("Run Checks")
+ 
+-    # Test 5: paretosecurity:// URL handler is registered
+-    xfce.succeed("su - alice -c 'xdg-open paretosecurity://foo'")
+-
+-    # Test 6: Desktop entry
++    # Test 5: Desktop entry
+     xfce.succeed("xdotool mousemove 10 10")
+     xfce.succeed("xdotool click 1")  # hide the tray icon window
+     xfce.succeed("xdotool click 1")  # show the Applications menu
+     xfce.succeed("xdotool mousemove 10 200")
+     xfce.succeed("xdotool click 1")
+     xfce.wait_for_text("Pareto Security")
++
++    # Test 6: paretosecurity:// URL handler is registered
++    xfce.execute("su - alice -c 'xdg-open paretosecurity://foo >/dev/null &'")
++    xfce.wait_for_text("Failed to add device")
++
+   '';
+ }
+diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
+index c9b63a34b459..a7cdc8cccf74 100644
+--- a/pkgs/by-name/pa/paretosecurity/package.nix
++++ b/pkgs/by-name/pa/paretosecurity/package.nix
+@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
+     webkitgtk_4_1
+   ];
+   pname = "paretosecurity";
+-  version = "0.2.13";
++  version = "0.2.14";
+ 
+   src = fetchFromGitHub {
+     owner = "ParetoSecurity";
+     repo = "agent";
+     rev = finalAttrs.version;
+-    hash = "sha256-G2An1Br/NJcIEKaM/pPEGkJazD9UFypRZ/KLmqkNUTo=";
++    hash = "sha256-/3TTSaio24cuXmPvPVRZE4JqddWYezyAFCqYJRiMG7M=";
+   };
+ 
+   vendorHash = "sha256-YnyACP/hJYxi4AWMwr0We4YUTbWwahKAIYN6RnHmzls=";

@@ -1,15 +1,28 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_technitium-dns-server_13.2_=E2=86=92_13.5?=
-Date: Fri, 02 May 2025 10:15:25 +0000
-Message-ID: <397637.closed.1746180925@nixpkgs.nixlore.dev>
-In-Reply-To: <397637@nixpkgs.nixlore.dev>
-References: <397637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mim-solvers: exclude flaky test
+Date: Sat, 03 May 2025 10:05:55 +0000
+Message-ID: <397664.c2848552083@nixpkgs.nixlore.dev>
+In-Reply-To: <397664@nixpkgs.nixlore.dev>
+References: <397664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397637
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397664#issuecomment-2848552083
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397664`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- mim-solvers
+- python312Packages.mim-solvers
+- python313Packages.mim-solvers

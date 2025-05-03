@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydmd: 2025.04.01 -> 2025.05.01
-Date: Sat, 03 May 2025 18:21:35 +0000
-Message-ID: <403977.patch.4cb9600214ee@nixpkgs.nixlore.dev>
-In-Reply-To: <403977@nixpkgs.nixlore.dev>
-References: <403977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytestCheckHook: fix Bash heredoc EOF outside subshell
+Date: Sat, 03 May 2025 18:23:33 +0000
+Message-ID: <403973.r2813282482@nixpkgs.nixlore.dev>
+In-Reply-To: <403973@nixpkgs.nixlore.dev>
+References: <403973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403977/commits/4cb9600214eef703464fe117a1c58b3a9a4f8117
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403973#pullrequestreview-2813282482
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydmd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/pydmd/default.nix b/pkgs/development/python-modules/pydmd/default.nix
-index 1e390e8cf6c9..5e6497df2805 100644
---- a/pkgs/development/python-modules/pydmd/default.nix
-+++ b/pkgs/development/python-modules/pydmd/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydmd";
--  version = "2025.04.01";
-+  version = "2025.05.01";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+I think we should add a test that covers the functionality inside the heredoc. This would then be a test that actually fails when anything like this breaks. Given that the whole subshell / kill etc. stuff is rather hacky, this would make me feel much better about it.

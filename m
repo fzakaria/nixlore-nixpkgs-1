@@ -1,47 +1,25 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatic: 0.13.2 -> 0.13.2-unstable-2025-03-29 to fix build
-Date: Sat, 03 May 2025 12:23:54 +0000
-Message-ID: <403847.c2848605426@nixpkgs.nixlore.dev>
-In-Reply-To: <403847@nixpkgs.nixlore.dev>
-References: <403847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: fix darwin build, use openvdb 12; openvdb_11: drop
+Date: Sat, 03 May 2025 12:26:35 +0000
+Message-ID: <403854.r2813218299@nixpkgs.nixlore.dev>
+In-Reply-To: <403854@nixpkgs.nixlore.dev>
+References: <403854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403847#issuecomment-2848605426
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403854#pullrequestreview-2813218299
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+For testing, rebased on top of https://github.com/NixOS/nixpkgs/pull/403769.
 
-Command: `nixpkgs-review pr 403847`
+Tested building on x86_64-linux (with CUDA), tested VDB import and render.
 
----
-### `x86_64-linux`
+Tested building on aarch64-darwin, tested on macOS 15:
 
-  :white_check_mark: 1 package built:
-
-- lunatic
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lunatic
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lunatic
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lunatic
+- Render default cube with EEVEE: ok
+- Render default cube with Cycles CPU: ok
+- Render default cube with Cycles GPU: **FAILED** (“failed to compile library: source/kernel/device/metal/compat.h”)

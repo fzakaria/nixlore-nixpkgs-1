@@ -1,20 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.oidc: init at 0.2.0
-Date: Sat, 03 May 2025 14:16:06 +0000
-Message-ID: <403751.c2848646261@nixpkgs.nixlore.dev>
-In-Reply-To: <403751@nixpkgs.nixlore.dev>
-References: <403751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 11.0.0 -> 11.0.1
+Date: Sat, 03 May 2025 14:21:10 +0000
+Message-ID: <403689.merged.1746282070@nixpkgs.nixlore.dev>
+In-Reply-To: <403689@nixpkgs.nixlore.dev>
+References: <403689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403751#issuecomment-2848646261
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403689
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `astring` library may end up by accident as a build input (from the `junit_alcotest` test input), but it is not propagated:
-
-~~~
-$ ocamlfind query -r oidc
-ocamlfind: Package `astring' not found - required by `jose'
-~~~
+Merged into master as 89635287cac3737cc965d5abe8a41f9efc2e370e.

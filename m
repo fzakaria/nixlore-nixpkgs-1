@@ -1,27 +1,99 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stork: fix build
-Date: Sat, 03 May 2025 09:47:33 +0000
-Message-ID: <403466.rc2072361984@nixpkgs.nixlore.dev>
-In-Reply-To: <403466.rc2072295391@nixpkgs.nixlore.dev>
-References: <403466@nixpkgs.nixlore.dev> <403466.rc2072295391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.essentials: disable broken tests on darwin
+Date: Sat, 03 May 2025 10:01:03 +0000
+Message-ID: <403529.c2848550176@nixpkgs.nixlore.dev>
+In-Reply-To: <403529@nixpkgs.nixlore.dev>
+References: <403529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403466#discussion_r2072361984
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403529#issuecomment-2848550176
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/stork/default.nix b/pkgs/applications/misc/stork/default.nix
-> @@ -6,21 +6,26 @@
-> [...]
-> -  useFetchCargoVendor = true;
-> -  cargoHash = "sha256-nN2aNNBq2YDOY9H9682hvwrlI5WTg7s1EPi68UuBTBM=";
-> +  patches = [ ./update-wasm-bindgen.patch ];
-> +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    inherit (finalAttrs) src patches;
-> +    hash = "sha256-d6PLrs/n9riQ9oQTWn+6Ec1E5JhJZ7akDg8/UB21GzI=";
-> +  };
+## `nixpkgs-review` result
 
-I didn't know about `cargoPatches`, that's nice. Should I set `useFetchCargoVendor = true;` again if not manually specifying the `cargoDeps`?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 403529`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14809789627
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials.dist

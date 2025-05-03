@@ -1,105 +1,96 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] conftest: cleanup and modernise
-Date: Sat, 03 May 2025 20:59:08 +0000
-Message-ID: <404005.patch.7f6a5a6ed918@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] broot: modernise, cleanup, use `versionCheckHook`
+Date: Sat, 03 May 2025 20:59:09 +0000
+Message-ID: <404005.patch.f783f655af72@nixpkgs.nixlore.dev>
 In-Reply-To: <404005@nixpkgs.nixlore.dev>
 References: <404005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/7f6a5a6ed918c3754827402adb25a354698b4c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/f783f655af72fc765f666a611b4105aa9625e06d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/conftest/package.nix | 34 +++++++++++++++-------------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+ pkgs/by-name/br/broot/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/co/conftest/package.nix b/pkgs/by-name/co/conftest/package.nix
-index 409fd6999a5d..6878520d44c6 100644
---- a/pkgs/by-name/co/conftest/package.nix
-+++ b/pkgs/by-name/co/conftest/package.nix
-@@ -3,16 +3,18 @@
-   buildGoModule,
+diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
+index 4a17c10874ff..0d458da4f6b9 100644
+--- a/pkgs/by-name/br/broot/package.nix
++++ b/pkgs/by-name/br/broot/package.nix
+@@ -4,23 +4,24 @@
+   rustPlatform,
    fetchFromGitHub,
    installShellFiles,
+-  makeWrapper,
++  makeBinaryWrapper,
+   pkg-config,
+   libgit2,
+   zlib,
+   buildPackages,
 +  versionCheckHook,
-+  writableTmpDirAsHomeHook,
+   withClipboard ? true,
+   withTrash ? !stdenv.hostPlatform.isDarwin,
  }:
  
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "conftest";
-   version = "0.59.0";
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "broot";
+   version = "1.46.3";
  
    src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
--    tag = "v${version}";
+     owner = "Canop";
+     repo = "broot";
+-    rev = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-bmZp1cPNTm6m30YxjlWdnfv2437nDXH+taDNFZ0OKIY=";
+     hash = "sha256-MfBlJ7SokBKkAkmBSj4NsE2hKVqYeGN3z/xiq2VK3vU=";
    };
-   vendorHash = "sha256-aPvGbtAucb9OdcydO4dMLJrrM3XretPI7zyJULlm1fg=";
-@@ -20,17 +22,13 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/open-policy-agent/conftest/internal/commands.version=${version}"
-+    "-X github.com/open-policy-agent/conftest/internal/commands.version=${finalAttrs.version}"
-   ];
+ 
+@@ -29,7 +30,7 @@ rustPlatform.buildRustPackage rec {
  
    nativeBuildInputs = [
      installShellFiles
+-    makeWrapper
++    makeBinaryWrapper
+     pkg-config
    ];
  
--  preCheck = ''
--    export HOME="$(mktemp -d)"
--  '';
--
-   postInstall = ''
-     installShellCompletion --cmd conftest \
-       --bash <($out/bin/conftest completion bash) \
-@@ -38,19 +36,23 @@ buildGoModule rec {
-       --zsh <($out/bin/conftest completion zsh)
+@@ -43,13 +44,13 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildFeatures = lib.optionals withTrash [ "trash" ] ++ lib.optionals withClipboard [ "clipboard" ];
+ 
+-  RUSTONIG_SYSTEM_LIBONIG = true;
++  env.RUSTONIG_SYSTEM_LIBONIG = true;
+ 
+   postPatch = ''
+     # Fill the version stub in the man page. We can't fill the date
+     # stub reproducibly.
+     substitute man/page man/broot.1 \
+-      --replace "#version" "${version}"
++      --replace-fail "#version" "${finalAttrs.version}"
    '';
  
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+
+   postInstall =
+@@ -84,16 +85,15 @@ rustPlatform.buildRustPackage rec {
+     '';
+ 
    doInstallCheck = true;
 -  installCheckPhase = ''
--    export HOME="$(mktemp -d)"
--    $out/bin/conftest --version | grep ${version} > /dev/null
+-    $out/bin/broot --version | grep "${version}"
 -  '';
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +  versionCheckProgramArg = "--version";
  
--  meta = with lib; {
-+  meta = {
-     description = "Write tests against structured configuration data";
-     mainProgram = "conftest";
-     downloadPage = "https://github.com/open-policy-agent/conftest";
-     homepage = "https://www.conftest.dev";
--    changelog = "https://github.com/open-policy-agent/conftest/releases/tag/v${version}";
--    license = licenses.asl20;
-+    changelog = "https://github.com/open-policy-agent/conftest/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-     longDescription = ''
-       Conftest helps you write tests against structured configuration data.
-       Using Conftest you can write tests for your Kubernetes configuration,
-@@ -61,9 +63,9 @@ buildGoModule rec {
-       assertions. You can read more about Rego in 'How do I write policies' in
-       the Open Policy Agent documentation.
-     '';
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       jk
-       yurrriq
-     ];
+   meta = with lib; {
+     description = "Interactive tree view, a fuzzy search, a balanced BFS descent and customizable commands";
+     homepage = "https://dystroy.org/broot/";
+-    changelog = "https://github.com/Canop/broot/releases/tag/v${version}";
++    changelog = "https://github.com/Canop/broot/releases/tag/v${finalAttrs.version}";
+     maintainers = with maintainers; [ dywedir ];
+     license = with licenses; [ mit ];
+     mainProgram = "broot";
    };
 -}
 +})

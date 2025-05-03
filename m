@@ -1,83 +1,49 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: merkuro: Contact system tray item is broken
-Date: Sat, 03 May 2025 16:14:26 +0000
-Message-ID: <403952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ultrastardx: remove no longer used pcre dependency
+Date: Sat, 03 May 2025 16:15:33 +0000
+Message-ID: <403953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403952
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403953
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+pcre has been removed upstream in commit [e512768dae87f4abd3d67dd4dfba3fb24e90575d](https://github.com/UltraStar-Deluxe/USDX/commit/e512768dae87f4abd3d67dd4dfba3fb24e90575d) in 2017. It builds fine without it and there's no mention of it during build output.
 
-- Unstable (25.05)
+Relates to https://github.com/NixOS/nixpkgs/issues/356387
 
-### Describe the bug
+## Things done
 
-After a recent update a Contact item shows up in my system tray on Plasma, but clicking on it just yields a pane with an error message:
-
-```
-file:///nix/store/5ql009ywvm58wswkv7k2wk2vxvkq6kpc-merkuro-25.04.0/share/plasma/plasmoids/org.kde.merkuro.contact.applet/contents/ui/main.qml:48:26: Type ContactsPage unavailable
-
-file:///nix/store/5ql009ywvm58wswkv7k2wk2vxvkq6kpc-merkuro-25.04.0/share/plasma/plasmoids/org.kde.merkuro.contact.applet/contents/ui/ContactsPage.qml:92:19: Type ContactListItem unavailable
-
-qrc:/qt/qml/org/kde/merkuro/contact/ContactListItem.qml:22:1: module "org.kde.contacts" is not installed
-```
-
-### Steps to reproduce
-
-Enable plasma6 and kde-pim with merkuro.
-
-### Expected behaviour
-
-System tray item works
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.4, NixOS, 25.05 (Warbler), 25.05.20250502.c28373c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/0r14j27g5djbl1s0fhs6lbp6p381xwj2-source`
-
-### Notify maintainers
-
-@K900 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/403952
+GitHub: https://github.com/NixOS/nixpkgs/pull/403953
+base-commit: b440606b4212f01eac9d24e5fbb9ab0b281b5548

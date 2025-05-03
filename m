@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.webargs: 8.6.0 -> 8.7.0
-Date: Sat, 03 May 2025 06:06:13 +0000
-Message-ID: <403827.patch.6c749c527a11@nixpkgs.nixlore.dev>
-In-Reply-To: <403827@nixpkgs.nixlore.dev>
-References: <403827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.4.1 -> 1.4.2
+Date: Sat, 03 May 2025 06:09:37 +0000
+Message-ID: <403821.c2848457543@nixpkgs.nixlore.dev>
+In-Reply-To: <403821@nixpkgs.nixlore.dev>
+References: <403821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403827/commits/6c749c527a110717c96a98e343a00713586d91ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403821#issuecomment-2848457543
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/webargs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/webargs/default.nix b/pkgs/development/python-modules/webargs/default.nix
-index 6f8287733b58..7bd96ac46a0f 100644
---- a/pkgs/development/python-modules/webargs/default.nix
-+++ b/pkgs/development/python-modules/webargs/default.nix
-@@ -20,12 +20,12 @@
- 
- buildPythonPackage rec {
-   pname = "webargs";
--  version = "8.6.0";
-+  version = "8.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-uNCYq5K9dMZZ7KcFr6MdaBR18hjLFcHlcnH6IQPAVHo=";
-+    hash = "sha256-DGF97BntTx/2skfNc4VelJ2HBS1xkAk4tx8Mr9kvGRs=";
-   };
- 
-   build-system = [ flit-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403821`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- btop
+- btop-cuda
+- btop-rocm

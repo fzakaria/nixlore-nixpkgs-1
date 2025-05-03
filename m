@@ -1,49 +1,136 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc9102: init at 9.10.2
-Date: Sat, 03 May 2025 20:28:34 +0000
-Message-ID: <403999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc9102: init at 9.10.2
+Date: Sat, 03 May 2025 20:28:35 +0000
+Message-ID: <403999.patch.719d5bde46cf@nixpkgs.nixlore.dev>
+In-Reply-To: <403999@nixpkgs.nixlore.dev>
+References: <403999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403999/commits/719d5bde46cf1f9761533729909966663090837c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.haskell.org/ghc/blog/20250503-ghc-9.10.2-released.html
-
-We should upgrade the default version on haskell-updates since text 2.1.2 breaks quite a few packages unfortunately.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/9.10.2.nix     |  4 +++
+ .../compilers/ghc/common-hadrian.nix          |  1 +
+ pkgs/top-level/haskell-packages.nix           | 34 +++++++++++++++++--
+ pkgs/top-level/release-haskell.nix            |  3 ++
+ 4 files changed, 40 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/ghc/9.10.2.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403999
-base-commit: 17a47125fac72ec996f2c06189ba23be08afa4cd
+diff --git a/pkgs/development/compilers/ghc/9.10.2.nix b/pkgs/development/compilers/ghc/9.10.2.nix
+new file mode 100644
+index 000000000000..96e251654429
+--- /dev/null
++++ b/pkgs/development/compilers/ghc/9.10.2.nix
+@@ -0,0 +1,4 @@
++import ./common-hadrian.nix {
++  version = "9.10.2";
++  sha256 = "55fd40a005575ac6b33ea928beda81e8c56ffea354b6ac474ee9f9911f23a8de";
++}
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 2ab984fa6e2e..69615a939445 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -201,6 +201,7 @@
+             lib.versionOlder version "9.11"
+             && !(lib.versionAtLeast version "9.6.7" && lib.versionOlder version "9.8")
+             && !(lib.versionAtLeast version "9.8.4" && lib.versionOlder version "9.9")
++            && !(lib.versionAtLeast version "9.10.2" && lib.versionOlder version "9.11")
+           )
+           [
+             # Determine size of time related types using hsc2hs instead of assuming CLong.
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index f1a73afa4beb..056bff525209 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -391,11 +391,36 @@ in
+         buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
+         llvmPackages = pkgs.llvmPackages_15;
+       };
++      ghc9102 = callPackage ../development/compilers/ghc/9.10.2.nix {
++        bootPkgs =
++          # For GHC 9.6 no armv7l bindists are available.
++          if stdenv.buildPlatform.isAarch32 then
++            bb.packages.ghc963
++          else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
++            bb.packages.ghc963
++          else if stdenv.buildPlatform.isDarwin then
++            # it seems like the GHC 9.6.* bindists are built with a different
++            # toolchain than we are using (which I'm guessing from the fact
++            # that 9.6.4 bindists pass linker flags our ld doesn't support).
++            # With both 9.6.3 and 9.6.4 binary it is impossible to link against
++            # the clock package (probably a hsc2hs problem).
++            bb.packages.ghc963
++          else
++            bb.packages.ghc963Binary;
++        inherit (buildPackages.python3Packages) sphinx;
++        # Need to use apple's patched xattr until
++        # https://github.com/xattr/xattr/issues/44 and
++        # https://github.com/xattr/xattr/issues/55 are solved.
++        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
++        # 2023-01-15: Support range >= 11 && < 16
++        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
++        llvmPackages = pkgs.llvmPackages_15;
++      };
+       ghc910 = compiler.ghc9101;
+       ghc9121 = callPackage ../development/compilers/ghc/9.12.1.nix {
+         bootPkgs =
+           # No suitable bindist packaged yet
+-          bb.packages.ghc9101;
++          bb.packages.ghc9102;
+         inherit (buildPackages.python3Packages) sphinx;
+         # Need to use apple's patched xattr until
+         # https://github.com/xattr/xattr/issues/44 and
+@@ -408,7 +433,7 @@ in
+       ghc9122 = callPackage ../development/compilers/ghc/9.12.2.nix {
+         bootPkgs =
+           # No suitable bindist packaged yet
+-          bb.packages.ghc9101;
++          bb.packages.ghc9102;
+         inherit (buildPackages.python3Packages) sphinx;
+         # Need to use apple's patched xattr until
+         # https://github.com/xattr/xattr/issues/44 and
+@@ -595,6 +620,11 @@ in
+         ghc = bh.compiler.ghc9101;
+         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.10.x.nix { };
+       };
++      ghc9102 = callPackage ../development/haskell-modules {
++        buildHaskellPackages = bh.packages.ghc9102;
++        ghc = bh.compiler.ghc9102;
++        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.10.x.nix { };
++      };
+       ghc910 = packages.ghc9101;
+       ghc9121 = callPackage ../development/haskell-modules {
+         buildHaskellPackages = bh.packages.ghc9121;
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 9b2ba4701000..deb2290fb521 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -78,6 +78,7 @@ let
+     ghc983
+     ghc984
+     ghc9101
++    ghc9102
+     # exclude ghc9121 due to severe miscompilation bug
+     ghc9122
+   ];
+@@ -590,6 +591,7 @@ let
+       hlint = lib.subtractLists [
+         compilerNames.ghc902
+         compilerNames.ghc9101
++        compilerNames.ghc9102
+         compilerNames.ghc9122
+       ] released;
+       hpack = released;
+@@ -623,6 +625,7 @@ let
+       ];
+       weeder = lib.subtractLists [
+         compilerNames.ghc9101
++        compilerNames.ghc9102
+         compilerNames.ghc9122
+       ] released;
+     })

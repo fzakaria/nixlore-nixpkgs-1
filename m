@@ -1,70 +1,53 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "hkeiken" <hkeiken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autodock-vina: 1.2.6 -> 1.2.7
-Date: Sat, 03 May 2025 19:59:22 +0000
-Message-ID: <403997.patch.2cba7337ec15@nixpkgs.nixlore.dev>
-In-Reply-To: <403997@nixpkgs.nixlore.dev>
-References: <403997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/vim: update example of package option
+Date: Sat, 03 May 2025 20:01:32 +0000
+Message-ID: <403998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403997/commits/2cba7337ec15363dce94faf1ce24641cf84448fd
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403998
+X-GitHub-Login: hkeiken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/285986633
----
- .../science/chemistry/autodock-vina/default.nix             | 6 ++++--
- .../science/chemistry/autodock-vina/python-bindings.nix     | 5 ++++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+using
+programs.vim.package = vim-full;
+does not work, but using
+programs.vim.package = pkgs.vim-full;
+does work. This should be the example.
 
-diff --git a/pkgs/applications/science/chemistry/autodock-vina/default.nix b/pkgs/applications/science/chemistry/autodock-vina/default.nix
-index 9225c94c9419..4720d536351e 100644
---- a/pkgs/applications/science/chemistry/autodock-vina/default.nix
-+++ b/pkgs/applications/science/chemistry/autodock-vina/default.nix
-@@ -12,13 +12,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "autodock-vina";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "ccsb-scripps";
-     repo = "autodock-vina";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y0whqBecZt5D/5HEfL005rCq4lAJTr2mUxy5rygCEtc=";
-+    hash = "sha256-AQJl/EUAkdIQJZSN27sbjG7dYbQxeEb8Pd+p2kKRnvA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/build/${
-@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.boost = boost';
-+
-   meta = with lib; {
-     description = "One of the fastest and most widely used open-source docking engines";
-     homepage = "https://vina.scripps.edu/";
-diff --git a/pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix b/pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix
-index 2fa26286e53f..2b57a7d3f89b 100644
---- a/pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix
-+++ b/pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix
-@@ -2,12 +2,15 @@
-   lib,
-   buildPythonPackage,
-   autodock-vina,
--  boost,
-   swig,
-   setuptools,
-   numpy,
- }:
- 
-+let
-+  inherit (autodock-vina) boost;
-+in
-+
- buildPythonPackage {
-   inherit (autodock-vina)
-     pname
+I wanted to test configuring vim with vim-full package and struggeled doing so as I could not get it to work. I finally found the example faulty and want this to change so others do not struggle with the same. As this is my first contribution to nixos, please tell me if I do something wrong.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403998
+base-commit: bf3287dac860542719fe7554e21e686108716879

@@ -1,24 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] screen: fix building with llvm
-Date: Sat, 03 May 2025 15:06:37 +0000
-Message-ID: <401862.rc2072411735@nixpkgs.nixlore.dev>
-In-Reply-To: <401862.rc2072371885@nixpkgs.nixlore.dev>
-References: <401862@nixpkgs.nixlore.dev> <401862.rc2072371885@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 15:07:08 +0000
+Message-ID: <401862.merged.1746284828@nixpkgs.nixlore.dev>
+In-Reply-To: <401862@nixpkgs.nixlore.dev>
+References: <401862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401862#discussion_r2072411735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401862
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-> @@ -43,7 +43,8 @@ stdenv.mkDerivation rec {
->    ] ++ lib.optional stdenv.hostPlatform.isDarwin utmp;
->  
->    # The test suite seems to have some glibc malloc hooks that don't exist/link on macOS
-> -  doCheck = !stdenv.hostPlatform.isDarwin;
-> +  # With pkgsLLVM: tests/test-winmsgcond.c:53: assertion 'wmc_end(&wmc, pos + 1, &chg) == pos' failed
-> +  doCheck = !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.useLLVM;
-
-oh, okay
+Merged into master as d8ac94c6404b3ef19e32a093fbcadb121c1be236.

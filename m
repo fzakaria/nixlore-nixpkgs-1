@@ -1,20 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
-Date: Sat, 03 May 2025 04:31:31 +0000
-Message-ID: <403805.c2848424005@nixpkgs.nixlore.dev>
-In-Reply-To: <403805@nixpkgs.nixlore.dev>
-References: <403805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocl-icd: fix cross to musl
+Date: Sat, 03 May 2025 04:33:09 +0000
+Message-ID: <403606.r2813151742@nixpkgs.nixlore.dev>
+In-Reply-To: <403606@nixpkgs.nixlore.dev>
+References: <403606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2848424005
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403606#pullrequestreview-2813151742
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re: `nixpkgs-review`:
+Approved.
 
-`otfcc` was already broken (https://hydra.nixos.org/build/295018511 
- https://hydra.nixos.org/build/295018512).
+LGTM and confirmed this fixes cross to x86_64-linux-musl
 
-`yojimbo` has its own ZHF fix at #403573
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>

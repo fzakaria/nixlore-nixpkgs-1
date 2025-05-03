@@ -1,49 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ibm-cloud-sdk-core: 3.22.1 -> 3.24.2
-Date: Sat, 03 May 2025 17:38:54 +0000
-Message-ID: <403972.patch.babbf04ddd9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ibm-watson: fix build
+Date: Sat, 03 May 2025 17:38:55 +0000
+Message-ID: <403972.patch.d9bcc50a0434@nixpkgs.nixlore.dev>
 In-Reply-To: <403972@nixpkgs.nixlore.dev>
 References: <403972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403972/commits/babbf04ddd9a6968c360464de795fe49c1f138f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403972/commits/d9bcc50a0434a795c8655c84511ef0783654e4aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ibm-cloud-sdk-core/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ibm-watson/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
-index 93ca544d6ae6..5f79a568bf34 100644
---- a/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
-+++ b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/ibm-watson/default.nix b/pkgs/development/python-modules/ibm-watson/default.nix
+index 182fb24cc2d9..dce3970acb19 100644
+--- a/pkgs/development/python-modules/ibm-watson/default.nix
++++ b/pkgs/development/python-modules/ibm-watson/default.nix
+@@ -44,6 +44,12 @@ buildPythonPackage rec {
+     responses
+   ];
  
- buildPythonPackage rec {
-   pname = "ibm-cloud-sdk-core";
--  version = "3.22.1";
-+  version = "3.24.2";
-   pyproject = true;
++  # FileNotFoundError: [Errno 2] No such file or directory: './auth.json'
++  disabledTestPaths = [
++    "test/integration/test_assistant_v2.py"
++    "test/integration/test_natural_language_understanding_v1.py"
++  ];
++
+   pythonImportsCheck = [ "ibm_watson" ];
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "IBM";
-     repo = "python-sdk-core";
-     tag = "v${version}";
--    hash = "sha256-wXffw+/esHvWxrNdlnYLTPflgOaRyIdf0hxI4M12Xdc=";
-+    hash = "sha256-xw7jEDr/5Qmd4+riAqFzTTFfmX/gQdlbzNZ8pua0hIs=";
-   };
- 
-   pythonRelaxDeps = [ "requests" ];
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Client library for the IBM Cloud services";
-     homepage = "https://github.com/IBM/python-sdk-core";
--    changelog = "https://github.com/IBM/python-sdk-core/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/IBM/python-sdk-core/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ globin ];
-   };

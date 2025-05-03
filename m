@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] conky: 1.19.6 -> 1.22.1, fix cross and docs, and modernize
-Date: Sat, 03 May 2025 08:03:01 +0000
-Message-ID: <400497.c2848496041@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 10:16:19 +0000
+Message-ID: <400497.c2848555681@nixpkgs.nixlore.dev>
 In-Reply-To: <400497@nixpkgs.nixlore.dev>
 References: <400497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400497#issuecomment-2848496041
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400497#issuecomment-2848555681
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5441
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400497`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- conky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- conky

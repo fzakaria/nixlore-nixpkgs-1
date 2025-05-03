@@ -1,82 +1,71 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] metal-cli: use `versionCheckHook`
-Date: Sat, 03 May 2025 20:59:10 +0000
-Message-ID: <404005.patch.21d9d56c17a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] atlantis: use `versionCheckHook`
+Date: Sat, 03 May 2025 20:59:11 +0000
+Message-ID: <404005.patch.e547f4f252b9@nixpkgs.nixlore.dev>
 In-Reply-To: <404005@nixpkgs.nixlore.dev>
 References: <404005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/21d9d56c17a3f3a7ade2189d0ac71134332ed78a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/e547f4f252b9ba059427495ca1d892be6d985112
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/metal-cli/package.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ pkgs/by-name/at/atlantis/package.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/me/metal-cli/package.nix b/pkgs/by-name/me/metal-cli/package.nix
-index b13d6bb0d162..3f1e570e567d 100644
---- a/pkgs/by-name/me/metal-cli/package.nix
-+++ b/pkgs/by-name/me/metal-cli/package.nix
-@@ -3,16 +3,17 @@
+diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
+index a6872325b99d..57b74162f0b3 100644
+--- a/pkgs/by-name/at/atlantis/package.nix
++++ b/pkgs/by-name/at/atlantis/package.nix
+@@ -2,20 +2,22 @@
+   lib,
    buildGoModule,
    fetchFromGitHub,
-   installShellFiles,
 +  versionCheckHook,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "metal-cli";
-   version = "0.25.0";
+   pname = "atlantis";
+   version = "0.34.0";
  
    src = fetchFromGitHub {
-     owner = "equinix";
--    repo = pname;
+     owner = "runatlantis";
+     repo = "atlantis";
 -    rev = "v${version}";
-+    repo = "metal-cli";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-+hpsGFZHuVhh+fKVcap0vhoUmRs3xPgUwW8SD56m6uI=";
+     hash = "sha256-2xgU3H6X9EcbySV9RXN5oCn+7EkfdwebeYsL5+Vl69E=";
    };
- 
-@@ -21,7 +22,7 @@ buildGoModule rec {
++
    ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/equinix/metal-cli/cmd.Version=${version}"
-+    "-X github.com/equinix/metal-cli/cmd.Version=${finalAttrs.version}"
+-    "-X=main.version=${version}"
++    "-X=main.version=${finalAttrs.version}"
+     "-X=main.date=1970-01-01T00:00:00Z"
    ];
  
-   nativeBuildInputs = [
-@@ -38,21 +39,20 @@ buildGoModule rec {
-   doCheck = false;
+@@ -24,15 +26,15 @@ buildGoModule rec {
+   subPackages = [ "." ];
  
    doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/metal";
-+  versionCheckProgramArg = "--version";
- 
 -  installCheckPhase = ''
--    $out/bin/metal --version | grep ${version}
+-    $out/bin/atlantis version | grep ${version} > /dev/null
 -  '';
--
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/atlantis";
++  versionCheckProgramArg = "version";
+ 
 -  meta = with lib; {
 +  meta = {
-     description = "Official Equinix Metal CLI";
-     homepage = "https://github.com/equinix/metal-cli/";
--    changelog = "https://github.com/equinix/metal-cli/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    changelog = "https://github.com/equinix/metal-cli/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       Br1ght0ne
-       nshalman
-       teutat3s
-     ];
-     mainProgram = "metal";
+     homepage = "https://github.com/runatlantis/atlantis";
+     description = "Terraform Pull Request Automation";
+     mainProgram = "atlantis";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ jpotier ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ jpotier ];
    };
 -}
 +})

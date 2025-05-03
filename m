@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.constantdict: init at 2025.1.1; python312Packages.codepy: 2019.1 -> 2025.1; python312Packages.loopy: 2024.1 -> 2025.1
-Date: Sat, 03 May 2025 01:18:51 +0000
-Message-ID: <403091.r2813095499@nixpkgs.nixlore.dev>
-In-Reply-To: <403091@nixpkgs.nixlore.dev>
-References: <403091@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSEnv: PKG_CONFIG_PATH is not set properly
+Date: Sat, 03 May 2025 01:41:41 +0000
+Message-ID: <403540.c2848353338@nixpkgs.nixlore.dev>
+In-Reply-To: <403540@nixpkgs.nixlore.dev>
+References: <403540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403091#pullrequestreview-2813095499
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403540#issuecomment-2848353338
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I am, too, experiencing a failure with the loopy test phase. (x86_64)
+Do you happen to know who is the maintainer of `pkg-config`? If they're in favor I'd gladly review a change to the defaults.

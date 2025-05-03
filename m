@@ -1,49 +1,79 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sabyenc: drop
-Date: Sat, 03 May 2025 22:01:09 +0000
-Message-ID: <404013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sabyenc: drop
+Date: Sat, 03 May 2025 22:01:10 +0000
+Message-ID: <404013.patch.708091ebe04d@nixpkgs.nixlore.dev>
+In-Reply-To: <404013@nixpkgs.nixlore.dev>
+References: <404013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404013/commits/708091ebe04d934f7e4529b8a4a60184c939fe2f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 "fixes" https://hydra.nixos.org/build/282591845
-
-zhf https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sabyenc/default.nix        | 26 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/sabyenc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404013
-base-commit: 3e261a121597c6f9147e5a4945af47b90e5f7480
+diff --git a/pkgs/development/python-modules/sabyenc/default.nix b/pkgs/development/python-modules/sabyenc/default.nix
+deleted file mode 100644
+index 9dd7e040ca88..000000000000
+--- a/pkgs/development/python-modules/sabyenc/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "sabyenc";
+-  version = "3.3.6";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1qbymi1626mmcxnsqdwnz2krxg7jvl4qbh8nwjj54z2p681wvjm4";
+-  };
+-
+-  # tests are not included in pypi distribution
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Python yEnc package optimized for use within SABnzbd";
+-    homepage = "https://github.com/sabnzbd/sabyenc/";
+-    license = lib.licenses.lgpl3;
+-    maintainers = [ lib.maintainers.georgewhewell ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4d1a941a6b64..a620853eb405 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -686,6 +686,7 @@ mapAliases ({
+   ruff-lsp = throw "ruff-lsp has been deprecated, use `ruff server` instead"; # added 2025-04-21
+   runway-python = throw "SDK has been deprecated and was archived by upstream"; # added 2023-05-03
+   safe = throw "safe has been removed, it was unmaintained sinced October 2019"; # added 2024-07-28
++  sabyenc = throw "sabyenc has been removed, due to no updates since June 2019 and being superseded by sabyenc3"; # added 2025-05-03
+   sampledata = throw "sampledata has been removed, it was unmaintained since 2017"; # added 2024-07-27
+   sapi-python-client = kbcstorage; # added 2022-04-20
+   scikitimage = scikit-image; # added 2023-05-14
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e9491af636c..56761b8c60a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15378,8 +15378,6 @@ self: super: with self; {
+ 
+   sabctools = callPackage ../development/python-modules/sabctools { };
+ 
+-  sabyenc = callPackage ../development/python-modules/sabyenc { };
+-
+   sabyenc3 = callPackage ../development/python-modules/sabyenc3 { };
+ 
+   sacn = callPackage ../development/python-modules/sacn { };

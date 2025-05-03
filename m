@@ -1,42 +1,57 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] rojo: add versionCheckHook
-Date: Sat, 03 May 2025 15:41:28 +0000
-Message-ID: <403942.patch.d94ff30aca59@nixpkgs.nixlore.dev>
-In-Reply-To: <403942@nixpkgs.nixlore.dev>
-References: <403942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vice: fix pulseaudio support missing (#403507)
+Date: Sat, 03 May 2025 15:43:30 +0000
+Message-ID: <403604.c2848680984@nixpkgs.nixlore.dev>
+In-Reply-To: <403604@nixpkgs.nixlore.dev>
+References: <403604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403942/commits/d94ff30aca59c95b40f6fa6b71d974461e373080
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403604#issuecomment-2848680984
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rojo/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/rojo/package.nix b/pkgs/by-name/ro/rojo/package.nix
-index 6b17b94a2e36..70f806c21100 100644
---- a/pkgs/by-name/ro/rojo/package.nix
-+++ b/pkgs/by-name/ro/rojo/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
-+  versionCheckHook,
-   nix-update-script,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -31,6 +32,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # tests flaky on darwin on hydra
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/rojo";
-+  versionCheckProgramArg = "--version";
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 403604`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14812246354
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-403604-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/fnd2bavbfpz79nnw1awwpsyz144dkrpi-vice-3.9
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-403604-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jmxsn16jk142lbq90f17xzpm674y1h92-vice-3.9
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vice
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vice

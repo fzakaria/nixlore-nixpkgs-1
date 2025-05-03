@@ -1,49 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.willow: 1.9.0 -> 1.10.0
-Date: Sat, 03 May 2025 20:41:22 +0000
-Message-ID: <404000.patch.b56df4f02955@nixpkgs.nixlore.dev>
-In-Reply-To: <404000@nixpkgs.nixlore.dev>
-References: <404000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openclonk: fix build
+Date: Sat, 03 May 2025 20:43:34 +0000
+Message-ID: <403871.rc2072463438@nixpkgs.nixlore.dev>
+In-Reply-To: <403871.rc2072411838@nixpkgs.nixlore.dev>
+References: <403871@nixpkgs.nixlore.dev> <403871.rc2072411838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404000/commits/b56df4f02955aeee348f4e7e95427e4debe8a886
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403871#discussion_r2072463438
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/willow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/openclonk/package.nix b/pkgs/by-name/op/openclonk/package.nix
+> @@ -51,52 +60,47 @@ stdenv.mkDerivation {
+>      })
+>    ];
+>  
+> -  enableParallelInstalling = false;
 
-diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
-index 6dbd88fbcb1c..984446b8faea 100644
---- a/pkgs/development/python-modules/willow/default.nix
-+++ b/pkgs/development/python-modules/willow/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "willow";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "wagtail";
-     repo = "Willow";
-     tag = "v${version}";
--    hash = "sha256-H/UXE6gA6x849aqBcUgl3JYZ87OMNpuFyWGSsgqW1Rk=";
-+    hash = "sha256-eJqrBopHsiI7jbM80x2lI5+aLSOPFuFZD/0fx6tLVnQ=";
-   };
- 
-   build-system = [ flit-core ];
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python image library that sits on top of Pillow, Wand and OpenCV";
-     homepage = "https://github.com/torchbox/Willow/";
--    changelog = "https://github.com/wagtail/Willow/releases/tag/v${version}";
-+    changelog = "https://github.com/wagtail/Willow/releases/tag/${src.tag}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ desiderius ];
-   };
+Hmm, might be fine then if that serializes things with ninja.
+
+The problem is that c4group puts its temporary files all in the same directory, so if two c4group processes run in parallel and are processing files with the same name (which is pretty common in the game files), you end up with mixed files from different groups, often without failing the build.

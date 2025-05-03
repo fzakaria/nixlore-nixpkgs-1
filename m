@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.py-nextbusnext: 2.0.5 -> 2.1.2
-Date: Sat, 03 May 2025 14:22:17 +0000
-Message-ID: <403925.c2848648656@nixpkgs.nixlore.dev>
-In-Reply-To: <403925@nixpkgs.nixlore.dev>
-References: <403925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint: 16.19.0 -> 16.19.1
+Date: Sat, 03 May 2025 14:29:53 +0000
+Message-ID: <403723.r2813244162@nixpkgs.nixlore.dev>
+In-Reply-To: <403723@nixpkgs.nixlore.dev>
+References: <403723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403925#issuecomment-2848648656
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403723#pullrequestreview-2813244162
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403925`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.nextbus
-- python312Packages.py-nextbusnext
-- python312Packages.py-nextbusnext.dist
-- python313Packages.py-nextbusnext
-- python313Packages.py-nextbusnext.dist
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

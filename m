@@ -1,16 +1,17 @@
-From: "JCGithu" <JCGithu@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages_testing.broadcom-sta
-Date: Fri, 02 May 2025 23:10:50 +0000
-Message-ID: <392949.c2848256617@nixpkgs.nixlore.dev>
-In-Reply-To: <392949@nixpkgs.nixlore.dev>
-References: <392949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnop: init at 0-unstable-2022-09-04
+Date: Sat, 03 May 2025 07:14:03 +0000
+Message-ID: <393017.c2848479290@nixpkgs.nixlore.dev>
+In-Reply-To: <393017@nixpkgs.nixlore.dev>
+References: <393017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392949#issuecomment-2848256617
-X-GitHub-Login: JCGithu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393017#issuecomment-2848479290
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing this same issue in 6.14.4 
-@j0hax
+@JohnRTitor that's cause due to outputs now being split, since nothing would be in the `$out` and the headers will go to `$dev`.
+
+I'd switch back to single output instead of just placing some placeholder into `$out` to get it to compile.

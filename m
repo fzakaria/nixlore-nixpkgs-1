@@ -1,21 +1,25 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "vacy" <vacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spamton-shimeji: init at 1.05-unstable-2022-10-21
-Date: Mon, 28 Apr 2025 09:26:04 +0000
-Message-ID: <363859.r2798662398@nixpkgs.nixlore.dev>
-In-Reply-To: <363859@nixpkgs.nixlore.dev>
-References: <363859@nixpkgs.nixlore.dev>
+Subject: Re: Service borgbackup.jobs fails if username of user define in users.users is not equal to users.users attribute set
+Date: Sat, 03 May 2025 00:12:42 +0000
+Message-ID: <363826.c2848303036@nixpkgs.nixlore.dev>
+In-Reply-To: <363826@nixpkgs.nixlore.dev>
+References: <363826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363859#pullrequestreview-2798662398
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363826#issuecomment-2848303036
+X-GitHub-Login: vacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I got the same problem with borgbackup.
+This one is kinda different, since its a dynamic user created from a nixos module.
+service module is photoprism.
+That said... you don't really have an influence on how that user is created... except, well not create it dynamically.
+I was able to workaround by creating that user as a regular one.
 
-it is quite unstable, but works ok if spawning only a few. tested on xfce, plasma6 x11 and kde plasma6 wayland (buggy)
+But @PhilippWoelfel,  that does not seem to be sufficient for your case. Sorry!
 
-incase it is helpful for anyone `kill -9 $(ps aux | grep spamton | head -1 | awk '{printf $2}')`
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+edit:/
+you can workaround this:
+systemd.services.\<name\>.serviceConfig.User = lib.mkForce Bob;

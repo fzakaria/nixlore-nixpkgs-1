@@ -1,49 +1,95 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.blosc2: 3.0.0 -> 3.3.2
-Date: Sat, 03 May 2025 13:00:03 +0000
-Message-ID: <403913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.blosc2: 3.0.0 -> 3.3.2
+Date: Sat, 03 May 2025 13:00:04 +0000
+Message-ID: <403913.patch.b5d98d216cdc@nixpkgs.nixlore.dev>
+In-Reply-To: <403913@nixpkgs.nixlore.dev>
+References: <403913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403913/commits/b5d98d216cdc3f47e193df93f1ca7d7ba72c69f5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We held back on bumping this for a while because of its new dependency on numpy 2.0, but that's not a problem anymore.
-
-Also able to remove some of the hacks.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (+ `pkgsCross.aarch64-multiplatform`)
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/blosc2/default.nix         | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403913
-base-commit: 2490f37321fed41b50849efe74013903a6c320b5
+diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
+index e0dfb4974072..51735dada490 100644
+--- a/pkgs/development/python-modules/blosc2/default.nix
++++ b/pkgs/development/python-modules/blosc2/default.nix
+@@ -15,12 +15,13 @@
+   c-blosc2,
+ 
+   # dependencies
+-  httpx,
+   msgpack,
+   ndindex,
+   numexpr,
+   numpy,
++  platformdirs,
+   py-cpuinfo,
++  requests,
+ 
+   # tests
+   psutil,
+@@ -31,18 +32,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "blosc2";
+-  version = "3.0.0";
++  version = "3.3.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Blosc";
+     repo = "python-blosc2";
+     tag = "v${version}";
+-    hash = "sha256-em03vwTPURkyZfGdlgpoy8QUzbib9SlcR73vYznlsYA=";
++    hash = "sha256-0DSHXUuIqFP/k0oIibgMKxDsXyOSvGZllql9MfrkisM=";
+   };
+ 
+-  pythonRelaxDeps = [ "numpy" ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -54,18 +53,20 @@ buildPythonPackage rec {
+ 
+   build-system = [
+     cython
++    numpy
+     scikit-build-core
+   ];
+ 
+   buildInputs = [ c-blosc2 ];
+ 
+   dependencies = [
+-    httpx
+     msgpack
+     ndindex
+     numexpr
+     numpy
++    platformdirs
+     py-cpuinfo
++    requests
+   ];
+ 
+   nativeCheckInputs = [
+@@ -73,14 +74,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ lib.optionals runTorchTests [ torch ];
+ 
+-  disabledTests = [
+-    # RuntimeError: Error while getting the slice
+-    "test_lazyexpr"
+-    "test_eval_item"
+-    # RuntimeError: Error while creating the NDArray
+-    "test_lossy"
+-  ];
+-
+   passthru.c-blosc2 = c-blosc2;
+ 
+   meta = with lib; {

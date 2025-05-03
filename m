@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_24: 24.0.0-rc.2 -> 24.0.0-rc.3
-Date: Sat, 03 May 2025 07:39:01 +0000
-Message-ID: <403837.c2848487930@nixpkgs.nixlore.dev>
-In-Reply-To: <403837@nixpkgs.nixlore.dev>
-References: <403837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Sat, 03 May 2025 07:42:04 +0000
+Message-ID: <403805.rc2072343042@nixpkgs.nixlore.dev>
+In-Reply-To: <403805.patch.5471af1bc7b0@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev> <403805.patch.5471af1bc7b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403837#issuecomment-2848487930
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#discussion_r2072343042
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything OK for master is OK for staging-next, too.
+> diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+> @@ -19,8 +20,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-sNLCyIHWDW/8jIrMFCZAqtWsh4SRugqtPR4HaoW/Vzk=";
+>    };
+>  
+> -  buildInputs =
+> -    [ libuuid ]
+> +  nativeBuildInputs =
+
+The change to `nativeBuildInputs` doesn't seem right, the derivation will stop working with `strictDeps = true`

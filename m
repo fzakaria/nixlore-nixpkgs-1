@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mannp" <mannp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker `--gpus all` hangs due to segfault in ibnvidia-container.so while `--device nvidia.com/gpu=all` is fine?
-Date: Thu, 01 May 2025 12:55:16 +0000
-Message-ID: <371527.c2844799082@nixpkgs.nixlore.dev>
-In-Reply-To: <371527@nixpkgs.nixlore.dev>
-References: <371527@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Nginx with Modsecurity
+Date: Sat, 03 May 2025 23:24:30 +0000
+Message-ID: <371186.c2848855505@nixpkgs.nixlore.dev>
+In-Reply-To: <371186@nixpkgs.nixlore.dev>
+References: <371186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371527#issuecomment-2844799082
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371186#issuecomment-2848855505
+X-GitHub-Login: mannp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `--gpus all` fails
-
-That's the runtime wrapper though? Might be related to a recent PR that split the outputs further
+Nginx now builds with the modsecurity module specified....not checked further but might be promising :)

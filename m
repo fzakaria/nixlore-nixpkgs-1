@@ -1,47 +1,51 @@
-From: "Bestest-Coder" <Bestest-Coder@users.noreply.github.com>
+From: "Bestest-Coder" <techlord18@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Added envFile option to frp module
-Date: Sat, 03 May 2025 22:00:27 +0000
-Message-ID: <404012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/frp: added environment file option and support
+Date: Sat, 03 May 2025 22:00:28 +0000
+Message-ID: <404012.patch.a3953a3ff05b@nixpkgs.nixlore.dev>
+In-Reply-To: <404012@nixpkgs.nixlore.dev>
+References: <404012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404012/commits/a3953a3ff05b3b6eecfe8c70bbbc580ef29b1146
 X-GitHub-Login: Bestest-Coder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an option to the frp module to allow for the usage of an environment file to define configuration options
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [X] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/frp.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404012
-base-commit: b440606b4212f01eac9d24e5fbb9ab0b281b5548
+diff --git a/nixos/modules/services/networking/frp.nix b/nixos/modules/services/networking/frp.nix
+index b09d54f47827..8cdcd6538fa5 100644
+--- a/nixos/modules/services/networking/frp.nix
++++ b/nixos/modules/services/networking/frp.nix
+@@ -44,6 +44,20 @@ in
+           serverPort = 7000;
+         };
+       };
++
++      environmentFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        example = "/var/lib/frp.env";
++        description = ''
++          Environment file as defined in `systemd.exec(5).
++
++          Variables can be referenced in the configuration file using the standard Go format
++          ```
++          serverAddr = "{{.Envs.FRP_SERVER_ADDR }}"
++          ```
++        '';
++      };
+     };
+   };
+ 
+@@ -88,6 +102,7 @@ in
+             PrivateMounts = true;
+             SystemCallArchitectures = "native";
+             SystemCallFilter = [ "@system-service" ];
++            EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+           };
+         };
+       };

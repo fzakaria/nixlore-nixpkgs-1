@@ -1,20 +1,27 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
-Date: Sat, 03 May 2025 09:34:03 +0000
-Message-ID: <403126.c2848541132@nixpkgs.nixlore.dev>
-In-Reply-To: <403126@nixpkgs.nixlore.dev>
-References: <403126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stork: fix build
+Date: Sat, 03 May 2025 09:47:33 +0000
+Message-ID: <403466.rc2072361984@nixpkgs.nixlore.dev>
+In-Reply-To: <403466.rc2072295391@nixpkgs.nixlore.dev>
+References: <403466@nixpkgs.nixlore.dev> <403466.rc2072295391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#issuecomment-2848541132
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403466#discussion_r2072361984
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuilding 129 packages now, but at least weblate fails to build:
-```
-       > Checking runtime dependencies for weblate-5.11.1-py3-none-any.whl
-       >   - qrcode<8.2,>=7.4.1 not satisfied by version 8.2
-```
-Other errors don't seem to be related. 3 hours ago, weblate 5.11.3 was released, and the new qrcode dependency is now apparently `>=7.4.1,<8.3`. I'll send a separate PR for weblate.
+> diff --git a/pkgs/applications/misc/stork/default.nix b/pkgs/applications/misc/stork/default.nix
+> @@ -6,21 +6,26 @@
+> [...]
+> -  useFetchCargoVendor = true;
+> -  cargoHash = "sha256-nN2aNNBq2YDOY9H9682hvwrlI5WTg7s1EPi68UuBTBM=";
+> +  patches = [ ./update-wasm-bindgen.patch ];
+> +
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit (finalAttrs) src patches;
+> +    hash = "sha256-d6PLrs/n9riQ9oQTWn+6Ec1E5JhJZ7akDg8/UB21GzI=";
+> +  };
+
+I didn't know about `cargoPatches`, that's nice. Should I set `useFetchCargoVendor = true;` again if not manually specifying the `cargoDeps`?

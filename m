@@ -1,52 +1,44 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "fegies" <fegies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-kes: Init at 2025-03-12T09-35-18Z
-Date: Sat, 03 May 2025 09:33:52 +0000
-Message-ID: <403852.patch.3f3927f752db@nixpkgs.nixlore.dev>
-In-Reply-To: <403852@nixpkgs.nixlore.dev>
-References: <403852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: 1.10.0 -> 1.11.4
+Date: Sat, 03 May 2025 09:41:10 +0000
+Message-ID: <403853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403852/commits/3f3927f752db87750ad82977bcc69eb8b628aa01
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403853
+X-GitHub-Login: fegies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-kes/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/mi/minio-kes/package.nix
+Since upstream switched to weak linkage themselves, we can remove the assoicated patches.
 
-diff --git a/pkgs/by-name/mi/minio-kes/package.nix b/pkgs/by-name/mi/minio-kes/package.nix
-new file mode 100644
-index 000000000000..9f39826f4961
---- /dev/null
-+++ b/pkgs/by-name/mi/minio-kes/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  buildGo124Module,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+
-+buildGo124Module rec {
-+  pname = "minio-kes";
-+  version = "2025-03-12T09-35-18Z";
-+
-+  src = fetchFromGitHub {
-+    owner = "minio";
-+    repo = "kes";
-+    rev = version;
-+    hash = "sha256-S2RdYe07MbQ2xTJLOHYG7rHWxzEeZn6JwjyuWDbkTkY=";
-+  };
-+
-+  vendorHash = "sha256-+n1yiAD7STcf73fpkQEPczHK0Pv2ESkdBE8KA4pNsBk=";
-+
-+  meta = with lib; {
-+    homepage = "https://min.io/docs/kes/concepts/";
-+    description = "Key Managament Server for Object Storage and more";
-+    license = licenses.agpl3Plus;
-+    teams = [ teams.helsinki-systems ];
-+    mainProgram = "kes";
-+  };
-+}
+Additionally, the custom rust formatters have been removed upstream. This enables us to stop building the custom lldb and just use the matching version present in nixpkgs
+
+In the newer version, enum display is still slightly broken, but much better than on 1.10.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/403853
+base-commit: 22b819dfcd0d2aeb77d5eaa0d607624aa8a03dbf

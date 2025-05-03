@@ -1,27 +1,15 @@
-From: "hufman" <hufman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mopidy-argos: init at version 1.15.0
-Date: Tue, 29 Apr 2025 03:09:38 +0000
-Message-ID: <273471.rc2065329546@nixpkgs.nixlore.dev>
-In-Reply-To: <273471.rc2063167815@nixpkgs.nixlore.dev>
-References: <273471@nixpkgs.nixlore.dev> <273471.rc2063167815@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 11:00:45 +0000
+Message-ID: <273471.merged.1746270045@nixpkgs.nixlore.dev>
+In-Reply-To: <273471@nixpkgs.nixlore.dev>
+References: <273471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273471#discussion_r2065329546
-X-GitHub-Login: hufman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273471
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mopidy-argos/package.nix b/pkgs/by-name/mo/mopidy-argos/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  pname = "mopidy-argos";
-> +  version = "1.14.0";
-> +  pyproject = false; # Built with meson
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "orontee";
-> +    repo = "argos";
-> +    rev = "refs/tags/v${version}";
-
-Nifty, added that in
+Merged into master as 814ba5605f18cb359e0e4ff3128313a955aaab1a.

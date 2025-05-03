@@ -1,15 +1,15 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSEnv: PKG_CONFIG_PATH is not set properly
-Date: Sat, 03 May 2025 09:01:15 +0000
-Message-ID: <403540.c2848529911@nixpkgs.nixlore.dev>
-In-Reply-To: <403540@nixpkgs.nixlore.dev>
-References: <403540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
+Date: Sat, 03 May 2025 09:08:37 +0000
+Message-ID: <403126.c2848532795@nixpkgs.nixlore.dev>
+In-Reply-To: <403126@nixpkgs.nixlore.dev>
+References: <403126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403540#issuecomment-2848529911
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#issuecomment-2848532795
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, who is the maintainer for either `buildFHSEnv` or `pkg-config`. It looks like the `PKG_CONFIG_PATH` export was originally introduced in #14650 by @hrdinka, so he might have some insights. Also, pinging @Atemu and @K900 as the latest contributors to the relevant lines in `buildFHSEnv.nix`.
+OK I rebased to upstream `master` and updated to 8.2, will run the tests locally now.

@@ -1,34 +1,105 @@
-From: "Katherine Jamison" <axertheaxe@proton.me>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.14.4-lqx1 -> 6.14.5-lqx1
+Subject: [PATCH 1/6] conftest: cleanup and modernise
 Date: Sat, 03 May 2025 20:59:08 +0000
-Message-ID: <404004.patch.085fead86af4@nixpkgs.nixlore.dev>
-In-Reply-To: <404004@nixpkgs.nixlore.dev>
-References: <404004@nixpkgs.nixlore.dev>
+Message-ID: <404005.patch.7f6a5a6ed918@nixpkgs.nixlore.dev>
+In-Reply-To: <404005@nixpkgs.nixlore.dev>
+References: <404005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404004/commits/085fead86af438f1630ac95a62629d81569d6708
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/7f6a5a6ed918c3754827402adb25a354698b4c09
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/conftest/package.nix | 34 +++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 48f3594a8920..097259cf9c07 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -23,9 +23,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.14.4"; # lqx
-+      version = "6.14.5"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "1j255qi5r2y2n3dks50b2kna2qdm43skggjrgi362yjhb11psvw6"; # lqx
-+      sha256 = "18h9qxd1ljkqff4nh96nviqzhss2jzaia3h0wijwa6r7d5w4nk2z"; # lqx
-       isLqx = true;
-     };
+diff --git a/pkgs/by-name/co/conftest/package.nix b/pkgs/by-name/co/conftest/package.nix
+index 409fd6999a5d..6878520d44c6 100644
+--- a/pkgs/by-name/co/conftest/package.nix
++++ b/pkgs/by-name/co/conftest/package.nix
+@@ -3,16 +3,18 @@
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "conftest";
+   version = "0.59.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-policy-agent";
+     repo = "conftest";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-bmZp1cPNTm6m30YxjlWdnfv2437nDXH+taDNFZ0OKIY=";
    };
+   vendorHash = "sha256-aPvGbtAucb9OdcydO4dMLJrrM3XretPI7zyJULlm1fg=";
+@@ -20,17 +22,13 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/open-policy-agent/conftest/internal/commands.version=${version}"
++    "-X github.com/open-policy-agent/conftest/internal/commands.version=${finalAttrs.version}"
+   ];
+ 
+   nativeBuildInputs = [
+     installShellFiles
+   ];
+ 
+-  preCheck = ''
+-    export HOME="$(mktemp -d)"
+-  '';
+-
+   postInstall = ''
+     installShellCompletion --cmd conftest \
+       --bash <($out/bin/conftest completion bash) \
+@@ -38,19 +36,23 @@ buildGoModule rec {
+       --zsh <($out/bin/conftest completion zsh)
+   '';
+ 
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
+   doInstallCheck = true;
+-  installCheckPhase = ''
+-    export HOME="$(mktemp -d)"
+-    $out/bin/conftest --version | grep ${version} > /dev/null
+-  '';
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Write tests against structured configuration data";
+     mainProgram = "conftest";
+     downloadPage = "https://github.com/open-policy-agent/conftest";
+     homepage = "https://www.conftest.dev";
+-    changelog = "https://github.com/open-policy-agent/conftest/releases/tag/v${version}";
+-    license = licenses.asl20;
++    changelog = "https://github.com/open-policy-agent/conftest/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
+     longDescription = ''
+       Conftest helps you write tests against structured configuration data.
+       Using Conftest you can write tests for your Kubernetes configuration,
+@@ -61,9 +63,9 @@ buildGoModule rec {
+       assertions. You can read more about Rego in 'How do I write policies' in
+       the Open Policy Agent documentation.
+     '';
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       jk
+       yurrriq
+     ];
+   };
+-}
++})

@@ -1,39 +1,40 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qt6.qttools: fix cross compilation
-Date: Sat, 03 May 2025 07:07:21 +0000
-Message-ID: <403830.patch.33039560627e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qt6.qtwayland: fix cross compilation
+Date: Sat, 03 May 2025 07:07:22 +0000
+Message-ID: <403830.patch.3db367e4342d@nixpkgs.nixlore.dev>
 In-Reply-To: <403830@nixpkgs.nixlore.dev>
 References: <403830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403830/commits/33039560627e274aadffa0b85b81a6ff9651ad47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403830/commits/3db367e4342dd234d67a977d5bfeeda1fba15335
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qttools/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/qt-6/modules/qtwayland.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-index da5c50482588..a2b9a36da4ee 100644
---- a/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+index 791612abe8ab..ad5fdd6dfea9 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+@@ -1,4 +1,6 @@
  {
 +  pkgsBuildBuild,
-   qtModule,
-   stdenv,
++  stdenv,
    lib,
-@@ -20,6 +21,10 @@ qtModule {
-     qtbase
-     qtdeclarative
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
+   qtModule,
+   qtbase,
+@@ -38,6 +40,10 @@ qtModule {
+   buildInputs = [ libdrm ];
+   nativeBuildInputs = [ pkg-config ];
+ 
 +  cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    "-DQt6LinguistTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6LinguistTools"
-+    "-DQt6ToolsTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6ToolsTools"
++    "-DQt6WaylandScannerTools_DIR=${pkgsBuildBuild.qt6.qtwayland}/lib/cmake/Qt6WaylandScannerTools"
 +  ];
-   patches = [
-     ./paths.patch
-   ];
++
+   meta = {
+     platforms = lib.platforms.unix;
+     badPlatforms = lib.platforms.darwin;

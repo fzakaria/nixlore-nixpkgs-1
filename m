@@ -1,48 +1,142 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bluebubbles: init at 1.15.4
-Date: Sat, 03 May 2025 03:59:10 +0000
-Message-ID: <403810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dart.objectbox_flutter_libs: init
+Date: Sat, 03 May 2025 03:59:11 +0000
+Message-ID: <403810.patch.f062017c402a@nixpkgs.nixlore.dev>
+In-Reply-To: <403810@nixpkgs.nixlore.dev>
+References: <403810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403810/commits/f062017c402a8cfad973a7737dbf236c4fb239ba
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not familiar with this application and do not have an API KEY. Someone else needs to test it.
-Resolves #236891
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../dart/package-source-builders/default.nix  |  1 +
+ .../objectbox_flutter_libs/CMakeLists.patch   | 46 +++++++++++++++++
+ .../objectbox_flutter_libs/default.nix        | 50 +++++++++++++++++++
+ 3 files changed, 97 insertions(+)
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/CMakeLists.patch
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403810
-base-commit: 4a3f7c41c0b9e9bc6cd66463d0ea8ef120b5ddd4
+diff --git a/pkgs/development/compilers/dart/package-source-builders/default.nix b/pkgs/development/compilers/dart/package-source-builders/default.nix
+index 9a6fcc606e1b..5197224788ef 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/default.nix
+@@ -12,6 +12,7 @@
+   media_kit_libs_linux = callPackage ./media_kit_libs_linux { };
+   metadata_god = callPackage ./metadata_god { };
+   olm = callPackage ./olm { };
++  objectbox_flutter_libs = callPackage ./objectbox_flutter_libs { };
+   pdfrx = callPackage ./pdfrx { };
+   printing = callPackage ./printing { };
+   rhttp = callPackage ./rhttp { };
+diff --git a/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/CMakeLists.patch b/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/CMakeLists.patch
+new file mode 100644
+index 000000000000..386a8aa4cfa3
+--- /dev/null
++++ b/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/CMakeLists.patch
+@@ -0,0 +1,46 @@
++--- old/linux/CMakeLists.txt
+++++ new/linux/CMakeLists.txt
++@@ -41,35 +41,6 @@
++ target_link_libraries(${PLUGIN_NAME} PRIVATE flutter)
++ target_link_libraries(${PLUGIN_NAME} PRIVATE PkgConfig::GTK)
++
++-# ----------------------------------------------------------------------
++-# Download and add objectbox-c prebuilt library.
++-
++-set(OBJECTBOX_VERSION 4.0.2)
++-
++-set(OBJECTBOX_ARCH ${CMAKE_SYSTEM_PROCESSOR})
++-if (${OBJECTBOX_ARCH} MATCHES "x86_64")
++-    set(OBJECTBOX_ARCH x64)
++-elseif (${OBJECTBOX_ARCH} MATCHES "^arm64" OR ${OBJECTBOX_ARCH} MATCHES "^armv8")
++-    set(OBJECTBOX_ARCH aarch64)
++-elseif (${OBJECTBOX_ARCH} MATCHES "^armv7")
++-    set(OBJECTBOX_ARCH armv7hf)
++-elseif (${OBJECTBOX_ARCH} MATCHES "^arm")
++-    set(OBJECTBOX_ARCH armv6hf)
++-endif ()
++-
++-include(FetchContent)
++-FetchContent_Declare(
++-    objectbox-download
++-    URL https://github.com/objectbox/objectbox-c/releases/download/v${OBJECTBOX_VERSION}/objectbox-linux-${OBJECTBOX_ARCH}.tar.gz
++-)
++-
++-FetchContent_GetProperties(objectbox-download)
++-if(NOT objectbox-download_POPULATED)
++-  FetchContent_Populate(objectbox-download)
++-endif()
++-
++-# ----------------------------------------------------------------------
++-
++ # List of absolute paths to libraries that should be bundled with the plugin.
++ # This list could contain prebuilt libraries, or libraries created by an
++ # external build triggered from this build file.
++@@ -77,6 +48,6 @@
++ # Note: do not link the ObjectBox C library; the Dart library looks for it in a lib subfolder
++ # where flutter build puts it when added below.
++ set(objectbox_flutter_libs_bundled_libraries
++-    "${objectbox-download_SOURCE_DIR}/lib/${CMAKE_SHARED_LIBRARY_PREFIX}objectbox${CMAKE_SHARED_LIBRARY_SUFFIX}"
+++    "@OBJECTBOX_SHARED_LIBRARY@"
++     PARENT_SCOPE
++ )
+diff --git a/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/default.nix
+new file mode 100644
+index 000000000000..111f5244f34d
+--- /dev/null
++++ b/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  replaceVars,
++}:
++
++{ version, src, ... }:
++
++let
++  selectSystem =
++    attrs:
++    attrs.${stdenv.hostPlatform.system}
++      or (throw "objectbox_flutter_libs: ${stdenv.hostPlatform.system} is not supported");
++
++  arch = selectSystem {
++    x86_64-linux = "x64";
++    aarch64-linux = "aarch64";
++  };
++
++  objectbox-sync = fetchzip {
++    url = "https://github.com/objectbox/objectbox-c/releases/download/v4.0.2/objectbox-sync-linux-${arch}.tar.gz";
++    hash = selectSystem {
++      x86_64-linux = "sha256-VXTuCYg0ZItK+lAs7xkNlxO0rUPnbRZOP5RAXbcRyjM=";
++      aarch64-linux = "sha256-kNlrBRR/qDEhdU34f4eDQLgYkYAIfFC8/of4rgL+m6k=";
++    };
++    stripRoot = false;
++  };
++in
++stdenv.mkDerivation {
++  pname = "objectbox_flutter_libs";
++  inherit version src;
++  inherit (src) passthru;
++
++  patches = [
++    (replaceVars ./CMakeLists.patch {
++      OBJECTBOX_SHARED_LIBRARY = "${objectbox-sync}/lib/libobjectbox.so";
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r . $out
++
++    runHook postInstall
++  '';
++
++  meta.sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++}

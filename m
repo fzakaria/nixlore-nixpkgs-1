@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: move postStart into separate unit
-Date: Sat, 03 May 2025 14:47:38 +0000
-Message-ID: <403645.rc2072408795@nixpkgs.nixlore.dev>
-In-Reply-To: <403645.patch.9656e1aa9d46@nixpkgs.nixlore.dev>
-References: <403645@nixpkgs.nixlore.dev> <403645.patch.9656e1aa9d46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openclonk: fix build
+Date: Sat, 03 May 2025 14:48:02 +0000
+Message-ID: <403871.rc2072408822@nixpkgs.nixlore.dev>
+In-Reply-To: <403871.patch.18abb047dfbc@nixpkgs.nixlore.dev>
+References: <403871@nixpkgs.nixlore.dev> <403871.patch.18abb047dfbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#discussion_r2072408795
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403871#discussion_r2072408822
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -718,12 +718,23 @@ in
+> diff --git a/pkgs/by-name/op/openclonk/package.nix b/pkgs/by-name/op/openclonk/package.nix
+> @@ -62,9 +62,14 @@ stdenv.mkDerivation {
 > [...]
->      systemd.services.postgresql = {
->        description = "PostgreSQL Server";
->  
-> -      wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
->  
-> +      # To trigger the .target also on "systemctl start postgresql".
-> +      bindsTo = [ "postgresql.target" ];
+> -    ln -sv ${soundtrack_src} $out/share/games/openclonk/Music.ocg
+> -  '';
+> +  postInstall =
+> +    ''
+> +      mv $out/games/openclonk $out/bin
+> +      rm -r $out/games
+> +    ''
+> +    + lib.optionalString enableSoundtrack ''
 
-Doesn't this result in a dependency cycle?
+would it be better to just keep the soundtrack in the postInstall without the `lib.optionalString` ?

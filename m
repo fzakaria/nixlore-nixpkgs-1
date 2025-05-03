@@ -1,77 +1,87 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ferretdb: use `versionCheckHook`, modernise, cleanup
-Date: Sat, 03 May 2025 20:59:12 +0000
-Message-ID: <404005.patch.1cb9626f62a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] oras: use `versionCheckHook`, modernise, cleanup
+Date: Sat, 03 May 2025 20:59:13 +0000
+Message-ID: <404005.patch.b0e3140841e2@nixpkgs.nixlore.dev>
 In-Reply-To: <404005@nixpkgs.nixlore.dev>
 References: <404005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/1cb9626f62a166b4d07763abc53c8f5ac8d3c3e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/b0e3140841e20018df3cf42a353b3d5336319334
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/ferretdb/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/or/oras/package.nix | 32 +++++++++++---------------------
+ 1 file changed, 11 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/fe/ferretdb/package.nix b/pkgs/by-name/fe/ferretdb/package.nix
-index 438365de4091..6dbd19811140 100644
---- a/pkgs/by-name/fe/ferretdb/package.nix
-+++ b/pkgs/by-name/fe/ferretdb/package.nix
-@@ -3,21 +3,22 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nixosTests,
+diff --git a/pkgs/by-name/or/oras/package.nix b/pkgs/by-name/or/oras/package.nix
+index da05223e2f2f..b8ae0063f634 100644
+--- a/pkgs/by-name/or/oras/package.nix
++++ b/pkgs/by-name/or/oras/package.nix
+@@ -5,16 +5,17 @@
+   installShellFiles,
+   testers,
+   oras,
 +  versionCheckHook,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "ferretdb";
-   version = "1.24.0";
+   pname = "oras";
+   version = "1.2.3";
  
    src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
+     owner = "oras-project";
+     repo = "oras";
 -    rev = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-WMejspnk2PvJhvNGi4h+DF+fzipuOMcS1QWim5DnAhQ=";
+     hash = "sha256-IXIw2prApg5iL3BPbOY4x09KjyhFvKofgfz2L6UXKR8=";
    };
  
-   postPatch = ''
--    echo v${version} > build/version/version.txt
-+    echo v${finalAttrs.version} > build/version/version.txt
-     echo nixpkgs     > build/version/package.txt
+@@ -27,7 +28,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X oras.land/oras/internal/version.Version=${version}"
++    "-X oras.land/oras/internal/version.Version=${finalAttrs.version}"
+     "-X oras.land/oras/internal/version.BuildMetadata="
+     "-X oras.land/oras/internal/version.GitTreeState=clean"
+   ];
+@@ -40,29 +41,18 @@ buildGoModule rec {
    '';
  
-@@ -32,22 +33,21 @@ buildGoModule rec {
- 
-   # the binary panics if something required wasn't set during compilation
    doInstallCheck = true;
 -  installCheckPhase = ''
--    $out/bin/ferretdb --version | grep ${version}
--  '';
+-    runHook preInstallCheck
 +  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
++  versionCheckProgramArg = "version";
  
-   passthru.tests = nixosTests.ferretdb;
- 
+-    $out/bin/oras --help
+-    $out/bin/oras version | grep "${version}"
+-
+-    runHook postInstallCheck
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = oras;
+-    command = "oras version";
+-  };
+-
 -  meta = with lib; {
 +  meta = {
-     description = "Truly Open Source MongoDB alternative";
-     mainProgram = "ferretdb";
--    changelog = "https://github.com/FerretDB/FerretDB/releases/tag/v${version}";
-+    changelog = "https://github.com/FerretDB/FerretDB/releases/tag/v${finalAttrs.version}";
-     homepage = "https://www.ferretdb.com/";
+     homepage = "https://oras.land/";
+-    changelog = "https://github.com/oras-project/oras/releases/tag/v${version}";
++    changelog = "https://github.com/oras-project/oras/releases/tag/v${finalAttrs.version}";
+     description = "ORAS project provides a way to push and pull OCI Artifacts to and from OCI Registries";
+     mainProgram = "oras";
 -    license = licenses.asl20;
 -    maintainers = with maintainers; [
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
-       dit7ya
-       noisersup
-       julienmalka
+       jk
+       developer-guy
      ];
    };
 -}

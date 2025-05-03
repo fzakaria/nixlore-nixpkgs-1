@@ -1,30 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
-Date: Sat, 03 May 2025 04:09:54 +0000
-Message-ID: <403805.c2848416717@nixpkgs.nixlore.dev>
-In-Reply-To: <403805@nixpkgs.nixlore.dev>
-References: <403805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluebubbles: init at 1.15.4
+Date: Sat, 03 May 2025 04:10:00 +0000
+Message-ID: <403810.c2848416768@nixpkgs.nixlore.dev>
+In-Reply-To: <403810@nixpkgs.nixlore.dev>
+References: <403810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2848416717
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403810#issuecomment-2848416768
+X-GitHub-Login: zacharyweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403805`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- otfcc
-
-  :white_check_mark: 1 package built:
-
-- premake5
+Will test tomorrow morning ET, thanks for your work on this!

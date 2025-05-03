@@ -1,47 +1,75 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kquickimageedit: 0.3.0 -> 0.5.1
-Date: Sat, 03 May 2025 00:50:18 +0000
-Message-ID: <403789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kquickimageedit: 0.3.0 -> 0.5.1
+Date: Sat, 03 May 2025 00:50:19 +0000
+Message-ID: <403789.patch.95f9536e3026@nixpkgs.nixlore.dev>
+In-Reply-To: <403789@nixpkgs.nixlore.dev>
+References: <403789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403789/commits/95f9536e3026f9c29143ef74a5503bf5ee4359c9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://invent.kde.org/libraries/kquickimageeditor/-/compare/v0.3.0...v0.5.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/kquickimageedit/default.nix     | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403789
-base-commit: 7a2622e2c0dbad5c4493cb268aba12896e28b008
+diff --git a/pkgs/development/libraries/kquickimageedit/default.nix b/pkgs/development/libraries/kquickimageedit/default.nix
+index 358105ed2c1b..4c9850dbff73 100644
+--- a/pkgs/development/libraries/kquickimageedit/default.nix
++++ b/pkgs/development/libraries/kquickimageedit/default.nix
+@@ -2,36 +2,39 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
+-  extra-cmake-modules,
+   qtbase,
+   qtdeclarative,
++  kdePackages,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kquickimageeditor";
+-  version = "0.3.0";
++  version = "0.5.1";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "libraries";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-+BByt07HMb4u6j9bVZqkUPvyRaElKvJ2MjKlPakL87E=";
++    repo = "kquickimageeditor";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8TJBg42E9lNbLpihjtc5Z/drmmSGQmic8yO45yxSNQ4=";
+   };
+ 
+-  nativeBuildInputs = [ extra-cmake-modules ];
++  nativeBuildInputs = [ kdePackages.extra-cmake-modules ];
++
+   buildInputs = [
+     qtbase
+     qtdeclarative
+   ];
++
+   cmakeFlags = [ "-DQT_MAJOR_VERSION=${lib.versions.major qtbase.version}" ];
++
+   dontWrapQtApps = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Set of QtQuick components providing basic image editing capabilities";
+     homepage = "https://invent.kde.org/libraries/kquickimageeditor";
+-    license = licenses.lgpl21Plus;
+-    platforms = platforms.unix;
+-    badPlatforms = platforms.darwin;
++    license = lib.licenses.lgpl21Plus;
++    platforms = lib.platforms.unix;
++    badPlatforms = lib.platforms.darwin;
+   };
+-}
++})

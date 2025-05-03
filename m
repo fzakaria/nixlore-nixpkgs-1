@@ -1,15 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.constantdict: init at 2025.1.1; python312Packages.codepy: 2019.1 -> 2025.1; python312Packages.loopy: 2024.1 -> 2025.1
-Date: Sat, 03 May 2025 02:53:07 +0000
-Message-ID: <403091.c2848386689@nixpkgs.nixlore.dev>
-In-Reply-To: <403091@nixpkgs.nixlore.dev>
-References: <403091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kryptor: mark as broken on darwin
+Date: Sat, 03 May 2025 02:55:40 +0000
+Message-ID: <403440.r2813125843@nixpkgs.nixlore.dev>
+In-Reply-To: <403440@nixpkgs.nixlore.dev>
+References: <403440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403091#issuecomment-2848386689
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403440#pullrequestreview-2813125843
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test use pocl as its backend. It will use cpu only in sandbox environment, some tests might not pass for specific cpu, maybe add more disabledTest?
+Approved.
+
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

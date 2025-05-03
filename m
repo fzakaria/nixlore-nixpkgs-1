@@ -1,48 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apsystems-ez1: 2.4.0 -> 2.6.0
-Date: Sat, 03 May 2025 13:25:47 +0000
-Message-ID: <403922.patch.081e8f91f13b@nixpkgs.nixlore.dev>
-In-Reply-To: <403922@nixpkgs.nixlore.dev>
-References: <403922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-seek: init at 0.1.0
+Date: Sat, 03 May 2025 13:28:49 +0000
+Message-ID: <403577.r2813233968@nixpkgs.nixlore.dev>
+In-Reply-To: <403577@nixpkgs.nixlore.dev>
+References: <403577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403922/commits/081e8f91f13bbbeaad2a6f9bffd4f11e669d9c5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403577#pullrequestreview-2813233968
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apsystems-ez1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/apsystems-ez1/default.nix b/pkgs/development/python-modules/apsystems-ez1/default.nix
-index fe90d1d9db6f..255f33b8b188 100644
---- a/pkgs/development/python-modules/apsystems-ez1/default.nix
-+++ b/pkgs/development/python-modules/apsystems-ez1/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "apsystems-ez1";
--  version = "2.4.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SonnenladenGmbH";
-     repo = "APsystems-EZ1-API";
-     tag = version;
--    hash = "sha256-H4vhF4CgZmKmBF+v6SpnpIOlPBkFLL50W+Ua+gDr/7I=";
-+    hash = "sha256-/dseMzi92qlual+L6v6Cl5Xd4U9c7SPdclmTSQTVor0=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/SonnenladenGmbH/APsystems-EZ1-API/releases/tag/${version}";
-+    changelog = "https://github.com/SonnenladenGmbH/APsystems-EZ1-API/releases/tag/${src.tag}";
-     description = "Streamlined interface for interacting with the local API of APsystems EZ1 Microinverters.";
-     homepage = "https://github.com/SonnenladenGmbH/APsystems-EZ1-API";
-     license = lib.licenses.mit;
+tested on `x86_64-linux`
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

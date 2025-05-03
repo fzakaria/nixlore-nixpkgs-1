@@ -1,49 +1,79 @@
-From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
+From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flips: Darwin support
-Date: Sat, 03 May 2025 07:42:28 +0000
-Message-ID: <403838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flips: Darwin support
+Date: Sat, 03 May 2025 07:42:29 +0000
+Message-ID: <403838.patch.e99e423033f2@nixpkgs.nixlore.dev>
+In-Reply-To: <403838@nixpkgs.nixlore.dev>
+References: <403838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403838/commits/e99e423033f269c943ec925560b54379b0d21b82
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets the Floating IPS patcher be built on Darwin.
-
-I added a `withGTK3` option to toggle whether to build the GTK3 GUI, set to off by default on Darwin which follows what upstream's build script does, although it can be built.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flips/package.nix | 31 ++++++++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/403838
-base-commit: fa5902a41bb983c5dba2307d2b23ca0b97d52241
+diff --git a/pkgs/by-name/fl/flips/package.nix b/pkgs/by-name/fl/flips/package.nix
+index 6ba965db41c2..c7a629ca7a42 100644
+--- a/pkgs/by-name/fl/flips/package.nix
++++ b/pkgs/by-name/fl/flips/package.nix
+@@ -2,9 +2,12 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  gtk3,
+   libdivsufsort,
+   pkg-config,
++
++  withGTK3 ? !stdenv.hostPlatform.isDarwin,
++  gtk3,
++  llvmPackages,
+   wrapGAppsHook3,
+ }:
+ 
+@@ -21,24 +24,34 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    wrapGAppsHook3
+-  ];
++  ] ++ lib.optional withGTK3 wrapGAppsHook3;
+ 
+-  buildInputs = [
+-    gtk3
+-    libdivsufsort
+-  ];
++  buildInputs =
++    [
++      libdivsufsort
++    ]
++    ++ lib.optional withGTK3 gtk3
++    ++ lib.optional (withGTK3 && stdenv.hostPlatform.isDarwin) llvmPackages.openmp;
+ 
+   patches = [ ./use-system-libdivsufsort.patch ];
+ 
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "TARGET=${if withGTK3 then "gtk" else "cli"}"
++  ];
++
++  installPhase = lib.optionalString (!withGTK3) ''
++    runHook preInstall
++    install -Dm755 flips -t $out/bin
++    runHook postInstall
++  '';
+ 
+   meta = {
+     description = "Patcher for IPS and BPS files";
+     homepage = "https://github.com/Alcaro/Flips";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ aleksana ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+     mainProgram = "flips";
+   };
+ }

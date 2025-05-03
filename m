@@ -1,71 +1,78 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] atlantis: use `versionCheckHook`
-Date: Sat, 03 May 2025 20:59:11 +0000
-Message-ID: <404005.patch.e547f4f252b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ferretdb: use `versionCheckHook`, modernise, cleanup
+Date: Sat, 03 May 2025 20:59:12 +0000
+Message-ID: <404005.patch.1cb9626f62a1@nixpkgs.nixlore.dev>
 In-Reply-To: <404005@nixpkgs.nixlore.dev>
 References: <404005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/e547f4f252b9ba059427495ca1d892be6d985112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005/commits/1cb9626f62a166b4d07763abc53c8f5ac8d3c3e2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/at/atlantis/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/by-name/fe/ferretdb/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
-index a6872325b99d..57b74162f0b3 100644
---- a/pkgs/by-name/at/atlantis/package.nix
-+++ b/pkgs/by-name/at/atlantis/package.nix
-@@ -2,20 +2,22 @@
-   lib,
+diff --git a/pkgs/by-name/fe/ferretdb/package.nix b/pkgs/by-name/fe/ferretdb/package.nix
+index 438365de4091..6dbd19811140 100644
+--- a/pkgs/by-name/fe/ferretdb/package.nix
++++ b/pkgs/by-name/fe/ferretdb/package.nix
+@@ -3,21 +3,22 @@
    buildGoModule,
    fetchFromGitHub,
+   nixosTests,
 +  versionCheckHook,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "atlantis";
-   version = "0.34.0";
+   pname = "ferretdb";
+   version = "1.24.0";
  
    src = fetchFromGitHub {
-     owner = "runatlantis";
-     repo = "atlantis";
+     owner = "FerretDB";
+     repo = "FerretDB";
 -    rev = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-2xgU3H6X9EcbySV9RXN5oCn+7EkfdwebeYsL5+Vl69E=";
+     hash = "sha256-WMejspnk2PvJhvNGi4h+DF+fzipuOMcS1QWim5DnAhQ=";
    };
-+
-   ldflags = [
--    "-X=main.version=${version}"
-+    "-X=main.version=${finalAttrs.version}"
-     "-X=main.date=1970-01-01T00:00:00Z"
-   ];
  
-@@ -24,15 +26,15 @@ buildGoModule rec {
-   subPackages = [ "." ];
+   postPatch = ''
+-    echo v${version} > build/version/version.txt
++    echo v${finalAttrs.version} > build/version/version.txt
+     echo nixpkgs     > build/version/package.txt
+   '';
  
+@@ -32,22 +33,21 @@ buildGoModule rec {
+ 
+   # the binary panics if something required wasn't set during compilation
    doInstallCheck = true;
 -  installCheckPhase = ''
--    $out/bin/atlantis version | grep ${version} > /dev/null
+-    $out/bin/ferretdb --version | grep ${version}
 -  '';
 +  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/atlantis";
-+  versionCheckProgramArg = "version";
++  versionCheckProgramArg = "--version";
+ 
+   passthru.tests = nixosTests.ferretdb;
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/runatlantis/atlantis";
-     description = "Terraform Pull Request Automation";
-     mainProgram = "atlantis";
+     description = "Truly Open Source MongoDB alternative";
+     mainProgram = "ferretdb";
+-    changelog = "https://github.com/FerretDB/FerretDB/releases/tag/v${version}";
++    changelog = "https://github.com/FerretDB/FerretDB/releases/tag/v${finalAttrs.version}";
+     homepage = "https://www.ferretdb.com/";
 -    license = licenses.asl20;
--    maintainers = with maintainers; [ jpotier ];
+-    maintainers = with maintainers; [
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ jpotier ];
++    maintainers = with lib.maintainers; [
+       dit7ya
+       noisersup
+       julienmalka
+     ];
    };
 -}
 +})

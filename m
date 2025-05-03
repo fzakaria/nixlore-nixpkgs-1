@@ -1,33 +1,26 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ratman: fix src hash
-Date: Sat, 03 May 2025 11:34:17 +0000
-Message-ID: <403897.patch.fbd49ee83e95@nixpkgs.nixlore.dev>
-In-Reply-To: <403897@nixpkgs.nixlore.dev>
-References: <403897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-converter: init at 0-unstable-2025-04-14
+Date: Sat, 03 May 2025 11:39:20 +0000
+Message-ID: <403576.c2848584198@nixpkgs.nixlore.dev>
+In-Reply-To: <403576@nixpkgs.nixlore.dev>
+References: <403576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403897/commits/fbd49ee83e956de389edd9568340b5ad96295e1a
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403576#issuecomment-2848584198
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ratman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/ratman/package.nix b/pkgs/by-name/ra/ratman/package.nix
-index 09e8b91d7568..e9f79baa9a6f 100644
---- a/pkgs/by-name/ra/ratman/package.nix
-+++ b/pkgs/by-name/ra/ratman/package.nix
-@@ -19,8 +19,8 @@ rustPlatform.buildRustPackage rec {
-     domain = "codeberg.org";
-     owner = "irdest";
-     repo = "irdest";
--    rev = "${version}";
--    sha256 = "sha256-OuKUZSvIUekhbe1LoEFBL8+sU2KLXBsp1JCEEuxkUlk=";
-+    tag = "${version}";
-+    hash = "sha256-rdKfKbikyqs0Y/y9A8XRVSKenjHD5rS3blxwy98Tvmg=";
-   };
- 
-   useFetchCargoVendor = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403576`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-converter

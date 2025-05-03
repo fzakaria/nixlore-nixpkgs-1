@@ -1,47 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.2.0 -> 0.2.1
-Date: Sat, 03 May 2025 08:06:02 +0000
-Message-ID: <403832.c2848499040@nixpkgs.nixlore.dev>
-In-Reply-To: <403832@nixpkgs.nixlore.dev>
-References: <403832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] artisan: 3.1.2 -> 3.1.4 to fix build
+Date: Sat, 03 May 2025 08:06:28 +0000
+Message-ID: <403636.c2848499582@nixpkgs.nixlore.dev>
+In-Reply-To: <403636@nixpkgs.nixlore.dev>
+References: <403636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403832#issuecomment-2848499040
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403636#issuecomment-2848499582
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Thanks for creating issue in upstream!
+I've rebased on to current master branch to fix failing CI
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 403832`
+Command: `nixpkgs-review pr 403636`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- just-lsp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
+- artisan

@@ -1,12 +1,12 @@
 From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libconfig: backport test fix for 32-bit systems
-Date: Sat, 03 May 2025 05:32:08 +0000
-Message-ID: <403543.r2813160329@nixpkgs.nixlore.dev>
-In-Reply-To: <403543@nixpkgs.nixlore.dev>
-References: <403543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libiec61850: Add mbedtls support
+Date: Sat, 03 May 2025 05:33:44 +0000
+Message-ID: <403075.r2813160535@nixpkgs.nixlore.dev>
+In-Reply-To: <403075@nixpkgs.nixlore.dev>
+References: <403075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403543#pullrequestreview-2813160329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403075#pullrequestreview-2813160535
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,31 @@
-From: "c3n21" <c3n21@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] feat(node-packages): verdaccio
-Date: Sat, 03 May 2025 08:08:18 +0000
-Message-ID: <398441.c2848501861@nixpkgs.nixlore.dev>
-In-Reply-To: <398441@nixpkgs.nixlore.dev>
-References: <398441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-parallel-executor: init at 0.3.0
+Date: Sat, 03 May 2025 13:10:31 +0000
+Message-ID: <398423.rc2072392400@nixpkgs.nixlore.dev>
+In-Reply-To: <398423.patch.6bd72ea41a2f@nixpkgs.nixlore.dev>
+References: <398423@nixpkgs.nixlore.dev> <398423.patch.6bd72ea41a2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398441#issuecomment-2848501861
-X-GitHub-Login: c3n21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398423#discussion_r2072392400
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to this https://github.com/NixOS/nixpkgs/pull/399404#issuecomment-2840017514 comment I could package Verdaccio at 6.1.2 successfully
+> diff --git a/pkgs/development/python-modules/colcon-parallel-executor/default.nix b/pkgs/development/python-modules/colcon-parallel-executor/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  setuptools,
+> +  scspell,
+> +  writableTmpDirAsHomeHook,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "colcon-parallel-executor";
+> +  version = "0.3.0";
+
+```suggestion
+  version = "0.3.0";
+  pyproject = true;
+
+```

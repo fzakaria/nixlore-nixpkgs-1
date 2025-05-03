@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LPCNet: drop
-Date: Sat, 03 May 2025 19:32:20 +0000
-Message-ID: <403914.r2813292931@nixpkgs.nixlore.dev>
-In-Reply-To: <403914@nixpkgs.nixlore.dev>
-References: <403914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.asyncpraw: init at 7.8.1
+Date: Sat, 03 May 2025 19:35:54 +0000
+Message-ID: <403929.rc2072453395@nixpkgs.nixlore.dev>
+In-Reply-To: <403929.patch.504bb7135483@nixpkgs.nixlore.dev>
+References: <403929@nixpkgs.nixlore.dev> <403929.patch.504bb7135483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403914#pullrequestreview-2813292931
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403929#discussion_r2072453395
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/asyncpraw/default.nix b/pkgs/development/python-modules/asyncpraw/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    repo = "asyncpraw";
+> +    tag = "v${version}";
+> +    hash = "sha256-glWAQoUjMFbjU3C4+MGuRGSGJS9mun15+6udMPCf9nU=";
+> +  };
+> +
+> +  patches = [
+> +    ./relax_aiosqlite_version.patch
+> +  ];
 
-This is so weird - @illdefined has contributed `lpcnetfreedv` in #142368 and I'm surprised they missed that LPCNet was already available in Nixpkgs since #316920 ...
-
-I have several comments on the `lpcnetfreedv` expression, and I think that _it_ should be removed and LPCNet should be kept and potentially could be updated to `0.5-unstable-2025-01-19`.
+you can and should use `pythonRelaxDeps` for this instead

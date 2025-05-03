@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.2.0 -> 0.2.1
-Date: Sat, 03 May 2025 08:07:25 +0000
-Message-ID: <403832.merged.1746259645@nixpkgs.nixlore.dev>
-In-Reply-To: <403832@nixpkgs.nixlore.dev>
-References: <403832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.13.4 -> 0.13.5
+Date: Sat, 03 May 2025 08:10:26 +0000
+Message-ID: <403831.r2813184225@nixpkgs.nixlore.dev>
+In-Reply-To: <403831@nixpkgs.nixlore.dev>
+References: <403831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403832
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403831#pullrequestreview-2813184225
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61df0c0c2e37f22b03e15249ddf3ae7de40b774b.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

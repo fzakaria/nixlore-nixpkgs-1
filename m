@@ -1,55 +1,86 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.devtools: fix build
-Date: Sat, 03 May 2025 23:34:28 +0000
-Message-ID: <404022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.devtools: fix build
+Date: Sat, 03 May 2025 23:34:29 +0000
+Message-ID: <404022.patch.0d6c1a271b88@nixpkgs.nixlore.dev>
+In-Reply-To: <404022@nixpkgs.nixlore.dev>
+References: <404022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404022/commits/0d6c1a271b888ab4333029217e639ba9d425f841
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/294880588/nixlog/2
-
-- A test currently fails on Python 3.13 due to a change in the default behavior of `ast.dump`.
-- Submitted a patch upstream.
-- Added the patch to the Nix package for now to fix the build.
-
-Upstream patch: https://github.com/samuelcolvin/python-devtools/pull/166
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/devtools/default.nix       |  5 +++
+ .../devtools/fix-test-ast-expr.patch          | 44 +++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/devtools/fix-test-ast-expr.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404022
-base-commit: 588e00999c3491111cfc52d4e65e08448151fafd
+diff --git a/pkgs/development/python-modules/devtools/default.nix b/pkgs/development/python-modules/devtools/default.nix
+index f9f97f51325c..c29b405339b4 100644
+--- a/pkgs/development/python-modules/devtools/default.nix
++++ b/pkgs/development/python-modules/devtools/default.nix
+@@ -25,6 +25,11 @@ buildPythonPackage rec {
+     hash = "sha256-1HFbNswdKa/9cQX0Gf6lLW1V5Kt/N4X6/5kQDdzp1Wo=";
+   };
+ 
++  patches = [
++    # https://github.com/samuelcolvin/python-devtools/pull/166
++    ./fix-test-ast-expr.patch
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail 'asttokens>=2.0.0,<3.0.0' 'asttokens>=2.0.0' \
+diff --git a/pkgs/development/python-modules/devtools/fix-test-ast-expr.patch b/pkgs/development/python-modules/devtools/fix-test-ast-expr.patch
+new file mode 100644
+index 000000000000..d9f003c6bf26
+--- /dev/null
++++ b/pkgs/development/python-modules/devtools/fix-test-ast-expr.patch
+@@ -0,0 +1,44 @@
++From 7a95b33f8fe9b2d426c2680291ccbae2e973faa0 Mon Sep 17 00:00:00 2001
++From: Tom Hunze <dev@thunze.de>
++Date: Sun, 4 May 2025 00:49:57 +0200
++Subject: [PATCH] Fix `test_ast_expr` for Python 3.13
++
++---
++ tests/test_prettier.py | 17 +++++++++++++++++
++ 1 file changed, 17 insertions(+)
++
++diff --git a/tests/test_prettier.py b/tests/test_prettier.py
++index 298dc58..0f24756 100644
++--- a/tests/test_prettier.py
+++++ b/tests/test_prettier.py
++@@ -486,6 +486,7 @@ class User(SQLAlchemyBase):
++ 
++ 
++ @pytest.mark.skipif(sys.version_info < (3, 9), reason='no indent on older versions')
+++@pytest.mark.skipif(sys.version_info >= (3, 13), reason='show_empty=False on newer versions')
++ def test_ast_expr():
++     assert pformat(ast.parse('print(1, 2, round(3))', mode='eval')) == (
++         "Expression("
++@@ -503,6 +504,22 @@ def test_ast_expr():
++     )
++ 
++ 
+++@pytest.mark.skipif(sys.version_info < (3, 13), reason='no show_empty on older versions')
+++def test_ast_expr_show_empty():
+++    assert pformat(ast.parse('print(1, 2, round(3))', mode='eval')) == (
+++        "Expression("
+++        "\n    body=Call("
+++        "\n        func=Name(id='print', ctx=Load()),"
+++        "\n        args=["
+++        "\n            Constant(value=1),"
+++        "\n            Constant(value=2),"
+++        "\n            Call("
+++        "\n                func=Name(id='round', ctx=Load()),"
+++        "\n                args=["
+++        "\n                    Constant(value=3)])]))"
+++    )
+++
+++
++ @pytest.mark.skipif(sys.version_info < (3, 9), reason='no indent on older versions')
++ def test_ast_module():
++     assert pformat(ast.parse('print(1, 2, round(3))')).startswith('Module(\n    body=[')

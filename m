@@ -1,27 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stork: fix build
-Date: Sat, 03 May 2025 19:33:58 +0000
-Message-ID: <403466.rc2072453185@nixpkgs.nixlore.dev>
-In-Reply-To: <403466.rc2072295391@nixpkgs.nixlore.dev>
-References: <403466@nixpkgs.nixlore.dev> <403466.rc2072295391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-04-22 -> 0-nightly-2025-05-01
+Date: Sat, 03 May 2025 20:03:51 +0000
+Message-ID: <403475.r2813297073@nixpkgs.nixlore.dev>
+In-Reply-To: <403475@nixpkgs.nixlore.dev>
+References: <403475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403466#discussion_r2072453185
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403475#pullrequestreview-2813297073
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/stork/default.nix b/pkgs/applications/misc/stork/default.nix
-> @@ -6,21 +6,26 @@
-> [...]
-> -  useFetchCargoVendor = true;
-> -  cargoHash = "sha256-nN2aNNBq2YDOY9H9682hvwrlI5WTg7s1EPi68UuBTBM=";
-> +  patches = [ ./update-wasm-bindgen.patch ];
-> +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    inherit (finalAttrs) src patches;
-> +    hash = "sha256-d6PLrs/n9riQ9oQTWn+6Ec1E5JhJZ7akDg8/UB21GzI=";
-> +  };
+Approved.
 
-Then it should be fine now?
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,36 +1,35 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] forgejo: 11.0.0 -> 11.0.1
-Date: Sat, 03 May 2025 13:21:01 +0000
-Message-ID: <403920.patch.814c5a93857d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] forgejo-lts: 7.0.14 -> 7.0.15
+Date: Sat, 03 May 2025 13:21:02 +0000
+Message-ID: <403920.patch.847a70736dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <403920@nixpkgs.nixlore.dev>
 References: <403920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403920/commits/814c5a93857d6ea84317898678275cad8772ea86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403920/commits/847a70736dd10d4c87f5e2c5c8dadb1a1c397a3f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/11.0.1.md
-(cherry picked from commit bdb6491f5cd4910ad7efc0ab338d6039fdb79ae9)
+https://codeberg.org/forgejo/forgejo/src/commit/37d566bdb0498317665b4c5b006ce602fb6f78e7/release-notes-published/7.0.15.md
 ---
- pkgs/by-name/fo/forgejo/package.nix | 6 +++---
+ pkgs/by-name/fo/forgejo/lts.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index d9b00bc3b22b..1001367ae32c 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
+diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
+index e89381e08b0b..ec77b4618ab4 100644
+--- a/pkgs/by-name/fo/forgejo/lts.nix
++++ b/pkgs/by-name/fo/forgejo/lts.nix
 @@ -1,8 +1,8 @@
  import ./generic.nix {
--  version = "11.0.0";
--  hash = "sha256-j/SmfWFfYDApqGXcH/gRF6c7gUCTkLYFTglgtdq9u/U=";
-+  version = "11.0.1";
-+  hash = "sha256-hsJfJOJ6mTIGGV+0YwSA9SYsLXxI1VTXzc+SyXJJ69Q=";
-   npmDepsHash = "sha256-laHHXq59/7+rJSYTD1Aq/AvFcio6vsnWkeV8enq3yTg=";
--  vendorHash = "sha256-REHrSuvAB5fbJ1WR+rggGZUSMy0FWnAkQQbTIqN2K2E=";
-+  vendorHash = "sha256-8fa6l89+6NhVsi6VuTvQs35E3HuiBFxM8NUQ/jzlzV0=";
-   lts = false;
+-  version = "7.0.14";
+-  hash = "sha256-DtGJStiXuJl0m4K6+DNxsBBaj9dB4bEmMqpGS3WGPD4=";
++  version = "7.0.15";
++  hash = "sha256-0kwp15tXh0ETCa5rJt+n5CUMnhAUfsI9/f4IgreHzI0=";
+   npmDepsHash = "sha256-R78/L6HS8pUNccrctBJ2E8ndS/RBHd+mTvl0JPoxr8Q=";
+-  vendorHash = "sha256-18tJJ3dBVR9d7PFBRFtOVVtZAcdKucmbOTXHdk7U89s=";
++  vendorHash = "sha256-rPI6ZhqGP3Q1LsvTD2AGhtJjd5eqs9zK/o1S3XlQ5vw=";
+   lts = true;
    nixUpdateExtraArgs = [
-     "--override-filename"
+     "--version-regex"

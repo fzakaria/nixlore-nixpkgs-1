@@ -1,47 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] action-validator: 0.6.0 -> 0.6.0-unstable-2025-02-16 to fix build
-Date: Sat, 03 May 2025 04:30:58 +0000
-Message-ID: <403812.c2848423804@nixpkgs.nixlore.dev>
-In-Reply-To: <403812@nixpkgs.nixlore.dev>
-References: <403812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Sat, 03 May 2025 04:31:31 +0000
+Message-ID: <403805.c2848424005@nixpkgs.nixlore.dev>
+In-Reply-To: <403805@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403812#issuecomment-2848423804
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2848424005
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+re: `nixpkgs-review`:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`otfcc` was already broken (https://hydra.nixos.org/build/295018511 
+ https://hydra.nixos.org/build/295018512).
 
-Command: `nixpkgs-review pr 403812`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- action-validator
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- action-validator
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- action-validator
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- action-validator
+`yojimbo` has its own ZHF fix at #403573

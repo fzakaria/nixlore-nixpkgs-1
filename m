@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "freyacodes" <freyacodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] artisan: 3.1.2 -> 3.1.4 to fix build
-Date: Sat, 03 May 2025 12:29:38 +0000
-Message-ID: <403636.c2848607258@nixpkgs.nixlore.dev>
-In-Reply-To: <403636@nixpkgs.nixlore.dev>
-References: <403636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poptracker: 0.30.1 -> 0.31.0
+Date: Sat, 03 May 2025 12:29:40 +0000
+Message-ID: <403757.r2813224812@nixpkgs.nixlore.dev>
+In-Reply-To: <403757@nixpkgs.nixlore.dev>
+References: <403757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403636#issuecomment-2848607258
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403757#pullrequestreview-2813224812
+X-GitHub-Login: freyacodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for creating issue in upstream!
+Approved.
 
-As mentioned in the upstream ticket - the proper "fix" would be to build this from source, I guess.
+Seems to work well. zlib looks to be a relevant addition
 
-That shouldn't block this PR, but it would be good to work towards that eventually.
+Reviewed-by: freyacodes <freyacodes@users.noreply.github.com>

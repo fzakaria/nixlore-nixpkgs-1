@@ -1,28 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hypercore: init at 11.7.0
-Date: Sat, 03 May 2025 02:58:55 +0000
-Message-ID: <403381.rc2072297333@nixpkgs.nixlore.dev>
-In-Reply-To: <403381.patch.a580c9b1b26a@nixpkgs.nixlore.dev>
-References: <403381@nixpkgs.nixlore.dev> <403381.patch.a580c9b1b26a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kryptor: mark as broken on darwin
+Date: Sat, 03 May 2025 03:01:25 +0000
+Message-ID: <403440.merged.1746241285@nixpkgs.nixlore.dev>
+In-Reply-To: <403440@nixpkgs.nixlore.dev>
+References: <403440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403381#discussion_r2072297333
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403440
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hypercore/package.nix b/pkgs/by-name/hy/hypercore/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    description = "Secure, distributed append-only log";
-> +    homepage = "https://github.com/holepunchto/hypercore.git";
-> +    license = lib.licenses.mit;
-> +    teams = with lib.teams; [ ngi ];
-> +    maintainers = [ lib.maintainers.goodylove ];
-> +    platforms = lib.platforms.all;
-> +  };
-> +
-
-```suggestion
-```
+Merged into master as 02028bec34dc0e977cb9282bb794c9aed159f5ec.

@@ -1,15 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
-Date: Sat, 03 May 2025 09:08:37 +0000
-Message-ID: <403126.c2848532795@nixpkgs.nixlore.dev>
-In-Reply-To: <403126@nixpkgs.nixlore.dev>
-References: <403126@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSEnv: PKG_CONFIG_PATH is not set properly
+Date: Sat, 03 May 2025 09:30:55 +0000
+Message-ID: <403540.c2848540125@nixpkgs.nixlore.dev>
+In-Reply-To: <403540@nixpkgs.nixlore.dev>
+References: <403540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#issuecomment-2848532795
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403540#issuecomment-2848540125
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I rebased to upstream `master` and updated to 8.2, will run the tests locally now.
+Those really should just be unset, honestly. Building software in fhsenvs is not something we support or should encourage.

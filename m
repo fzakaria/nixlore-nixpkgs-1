@@ -1,13 +1,13 @@
-From: "lukaswrz" <lukaswrz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rsync: init module
-Date: Sat, 03 May 2025 16:23:27 +0000
-Message-ID: <403759.rc2072423820@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 16:24:50 +0000
+Message-ID: <403759.rc2072424152@nixpkgs.nixlore.dev>
 In-Reply-To: <403759.rc2072421130@nixpkgs.nixlore.dev>
 References: <403759@nixpkgs.nixlore.dev> <403759.rc2072421130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403759#discussion_r2072423820
-X-GitHub-Login: lukaswrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403759#discussion_r2072424152
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              User = "root";
 > +              Group = "root";
 
-I'm not sure, but the best approach is probably to make this configurable, with `root` as the default.
+Yes that would be great!

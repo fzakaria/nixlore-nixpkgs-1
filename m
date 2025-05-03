@@ -1,117 +1,86 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] openclonk: cleanup
-Date: Sat, 03 May 2025 10:40:43 +0000
-Message-ID: <403871.patch.1173897ec5b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] openclonk: fix build
+Date: Sat, 03 May 2025 10:40:44 +0000
+Message-ID: <403871.patch.3a2b29685533@nixpkgs.nixlore.dev>
 In-Reply-To: <403871@nixpkgs.nixlore.dev>
 References: <403871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403871/commits/1173897ec5b0832d2093b68b8988544332461914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403871/commits/3a2b29685533af75e754f2cbdd5631c00089856e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+cmake complained about not finding X11_LIBRARIES, which is fixed by
+providing libXrandr.
+
+Adding ninja fixes the installPhase which fails randomly. There is a
+hack in upstream's CMakeLists.txt file that reads:
+
+  USES_TERMINAL # Hack: prevent parallel execution (for ninja), c4group
+tends to fail otherwise
+
+This only works with ninja, though. Also enable parallel install phase
+again, since this seems to work with ninja now.
+
+This also fixes the build for aarch64-linux.
 ---
- pkgs/by-name/op/openclonk/package.nix | 61 +++++++++++++++------------
- 1 file changed, 34 insertions(+), 27 deletions(-)
+ pkgs/by-name/op/openclonk/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/op/openclonk/package.nix b/pkgs/by-name/op/openclonk/package.nix
-index aec87ac14830..373be399769d 100644
+index 373be399769d..3da07ca1be7f 100644
 --- a/pkgs/by-name/op/openclonk/package.nix
 +++ b/pkgs/by-name/op/openclonk/package.nix
-@@ -1,27 +1,36 @@
- {
-   lib,
-   stdenv,
-+
-+  # sources
-   fetchurl,
-   fetchFromGitHub,
-   fetchDebianPatch,
-+
-+  # nativeBuildInputs
+@@ -9,6 +9,7 @@
+ 
+   # nativeBuildInputs
    cmake,
++  ninja,
    pkg-config,
--  SDL2,
--  libvorbis,
--  libogg,
--  libjpeg,
--  libpng,
-+
-+  gcc-unwrapped,
-+
-+  # buildInputs
-+  curl,
-+  freealut,
-   freetype,
-   glew,
--  tinyxml,
--  openal,
-+  libb2,
-   libepoxy,
--  curl,
--  freealut,
-+  libjpeg,
-+  libogg,
-+  libpng,
-+  libvorbis,
-+  openal,
+ 
+   gcc-unwrapped,
+@@ -24,6 +25,7 @@
+   libogg,
+   libpng,
+   libvorbis,
++  libXrandr,
+   openal,
    readline,
--  libb2,
--  gcc-unwrapped,
--  enableSoundtrack ? false, # Enable the "Open Clonk Soundtrack - Explorers Journey" by David Oerther
-+  SDL2,
-+  tinyxml,
-+
-+  # Enable the "Open Clonk Soundtrack - Explorers Journey" by David Oerther
-+  enableSoundtrack ? false,
- }:
+   SDL2,
+@@ -60,14 +62,13 @@ stdenv.mkDerivation {
+     })
+   ];
  
- let
-@@ -53,11 +62,9 @@ stdenv.mkDerivation {
- 
-   enableParallelInstalling = false;
- 
--  postInstall =
--    ''''
--    + lib.optionalString enableSoundtrack ''
--      ln -sv ${soundtrack_src} $out/share/games/openclonk/Music.ocg
--    '';
-+  postInstall = lib.optionalString enableSoundtrack ''
-+    ln -sv ${soundtrack_src} $out/share/games/openclonk/Music.ocg
-+  '';
+-  enableParallelInstalling = false;
+-
+   postInstall = lib.optionalString enableSoundtrack ''
+     ln -sv ${soundtrack_src} $out/share/games/openclonk/Music.ocg
+   '';
  
    nativeBuildInputs = [
      cmake
-@@ -65,20 +72,20 @@ stdenv.mkDerivation {
++    ninja
+     pkg-config
    ];
  
-   buildInputs = [
--    SDL2
--    libvorbis
--    libogg
--    libjpeg
--    libpng
-+    curl
-+    freealut
-     freetype
-     glew
--    tinyxml
--    openal
--    freealut
-+    libb2
-     libepoxy
--    curl
-+    libjpeg
-+    libogg
-+    libpng
-+    libvorbis
-+    openal
+@@ -82,6 +83,7 @@ stdenv.mkDerivation {
+     libogg
+     libpng
+     libvorbis
++    libXrandr
+     openal
      readline
--    libb2
-+    SDL2
-+    tinyxml
-   ];
- 
-   cmakeFlags = [
+     SDL2
+@@ -101,9 +103,6 @@ stdenv.mkDerivation {
+     license = if enableSoundtrack then licenses.unfreeRedistributable else licenses.isc;
+     mainProgram = "openclonk";
+     maintainers = [ ];
+-    platforms = [
+-      "x86_64-linux"
+-      "i686-linux"
+-    ];
++    platforms = lib.platforms.linux;
+   };
+ }

@@ -1,17 +1,29 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transitions: disable broken test on darwin
-Date: Sat, 03 May 2025 02:56:20 +0000
-Message-ID: <403532.c2848388026@nixpkgs.nixlore.dev>
-In-Reply-To: <403532@nixpkgs.nixlore.dev>
-References: <403532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hypercore: init at 11.7.0
+Date: Sat, 03 May 2025 02:58:47 +0000
+Message-ID: <403381.rc2072297300@nixpkgs.nixlore.dev>
+In-Reply-To: <403381.patch.a580c9b1b26a@nixpkgs.nixlore.dev>
+References: <403381@nixpkgs.nixlore.dev> <403381.patch.a580c9b1b26a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403532#issuecomment-2848388026
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403381#discussion_r2072297300
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Hello, thanks for your review! However, the failed packages are due to Darwin sandboxing, which is incompatible with many packages and is disabled on Hydra, as explained in [#353489](https://github.com/NixOS/nixpkgs/issues/353489#issuecomment-2460978124).
+> diff --git a/pkgs/by-name/hy/hypercore/package.nix b/pkgs/by-name/hy/hypercore/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    cp ${./package-lock.json} ./package-lock.json
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Secure, distributed append-only log";
+> +    homepage = "https://github.com/holepunchto/hypercore.git";
 
-I’d be happy to fix a few of them manually (as I did in #403529), but there are simply too many broken packages, and I don’t use sandboxing by default. Testing and fix each of them individually for features that most Darwin users don’t actually rely on doesn’t seem particularly meaningful.
+```suggestion
+    homepage = "https://github.com/holepunchto/hypercore";
+```

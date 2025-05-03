@@ -1,86 +1,60 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libchewing: 0.6.0 -> 0.9.1
-Date: Sat, 03 May 2025 01:42:25 +0000
-Message-ID: <403791.patch.16c816d534ee@nixpkgs.nixlore.dev>
-In-Reply-To: <403791@nixpkgs.nixlore.dev>
-References: <403791@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gpupad_2.5.5_=E2=86=92_2.6.1?=
+Date: Sat, 03 May 2025 01:51:26 +0000
+Message-ID: <403792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403791/commits/16c816d534ee5193bc7ddad85d4d7663cb361c82
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403792
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libchewing/package.nix | 43 +++++++++++++++++++-------
- 1 file changed, 32 insertions(+), 11 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libchewing/package.nix b/pkgs/by-name/li/libchewing/package.nix
-index 65d60e19eaff..a7d80e3a8a08 100644
---- a/pkgs/by-name/li/libchewing/package.nix
-+++ b/pkgs/by-name/li/libchewing/package.nix
-@@ -4,31 +4,52 @@
-   fetchFromGitHub,
-   cmake,
-   sqlite,
-+  corrosion,
-+  rustPlatform,
-+  cargo,
-+  rustc,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libchewing";
--  version = "0.6.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "chewing";
-     repo = "libchewing";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-X+4Rr5Mfc4qeJxmHczu4MKgHBvQN1rhqUrJSx8SFnDk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5aeAsvTiUMTm+ibNfJI57rzSUpJB7luhA/aWmTcnBj4=";
-   };
- 
--  buildInputs = [ sqlite ];
-+  # ld: unknown option: -version-script
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "if(CMAKE_C_COMPILER_ID MATCHES GNU|^Clang)" "if((CMAKE_C_COMPILER_ID MATCHES GNU|^Clang) AND NOT APPLE)"
-+  '';
- 
--  nativeBuildInputs = [ cmake ];
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-LTuUhQ0ZeyGloNvVs+6OGjFvPdBsQNZupwC8QTjUfyk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+    corrosion
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Intelligent Chinese phonetic input method";
-     homepage = "https://chewing.im/";
--    license = licenses.lgpl21Only;
--    maintainers = with maintainers; [
--      ShamrockLee
--    ];
--    platforms = platforms.all;
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [ ShamrockLee ];
-+    platforms = lib.platforms.all;
-     # compile time tools init_database, dump_database are built for host
-     broken = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   };
+Please select a version.
+
+### Package name
+
+gpupad
+
+### Upstream version
+
+2.6.0
+
+### Nixpkgs version
+
+2.5.5
+
+### Changelog
+
+https://github.com/houmain/gpupad/releases/tag/2.6.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@TomaSajt
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/403792

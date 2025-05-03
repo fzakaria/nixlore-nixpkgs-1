@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: saned network daemon non-functional with USB scanner
-Date: Wed, 30 Apr 2025 20:50:36 +0000
-Message-ID: <361981.c2843247562@nixpkgs.nixlore.dev>
-In-Reply-To: <361981@nixpkgs.nixlore.dev>
-References: <361981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphql-inspector: init at 5.0.7
+Date: Sat, 03 May 2025 23:14:54 +0000
+Message-ID: <361574.r2813319463@nixpkgs.nixlore.dev>
+In-Reply-To: <361574@nixpkgs.nixlore.dev>
+References: <361574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361981#issuecomment-2843247562
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361574#pullrequestreview-2813319463
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/unable-to-to-scan-without-sudo/61715/5
+Builds and `--help` works for me on both `x86_64-linux` and `aarch64-darwin`, but running with `--version` just prints the string `unknown`; is that expected?

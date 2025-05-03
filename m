@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.bluetooth-manager: init at 1.0.4
-Date: Fri, 02 May 2025 19:31:07 +0000
-Message-ID: <395876.merged.1746214267@nixpkgs.nixlore.dev>
-In-Reply-To: <395876@nixpkgs.nixlore.dev>
-References: <395876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodo-reader: 1.7.4 -> 2.0.9
+Date: Sat, 03 May 2025 00:50:27 +0000
+Message-ID: <395560.c2848327998@nixpkgs.nixlore.dev>
+In-Reply-To: <395560@nixpkgs.nixlore.dev>
+References: <395560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395876
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395560#issuecomment-2848327998
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8f12a5e6b90bf89050395d72f285691ea817c4e.
+Missing the xcbuild from nativeBuildInputs...
+
+IIRC this is because yarnConfigHook doesn't set up the same node-gyp override as npmConfigHook (npmConfigHook patches the xcbuild dependency out).
+
+I should probably look into whether or not we should also have this logic in the yarnConfigHook.

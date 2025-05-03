@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-ai-generativelanguage: 0.6.17 -> 0.6.18
-Date: Sat, 03 May 2025 13:35:57 +0000
-Message-ID: <403261.merged.1746279357@nixpkgs.nixlore.dev>
-In-Reply-To: <403261@nixpkgs.nixlore.dev>
-References: <403261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
+Date: Sat, 03 May 2025 14:33:14 +0000
+Message-ID: <403407.c2848652965@nixpkgs.nixlore.dev>
+In-Reply-To: <403407@nixpkgs.nixlore.dev>
+References: <403407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403261
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#issuecomment-2848652965
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4b6cee9ab63822643e108f67da016aa800ea099.
+Not sure why, but brogue website seems to keep refreshing in the Wayback Machine:
+> https://web.archive.org/web/20250205020032/https://sites.google.com/site/broguegame
+
+The source is still available on the goole drive, but I am not sure if this can be used?

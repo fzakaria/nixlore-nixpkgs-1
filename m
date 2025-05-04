@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwl: init module
-Date: Sun, 04 May 2025 11:21:56 +0000
-Message-ID: <403978.c2849157409@nixpkgs.nixlore.dev>
-In-Reply-To: <403978@nixpkgs.nixlore.dev>
-References: <403978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: don't use custom vendoring logic
+Date: Sun, 04 May 2025 11:23:24 +0000
+Message-ID: <403693.merged.1746357804@nixpkgs.nixlore.dev>
+In-Reply-To: <403693@nixpkgs.nixlore.dev>
+References: <403693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#issuecomment-2849157409
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403693
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the diff from of module list
+Merged into master as 659f35f7819badebc080b8f5584d155fbdde933e.

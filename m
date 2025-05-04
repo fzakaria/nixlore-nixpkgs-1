@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.py-nextbusnext: 2.0.5 -> 2.1.2
-Date: Sun, 04 May 2025 06:47:01 +0000
-Message-ID: <403925.merged.1746341221@nixpkgs.nixlore.dev>
-In-Reply-To: <403925@nixpkgs.nixlore.dev>
-References: <403925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.26.1 -> 1.26.2
+Date: Sun, 04 May 2025 06:47:10 +0000
+Message-ID: <404030.r2813375386@nixpkgs.nixlore.dev>
+In-Reply-To: <404030@nixpkgs.nixlore.dev>
+References: <404030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403925
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404030#pullrequestreview-2813375386
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87e92ff48f5d8d16a2133df9eef2b4e346eaeb09.
+Approved.
+
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "AwesomeQubic" <AwesomeQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: don't use custom vendoring logic
-Date: Sun, 04 May 2025 11:23:24 +0000
-Message-ID: <403693.merged.1746357804@nixpkgs.nixlore.dev>
-In-Reply-To: <403693@nixpkgs.nixlore.dev>
-References: <403693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-clean-recursive: 1.0.0 -> 1.1.1
+Date: Sun, 04 May 2025 11:25:19 +0000
+Message-ID: <404002.c2849159230@nixpkgs.nixlore.dev>
+In-Reply-To: <404002@nixpkgs.nixlore.dev>
+References: <404002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403693
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404002#issuecomment-2849159230
+X-GitHub-Login: AwesomeQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 659f35f7819badebc080b8f5584d155fbdde933e.
+tested on my projects directory LGTM

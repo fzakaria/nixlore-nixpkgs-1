@@ -1,42 +1,17 @@
-From: "Henry-Hiles" <henry@henryhiles.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lk-jwt-service: Fix docs issues
-Date: Sun, 04 May 2025 01:55:31 +0000
-Message-ID: <404032.patch.7b26bcd2d93a@nixpkgs.nixlore.dev>
-In-Reply-To: <404032@nixpkgs.nixlore.dev>
-References: <404032@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Dev Edition: Fails to set WM_CLASS correctly
+Date: Sun, 04 May 2025 02:01:15 +0000
+Message-ID: <404018.c2848907128@nixpkgs.nixlore.dev>
+In-Reply-To: <404018@nixpkgs.nixlore.dev>
+References: <404018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404032/commits/7b26bcd2d93a29a322372321f62694b64f60ddb9
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404018#issuecomment-2848907128
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/matrix/lk-jwt-service.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+`MOZ_APP_REMOTINGNAME` can be read [at run time](https://searchfox.org/mozilla-central/rev/4c065f1df299065c305fb48b36cdae571a43d97c/toolkit/xre/nsAppRunner.cpp#5987), but falls back to the value set [at compile time](https://searchfox.org/mozilla-central/rev/4c065f1df299065c305fb48b36cdae571a43d97c/toolkit/moz.configure#3345), which is what we do for our build.
 
-diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
-index 9092b68a58bf..2be1fe806d5c 100644
---- a/nixos/modules/services/matrix/lk-jwt-service.nix
-+++ b/nixos/modules/services/matrix/lk-jwt-service.nix
-@@ -10,7 +10,7 @@ in
- {
-   meta.maintainers = [ lib.maintainers.quadradical ];
-   options.services.lk-jwt-service = {
--    enable = lib.mkEnableOption "Enable lk-jwt-service";
-+    enable = lib.mkEnableOption "lk-jwt-service";
-     package = lib.mkPackageOption pkgs "lk-jwt-service" { };
- 
-     livekitUrl = lib.mkOption {
-@@ -28,9 +28,7 @@ in
-         Path to a file containing the credential mapping (`<keyname>: <secret>`) to access LiveKit.
- 
-         Example:
--        ```
--          lk-jwt-service: f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE
--        ```
-+        `lk-jwt-service: f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE`
- 
-         For more information, see <https://github.com/element-hq/lk-jwt-service#configuration>.
-       '';
+I should test the unstable `firefox-devedition` to see if I see the same thing as you, but at least on 24.11 my `firefox-devedition` is associated with the correct icon. I'm on Wayland, though.

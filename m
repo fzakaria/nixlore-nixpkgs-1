@@ -1,17 +1,26 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase{-gui}: 6.4.0 -> 6.5.1
-Date: Sun, 04 May 2025 08:18:54 +0000
-Message-ID: <403213.r2813394093@nixpkgs.nixlore.dev>
-In-Reply-To: <403213@nixpkgs.nixlore.dev>
-References: <403213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] korrect: init at 0.1.3
+Date: Sun, 04 May 2025 08:49:07 +0000
+Message-ID: <403417.c2849089977@nixpkgs.nixlore.dev>
+In-Reply-To: <403417@nixpkgs.nixlore.dev>
+References: <403417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403213#pullrequestreview-2813394093
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403417#issuecomment-2849089977
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403417`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- korrect

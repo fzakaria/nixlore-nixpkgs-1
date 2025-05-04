@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camilladsp: init at 3.0.1
-Date: Sun, 04 May 2025 06:20:04 +0000
-Message-ID: <403234.c2849034043@nixpkgs.nixlore.dev>
-In-Reply-To: <403234@nixpkgs.nixlore.dev>
-References: <403234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: fix building on aarch64-linux
+Date: Sun, 04 May 2025 06:41:52 +0000
+Message-ID: <403372.merged.1746340912@nixpkgs.nixlore.dev>
+In-Reply-To: <403372@nixpkgs.nixlore.dev>
+References: <403372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403234#issuecomment-2849034043
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403372
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a maintainer of nix-init. Not aware of an alternative. However running nixfmt after nix-init should be easy enough for now. The evaluation error is a missing closing paranthese at the end of the file, which looks like it was introduced by you rather than nix-init.
+Merged into master as ba2597e1561f0ce7eaa1a1c5a934d721e549dee6.

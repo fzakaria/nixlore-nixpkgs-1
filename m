@@ -1,23 +1,20 @@
-From: "EliteAMDGamer" <EliteAMDGamer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Package Request] Pixdecor - Wayfire
-Date: Sun, 04 May 2025 18:25:02 +0000
-Message-ID: <404175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] budgie-systemmonitor-applet: init at 0.2.1
+Date: Sun, 04 May 2025 18:25:06 +0000
+Message-ID: <404176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404175
-X-GitHub-Login: EliteAMDGamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting the pkg: pixdecor https://github.com/soreau/pixdecor for nixos unstable branch. 
+Bot-based backport to `release-24.11`, triggered by a label in #370756.
 
-Why: The built in wayfire option is a bit lacking an a bit messy so having a tool that can take care of it all makes the desktop a more unified space.
-
-Reason: Since [flamedecor](https://github.com/AhoyISki/Firedecor) is archived and a bit bugged. [Windecor](https://gitlab.com/wayfireplugins/windecor) has issues and performance problems. At least its what the wayfire staff had said. Pixdecor is the only one being fully maintained.   
-
-
-I apologize if this it the incorrect way to post this I didn't see a template for it. I asked on nix signal where I should request it.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/404175
+GitHub: https://github.com/NixOS/nixpkgs/pull/404176
+base-commit: 8e27393b4030f33542b9b4a628d008780cf2da6a

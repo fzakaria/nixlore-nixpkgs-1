@@ -1,27 +1,27 @@
-From: "mmarsalko" <mmarsalko@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] UNFLoader: init at 2.2
-Date: Sun, 04 May 2025 22:14:53 +0000
-Message-ID: <404193.rc2072726563@nixpkgs.nixlore.dev>
-In-Reply-To: <404193.rc2072721907@nixpkgs.nixlore.dev>
-References: <404193@nixpkgs.nixlore.dev> <404193.rc2072721907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Sun, 04 May 2025 22:15:04 +0000
+Message-ID: <404226.rc2072726584@nixpkgs.nixlore.dev>
+In-Reply-To: <404226.rc2072726136@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev> <404226.rc2072726136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404193#discussion_r2072726563
-X-GitHub-Login: mmarsalko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2072726584
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unfloader/package.nix b/pkgs/by-name/un/unfloader/package.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+> @@ -0,0 +1,116 @@
 > [...]
-> +      UNFLoader is a tool that allows you to upload ROM files, debug applications,
-> +      and view and modify your device's memory in real time. It provides an interface
-> +      for communication between your PC and the N64 flashcart devices.
-> +    '';
-> +    homepage = "https://github.com/buu342/N64-UNFLoader";
-> +    license = lib.licenses.wtfpl;
-> +    maintainers = [ lib.maintainers.mmarsalko ];
-> +    platforms = lib.platforms.linux;
+> +      gnupg
+> +      libgpg-error
+> +      gpgme
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
+> +      darwin.apple_sdk.frameworks.Security
+> +      darwin.apple_sdk.frameworks.SystemConfiguration
+> +    ];
 
-I was considering it, but I have no way of testing it.
+I can try playing around with it

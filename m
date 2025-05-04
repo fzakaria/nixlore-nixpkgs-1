@@ -1,53 +1,39 @@
 From: "redyf" <mateusalvespereira7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] chore: change to sri hash
-Date: Sun, 04 May 2025 23:25:21 +0000
-Message-ID: <404242.patch.3696e2795b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] refactor: use "scalar" instead of pname on installPhase
+Date: Sun, 04 May 2025 23:25:22 +0000
+Message-ID: <404242.patch.b92768a825e0@nixpkgs.nixlore.dev>
 In-Reply-To: <404242@nixpkgs.nixlore.dev>
 References: <404242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242/commits/3696e2795b12a437c694c4ee587d92eb3665ab85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242/commits/b92768a825e08b62d30b16ace38fca9fe2936482
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scalar/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/sc/scalar/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/sc/scalar/package.nix b/pkgs/by-name/sc/scalar/package.nix
-index 84835a7604ad..5f4fe47c1ffb 100644
+index 5f4fe47c1ffb..03176c94d2c1 100644
 --- a/pkgs/by-name/sc/scalar/package.nix
 +++ b/pkgs/by-name/sc/scalar/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.scalar.com/linux/deb/x64";
--    hash = "sha256:05qixx9lqvw69wl1vmvfnnd3yv0hzpvsvy8h5g0i7rxcav95p2f1";
-+    hash = "sha256-ZziTuqCuJcgRBLeF8ipXhI1vUmzfckvaEtA5BiYuCnA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     runHook postUnpack
-   '';
- 
--  installPhase = ''    
-+  installPhase = ''
+@@ -35,12 +35,12 @@ stdenv.mkDerivation rec {
+   installPhase = ''
      runHook preInstall
  
-     mkdir -p $out/lib/${pname} $out/bin
-@@ -51,9 +51,9 @@ stdenv.mkDerivation rec {
+-    mkdir -p $out/lib/${pname} $out/bin
++    mkdir -p $out/lib/scalar $out/bin
  
-   desktopItems = [
-     (makeDesktopItem {
--      name = pname;
--      exec = pname;
--      icon = pname;
-+      name = "scalar";
-+      exec = "scalar %U";
-+      icon = "scalar";
-       desktopName = "Scalar";
-       genericName = "API Platform";
-       categories = [
+-    cp -r opt/Scalar/* $out/lib/${pname}/
++    cp -r opt/Scalar/* $out/lib/scalar/
+ 
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
+-    --add-flags "$out/lib/${pname}/resources/app.asar --no-startup-window"  # Prevent startup window
++    makeWrapper ${electron}/bin/electron $out/bin/scalar \
++    --add-flags "$out/lib/scalar/resources/app.asar --no-startup-window"  # Prevent startup window
+ 
+     # Install all icons in their specific resolutions
+     mkdir -p $out/share/icons/hicolor

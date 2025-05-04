@@ -1,26 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuspell: Fix RiscV cross-compile
-Date: Sun, 04 May 2025 17:21:54 +0000
-Message-ID: <404135.rc2072667040@nixpkgs.nixlore.dev>
-In-Reply-To: <404135.patch.a210ac613b3a@nixpkgs.nixlore.dev>
-References: <404135@nixpkgs.nixlore.dev> <404135.patch.a210ac613b3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labeler: fix conditionals
+Date: Sun, 04 May 2025 17:23:10 +0000
+Message-ID: <404152.rc2072667343@nixpkgs.nixlore.dev>
+In-Reply-To: <404152.patch.e67623596d0f@nixpkgs.nixlore.dev>
+References: <404152@nixpkgs.nixlore.dev> <404152.patch.e67623596d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404135#discussion_r2072667040
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404152#discussion_r2072667343
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
-> @@ -7,6 +7,7 @@
->    pkg-config,
->    icu,
->    catch2_3,
-> +  enableManpages ? !stdenv.buildPlatform.isRiscV64,
+> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+> @@ -20,22 +20,40 @@ jobs:
+> [...]
+>        - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
+> -        if: "!(github.pull_request.head.repo == 'NixOS' && github.ref_protected)"
+> +        if: |
+> +          github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
+> +            github.head_ref == "haskell-updates" ||
+> +            github.head_ref == "python-updates" ||
+> +            github.head_ref == "staging-next" ||
+> +            startsWith(github.head_ref, "staging-next-")
 
-```suggestion
-  enableManpages ? !stdenv.buildPlatform.isRiscV64 && !stdenv.buildPlatform.isLoongArch64,
-```
+Seems like this also fails, because GitHub Actions doesn't like double quotes?
 
-A similar fix to this PR has been applied downstream on LoongArch64, see https://github.com/loongson-community/nixpkgs/commit/5bfec5c6a4dd4b1bed389e70f236afc90da296e3. It would be appreciated if loongarch64-linux could be added here.
+The Labeler actions are failing with `The workflow is not valid. .github/workflows/labels.yml (Line: 23, Col: 13): Unexpected symbol: '"haskell-updates"'.` right now.

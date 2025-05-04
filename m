@@ -1,27 +1,16 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2_pvgrub_image, grub: Refactor, add PVH support
-Date: Sun, 27 Apr 2025 20:43:11 +0000
-Message-ID: <374753.rc2062717698@nixpkgs.nixlore.dev>
-In-Reply-To: <374753.rc2061110645@nixpkgs.nixlore.dev>
-References: <374753@nixpkgs.nixlore.dev> <374753.rc2061110645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.13.11 -> 0.13.12
+Date: Sun, 04 May 2025 09:49:59 +0000
+Message-ID: <374926.c2849116080@nixpkgs.nixlore.dev>
+In-Reply-To: <374926@nixpkgs.nixlore.dev>
+References: <374926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#discussion_r2062717698
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374926#issuecomment-2849116080
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grub2_pvhgrub_image/package.nix b/pkgs/by-name/gr/grub2_pvhgrub_image/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +          to the Dom0.
-> +
-> +          You will need `pkgs.grub2_xen` to build a customized PvGrub2 image.
-> +          See [PvGrub2](https://wiki.xenproject.org/wiki/PvGrub2) for more
-> +          explanations.
-> +        '';
-> +
-> +    maintainers = lib.teams.xen.members;
-
-Updated
+Successfully created backport PR for `release-24.11`:
+- #404079

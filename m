@@ -1,12 +1,12 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fenics-ufl: init at 2025.1.0
-Date: Sun, 04 May 2025 03:20:19 +0000
-Message-ID: <403406.c2848978083@nixpkgs.nixlore.dev>
-In-Reply-To: <403406@nixpkgs.nixlore.dev>
-References: <403406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mpi-pytest: init at 2025.4.0
+Date: Sun, 04 May 2025 03:20:28 +0000
+Message-ID: <403405.c2848978127@nixpkgs.nixlore.dev>
+In-Reply-To: <403405@nixpkgs.nixlore.dev>
+References: <403405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403406#issuecomment-2848978083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403405#issuecomment-2848978127
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,46 +16,46 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 403406`
+Command: `nixpkgs-review pr 403405`
 
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14817181818
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14817185191
 
 ---
 ### `x86_64-linux` (sandbox = true)
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.fenics-ufl
-- python312Packages.fenics-ufl.dist
-- python313Packages.fenics-ufl
-- python313Packages.fenics-ufl.dist
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist
 
 ---
 ### `aarch64-linux` (sandbox = true)
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.fenics-ufl
-- python312Packages.fenics-ufl.dist
-- python313Packages.fenics-ufl
-- python313Packages.fenics-ufl.dist
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :x: 4 packages failed to build:
 
-- python312Packages.fenics-ufl
-- python312Packages.fenics-ufl.dist
-- python313Packages.fenics-ufl
-- python313Packages.fenics-ufl.dist
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :x: 4 packages failed to build:
 
-- python312Packages.fenics-ufl
-- python312Packages.fenics-ufl.dist
-- python313Packages.fenics-ufl
-- python313Packages.fenics-ufl.dist
+- python312Packages.mpi-pytest
+- python312Packages.mpi-pytest.dist
+- python313Packages.mpi-pytest
+- python313Packages.mpi-pytest.dist

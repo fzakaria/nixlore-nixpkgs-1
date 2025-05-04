@@ -1,111 +1,47 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-cli: use `versionCheckHook`, cleanup, modernise
-Date: Sun, 04 May 2025 09:55:44 +0000
-Message-ID: <404083.patch.b87bdbcfe7d1@nixpkgs.nixlore.dev>
-In-Reply-To: <404083@nixpkgs.nixlore.dev>
-References: <404083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fheroes2: 1.1.7 -> 1.1.8
+Date: Sun, 04 May 2025 10:01:07 +0000
+Message-ID: <404084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404083/commits/b87bdbcfe7d113a4f454e5d46dc2acd8e2fe64ff
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404084
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-cli/package.nix | 36 ++++++++++++++------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+Changes: https://github.com/ihhub/fheroes2/releases/tag/1.1.8
 
-diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
-index 79079d066912..012430327e6a 100644
---- a/pkgs/by-name/si/signal-cli/package.nix
-+++ b/pkgs/by-name/si/signal-cli/package.nix
-@@ -1,5 +1,5 @@
- {
--  stdenv,
-+  stdenvNoCC,
-   lib,
-   fetchurl,
-   makeWrapper,
-@@ -7,19 +7,20 @@
-   libmatthew_java,
-   dbus,
-   dbus_java,
-+  versionCheckHook,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "signal-cli";
-   version = "0.13.14";
- 
-   # Building from source would be preferred, but is much more involved.
-   src = fetchurl {
--    url = "https://github.com/AsamK/signal-cli/releases/download/v${version}/signal-cli-${version}.tar.gz";
-+    url = "https://github.com/AsamK/signal-cli/releases/download/v${finalAttrs.version}/signal-cli-${finalAttrs.version}.tar.gz";
-     hash = "sha256-TKAUSVIBF9FVbwZYc5R3ZsVecF/RsII1nl7GuITxAoc=";
-   };
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-     libmatthew_java
-     dbus
-     dbus_java
-@@ -28,12 +29,13 @@ stdenv.mkDerivation rec {
- 
-   installPhase =
-     ''
--      mkdir -p $out/bin
--      cp -r lib $out/lib
--      cp bin/signal-cli $out/bin/signal-cli
-+      runHook preInstall
-+      mkdir -p $out
-+      cp -r lib $out/
-+      install -Dm755 bin/signal-cli -t $out/bin
-     ''
-     + (
--      if stdenv.hostPlatform.isLinux then
-+      if stdenvNoCC.hostPlatform.isLinux then
-         ''
-           makeWrapper ${openjdk21_headless}/bin/java $out/bin/signal-cli \
-             --set JAVA_HOME "${openjdk21_headless}" \
-@@ -47,7 +49,10 @@ stdenv.mkDerivation rec {
-             --prefix PATH : ${lib.makeBinPath [ openjdk21_headless ]} \
-             --set JAVA_HOME ${openjdk21_headless}
-         ''
--    );
-+    )
-+    + ''
-+      runHook postInstall
-+    '';
- 
-   # Execution in the macOS (10.13) sandbox fails with
-   # dyld: Library not loaded: /System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa
-@@ -56,22 +61,19 @@ stdenv.mkDerivation rec {
-   #         /System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa: file system sandbox blocked stat()
-   #         /System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa: file system sandbox blocked stat()
-   # /nix/store/in41dz8byyyz4c0w132l7mqi43liv4yr-stdenv-darwin/setup: line 1310:  2231 Abort trap: 6           signal-cli --version
--  doInstallCheck = stdenv.hostPlatform.isLinux;
-+  doInstallCheck = stdenvNoCC.hostPlatform.isLinux;
- 
--  installCheckPhase = ''
--    export PATH=$PATH:$out/bin
--    # --help returns non-0 exit code even when working
--    signal-cli --version
--  '';
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
- 
-   meta = {
-     homepage = "https://github.com/AsamK/signal-cli";
-     description = "Command-line and dbus interface for communicating with the Signal messaging service";
-     mainProgram = "signal-cli";
--    changelog = "https://github.com/AsamK/signal-cli/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/AsamK/signal-cli/blob/v${finalAttrs.version}/CHANGELOG.md";
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ ivan ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404084
+base-commit: 14d4a41b6ffff7bfa92e1b7d00d5ef187cb0f35e

@@ -1,27 +1,27 @@
 From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fzf-tab-completion: init at 0-unstable-2026-01-31
-Date: Sun, 04 May 2025 11:14:17 +0000
-Message-ID: <403580.rc2072588535@nixpkgs.nixlore.dev>
-In-Reply-To: <403580.patch.cc15e8e46a43@nixpkgs.nixlore.dev>
-References: <403580@nixpkgs.nixlore.dev> <403580.patch.cc15e8e46a43@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 11:14:49 +0000
+Message-ID: <403580.rc2072588604@nixpkgs.nixlore.dev>
+In-Reply-To: <403580.patch.fe0a474d93fd@nixpkgs.nixlore.dev>
+References: <403580@nixpkgs.nixlore.dev> <403580.patch.fe0a474d93fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#discussion_r2072588535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#discussion_r2072588604
 X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fz/fzf-tab-completion/package.nix b/pkgs/by-name/fz/fzf-tab-completion/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/by-name/rl/rl_custom_function/package.nix b/pkgs/by-name/rl/rl_custom_function/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
 > +  passthru.updateScript = nix-update-script {
 > +    extraArgs = [ "--version=branch" ];
 > +  };
 > +
 > +  meta = {
-> +    description = "Tab completion using fzf";
-> +    homepage = "https://github.com/lincheney/fzf-tab-completion";
+> +    description = " Inject custom functions into readline";
+> +    homepage = "https://github.com/${owner}/rl_custom_function";
 > +    license = lib.licenses.gpl3;
 
-This needs to be either `gpl3Only` or `gpl3Plus`
+.

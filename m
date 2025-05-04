@@ -1,40 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/backport: only trigger on backport labels
-Date: Sun, 04 May 2025 15:08:16 +0000
-Message-ID: <404132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/backport: only trigger on backport labels
+Date: Sun, 04 May 2025 15:08:17 +0000
+Message-ID: <404132.patch.b62d9a22fbab@nixpkgs.nixlore.dev>
+In-Reply-To: <404132@nixpkgs.nixlore.dev>
+References: <404132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404132/commits/b62d9a22fbab05be9b6fdb473d89fc2fd9fe4c1d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The backport job was previously triggered on any label activity, i.e. when the backport label was already set and a new label added, the backport would have been triggered again. (Example: #402332, where I tested that)
+The backport job was previously triggered on any label activity, i.e.
+when the backport label was already set and a new label added, the
+backport would have been triggered again.
 
-That's because `github.event_name` is actually "pull_request_target" in this case, not "closed" or "labeled" (the event's types). Thus, this part of the condition was always true.
+That's because github.event_name is actually "pull_request_target" in
+this case, not "closed" or "labeled" (the event's types). Thus, this
+part of the condition was always true.
 
-This also means that the second part, the startsWith, was never evaluated. It had its arguments flipped and would have always been false.
+This also means that the second part, the startsWith, was never
+evaluated. It had its arguments flipped and would have always been
+false.
 
-This was introduced in #126825, but has never really worked as intended. @zowoq already mentioned this in https://github.com/NixOS/nixpkgs/pull/126825#issuecomment-1193917599
+This was introduced in #126825, but has never really worked as intended.
 
 Resolves #199556
-
-Relevant docs:
-- https://docs.github.com/en/webhooks/webhook-events-and-payloads?actionType=labeled#pull_request
-- https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/evaluate-expressions-in-workflows-and-actions#startswith
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/workflows/backport.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404132
-base-commit: d7015abbdfd05fe26d7eb2dde7266321e2b1747f
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index bbc18fdeebea..56ee11e726b6 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -14,7 +14,7 @@ permissions: {}
+ jobs:
+   backport:
+     name: Backport Pull Request
+-    if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.event_name != 'labeled' || startsWith('backport', github.event.label.name))
++    if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.pull_request.action != 'labeled' || startsWith(github.event.label.name, 'backport'))
+     runs-on: ubuntu-24.04
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered

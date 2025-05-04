@@ -1,40 +1,35 @@
 From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openrct2: 0.4.21 -> 0.4.22
-Date: Sun, 04 May 2025 20:08:02 +0000
-Message-ID: <404200.patch.359390820365@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add kylerisse
+Date: Sun, 04 May 2025 20:08:03 +0000
+Message-ID: <404200.patch.e036eeb17eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <404200@nixpkgs.nixlore.dev>
 References: <404200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404200/commits/3593908203655392cf28ba56a043f0e56560f182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404200/commits/e036eeb17eb9ab6dac52214c991b14e02797bebe
 X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openrct2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
-index 8d7bf1375308..fb23e8333ab1 100644
---- a/pkgs/by-name/op/openrct2/package.nix
-+++ b/pkgs/by-name/op/openrct2/package.nix
-@@ -33,7 +33,7 @@
- }:
- 
- let
--  openrct2-version = "0.4.21";
-+  openrct2-version = "0.4.22";
- 
-   # Those versions MUST match the pinned versions within the CMakeLists.txt
-   # file. The REPLAYS repository from the CMakeLists.txt is not necessary.
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "OpenRCT2";
-     repo = "OpenRCT2";
-     rev = "v${openrct2-version}";
--    hash = "sha256-exG6pXqok/mrDSCtqIs6VS2WwCr6XlP1gHJA1FgPOiM=";
-+    hash = "sha256-dFELAfJIgizM0nRc4SMrFGIqFQo/ImTtR89GVkb4/TQ=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b94b0200f32d..8673fa9b9bf2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13421,6 +13421,12 @@
+     name = "Kyle Ondy";
+     keys = [ { fingerprint = "3C79 9D26 057B 64E6 D907  B0AC DB0E 3C33 491F 91C9"; } ];
    };
- 
-   nativeBuildInputs = [
++  kylerisse = {
++    name = "Kyle Risse";
++    email = "nixpkgs@kylerisse.com";
++    github = "kylerisse";
++    githubId = 5565316;
++  };
+   kylesferrazza = {
+     name = "Kyle Sferrazza";
+     email = "nixpkgs@kylesferrazza.com";

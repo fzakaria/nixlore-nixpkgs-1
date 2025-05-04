@@ -1,21 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eigenpy: run unit tests
-Date: Sun, 04 May 2025 10:12:31 +0000
-Message-ID: <395037.rc2072576534@nixpkgs.nixlore.dev>
-In-Reply-To: <395037.rc2072083085@nixpkgs.nixlore.dev>
-References: <395037@nixpkgs.nixlore.dev> <395037.rc2072083085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sbcl: 2.5.2 -> 2.5.4
+Date: Sun, 04 May 2025 15:42:19 +0000
+Message-ID: <394767.c2849283828@nixpkgs.nixlore.dev>
+In-Reply-To: <394767@nixpkgs.nixlore.dev>
+References: <394767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395037#discussion_r2072576534
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767#issuecomment-2849283828
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-> @@ -31,6 +31,7 @@ buildPythonPackage rec {
->  
->    cmakeFlags = [
->      "-DINSTALL_DOCUMENTATION=ON"
-
-While here, I'm also fixing `Fontconfig error: No writable cache directories`
+I am stupid: does it look like the envvar patches will need to get updated for each version? (By the way, speaking of cost, that could be an argument for pinning less!)

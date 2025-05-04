@@ -1,15 +1,26 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykickstart: 3.63 -> 3.64
-Date: Sun, 04 May 2025 05:12:53 +0000
-Message-ID: <403433.closed.1746335573@nixpkgs.nixlore.dev>
-In-Reply-To: <403433@nixpkgs.nixlore.dev>
-References: <403433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: fix building on aarch64-linux
+Date: Sun, 04 May 2025 05:18:51 +0000
+Message-ID: <403372.c2849013895@nixpkgs.nixlore.dev>
+In-Reply-To: <403372@nixpkgs.nixlore.dev>
+References: <403372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403433
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403372#issuecomment-2849013895
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403372`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bolt-launcher

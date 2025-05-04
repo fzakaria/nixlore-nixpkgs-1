@@ -1,49 +1,70 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ryubing: 1.2.86 -> 1.3.1
-Date: Sun, 04 May 2025 12:17:13 +0000
-Message-ID: <404103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ryubing: change upstream of updater.sh
+Date: Sun, 04 May 2025 12:17:14 +0000
+Message-ID: <404103.patch.d241d22daad1@nixpkgs.nixlore.dev>
+In-Reply-To: <404103@nixpkgs.nixlore.dev>
+References: <404103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404103/commits/d241d22daad106419c897d6c17a0f70bbbf768a6
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.ryujinx.app/ryubing/ryujinx/-/releases/1.3.1
-
-Resolves #404101
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ry/ryubing/updater.sh | 30 +++++-------------------------
+ 1 file changed, 5 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404103
-base-commit: 58ec12e75dba8e6f60ea141b2d4d574bfe92308c
+diff --git a/pkgs/by-name/ry/ryubing/updater.sh b/pkgs/by-name/ry/ryubing/updater.sh
+index 49de0f8f21eb..a851801cccea 100755
+--- a/pkgs/by-name/ry/ryubing/updater.sh
++++ b/pkgs/by-name/ry/ryubing/updater.sh
+@@ -4,34 +4,14 @@
+ set -euo pipefail
+ cd "$(dirname "${BASH_SOURCE[0]}")"
+ 
+-# provide a github token so you don't get rate limited
+-# if you use gh cli you can use:
+-#     `export GITHUB_TOKEN="$(cat ~/.config/gh/config.yml | yq '.hosts."github.com".oauth_token' -r)"`
+-# or just set your token by hand:
+-#     `read -s -p "Enter your token: " GITHUB_TOKEN; export GITHUB_TOKEN`
+-#     (we use read so it doesn't show in our shell history and in secret mode so the token you paste isn't visible)
+-if [ -z "${GITHUB_TOKEN:-}" ]; then
+-    echo "no GITHUB_TOKEN provided - you could meet API request limiting" >&2
+-fi
+-
+-# or provide the new version manually
+-# manually modify and uncomment or export these env vars in your shell so they're accessable within the script
+-# make sure you don't commit your changes here
+-#
+-# NEW_VERSION=""
+-# COMMIT=""
+-
++# If NEW_VERSION or COMMIT are not set, fetch the latest version
+ if [ -z ${NEW_VERSION+x} ] && [ -z ${COMMIT+x} ]; then
+-    RELEASE_DATA=$(
+-        curl -s -H "Accept: application/vnd.github.v3+json" \
+-            ${GITHUB_TOKEN:+ -H "Authorization: bearer $GITHUB_TOKEN"} \
+-            https://api.github.com/repos/Ryubing/Ryujinx/releases
+-    )
+-    if [ -z "$RELEASE_DATA" ] || [[ $RELEASE_DATA =~ "rate limit exceeded" ]]; then
++    RELEASE_DATA=$(curl -s "https://git.ryujinx.app/api/v4/projects/1/repository/tags?order_by=updated&sort=desc")
++    if [ -z "$RELEASE_DATA" ] || [[ $RELEASE_DATA =~ "imposed ratelimits" ]]; then
+         echo "failed to get release job data" >&2
+         exit 1
+     fi
+-    NEW_VERSION=$(echo "$RELEASE_DATA" | jq -r '.[0].name')
++    NEW_VERSION=$(echo "$RELEASE_DATA" | jq -r '[.[] | select(.name | startswith("Canary") | not)][0].name')
+ fi
+ 
+ OLD_VERSION="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./package.nix)"
+@@ -47,7 +27,7 @@ fi
+ cd ../../../..
+ 
+ if [[ "${1-default}" != "--deps-only" ]]; then
+-    SHA="$(nix-prefetch-git https://github.com/Ryubing/Ryujinx --rev "$NEW_VERSION" --quiet | jq -r '.sha256')"
++    SHA="$(nix-prefetch-git https://git.ryujinx.app/ryubing/ryujinx --rev "$NEW_VERSION" --quiet | jq -r '.sha256')"
+     SRI=$(nix --experimental-features nix-command hash to-sri "sha256:$SHA")
+     update-source-version ryubing "$NEW_VERSION" "$SRI"
+ fi

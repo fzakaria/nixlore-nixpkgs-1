@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lilypond: modernise, enable docs
-Date: Sun, 04 May 2025 16:52:17 +0000
-Message-ID: <393173.rc2072661589@nixpkgs.nixlore.dev>
-In-Reply-To: <393173.rc2069558640@nixpkgs.nixlore.dev>
-References: <393173@nixpkgs.nixlore.dev> <393173.rc2069558640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix withCFlags
+Date: Sun, 04 May 2025 17:05:56 +0000
+Message-ID: <393458.c2849317289@nixpkgs.nixlore.dev>
+In-Reply-To: <393458@nixpkgs.nixlore.dev>
+References: <393458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393173#discussion_r2072661589
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393458#issuecomment-2849317289
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-> @@ -69,47 +70,54 @@ stdenv.mkDerivation rec {
-> [...]
-> -    help2man
-> -    groff
-> -    t1utils
-> -    boehmgc
-> -    rsync
->    ];
->  
->    autoreconfPhase = "NOCONFIGURE=1 sh autogen.sh";
-
-I'll leave this as-is for now.
+Also related: #217206 - a migration to `env.NIX_CFLAGS_COMPILE` had already been done once, but I guess we'll need to enforce this.

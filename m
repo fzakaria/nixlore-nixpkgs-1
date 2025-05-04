@@ -1,12 +1,12 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] eigenpy: run unit tests
-Date: Sun, 04 May 2025 10:00:54 +0000
-Message-ID: <395037.rc2072574389@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 10:01:48 +0000
+Message-ID: <395037.rc2072574501@nixpkgs.nixlore.dev>
 In-Reply-To: <395037.rc2072083085@nixpkgs.nixlore.dev>
 References: <395037@nixpkgs.nixlore.dev> <395037.rc2072083085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395037#discussion_r2072574389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395037#discussion_r2072574501
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >    cmakeFlags = [
 >      "-DINSTALL_DOCUMENTATION=ON"
 
-Yes, well spotted, thanks !
+Hum, tried in `nativeBuildInputs` and they are still here :/

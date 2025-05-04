@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.21.5-1 -> 2.26.2-1
-Date: Sun, 13 Apr 2025 09:29:23 +0000
-Message-ID: <322260.closed.1744536563@nixpkgs.nixlore.dev>
-In-Reply-To: <322260@nixpkgs.nixlore.dev>
-References: <322260@nixpkgs.nixlore.dev>
+Subject: Re: Package request: budgie-systemmonitor-applet
+Date: Sun, 04 May 2025 18:24:36 +0000
+Message-ID: <322398.closed.1746383076@nixpkgs.nixlore.dev>
+In-Reply-To: <322398@nixpkgs.nixlore.dev>
+References: <322398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322260
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322398
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

@@ -1,33 +1,27 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] UNFLoader: init at 2.2
-Date: Sun, 04 May 2025 22:00:55 +0000
-Message-ID: <404193.rc2072724336@nixpkgs.nixlore.dev>
-In-Reply-To: <404193.patch.a3702099ff31@nixpkgs.nixlore.dev>
-References: <404193@nixpkgs.nixlore.dev> <404193.patch.a3702099ff31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluebubbles: init at 1.15.4
+Date: Sun, 04 May 2025 22:01:25 +0000
+Message-ID: <404147.rc2072724418@nixpkgs.nixlore.dev>
+In-Reply-To: <404147.rc2072714950@nixpkgs.nixlore.dev>
+References: <404147@nixpkgs.nixlore.dev> <404147.rc2072714950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404193#discussion_r2072724336
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404147#discussion_r2072724418
+X-GitHub-Login: zacharyweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unfloader/package.nix b/pkgs/by-name/un/unfloader/package.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/by-name/bl/bluebubbles/package.nix b/pkgs/by-name/bl/bluebubbles/package.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> +  ncurses,
-> +  libftdi1,
-> +  libusb1,
-> +  pkg-config,
-> +}:
+> +    libayatana-appindicator
+> +    jdk
+> +    mpv
+> +  ];
 > +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "UNFLoader";
+> +  preBuild = ''
+> +    # replace with custom .env
+> +    echo 'TENOR_API_KEY=AIzaSyAQwUlgo8sF5FBuIiampkfzaGgVPMglcGk' > .env
 
-```suggestion
-  pname = "unfloader";
-```
-
-[Guidelines request packages name to be all lowercase.](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming)
-
-> It must not contain uppercase letters.
+Ope, apologies, must've read that comment before my coffee kicked in. I see it now in the tarball they distribute. Looking to see if there's a nice way to retrieve, or if it needs to remain hardcoded here.

@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwl: init module
-Date: Sun, 04 May 2025 11:26:33 +0000
-Message-ID: <403978.r2813437918@nixpkgs.nixlore.dev>
-In-Reply-To: <403978@nixpkgs.nixlore.dev>
-References: <403978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: add missing exec in desktop entry
+Date: Sun, 04 May 2025 11:27:06 +0000
+Message-ID: <404034.r2813438071@nixpkgs.nixlore.dev>
+In-Reply-To: <404034@nixpkgs.nixlore.dev>
+References: <404034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#pullrequestreview-2813437918
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404034#pullrequestreview-2813438071
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>

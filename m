@@ -1,17 +1,33 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatic: 0.13.2 -> 0.13.2-unstable-2025-03-29 to fix build
-Date: Sun, 04 May 2025 04:48:19 +0000
-Message-ID: <403847.r2813360152@nixpkgs.nixlore.dev>
-In-Reply-To: <403847@nixpkgs.nixlore.dev>
-References: <403847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yojimbo: 1.1 -> 1.2.3
+Date: Sun, 04 May 2025 04:54:29 +0000
+Message-ID: <403573.c2849006542@nixpkgs.nixlore.dev>
+In-Reply-To: <403573@nixpkgs.nixlore.dev>
+References: <403573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403847#pullrequestreview-2813360152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403573#issuecomment-2849006542
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403573`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yojimbo
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- yojimbo

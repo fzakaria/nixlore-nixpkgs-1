@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/syncthing: define and handle encryptionPassword option
-Date: Sat, 03 May 2025 19:48:04 +0000
-Message-ID: <383442.c2848780037@nixpkgs.nixlore.dev>
-In-Reply-To: <383442@nixpkgs.nixlore.dev>
-References: <383442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: init at 0.10.10
+Date: Sun, 04 May 2025 15:14:25 +0000
+Message-ID: <383512.merged.1746371665@nixpkgs.nixlore.dev>
+In-Reply-To: <383512@nixpkgs.nixlore.dev>
+References: <383512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442#issuecomment-2848780037
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383512
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus, it took me weeks to check, but it turns out this PR *already* has a nixos test (thanks @h33p!). I've confirmed that `nix-build -A nixosTests.syncthing-folders` passes.
+Merged into master as b31d28cd7df68009f58a82447093d80a0e7cb2c8.

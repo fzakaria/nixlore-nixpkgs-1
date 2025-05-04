@@ -1,28 +1,33 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: QRCA a KDE QR code scanner / maker
-Date: Sun, 04 May 2025 11:09:39 +0000
-Message-ID: <404094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mpl-scatter-density: fix build
+Date: Sun, 04 May 2025 11:12:16 +0000
+Message-ID: <404092.c2849152153@nixpkgs.nixlore.dev>
+In-Reply-To: <404092@nixpkgs.nixlore.dev>
+References: <404092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404094
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404092#issuecomment-2849152153
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QRCA a KDE QR code scanner / maker
+## `nixpkgs-review` result
 
-Project description
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-QRCA A KDE QR code scanner / maker
-
-Metadata:
-```
-homepage URL: https://apps.kde.org/qrca/
-license: GPL-3.0+
-platforms: gnu-linux libre, gnu-linux
-OSs: gnu-linux libre distros, gnu-linux distros, Android
-```
+Command: `nixpkgs-review pr 404092`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/404094
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.glueviz
+- python312Packages.glueviz.dist
+- python312Packages.mpl-scatter-density
+- python312Packages.mpl-scatter-density.dist
+- python313Packages.glueviz
+- python313Packages.glueviz.dist
+- python313Packages.mpl-scatter-density
+- python313Packages.mpl-scatter-density.dist

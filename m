@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibmcloud-cli: 2.30.0 -> 2.34.0
-Date: Sun, 04 May 2025 10:02:36 +0000
-Message-ID: <403222.merged.1746352956@nixpkgs.nixlore.dev>
-In-Reply-To: <403222@nixpkgs.nixlore.dev>
-References: <403222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libconfig: backport test fix for 32-bit systems
+Date: Sun, 04 May 2025 10:04:32 +0000
+Message-ID: <403543.merged.1746353072@nixpkgs.nixlore.dev>
+In-Reply-To: <403543@nixpkgs.nixlore.dev>
+References: <403543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403222
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403543
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0696592b23a5495113f12db5827279fa6a976c3e.
+Merged into staging as c19521e34cb683007219b8f9b22b6f8124d5f6ac.

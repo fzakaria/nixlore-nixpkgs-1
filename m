@@ -1,23 +1,21 @@
-From: "f4z3r" <f4z3r@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luajitPackages.sofa: init at 2024-04-30
-Date: Sun, 04 May 2025 08:12:55 +0000
-Message-ID: <308073.c2849074070@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 19:10:55 +0000
+Message-ID: <308073.c2849372250@nixpkgs.nixlore.dev>
 In-Reply-To: <308073@nixpkgs.nixlore.dev>
 References: <308073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073#issuecomment-2849074070
-X-GitHub-Login: f4z3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073#issuecomment-2849372250
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 308073`
-> 
-> ### `x86_64-linux`
-> ❌ 5 packages failed to build:
-
-My bad, did not really understand how the completion is supposed to work and how to test the builds. Should be fixed.
+this builds now but 
+```
+ ./result/bin/sofa                      
+WARN - '/home/teto/.config/sofa/config.yaml': configuration not found, using empty default config
+```
+does nothing ? I have rofi installed though. `rofi -i` seems to call rofi but fails because rofi asks me what mode to show. 
+I feel the --help could be more detailed.  https://github.com/f4z3r/sofa shows neat config but out of the box the config does nothing (ie `using empty default config` ) ?

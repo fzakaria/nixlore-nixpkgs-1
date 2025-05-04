@@ -1,52 +1,78 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.mpl-scatter-density: fix build
-Date: Sun, 04 May 2025 10:56:07 +0000
-Message-ID: <404092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.mpl-scatter-density: fix build
+Date: Sun, 04 May 2025 10:56:08 +0000
+Message-ID: <404092.patch.9edc36f2c261@nixpkgs.nixlore.dev>
+In-Reply-To: <404092@nixpkgs.nixlore.dev>
+References: <404092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404092/commits/9edc36f2c261064d5383102d4bb86d0bdf3737a3
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/295113686/nixlog/2
-
-- Removed a patch that's already contained in the current version of the package.
-- Moved to `pyproject` format.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mpl-scatter-density/default.nix           | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404092
-base-commit: e5061dfdb99006bd1b474777adaf263f64092083
+diff --git a/pkgs/development/python-modules/mpl-scatter-density/default.nix b/pkgs/development/python-modules/mpl-scatter-density/default.nix
+index 269425357b5f..2c8c5c0f64aa 100644
+--- a/pkgs/development/python-modules/mpl-scatter-density/default.nix
++++ b/pkgs/development/python-modules/mpl-scatter-density/default.nix
+@@ -1,9 +1,9 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   pytestCheckHook,
+   fetchFromGitHub,
+-  fetchpatch,
+   pythonOlder,
+   setuptools-scm,
+   setuptools,
+@@ -12,12 +12,13 @@
+   numpy,
+   wheel,
+   pytest-mpl,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mpl-scatter-density";
+   version = "0.8";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -28,15 +29,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-pDiKJAN/4WFf5icNU/ZGOvw0jqN3eGZHgilm2oolpbE=";
+   };
+ 
+-  patches = [
+-    # https://github.com/astrofrog/mpl-scatter-density/pull/37
+-    (fetchpatch {
+-      name = "distutils-removal.patch";
+-      url = "https://github.com/ifurther/mpl-scatter-density/commit/6feedabe1e82da67d8eec46a80eb370d9f334251.patch";
+-      sha256 = "sha256-JqWlSm8mIwqjRPa+kMEaKipJyzGEO+gJK+Q045N1MXA=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+@@ -52,8 +44,13 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mpl
++    writableTmpDirAsHomeHook
+   ];
+ 
++  # Need to set MPLBACKEND=agg for headless `matplotlib` on darwin.
++  # https://github.com/matplotlib/matplotlib/issues/26292
++  env.MPLBACKEND = lib.optionalString stdenv.hostPlatform.isDarwin "agg";
++
+   disabledTests = [
+     # AssertionError: (240, 240) != (216, 216)
+     # Erroneous pinning of figure DPI, sensitive to runtime environment

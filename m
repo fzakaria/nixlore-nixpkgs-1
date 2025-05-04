@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openipmi: 2.0.36 -> 2.0.37
-Date: Sun, 04 May 2025 23:38:48 +0000
-Message-ID: <404244.patch.5717091c9a32@nixpkgs.nixlore.dev>
-In-Reply-To: <404244@nixpkgs.nixlore.dev>
-References: <404244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3 3.2.12 and sdl2-compat 2.32.56
+Date: Sun, 04 May 2025 23:40:43 +0000
+Message-ID: <404228.c2849500077@nixpkgs.nixlore.dev>
+In-Reply-To: <404228@nixpkgs.nixlore.dev>
+References: <404228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404244/commits/5717091c9a321a70814ee5e5008734250bea5777
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228#issuecomment-2849500077
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openipmi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/openipmi/package.nix b/pkgs/by-name/op/openipmi/package.nix
-index e9cdb7eed40b..c8ace62f7daf 100644
---- a/pkgs/by-name/op/openipmi/package.nix
-+++ b/pkgs/by-name/op/openipmi/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "OpenIPMI";
--  version = "2.0.36";
-+  version = "2.0.37";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/openipmi/OpenIPMI-${version}.tar.gz";
--    sha256 = "sha256-oEAxSPpfe+2TDJWKTRxVgEfic3Y6QIs6A2jtwTfMVdk=";
-+    sha256 = "sha256-xi049dp99Cmaw6ZSUI6VlTd1JEAYHjTHayrs69fzAbk=";
-   };
- 
-   buildInputs = [
+The PR's base branch is set to staging, but 31 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 6964385fafab99f685d9017affee6235eb9a0d02 86de8da5c386a55fb0996d4f010b25548e28d737
+  git push --force-with-lease
+  ```

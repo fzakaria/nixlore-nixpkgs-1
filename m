@@ -1,36 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Sun, 04 May 2025 23:18:38 +0000
-Message-ID: <404226.c2849492057@nixpkgs.nixlore.dev>
-In-Reply-To: <404226@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] scalar: init at 0.1.188
+Date: Sun, 04 May 2025 23:25:14 +0000
+Message-ID: <404242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2849492057
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> lux-cli:
-> 
-> ```
-> /build/source
-> Finished cargoCheckHook
-> checkPhase completed in 2 minutes 56 seconds
-> Running phase: glibPreInstallPhase
-> Running phase: installPhase
-> Executing cargoInstallHook
-> Finished cargoInstallHook
-> Running phase: fixupPhase
-> shrinking RPATHs of ELF executables and libraries in /nix/store/8qy44jhsdl0vyrav3wq5m83agadg3fqg-lux-cli-0.3.13
-> shrinking /nix/store/8qy44jhsdl0vyrav3wq5m83agadg3fqg-lux-cli-0.3.13/bin/lx
-> checking for references to /build/ in /nix/store/8qy44jhsdl0vyrav3wq5m83agadg3fqg-lux-cli-0.3.13...
-> patching script interpreter paths in /nix/store/8qy44jhsdl0vyrav3wq5m83agadg3fqg-lux-cli-0.3.13
-> stripping (with command strip and flags -S -p) in  /nix/store/8qy44jhsdl0vyrav3wq5m83agadg3fqg-lux-cli-0.3.13/bin
-> Running phase: installCheckPhase
-> Executing versionCheckPhase
-> versionCheckHook: /nix/store/8qy44jhsdl0vyrav3wq5m83agadg3fqg-lux-cli-0.3.13/bin/lux-cli was not found, or is not an executable
-> ```
+## Things done
 
-That's what https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2072732271 is for
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404242
+base-commit: 23b423337c78571d998ae347463d784600160829

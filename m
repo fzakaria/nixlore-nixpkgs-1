@@ -1,39 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] discord: update various
-Date: Sun, 04 May 2025 14:30:39 +0000
-Message-ID: <404119.c2849251656@nixpkgs.nixlore.dev>
-In-Reply-To: <404119@nixpkgs.nixlore.dev>
-References: <404119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.18.4-Beta -> 0.18.5-Beta
+Date: Sun, 04 May 2025 14:31:14 +0000
+Message-ID: <404122.r2813483064@nixpkgs.nixlore.dev>
+In-Reply-To: <404122@nixpkgs.nixlore.dev>
+References: <404122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404119#issuecomment-2849251656
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404122#pullrequestreview-2813483064
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404119`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>

@@ -1,26 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meowpdf: init at 1.0.0
-Date: Sun, 04 May 2025 13:44:17 +0000
-Message-ID: <404117.c2849228209@nixpkgs.nixlore.dev>
-In-Reply-To: <404117@nixpkgs.nixlore.dev>
-References: <404117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bagels: init at 0.3.8
+Date: Sun, 04 May 2025 13:46:11 +0000
+Message-ID: <404102.merged.1746366371@nixpkgs.nixlore.dev>
+In-Reply-To: <404102@nixpkgs.nixlore.dev>
+References: <404102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404117#issuecomment-2849228209
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404102
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404117 --package meowpdf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- meowpdf
+Merged into master as 55ed4b144a308a2a39592b74333cf4376043767c.

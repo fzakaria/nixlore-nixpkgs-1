@@ -1,21 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sefenbu: init at unstable-2025-04-24
-Date: Sun, 04 May 2025 19:31:49 +0000
-Message-ID: <401568.r2813545333@nixpkgs.nixlore.dev>
-In-Reply-To: <401568@nixpkgs.nixlore.dev>
-References: <401568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-cursor: 0.48.9 -> 0.49.6
+Date: Sun, 04 May 2025 21:11:32 +0000
+Message-ID: <401864.c2849419122@nixpkgs.nixlore.dev>
+In-Reply-To: <401864@nixpkgs.nixlore.dev>
+References: <401864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401568#pullrequestreview-2813545333
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401864#issuecomment-2849419122
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Hmm, that's not a very discoverable solution. Maybe the wrapper should detect the situation and print a message?
+> 
+> Did this get reported upstream?
 
-```
-thread 'main' panicked at /build/sefenbu-unstable-2025-04-24-vendor/bevy_winit-0.15.2/src/lib.rs:142:14:
-Failed to build event loop: Os(OsError { line: 787, file: "/build/sefenbu-unstable-2025-04-24-vendor/winit-0.30.9/src/platform_impl/linux/mod.rs", error: XNotSupported(LibraryOpenError(OpenError { kind: Library, detail: "opening library failed (libX11.so.6: cannot open shared object file: No such file or directory); opening library failed (libX11.so: cannot open shared object file: No such file or directory)" })) })
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
+I'll be honest: I don't really have the time or inclination for troubleshooting the various combinations of {x11,wayland} * numerous platforms * each Cursor build. I don't even use Cursor in production -- I found it underwhelming in earlier iterations and frequently broken in later ones.
+
+You're welcome to discuss your needs on the Cursor forum. You're also welcome to come on board as a maintainer and take this disastrous platform off my hands.

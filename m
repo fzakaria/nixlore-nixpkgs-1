@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latex2mathml: 3.77.0 -> 3.78.0
-Date: Sun, 04 May 2025 20:14:15 +0000
-Message-ID: <404174.c2849398423@nixpkgs.nixlore.dev>
-In-Reply-To: <404174@nixpkgs.nixlore.dev>
-References: <404174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: 1.1.1 -> 1.1.3
+Date: Sun, 04 May 2025 20:15:36 +0000
+Message-ID: <404124.c2849399087@nixpkgs.nixlore.dev>
+In-Reply-To: <404124@nixpkgs.nixlore.dev>
+References: <404124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404174#issuecomment-2849398423
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404124#issuecomment-2849399087
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to add / tweak the bot's commit as a maintainer?
+A new release fixing a blank screen problem was made: https://github.com/Legcord/Legcord/releases/tag/v1.1.3
+
+Can you update this PR to use 1.1.3 instead?

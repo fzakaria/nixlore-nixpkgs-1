@@ -1,29 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-05-03
-Date: Sun, 04 May 2025 08:13:39 +0000
-Message-ID: <401828.c2849074361@nixpkgs.nixlore.dev>
-In-Reply-To: <401828@nixpkgs.nixlore.dev>
-References: <401828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-cursor: 0.48.9 -> 0.49.6
+Date: Sun, 04 May 2025 08:54:20 +0000
+Message-ID: <401864.c2849092054@nixpkgs.nixlore.dev>
+In-Reply-To: <401864@nixpkgs.nixlore.dev>
+References: <401864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401828#issuecomment-2849074361
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401864#issuecomment-2849092054
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401828 --package linux_xanmod --package linux_xanmod_latest`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev)
+@sarahec @nephalemsec the X11 fix broke hidpi for me on wayland. I don't understand the fix, when the wayland display is defined you tell it to use X11 instead?

@@ -1,45 +1,92 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "redyf" <mateusalvespereira7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] scalar: init at 0.1.188
-Date: Sun, 04 May 2025 23:25:14 +0000
-Message-ID: <404242@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] scalar: init at 0.1.186-250430dcq2u8o35
+Date: Sun, 04 May 2025 23:25:15 +0000
+Message-ID: <404242.patch.ddaa76e38222@nixpkgs.nixlore.dev>
+In-Reply-To: <404242@nixpkgs.nixlore.dev>
+References: <404242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242/commits/ddaa76e382228b38f28f7f8134adefbc6a178bd6
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scalar/package.nix | 67 ++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scalar/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404242
-base-commit: 23b423337c78571d998ae347463d784600160829
+diff --git a/pkgs/by-name/sc/scalar/package.nix b/pkgs/by-name/sc/scalar/package.nix
+new file mode 100644
+index 000000000000..53fc8f15e610
+--- /dev/null
++++ b/pkgs/by-name/sc/scalar/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  makeWrapper,
++  makeDesktopItem,
++  copyDesktopItems,
++  electron,
++  dpkg,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "scalar";
++  version = "unstable-2025-05-04";
++
++  src = fetchurl {
++    url = "https://download.scalar.com/linux/deb/x64";
++    hash = "sha256:05qixx9lqvw69wl1vmvfnnd3yv0hzpvsvy8h5g0i7rxcav95p2f1";
++  };
++
++  nativeBuildInputs = [
++    dpkg
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  unpackPhase = ''
++    dpkg-deb -x $src .
++  '';
++
++  installPhase = ''
++    mkdir -p $out/lib/${pname} $out/bin
++
++    cp -r opt/Scalar/* $out/lib/${pname}/
++
++    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++    --add-flags "$out/lib/${pname}/resources/app.asar --no-startup-window"  # Prevent startup window
++
++    # Install all icons in their specific resolutions
++    mkdir -p $out/share/icons/hicolor
++    cp -r usr/share/icons/hicolor/* $out/share/icons/hicolor/
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = pname;
++      icon = pname;
++      desktopName = "Scalar";
++      genericName = "API Platform";
++      categories = [
++        "Development"
++        "Utility"
++      ];
++      comment = "Modern API platform with a beautiful UI";
++    })
++  ];
++
++  meta = {
++    description = "Scalar - An open-source API platform: Modern Rest API Client, Beautiful API References, and 1st-Class OpenAPI/Swagger Support";
++    homepage = "https://scalar.com";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = pname;
++    maintainers = with lib.maintainers; [ redyf ];
++  };
++}

@@ -1,15 +1,27 @@
-From: "mildsunrise" <mildsunrise@users.noreply.github.com>
+From: "mmarsalko" <mmarsalko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: work around gcc -B bug
-Date: Sun, 04 May 2025 22:14:46 +0000
-Message-ID: <404217.closed.1746396886@nixpkgs.nixlore.dev>
-In-Reply-To: <404217@nixpkgs.nixlore.dev>
-References: <404217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] UNFLoader: init at 2.2
+Date: Sun, 04 May 2025 22:14:53 +0000
+Message-ID: <404193.rc2072726563@nixpkgs.nixlore.dev>
+In-Reply-To: <404193.rc2072721907@nixpkgs.nixlore.dev>
+References: <404193@nixpkgs.nixlore.dev> <404193.rc2072721907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404217
-X-GitHub-Login: mildsunrise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404193#discussion_r2072726563
+X-GitHub-Login: mmarsalko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/un/unfloader/package.nix b/pkgs/by-name/un/unfloader/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      UNFLoader is a tool that allows you to upload ROM files, debug applications,
+> +      and view and modify your device's memory in real time. It provides an interface
+> +      for communication between your PC and the N64 flashcart devices.
+> +    '';
+> +    homepage = "https://github.com/buu342/N64-UNFLoader";
+> +    license = lib.licenses.wtfpl;
+> +    maintainers = [ lib.maintainers.mmarsalko ];
+> +    platforms = lib.platforms.linux;
+
+I was considering it, but I have no way of testing it.

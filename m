@@ -1,70 +1,86 @@
 From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] luaPackages.lux-lua: init at 0.1.0
-Date: Sun, 04 May 2025 21:58:00 +0000
-Message-ID: <404226.patch.d596e607f805@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lux-cli: init at 0.3.14
+Date: Sun, 04 May 2025 21:58:01 +0000
+Message-ID: <404226.patch.89aaa5b7174b@nixpkgs.nixlore.dev>
 In-Reply-To: <404226@nixpkgs.nixlore.dev>
 References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226/commits/d596e607f805a8263954b784ee93451e99edd122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226/commits/89aaa5b7174bc6d31a39dc2c3d5e09b76a9d2cdd
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/lux-lua.nix   | 90 ++++++++++++++++++++++
- pkgs/development/lua-modules/overrides.nix |  2 +
- 2 files changed, 92 insertions(+)
- create mode 100644 pkgs/development/lua-modules/lux-lua.nix
+ pkgs/by-name/lu/lux-cli/package.nix | 111 ++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lux-cli/package.nix
 
-diff --git a/pkgs/development/lua-modules/lux-lua.nix b/pkgs/development/lua-modules/lux-lua.nix
+diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
 new file mode 100644
-index 000000000000..68bff7b01f91
+index 000000000000..bba42c77838c
 --- /dev/null
-+++ b/pkgs/development/lua-modules/lux-lua.nix
-@@ -0,0 +1,90 @@
++++ b/pkgs/by-name/lu/lux-cli/package.nix
+@@ -0,0 +1,111 @@
 +{
 +  fetchFromGitHub,
 +  gnupg,
 +  gpgme,
-+  isLuaJIT,
++  installShellFiles,
 +  lib,
 +  libgit2,
 +  libgpg-error,
-+  lua,
++  lua51Packages,
++  lua52Packages,
++  lua53Packages,
++  lua54Packages,
++  luajit,
++  makeWrapper,
 +  nix,
 +  openssl,
 +  pkg-config,
 +  rustPlatform,
-+  stdenv,
++  symlinkJoin,
++  versionCheckHook,
 +}:
 +let
-+  luaMajorMinor = lib.take 2 (lib.splitVersion lua.version);
-+  luaVersionDir = if isLuaJIT then "jit" else lib.concatStringsSep "." luaMajorMinor;
-+  luaFeature = if isLuaJIT then "luajit" else "lua${lib.concatStringsSep "" luaMajorMinor}";
++  lux-lua-bundle = symlinkJoin {
++    name = "lux-lua-bundle";
++    paths = [
++      lua51Packages.lux-lua
++      lua52Packages.lux-lua
++      lua53Packages.lux-lua
++      lua54Packages.lux-lua
++    ];
++  };
 +in
 +rustPlatform.buildRustPackage rec {
-+  pname = "lux-lua";
++  pname = "lux-cli";
 +
-+  version = "0.1.0";
++  version = "0.3.14";
 +
 +  src = fetchFromGitHub {
 +    owner = "nvim-neorocks";
 +    repo = "lux";
-+    # NOTE: Lux's tags represent the lux-cli version, which may differ from the lux-lua version
-+    tag = "v0.3.14";
++    tag = "v${version}";
 +    hash = "sha256-gkUj3eeN0GnHM5sN4SKM/nHeBKe9ifrkg8TZRvA7FlM=";
 +  };
 +
-+  buildAndTestSubdir = "lux-lua";
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ luaFeature ];
-+
++  buildAndTestSubdir = "lux-cli";
 +  useFetchCargoVendor = true;
 +  cargoHash = "sha256-2bFVF4X4OpWwbxAjTr0orCLQNHKSO/koyeTXtD6d76M=";
 +
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
 +  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
 +    pkg-config
 +  ];
 +
@@ -73,16 +89,8 @@ index 000000000000..68bff7b01f91
 +    gpgme
 +    libgit2
 +    libgpg-error
-+    lua
++    luajit
 +    openssl
-+  ];
-+
-+  # lux-lua checks are broken right now (https://github.com/nvim-neorocks/lux/pull/616)
-+  doCheck = false;
-+  useNextest = true;
-+  nativeCheckInputs = [
-+    lua
-+    nix
 +  ];
 +
 +  env = {
@@ -91,20 +99,31 @@ index 000000000000..68bff7b01f91
 +    LUX_SKIP_IMPURE_TESTS = 1; # Disable impure unit tests
 +  };
 +
-+  installPhase =
-+    let
-+      libExt = stdenv.hostPlatform.extensions.sharedLibrary;
-+    in
-+    ''
-+      mkdir -p $out/${luaVersionDir}
-+      ls target/release
-+      install -T -v target/*/release/liblux_lua${libExt} $out/${luaVersionDir}/lux.so
-+    '';
-+
 +  cargoTestFlags = "--lib"; # Disable impure integration tests
 +
++  nativeCheckInputs = [
++    luajit
++    nix
++  ];
++
++  postBuild = ''
++    cargo xtask dist-man
++    cargo xtask dist-completions
++  '';
++
++  postFixup = ''
++    # Instruct Lux to search for the lux-specific shared libraries in the lux-lua bundle
++    # (temporary solution, until https://github.com/nvim-neorocks/lux/issues/655 is implemented)
++    wrapProgram $out/bin/lx --set LUX_LIB_DIR "${lux-lua-bundle}"
++  '';
++
 +  meta = {
-+    description = "Lua API for the Lux package manager";
++    description = "Luxurious package manager for Lua";
++    longDescription = ''
++      A modern package manager for Lua.
++      compatible with luarocks.org and the Rockspec specification,
++      with first-class support for Nix and Neovim.
++    '';
 +    homepage = "https://nvim-neorocks.github.io/";
 +    changelog = "https://github.com/nvim-neorocks/lux/blob/${src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
@@ -112,18 +131,6 @@ index 000000000000..68bff7b01f91
 +      mrcjkb
 +    ];
 +    platforms = lib.platforms.all;
++    mainProgram = "lx";
 +  };
 +}
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index d4f2bad4a867..d28301530344 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -711,6 +711,8 @@ in
-     };
-   });
- 
-+  lux-lua = final.callPackage ./lux-lua.nix { inherit lua; };
-+
-   lz-n = prev.lz-n.overrideAttrs (oa: {
-     doCheck = lua.luaversion == "5.1";
-     nativeCheckInputs = [

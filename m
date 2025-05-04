@@ -1,47 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.help2man: disable broken test
-Date: Sun, 04 May 2025 09:33:56 +0000
-Message-ID: <404073.c2849109305@nixpkgs.nixlore.dev>
-In-Reply-To: <404073@nixpkgs.nixlore.dev>
-References: <404073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lifeograph: 2.0.3 -> 3.0.1
+Date: Sun, 04 May 2025 09:41:08 +0000
+Message-ID: <404068.rc2072570428@nixpkgs.nixlore.dev>
+In-Reply-To: <404068.patch.0f712d384a10@nixpkgs.nixlore.dev>
+References: <404068@nixpkgs.nixlore.dev> <404068.patch.0f712d384a10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404073#issuecomment-2849109305
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404068#discussion_r2072570428
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/lifeograph/package.nix b/pkgs/by-name/li/lifeograph/package.nix
+> @@ -34,21 +35,22 @@ stdenv.mkDerivation rec {
+> [...]
+>      substituteInPlace $out/share/applications/net.sourceforge.Lifeograph.desktop \
+> -      --replace "Exec=" "Exec=$out/bin/"
+> +      --replace-fail "Exec=" "Exec=$out/bin/"
+>    '';
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      homepage = "https://lifeograph.sourceforge.net/wiki/Main_Page";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404073`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- autotools-language-server
-- autotools-language-server.dist
-- bitbake-language-server
-- bitbake-language-server.dist
-- doq
-- doq.dist
-- python312Packages.help2man
-- python312Packages.help2man.dist
-- python312Packages.lsp-tree-sitter
-- python312Packages.lsp-tree-sitter.dist
-- python312Packages.repl-python-wakatime
-- python312Packages.repl-python-wakatime.dist
-- python312Packages.setuptools-generate
-- python312Packages.setuptools-generate.dist
-- python313Packages.help2man
-- python313Packages.help2man.dist
-- python313Packages.lsp-tree-sitter
-- python313Packages.lsp-tree-sitter.dist
-- python313Packages.repl-python-wakatime
-- python313Packages.repl-python-wakatime.dist
-- python313Packages.setuptools-generate
-- python313Packages.setuptools-generate.dist
+homepage isn't accessible now

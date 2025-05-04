@@ -1,22 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell-modules: keep things sorted
-Date: Sun, 04 May 2025 18:37:49 +0000
-Message-ID: <401492.rc2072680847@nixpkgs.nixlore.dev>
-In-Reply-To: <401492.rc2072679405@nixpkgs.nixlore.dev>
-References: <401492@nixpkgs.nixlore.dev> <401492.rc2072679405@nixpkgs.nixlore.dev>
+Subject: Re: Nix standalone on MacOS's system string is `arm64-apple-darwin` and not `aarch64-darwin`
+Date: Sun, 04 May 2025 18:44:06 +0000
+Message-ID: <401364.c2849361158@nixpkgs.nixlore.dev>
+In-Reply-To: <401364@nixpkgs.nixlore.dev>
+References: <401364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401492#discussion_r2072680847
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401364#issuecomment-2849361158
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -174,11 +175,6 @@ self: super:
->      }
->    );
->  
-> -  #######################################
-
-Ah, sure. We don't need to remove that anymore now that we don't sort. Reverted that part.
+@NixOS/darwin-core does it mean every package now has to list a bunch of platform flavors whenever they'd like to target darwin? (If so, should this be handled in a centralized way, somehow - e.g. by populating meta.platforms with all flavors?)

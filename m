@@ -1,51 +1,52 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] skytemple: 1.8.3 -> 1.8.4 (and related dependancies update)
-Date: Sun, 04 May 2025 10:18:19 +0000
-Message-ID: <404087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.pmdsky-debug-py: 10.0.21 -> 10.0.48
+Date: Sun, 04 May 2025 10:18:20 +0000
+Message-ID: <404087.patch.50f551c32210@nixpkgs.nixlore.dev>
+In-Reply-To: <404087@nixpkgs.nixlore.dev>
+References: <404087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404087/commits/50f551c32210910a603ea88514661a57d0104a3c
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated skytemple to 1.8.4, as well as updating the relevant dependancies (that are all used only by skytemple in Nixpkgs).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I’ve done the usual set of test, and the most complex (as far as making different component work together goes) appears to works.
-
-I did had an issue when the emulator would not always pause when a text box is opened, but I also had it on the earlier 1.8.3 version. I don’t know what cause it, but it’s not of a very high importance.
-
 ---
+ .../python-modules/pmdsky-debug-py/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404087
-base-commit: 669deec73864f9e6c6649b970f79d65bb2eb2c6d
+diff --git a/pkgs/development/python-modules/pmdsky-debug-py/default.nix b/pkgs/development/python-modules/pmdsky-debug-py/default.nix
+index 3e4eb695bde8..b5081376a682 100644
+--- a/pkgs/development/python-modules/pmdsky-debug-py/default.nix
++++ b/pkgs/development/python-modules/pmdsky-debug-py/default.nix
+@@ -5,10 +5,10 @@
+   setuptools,
+ }:
+ 
+-#This package is auto-generated. It could totally be possible to generate it from upstream, but seems unnecessary
++#This python library is auto-generated. It should be possible to rebuild it from upstream, but seems unnecessary
+ buildPythonPackage rec {
+   pname = "pmdsky-debug-py";
+-  version = "10.0.21";
++  version = "10.0.48";
+   pyproject = true;
+   # SkyTemple specifically require this version. This is used when patching the binary,
+   # and risk to be a bit problematic if using the latest version, given it doesn’t follow semver.
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "SkyTemple";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-uhLmEViiJ5+2Aw9MJP8GL7nhk8lMPcRZRB8WTDFXe+s=";
++    sha256 = "sha256-JTvLyYUwOEp1O0rtO313VIT6AYOqXWVFUleTrb6BN6Q=";
+   };
+ 
+   prePatch = "cd src";
+@@ -28,6 +28,6 @@ buildPythonPackage rec {
+     description = "Autogenerated and statically check-able pmdsky-debug symbol definitions for Python";
+     homepage = "https://github.com/SkyTemple/pmdsky-debug-py";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ marius851000 ];
+   };
+ }

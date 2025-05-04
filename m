@@ -1,70 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Sun, 04 May 2025 23:11:40 +0000
-Message-ID: <404226.c2849489512@nixpkgs.nixlore.dev>
-In-Reply-To: <404226@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: arm64 and Darwin ZHF fixes
+Date: Sun, 04 May 2025 23:11:52 +0000
+Message-ID: <404240.rc2072736120@nixpkgs.nixlore.dev>
+In-Reply-To: <404240.patch.f2e528f86be1@nixpkgs.nixlore.dev>
+References: <404240@nixpkgs.nixlore.dev> <404240.patch.f2e528f86be1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2849489512
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404240#discussion_r2072736120
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/po/ponyc/disable-networking-tests.patch b/pkgs/by-name/po/ponyc/disable-networking-tests.patch
+> @@ -1,16 +1,42 @@
+> [...]
+> ++    // (@numinit): only this test works in the Nix sandbox:
+> +     test(_TestTCPConnectionFailed)
+> +-    test(_TestTCPExpect)
+> +-    test(_TestTCPExpectOverBufferSize)
+> +-    test(_TestTCPMute)
+> +-    test(_TestTCPProxy)
+> +-    test(_TestTCPUnmute)
+> +-    test(_TestTCPWritev)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404226`
-
----
-### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- luajitPackages.lux-lua
-- lux-cli
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- luajitPackages.lux-lua
-- lux-cli
-
-  :white_check_mark: 4 packages built:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-
----
-### `x86_64-darwin`
-
-  :x: 6 packages failed to build:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- luajitPackages.lux-lua
-- lux-cli
-
----
-### `aarch64-darwin`
-
-  :x: 6 packages failed to build:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- luajitPackages.lux-lua
-- lux-cli
+Up for discussion: these technically all worked in the Linux sandbox, but all failed in the OS X sandbox. Felt safer to just disable them all since a handful of them have been flaky before.

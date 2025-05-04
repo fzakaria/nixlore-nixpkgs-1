@@ -1,17 +1,27 @@
-From: "ivalery111" <ivalery111@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
-Date: Sun, 04 May 2025 18:12:32 +0000
-Message-ID: <403862.c2849346264@nixpkgs.nixlore.dev>
-In-Reply-To: <403862@nixpkgs.nixlore.dev>
-References: <403862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Sun, 04 May 2025 18:14:51 +0000
+Message-ID: <403805.rc2072676472@nixpkgs.nixlore.dev>
+In-Reply-To: <403805.rc2072342193@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev> <403805.rc2072342193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#issuecomment-2849346264
-X-GitHub-Login: ivalery111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#discussion_r2072676472
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient @bengsparks :
-Please review v2. If all good, I'll squash and rebase.
-Thanks!
+> diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+> @@ -30,29 +34,33 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  # We need to specify x86_64/aarch and linux/osx
+>    buildPhase =
+>      if stdenv.hostPlatform.isDarwin then
+>        ''
+> -        make -f Bootstrap.mak osx
+> +        make PREMAKE_OPTS="--zlib-src=none" \
+> +             PLATFORM=${if stdenv.hostPlatform.isx86_64 then "x86" else "ARM64"} \
+
+Nevermind, I found a much tidier solution -- build a universal binary for Darwin (hopefully solves the x86_64 compilation issue) and use `stdenv.hostPlatform.linuxArch` directly.

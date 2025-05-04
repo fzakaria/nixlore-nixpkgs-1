@@ -1,22 +1,47 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.constantdict: init at 2025.1.1; python312Packages.codepy: 2019.1 -> 2025.1; python312Packages.loopy: 2024.1 -> 2025.1
-Date: Sun, 04 May 2025 11:42:03 +0000
-Message-ID: <403091.c2849167608@nixpkgs.nixlore.dev>
-In-Reply-To: <403091@nixpkgs.nixlore.dev>
-References: <403091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jai: init at 0.2.010
+Date: Sun, 04 May 2025 11:48:35 +0000
+Message-ID: <403469.rc2072595635@nixpkgs.nixlore.dev>
+In-Reply-To: <403469.rc2072549490@nixpkgs.nixlore.dev>
+References: <403469@nixpkgs.nixlore.dev> <403469.rc2072549490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403091#issuecomment-2849167608
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2072595635
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My guess is that `pocl`'s CPU-detection detected Hydra's CPU, which might have features my CPU doesn't have.
+> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      name = zipName;
+> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
+> +    };
+> +    nativeBuildInputs = [ unzip ];
+> +    buildCommand = "unzip $src -d $out";
+> +  };
+> +  meta = {
+> +    description = "Powerful language to write efficient reliable software in simple ways";
 
-Agreed, pocl use the unwrapped clang Compiler and the binary output might be machine dependent.
+@l0b0 thanks for the feedback! Could you clarify a bit more, though? I was mostly just using the same style as the descriptions for other programming languages on Nixpkgs; e.g. Zig, which similarly uses words like "robust", "optimal", and "reusable":
 
-running `nix hash path /nix/store/gv3gdfxl1v23f9wvrj0zspfn48apm21k-pocl-6.0-unstable-2025-01-02`
-diff 
-1. my local build on intel x79 platform : sha256-EPJFSE1FIgAdZRoEgxyKdma3Clpbrd8PMbHD+0nLSgk=
-2. cache.nixos.org: sha256-5PE1Xy+I7L3XXfG8zX/vRDrH0NqvuWW7OBuBEq4pbdw=
+> General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software
+
+Or Ruby, which uses the words "quick" and "easy":
+
+> Object-oriented language for quick and easy programming
+
+Or Odin, whose Nixpkgs description says "fast", "concise", "readable", and "pragmatic":
+
+> Fast, concise, readable, pragmatic and open sourced programming language
+
+Or Rust, which describes itself as "safe" and "practical":
+
+> Safe, concurrent, practical language
+
+And various other languages follow the same pattern, with some giving more concrete details and some not.
+
+---
+
+So, could you clarify which specific words you want me to remove (e.g. "powerful" or "simple") and/or add (e.g. "imperative" or "statically typed")?

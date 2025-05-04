@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
-Date: Fri, 02 May 2025 15:51:06 +0000
-Message-ID: <322970.c2847562156@nixpkgs.nixlore.dev>
-In-Reply-To: <322970@nixpkgs.nixlore.dev>
-References: <322970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyfdt: init at 0.3
+Date: Sun, 04 May 2025 18:13:59 +0000
+Message-ID: <322590.merged.1746382439@nixpkgs.nixlore.dev>
+In-Reply-To: <322590@nixpkgs.nixlore.dev>
+References: <322590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2847562156
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322590
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess what Andrew (@bddap) -- @Yarny0 did that and more in https://github.com/NixOS/nixpkgs/pull/397036 🎉 
-
-[According to the PR tracker](https://nixpk.gs/pr-tracker.html?pr=397036), it's landed in `nixos-unstable-small` and `nixpkgs-unstable` but has yet to hit `nixos-unstable`.
+Merged into master as 96ed544a341349ff0f347b3db8d7aa5bf1ea4877.

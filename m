@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcov: init at 1.16
-Date: Sun, 04 May 2025 11:08:58 +0000
-Message-ID: <393729.merged.1746356938@nixpkgs.nixlore.dev>
-In-Reply-To: <393729@nixpkgs.nixlore.dev>
-References: <393729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flask-security: 5.5.2 -> 5.6.1
+Date: Sun, 04 May 2025 18:46:49 +0000
+Message-ID: <393954.merged.1746384409@nixpkgs.nixlore.dev>
+In-Reply-To: <393954@nixpkgs.nixlore.dev>
+References: <393954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393729
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393954
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d739db7ad67feda5d9845259ad3870a0dc8e9cb5.
+Merged into master as 4997b19d39934cce6a9e827630d876f4ef145f85.

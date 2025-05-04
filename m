@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "zestsystem" <zestsystem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: fix and enable strictDeps
-Date: Sun, 04 May 2025 09:12:26 +0000
-Message-ID: <402461.merged.1746349946@nixpkgs.nixlore.dev>
-In-Reply-To: <402461@nixpkgs.nixlore.dev>
-References: <402461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: init at 0.0.34
+Date: Sun, 04 May 2025 11:06:33 +0000
+Message-ID: <402453.rc2072587097@nixpkgs.nixlore.dev>
+In-Reply-To: <402453.rc2072541582@nixpkgs.nixlore.dev>
+References: <402453@nixpkgs.nixlore.dev> <402453.rc2072541582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402461
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402453#discussion_r2072587097
+X-GitHub-Login: zestsystem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49c571c3e7f781dbf353f58ca3faf87332653e67.
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +        "TestSourcegraphTool_Run"
+> +        "TestLsTool_Run"
+> +      ];
+> +    in
+> +    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
+> +
+> +  meta = {
+> +    description = "A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.";
+
+"A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal." is from their README, and I would like to keep it the same if that's okay.

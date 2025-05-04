@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Marvin v3: Tracking a PR's lifecycle
-Date: Sun, 04 May 2025 18:27:38 +0000
-Message-ID: <371069.c2849352234@nixpkgs.nixlore.dev>
-In-Reply-To: <371069@nixpkgs.nixlore.dev>
-References: <371069@nixpkgs.nixlore.dev>
+Subject: Re: Darwin `stdenvNoCC` pulls in full compiler
+Date: Sun, 04 May 2025 19:31:25 +0000
+Message-ID: <371465.c2849380169@nixpkgs.nixlore.dev>
+In-Reply-To: <371465@nixpkgs.nixlore.dev>
+References: <371465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371069#issuecomment-2849352234
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371465#issuecomment-2849380169
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #402332 I added some labels in the `4.` category, which I called `4.workflow:`. I guess we could either fit the here-proposed labels in there as well or use a different number.
+I do think you're right. @reckenrode can you take another look?

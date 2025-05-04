@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jai: init at 0.2.010
-Date: Sun, 04 May 2025 11:59:52 +0000
-Message-ID: <403469.rc2072598328@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 12:05:54 +0000
+Message-ID: <403469.rc2072599920@nixpkgs.nixlore.dev>
 In-Reply-To: <403469.rc2072549490@nixpkgs.nixlore.dev>
 References: <403469@nixpkgs.nixlore.dev> <403469.rc2072549490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2072598328
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2072599920
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "Powerful language to write efficient reliable software in simple ways";
 
-> @l0b0 thanks for the feedback! Could you clarify a bit more, though? I was mostly just using the same style as the descriptions for other programming languages on Nixpkgs; e.g. Zig, which similarly uses words like "robust", "optimal", and "reusable":
+When you say "what is the type system" what do you mean specifically? Would "statically typed" be sufficient?
 
-[Cropped a bunch of mostly marketing examples]
-
-> And various other languages follow the same pattern, with some giving more concrete details and some not.
-> 
-> So, could you clarify which specific words you want me to remove (e.g. "powerful" or "simple") and/or add (e.g. "imperative" or "statically typed")?
-
-I did already. Which paradigm does it use? What is the type system? What is the focus?
+As for "focus", do you just mean I should write "general-purpose" like Zig does, since this is another general purpose language?

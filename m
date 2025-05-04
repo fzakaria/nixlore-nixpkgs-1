@@ -1,15 +1,27 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyadjoint-ad: init at 2025.04.0
-Date: Sun, 04 May 2025 12:06:31 +0000
-Message-ID: <404041.merged.1746360391@nixpkgs.nixlore.dev>
-In-Reply-To: <404041@nixpkgs.nixlore.dev>
-References: <404041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7-segment-font: init at 3.0-unstable-2025-06-03
+Date: Sun, 04 May 2025 12:06:48 +0000
+Message-ID: <403915.rc2072600144@nixpkgs.nixlore.dev>
+In-Reply-To: <403915.rc2072483847@nixpkgs.nixlore.dev>
+References: <403915@nixpkgs.nixlore.dev> <403915.rc2072483847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403915#discussion_r2072600144
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c091ca6335b21958141024ea5f516b52758cc6a0.
+> diff --git a/pkgs/by-name/_7/_7-segment-font/package.nix b/pkgs/by-name/_7/_7-segment-font/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  lib,
+> +}:
+> +stdenvNoCC.mkDerivation {
+> +  pname = "7-segment-font";
+> +  version = "0-unstable-2025-02-09";
+> +
+> +  src = fetchurl {
+> +    url = "https://web.archive.org/web/20250209170057/https://torinak.com/font/7segment.ttf";
+
+Oh, that's clever!

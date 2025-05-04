@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.lm-eval: document new unpackaged optional-dependencies
-Date: Sun, 04 May 2025 22:15:40 +0000
-Message-ID: <404229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.lm-eval: list new unpackaged optional-dependencies
+Date: Sun, 04 May 2025 22:15:41 +0000
+Message-ID: <404229.patch.7b28b63ad81d@nixpkgs.nixlore.dev>
+In-Reply-To: <404229@nixpkgs.nixlore.dev>
+References: <404229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404229/commits/7b28b63ad81dfd253c2027d0578a622bdb2efbac
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +16,28 @@ This is a follow-up to bump to 0.4.8. No functional changes, just
 documenting what is not included with nixpkgs.
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/lm-eval/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404229
-base-commit: 31fe2eb27bc335d26078f7b3c707f5326641cd68
+diff --git a/pkgs/development/python-modules/lm-eval/default.nix b/pkgs/development/python-modules/lm-eval/default.nix
+index 4fbd9dc93ef7..90c7350d3edc 100644
+--- a/pkgs/development/python-modules/lm-eval/default.nix
++++ b/pkgs/development/python-modules/lm-eval/default.nix
+@@ -104,6 +104,7 @@ buildPythonPackage rec {
+     math = [
+       sympy
+       antlr4-python3-runtime
++      # math_verify[antlr4_11_0]
+     ];
+     optimum = [ optimum ] ++ optimum.optional-dependencies.openvino;
+     sentencepiece = [ sentencepiece ];
+@@ -115,7 +116,7 @@ buildPythonPackage rec {
+     ];
+     # Still missing dependencies for the following:
+     # deepsparse, gptq, ibm_watsonx_ai, multilingual, promptsource, sparseml,
+-    # zeno, gptqmodel, japanese_leaderboard; all = [...];
++    # zeno, gptqmodel, japanese_leaderboard, sae_lens, sparsify; all = [...];
+   };
+ 
+   pythonImportsCheck = [ "lm_eval" ];

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] healthchecks: preserve `packageOverrides` for `python3` in the `<pkg>.override` interface
-Date: Sun, 04 May 2025 22:56:36 +0000
-Message-ID: <404227.c2849483075@nixpkgs.nixlore.dev>
-In-Reply-To: <404227@nixpkgs.nixlore.dev>
-References: <404227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3 3.2.12 and sdl2-compat 2.32.56
+Date: Sun, 04 May 2025 22:56:40 +0000
+Message-ID: <404228.c2849483094@nixpkgs.nixlore.dev>
+In-Reply-To: <404228@nixpkgs.nixlore.dev>
+References: <404228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404227#issuecomment-2849483075
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228#issuecomment-2849483094
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/python-possible-to-override-packageoverrides/63855/3
+please target staging

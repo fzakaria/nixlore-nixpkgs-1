@@ -1,30 +1,25 @@
-From: "Joel Holdsworth" <joel@airwebreathe.org.uk>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.bufselect: init at 2024-10-10
-Date: Sun, 04 May 2025 18:34:02 +0000
-Message-ID: <404181.patch.b143bc9f90b4@nixpkgs.nixlore.dev>
-In-Reply-To: <404181@nixpkgs.nixlore.dev>
-References: <404181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.loopy: 2024.1 -> 2025.1
+Date: Sun, 04 May 2025 18:42:24 +0000
+Message-ID: <404179.rc2072681916@nixpkgs.nixlore.dev>
+In-Reply-To: <404179.patch.7585a99587b1@nixpkgs.nixlore.dev>
+References: <404179@nixpkgs.nixlore.dev> <404179.patch.7585a99587b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404181/commits/b143bc9f90b453a172528aecb20e4c7fd1e123ed
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404179#discussion_r2072681916
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/loopy/default.nix b/pkgs/development/python-modules/loopy/default.nix
+> @@ -64,6 +79,7 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Code generator for array-based code on CPUs and GPUs";
+>      homepage = "https://github.com/inducer/loopy";
+> +    changelog = "https://github.com/inducer/loopy/releases/tag/${src.tag}";
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [ tomasajt ];
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1cb7a70d32c5..1fbb24a297b1 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -136,6 +136,7 @@ https://github.com/AndrewRadev/bufferize.vim/,HEAD,
- https://github.com/akinsho/bufferline.nvim/,,
- https://github.com/kwkarlwang/bufjump.nvim/,HEAD,
- https://github.com/kwkarlwang/bufresize.nvim/,HEAD,
-+https://github.com/PhilRunninger/bufselect/,HEAD,
- https://github.com/bullets-vim/bullets.vim/,,
- https://github.com/itchyny/calendar.vim/,,
- https://github.com/bkad/camelcasemotion/,,
+Have you considered adding yourself as a maintainer for the package?
+I don't really use it myself, but it seems like you do actually use it.

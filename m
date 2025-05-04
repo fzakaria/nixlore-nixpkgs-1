@@ -1,61 +1,17 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.fnllm: fix build
-Date: Sun, 04 May 2025 21:41:01 +0000
-Message-ID: <404223.patch.4648e2ab592b@nixpkgs.nixlore.dev>
-In-Reply-To: <404223@nixpkgs.nixlore.dev>
-References: <404223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluebubbles: init at 1.15.4
+Date: Sun, 04 May 2025 21:44:37 +0000
+Message-ID: <404147.c2849457144@nixpkgs.nixlore.dev>
+In-Reply-To: <404147@nixpkgs.nixlore.dev>
+References: <404147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404223/commits/4648e2ab592b36dc2acd2357dbee4cd48b5da318
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404147#issuecomment-2849457144
+X-GitHub-Login: zacharyweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fnllm/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Thanks for the feedback! While anecdotally the build runs without issue, will chase down the libass warning.
 
-diff --git a/pkgs/development/python-modules/fnllm/default.nix b/pkgs/development/python-modules/fnllm/default.nix
-index 04edd78684be..365876edd3c2 100644
---- a/pkgs/development/python-modules/fnllm/default.nix
-+++ b/pkgs/development/python-modules/fnllm/default.nix
-@@ -9,8 +9,10 @@
-   httpx,
-   json-repair,
-   openai,
-+  polyfactory,
-   pydantic,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   tenacity,
-@@ -51,7 +53,9 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
-+    polyfactory
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-@@ -65,10 +69,13 @@ buildPythonPackage rec {
-     "test_default_operations"
-     "test_estimate_request_tokens"
-     "test_replace_value"
--  ];
--
--  disabledTestPaths = [
--    "tests/unit/caching/test_blob.py"
-+    "test_text_service_encode_decode"
-+    "test_count_tokens"
-+    "trim_to_max_tokens"
-+    "test_split"
-+    "test_clear"
-+    "test_handles_common_errors"
-+    "test_children"
-   ];
- 
-   meta = {
+Re: commits, I wasn't sure if this was a scenario where the commit squashing guidance applied, as I didn't wish to falsely claim @emaryn's work as my own. What are the conventions / best practices here?

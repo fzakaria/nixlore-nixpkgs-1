@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lottie: 0.7.1 -> 0.7.2
-Date: Sun, 04 May 2025 08:56:47 +0000
-Message-ID: <403955.c2849092958@nixpkgs.nixlore.dev>
-In-Reply-To: <403955@nixpkgs.nixlore.dev>
-References: <403955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jxscout: init at 0.8.2
+Date: Sun, 04 May 2025 09:02:57 +0000
+Message-ID: <403921.rc2072561942@nixpkgs.nixlore.dev>
+In-Reply-To: <403921.rc2072479193@nixpkgs.nixlore.dev>
+References: <403921@nixpkgs.nixlore.dev> <403921.rc2072479193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403955#issuecomment-2849092958
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403921#discussion_r2072561942
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #404071
+> diff --git a/pkgs/by-name/jx/jxscout/package.nix b/pkgs/by-name/jx/jxscout/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "francisconeves97";
+> +    repo = "jxscout";
+> +    tag = "v${version}";
+> +    hash = "sha256-MMTMAdj+N0jgwWnSOoBSGCyGITugtAcK/4SQAMjUcaU=";
+> +  };
+> +
+> +  vendorHash = null;
+
+@Aleksanaa Thanks for making me aware of this!

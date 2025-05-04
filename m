@@ -1,27 +1,16 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jai: init at 0.2.010
-Date: Sun, 04 May 2025 13:13:49 +0000
-Message-ID: <403469.rc2072615483@nixpkgs.nixlore.dev>
-In-Reply-To: <403469.rc2072549490@nixpkgs.nixlore.dev>
-References: <403469@nixpkgs.nixlore.dev> <403469.rc2072549490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fenics-ufl: init at 2025.1.0
+Date: Sun, 04 May 2025 13:15:13 +0000
+Message-ID: <403406.c2849214121@nixpkgs.nixlore.dev>
+In-Reply-To: <403406@nixpkgs.nixlore.dev>
+References: <403406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2072615483
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403406#issuecomment-2849214121
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      name = zipName;
-> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
-> +    };
-> +    nativeBuildInputs = [ unzip ];
-> +    buildCommand = "unzip $src -d $out";
-> +  };
-> +  meta = {
-> +    description = "Powerful language to write efficient reliable software in simple ways";
-
-@l0b0 in that case could you please switch your review from "changes requested" to "approved" for clarity?
+removed the license gpl3Plus
+by searching the source code of fenics-ufl, no spdx header include the gpl3 licencse

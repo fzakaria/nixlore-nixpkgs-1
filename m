@@ -1,69 +1,47 @@
-From: "Andrew Bruce" <me@andrewbruce.net>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdbus/sdbus-networkmanager: add missing metadata
-Date: Sun, 04 May 2025 09:33:54 +0000
-Message-ID: <404074.patch.bc4ea30b9385@nixpkgs.nixlore.dev>
-In-Reply-To: <404074@nixpkgs.nixlore.dev>
-References: <404074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.help2man: disable broken test
+Date: Sun, 04 May 2025 09:33:56 +0000
+Message-ID: <404073.c2849109305@nixpkgs.nixlore.dev>
+In-Reply-To: <404073@nixpkgs.nixlore.dev>
+References: <404073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404074/commits/bc4ea30b9385f662d0691f68553effd80caf72b0
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404073#issuecomment-2849109305
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/403654 was accepted for
-KlipperScreen, but I neglected to add metadata to its Python
-dependencies.
----
- .../python-modules/sdbus-networkmanager/default.nix      | 9 +++++++++
- pkgs/development/python-modules/sdbus/default.nix        | 9 +++++++++
- 2 files changed, 18 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sdbus-networkmanager/default.nix b/pkgs/development/python-modules/sdbus-networkmanager/default.nix
-index e00c15665d21..5197d640e56f 100644
---- a/pkgs/development/python-modules/sdbus-networkmanager/default.nix
-+++ b/pkgs/development/python-modules/sdbus-networkmanager/default.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   buildPythonPackage,
-   fetchPypi,
-   sdbus,
-@@ -17,4 +18,12 @@ buildPythonPackage {
-     inherit pname version;
-     hash = "sha256-NXKsOoGJxoPsBBassUh2F3Oo8Iga09eLbW9oZO/5xQs=";
-   };
-+
-+  meta = with lib; {
-+    description = "python-sdbus binds for NetworkManager";
-+    homepage = "https://github.com/python-sdbus/python-sdbus-networkmanager";
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ camelpunch ];
-+    platforms = platforms.linux;
-+  };
- }
-diff --git a/pkgs/development/python-modules/sdbus/default.nix b/pkgs/development/python-modules/sdbus/default.nix
-index a51f3cd84360..5f97378702ab 100644
---- a/pkgs/development/python-modules/sdbus/default.nix
-+++ b/pkgs/development/python-modules/sdbus/default.nix
-@@ -1,5 +1,6 @@
- {
-   pkgs,
-+  lib,
-   buildPythonPackage,
-   fetchPypi,
-   pkg-config,
-@@ -19,4 +20,12 @@ buildPythonPackage {
-     inherit pname version;
-     hash = "sha256-QdYbdswFqepB0Q1woR6fmobtlfQPcTYwxeGDQODkx28=";
-   };
-+
-+  meta = with lib; {
-+    description = "Modern Python library for D-Bus";
-+    homepage = "https://github.com/python-sdbus/python-sdbus";
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ camelpunch ];
-+    platforms = platforms.linux;
-+  };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404073`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- autotools-language-server
+- autotools-language-server.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- doq
+- doq.dist
+- python312Packages.help2man
+- python312Packages.help2man.dist
+- python312Packages.lsp-tree-sitter
+- python312Packages.lsp-tree-sitter.dist
+- python312Packages.repl-python-wakatime
+- python312Packages.repl-python-wakatime.dist
+- python312Packages.setuptools-generate
+- python312Packages.setuptools-generate.dist
+- python313Packages.help2man
+- python313Packages.help2man.dist
+- python313Packages.lsp-tree-sitter
+- python313Packages.lsp-tree-sitter.dist
+- python313Packages.repl-python-wakatime
+- python313Packages.repl-python-wakatime.dist
+- python313Packages.setuptools-generate
+- python313Packages.setuptools-generate.dist

@@ -1,60 +1,36 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_evil-helix_20250104_=E2=86=92_20250413?=
-Date: Sun, 04 May 2025 16:52:10 +0000
-Message-ID: <404151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/labeler: fix conditionals
+Date: Sun, 04 May 2025 16:53:24 +0000
+Message-ID: <404152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404151
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404152
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Introduced in #402332, but broken on all ends\*:
 
-- Unstable (25.05)
+- pull_request needs to be event.pull_request
+- pull_request.head is an object, not a string
+- github.ref_protected is about the target branch, because this runs as a pull_request_target event
 
-### Package name
+Thus, we need to list the branches manually.
 
-evil-helix
+\* but broken in a way that it would default to the previous behavior in all cases, so not critical.
 
-### Upstream version
+## Things done
 
-20250413
-
-### Nixpkgs version
-
-20250104
-
-### Changelog
-
-https://github.com/usagi-flow/evil-helix/releases/tag/release-20250413
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@thiagokokada
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/404151
+GitHub: https://github.com/NixOS/nixpkgs/pull/404152
+base-commit: 2e2b8b716ace81af3ebfd80c2224b12332fcf6ed

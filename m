@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] signal-cli: 0.13.9 -> 0.13.10
-Date: Sun, 04 May 2025 09:47:50 +0000
-Message-ID: <404077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-cli: 0.13.9 -> 0.13.10
+Date: Sun, 04 May 2025 09:47:51 +0000
+Message-ID: <404077.patch.8ce69da2c36e@nixpkgs.nixlore.dev>
+In-Reply-To: <404077@nixpkgs.nixlore.dev>
+References: <404077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404077/commits/8ce69da2c36ef9790e9c6674b8d5195d11101c2e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363146.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 61351fb050a68e14f084c67752496bbe334a4235)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/404077
-base-commit: 9723349fd29c496520f5f6c1d55168c8da57a903
+ pkgs/by-name/si/signal-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
+index c655fd219aa4..015e232c16c3 100644
+--- a/pkgs/by-name/si/signal-cli/package.nix
++++ b/pkgs/by-name/si/signal-cli/package.nix
+@@ -11,12 +11,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "signal-cli";
+-  version = "0.13.9";
++  version = "0.13.10";
+ 
+   # Building from source would be preferred, but is much more involved.
+   src = fetchurl {
+     url = "https://github.com/AsamK/signal-cli/releases/download/v${version}/signal-cli-${version}.tar.gz";
+-    hash = "sha256-axvMUbF9TE1WLbunZni/KyjFUCdHSimP4AB8nSKf9zI=";
++    hash = "sha256-libAHGRdOinL48riMwKtacI5YlRw8JGoqOynVUCGyeA=";
+   };
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [

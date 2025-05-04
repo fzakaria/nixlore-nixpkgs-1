@@ -1,51 +1,61 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <emery@slow.janky.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] execline: add passthru.writeScript
-Date: Sun, 04 May 2025 12:45:04 +0000
-Message-ID: <404109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] execline: add passthru.writeScript
+Date: Sun, 04 May 2025 12:45:05 +0000
+Message-ID: <404109.patch.0678ca544a3c@nixpkgs.nixlore.dev>
+In-Reply-To: <404109@nixpkgs.nixlore.dev>
+References: <404109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404109/commits/0678ca544a3cc816dec75da95fe8d3442a4daefd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Passthru a function in [Execline](https://skarnet.org/software/execline/) for writing scripts.
-- Add it to trivial-builders.
-- Convert the scripts in the Yggdrasil service to check that it works.
-
-This is small piece of a larger NixOS patchset that uses execline in some new services, it is not a proposal to replace Bash with Execline.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../skaware-packages/execline/default.nix     | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404109
-base-commit: 061b85373908acaf13b9a1ff91c67ec569daed1b
+diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
+index 500d39b773c0..6adf4a2895fe 100644
+--- a/pkgs/development/skaware-packages/execline/default.nix
++++ b/pkgs/development/skaware-packages/execline/default.nix
+@@ -2,11 +2,12 @@
+   lib,
+   skawarePackages,
+   skalibs,
++  execline,
++  writeTextFile,
+ }:
+ 
+ let
+   version = "2.9.6.1";
+-
+ in
+ skawarePackages.buildPackage {
+   inherit version;
+@@ -75,4 +76,24 @@ skawarePackages.buildPackage {
+       ${./execlineb-wrapper.c} \
+       -lskarnet
+   '';
++
++  # Write an execline script.
++  # Documented in ../../../../doc/build-helpers/trivial-build-helpers.chapter.md
++  passthru.writeScript =
++    name: options: script:
++    writeTextFile {
++      inherit name;
++      text = ''
++        #!${execline}/bin/execlineb ${toString options}
++        ${script}
++      '';
++
++      executable = true;
++      derivationArgs.nativeBuildInputs = [ execline ];
++      checkPhase = ''
++        echo redirfd -w 1 /dev/null echo >test.el
++        cat <$target >>test.el
++        execlineb -W test.el
++      '';
++    };
+ }

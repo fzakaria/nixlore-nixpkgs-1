@@ -1,23 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "tscolari" <tscolari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gperf: 3.1 -> 3.3
-Date: Sun, 04 May 2025 21:00:49 +0000
-Message-ID: <400261.c2849414777@nixpkgs.nixlore.dev>
-In-Reply-To: <400261@nixpkgs.nixlore.dev>
-References: <400261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: switch instances of lib.teams.*.members to the new meta.teams attribute
+Date: Sun, 04 May 2025 21:24:22 +0000
+Message-ID: <400458.rc2072717907@nixpkgs.nixlore.dev>
+In-Reply-To: <400458.rc2072649838@nixpkgs.nixlore.dev>
+References: <400458@nixpkgs.nixlore.dev> <400458.rc2072649838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400261#issuecomment-2849414777
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400458#discussion_r2072717907
+X-GitHub-Login: tscolari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`chromium` will neeed a backport of an upstream fix (or a pin of older `gperf`): https://chromium-review.googlesource.com/c/chromium/src/+/6445471
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -364,7 +364,7 @@ let
+>              homepage
+>              mainProgram
+>              license
+> -            maintainers
 
-Otherwise it will fail to build as:
-
-```
-       > gen/third_party/blink/renderer/platform/color_data.cc:146:7: error: fallthrough annotation does not directly precede switch label
-       >   146 |       [[fallthrough]];
-       >       |       ^
-```
+Thank you for the explanation, I'll fix my config!

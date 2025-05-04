@@ -1,45 +1,115 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "Marcos Benevides" <marcos.schonfinkel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
-Date: Sun, 04 May 2025 01:05:34 +0000
-Message-ID: <404027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omnigres: init at 0-unstable-2025-05-16
+Date: Sun, 04 May 2025 01:05:35 +0000
+Message-ID: <404027.patch.c4381dafbc17@nixpkgs.nixlore.dev>
+In-Reply-To: <404027@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027/commits/c4381dafbc17a9c8c864dfbc05156e95fccd9831
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+---------
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
+Co-authored-by: Yurii Rashkovskii <yrashk@gmail.com>
 ---
+ pkgs/servers/sql/postgresql/ext/omnigres.nix | 86 ++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/omnigres.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404027
-base-commit: b5bd640a9258b12f09f11e6c7fddf8a85129c265
+diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+new file mode 100644
+index 000000000000..c7e967882413
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+@@ -0,0 +1,86 @@
++{
++  brotli,
++  clang_18,
++  cmake,
++  fetchFromGitHub,
++  flex,
++  lib,
++  netcat,
++  perl,
++  pkg-config,
++  postgresql,
++  postgresqlBuildExtension,
++  postgresqlTestExtension,
++  python3,
++}:
++
++let
++  pgWithExtensions = postgresql.withPackages (ps: [ ps.plpython3 ]);
++in
++postgresqlBuildExtension (finalAttrs: {
++  pname = "omnigres";
++  version = "0-unstable-2025-05-16";
++
++  src = fetchFromGitHub {
++    owner = "omnigres";
++    repo = "omnigres";
++    rev = "84f14792d80fb6fd60b680b7825245a8e7c5583e";
++    hash = "sha256-jOlHXl7ANhMwOPizd5KH+wYZmBNNkkIa9jbXZR8Xu28=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    clang_18
++    cmake
++    flex
++    netcat
++    pkg-config
++    perl
++    python3
++  ];
++
++  buildInputs = postgresql.buildInputs ++ [
++    brotli
++  ];
++
++  cmakeFlags = [
++    "-DOPENSSL_CONFIGURED=1"
++    "-DPG_CONFIG=${pgWithExtensions.pg_config}/bin/pg_config"
++    "-DPostgreSQL_EXTENSION_DIR=${pgWithExtensions}/share/postgresql/extension/"
++    "-DPostgreSQL_PACKAGE_LIBRARY_DIR=${pgWithExtensions}/lib/"
++    "-DPostgreSQL_TARGET_EXTENSION_DIR=${builtins.placeholder "out"}/share/postgresql/extension/"
++    "-DPostgreSQL_TARGET_PACKAGE_LIBRARY_DIR=${builtins.placeholder "out"}/lib/"
++  ];
++
++  enableParallelBuilding = true;
++  doCheck = false;
++
++  preInstall = ''
++    patchShebangs script_omni*
++    mkdir -p $out/lib/
++    mkdir -p $out/share/postgresql/extension/
++  '';
++
++  # https://github.com/omnigres/omnigres?tab=readme-ov-file#building--using-extensions
++  installTargets = [ "install_extensions" ];
++
++  passthru.tests.extension = postgresqlTestExtension {
++    inherit (finalAttrs) finalPackage;
++    sql = ''
++      -- https://docs.omnigres.org/omni_id/identity_type/#usage
++      CREATE EXTENSION omni_id;
++
++      SELECT identity_type('user_id');
++    '';
++  };
++
++  meta = {
++    description = "Postgres as a Business Operating System";
++    homepage = "https://docs.omnigres.org";
++    maintainers = with lib.maintainers; [ mtrsk ];
++    platforms = postgresql.meta.platforms;
++    license = lib.licenses.asl20;
++    broken = lib.versionOlder postgresql.version "14";
++  };
++})

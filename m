@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: use `versionCheckHook`
-Date: Sun, 04 May 2025 09:37:46 +0000
-Message-ID: <404005.merged.1746351466@nixpkgs.nixlore.dev>
-In-Reply-To: <404005@nixpkgs.nixlore.dev>
-References: <404005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: don't use custom vendoring logic
+Date: Sun, 04 May 2025 09:38:10 +0000
+Message-ID: <403693.r2813413110@nixpkgs.nixlore.dev>
+In-Reply-To: <403693@nixpkgs.nixlore.dev>
+References: <403693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404005
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403693#pullrequestreview-2813413110
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6840a894785f5b9ba71210c55d82ddcdb235296a.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

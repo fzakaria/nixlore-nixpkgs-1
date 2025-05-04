@@ -1,17 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdcc: fix build on Darwin
-Date: Sun, 04 May 2025 16:51:10 +0000
-Message-ID: <403523.c2849310967@nixpkgs.nixlore.dev>
-In-Reply-To: <403523@nixpkgs.nixlore.dev>
-References: <403523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.constantdict: init at 2025.1.1; python312Packages.codepy: 2019.1 -> 2025.1; python312Packages.loopy: 2024.1 -> 2025.1
+Date: Sun, 04 May 2025 17:00:01 +0000
+Message-ID: <403091.c2849314441@nixpkgs.nixlore.dev>
+In-Reply-To: <403091@nixpkgs.nixlore.dev>
+References: <403091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403523#issuecomment-2849310967
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403091#issuecomment-2849314441
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or I can leave it as the current `postPatch` command. Thoughts?
+I tried to build new pocl on two different machine
 
-I think postPatch is fine, but personally I'd (1) add a comment saying it can be removed on the next upstream release and (2) make the postPatch fail if applied on the next release, because it's easy to forget / miss a comment.
+1. amd ryzen5 1400 with sse sse2 avx avx2
+2. Intel(R) Xeon(R) CPU E5-2696 v2 with sse sse2 avx
+
+both generate same nar hash
+sha256-5kzpZL6IZXoOYrUvbPJlYVK7tE2yKXKDwxmtiioS+CA=
+@TomaSajt  can you valid this hash on your machine
+
+However, this pr disable pocl with runtime detection of the cpu architecture.

@@ -1,19 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnetCorePackages: ICU issues in several versions of NixOS
-Date: Sun, 04 May 2025 00:52:35 +0000
-Message-ID: <403945.c2848886771@nixpkgs.nixlore.dev>
-In-Reply-To: <403945@nixpkgs.nixlore.dev>
-References: <403945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-argos: 1.15.0 -> 1.16.0
+Date: Sun, 04 May 2025 00:53:22 +0000
+Message-ID: <403996.c2848887019@nixpkgs.nixlore.dev>
+In-Reply-To: <403996@nixpkgs.nixlore.dev>
+References: <403996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403945#issuecomment-2848886771
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403996#issuecomment-2848887019
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GGG-KILLER [This commit](https://github.com/NixOS/nixpkgs/commit/9daef8fef075e38d1be163470b43386a8ff6301a) was applied to nixos-24.11, but 24.11 still uses the old ICU.
-
-That change just makes it easier to check which ICU dotnet is using, it doesn't affect the build for anything.
-
-It is weird that unstable is unaffected but stable is. I misread and assumed unstable was affected instead. I'll change my approach to investigating this.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,23 +1,27 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carto: remove orphaned symlinks
-Date: Sun, 04 May 2025 12:49:57 +0000
-Message-ID: <404008.rc2072609908@nixpkgs.nixlore.dev>
-In-Reply-To: <404008.rc2072598263@nixpkgs.nixlore.dev>
-References: <404008@nixpkgs.nixlore.dev> <404008.rc2072598263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oakctl: init at 0.2.12
+Date: Sun, 04 May 2025 12:50:43 +0000
+Message-ID: <403889.rc2072610158@nixpkgs.nixlore.dev>
+In-Reply-To: <403889.rc2072562699@nixpkgs.nixlore.dev>
+References: <403889@nixpkgs.nixlore.dev> <403889.rc2072562699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404008#discussion_r2072609908
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403889#discussion_r2072610158
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/carto/package.nix b/pkgs/by-name/ca/carto/package.nix
-> @@ -19,6 +19,11 @@ buildNpmPackage rec {
->  
->    dontNpmBuild = true;
->  
-> +  postInstall = ''
-> +    # removing broken symlinks
+> diff --git a/pkgs/by-name/oa/oakctl/package.nix b/pkgs/by-name/oa/oakctl/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = [ "version" ];
+> +
+> +  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libgcc ];
 
-yeah the changes make sense, thank you :)
+Fair enough, my bad :slightly_smiling_face:

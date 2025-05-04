@@ -1,19 +1,24 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.1.16 -> 1.1.17
-Date: Sun, 04 May 2025 14:58:11 +0000
-Message-ID: <404059.r2813489622@nixpkgs.nixlore.dev>
-In-Reply-To: <404059@nixpkgs.nixlore.dev>
-References: <404059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defaultPkgConfigPackages.orte: drop
+Date: Sun, 04 May 2025 15:06:24 +0000
+Message-ID: <404127.rc2072640689@nixpkgs.nixlore.dev>
+In-Reply-To: <404127.rc2072637954@nixpkgs.nixlore.dev>
+References: <404127@nixpkgs.nixlore.dev> <404127.rc2072637954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404059#pullrequestreview-2813489622
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404127#discussion_r2072640689
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/pkg-config/pkg-config-data.json b/pkgs/top-level/pkg-config/pkg-config-data.json
+> @@ -726,11 +726,6 @@
+>          "openssl"
+>        ]
+>      },
+> -    "orte": {
+> -      "attrPath": [
+> -        "openmpi"
 
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Our `prrte` does not seem to include that pkg config file either.

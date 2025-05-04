@@ -1,15 +1,43 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lukaswrz" <lukaswrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bagels: init at 0.3.8
-Date: Sun, 04 May 2025 13:46:11 +0000
-Message-ID: <404102.merged.1746366371@nixpkgs.nixlore.dev>
-In-Reply-To: <404102@nixpkgs.nixlore.dev>
-References: <404102@nixpkgs.nixlore.dev>
+Subject: lib.cli.toGNUCommandLine: incorrect/inconsistent behavior
+Date: Sun, 04 May 2025 13:49:07 +0000
+Message-ID: <404121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404102
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404121
+X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ed4b144a308a2a39592b74333cf4376043767c.
+The following expression:
+```nix
+lib.cli.toGNUCommandLine {} {test = true;}
+```
+produces the following, as expected:
+```nix
+[ "--test" ]
+```
+but:
+```nix
+lib.cli.toGNUCommandLine {} {test = [true true];}
+```
+produces unexpected and error-prone `"true"` arguments:
+```nix
+[
+  "--test"
+  "true"
+  "--test"
+  "true"
+]
+```
+This makes it impossible to specify common arguments like `--verbose` multiple times. The result should instead be:
+```nix
+[
+  "--test"
+  "--test"
+]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404121

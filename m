@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oakctl: init at 0.2.12
-Date: Sun, 04 May 2025 07:01:31 +0000
-Message-ID: <403889.rc2072537633@nixpkgs.nixlore.dev>
-In-Reply-To: <403889.patch.6dd743e44f45@nixpkgs.nixlore.dev>
-References: <403889@nixpkgs.nixlore.dev> <403889.patch.6dd743e44f45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.4.1 -> 1.4.2
+Date: Sun, 04 May 2025 07:05:03 +0000
+Message-ID: <403821.c2849049390@nixpkgs.nixlore.dev>
+In-Reply-To: <403821@nixpkgs.nixlore.dev>
+References: <403821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403889#discussion_r2072537633
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403821#issuecomment-2849049390
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oa/oakctl/package.nix b/pkgs/by-name/oa/oakctl/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = [ "version" ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    install -m 0755 $src $out/bin/oakctl
-
-```suggestion
-    install -D -m 0755 $src $out/bin/oakctl
-```
+Maybe, we can backport https://github.com/aristocratos/btop/commit/c3b225f536a263eb6d35708b1057dd4a6f1524a5

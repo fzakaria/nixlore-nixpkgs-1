@@ -1,19 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: fix eval for riscv64
-Date: Sun, 04 May 2025 08:41:27 +0000
-Message-ID: <403923.r2813399466@nixpkgs.nixlore.dev>
-In-Reply-To: <403923@nixpkgs.nixlore.dev>
-References: <403923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Sun, 04 May 2025 08:42:06 +0000
+Message-ID: <403805.rc2072557522@nixpkgs.nixlore.dev>
+In-Reply-To: <403805.rc2072340419@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev> <403805.rc2072340419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403923#pullrequestreview-2813399466
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#discussion_r2072557522
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+> @@ -30,29 +34,33 @@ stdenv.mkDerivation rec {
+>    postPatch =
+>      ''
+>        substituteInPlace contrib/curl/premake5.lua \
+> -        --replace "ca = nil" "ca = '${cacert}/etc/ssl/certs/ca-bundle.crt'"
+> +        --replace-warn "ca = nil" "ca = '${cacert}/etc/ssl/certs/ca-bundle.crt'"
 
-Same as https://github.com/loongson-community/nixpkgs/commit/1121133acfbc57656bb594812c5e4c5ce6784afc, LGTM!
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Could you also apply it to other instances in this PR where you use `--replace-warn` or `--replace-quiet`?

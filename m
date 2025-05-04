@@ -1,18 +1,15 @@
-From: "CuboidRaptor" <CuboidRaptor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox Dev Edition: Fails to set WM_CLASS correctly
-Date: Sun, 04 May 2025 03:53:23 +0000
-Message-ID: <404018.c2848987690@nixpkgs.nixlore.dev>
-In-Reply-To: <404018@nixpkgs.nixlore.dev>
-References: <404018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deepdiff: disable test on darwin that times out in Hydra
+Date: Sun, 04 May 2025 04:00:07 +0000
+Message-ID: <404021.merged.1746331207@nixpkgs.nixlore.dev>
+In-Reply-To: <404021@nixpkgs.nixlore.dev>
+References: <404021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404018#issuecomment-2848987690
-X-GitHub-Login: CuboidRaptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404021
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more details about my setup:
-Cinnamon 6.4.7 (X11)
-FF 138.0b9
-(this issue did start happening today after I updated nixpkgs, I haven't updated in a couple weeks)
+Merged into master as 88b87b7a62ef7c1c70510097f01f656a428d293e.

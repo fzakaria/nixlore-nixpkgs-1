@@ -1,105 +1,45 @@
 From: "Patrick Steinhardt" <ps@pks.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/firewall: generalize "commonOptions"
-Date: Sun, 04 May 2025 09:00:09 +0000
-Message-ID: <404072.patch.3d8f251990c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/firewall: rename `ifaceSet` variable
+Date: Sun, 04 May 2025 09:00:10 +0000
+Message-ID: <404072.patch.060dcec6ebe7@nixpkgs.nixlore.dev>
 In-Reply-To: <404072@nixpkgs.nixlore.dev>
 References: <404072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404072/commits/3d8f251990c059de58b03451ba183efb7d492ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404072/commits/060dcec6ebe7735aad1bfc2299b3f9b5708001b3
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generalize "commonOptions" so that they can be for both incoming and
-outgoing connections. This will be used in a subsequent commit.
+Rename the `ifaceSet` variable to "incomingTrustedInterfaces". This
+helps disambiguate with a similar variable for outgoing interfaces that
+we are about to introduce in a subsequent commit.
 ---
- .../modules/services/networking/firewall.nix  | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ nixos/modules/services/networking/firewall-nftables.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index 95308c2a9cfc..3d39d9bf6170 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -10,7 +10,7 @@ let
+diff --git a/nixos/modules/services/networking/firewall-nftables.nix b/nixos/modules/services/networking/firewall-nftables.nix
+index a22fc29d35ff..194c8ee9854b 100644
+--- a/nixos/modules/services/networking/firewall-nftables.nix
++++ b/nixos/modules/services/networking/firewall-nftables.nix
+@@ -8,7 +8,7 @@ let
  
-   canonicalizePortList = ports: lib.unique (builtins.sort builtins.lessThan ports);
+   cfg = config.networking.firewall;
  
--  commonOptions = {
-+  commonOptions = direction: {
-     allowedTCPPorts = lib.mkOption {
-       type = lib.types.listOf lib.types.port;
-       default = [ ];
-@@ -20,7 +20,7 @@ let
-         80
-       ];
-       description = ''
--        List of TCP ports on which incoming connections are
-+        List of TCP ports on which ${direction} connections are
-         accepted.
-       '';
-     };
-@@ -35,7 +35,7 @@ let
-         }
-       ];
-       description = ''
--        A range of TCP ports on which incoming connections are
-+        A range of TCP ports on which ${direction} connections are
-         accepted.
-       '';
-     };
-@@ -46,7 +46,8 @@ let
-       apply = canonicalizePortList;
-       example = [ 53 ];
-       description = ''
--        List of open UDP ports.
-+        List of UDP ports on which ${direction} packets are
-+        accepted.
-       '';
-     };
+-  ifaceSet = lib.concatStringsSep ", " (map (x: ''"${x}"'') cfg.trustedInterfaces);
++  incomingTrustedInterfaces = lib.concatStringsSep ", " (map (x: ''"${x}"'') cfg.trustedInterfaces);
  
-@@ -60,11 +61,13 @@ let
-         }
-       ];
-       description = ''
--        Range of open UDP ports.
-+        A range of UDP ports on which ${direction} UDP packets are
-+        accepted.
-       '';
-     };
-   };
+   portsToNftSet =
+     ports: portRanges:
+@@ -114,8 +114,8 @@ in
+         type filter hook input priority filter; policy drop;
  
-+  commonOptionsIncoming = commonOptions "incoming";
- in
+         ${lib.optionalString (
+-          ifaceSet != ""
+-        ) ''iifname { ${ifaceSet} } accept comment "trusted interfaces"''}
++          incomingTrustedInterfaces != ""
++        ) ''iifname { ${incomingTrustedInterfaces} } accept comment "trusted interfaces"''}
  
- {
-@@ -296,7 +299,7 @@ in
- 
-       interfaces = lib.mkOption {
-         default = { };
--        type = with lib.types; attrsOf (submodule [ { options = commonOptions; } ]);
-+        type = with lib.types; attrsOf (submodule [ { options = commonOptionsIncoming; } ]);
-         description = ''
-           Interface-specific open ports.
-         '';
-@@ -306,16 +309,16 @@ in
-         internal = true;
-         visible = false;
-         default = {
--          default = lib.mapAttrs (name: value: cfg.${name}) commonOptions;
-+          default = lib.mapAttrs (name: value: cfg.${name}) commonOptionsIncoming;
-         }
-         // cfg.interfaces;
--        type = with lib.types; attrsOf (submodule [ { options = commonOptions; } ]);
-+        type = with lib.types; attrsOf (submodule [ { options = commonOptionsIncoming; } ]);
-         description = ''
-           All open ports.
-         '';
-       };
-     }
--    // commonOptions;
-+    // commonOptionsIncoming;
-   };
- 
-   config = lib.mkIf cfg.enable {
+         # Some ICMPv6 types like NDP is untracked
+         ct state vmap {

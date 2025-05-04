@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarts: init at 0.1.16-unstable-2025-05-04
-Date: Sun, 04 May 2025 18:43:59 +0000
-Message-ID: <402096.c2849361081@nixpkgs.nixlore.dev>
-In-Reply-To: <402096@nixpkgs.nixlore.dev>
-References: <402096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-v2v: add ocamlPackages.nbd to path
+Date: Sun, 04 May 2025 18:52:36 +0000
+Message-ID: <402529.r2813537016@nixpkgs.nixlore.dev>
+In-Reply-To: <402529@nixpkgs.nixlore.dev>
+References: <402529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402096#issuecomment-2849361081
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402529#pullrequestreview-2813537016
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/94bdacf6-d43c-40aa-9577-cb15f23009c3)
+Approved.
+
+Reviewed-by: lukts30 <lukts30@users.noreply.github.com>

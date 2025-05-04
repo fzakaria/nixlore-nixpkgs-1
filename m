@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgedit-gfls: 0.2.1 -> 0.3.0
-Date: Fri, 02 May 2025 13:15:19 +0000
-Message-ID: <388337.closed.1746191719@nixpkgs.nixlore.dev>
-In-Reply-To: <388337@nixpkgs.nixlore.dev>
-References: <388337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artanis: init at 1.2.2
+Date: Sun, 04 May 2025 03:28:32 +0000
+Message-ID: <388124.closed.1746329312@nixpkgs.nixlore.dev>
+In-Reply-To: <388124@nixpkgs.nixlore.dev>
+References: <388124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388337
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388124
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

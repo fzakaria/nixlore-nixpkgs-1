@@ -1,257 +1,47 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deepdiff: disable test on darwin that times out in Hydra
-Date: Sun, 04 May 2025 04:01:03 +0000
-Message-ID: <404021.c2848989599@nixpkgs.nixlore.dev>
-In-Reply-To: <404021@nixpkgs.nixlore.dev>
-References: <404021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typst: Update typst packages 05/04/2025
+Date: Sun, 04 May 2025 04:09:12 +0000
+Message-ID: <404042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404021#issuecomment-2848989599
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404042
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Update Typst packages from Typst Universe. Fetch date: 05/04/2025.
 
-Command: `nixpkgs-review pr 404021`
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- azure-cli-extensions.confcom
-- azure-cli-extensions.confcom.dist
-- open-webui
-- open-webui.dist
-
-  :x: 54 packages failed to build:
-
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- napalm
-- napalm.dist
-- python312Packages.ansible
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.ansible.dist
-- python312Packages.atsim-potentials
-- python312Packages.atsim-potentials.dist
-- python312Packages.napalm
-- python312Packages.napalm-hp-procurve
-- python312Packages.napalm-hp-procurve.dist
-- python312Packages.napalm.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- ttp (python312Packages.ttp)
-- ttp.dist (python312Packages.ttp.dist)
-- python313Packages.albumentations
-- python313Packages.albumentations.dist
-- python313Packages.pyatv
-- python313Packages.pyatv.dist
-- python313Packages.pylitterbot
-- python313Packages.pylitterbot.dist
-- python313Packages.qcodes-contrib-drivers
-- python313Packages.qcodes-contrib-drivers.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.unstructured
-- python313Packages.unstructured-client
-- python313Packages.unstructured-client.dist
-- python313Packages.unstructured.dist
-
-  :white_check_mark: 49 packages built:
-
-- appdaemon
-- appdaemon.dist
-- dbt (python312Packages.dbt-core)
-- dbt.dist (python312Packages.dbt-core.dist)
-- deepdiff (python312Packages.deepdiff)
-- deepdiff.dist (python312Packages.deepdiff.dist)
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-export
-- poetryPlugins.poetry-plugin-export.dist
-- poetryPlugins.poetry-plugin-shell
-- poetryPlugins.poetry-plugin-shell.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
-- python312Packages.albumentations
-- python312Packages.albumentations.dist
-- python312Packages.atopile
-- python312Packages.atopile.dist
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-- python312Packages.pyatv
-- python312Packages.pyatv.dist
-- python312Packages.pylitterbot
-- python312Packages.pylitterbot.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
-- python312Packages.unstructured
-- python312Packages.unstructured-client
-- python312Packages.unstructured-client.dist
-- python312Packages.unstructured.dist
-- python313Packages.deepdiff
-- python313Packages.deepdiff.dist
-- python313Packages.qcodes
-- python313Packages.qcodes.dist
-- unstructured-api
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- azure-cli-extensions.confcom
-- azure-cli-extensions.confcom.dist
-- open-webui
-- open-webui.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 57 packages failed to build:
-
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- napalm
-- napalm.dist
-- python312Packages.ansible
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.ansible.dist
-- python312Packages.atsim-potentials
-- python312Packages.atsim-potentials.dist
-- python312Packages.napalm
-- python312Packages.napalm-hp-procurve
-- python312Packages.napalm-hp-procurve.dist
-- python312Packages.napalm.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- ttp (python312Packages.ttp)
-- ttp.dist (python312Packages.ttp.dist)
-- python313Packages.albumentations
-- python313Packages.albumentations.dist
-- python313Packages.pylitterbot
-- python313Packages.pylitterbot.dist
-- python313Packages.qcodes
-- python313Packages.qcodes-contrib-drivers
-- python313Packages.qcodes-contrib-drivers.dist
-- python313Packages.qcodes.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.unstructured
-- python313Packages.unstructured-client
-- python313Packages.unstructured-client.dist
-- python313Packages.unstructured.dist
-- unstructured-api
-
-  :white_check_mark: 46 packages built:
-
-- appdaemon
-- appdaemon.dist
-- dbt (python312Packages.dbt-core)
-- dbt.dist (python312Packages.dbt-core.dist)
-- deepdiff (python312Packages.deepdiff)
-- deepdiff.dist (python312Packages.deepdiff.dist)
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-export
-- poetryPlugins.poetry-plugin-export.dist
-- poetryPlugins.poetry-plugin-shell
-- poetryPlugins.poetry-plugin-shell.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
-- python312Packages.albumentations
-- python312Packages.albumentations.dist
-- python312Packages.atopile
-- python312Packages.atopile.dist
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-- python312Packages.pyatv
-- python312Packages.pyatv.dist
-- python312Packages.pylitterbot
-- python312Packages.pylitterbot.dist
-- python312Packages.qcodes
-- python312Packages.qcodes.dist
-- python312Packages.unstructured
-- python312Packages.unstructured-client
-- python312Packages.unstructured-client.dist
-- python312Packages.unstructured.dist
-- python313Packages.deepdiff
-- python313Packages.deepdiff.dist
-- python313Packages.pyatv
-- python313Packages.pyatv.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404042
+base-commit: 211568d4fd157d86266e05b3a30fa259b8439578

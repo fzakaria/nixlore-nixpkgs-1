@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.paperless: add extra files OCR
-Date: Sat, 03 May 2025 17:18:41 +0000
-Message-ID: <396946.merged.1746292721@nixpkgs.nixlore.dev>
-In-Reply-To: <396946@nixpkgs.nixlore.dev>
-References: <396946@nixpkgs.nixlore.dev>
+Subject: Re: canon-cups-ufr2: Regression in packaging (driver does not function)
+Date: Sun, 04 May 2025 09:17:09 +0000
+Message-ID: <396654.closed.1746350229@nixpkgs.nixlore.dev>
+In-Reply-To: <396654@nixpkgs.nixlore.dev>
+References: <396654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396946
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396654
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71ec9418337899d8fdbe1beecef1dce7ec085fd2.
+Closed.

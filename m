@@ -1,27 +1,34 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Sat, 03 May 2025 17:50:29 +0000
-Message-ID: <386513.rc2072437759@nixpkgs.nixlore.dev>
-In-Reply-To: <386513.rc2070710326@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev> <386513.rc2070710326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowebly: init at 3.0.2
+Date: Sun, 04 May 2025 11:31:16 +0000
+Message-ID: <386425.rc2072592037@nixpkgs.nixlore.dev>
+In-Reply-To: <386425.patch.c54d973e48f2@nixpkgs.nixlore.dev>
+References: <386425@nixpkgs.nixlore.dev> <386425.patch.c54d973e48f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r2072437759
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386425#discussion_r2072592037
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-> @@ -3,22 +3,64 @@
+> diff --git a/pkgs/by-name/go/gowebly/package.nix b/pkgs/by-name/go/gowebly/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    concatTo _pathsArray enabledTestPaths
-> +    for path in "${_pathsArray[@]}"; do
-> +        if [[ "$path" =~ "::" ]]; then
-> +            flagsArray+=("$path")
-> +        else
-> +            # The `|| kill "$$"` trick propagates the errors from the process substitutiton subshell,
-> +            # which is suggested by a StackOverflow answer: https://unix.stackexchange.com/a/217643
-> +            readarray -t -O"${#flagsArray[@]}" flagsArray < <(@pythonCheckInterpreter@ - "$path" <<EOF || kill "$$")
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "doctor";
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A CLI tool that makes it easy to create web applications with Go on the backend, using htmx, hyperscript or Alpine.js, and the most popular CSS frameworks on the frontend";
 
-@wolfgangwalther Here is the fix: #403973.
+```suggestion
+    description = "CLI tool to create web applications with Go backend";
+    longDescription = ''
+      A CLI tool that makes it easy to create web applications
+      with Go on the backend, using htmx, hyperscript or Alpine.js,
+      and the most popular CSS frameworks on the frontend.
+    '';
+```

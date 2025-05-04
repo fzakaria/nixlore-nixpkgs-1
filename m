@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250430 -> 1.0.2.20250503
-Date: Sun, 04 May 2025 15:19:39 +0000
-Message-ID: <403887.merged.1746371979@nixpkgs.nixlore.dev>
-In-Reply-To: <403887@nixpkgs.nixlore.dev>
-References: <403887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: 2.26.0 -> 2.26.1
+Date: Sun, 04 May 2025 15:20:22 +0000
+Message-ID: <403870.r2813494959@nixpkgs.nixlore.dev>
+In-Reply-To: <403870@nixpkgs.nixlore.dev>
+References: <403870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403870#pullrequestreview-2813494959
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56882383ea7d195acbe1f8a89b6029af41f3ab35.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

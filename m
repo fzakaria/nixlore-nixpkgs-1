@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weblate: 5.11.1 -> 5.11.3
-Date: Sun, 04 May 2025 20:54:51 +0000
-Message-ID: <403860.merged.1746392091@nixpkgs.nixlore.dev>
-In-Reply-To: <403860@nixpkgs.nixlore.dev>
-References: <403860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
+Date: Sun, 04 May 2025 21:01:33 +0000
+Message-ID: <404027.rc2072712515@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.rc2072583183@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.rc2072583183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403860
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2072712515
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24a5a710e5a0d8cce237edc444c095960b1a86bb.
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +     "-DPython3_EXECUTABLE=${python3}/bin/python3"
+> +     "-DPython_EXECUTABLE=${python3}/bin/python3"
+> +  ];
+> +
+> +  buildPhase = ''
+> +    cmake -S . -B build
+> +    cmake --build build --parallel
+> +  '';
+
+I pinged the maintainer on the official discord channel, to get some help with the cmake errors.

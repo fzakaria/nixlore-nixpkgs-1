@@ -1,26 +1,23 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
-Date: Sun, 04 May 2025 17:44:49 +0000
-Message-ID: <403805.rc2072671283@nixpkgs.nixlore.dev>
-In-Reply-To: <403805.rc2072343042@nixpkgs.nixlore.dev>
-References: <403805@nixpkgs.nixlore.dev> <403805.rc2072343042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LPCNet: drop
+Date: Sun, 04 May 2025 17:44:53 +0000
+Message-ID: <403914.c2849335027@nixpkgs.nixlore.dev>
+In-Reply-To: <403914@nixpkgs.nixlore.dev>
+References: <403914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#discussion_r2072671283
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403914#issuecomment-2849335027
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
-> @@ -19,8 +20,11 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-sNLCyIHWDW/8jIrMFCZAqtWsh4SRugqtPR4HaoW/Vzk=";
->    };
->  
-> -  buildInputs =
-> -    [ libuuid ]
-> +  nativeBuildInputs =
+> This is so weird - @illdefined has contributed `lpcnetfreedv` in #142368 and I'm surprised they missed that LPCNet was already available in Nixpkgs since #316920 ...
 
-> Why did you remove zlib? Will it work on darwin without it?
+I am a bit confused about this as #142368 dates from 2021 but #316920 from 2024. Are you sure you referenced the correct PR?
 
-It didn't have zlib in the build inputs in the first place. I couldn't use the built-in zlib -- it wouldn't compile on Darwin. I was experimenting with linking in a binary zlib; I missed cleaning it out of the inputs after the experiment. (They have a 12 year old version of zlib in source; it was put there to support "possibly downloading modules in the future".)
+Considering that this was four years ago, I can’t recall the exact circumstances, but I vaguely remember that there was an LPCNet derivation in nixpkgs, but that it was _not_ the fork by David Rowe required to build FreeDV.
+
+Skimming through the commits, I see a merge commit c89838eb1cecb404f53f2ec2a97458008f519261 dated June 2024 which merges another commit 1a00c7665948b4adcebc0ee24dc1977e25903cc2 dated April 2020. This commit supposedly initialises LPCNet at version 0.5, which was however only released in [May 2023](https://github.com/drowe67/LPCNet/releases/tag/v0.5).
+
+I feel like something is very odd here.

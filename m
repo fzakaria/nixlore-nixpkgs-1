@@ -1,74 +1,47 @@
-From: "Alba Mendez" <me@alba.sh>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: work around gcc -B bug
-Date: Sun, 04 May 2025 21:23:57 +0000
-Message-ID: <404217.patch.4b5eadc2352c@nixpkgs.nixlore.dev>
-In-Reply-To: <404217@nixpkgs.nixlore.dev>
-References: <404217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ioquake3: unstable-2023-08-13 -> 0-unstable-2025-04-25
+Date: Sun, 04 May 2025 21:25:25 +0000
+Message-ID: <404218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404217/commits/4b5eadc2352c1a19b2e38be19b565f01246968c6
-X-GitHub-Login: mildsunrise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404218
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems #395000 fixed things for clang
-but broke them for gcc. turns out gcc
-specifically wants the older value,
-while clang specifically wants the newer one.
+While at it add a trivial updater.
 
-this is because of an apparent [bug][1]
-in how it handles -B options.
+## Things done
 
-so, this PR reverts #395000 for gcc.
-it also places an assert in case the user
-ever supplies bintools that we can't
-tell gcc to use (because their targetPrefix
-isn't one of the 2 prefixes that gcc tries).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[1]: https://github.com/NixOS/nixpkgs/pull/400734#issuecomment-2849366972
 ---
- pkgs/build-support/cc-wrapper/default.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index f12fe4d18bec..2fb0effca1df 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -152,6 +152,25 @@ let
-   # Analogously to cc_solib and gccForLibs_solib
-   libcxx_solib = "${getLib libcxx}/lib";
- 
-+  # The path suffix used to construct the -B <bintools>/bin/<suffix>
-+  # option, which forces the compiler to use the supplied bintools
-+  # (unless overriden at runtime) for assembly, stripping, linking...
-+  bintools_targetPrefix =
-+    if isGNU then
-+      # gcc has a bug that causes -B options with suffixes to be ignored
-+      # for tool invocations done by collect2 rather than gcc directly.
-+      # thankfully, it also has the quirk of searching each entry twice,
-+      # as-is and appending the compiler's target prefix. so, as long as
-+      # bintool's suffix matches the compiler's target, we can supply a
-+      # suffix-less -B option:
-+      assert lib.elem bintools.targetPrefix [
-+        ""
-+        "${targetPlatform.config}-"
-+      ];
-+      ""
-+    else
-+      bintools.targetPrefix;
-+
-   # The following two functions, `isGccArchSupported` and
-   # `isGccTuneSupported`, only handle those situations where a flag
-   # (`-march` or `-mtune`) is accepted by one compiler but rejected
-@@ -879,8 +898,8 @@ stdenvNoCC.mkDerivation {
-       # if the native impure bootstrap is gotten rid of this can become `inherit cc;` again.
-       cc = optionalString (!nativeTools) cc;
-       wrapperName = "CC_WRAPPER";
--      inherit suffixSalt coreutils_bin bintools;
--      bintools_targetPrefix = bintools.targetPrefix;
-+      inherit suffixSalt coreutils_bin;
-+      inherit bintools bintools_targetPrefix;
-       inherit libc_bin libc_dev libc_lib;
-       inherit darwinPlatformForCC;
-       default_hardening_flags_str = builtins.toString defaultHardeningFlags;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404218
+base-commit: 24a5a710e5a0d8cce237edc444c095960b1a86bb

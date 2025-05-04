@@ -1,15 +1,47 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unclutter: fix build
-Date: Sun, 04 May 2025 11:49:52 +0000
-Message-ID: <404065.c2849171368@nixpkgs.nixlore.dev>
-In-Reply-To: <404065@nixpkgs.nixlore.dev>
-References: <404065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 2.20250314.0 -> 2.20250504.0
+Date: Sun, 04 May 2025 11:55:27 +0000
+Message-ID: <404099.c2849173976@nixpkgs.nixlore.dev>
+In-Reply-To: <404099@nixpkgs.nixlore.dev>
+References: <404099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404065#issuecomment-2849171368
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404099#issuecomment-2849173976
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/pull/396975
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404099`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- invidious

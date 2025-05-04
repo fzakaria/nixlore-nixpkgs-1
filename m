@@ -1,53 +1,77 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.constantdict: init at 2025.1.1; python312Packages.codepy: 2019.1 -> 2025.1; python312Packages.loopy: 2024.1 -> 2025.1
-Date: Sun, 04 May 2025 10:22:29 +0000
-Message-ID: <403091.c2849129805@nixpkgs.nixlore.dev>
-In-Reply-To: <403091@nixpkgs.nixlore.dev>
-References: <403091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.recursivenodes: init at 0.3.0
+Date: Sun, 04 May 2025 10:30:11 +0000
+Message-ID: <403090.r2813424757@nixpkgs.nixlore.dev>
+In-Reply-To: <403090@nixpkgs.nixlore.dev>
+References: <403090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403091#issuecomment-2849129805
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403090#pullrequestreview-2813424757
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't have the time to go through all the tests, but among those that I checked, these tests failed:
-```
-    "test_convolution"
-    "test_stencil"
-    "test_lbm"
-    "test_fd_1d"
-    "test_register_knl"
-    "test_slices_with_negative_step"
-    "test_packing_unpacking"
-    "test_empty_sub_array_refs"
-    "test_array_inputs_to_callee_kernels"
-    "test_stride_depending_on_args"
-    "test_argument_matching_for_inplace_update"
-    "test_non_zero_start_in_subarray_ref"
-    "test_callees_with_gbarriers_are_inlined"
-    "test_inlining_with_indirections"
-    "test_inlining_with_callee_domain_param"
-    "test_valueargs_being_mapped_in_inling"
-    "test_unused_hw_axes_in_callee"
-    "test_kc_with_floor_div_in_expr"
-```
-There are much more failing tests.
+Approved.
 
-For the record, this is the error I'm getting:
-```
-test/test_callables.py::test_non1_step_slices[<context factory for <pyopencl.Device 'cpu-znver4-Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz' on 'Portable Computing Language'>>-True-5] Fatal Python error: Illegal instruction
+Great work!
 
-Thread 0x00007ffff7e9c740 (most recent call first):
-  File "/nix/store/qdsgkrzcjflkm9nswzlmzds6s08l2s85-python3.13-pyopencl-2025.1/lib/python3.13/site-packages/pyopencl/__init__.py", line 2033 in enqueue_copy
-  File "/nix/store/qdsgkrzcjflkm9nswzlmzds6s08l2s85-python3.13-pyopencl-2025.1/lib/python3.13/site-packages/pyopencl/array.py", line 812 in _get
-  File "/nix/store/qdsgkrzcjflkm9nswzlmzds6s08l2s85-python3.13-pyopencl-2025.1/lib/python3.13/site-packages/pyopencl/array.py", line 853 in get
-  File "/build/source/test/test_callables.py", line 948 in test_non1_step_slices
-...
-...
+Here a small (optional) suggestion to improve maintenance for reviewers: adding a simple passthru tests showcasing the library at work. Of course, this is not a blocker nor requirement! This is the example from the documentation:
+
+![image](https://github.com/user-attachments/assets/02f612c7-4104-495b-b023-f581741cb8a3)
+
+```diff
+diff --git a/pkgs/development/python-modules/recursivenodes/default.nix b/pkgs/development/python-modules/recursivenodes/default.nix
+index 8194aeb0e48b..8882476ed694 100644
+--- a/pkgs/development/python-modules/recursivenodes/default.nix
++++ b/pkgs/development/python-modules/recursivenodes/default.nix
+@@ -5,6 +5,9 @@
+   setuptools,
+   numpy,
+   pytestCheckHook,
++  writers,
++  recursivenodes,
++  matplotlib
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,6 +32,16 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  passthru.tests = {
++    simple-plot = writers.writePython3 "simple-plot" {
++      doCheck = false;
++      libraries = [
++        recursivenodes
++        matplotlib
++      ];
++    } (builtins.readFile ./simple-plot.py);
++  };
++
+   meta = {
+     homepage = "https://tisaac.gitlab.io/recursivenodes/";
+     downloadPage = "https://gitlab.com/tisaac/recursivenodes";
+diff --git a/pkgs/development/python-modules/recursivenodes/simple-plot.py b/pkgs/development/python-modules/recursivenodes/simple-plot.py
+new file mode 100644
+index 000000000000..8ffbcf8cd141
+--- /dev/null
++++ b/pkgs/development/python-modules/recursivenodes/simple-plot.py
+@@ -0,0 +1,14 @@
++# https://tisaac.gitlab.io/recursivenodes/
++
++import matplotlib.pyplot as plt
++from recursivenodes import recursive_nodes
++
++nodes_equi = recursive_nodes(2, 4, family='equi', domain='equilateral')
++nodes_lgl = recursive_nodes(2, 4, domain='equilateral')
++
++plt.scatter(nodes_lgl[:,0], nodes_lgl[:,1], marker='o', label='recursive LGL')
++plt.scatter(nodes_equi[:,0], nodes_equi[:,1], marker='^', label='equispaced')
++
++plt.gca().set_aspect('equal')
++plt.legend()
++plt.show()
 ```
-If I try outside of the build environment,
-`<context factory for <pyopencl.Device 'NVIDIA GeForce GTX 1070' on 'NVIDIA CUDA'>>`
-is used instead of
-`<context factory for <pyopencl.Device 'cpu-znver4-Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz' on 'Portable Computing Language'>`
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

@@ -1,27 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
-Date: Sun, 04 May 2025 10:58:24 +0000
-Message-ID: <403862.rc2072585626@nixpkgs.nixlore.dev>
-In-Reply-To: <403862.rc2072365342@nixpkgs.nixlore.dev>
-References: <403862@nixpkgs.nixlore.dev> <403862.rc2072365342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluebubbles: init at 1.15.4
+Date: Sun, 04 May 2025 11:02:26 +0000
+Message-ID: <403810.c2849146833@nixpkgs.nixlore.dev>
+In-Reply-To: <403810@nixpkgs.nixlore.dev>
+References: <403810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2072585626
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403810#issuecomment-2849146833
+X-GitHub-Login: zacharyweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sobjectizer/tests/ping-pong-shared/default.nix b/pkgs/by-name/so/sobjectizer/tests/ping-pong-shared/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    cmake
-> +    sobjectizer
-> +  ];
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    ./${name} -r 1000
-> +  '';
+Certainly! Will do later today when I'm by my machine. 
 
-Yes! My fingers went automatic on that one :sweat_smile:
+For clarity, are you saying open a separate PR to nixpkgs? Or PR your repo/branch, you merge that, followed by this PR getting merged? First time adding anything to nixpkgs, unfamiliar with the norms/best practices here.

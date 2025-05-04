@@ -1,26 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovito: 3.11.1 -> 3.12.2
-Date: Sun, 04 May 2025 14:36:30 +0000
-Message-ID: <404097.c2849254549@nixpkgs.nixlore.dev>
-In-Reply-To: <404097@nixpkgs.nixlore.dev>
-References: <404097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-24.11] discord: update various
+Date: Sun, 04 May 2025 14:43:08 +0000
+Message-ID: <404130.merged.1746369788@nixpkgs.nixlore.dev>
+In-Reply-To: <404130@nixpkgs.nixlore.dev>
+References: <404130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404097#issuecomment-2849254549
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404130
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404097 --package ovito`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ovito
+Merged into release-24.11 as f0fc7a4c735df3028a0e8e07c6a24bafa7630808.

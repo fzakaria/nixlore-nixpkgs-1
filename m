@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: Fix gcc rpath for libstdc++
-Date: Sun, 04 May 2025 09:17:08 +0000
-Message-ID: <397705.merged.1746350228@nixpkgs.nixlore.dev>
-In-Reply-To: <397705@nixpkgs.nixlore.dev>
-References: <397705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mim-solvers: exclude flaky test
+Date: Sun, 04 May 2025 09:58:59 +0000
+Message-ID: <397664.merged.1746352739@nixpkgs.nixlore.dev>
+In-Reply-To: <397664@nixpkgs.nixlore.dev>
+References: <397664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397705
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397664
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c1b250f8380807b8d428d76e2013960e11dcf82.
+Merged into master as 034d3870acedf997a9f4faca911a78202ceda79d.

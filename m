@@ -1,17 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oakctl: init at 0.2.12
-Date: Sun, 04 May 2025 16:15:25 +0000
-Message-ID: <403889.r2813505803@nixpkgs.nixlore.dev>
-In-Reply-To: <403889@nixpkgs.nixlore.dev>
-References: <403889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluebubbles: init at 1.15.4
+Date: Sun, 04 May 2025 16:18:51 +0000
+Message-ID: <403810.c2849298073@nixpkgs.nixlore.dev>
+In-Reply-To: <403810@nixpkgs.nixlore.dev>
+References: <403810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403889#pullrequestreview-2813505803
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403810#issuecomment-2849298073
+X-GitHub-Login: zacharyweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Otherwise LGTM! Thanks for your contribution.
+Opened: #404147

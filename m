@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabby-agent: 0.27.0 -> 0.28.0
-Date: Sat, 03 May 2025 23:57:41 +0000
-Message-ID: <404023.patch.812b6eb19c24@nixpkgs.nixlore.dev>
-In-Reply-To: <404023@nixpkgs.nixlore.dev>
-References: <404023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oakctl: init at 0.2.12
+Date: Sun, 04 May 2025 00:05:17 +0000
+Message-ID: <403889.r2813319887@nixpkgs.nixlore.dev>
+In-Reply-To: <403889@nixpkgs.nixlore.dev>
+References: <403889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404023/commits/812b6eb19c242c655bee2a9eed1e32a53b13bf59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403889#pullrequestreview-2813319887
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabby-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-index fb225a2a32ec..a96d1aa3e96c 100644
---- a/pkgs/by-name/ta/tabby-agent/package.nix
-+++ b/pkgs/by-name/ta/tabby-agent/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tabby-agent";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "TabbyML";
-     repo = "tabby";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z/Orl3T6NagmVcw9JYXhyy+32CK7t/xiQMdXooNcr9g=";
-+    hash = "sha256-I7FHiw7009AjLA3wFKJKNvjuwesB6/DYL/t0hZEtAAY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-cdbmEgwHA+2/nfc8gaLAsCxLH0FNEQ0hjfRzQvngLKI=";
-+    hash = "sha256-SiJJxRzmKQxqw3UESN7q+3qkU1nK+7z6K5RpIMRRces=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+## Reviewed points
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [ ] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [ ] ~~build time only dependencies are declared in `nativeBuildInputs`~~
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [ ] ~~when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.~~
+- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
+- [ ] ~~patches that are remotely available are fetched rather than vendored~~
+
+## Possible improvements
+
+See suggested changes.
+
+## Comments
+
+The suggested changes were successfully tested on an x86_64-linux system. I can’t test them on a darwin system though, but they _should_ work as well.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oakctl

@@ -1,27 +1,17 @@
-From: "zestsystem" <zestsystem@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: init at 0.0.34
-Date: Sun, 04 May 2025 11:13:51 +0000
-Message-ID: <402453.rc2072588465@nixpkgs.nixlore.dev>
-In-Reply-To: <402453.rc2072541582@nixpkgs.nixlore.dev>
-References: <402453@nixpkgs.nixlore.dev> <402453.rc2072541582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.play: 0-unstable-2025-04-07 -> 0-unstable-2025-05-02
+Date: Sun, 04 May 2025 11:20:47 +0000
+Message-ID: <402137.r2813436573@nixpkgs.nixlore.dev>
+In-Reply-To: <402137@nixpkgs.nixlore.dev>
+References: <402137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402453#discussion_r2072588465
-X-GitHub-Login: zestsystem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402137#pullrequestreview-2813436573
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +        "TestSourcegraphTool_Run"
-> +        "TestLsTool_Run"
-> +      ];
-> +    in
-> +    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
-> +
-> +  meta = {
-> +    description = "A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.";
+Approved.
 
-Ah got it. Will change now.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

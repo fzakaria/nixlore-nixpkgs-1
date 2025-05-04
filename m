@@ -1,110 +1,55 @@
-From: "seth" <getchoo@tuta.io>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] budgie-systemmonitor-applet: init at 0.2.1
-Date: Sun, 04 May 2025 18:25:07 +0000
-Message-ID: <404176.patch.1744ddf0414e@nixpkgs.nixlore.dev>
-In-Reply-To: <404176@nixpkgs.nixlore.dev>
-References: <404176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-desktop: unset QT env variables that may cause crashing
+Date: Sun, 04 May 2025 18:26:00 +0000
+Message-ID: <404177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404176/commits/1744ddf0414ef689aeee38beebf063e5a85b3153
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404177
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85894a654026f1be4badc3e749eee146e12b5641)
----
- .../install-schemas-to-datadir.patch          | 13 ++++
- .../budgie-systemmonitor-applet/package.nix   | 63 +++++++++++++++++++
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/by-name/bu/budgie-systemmonitor-applet/install-schemas-to-datadir.patch
- create mode 100644 pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix
+A one line change to unset `QT_QPA_PLATFORM` and `QT_STYLE_OVERRIDE` since some values can prevent plex from launching.
 
-diff --git a/pkgs/by-name/bu/budgie-systemmonitor-applet/install-schemas-to-datadir.patch b/pkgs/by-name/bu/budgie-systemmonitor-applet/install-schemas-to-datadir.patch
-new file mode 100644
-index 000000000000..292127b0db7f
---- /dev/null
-+++ b/pkgs/by-name/bu/budgie-systemmonitor-applet/install-schemas-to-datadir.patch
-@@ -0,0 +1,13 @@
-+diff --git a/meson.build b/meson.build
-+index f63bdec..2de3778 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -52,7 +52,7 @@ add_project_arguments(
-+ LIB_INSTALL_DIR = join_paths(libdir, 'budgie-desktop', 'plugins', meson.project_name())
-+ 
-+ install_data('schema/com.prateekmedia.systemmonitor.gschema.xml',
-+-    install_dir: '/usr/share/glib-2.0/schemas'
-++    install_dir: join_paths(datadir, 'glib-2.0/schemas')
-+ )
-+ 
-+ subdir('icons')
-diff --git a/pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix b/pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix
-new file mode 100644
-index 000000000000..b4bb9cb2ae23
---- /dev/null
-+++ b/pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  budgie-desktop,
-+  fetchFromGitHub,
-+  glib,
-+  gtk3,
-+  libgee,
-+  libgtop,
-+  libpeas,
-+  meson,
-+  ninja,
-+  nix-update-script,
-+  pkg-config,
-+  vala,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "budgie-systemmonitor-applet";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "prateekmedia";
-+    repo = "budgie-systemmonitor-applet";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OWGy2LokpMOW4ZR3K+Bym7i88xQAJqWO43Pu7SjxRSw=";
-+  };
-+
-+  # Remove if/when https://github.com/prateekmedia/budgie-systemmonitor-applet/pull/3 is merged
-+  patches = [ ./install-schemas-to-datadir.patch ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    glib # For `glib-compile-schemas`
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+  ];
-+
-+  buildInputs = [
-+    budgie-desktop
-+    glib
-+    gtk3
-+    libgee
-+    libgtop
-+    libpeas
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Budgie applet to show cpu frequency, ram, swap, network and uptime";
-+    homepage = "https://github.com/prateekmedia/budgie-systemmonitor-applet";
-+    changelog = "https://github.com/prateekmedia/budgie-systemmonitor-applet/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = lib.teams.budgie.members;
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Overriding `extraEnv` still works if either of these need to be modified.
+```nix
+plex-desktop.override {
+  extraEnv = { QT_QPA_PLATFORM="wayland"; };
+}
+```
+https://github.com/NixOS/nixpkgs/pull/400661
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404177
+base-commit: dbb15ebbe67881be59b5b99ff58c41b303bdb581

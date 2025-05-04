@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: remove unused pcre dependency
-Date: Sun, 04 May 2025 10:17:32 +0000
-Message-ID: <403750.c2849127749@nixpkgs.nixlore.dev>
-In-Reply-To: <403750@nixpkgs.nixlore.dev>
-References: <403750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LPCNet: drop
+Date: Sun, 04 May 2025 10:30:20 +0000
+Message-ID: <403914.r2813424779@nixpkgs.nixlore.dev>
+In-Reply-To: <403914@nixpkgs.nixlore.dev>
+References: <403914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403750#issuecomment-2849127749
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403914#pullrequestreview-2813424779
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this doesn't build for me, but neither does it build on master. Seems to have issues with qt 6.9.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

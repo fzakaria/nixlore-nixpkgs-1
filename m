@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] code-cursor: 0.48.9 -> 0.49.6
-Date: Sun, 04 May 2025 21:28:19 +0000
-Message-ID: <401864.c2849447577@nixpkgs.nixlore.dev>
-In-Reply-To: <401864@nixpkgs.nixlore.dev>
-References: <401864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/openssh: write a test for CVE-2025-32728
+Date: Sun, 04 May 2025 22:32:20 +0000
+Message-ID: <401589.merged.1746397940@nixpkgs.nixlore.dev>
+In-Reply-To: <401589@nixpkgs.nixlore.dev>
+References: <401589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401864#issuecomment-2849447577
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401589
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a fix, see #404219
+Merged into master as 221a84ccaf022d33380b5f08d2698e4b6392453e.

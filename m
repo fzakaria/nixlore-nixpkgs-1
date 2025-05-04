@@ -1,15 +1,15 @@
-From: "mannp" <mannp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Nginx with Modsecurity
-Date: Sat, 03 May 2025 23:24:30 +0000
-Message-ID: <371186.c2848855505@nixpkgs.nixlore.dev>
-In-Reply-To: <371186@nixpkgs.nixlore.dev>
-References: <371186@nixpkgs.nixlore.dev>
+Subject: Re: Marvin v3: Tracking a PR's lifecycle
+Date: Sun, 04 May 2025 18:27:38 +0000
+Message-ID: <371069.c2849352234@nixpkgs.nixlore.dev>
+In-Reply-To: <371069@nixpkgs.nixlore.dev>
+References: <371069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371186#issuecomment-2848855505
-X-GitHub-Login: mannp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371069#issuecomment-2849352234
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nginx now builds with the modsecurity module specified....not checked further but might be promising :)
+In #402332 I added some labels in the `4.` category, which I called `4.workflow:`. I guess we could either fit the here-proposed labels in there as well or use a different number.

@@ -1,31 +1,60 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "szcharlesji" <szcharlesji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabby-agent: remove khaneliman maintainer
-Date: Sun, 04 May 2025 19:21:16 +0000
-Message-ID: <404190.patch.4582f0abfb59@nixpkgs.nixlore.dev>
-In-Reply-To: <404190@nixpkgs.nixlore.dev>
-References: <404190@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_bun_1.2.11_=E2=86=92_1.2.12?=
+Date: Sun, 04 May 2025 19:22:26 +0000
+Message-ID: <404191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404190/commits/4582f0abfb59eb277cebd4f90c7caa3bb110e17e
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404191
+X-GitHub-Login: szcharlesji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't use package
----
- pkgs/by-name/ta/tabby-agent/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-index fb225a2a32ec..dfd7fcc01642 100644
---- a/pkgs/by-name/ta/tabby-agent/package.nix
-+++ b/pkgs/by-name/ta/tabby-agent/package.nix
-@@ -64,6 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Language server used to communicate with Tabby server";
-     mainProgram = "tabby-agent";
-     license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.khaneliman ];
-+    maintainers = [ ];
-   };
- })
+Please select a version.
+
+### Package name
+
+bun
+
+### Upstream version
+
+1.2.12
+
+### Nixpkgs version
+
+1.2.11
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404191

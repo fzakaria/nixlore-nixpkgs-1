@@ -1,28 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] finalmouse-udev-rules: init package
-Date: Sun, 04 May 2025 11:58:18 +0000
-Message-ID: <404038.rc2072598020@nixpkgs.nixlore.dev>
-In-Reply-To: <404038.patch.24234fde08a2@nixpkgs.nixlore.dev>
-References: <404038@nixpkgs.nixlore.dev> <404038.patch.24234fde08a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-netlib: pin boost, unbreak
+Date: Sun, 04 May 2025 11:58:40 +0000
+Message-ID: <403979.r2813445294@nixpkgs.nixlore.dev>
+In-Reply-To: <403979@nixpkgs.nixlore.dev>
+References: <403979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404038#discussion_r2072598020
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403979#pullrequestreview-2813445294
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/finalmouse-udev-rules/package.nix b/pkgs/by-name/fi/finalmouse-udev-rules/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  dontUnpack = true;
-> +
-> +  installPhase = ''
-> +    install -Dpm644 $src/99-finalmouse.rules $out/lib/udev/rules.d/99-finalmouse.rules
-> +  '';
-> +
-> +  meta = with lib; {
+Approved.
 
-Let's move the `with lib;` to single expression to improve maintainability:
-- #208242
+Otherwise this at least fixes it for me on glibc nixos x86_64 and aarch64-linux
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

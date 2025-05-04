@@ -1,49 +1,56 @@
-From: "Cole Stowell" <cole@stowell.pro>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silverbullet: 0.9.4 -> 0.10.4
-Date: Sun, 04 May 2025 21:57:50 +0000
-Message-ID: <404225.patch.f02fbd0d9d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <404225@nixpkgs.nixlore.dev>
-References: <404225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Sun, 04 May 2025 21:57:59 +0000
+Message-ID: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404225/commits/f02fbd0d9d3a1485d74c2b2f2052721058987533
-X-GitHub-Login: costowell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/silverbullet/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+This PR adds the Lux package manager for Lua, along with its Lua API.
 
-diff --git a/pkgs/by-name/si/silverbullet/package.nix b/pkgs/by-name/si/silverbullet/package.nix
-index cb922196656c..cee8ac9ed588 100644
---- a/pkgs/by-name/si/silverbullet/package.nix
-+++ b/pkgs/by-name/si/silverbullet/package.nix
-@@ -8,11 +8,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "silverbullet";
--  version = "0.9.4";
-+  version = "0.10.4";
- 
-   src = fetchurl {
-     url = "https://github.com/silverbulletmd/silverbullet/releases/download/${finalAttrs.version}/silverbullet.js";
--    hash = "sha256-J0fy1e/ObpujBNSRKA55oU30kXNfus+5P2ebggEN6Dw=";
-+    hash = "sha256-ko1zXfvn0rVY+lp9zTZ71BL41h7AOazooBVeqELP3Ps=";
-   };
- 
-   dontUnpack = true;
-@@ -21,10 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   installPhase = ''
-     runHook preInstall
--    mkdir -p $out/{bin,lib}
-+    mkdir -p $out/{bin,lib/cache}
-     cp $src $out/lib/silverbullet.js
-     makeWrapper ${lib.getExe deno} $out/bin/silverbullet \
-         --set DENO_NO_UPDATE_CHECK "1" \
-+        --set DENO_DIR "/tmp/silverbullet_deno_cache" \
-         --add-flags "run -A --unstable-kv --unstable-worker-options ${placeholder "out"}/lib/silverbullet.js"
-     runHook postInstall
-   '';
+See:
+
+- https://github.com/nvim-neorocks/lux
+- https://nvim-neorocks.github.io/
+
+cc @NixOS/neovim @NixOS/lua
+
+We might want to get a review by someone who is familiar with `rustPlatform`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404226
+base-commit: b9fef94de72ce125b357a9e87d569cd163ea0208

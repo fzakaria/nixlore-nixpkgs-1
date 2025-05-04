@@ -1,15 +1,35 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfsam-basic: disable build on aarch64-linux
-Date: Sun, 04 May 2025 11:52:31 +0000
-Message-ID: <403378.merged.1746359551@nixpkgs.nixlore.dev>
-In-Reply-To: <403378@nixpkgs.nixlore.dev>
-References: <403378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jai: init at 0.2.010
+Date: Sun, 04 May 2025 11:59:52 +0000
+Message-ID: <403469.rc2072598328@nixpkgs.nixlore.dev>
+In-Reply-To: <403469.rc2072549490@nixpkgs.nixlore.dev>
+References: <403469@nixpkgs.nixlore.dev> <403469.rc2072549490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403378
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2072598328
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d32f12e304cca9df95d0abbf442a15d3e3915693.
+> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      name = zipName;
+> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
+> +    };
+> +    nativeBuildInputs = [ unzip ];
+> +    buildCommand = "unzip $src -d $out";
+> +  };
+> +  meta = {
+> +    description = "Powerful language to write efficient reliable software in simple ways";
+
+> @l0b0 thanks for the feedback! Could you clarify a bit more, though? I was mostly just using the same style as the descriptions for other programming languages on Nixpkgs; e.g. Zig, which similarly uses words like "robust", "optimal", and "reusable":
+
+[Cropped a bunch of mostly marketing examples]
+
+> And various other languages follow the same pattern, with some giving more concrete details and some not.
+> 
+> So, could you clarify which specific words you want me to remove (e.g. "powerful" or "simple") and/or add (e.g. "imperative" or "statically typed")?
+
+I did already. Which paradigm does it use? What is the type system? What is the focus?

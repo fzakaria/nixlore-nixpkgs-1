@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyopengl: update libgl patching
-Date: Sun, 04 May 2025 12:25:39 +0000
-Message-ID: <403739.r2813453177@nixpkgs.nixlore.dev>
-In-Reply-To: <403739@nixpkgs.nixlore.dev>
-References: <403739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lipo-go: 0.9.3 -> 0.10.0
+Date: Sun, 04 May 2025 12:26:16 +0000
+Message-ID: <404053.c2849189782@nixpkgs.nixlore.dev>
+In-Reply-To: <404053@nixpkgs.nixlore.dev>
+References: <404053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403739#pullrequestreview-2813453177
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404053#issuecomment-2849189782
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

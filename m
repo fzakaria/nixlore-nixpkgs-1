@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.ds: 1.5.0 -> 1.6.0
-Date: Sun, 04 May 2025 17:10:32 +0000
-Message-ID: <404156.patch.374e14f2eabd@nixpkgs.nixlore.dev>
-In-Reply-To: <404156@nixpkgs.nixlore.dev>
-References: <404156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/backport: fix conditional
+Date: Sun, 04 May 2025 17:12:41 +0000
+Message-ID: <404157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404156/commits/374e14f2eabdbd31f1d51ce4be255d1e10b1f24f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404157
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/ds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As mentioned in https://github.com/NixOS/nixpkgs/pull/404132#discussion_r2072663843
 
-diff --git a/pkgs/development/php-packages/ds/default.nix b/pkgs/development/php-packages/ds/default.nix
-index 617f0be772ab..bc4224a84025 100644
---- a/pkgs/development/php-packages/ds/default.nix
-+++ b/pkgs/development/php-packages/ds/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- let
--  version = "1.5.0";
-+  version = "1.6.0";
- in
- buildPecl {
-   inherit version;
-@@ -17,7 +17,7 @@ buildPecl {
-     owner = "php-ds";
-     repo = "ext-ds";
-     rev = "v${version}";
--    sha256 = "sha256-lL1PUjc4bMTsWm2th0wDxnMaGuVziBUtgK88bUJXuBY=";
-+    sha256 = "sha256-c7MIqaPwIgdzKHRqR2km1uTQRrrr3OzDzopTbz5rLnE=";
-   };
- 
-   buildInputs = [ pcre2 ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404157
+base-commit: 93e8cdce7afc64297cfec447c311470788131cd9

@@ -1,40 +1,38 @@
 From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sdl3: 3.2.10 -> 3.2.12
-Date: Sun, 04 May 2025 22:10:17 +0000
-Message-ID: <404228.patch.738bb429cc98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sdl2-compat: 2.32.54 -> 2.32.56
+Date: Sun, 04 May 2025 22:10:18 +0000
+Message-ID: <404228.patch.143124c1cca9@nixpkgs.nixlore.dev>
 In-Reply-To: <404228@nixpkgs.nixlore.dev>
 References: <404228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228/commits/738bb429cc986cdf4b33e81433f6e6a4c91e58cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228/commits/143124c1cca907eca1c9cc5eccb0b80f4eed4348
 X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sdl3/package.nix | 4 ++--
+ pkgs/by-name/sd/sdl2-compat/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index 2253842c39ea..e5beca56b9b3 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -56,7 +56,7 @@ assert lib.assertMsg (
+diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+index 23da12cc8057..807af8db75fa 100644
+--- a/pkgs/by-name/sd/sdl2-compat/package.nix
++++ b/pkgs/by-name/sd/sdl2-compat/package.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl3";
--  version = "3.2.10";
-+  version = "3.2.12";
+   pname = "sdl2-compat";
+-  version = "2.32.54";
++  version = "2.32.56";
  
-   outputs = [
-     "lib"
-@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "libsdl-org";
-     repo = "SDL";
+     repo = "sdl2-compat";
      tag = "release-${finalAttrs.version}";
--    hash = "sha256-SylXpHPT4Y/37UapfLScJJ/CGniNyK4UNVAWax+WiBo=";
-+    hash = "sha256-CPCbbVbi0gwSUkaEBOQPJwCU2NN9Lex2Z4hqBfIjn+o=";
+-    hash = "sha256-tkiKJ/YPipeqAiioWZKlL1dXKPnvbW57v97rtITpV0Y=";
++    hash = "sha256-Xg886KX54vwGANIhTAFslzPw/sZs2SvpXzXUXcOKgMs=";
    };
  
-   postPatch =
+   nativeBuildInputs = [

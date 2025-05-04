@@ -1,47 +1,65 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_24: 24.0.0-rc.3 -> 24.0.0
-Date: Sun, 04 May 2025 08:31:14 +0000
-Message-ID: <404069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_24: 24.0.0-rc.3 -> 24.0.0
+Date: Sun, 04 May 2025 08:31:15 +0000
+Message-ID: <404069.patch.a949c18fd5ec@nixpkgs.nixlore.dev>
+In-Reply-To: <404069@nixpkgs.nixlore.dev>
+References: <404069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404069/commits/a949c18fd5ece60a02a8ab7aaf395c0ac394a291
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nodejs.org/en/blog/release/v24.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/nodejs.nix |  6 ------
+ pkgs/development/web/nodejs/v24.nix    | 11 +++++++++--
+ 2 files changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404069
-base-commit: 13b79cd92b3499bf08c7119a9d3f048273826e39
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 7e02c21f4f12..3db1ed59db7a 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -414,12 +414,6 @@ let
+               ++ lib.optionals (!lib.versionAtLeast version "22") [
+                 "test-tls-multi-key"
+               ]
+-              ++ lib.optionals (lib.versionAtLeast version "24") [
+-                # Checks for SQLite's RBU extension, which we don't enable by default.
+-                "test-sqlite"
+-                # Fails with readline error: 'Uncaught Error [ERR_USE_AFTER_CLOSE]: readline was closed',
+-                "test-repl-import-referrer"
+-              ]
+               ++ lib.optionals stdenv.hostPlatform.is32bit [
+                 # utime (actually utimensat) fails with EINVAL on 2038 timestamp
+                 "test-fs-utimes-y2K38"
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 4ff7bb3d2ff6..85e78b3b3c77 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -17,8 +17,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "24.0.0-rc.3";
+-  sha256 = "9bbca08fba05f075a20f734ea80b195a4a39218476b60b32db79e1d393fda20b";
++  version = "24.0.0";
++  sha256 = "914f3f1b03f84a0994d7357f190ff13c038800c693b6c06da2290eb588c82761";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+@@ -51,6 +51,13 @@ buildNodejs {
+       ./node-npm-build-npm-package-logic.patch
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
++
++      # Can be removed after https://github.com/NixOS/nixpkgs/pull/403958.
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/9aa57bf8dab2dbfb8b6974fe71d5dbe6daf66244.patch?full_index=1";
++        hash = "sha256-k3h8mPgvaIYGAkGmaL+ix7kUnyLw4/PF7wXMAWrPMXo=";
++        revert = true;
++      })
+     ]
+     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
+       # test-icu-env is failing without the reverts

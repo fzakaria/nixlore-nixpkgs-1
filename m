@@ -1,34 +1,45 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Alan-Chen99" <Alan-Chen99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orogene: fix build
-Date: Sun, 04 May 2025 05:00:28 +0000
-Message-ID: <403924.rc2072520956@nixpkgs.nixlore.dev>
-In-Reply-To: <403924.rc2072506252@nixpkgs.nixlore.dev>
-References: <403924@nixpkgs.nixlore.dev> <403924.rc2072506252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Dafny: make dafny use version of z3 specified in install instruction
+Date: Sun, 04 May 2025 05:03:23 +0000
+Message-ID: <404049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403924#discussion_r2072520956
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404049
+X-GitHub-Login: Alan-Chen99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/orogene/package.nix b/pkgs/by-name/or/orogene/package.nix
-> @@ -20,8 +22,17 @@ rustPlatform.buildRustPackage rec {
->      fetchSubmodules = true;
->    };
->  
-> +  cargoPatches = [
-> +    # Workaround to avoid "error[E0282]"
-> +    # ref: https://github.com/orogene/orogene/pull/315
-> +    (fetchpatch {
+## Things done
 
-I wasn't aware that we need to vendor unmerged patches to refer to them. :bow: 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Updated in https://github.com/NixOS/nixpkgs/compare/ca4e9a502911559f61b300c33323e985583b6c5d..81e46d3620a9a03b48116960f9f2584be9630d72
+---
 
-The patch has been generated with
+Add a :+1: [reaction] to [pull requests you find important].
 
-```bash
-curl --silent https://github.com/orogene/orogene/commit/2f774bb5b1067fb0f5f827140aff328190af0452.patch |
- sed --quiet '/^diff --git /,$p' > pkgs/by-name/or/orogene/update-outdated-lockfile.patch
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404049
+base-commit: 6b1c028bce9c89e9824cde040d6986d428296055

@@ -1,19 +1,161 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apt-repo: disable tests due to network requirement
-Date: Sun, 04 May 2025 17:28:28 +0000
-Message-ID: <404016.c2849328295@nixpkgs.nixlore.dev>
-In-Reply-To: <404016@nixpkgs.nixlore.dev>
-References: <404016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] proxsuite: 0.6.7 -> 0.7.2, aligator: 0.12.0 -> 0.13.0, jrl-cmakemodules: 0-unstable-2025-01-29 -> 0-unstable-2025-05-21
+Date: Sun, 04 May 2025 17:31:03 +0000
+Message-ID: <403612.c2849329444@nixpkgs.nixlore.dev>
+In-Reply-To: <403612@nixpkgs.nixlore.dev>
+References: <403612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404016#issuecomment-2849328295
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403612#issuecomment-2849329444
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we know why these tests fail? By chance, do these failures indicate some legit issues?
+## `nixpkgs-review` result
 
-I had the same misgivings when I was working on this. I'm going to mark it as draft and ping the person who added it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@nbraud this is broken in Hydra due to failing tests. The first failing test is urllib reporting a badly formed URL, the other two are a failure to find specific items in a sample package. I suspect they are related. What would you like to do?
+Command: `nixpkgs-review pr 403612`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python313Packages.aligator
+- python313Packages.aligator.doc
+
+  :white_check_mark: 58 packages built:
+
+- aligator
+- aligator.doc
+- casadi
+- crocoddyl
+- crocoddyl.doc
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
+- proxsuite
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- proxsuite.doc
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.casadi
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.mim-solvers
+- python312Packages.ndcurves
+- python312Packages.ndcurves.doc
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.proxsuite
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.proxsuite.doc
+- python312Packages.qpsolvers
+- python312Packages.qpsolvers.dist
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python313Packages.aerosandbox
+- python313Packages.aerosandbox.dist
+- python313Packages.casadi
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.neuralfoil
+- python313Packages.neuralfoil.dist
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.proxsuite
+- python313Packages.proxsuite-nlp
+- python313Packages.proxsuite-nlp.doc
+- python313Packages.proxsuite.doc
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- tsid
+- tsid.doc
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python313Packages.aligator
+- python313Packages.aligator.doc
+
+  :white_check_mark: 58 packages built:
+
+- aligator
+- aligator.doc
+- casadi
+- crocoddyl
+- crocoddyl.doc
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
+- proxsuite
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- proxsuite.doc
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.casadi
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.mim-solvers
+- python312Packages.ndcurves
+- python312Packages.ndcurves.doc
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.proxsuite
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.proxsuite.doc
+- python312Packages.qpsolvers
+- python312Packages.qpsolvers.dist
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python313Packages.aerosandbox
+- python313Packages.aerosandbox.dist
+- python313Packages.casadi
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.neuralfoil
+- python313Packages.neuralfoil.dist
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.proxsuite
+- python313Packages.proxsuite-nlp
+- python313Packages.proxsuite-nlp.doc
+- python313Packages.proxsuite.doc
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- tsid
+- tsid.doc

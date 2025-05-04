@@ -1,59 +1,56 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.146.7 -> 0.147.1
-Date: Sun, 04 May 2025 09:28:05 +0000
-Message-ID: <404057.r2813410618@nixpkgs.nixlore.dev>
-In-Reply-To: <404057@nixpkgs.nixlore.dev>
-References: <404057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.help2man: disable broken test
+Date: Sun, 04 May 2025 09:28:53 +0000
+Message-ID: <404073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404057#pullrequestreview-2813410618
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404073
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hydra: https://hydra.nixos.org/build/294885380/nixlog/2
 
-https://github.com/gohugoio/hugo/releases/tag/v0.147.0
-https://github.com/gohugoio/hugo/releases/tag/v0.147.1
+- The `test_help` test checks the output of `help2man --help` against a string assembled from (mostly) constants and static files.
+- This test is currently broken on Python 3.13 due to changes in how `argparse` generates `--help` output.
+  - PR that changed the behavior: https://github.com/python/cpython/pull/103372
+- Bug was reported upstream in January: https://github.com/Freed-Wu/help2man/issues/6
 
-- `hugo serve` worked for my product.
-- According to their release notes, I couldn't find any breaking changes. (Breaking changes are restricted by the NixOS 25.05 release schedule until 2025-05-09.)
+I suggest disabling the test for Python 3.13 to unbreak dependent Python 3.13 packages.
 
----
+ZHF: https://github.com/NixOS/nixpkgs/issues/403336
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404057`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hugo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hugo
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hugo
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- hugo
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404073
+base-commit: d36b6dcd70a4db9da68da84bd2194959c5ff2cc6

@@ -1,40 +1,29 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: restore darwin support
-Date: Sun, 04 May 2025 18:18:01 +0000
-Message-ID: <403993.c2849348437@nixpkgs.nixlore.dev>
-In-Reply-To: <403993@nixpkgs.nixlore.dev>
-References: <403993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Sun, 04 May 2025 18:29:20 +0000
+Message-ID: <403862.rc2072679351@nixpkgs.nixlore.dev>
+In-Reply-To: <403862.patch.2c503c36992b@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev> <403862.patch.2c503c36992b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403993#issuecomment-2849348437
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2072679351
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/so/sobjectizer/package.nix b/pkgs/by-name/so/sobjectizer/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  # static and shared are both required for tests building.
+> +  doCheck = withStatic && withShared;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/Stiffstream/sobjectizer/tree/master";
+> +    changelog = "https://github.com/Stiffstream/sobjectizer/releases/tag/v.${finalAttrs.version}";
+> +    description = "Implementation of Actor, Publish-Subscribe, and CSP models in one rather small C++ framework.";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403993`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zoom-us
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zoom-us
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zoom-us
+```suggestion
+    description = "Implementation of Actor, Publish-Subscribe, and CSP models in one rather small C++ framework";
+```

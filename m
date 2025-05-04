@@ -1,112 +1,66 @@
 From: "June Stepp" <git@junestepp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] ankiAddons.local-audio-yomichan: init at 0-unstable-2025-04-26
-Date: Sun, 04 May 2025 04:22:28 +0000
-Message-ID: <404045.patch.8dc12689a0a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] ankiAddons.recolor: init at 3.1
+Date: Sun, 04 May 2025 04:22:29 +0000
+Message-ID: <404045.patch.e9216c0d4cec@nixpkgs.nixlore.dev>
 In-Reply-To: <404045@nixpkgs.nixlore.dev>
 References: <404045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045/commits/8dc12689a0a6e07d9e977e741c04c3a5df240d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045/commits/e9216c0d4cecf55013a275abea07076136dea8d5
 X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/anki/addons/default.nix            |  2 +
- .../addons/local-audio-yomichan/default.nix   | 73 +++++++++++++++++++
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/games/anki/addons/local-audio-yomichan/default.nix
+ pkgs/games/anki/addons/default.nix         |  2 ++
+ pkgs/games/anki/addons/recolor/default.nix | 27 ++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/games/anki/addons/recolor/default.nix
 
 diff --git a/pkgs/games/anki/addons/default.nix b/pkgs/games/anki/addons/default.nix
-index 7f60c7e29e25..57560aad77c4 100644
+index 57560aad77c4..d602b1ea877e 100644
 --- a/pkgs/games/anki/addons/default.nix
 +++ b/pkgs/games/anki/addons/default.nix
-@@ -6,6 +6,8 @@
+@@ -10,6 +10,8 @@
  
-   anki-connect = callPackage ./anki-connect { };
- 
-+  local-audio-yomichan = callPackage ./local-audio-yomichan { };
-+
    passfail2 = callPackage ./passfail2 { };
  
++  recolor = callPackage ./recolor { };
++
    reviewer-refocus-card = callPackage ./reviewer-refocus-card { };
-diff --git a/pkgs/games/anki/addons/local-audio-yomichan/default.nix b/pkgs/games/anki/addons/local-audio-yomichan/default.nix
+ 
+   yomichan-forvo-server = callPackage ./yomichan-forvo-server { };
+diff --git a/pkgs/games/anki/addons/recolor/default.nix b/pkgs/games/anki/addons/recolor/default.nix
 new file mode 100644
-index 000000000000..7ba361c8590c
+index 000000000000..3e60b0193904
 --- /dev/null
-+++ b/pkgs/games/anki/addons/local-audio-yomichan/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/games/anki/addons/recolor/default.nix
+@@ -0,0 +1,27 @@
 +{
 +  lib,
 +  anki-utils,
 +  fetchFromGitHub,
-+  python3,
 +  nix-update-script,
 +}:
 +anki-utils.buildAnkiAddon (finalAttrs: {
-+  pname = "local-audio-yomichan";
-+  version = "0-unstable-2025-04-26";
++  pname = "recolor";
++  version = "3.1";
 +  src = fetchFromGitHub {
-+    owner = "yomidevs";
-+    repo = "local-audio-yomichan";
-+    rev = "34750f1d8ca1cb473128fea7976a4d981e5e78a4";
-+    sparseCheckout = [ "plugin" ];
-+    hash = "sha256-2gyggcvxParay+1B7Sg2COKyocoxaRO1WTz+ymdRp4w=";
++    owner = "AnKing-VIP";
++    repo = "AnkiRecolor";
++    rev = finalAttrs.version;
++    sparseCheckout = [ "src/addon" ];
++    hash = "sha256-28DJq2l9DP8O6OsbNQCZ0pm4S6CQ3Yz0Vfvlj+iQw8Y=";
 +  };
-+  sourceRoot = "${finalAttrs.src.name}/plugin";
-+  processUserFiles = ''
-+    # Addon will try to load extra stuff unless Python package name is "plugin".
-+    temp=$(mktemp -d)
-+    ln -s $PWD $temp/plugin
-+    # Addoon expects `user_files` dir at `$XDG_DATA_HOME/local-audio-yomichan`
-+    ln -s $PWD/user_files $temp/local-audio-yomichan
-+
-+    PYTHONPATH=$temp \
-+    WO_ANKI=1 \
-+    XDG_DATA_HOME=$temp \
-+    ${lib.getExe python3} -c \
-+      "from plugin import db_utils; \
-+       db_utils.init_db()"
-+  '';
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
++  sourceRoot = "${finalAttrs.src.name}/src/addon";
++  passthru.updateScript = nix-update-script { };
 +  meta = {
-+    description = "Run a local audio server for Yomitan";
-+    longDescription = ''
-+      This add-on must be configured with an audio collection.
-+
-+      Example:
-+
-+      ```nix
-+      pkgs.ankiAddons.local-audio-yomichan.withConfig {
-+        userFiles =
-+          let
-+            audio-collection =
-+              pkgs.runCommand "local-yomichan-audio-collection"
-+                {
-+                  outputHashMode = "recursive";
-+                  outputHash = "sha256-NxbcXh2SDPfCd+ZHAWT5JdxRecNbT4Xpo0pxX5/DOfo=";
-+
-+                  src = pkgs.requireFile {
-+                    name = "local-yomichan-audio-collection-2023-06-11-opus.tar.xz";
-+                    url = "https://github.com/yomidevs/local-audio-yomichan?tab=readme-ov-file#steps";
-+                    sha256 = "1xsxp8iggklv77rj972mqaa1i8f9hvr3ir0r2mwfqcdz4q120hr1";
-+                  };
-+                }
-+                '''
-+                  mkdir -p $out
-+                  cd $out
-+                  tar -xf "$src"
-+                ''';
-+          in
-+          "''${audio-collection}/user_files";
-+      }
-+      ```
-+    '';
-+    homepage = "https://github.com/yomidevs/local-audio-yomichan";
-+    license = lib.licenses.mit;
++    description = "ReColor your Anki desktop to whatever aesthetic you like";
++    homepage = "https://github.com/AnKing-VIP/AnkiRecolor";
++    # No license file, but it can be assumed to be AGPL3 based on
++    # https://ankiweb.net/account/terms.
++    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ junestepp ];
 +  };
 +})

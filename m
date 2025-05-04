@@ -1,15 +1,17 @@
-From: "mahmoodsh36" <mahmoodsh36@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vllm_v0.6.2_=E2=86=92_v0.6.6.post1?=
-Date: Sat, 03 May 2025 17:44:07 +0000
-Message-ID: <377120.c2848728925@nixpkgs.nixlore.dev>
-In-Reply-To: <377120@nixpkgs.nixlore.dev>
-References: <377120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megabasterd: init at 8.22
+Date: Sun, 04 May 2025 14:28:59 +0000
+Message-ID: <377541.r2813482564@nixpkgs.nixlore.dev>
+In-Reply-To: <377541@nixpkgs.nixlore.dev>
+References: <377541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377120#issuecomment-2848728925
-X-GitHub-Login: mahmoodsh36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377541#pullrequestreview-2813482564
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any progress on this? i feel that `vllm` is dearly missing from nixpkgs. its awful having to use containers (or other workarounds).
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

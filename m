@@ -1,26 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: restore darwin support
-Date: Sun, 04 May 2025 19:14:44 +0000
-Message-ID: <403993.r2813541013@nixpkgs.nixlore.dev>
-In-Reply-To: <403993@nixpkgs.nixlore.dev>
-References: <403993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-remapper: 2.0.1 -> 2.1.1
+Date: Sun, 04 May 2025 19:28:16 +0000
+Message-ID: <403641.c2849378791@nixpkgs.nixlore.dev>
+In-Reply-To: <403641@nixpkgs.nixlore.dev>
+References: <403641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403993#pullrequestreview-2813541013
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403641#issuecomment-2849378791
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested this pull request's branch as-is, and merged with https://github.com/NixOS/nixpkgs/pull/403064 .  In both cases
-
-* `zoom-us.tests` pass
-* the update script is able to update all three versions
-
-Looks alright now, I approve.
-
-Thanks again, @booxter , for fixing my mistake!
-
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+Thanks for generally tidying up the file and fixing the substituteInPlace warnings!

@@ -1,27 +1,31 @@
 From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
-Date: Sun, 04 May 2025 00:14:10 +0000
-Message-ID: <403862.rc2072488488@nixpkgs.nixlore.dev>
-In-Reply-To: <403862.rc2072365342@nixpkgs.nixlore.dev>
-References: <403862@nixpkgs.nixlore.dev> <403862.rc2072365342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-kes: Init at 2025-03-12T09-35-18Z
+Date: Sun, 04 May 2025 00:15:50 +0000
+Message-ID: <403852.rc2072488606@nixpkgs.nixlore.dev>
+In-Reply-To: <403852.patch.3f3927f752db@nixpkgs.nixlore.dev>
+References: <403852@nixpkgs.nixlore.dev> <403852.patch.3f3927f752db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2072488488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403852#discussion_r2072488606
 X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sobjectizer/tests/ping-pong-shared/default.nix b/pkgs/by-name/so/sobjectizer/tests/ping-pong-shared/default.nix
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/by-name/mi/minio-kes/package.nix b/pkgs/by-name/mi/minio-kes/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +    cmake
-> +    sobjectizer
-> +  ];
+> +    rev = version;
+> +    hash = "sha256-S2RdYe07MbQ2xTJLOHYG7rHWxzEeZn6JwjyuWDbkTkY=";
+> +  };
 > +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    ./${name} -r 1000
-> +  '';
+> +  vendorHash = "sha256-+n1yiAD7STcf73fpkQEPczHK0Pv2ESkdBE8KA4pNsBk=";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://min.io/docs/kes/concepts/";
 
-@Sigmanificient shouldn’t it be `runHook preCheck` and `runHook postCheck`?
+```suggestion
+    homepage = "https://min.io/docs/kes/";
+```
+
+Should be sufficient.

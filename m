@@ -1,35 +1,30 @@
 From: "redyf" <mateusalvespereira7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] chore: use package version from official website
-Date: Sun, 04 May 2025 23:25:25 +0000
-Message-ID: <404242.patch.8138fe80344d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] style: formatting file
+Date: Sun, 04 May 2025 23:25:26 +0000
+Message-ID: <404242.patch.4f3619c7f18b@nixpkgs.nixlore.dev>
 In-Reply-To: <404242@nixpkgs.nixlore.dev>
 References: <404242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242/commits/8138fe80344d7a15ad66c568843370993abab104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242/commits/4f3619c7f18b14a51dc580a5e934f0bd33d1fd71
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scalar/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/sc/scalar/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/sc/scalar/package.nix b/pkgs/by-name/sc/scalar/package.nix
-index 71e28fc777c5..3cf58a2e720e 100644
+index 3cf58a2e720e..f1aaf25f1d48 100644
 --- a/pkgs/by-name/sc/scalar/package.nix
 +++ b/pkgs/by-name/sc/scalar/package.nix
-@@ -11,10 +11,11 @@
+@@ -25,7 +25,6 @@ stdenv.mkDerivation rec {
+     copyDesktopItems
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "scalar";
--  version = "0-unstable-2025-05-04";
-+  version = "0.1.188";
- 
-   src = fetchurl {
-     url = "https://download.scalar.com/linux/deb/x64";
-+    name = "scalar-app-${version}amd64.deb";
-     hash = "sha256-ZziTuqCuJcgRBLeF8ipXhI1vUmzfckvaEtA5BiYuCnA=";
-   };
+-
+   installPhase = ''
+     runHook preInstall
  

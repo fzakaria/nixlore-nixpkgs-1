@@ -1,34 +1,34 @@
-From: "szcharlesji" <szcharlesji@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_bun_1.2.11_=E2=86=92_1.2.12?=
-Date: Sun, 04 May 2025 19:22:26 +0000
-Message-ID: <404191@nixpkgs.nixlore.dev>
+Subject: Update Request: monero-{cli,gui} 0.18.3.4 -> 0.18.4.0
+Date: Sun, 04 May 2025 19:23:39 +0000
+Message-ID: <404192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404191
-X-GitHub-Login: szcharlesji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404192
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-Please select a version.
+- Unstable (25.05)
 
 ### Package name
 
-bun
+monero-{cli,gui}
 
 ### Upstream version
 
-1.2.12
+0.18.4.0
 
 ### Nixpkgs version
 
-1.2.11
+0.18.3.4
 
 ### Changelog
 
-_No response_
+https://www.getmonero.org/2025/04/05/monero-GUI-0.18.4.0-released.html
 
 ### Additional context
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-
+@philipmw @rnhmjoj
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/404191
+GitHub: https://github.com/NixOS/nixpkgs/issues/404192

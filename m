@@ -1,16 +1,26 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libcdio: refactor
-Date: Sat, 03 May 2025 16:35:42 +0000
-Message-ID: <393134.c2848701929@nixpkgs.nixlore.dev>
-In-Reply-To: <393134@nixpkgs.nixlore.dev>
-References: <393134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lilypond: modernise, enable docs
+Date: Sun, 04 May 2025 16:49:34 +0000
+Message-ID: <393173.rc2072661023@nixpkgs.nixlore.dev>
+In-Reply-To: <393173.rc2069563604@nixpkgs.nixlore.dev>
+References: <393173@nixpkgs.nixlore.dev> <393173.rc2069563604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393134#issuecomment-2848701929
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393173#discussion_r2072661023
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switching to fetchFromGitHub broke cross-compilation... I tried making it work with the fetchFromGitHub but unsuccessfully.
-https://github.com/misuzu/nixpkgs/commit/169d1056d9b67d58e056f181021a7bd86202b1e5 this worked for me, should I open a PR or maybe you have some other suggestions?
+> diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
+> @@ -69,47 +70,54 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    configureFlags = [
+> -    "--disable-documentation"
+>      # FIXME: these URW fonts are not OTF, configure reports "URW++ OTF files... no".
+>      "--with-urwotf-dir=${ghostscript.fonts}/share/fonts"
+>      "--with-texgyre-dir=${gyre-fonts}/share/fonts/truetype/"
+
+You're right, the flags were removed upstream 3 years ago:
+https://git.savannah.gnu.org/gitweb/?p=lilypond.git;a=commit;h=5689c2721530c6ded22b6291ebb06d10adb5bc28

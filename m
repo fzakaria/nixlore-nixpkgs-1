@@ -1,55 +1,20 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.atlassian-python-api: 3.41.21 -> 4.0.4
-Date: Sun, 04 May 2025 13:25:37 +0000
-Message-ID: <404118.patch.75d912f07c95@nixpkgs.nixlore.dev>
-In-Reply-To: <404118@nixpkgs.nixlore.dev>
-References: <404118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bagels: init at 0.3.8
+Date: Sun, 04 May 2025 13:25:48 +0000
+Message-ID: <404102.r2813467281@nixpkgs.nixlore.dev>
+In-Reply-To: <404102@nixpkgs.nixlore.dev>
+References: <404102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404118/commits/75d912f07c956617fb9e31dc3484f45e1c77259f
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404102#pullrequestreview-2813467281
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/atlassian-python-api/default.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/atlassian-python-api/default.nix b/pkgs/development/python-modules/atlassian-python-api/default.nix
-index a59a996f52ee..5f1192f21c1a 100644
---- a/pkgs/development/python-modules/atlassian-python-api/default.nix
-+++ b/pkgs/development/python-modules/atlassian-python-api/default.nix
-@@ -11,13 +11,14 @@
-   requests-kerberos,
-   requests-oauthlib,
-   six,
-+  typing-extensions,
-   pytestCheckHook,
-   pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "atlassian-python-api";
--  version = "3.41.21";
-+  version = "4.0.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +27,7 @@ buildPythonPackage rec {
-     owner = "atlassian-api";
-     repo = "atlassian-python-api";
-     tag = version;
--    hash = "sha256-m8B6t9tTlef8cdsh/wnsc0iyNLsB0RYjUhq/bA9MeII=";
-+    hash = "sha256-iF4gjF/5QbdjJKCWMdElc+gdIy2+D7TV6gpoPZsTv14=";
-   };
- 
-   dependencies = [
-@@ -39,6 +40,7 @@ buildPythonPackage rec {
-     requests-kerberos
-     requests-oauthlib
-     six
-+    typing-extensions
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+That's a lot of relaxed deps, but it works properly!
+![image](https://github.com/user-attachments/assets/546b1638-b4d9-49f8-8405-5a90e5c83de3)
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

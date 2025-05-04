@@ -1,161 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] proxsuite: 0.6.7 -> 0.7.2, aligator: 0.12.0 -> 0.13.0, jrl-cmakemodules: 0-unstable-2025-01-29 -> 0-unstable-2025-05-21
-Date: Sun, 04 May 2025 17:31:03 +0000
-Message-ID: <403612.c2849329444@nixpkgs.nixlore.dev>
-In-Reply-To: <403612@nixpkgs.nixlore.dev>
-References: <403612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: restore darwin support
+Date: Sun, 04 May 2025 17:42:23 +0000
+Message-ID: <403993.rc2072670912@nixpkgs.nixlore.dev>
+In-Reply-To: <403993.rc2072565968@nixpkgs.nixlore.dev>
+References: <403993@nixpkgs.nixlore.dev> <403993.rc2072565968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403612#issuecomment-2849329444
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403993#discussion_r2072670912
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+> @@ -34,13 +64,22 @@ let
+> [...]
+> +        ''
+> +      else
+> +        ''
+> +          runHook preInstall
+> +          mkdir -p $out/Applications
+> +          cp -R *.app $out/Applications/
+> +          runHook postInstall
+> +        '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403612`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python313Packages.aligator
-- python313Packages.aligator.doc
-
-  :white_check_mark: 58 packages built:
-
-- aligator
-- aligator.doc
-- casadi
-- crocoddyl
-- crocoddyl.doc
-- mim-solvers
-- ndcurves
-- ndcurves.doc
-- pinocchio
-- pinocchio.doc
-- proxsuite
-- proxsuite-nlp
-- proxsuite-nlp.doc
-- proxsuite.doc
-- python312Packages.aerosandbox
-- python312Packages.aerosandbox.dist
-- python312Packages.casadi
-- python312Packages.crocoddyl
-- python312Packages.crocoddyl.doc
-- python312Packages.example-robot-data
-- python312Packages.example-robot-data.doc
-- python312Packages.mim-solvers
-- python312Packages.ndcurves
-- python312Packages.ndcurves.doc
-- python312Packages.neuralfoil
-- python312Packages.neuralfoil.dist
-- python312Packages.pinocchio
-- python312Packages.pinocchio.doc
-- python312Packages.proxsuite
-- python312Packages.proxsuite-nlp
-- python312Packages.proxsuite-nlp.doc
-- python312Packages.proxsuite.doc
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
-- python312Packages.tsid
-- python312Packages.tsid.doc
-- python313Packages.aerosandbox
-- python313Packages.aerosandbox.dist
-- python313Packages.casadi
-- python313Packages.crocoddyl
-- python313Packages.crocoddyl.doc
-- python313Packages.example-robot-data
-- python313Packages.example-robot-data.doc
-- python313Packages.mim-solvers
-- python313Packages.ndcurves
-- python313Packages.ndcurves.doc
-- python313Packages.neuralfoil
-- python313Packages.neuralfoil.dist
-- python313Packages.pinocchio
-- python313Packages.pinocchio.doc
-- python313Packages.proxsuite
-- python313Packages.proxsuite-nlp
-- python313Packages.proxsuite-nlp.doc
-- python313Packages.proxsuite.doc
-- python313Packages.tsid
-- python313Packages.tsid.doc
-- tsid
-- tsid.doc
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python313Packages.aligator
-- python313Packages.aligator.doc
-
-  :white_check_mark: 58 packages built:
-
-- aligator
-- aligator.doc
-- casadi
-- crocoddyl
-- crocoddyl.doc
-- mim-solvers
-- ndcurves
-- ndcurves.doc
-- pinocchio
-- pinocchio.doc
-- proxsuite
-- proxsuite-nlp
-- proxsuite-nlp.doc
-- proxsuite.doc
-- python312Packages.aerosandbox
-- python312Packages.aerosandbox.dist
-- python312Packages.casadi
-- python312Packages.crocoddyl
-- python312Packages.crocoddyl.doc
-- python312Packages.example-robot-data
-- python312Packages.example-robot-data.doc
-- python312Packages.mim-solvers
-- python312Packages.ndcurves
-- python312Packages.ndcurves.doc
-- python312Packages.neuralfoil
-- python312Packages.neuralfoil.dist
-- python312Packages.pinocchio
-- python312Packages.pinocchio.doc
-- python312Packages.proxsuite
-- python312Packages.proxsuite-nlp
-- python312Packages.proxsuite-nlp.doc
-- python312Packages.proxsuite.doc
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
-- python312Packages.tsid
-- python312Packages.tsid.doc
-- python313Packages.aerosandbox
-- python313Packages.aerosandbox.dist
-- python313Packages.casadi
-- python313Packages.crocoddyl
-- python313Packages.crocoddyl.doc
-- python313Packages.example-robot-data
-- python313Packages.example-robot-data.doc
-- python313Packages.mim-solvers
-- python313Packages.ndcurves
-- python313Packages.ndcurves.doc
-- python313Packages.neuralfoil
-- python313Packages.neuralfoil.dist
-- python313Packages.pinocchio
-- python313Packages.pinocchio.doc
-- python313Packages.proxsuite
-- python313Packages.proxsuite-nlp
-- python313Packages.proxsuite-nlp.doc
-- python313Packages.proxsuite.doc
-- python313Packages.tsid
-- python313Packages.tsid.doc
-- tsid
-- tsid.doc
+I am not sure. On Mac, one doesn't, in general, carry `/bin/*` files in UI bundle packages.

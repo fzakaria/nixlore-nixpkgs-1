@@ -1,13 +1,13 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jai: init at 0.2.010
-Date: Sun, 04 May 2025 12:07:30 +0000
-Message-ID: <403469.rc2072600317@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 12:11:05 +0000
+Message-ID: <403469.rc2072601113@nixpkgs.nixlore.dev>
 In-Reply-To: <403469.rc2072549490@nixpkgs.nixlore.dev>
 References: <403469@nixpkgs.nixlore.dev> <403469.rc2072549490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2072600317
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2072601113
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "Powerful language to write efficient reliable software in simple ways";
 
-@l0b0 I've [pushed a new `description`](https://github.com/NixOS/nixpkgs/compare/d7ac7f3659e7eca5d8664a2aaf79b74d2c9146dc..1d02e3b091754e8110f2e51a0bb2edf429d24535); does this meet your criteria?
+> When you say "what is the type system" what do you mean specifically? Would "statically typed" be sufficient?
+
+If that's all there is to it, then yep. For any popular language this should be easy to figure out using a search engine, but it could be that it's harder for a new language :shrug:.
+
+> As for "focus", do you just mean I should write "general-purpose" like Zig does, since this is another general purpose language?
+
+Sure, if that's really what it is. To be clear, Turing completeness is not the same as general purpose: Rust is a systems programming language (mostly), PHP is a web programming language (mostly), Perl at least originated as a text processing language, etc.
+
+Also, the purpose is usually set out by whoever is in charge of the language right now. Whatever they claim is the purpose of the language is probably fine, as long as that purpose isn't just meaningless "be the best programming language ever lol" marketing.

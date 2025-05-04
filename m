@@ -1,17 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell-modules: keep things sorted
-Date: Sun, 04 May 2025 19:31:40 +0000
-Message-ID: <401492.r2813547650@nixpkgs.nixlore.dev>
-In-Reply-To: <401492@nixpkgs.nixlore.dev>
-References: <401492@nixpkgs.nixlore.dev>
+Subject: Re: Nix standalone on MacOS's system string is `arm64-apple-darwin` and not `aarch64-darwin`
+Date: Sun, 04 May 2025 19:59:47 +0000
+Message-ID: <401364.c2849390832@nixpkgs.nixlore.dev>
+In-Reply-To: <401364@nixpkgs.nixlore.dev>
+References: <401364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401492#pullrequestreview-2813547650
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401364#issuecomment-2849390832
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+meta.platforms still takes "aarch64-darwin" as returned by `stdenv.hostPlatform.system`

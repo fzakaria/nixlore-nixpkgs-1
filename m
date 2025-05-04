@@ -1,16 +1,47 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pypng: ref -> tag, update homepage, 0.20220715.0 -> 0.20231004.0
-Date: Sun, 04 May 2025 14:23:05 +0000
-Message-ID: <399313.c2849248312@nixpkgs.nixlore.dev>
-In-Reply-To: <399313@nixpkgs.nixlore.dev>
-References: <399313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.libuuu: 1.5.182.post1 -> 1.5.202
+Date: Sun, 04 May 2025 15:25:58 +0000
+Message-ID: <399329.c2849276154@nixpkgs.nixlore.dev>
+In-Reply-To: <399329@nixpkgs.nixlore.dev>
+References: <399329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399313#issuecomment-2849248312
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399329#issuecomment-2849276154
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordGrimmauld it got added here: d251222653394ff8a64ce8b285883d7033d793d2
-I'll remove the commit and take a look at authentik; it's a bit odd as I can't find a match for `pypng` in the folder.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399329`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.libuuu
+- python312Packages.libuuu.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python313Packages.libuuu
+- python313Packages.libuuu.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.libuuu
+- python312Packages.libuuu.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python313Packages.libuuu
+- python313Packages.libuuu.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist

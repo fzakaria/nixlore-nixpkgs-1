@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sbcl: 2.5.2 -> 2.5.4
-Date: Sun, 04 May 2025 17:13:17 +0000
-Message-ID: <394767.c2849320594@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 18:48:43 +0000
+Message-ID: <394767.c2849363396@nixpkgs.nixlore.dev>
 In-Reply-To: <394767@nixpkgs.nixlore.dev>
 References: <394767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767#issuecomment-2849320594
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767#issuecomment-2849363396
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No this was the first time they needed an update since they were first created because the relevant code had been modified. It tends to be quite stable luckily.
+@ofborg build sbcl.pkgs.iolib

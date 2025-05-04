@@ -1,15 +1,15 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gpupad_2.5.5_=E2=86=92_2.6.1?=
-Date: Sun, 04 May 2025 04:55:22 +0000
-Message-ID: <403792.closed.1746334522@nixpkgs.nixlore.dev>
-In-Reply-To: <403792@nixpkgs.nixlore.dev>
-References: <403792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yojimbo: 1.1 -> 1.2.3
+Date: Sun, 04 May 2025 04:57:05 +0000
+Message-ID: <403573.c2849007204@nixpkgs.nixlore.dev>
+In-Reply-To: <403573@nixpkgs.nixlore.dev>
+References: <403573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403792
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403573#issuecomment-2849007204
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+x86_64-darwin failure is due to `premake5` failure.

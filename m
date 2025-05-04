@@ -1,29 +1,27 @@
-From: "Evan Hatch" <44220750+evanlhatch@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] markitdown: create all-packages.nix
-Date: Sun, 04 May 2025 22:53:01 +0000
-Message-ID: <404236.patch.df62b6436f73@nixpkgs.nixlore.dev>
-In-Reply-To: <404236@nixpkgs.nixlore.dev>
-References: <404236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Sun, 04 May 2025 22:53:22 +0000
+Message-ID: <404226.rc2072732961@nixpkgs.nixlore.dev>
+In-Reply-To: <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev> <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404236/commits/df62b6436f73392ba78f380b149d154357d6b5e8
-X-GitHub-Login: evanlhatch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2072732961
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
- create mode 100644 pkgs/tools/text/all-packages.nix
+> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    paths = [
+> +      lua51Packages.lux-lua
+> +      lua52Packages.lux-lua
+> +      lua53Packages.lux-lua
+> +      lua54Packages.lux-lua
+> +    ];
+> +  };
+> +in
 
-diff --git a/pkgs/tools/text/all-packages.nix b/pkgs/tools/text/all-packages.nix
-new file mode 100644
-index 000000000000..f6f25357ca8e
---- /dev/null
-+++ b/pkgs/tools/text/all-packages.nix
-@@ -0,0 +1,3 @@
-+{ callPackage }: {
-+  markitdown = callPackage ./markitdown { };
-+}
-\ No newline at end of file
+This is kinda rough for build time. We end up having to build this derivation multiple times :S

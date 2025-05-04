@@ -1,17 +1,27 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carto: remove orphaned symlinks
-Date: Sun, 04 May 2025 13:56:09 +0000
-Message-ID: <404008.r2813473331@nixpkgs.nixlore.dev>
-In-Reply-To: <404008@nixpkgs.nixlore.dev>
-References: <404008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Sun, 04 May 2025 13:58:04 +0000
+Message-ID: <403862.rc2072625627@nixpkgs.nixlore.dev>
+In-Reply-To: <403862.patch.2c503c36992b@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev> <403862.patch.2c503c36992b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404008#pullrequestreview-2813473331
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2072625627
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/so/sobjectizer/package.nix b/pkgs/by-name/so/sobjectizer/package.nix
+> @@ -0,0 +1,51 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  callPackage,
 
-Actually I have one more suggestion. Sorry for making you change things twice.
+Unused argument
+```diff
+- callPackage
+```

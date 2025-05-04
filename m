@@ -1,45 +1,59 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meowpdf: init at 1.0.0
-Date: Sun, 04 May 2025 13:14:55 +0000
-Message-ID: <404117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meowpdf: init at 1.0.0
+Date: Sun, 04 May 2025 13:14:56 +0000
+Message-ID: <404117.patch.4c3ce3fc9e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <404117@nixpkgs.nixlore.dev>
+References: <404117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404117/commits/4c3ce3fc9e8cb814cdc7d1b63601c7b591947dea
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/meowpdf/package.nix | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/me/meowpdf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404117
-base-commit: ed30f8aba41605e3ab46421e3dcb4510ec560ff8
+diff --git a/pkgs/by-name/me/meowpdf/package.nix b/pkgs/by-name/me/meowpdf/package.nix
+new file mode 100644
+index 000000000000..12178de39838
+--- /dev/null
++++ b/pkgs/by-name/me/meowpdf/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "meowpdf";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "monoamine11231";
++    repo = "meowpdf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-C5GqyZW0pDmBuaKM890hx2JZtkZqZx+x/RZFCPhpjho=";
++  };
++
++  cargoHash = "sha256-hCGMm0ORKuyyWU5D9k+nthSwmq8ALz0qASLDaMiW30U=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  meta = {
++    description = "PDF viewer for the Kitty terminal with GUI-like usage and Vim-like keybindings written in Rust";
++    homepage = "https://github.com/monoamine11231/meowpdf";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ arthsmn ];
++    mainProgram = "meowpdf";
++    platforms = lib.platforms.linux;
++  };
++})

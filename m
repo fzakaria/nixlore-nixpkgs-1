@@ -1,27 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] haskell-modules: keep things sorted
-Date: Sun, 04 May 2025 11:41:43 +0000
-Message-ID: <401492.c2849167414@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 12:05:14 +0000
+Message-ID: <401492.c2849179311@nixpkgs.nixlore.dev>
 In-Reply-To: <401492@nixpkgs.nixlore.dev>
 References: <401492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401492#issuecomment-2849167414
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401492#issuecomment-2849179311
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is unclear to me whether there is any locale which we can reliably expect to exist on all devs systems. But apparently we already use C.UTF-8 at one place so using it everywhere does not seem worse.
+Ah, fair enough. Cool.
 
-C.UTF-8 is exactly the one "locale" we can rely on. Just `C` would be even more reliable, but I guess `C.UTF-8` is enough nowadays.
+I am on-the-fence regarding sorting configuration-common.nix.
 
-> I would argue that if we want to enforce sorting in a human edited file then we need CI to enforce it. What command did you use to do the sorting?
+Pro:
 
-CI already enforces it! It's the "keep-sorted" workflow: https://github.com/NixOS/nixpkgs/actions/runs/14646951951/job/41103466827?pr=401492
+* reduced conceptual overload, especially when new to the file
+* slightly easier navigation (nearly moot point in the face of control+f
+* sorting might sometimes lead you to find neighboring relevant overrides. First you detect whether there already is an override (which is nearly useless because you will get a nix error, second you find similar named packages, especially versioned overrides for the same package. The last one is the biggest win in my opinion.
+* enforced sorting avoids merge conflicts caused by people not respecting the random spot rule.
 
-To run it locally, just do `nix-shell -p keep-sorted` and then `keep-sorted <path>`. It will sort automatically according to the configuration comment.
+Con:
 
-> Our previous approach was: add at random position to avoid merge conflicts as much as possible. But sorting alphabetically achieves a similar goal. Main disadvantage I see is that sometimes it makes sense to sort packages topically and of course enforcing it in CI will annoy people.
+* commenting the random approach is easy
+* sorting errors increase CI roundtrips
 
-Yeah, the upside isn't that big. If "random position to avoid merge conflicts" is the idea, maybe we should explicitly mention that instead. It is the same approach mentioned in the release notes - and there I sure don't have the problem of figuring out where to put stuff. Aka, as someone who wants to do stuff "right", a comment telling me "hey, put it in a random spot" would 100% help my first interaction with that file.
+I have really no strong opinion. I like the last two pro arguments, but in the end I fear it is just more bureaucracy.

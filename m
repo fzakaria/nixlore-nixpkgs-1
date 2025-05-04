@@ -1,17 +1,26 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_soupault:_4.11.0_=E2=86=92_5.0.0;_ocamlPackages?= =?utf-8?q?.tsort:_2.1.0_=E2=86=92_2.2.0?=
-Date: Sun, 04 May 2025 09:00:31 +0000
-Message-ID: <401598.c2849094326@nixpkgs.nixlore.dev>
-In-Reply-To: <401598@nixpkgs.nixlore.dev>
-References: <401598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] argocd: 2.14.10 -> 2.14.11
+Date: Sun, 04 May 2025 09:24:16 +0000
+Message-ID: <402029.rc2072566783@nixpkgs.nixlore.dev>
+In-Reply-To: <402029.patch.0c5cbd76d680@nixpkgs.nixlore.dev>
+References: <402029@nixpkgs.nixlore.dev> <402029.patch.0c5cbd76d680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401598#issuecomment-2849094326
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402029#discussion_r2072566783
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like a simple bump but I can't test it until Monday when I'm att my computer
+> diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
+> @@ -27,6 +28,7 @@ buildGoModule rec {
+>    ldflags =
+>      let
+>        package_url = "github.com/argoproj/argo-cd/v2/common";
+> +      kubectl_version = builtins.getEnv "KUBECTL_VERSION";
 
-two simple bumps :P
+How did you test that? In my understanding builtins.getEnv get KUBECTL_VERSION from the environment of the nix-build and won't be available with pure builds (i.e. in flakes)?
+
+To just KUBECTL_VERSION from prePatchPhase here, it whould be good enough to just use the env var directly below.
+
+also: style: both variables should use camelCase, not snake_case.

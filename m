@@ -1,26 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxwave: 0.2.0 -> 0.3.0
-Date: Sun, 04 May 2025 16:15:59 +0000
-Message-ID: <402361.c2849296956@nixpkgs.nixlore.dev>
-In-Reply-To: <402361@nixpkgs.nixlore.dev>
-References: <402361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prometheus/alertmanager-ntfy: init module
+Date: Sun, 04 May 2025 17:00:13 +0000
+Message-ID: <402291.r2813514606@nixpkgs.nixlore.dev>
+In-Reply-To: <402291@nixpkgs.nixlore.dev>
+References: <402291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402361#issuecomment-2849296956
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402291#pullrequestreview-2813514606
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+diff lgtm, didn't test
 
-Command: `nixpkgs-review pr 402361`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linuxwave
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>

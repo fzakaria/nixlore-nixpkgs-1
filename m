@@ -1,35 +1,97 @@
 From: "Edgar Pireyn" <edgar@pireyn.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: Add epireyn
-Date: Sun, 04 May 2025 17:17:32 +0000
-Message-ID: <404158.patch.838e42eb516e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] plant-it: init at 0.10.0
+Date: Sun, 04 May 2025 17:17:33 +0000
+Message-ID: <404158.patch.e2b421c16910@nixpkgs.nixlore.dev>
 In-Reply-To: <404158@nixpkgs.nixlore.dev>
 References: <404158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404158/commits/838e42eb516e54be02bfe27161145a585a5eab32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404158/commits/e2b421c1691083931f5517db3c5d57d8657aefe3
 X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan on maintaining `plant-it` and probably other self-hosted services.
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ ...ove-test-needing-internet-connection.patch | 14 ++++++
+ pkgs/by-name/pl/plant-it/package.nix          | 49 +++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plant-it/Remove-test-needing-internet-connection.patch
+ create mode 100644 pkgs/by-name/pl/plant-it/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 73941cecfc3d..3898bf254360 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7349,6 +7349,11 @@
-     githubId = 5085029;
-     name = "Emanuele Peruffo";
-   };
-+  epireyn = {
-+    github = "epireyn";
-+    githubId = 48213068;
-+    name = "Edgar Pireyn";
+diff --git a/pkgs/by-name/pl/plant-it/Remove-test-needing-internet-connection.patch b/pkgs/by-name/pl/plant-it/Remove-test-needing-internet-connection.patch
+new file mode 100644
+index 000000000000..7aa37554be89
+--- /dev/null
++++ b/pkgs/by-name/pl/plant-it/Remove-test-needing-internet-connection.patch
+@@ -0,0 +1,14 @@
++--- backend/src/test/resources/features/plants-and-species.feature
+++++ backend/src/test/resources/features/plants-and-species.feature
++@@ -199,11 +199,8 @@
++     Then response is ok
++     * species "foo" is
++       | scientific_name | synonyms | family | genus | species | creator | externalId |
++       | foo             | synonym1 | fam    | gen   | foo     | USER    |            |
++-    * species "foo" has this image
++-      | image_id | image_url                | image_content |
++-      |          | https://dummyimage.com/1 |               |
++     * species "foo" has this care
++       | light | humidity | minTemp | maxTemp | phMax | phMin |
++       | 6     | 5        |         |         | 2     | 1     |
++     When user updates botanical info "foo"
+\ No newline at end of file
+diff --git a/pkgs/by-name/pl/plant-it/package.nix b/pkgs/by-name/pl/plant-it/package.nix
+new file mode 100644
+index 000000000000..0a346caeca22
+--- /dev/null
++++ b/pkgs/by-name/pl/plant-it/package.nix
+@@ -0,0 +1,49 @@
++{
++  maven,
++  jdk21_headless,
++  makeBinaryWrapper,
++  lib,
++  fetchFromGitHub,
++}:
++let
++  version = "0.10.0";
++in
++maven.buildMavenPackage {
++  pname = "plant-it";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "MDeLuise";
++    repo = "plant-it";
++    tag = version;
++    hash = "sha256-QnujZecUu7bzllSsrLH6hSZMaWeOUXBrSZ5rbT56pDM=";
 +  };
-   equirosa = {
-     email = "eduardo@eduardoquiros.com";
-     github = "equirosa";
++  sourceRoot = "source/backend";
++
++  mvnHash = "sha256-3YQOZMXMI6BrHkqud2OKColJWbDXfwnAwRifYxbleqI=";
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ];
++
++  patches = [ ./Remove-test-needing-internet-connection.patch ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 target/plant-it-*.jar $out/share/plant-it/plant-it.jar
++
++    makeBinaryWrapper ${jdk21_headless}/bin/java $out/bin/plant-it --add-flags "-jar $out/share/plant-it/plant-it.jar"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/MDeLuise/plant-it/releases/tag/${version}";
++    description = "Self-hosted gardening companion application";
++    homepage = "https://plant-it.org";
++    maintainers = with lib.maintainers; [ epireyn ];
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.unix;
++    mainProgram = "plant-it";
++  };
++}

@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmamba: 2.0.5 -> 1.5.12
-Date: Mon, 28 Apr 2025 18:02:37 +0000
-Message-ID: <375860.closed.1745863357@nixpkgs.nixlore.dev>
-In-Reply-To: <375860@nixpkgs.nixlore.dev>
-References: <375860@nixpkgs.nixlore.dev>
+Subject: Re: `uv`: fish shell completions don't work.
+Date: Sun, 04 May 2025 08:16:24 +0000
+Message-ID: <375867.c2849075593@nixpkgs.nixlore.dev>
+In-Reply-To: <375867@nixpkgs.nixlore.dev>
+References: <375867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375860
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375867#issuecomment-2849075593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I gave it another try today and realized that completions are now working in fish.
+@computerscience-person do you mind testing this on your system?
+If it works for you too, I will close the issue.

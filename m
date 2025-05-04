@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-remapper: 2.0.1 -> 2.1.1
-Date: Sun, 04 May 2025 19:28:16 +0000
-Message-ID: <403641.c2849378791@nixpkgs.nixlore.dev>
-In-Reply-To: <403641@nixpkgs.nixlore.dev>
-References: <403641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Sun, 04 May 2025 19:40:05 +0000
+Message-ID: <403805.c2849383299@nixpkgs.nixlore.dev>
+In-Reply-To: <403805@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403641#issuecomment-2849378791
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2849383299
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for generally tidying up the file and fixing the substituteInPlace warnings!
+> Still fails for me on macos 12 x86_64 FWIW (same failure as ofborg)
+
+@riscle I was able to reproduce this on macos 14. Switching to a universal binary solved the issue.

@@ -1,38 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: 0.25.3 -> 0.26.0
-Date: Sun, 04 May 2025 21:16:39 +0000
-Message-ID: <404215.patch.1b033ec17eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <404215@nixpkgs.nixlore.dev>
-References: <404215@nixpkgs.nixlore.dev>
+Subject: nixos/services.k3s: There is no way of uninstalling, breaking reproducibility
+Date: Sun, 04 May 2025 21:16:59 +0000
+Message-ID: <404216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404215/commits/1b033ec17eb6e9842b71948100c62c4003c3d626
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404216
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index ea2729d7123b..b69bcb15b1e6 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildGoModule rec {
-   pname = "immich-go";
--  version = "0.25.3";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "simulot";
-     repo = "immich-go";
-     tag = "v${version}";
--    hash = "sha256-l4D0tE0yB2eLy9QlB9kraOtCUfqVRhYyaMUb/Xvv82c=";
-+    hash = "sha256-ya2KCUGHLdKcoxR83YqNG/4GiSgPABUeVaf1jqHtdzE=";
- 
-     # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-     # The intention here is to write the information into files in the `src`'s
+- Stable (24.11)
+
+### Describe the bug
+
+once services.k3s.enable = true; has been set and deployed, there is no way to "go back", ie one cannot specify options for the module to conveiently "uninstall" k3s, containerd, and all runtime artfacts.
+
+This could be solved by setting `--data-dir`, and then having an option like `enabled=true; clean=true;` that would delete it. 
+
+Currently, the module provides an implicit false promise that like every other module, disabling it makes it such that it was never installed. This affects redeployment in the future and leaves non-store non-GC "garbage" left behind. 
+
+
+### Steps to reproduce
+
+Enable the module, apply, then disable/remove module mention from configs.
+
+### Expected behaviour
+
+There should be a way to cleanly or somewhat idiomatically erase the existence of this module like every other.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.88, NixOS, 24.11 (Vicuna), 24.11.20250502.bf3287d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+
+### Notify maintainers
+
+@NixOS/k3s 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404216

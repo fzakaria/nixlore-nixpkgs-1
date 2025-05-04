@@ -1,136 +1,47 @@
 From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lux-cli: init at 0.3.14
-Date: Sun, 04 May 2025 21:58:01 +0000
-Message-ID: <404226.patch.89aaa5b7174b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lux-cli: share source and cargoHash with lux-lua
+Date: Sun, 04 May 2025 21:58:02 +0000
+Message-ID: <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
 In-Reply-To: <404226@nixpkgs.nixlore.dev>
 References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226/commits/89aaa5b7174bc6d31a39dc2c3d5e09b76a9d2cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226/commits/45c8c4b193a6264af0a35772682f8df6d8fe8636
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lux-cli/package.nix | 111 ++++++++++++++++++++++++++++
- 1 file changed, 111 insertions(+)
- create mode 100644 pkgs/by-name/lu/lux-cli/package.nix
+ pkgs/by-name/lu/lux-cli/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-new file mode 100644
-index 000000000000..bba42c77838c
---- /dev/null
+index bba42c77838c..5c96d771b55e 100644
+--- a/pkgs/by-name/lu/lux-cli/package.nix
 +++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -0,0 +1,111 @@
-+{
-+  fetchFromGitHub,
-+  gnupg,
-+  gpgme,
-+  installShellFiles,
-+  lib,
-+  libgit2,
-+  libgpg-error,
-+  lua51Packages,
-+  lua52Packages,
-+  lua53Packages,
-+  lua54Packages,
-+  luajit,
-+  makeWrapper,
-+  nix,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  symlinkJoin,
-+  versionCheckHook,
-+}:
-+let
-+  lux-lua-bundle = symlinkJoin {
-+    name = "lux-lua-bundle";
-+    paths = [
-+      lua51Packages.lux-lua
-+      lua52Packages.lux-lua
-+      lua53Packages.lux-lua
-+      lua54Packages.lux-lua
-+    ];
-+  };
-+in
-+rustPlatform.buildRustPackage rec {
-+  pname = "lux-cli";
-+
-+  version = "0.3.14";
-+
-+  src = fetchFromGitHub {
-+    owner = "nvim-neorocks";
-+    repo = "lux";
-+    tag = "v${version}";
-+    hash = "sha256-gkUj3eeN0GnHM5sN4SKM/nHeBKe9ifrkg8TZRvA7FlM=";
-+  };
-+
-+  buildAndTestSubdir = "lux-cli";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-2bFVF4X4OpWwbxAjTr0orCLQNHKSO/koyeTXtD6d76M=";
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    gnupg
-+    gpgme
-+    libgit2
-+    libgpg-error
-+    luajit
-+    openssl
-+  ];
-+
-+  env = {
-+    LIBGIT2_NO_VENDOR = 1;
-+    LIBSSH2_SYS_USE_PKG_CONFIG = 1;
-+    LUX_SKIP_IMPURE_TESTS = 1; # Disable impure unit tests
-+  };
-+
-+  cargoTestFlags = "--lib"; # Disable impure integration tests
-+
-+  nativeCheckInputs = [
-+    luajit
-+    nix
-+  ];
-+
-+  postBuild = ''
-+    cargo xtask dist-man
-+    cargo xtask dist-completions
-+  '';
-+
-+  postFixup = ''
-+    # Instruct Lux to search for the lux-specific shared libraries in the lux-lua bundle
-+    # (temporary solution, until https://github.com/nvim-neorocks/lux/issues/655 is implemented)
-+    wrapProgram $out/bin/lx --set LUX_LIB_DIR "${lux-lua-bundle}"
-+  '';
-+
-+  meta = {
-+    description = "Luxurious package manager for Lua";
-+    longDescription = ''
-+      A modern package manager for Lua.
-+      compatible with luarocks.org and the Rockspec specification,
-+      with first-class support for Nix and Neovim.
-+    '';
-+    homepage = "https://nvim-neorocks.github.io/";
-+    changelog = "https://github.com/nvim-neorocks/lux/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      mrcjkb
-+    ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "lx";
-+  };
-+}
+@@ -1,5 +1,4 @@
+ {
+-  fetchFromGitHub,
+   gnupg,
+   gpgme,
+   installShellFiles,
+@@ -35,16 +34,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   version = "0.3.14";
+ 
+-  src = fetchFromGitHub {
+-    owner = "nvim-neorocks";
+-    repo = "lux";
+-    tag = "v${version}";
+-    hash = "sha256-gkUj3eeN0GnHM5sN4SKM/nHeBKe9ifrkg8TZRvA7FlM=";
+-  };
++  src = lua52Packages.lux-lua.src;
+ 
+   buildAndTestSubdir = "lux-cli";
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-2bFVF4X4OpWwbxAjTr0orCLQNHKSO/koyeTXtD6d76M=";
++  cargoHash = lua52Packages.lux-lua.cargoHash;
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook

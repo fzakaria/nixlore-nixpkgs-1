@@ -1,16 +1,19 @@
 From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deno: enable tests
-Date: Sun, 04 May 2025 09:18:58 +0000
-Message-ID: <384838.c2849102853@nixpkgs.nixlore.dev>
-In-Reply-To: <384838@nixpkgs.nixlore.dev>
-References: <384838@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 13:01:16 +0000
+Message-ID: <384838.rc2072612903@nixpkgs.nixlore.dev>
+In-Reply-To: <384838.rc1968355416@nixpkgs.nixlore.dev>
+References: <384838@nixpkgs.nixlore.dev> <384838.rc1968355416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#issuecomment-2849102853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#discussion_r2072612903
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg says it's a simple timeout, which is understandable, this project already takes a long time to build, and now I enabled tests as well.
-I tested both Darwin platforms (via Rosetta) with `sandbox = relaxed` (that's why I added `__darwinAllowLocalNetworking = true;` to the derivation in this PR)
+> diff --git a/pkgs/by-name/de/deno/patches/tests-no-chown.patch b/pkgs/by-name/de/deno/patches/tests-no-chown.patch
+> @@ -0,0 +1,77 @@
+> +Disable chown, uid and gid tests on Linux. These fail in the Nix sandbox.
+
+Yes, these tests did pass on Darwin with `sandbox = relaxed`.

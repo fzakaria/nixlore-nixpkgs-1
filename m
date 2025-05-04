@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitSetupHook: init
-Date: Sun, 04 May 2025 21:19:41 +0000
-Message-ID: <402320.c2849444012@nixpkgs.nixlore.dev>
-In-Reply-To: <402320@nixpkgs.nixlore.dev>
-References: <402320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vrcx: Build from source
+Date: Sun, 04 May 2025 23:23:42 +0000
+Message-ID: <402174.c2849493857@nixpkgs.nixlore.dev>
+In-Reply-To: <402174@nixpkgs.nixlore.dev>
+References: <402174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#issuecomment-2849444012
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174#issuecomment-2849493857
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea, will do that tomorrow.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402174`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vrcx

@@ -1,55 +1,32 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "detroyejr" <detroyejr@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex-desktop: unset QT env variables that may cause crashing
-Date: Sun, 04 May 2025 18:26:00 +0000
-Message-ID: <404177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plex-desktop: unset QT env variables that may cause crashing
+Date: Sun, 04 May 2025 18:26:01 +0000
+Message-ID: <404177.patch.1e1a3ccd2c27@nixpkgs.nixlore.dev>
+In-Reply-To: <404177@nixpkgs.nixlore.dev>
+References: <404177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404177/commits/1e1a3ccd2c27d4ae5c41fdda31044bd75b342647
 X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A one line change to unset `QT_QPA_PLATFORM` and `QT_STYLE_OVERRIDE` since some values can prevent plex from launching.
-
-Overriding `extraEnv` still works if either of these need to be modified.
-```nix
-plex-desktop.override {
-  extraEnv = { QT_QPA_PLATFORM="wayland"; };
-}
-```
-https://github.com/NixOS/nixpkgs/pull/400661
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plex-desktop/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404177
-base-commit: dbb15ebbe67881be59b5b99ff58c41b303bdb581
+diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
+index 8d114601d70f..c61e5d20ec5f 100644
+--- a/pkgs/by-name/pl/plex-desktop/package.nix
++++ b/pkgs/by-name/pl/plex-desktop/package.nix
+@@ -153,6 +153,9 @@ buildFHSEnv {
+     # db files should have write access.
+     chmod --recursive 750 "$PLEX_DB"
+ 
++    # These environment variables sometimes silently cause plex to crash.
++    unset QT_QPA_PLATFORM QT_STYLE_OVERRIDE
++
+     set -o allexport
+     ${lib.toShellVars extraEnv}
+     exec ${plex-desktop}/Plex.sh

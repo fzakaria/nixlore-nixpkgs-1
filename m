@@ -1,15 +1,25 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Nao-30" <Nao-30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix standalone on MacOS's system string is `arm64-apple-darwin` and not `aarch64-darwin`
-Date: Sun, 04 May 2025 21:00:42 +0000
-Message-ID: <401364.c2849414719@nixpkgs.nixlore.dev>
-In-Reply-To: <401364@nixpkgs.nixlore.dev>
-References: <401364@nixpkgs.nixlore.dev>
+Subject: Re: teams-for-linux: Sandbox permissions not set correctly when installed via home-manager on Ubuntu 24.04. Fails to launch
+Date: Sun, 04 May 2025 22:50:33 +0000
+Message-ID: <401542.c2849480976@nixpkgs.nixlore.dev>
+In-Reply-To: <401542@nixpkgs.nixlore.dev>
+References: <401542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401364#issuecomment-2849414719
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401542#issuecomment-2849480976
+X-GitHub-Login: Nao-30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To provide a bit more context, Darwin will be updating to LLVM 20 once staging opens up for post-25.05 changes. Having this change now lets us shake out any problems ahead of that change.
+@yramagicman related to the same source of [#252](https://github.com/mijorus/gearlever/issues/252#issuecomment-2849472629)!
+
+It's a known issue tho for now 
+
+I've conducted an in-depth analysis of the AppImage sandbox restrictions and documented comprehensive findings across two complementary blog posts:
+
+- [Technical Deep Dive](https://blog.mohammed-al-kebsi.space/post/understanding-ubuntu-24-04-appimage-sandbox-restrictions/)
+
+- [Practical Workarounds](https://blog.mohammed-al-kebsi.space/post/fix-appimage-sandbox-issues-ubuntu-24-04/)
+
+Both articles include thoroughly researched information, verified solutions, and relevant technical documentation to help users and developers navigate these changes effectively.

@@ -1,17 +1,29 @@
-From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluebubbles: init at 1.15.4
-Date: Sun, 04 May 2025 21:44:37 +0000
-Message-ID: <404147.c2849457144@nixpkgs.nixlore.dev>
-In-Reply-To: <404147@nixpkgs.nixlore.dev>
-References: <404147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] UNFLoader: init at 2.2
+Date: Sun, 04 May 2025 21:45:16 +0000
+Message-ID: <404193.rc2072721573@nixpkgs.nixlore.dev>
+In-Reply-To: <404193.patch.a3702099ff31@nixpkgs.nixlore.dev>
+References: <404193@nixpkgs.nixlore.dev> <404193.patch.a3702099ff31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404147#issuecomment-2849457144
-X-GitHub-Login: zacharyweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404193#discussion_r2072721573
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback! While anecdotally the build runs without issue, will chase down the libass warning.
+> diff --git a/pkgs/by-name/un/unfloader/package.nix b/pkgs/by-name/un/unfloader/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "UNFLoader";
+> +  version = "2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "buu342";
+> +    repo = "N64-UNFLoader";
+> +    rev = "v${finalAttrs.version}";
 
-Re: commits, I wasn't sure if this was a scenario where the commit squashing guidance applied, as I didn't wish to falsely claim @emaryn's work as my own. What are the conventions / best practices here?
+```suggestion
+    tag = "v${finalAttrs.version}";
+```

@@ -1,48 +1,70 @@
-From: "Michel Weitbrecht" <slothofanarchy1@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librespot: Add mdns lib depencency
-Date: Sun, 04 May 2025 23:11:11 +0000
-Message-ID: <404241.patch.bbecb5309054@nixpkgs.nixlore.dev>
-In-Reply-To: <404241@nixpkgs.nixlore.dev>
-References: <404241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Sun, 04 May 2025 23:11:40 +0000
+Message-ID: <404226.c2849489512@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404241/commits/bbecb5309054b87d40317b29c92e8b000fb0f809
-X-GitHub-Login: SlothOfAnarchy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2849489512
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mdns is the default zeroconf backend used by librespot, see https://github.com/librespot-org/librespot/blob/8b729540f4ad1e7f8c94ff3bba33095878b24d02/COMPILING.md?plain=1#L68
----
- pkgs/applications/audio/librespot/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
-index 6a29a96e470b..151b1fa5cf7b 100644
---- a/pkgs/applications/audio/librespot/default.nix
-+++ b/pkgs/applications/audio/librespot/default.nix
-@@ -16,6 +16,8 @@
-   withRodio ? true,
-   withAvahi ? false,
-   avahi-compat,
-+  withMdns ? true,
-+  mdns,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -45,6 +47,7 @@ rustPlatform.buildRustPackage rec {
-     [ openssl ]
-     ++ lib.optional withALSA alsa-lib
-     ++ lib.optional withAvahi avahi-compat
-+    ++ lib.optional withMdns mdns
-     ++ lib.optional withPortAudio portaudio
-     ++ lib.optional withPulseAudio libpulseaudio;
- 
-@@ -53,6 +56,7 @@ rustPlatform.buildRustPackage rec {
-     lib.optional withRodio "rodio-backend"
-     ++ lib.optional withALSA "alsa-backend"
-     ++ lib.optional withAvahi "with-avahi"
-+    ++ lib.optional withMdns "with-libmdns"
-     ++ lib.optional withPortAudio "portaudio-backend"
-     ++ lib.optional withPulseAudio "pulseaudio-backend";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404226`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- luajitPackages.lux-lua
+- lux-cli
+
+  :white_check_mark: 4 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+
+---
+### `x86_64-darwin`
+
+  :x: 6 packages failed to build:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
+
+---
+### `aarch64-darwin`
+
+  :x: 6 packages failed to build:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli

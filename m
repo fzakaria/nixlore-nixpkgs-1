@@ -1,45 +1,103 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: sersorrel -> keysmashes
-Date: Sun, 04 May 2025 17:38:54 +0000
-Message-ID: <404163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: sersorrel -> keysmashes
+Date: Sun, 04 May 2025 17:38:55 +0000
+Message-ID: <404163.patch.44af5e7a1d52@nixpkgs.nixlore.dev>
+In-Reply-To: <404163@nixpkgs.nixlore.dev>
+References: <404163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404163/commits/44af5e7a1d52c918f1eb8520fd1ebe29e3e65d50
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               | 12 ++++++------
+ pkgs/applications/audio/hushboard/default.nix |  2 +-
+ pkgs/by-name/ei/eiciel/package.nix            |  2 +-
+ pkgs/by-name/ff/fflogs/package.nix            |  2 +-
+ pkgs/by-name/xi/xivlauncher/package.nix       |  2 +-
+ 5 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404163
-base-commit: 43f72608974c014d243f1096576a22763928d75a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 353b28d3d332..74d66e709ce7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12713,6 +12713,12 @@
+     githubId = 8211181;
+     name = "Kevin Kandlbinder";
+   };
++  keysmashes = {
++    email = "x-89cjg9@keysmash.solutions";
++    github = "keysmashes";
++    githubId = 9433472;
++    name = "ash";
++  };
+   kfollesdal = {
+     email = "kfollesdal@gmail.com";
+     github = "kfollesdal";
+@@ -22175,12 +22181,6 @@
+     githubId = 56278796;
+     name = "Sergio Ribera";
+   };
+-  sersorrel = {
+-    email = "ash@sorrel.sh";
+-    github = "sersorrel";
+-    githubId = 9433472;
+-    name = "ash";
+-  };
+   servalcatty = {
+     email = "servalcat@pm.me";
+     github = "servalcatty";
+diff --git a/pkgs/applications/audio/hushboard/default.nix b/pkgs/applications/audio/hushboard/default.nix
+index e5953a922e8e..19b072a361e2 100644
+--- a/pkgs/applications/audio/hushboard/default.nix
++++ b/pkgs/applications/audio/hushboard/default.nix
+@@ -70,6 +70,6 @@ buildPythonApplication {
+     description = "Mute your microphone while typing";
+     mainProgram = "hushboard";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ sersorrel ];
++    maintainers = with maintainers; [ keysmashes ];
+   };
+ }
+diff --git a/pkgs/by-name/ei/eiciel/package.nix b/pkgs/by-name/ei/eiciel/package.nix
+index 0866b0070c32..a35166ebd824 100644
+--- a/pkgs/by-name/ei/eiciel/package.nix
++++ b/pkgs/by-name/ei/eiciel/package.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     description = "Graphical editor for ACLs and extended attributes";
+     homepage = "https://rofi.roger-ferrer.org/eiciel/";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ sersorrel ];
++    maintainers = with maintainers; [ keysmashes ];
+     platforms = platforms.linux;
+     mainProgram = "eiciel";
+   };
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index 86eb9ec38189..b6a470941694 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -32,7 +32,7 @@ appimageTools.wrapType2 {
+     license = licenses.unfree; # no license listed
+     mainProgram = "fflogs";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ sersorrel ];
++    maintainers = with maintainers; [ keysmashes ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
+ }
+diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+index f56b6fbd68c3..55b48ef9f862 100644
+--- a/pkgs/by-name/xi/xivlauncher/package.nix
++++ b/pkgs/by-name/xi/xivlauncher/package.nix
+@@ -116,7 +116,7 @@ buildDotnetModule rec {
+     homepage = "https://github.com/goatcorp/XIVLauncher.Core";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [
+-      sersorrel
++      keysmashes
+       witchof0x20
+     ];
+     platforms = [ "x86_64-linux" ];

@@ -1,15 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] bird3: downgrade to 3.0.2
-Date: Sun, 04 May 2025 22:46:08 +0000
-Message-ID: <404155.merged.1746398768@nixpkgs.nixlore.dev>
-In-Reply-To: <404155@nixpkgs.nixlore.dev>
-References: <404155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Sun, 04 May 2025 22:49:41 +0000
+Message-ID: <404226.rc2072732271@nixpkgs.nixlore.dev>
+In-Reply-To: <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev> <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404155
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2072732271
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as c47f261a99413bce3e2b6e3427836ea503dbd9f9.
+> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  buildAndTestSubdir = "lux-cli";
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-duyaLqwiprrGATTA9ZmvzNaOhnrq1EdlCNobBUCFYUc=";
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = "--version";
+
+```suggestion
+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+  versionCheckProgramArg = "--version";
+```
+Looks like default is to try `pname` so we need to tell it to use `mainProgram`

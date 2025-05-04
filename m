@@ -1,26 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
-Date: Sun, 04 May 2025 19:14:13 +0000
-Message-ID: <403805.c2849373439@nixpkgs.nixlore.dev>
-In-Reply-To: <403805@nixpkgs.nixlore.dev>
-References: <403805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.4.1 -> 1.4.2
+Date: Sun, 04 May 2025 19:14:18 +0000
+Message-ID: <403821.rc2072687999@nixpkgs.nixlore.dev>
+In-Reply-To: <403821.patch.9d4ca9fda9a4@nixpkgs.nixlore.dev>
+References: <403821@nixpkgs.nixlore.dev> <403821.patch.9d4ca9fda9a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2849373439
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403821#discussion_r2072687999
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mfsch @emilazy @raphaelr FYI, Updating to premake 5.0.0-beta6 breaks compilation of zeroad:
-```sh
-Premake args:  --with-system-cxxtest --with-system-nvtt --with-system-mozjs --bindir=/nix/store/lcqfzr8ghrkp144
-fn679i1m9k1840g9j-0ad-0.27.0/bin --libdir=/nix/store/lcqfzr8ghrkp144fn679i1m9k1840g9j-0ad-0.27.0/lib/0ad --with
-out-tests
-** Warning: gmake2 has been renamed to gmake. Use gmake to generate makefiles instead.
-Premake action 'gmake' is no longer supported by pyrogenesis, use 'gmake2'
-Example: 'premake5 --file=build/premake/premake5.lua gmake2'
-ERROR: Premake failed
-```
+> diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+> @@ -38,6 +39,13 @@ stdenv.mkDerivation rec {
+>  
+>    installFlags = [ "PREFIX=$(out)" ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/aristocratos/btop/commit/c3b225f536a263eb6d35708b1057dd4a6f1524a5.patch";
 
-This looks like an issue in the embedded pyrogenesis code. You all made recent changes to the zeroad derivation, so you're better-equipped to patch this there.
+can you add a name for what it's for and maybe a note

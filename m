@@ -1,46 +1,19 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/backport: only trigger on backport labels
-Date: Sun, 04 May 2025 15:08:17 +0000
-Message-ID: <404132.patch.b62d9a22fbab@nixpkgs.nixlore.dev>
-In-Reply-To: <404132@nixpkgs.nixlore.dev>
-References: <404132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twscrape: init at 0.17.0
+Date: Sun, 04 May 2025 15:11:22 +0000
+Message-ID: <404120.r2813493019@nixpkgs.nixlore.dev>
+In-Reply-To: <404120@nixpkgs.nixlore.dev>
+References: <404120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404132/commits/b62d9a22fbab05be9b6fdb473d89fc2fd9fe4c1d
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404120#pullrequestreview-2813493019
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The backport job was previously triggered on any label activity, i.e.
-when the backport label was already set and a new label added, the
-backport would have been triggered again.
+Approved.
 
-That's because github.event_name is actually "pull_request_target" in
-this case, not "closed" or "labeled" (the event's types). Thus, this
-part of the condition was always true.
+Diff LGTM! Nice work.
 
-This also means that the second part, the startsWith, was never
-evaluated. It had its arguments flipped and would have always been
-false.
-
-This was introduced in #126825, but has never really worked as intended.
-
-Resolves #199556
----
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index bbc18fdeebea..56ee11e726b6 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -14,7 +14,7 @@ permissions: {}
- jobs:
-   backport:
-     name: Backport Pull Request
--    if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.event_name != 'labeled' || startsWith('backport', github.event.label.name))
-+    if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.pull_request.action != 'labeled' || startsWith(github.event.label.name, 'backport'))
-     runs-on: ubuntu-24.04
-     steps:
-       # Use a GitHub App to create the PR so that CI gets triggered
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

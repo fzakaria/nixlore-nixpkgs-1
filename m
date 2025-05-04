@@ -1,29 +1,50 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "costowell" <costowell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] UNFLoader: init at 2.2
-Date: Sun, 04 May 2025 21:57:31 +0000
-Message-ID: <404193.rc2072723741@nixpkgs.nixlore.dev>
-In-Reply-To: <404193.patch.a3702099ff31@nixpkgs.nixlore.dev>
-References: <404193@nixpkgs.nixlore.dev> <404193.patch.a3702099ff31@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silverbullet: 0.9.4 -> 0.10.4
+Date: Sun, 04 May 2025 21:57:49 +0000
+Message-ID: <404225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404193#discussion_r2072723741
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404225
+X-GitHub-Login: costowell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unfloader/package.nix b/pkgs/by-name/un/unfloader/package.nix
-> @@ -0,0 +1,63 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  ncurses,
-> +  libftdi1,
-> +  libusb1,
-> +  pkg-config,
+Bumped silverbullet, but tests are failing and not sure how to proceed.
+First things first, this is a deno app. When I initially bumped the version and built, it was trying to download dependencies at runtime. I found out that the `silverbullet.js` that is provided on the release page is [compiled with this behavior explicitly](https://github.com/silverbulletmd/silverbullet/blob/main/build_bundle.ts#L18). Currently, this PR lets silverbullet create a temporary cache directory in `/tmp`, but this is less than ideal and also doesn't fix the tests. It'd be very challenging to build this in Nix, so I'm leaning towards making a couple issues on the original repo: 1) provide a deno.lock and 2) remove runtime evaluated dependencies.
 
-```suggestion
-  pkg-config,
-  nix-update-script,
-```
+Any feedback would be greatly appreciated.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404225
+base-commit: fa146014f961f4559c5c69e0fc6158d3f32eadf6

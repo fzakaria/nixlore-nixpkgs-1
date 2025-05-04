@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ayatana-indicator-display: 24.5.1 -> 24.5.2
-Date: Sun, 04 May 2025 22:22:21 +0000
-Message-ID: <404231.patch.997d2680af0d@nixpkgs.nixlore.dev>
-In-Reply-To: <404231@nixpkgs.nixlore.dev>
-References: <404231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meowpdf: init at 1.0.0
+Date: Sun, 04 May 2025 22:22:35 +0000
+Message-ID: <404117.c2849470864@nixpkgs.nixlore.dev>
+In-Reply-To: <404117@nixpkgs.nixlore.dev>
+References: <404117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404231/commits/997d2680af0d36998007be1bf5809faddf03466f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404117#issuecomment-2849470864
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ay/ayatana-indicator-display/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-display/package.nix b/pkgs/by-name/ay/ayatana-indicator-display/package.nix
-index 95edfab1a26d..5777b40952d0 100644
---- a/pkgs/by-name/ay/ayatana-indicator-display/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-display/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ayatana-indicator-display";
--  version = "24.5.1";
-+  version = "24.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "AyatanaIndicators";
-     repo = "ayatana-indicator-display";
-     tag = finalAttrs.version;
--    hash = "sha256-vvDgJVFrgtjAzDXXas19osDydS+C3brZOctXIIWrkyM=";
-+    hash = "sha256-rsZjEfAiz1HC5XMjPume1Y6miNAv1kmPFP4J/+NKlsA=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404117`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- meowpdf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- meowpdf
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- meowpdf
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- meowpdf

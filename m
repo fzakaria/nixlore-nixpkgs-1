@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Sun, 04 May 2025 22:53:22 +0000
-Message-ID: <404226.rc2072732961@nixpkgs.nixlore.dev>
-In-Reply-To: <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev> <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] healthchecks: preserve `packageOverrides` for `python3` in the `<pkg>.override` interface
+Date: Sun, 04 May 2025 22:56:36 +0000
+Message-ID: <404227.c2849483075@nixpkgs.nixlore.dev>
+In-Reply-To: <404227@nixpkgs.nixlore.dev>
+References: <404227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2072732961
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404227#issuecomment-2849483075
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    paths = [
-> +      lua51Packages.lux-lua
-> +      lua52Packages.lux-lua
-> +      lua53Packages.lux-lua
-> +      lua54Packages.lux-lua
-> +    ];
-> +  };
-> +in
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is kinda rough for build time. We end up having to build this derivation multiple times :S
+https://discourse.nixos.org/t/python-possible-to-override-packageoverrides/63855/3

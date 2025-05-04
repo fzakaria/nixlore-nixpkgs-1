@@ -1,27 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
-Date: Sun, 04 May 2025 18:38:48 +0000
-Message-ID: <403862.rc2072681048@nixpkgs.nixlore.dev>
-In-Reply-To: <403862.rc2072679426@nixpkgs.nixlore.dev>
-References: <403862@nixpkgs.nixlore.dev> <403862.rc2072679426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
+Date: Sun, 04 May 2025 18:40:13 +0000
+Message-ID: <404027.rc2072681276@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.rc2072583183@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.rc2072583183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2072681048
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2072681276
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sobjectizer/package.nix b/pkgs/by-name/so/sobjectizer/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> +    (lib.cmakeBool "BUILD_TESTS" buildTests)
-> +    (lib.cmakeBool "BUILD_ALL" buildAll)
+> +     "-DPython3_EXECUTABLE=${python3}/bin/python3"
+> +     "-DPython_EXECUTABLE=${python3}/bin/python3"
 > +  ];
 > +
-> +  # static and shared are both required for tests building.
-> +  doCheck = withStatic && withShared;
-> +
-> +  meta = with lib; {
+> +  buildPhase = ''
+> +    cmake -S . -B build
+> +    cmake --build build --parallel
+> +  '';
 
-yes!
+Ah, I see. We should try to turn that into a regular buildPhase and setting various options (target, parallel building etc.). But I am no cmake wizard either, so can't immediately tell you how ;)

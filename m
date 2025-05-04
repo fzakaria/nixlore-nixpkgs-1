@@ -1,15 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluebubbles: init at 1.15.4
-Date: Sun, 04 May 2025 21:54:36 +0000
-Message-ID: <404147.c2849460716@nixpkgs.nixlore.dev>
-In-Reply-To: <404147@nixpkgs.nixlore.dev>
-References: <404147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.11.9 -> 1.12.0
+Date: Sun, 04 May 2025 21:55:05 +0000
+Message-ID: <404212.r2813586599@nixpkgs.nixlore.dev>
+In-Reply-To: <404212@nixpkgs.nixlore.dev>
+References: <404212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404147#issuecomment-2849460716
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404212#pullrequestreview-2813586599
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe add the other maintainer as the [co-author](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors) of the squashed commit?
+Approved.
+
+LGTM!
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

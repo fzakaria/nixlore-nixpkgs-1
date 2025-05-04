@@ -1,17 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] bird3: downgrade to 3.0.2
-Date: Sun, 04 May 2025 17:08:56 +0000
-Message-ID: <404155.r2813516505@nixpkgs.nixlore.dev>
-In-Reply-To: <404155@nixpkgs.nixlore.dev>
-References: <404155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/backport: add "has: port to stable" label on success
+Date: Sun, 04 May 2025 17:09:20 +0000
+Message-ID: <404142.c2849318811@nixpkgs.nixlore.dev>
+In-Reply-To: <404142@nixpkgs.nixlore.dev>
+References: <404142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404155#pullrequestreview-2813516505
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404142#issuecomment-2849318811
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm, it seems the step does not report its success or failure correctly, meaning this doesn't work properly.
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+See for example https://github.com/NixOS/nixpkgs/pull/368478

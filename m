@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
-Date: Sun, 04 May 2025 18:37:36 +0000
-Message-ID: <403862.rc2072680809@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 18:38:48 +0000
+Message-ID: <403862.rc2072681048@nixpkgs.nixlore.dev>
 In-Reply-To: <403862.rc2072679426@nixpkgs.nixlore.dev>
 References: <403862@nixpkgs.nixlore.dev> <403862.rc2072679426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2072680809
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2072681048
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-I believe this is a non-blocking nit, i.e. the PR can be merged even if you dont do this.
+yes!

@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elmPackages.nodejs: 22.14.0 -> 22.15.0
-Date: Sun, 04 May 2025 15:21:28 +0000
-Message-ID: <404139.patch.adfd7fa5da12@nixpkgs.nixlore.dev>
-In-Reply-To: <404139@nixpkgs.nixlore.dev>
-References: <404139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbls: 1.85.1 -> 1.85.2
+Date: Sun, 04 May 2025 15:28:03 +0000
+Message-ID: <404056.r2813496686@nixpkgs.nixlore.dev>
+In-Reply-To: <404056@nixpkgs.nixlore.dev>
+References: <404056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404139/commits/adfd7fa5da12811cdfa1056cb39d30a95946f18b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404056#pullrequestreview-2813496686
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 64e702a527c8..0230c8dafc77 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.14.0";
--  sha256 = "c609946bf793b55c7954c26582760808d54c16185d79cb2fb88065e52de21914";
-+  version = "22.15.0";
-+  sha256 = "1pyrfj8m730zi2b39ybkiq5njxwya5z4znnnakc3mwwj3mnj5i77";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

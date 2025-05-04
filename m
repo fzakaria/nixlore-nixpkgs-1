@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrfxtrx: 0.31.1 -> 0.32.0
-Date: Sun, 04 May 2025 20:36:58 +0000
-Message-ID: <404185.merged.1746391018@nixpkgs.nixlore.dev>
-In-Reply-To: <404185@nixpkgs.nixlore.dev>
-References: <404185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: add gitMinimal to wrapper
+Date: Sun, 04 May 2025 20:41:02 +0000
+Message-ID: <404133.r2813563941@nixpkgs.nixlore.dev>
+In-Reply-To: <404133@nixpkgs.nixlore.dev>
+References: <404133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404185
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404133#pullrequestreview-2813563941
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77607e8ef85de8f2abc2d4ac0b04072b2553b46e.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

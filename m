@@ -1,17 +1,15 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] necesse-server: 0.32.1-18204230 -> 0.32.1-18336931
-Date: Sun, 04 May 2025 20:31:26 +0000
-Message-ID: <404178.r2813560855@nixpkgs.nixlore.dev>
-In-Reply-To: <404178@nixpkgs.nixlore.dev>
-References: <404178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openrct2: 0.4.21 -> 0.4.22
+Date: Sun, 04 May 2025 20:32:05 +0000
+Message-ID: <404200.c2849405182@nixpkgs.nixlore.dev>
+In-Reply-To: <404200@nixpkgs.nixlore.dev>
+References: <404200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404178#pullrequestreview-2813560855
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404200#issuecomment-2849405182
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: n0rc <n0rc@users.noreply.github.com>
+Looks like there's an issue with sped-up/crackling audio in OpenRCT2. Issue opened and addressed at the SDL2 level: https://github.com/OpenRCT2/OpenRCT2/issues/24169. Will be fixed when https://github.com/libsdl-org/sdl2-compat/releases/tag/release-2.32.56 is added to nixpkgs.

@@ -1,51 +1,110 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcdio: make manpages optional
-Date: Sun, 04 May 2025 09:45:06 +0000
-Message-ID: <404076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcdio: make manpages optional
+Date: Sun, 04 May 2025 09:45:07 +0000
+Message-ID: <404076.patch.be3845b696f2@nixpkgs.nixlore.dev>
+In-Reply-To: <404076@nixpkgs.nixlore.dev>
+References: <404076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404076/commits/be3845b696f29bc49b430bbb2de2edeff2e2e534
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-manpages fail to cross compile, so make them only build when buildPlatform can execute hostPlatform.
-
-Tested on pkgsCross.aarch64-multiplatform.libcdio
-
-Closes #404064
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+manpages fail to cross compile
 ---
+ pkgs/by-name/li/libcdio/package.nix | 62 ++++++++++++++++++-----------
+ 1 file changed, 39 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404076
-base-commit: a7bbb6473ca3f956686b93dc046c9d3d657238e9
+diff --git a/pkgs/by-name/li/libcdio/package.nix b/pkgs/by-name/li/libcdio/package.nix
+index 73f1f6de7667..94a8d43df4b4 100644
+--- a/pkgs/by-name/li/libcdio/package.nix
++++ b/pkgs/by-name/li/libcdio/package.nix
+@@ -11,6 +11,7 @@
+   ncurses,
+   help2man,
+   libiconv,
++  withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -28,26 +29,38 @@ stdenv.mkDerivation (finalAttrs: {
+     NIX_CFLAGS_COMPILE = "-D_LARGEFILE64_SOURCE";
+   };
+ 
+-  postPatch = ''
+-    patchShebangs .
+-    echo "
+-    @set UPDATED 1 January 1970
+-    @set UPDATED-MONTH January 1970
+-    @set EDITION ${finalAttrs.version}
+-    @set VERSION ${finalAttrs.version}
+-    " > doc/version.texi
+-  '';
++  postPatch =
++    ''
++      patchShebangs .
++      echo "
++      @set UPDATED 1 January 1970
++      @set UPDATED-MONTH January 1970
++      @set EDITION ${finalAttrs.version}
++      @set VERSION ${finalAttrs.version}
++      " > doc/version.texi
++    ''
++    + lib.optionalString (!withMan) ''
++      substituteInPlace src/Makefile.am \
++        --replace-fail 'man_cd_drive     = cd-drive.1' "" \
++        --replace-fail 'man_cd_info     = cd-info.1' "" \
++        --replace-fail 'man_cd_read     = cd-read.1' "" \
++        --replace-fail 'man_iso_info     = iso-info.1' "" \
++        --replace-fail 'man_iso_read     = iso-read.1' ""
++    '';
+ 
+   configureFlags = [
+-    (lib.enableFeature true "maintainer-mode")
++    (lib.enableFeature withMan "maintainer-mode")
+   ];
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-    help2man
+-    autoreconfHook
+-    texinfo
+-  ];
++  nativeBuildInputs =
++    [
++      pkg-config
++      autoreconfHook
++      texinfo
++    ]
++    ++ lib.optionals withMan [
++      help2man
++    ];
+ 
+   buildInputs = [
+     libcddb
+@@ -59,13 +72,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = !stdenv.hostPlatform.isDarwin;
+ 
+-  outputs = [
+-    "out"
+-    "lib"
+-    "dev"
+-    "info"
+-    "man"
+-  ];
++  outputs =
++    [
++      "out"
++      "lib"
++      "dev"
++      "info"
++    ]
++    ++ lib.optionals withMan [
++      "man"
++    ];
+ 
+   passthru = {
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;

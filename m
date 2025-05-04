@@ -1,17 +1,30 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: use JRE from correct package-set
-Date: Sun, 04 May 2025 18:51:50 +0000
-Message-ID: <403807.r2813536863@nixpkgs.nixlore.dev>
-In-Reply-To: <403807@nixpkgs.nixlore.dev>
-References: <403807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Sun, 04 May 2025 18:52:30 +0000
+Message-ID: <403805.c2849365031@nixpkgs.nixlore.dev>
+In-Reply-To: <403805@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403807#pullrequestreview-2813536863
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2849365031
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403805`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- otfcc
+
+  :white_check_mark: 1 package built:
+
+- premake5

@@ -1,21 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: add missing dependencies to update script
-Date: Mon, 05 May 2025 15:16:35 +0000
-Message-ID: <404392.r2815176634@nixpkgs.nixlore.dev>
-In-Reply-To: <404392@nixpkgs.nixlore.dev>
-References: <404392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-ssh: include sshd-auth binary in initrd
+Date: Mon, 05 May 2025 15:16:51 +0000
+Message-ID: <404396.c2851338838@nixpkgs.nixlore.dev>
+In-Reply-To: <404396@nixpkgs.nixlore.dev>
+References: <404396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404392#pullrequestreview-2815176634
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404396#issuecomment-2851338838
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> source "${K3S_STORE_PATH}/scripts/version.sh"
-
-This script requires `go`. Makes sense.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+@ofborg test initrd-network-ssh systemd-initrd-networkd-ssh

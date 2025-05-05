@@ -1,23 +1,27 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-continuwuity: init at 0.5.0-rc.5; nixos/matrix-continuwuity: init
-Date: Mon, 05 May 2025 07:19:19 +0000
-Message-ID: <400637.r2813971104@nixpkgs.nixlore.dev>
-In-Reply-To: <400637@nixpkgs.nixlore.dev>
-References: <400637@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 14:27:02 +0000
+Message-ID: <400637.rc2073561419@nixpkgs.nixlore.dev>
+In-Reply-To: <400637.rc2072947809@nixpkgs.nixlore.dev>
+References: <400637@nixpkgs.nixlore.dev> <400637.rc2072947809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#pullrequestreview-2813971104
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#discussion_r2073561419
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/matrix/continuwuity.nix b/nixos/modules/services/matrix/continuwuity.nix
+> @@ -0,0 +1,265 @@
+> [...]
+> +        NoNewPrivileges = true;
+> +        ProtectClock = true;
+> +        ProtectControlGroups = true;
+> +        ProtectHome = true;
+> +        ProtectHostname = true;
+> +        ProtectKernelLogs = true;
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
 
-While trying to write my own `continuwuity` module, I stumbled over a few additional systemd service config options that might be useful. I'm not 100% sure if they would break something though. Currently I have an instance running with those without noticeable errors though.
-
-Feel free to ignore.
-
-Overall LGTM! If you want, you can also add me as a maintainer.
-
-Reviewed-by: JasmineLowen <JasmineLowen@users.noreply.github.com>
+Done

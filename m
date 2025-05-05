@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: clip exporter fails
-Date: Mon, 05 May 2025 17:15:59 +0000
-Message-ID: <404146.c2851700584@nixpkgs.nixlore.dev>
-In-Reply-To: <404146@nixpkgs.nixlore.dev>
-References: <404146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] k3s: update to latest versions
+Date: Mon, 05 May 2025 17:16:28 +0000
+Message-ID: <404341.c2851701808@nixpkgs.nixlore.dev>
+In-Reply-To: <404341@nixpkgs.nixlore.dev>
+References: <404341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404146#issuecomment-2851700584
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404341#issuecomment-2851701808
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like you're hitting https://gitlab.freedesktop.org/mesa/mesa/-/issues/12907 which is supposed to be fixed in Steam. Is your Steam client up to date?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404341`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- k3s
+- k3s_1_30
+- k3s_1_31

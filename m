@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: verify udev rules using udevadm
-Date: Mon, 05 May 2025 11:24:47 +0000
-Message-ID: <404323.rc2073268323@nixpkgs.nixlore.dev>
-In-Reply-To: <404323@nixpkgs.nixlore.dev>
-References: <404323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/cloudflared-service: Add support for token based tunnels
+Date: Mon, 05 May 2025 11:26:07 +0000
+Message-ID: <404337.c2850693792@nixpkgs.nixlore.dev>
+In-Reply-To: <404337@nixpkgs.nixlore.dev>
+References: <404337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404323#discussion_r2073268323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404337#issuecomment-2850693792
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usb-modeswitch/data.nix b/pkgs/by-name/us/usb-modeswitch/data.nix
-> @@ -21,7 +21,10 @@ stdenv.mkDerivation rec {
->    ];
->  
->    prePatch = ''
-
-```suggestion
-  postPatch = ''
-```
+I actually dont use the cloudflare module (or cloudflare, for that matter). But here are some things that came to my mind:
+1. please provide an option to specify the token via a file
+2. assert that the credentialsfile and the token are not used at the same time

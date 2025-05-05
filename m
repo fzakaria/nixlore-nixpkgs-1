@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openssh: 9.9p2 -> 10.0p2
-Date: Mon, 05 May 2025 15:30:09 +0000
-Message-ID: <397626.c2851375168@nixpkgs.nixlore.dev>
-In-Reply-To: <397626@nixpkgs.nixlore.dev>
-References: <397626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fmpy: init at 0.3.23
+Date: Mon, 05 May 2025 16:06:39 +0000
+Message-ID: <397658.rc2073738613@nixpkgs.nixlore.dev>
+In-Reply-To: <397658.rc2073526835@nixpkgs.nixlore.dev>
+References: <397658@nixpkgs.nixlore.dev> <397658.rc2073526835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626#issuecomment-2851375168
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#discussion_r2073738613
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi #404396
+> diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
+> @@ -0,0 +1,213 @@
+> [...]
+> +  passthru = {
+> +    inherit cvode;
+> +    inherit fmi-reference-fmus;
+> +  };
+> +
+> +  meta = {
+> +    # The reimplementation of native/build_remoting.py does not build
+> +    # due to erroneous open(8) call.
+
+Fix found, pending upstream report, but included as patch.

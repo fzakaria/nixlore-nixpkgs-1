@@ -1,19 +1,24 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrct2: 0.4.21 -> 0.4.22
-Date: Mon, 05 May 2025 07:41:14 +0000
-Message-ID: <404200.r2814028330@nixpkgs.nixlore.dev>
-In-Reply-To: <404200@nixpkgs.nixlore.dev>
-References: <404200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defaultPkgConfigPackages.orte: drop
+Date: Mon, 05 May 2025 07:43:25 +0000
+Message-ID: <404127.rc2072983519@nixpkgs.nixlore.dev>
+In-Reply-To: <404127.rc2072637954@nixpkgs.nixlore.dev>
+References: <404127@nixpkgs.nixlore.dev> <404127.rc2072637954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404200#pullrequestreview-2814028330
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404127#discussion_r2072983519
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/pkg-config/pkg-config-data.json b/pkgs/top-level/pkg-config/pkg-config-data.json
+> @@ -726,11 +726,6 @@
+>          "openssl"
+>        ]
+>      },
+> -    "orte": {
+> -      "attrPath": [
+> -        "openmpi"
 
-Thanks!
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+Yes, `prrte` does not provide a pkg-config file.

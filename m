@@ -1,49 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] showoff: Migrate to by-name
-Date: Mon, 05 May 2025 19:31:06 +0000
-Message-ID: <404449.c2852118845@nixpkgs.nixlore.dev>
-In-Reply-To: <404449@nixpkgs.nixlore.dev>
-References: <404449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ical: 9.1.0 -> 9.2.0
+Date: Mon, 05 May 2025 19:32:01 +0000
+Message-ID: <404435.merged.1746473521@nixpkgs.nixlore.dev>
+In-Reply-To: <404435@nixpkgs.nixlore.dev>
+References: <404435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404449#issuecomment-2852118845
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404435
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 404449`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14844492184
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- showoff
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- showoff
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- showoff
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- showoff
+Merged into master as f5ee52a825752544e2b7a4a5d1498ebdeef69673.

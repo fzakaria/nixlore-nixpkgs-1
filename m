@@ -1,42 +1,26 @@
-From: =?utf-8?q?Luka_Bla=C5=A1kovi=C4=87?= <lblasc@tvbeat.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.11.1 -> 2.11.3
-Date: Mon, 05 May 2025 06:20:38 +0000
-Message-ID: <404290.patch.d100020e6612@nixpkgs.nixlore.dev>
-In-Reply-To: <404290@nixpkgs.nixlore.dev>
-References: <404290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meli: 0.8.11 -> 0.8.12
+Date: Mon, 05 May 2025 06:22:04 +0000
+Message-ID: <404281.c2850018066@nixpkgs.nixlore.dev>
+In-Reply-To: <404281@nixpkgs.nixlore.dev>
+References: <404281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404290/commits/d100020e66126fb85daa6f8df51a8ffb32d3f6d3
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404281#issuecomment-2850018066
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nats-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/nats-server/package.nix b/pkgs/by-name/na/nats-server/package.nix
-index 7ad9eb5a8d5b..41f5d202f377 100644
---- a/pkgs/by-name/na/nats-server/package.nix
-+++ b/pkgs/by-name/na/nats-server/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "nats-server";
--  version = "2.11.1";
-+  version = "2.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-KzZYaxpfTUgOHeuG9mddbmab5jDbEjxkB8IGLKr4W1Q=";
-+    hash = "sha256-Z4EBXWUtBzW65ONvt94sKzVDHw8qVz2cR5qewUm5nXI=";
-   };
- 
--  vendorHash = "sha256-CvxAP35/hinewnNhrW9urI0J3DI5QfZybbyRbz9Ol4s=";
-+  vendorHash = "sha256-uCNTUfYfMDjgM3RXsgAIzIFSuoHOCVks8aBR58RlU6Q=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404281`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- meli

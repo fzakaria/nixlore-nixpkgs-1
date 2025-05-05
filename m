@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddccontrol-db: 20250320 -> 20250504
-Date: Mon, 05 May 2025 10:34:06 +0000
-Message-ID: <404336.patch.801886a804e6@nixpkgs.nixlore.dev>
-In-Reply-To: <404336@nixpkgs.nixlore.dev>
-References: <404336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: Add native build using graalvm
+Date: Mon, 05 May 2025 10:39:10 +0000
+Message-ID: <404324.rc2073215107@nixpkgs.nixlore.dev>
+In-Reply-To: <404324.r2814415180@nixpkgs.nixlore.dev>
+References: <404324@nixpkgs.nixlore.dev> <404324.r2814415180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404336/commits/801886a804e6eac6e68354c0236ac04432d8273e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404324#discussion_r2073215107
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddccontrol-db/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pk/pkl/deps.json b/pkgs/by-name/pk/pkl/deps.json
 
-diff --git a/pkgs/by-name/dd/ddccontrol-db/package.nix b/pkgs/by-name/dd/ddccontrol-db/package.nix
-index e1604260e3c5..0d3316ffe133 100644
---- a/pkgs/by-name/dd/ddccontrol-db/package.nix
-+++ b/pkgs/by-name/dd/ddccontrol-db/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddccontrol-db";
--  version = "20250320";
-+  version = "20250504";
- 
-   src = fetchFromGitHub {
-     owner = "ddccontrol";
-     repo = "ddccontrol-db";
-     rev = version;
--    sha256 = "sha256-KhZp0gGGK27hAtfAwuff7VI9Z3D4MtMxkNW6l6B56Xw=";
-+    sha256 = "sha256-C0FpasSh1fKA8Xcm080dYKyXREQ0Ryy5YBknEiuiLcM=";
-   };
- 
-   nativeBuildInputs = [
+Why did you regenerate `deps.json`? When I worked on a native build for `pkl` I didn't have the need to do that.

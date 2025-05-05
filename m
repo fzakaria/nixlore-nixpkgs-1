@@ -1,15 +1,29 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limo: 1.2 -> 1.2.2
-Date: Mon, 05 May 2025 20:47:19 +0000
-Message-ID: <404425.merged.1746478039@nixpkgs.nixlore.dev>
-In-Reply-To: <404425@nixpkgs.nixlore.dev>
-References: <404425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.loopy: 2024.1 -> 2025.1
+Date: Mon, 05 May 2025 20:48:24 +0000
+Message-ID: <404179.rc2074165758@nixpkgs.nixlore.dev>
+In-Reply-To: <404179.rc2074158569@nixpkgs.nixlore.dev>
+References: <404179@nixpkgs.nixlore.dev> <404179.rc2074158569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404425
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404179#discussion_r2074165758
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c16a6c8efedb65e10d565633e3f45f73bbbdf8ab.
+> diff --git a/pkgs/development/python-modules/constantdict/default.nix b/pkgs/development/python-modules/constantdict/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    hatchling
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "constantdict"
+> +  ];
+> +
+> +  # Hash value equals on each Python execution in sandbox environment
+
+The test assert hash value differs on each python execution, which should pass out of sandbox environment (e.g. via nix develop).
+
+But the hash value equals in sandbox environment.

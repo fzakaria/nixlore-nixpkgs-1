@@ -1,30 +1,30 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "ivalery111" <ivalery111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: enable Geopoly, Math functions and RBU extensions
-Date: Mon, 05 May 2025 19:04:02 +0000
-Message-ID: <403958.c2852054653@nixpkgs.nixlore.dev>
-In-Reply-To: <403958@nixpkgs.nixlore.dev>
-References: <403958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Mon, 05 May 2025 19:33:59 +0000
+Message-ID: <403862.rc2074070195@nixpkgs.nixlore.dev>
+In-Reply-To: <403862.rc2073402988@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev> <403862.rc2073402988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403958#issuecomment-2852054653
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2074070195
+X-GitHub-Login: ivalery111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/so/sobjectizer/package.nix b/pkgs/by-name/so/sobjectizer/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Stiffstream";
+> +    repo = "sobjectizer";
+> +    tag = "v.${finalAttrs.version}";
+> +    hash = "sha256-tIqWgd6TppHfqZk3XHzhG0t+Nn8BQCTP81UD7ls67UE=";
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Good news 😄 the PR was merged, which means the linked patch should be referenced for this PR, and when the package updates, it can removed.
 
-Command: `nixpkgs-review pr 403958 --package sqlite`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- sqlite
-- sqlite.bin (sqlite.bin.bin, sqlite.bin.dev, sqlite.bin.doc, sqlite.bin.man)
-- sqlite.dev (sqlite.dev.bin, sqlite.dev.dev, sqlite.dev.doc, sqlite.dev.man)
-- sqlite.doc (sqlite.doc.bin, sqlite.doc.dev, sqlite.doc.doc, sqlite.doc.man)
-- sqlite.man (sqlite.man.bin, sqlite.man.dev, sqlite.man.doc, sqlite.man.man)
+Yes, I saw it. I'll try to apply the changes tomorrow.
+Thanks!

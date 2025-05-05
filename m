@@ -1,18 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openssh: 9.9p2 -> 10.0p2
-Date: Mon, 05 May 2025 14:57:55 +0000
-Message-ID: <397626.c2851282074@nixpkgs.nixlore.dev>
-In-Reply-To: <397626@nixpkgs.nixlore.dev>
-References: <397626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fmpy: init at 0.3.23
+Date: Mon, 05 May 2025 15:20:08 +0000
+Message-ID: <397658.rc2073655930@nixpkgs.nixlore.dev>
+In-Reply-To: <397658.rc2066366192@nixpkgs.nixlore.dev>
+References: <397658@nixpkgs.nixlore.dev> <397658.rc2066366192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626#issuecomment-2851282074
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#discussion_r2073655930
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the openssh update broke `nixosTests.systemd-initrd-networkd-ssh` which is now hanging:
-https://hydra.nixos.org/build/296124987
+> diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +      sed --regexp-extended --in-place '/(.dll|.so|linux|.exe)/d' pyproject.toml
+> +    ''
+> +    + lib.optionalString (!enableRemoting) ''
+> +      sed --regexp-extended --in-place '/(client_tcp|server_tcp)/d' pyproject.toml
+> +    '';
+> +
+> +  # Don't run upstream build scripts as they are too specialized.
+> +  # cvode is already built, so we only need to build native binaries.
 
-This is now blocking the `nixos-unstable` channel.  Discussed a bit in [`#staging` chat](https://matrix.to/#/#staging:nixos.org) now.
+We are not using a nixpkgs-provided setup-hook. Do we comment that we use the vendored Python-function instead, perhaps?

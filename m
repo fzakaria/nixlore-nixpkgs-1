@@ -1,31 +1,43 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.loopy: 2024.1 -> 2025.1
-Date: Mon, 05 May 2025 21:09:34 +0000
-Message-ID: <404179.rc2074206301@nixpkgs.nixlore.dev>
-In-Reply-To: <404179.rc2074158569@nixpkgs.nixlore.dev>
-References: <404179@nixpkgs.nixlore.dev> <404179.rc2074158569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 21:10:10 +0000
+Message-ID: <404226.c2852347005@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404179#discussion_r2074206301
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2852347005
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/constantdict/default.nix b/pkgs/development/python-modules/constantdict/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    hatchling
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "constantdict"
-> +  ];
-> +
-> +  # Hash value equals on each Python execution in sandbox environment
+## `nixpkgs-review` result
 
-> Sorry for miss leading. I must be misremembering something. I test it again via nix develop out of sandbox, the pytest still raise AssertionError in test_pickle_hash.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It seemed to work fine for me, though I used 
-`nix-shell -I nixpkgs=./. -p "python313.withPackages (ps: [ ps.constantdict ps.pytest ])"`
-for setting up my environment
+Command: `nixpkgs-review pr 404226`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli

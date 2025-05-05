@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-guest-agent: fix udevadm verify issues
-Date: Mon, 05 May 2025 15:40:47 +0000
-Message-ID: <404388.r2815240654@nixpkgs.nixlore.dev>
-In-Reply-To: <404388@nixpkgs.nixlore.dev>
-References: <404388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: verify udev rules using udevadm
+Date: Mon, 05 May 2025 15:40:55 +0000
+Message-ID: <404323.r2815240965@nixpkgs.nixlore.dev>
+In-Reply-To: <404323@nixpkgs.nixlore.dev>
+References: <404323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404388#pullrequestreview-2815240654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404323#pullrequestreview-2815240965
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

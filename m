@@ -1,15 +1,26 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
-Date: Mon, 05 May 2025 20:53:23 +0000
-Message-ID: <403126.c2852309757@nixpkgs.nixlore.dev>
-In-Reply-To: <403126@nixpkgs.nixlore.dev>
-References: <403126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camilladsp: init at 3.0.1
+Date: Mon, 05 May 2025 20:56:26 +0000
+Message-ID: <403234.c2852316726@nixpkgs.nixlore.dev>
+In-Reply-To: <403234@nixpkgs.nixlore.dev>
+References: <403234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#issuecomment-2852309757
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403234#issuecomment-2852316726
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Four of the broken packages are `blocksat-cli`, which I'm attempting to fix in https://github.com/NixOS/nixpkgs/pull/404486.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403234`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- camilladsp

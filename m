@@ -1,22 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Mon, 05 May 2025 16:28:47 +0000
-Message-ID: <404226.rc2073771530@nixpkgs.nixlore.dev>
-In-Reply-To: <404226.rc2073694148@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev> <404226.rc2073694148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.authlib: 1.5.1 -> 1.5.2
+Date: Mon, 05 May 2025 16:31:48 +0000
+Message-ID: <404276.c2851562338@nixpkgs.nixlore.dev>
+In-Reply-To: <404276@nixpkgs.nixlore.dev>
+References: <404276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2073771530
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404276#issuecomment-2851562338
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -711,6 +711,8 @@ in
->      };
->    });
->  
-> +  lux-lua = final.callPackage ./lux-lua.nix { inherit lua; };
-
-Personally, I would do this in a separate PR.
+Dup of https://github.com/NixOS/nixpkgs/pull/402797.

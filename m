@@ -1,15 +1,15 @@
-From: "mrhota" <mrhota@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg cockpit: error enabling admin controls when using cockpit from a different machine within the same network
-Date: Sat, 03 May 2025 21:01:02 +0000
-Message-ID: <370118.c2848806971@nixpkgs.nixlore.dev>
-In-Reply-To: <370118@nixpkgs.nixlore.dev>
-References: <370118@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `haskellPackages.postgresql-libpq-configure`
+Date: Mon, 05 May 2025 08:20:09 +0000
+Message-ID: <370138.c2850249112@nixpkgs.nixlore.dev>
+In-Reply-To: <370138@nixpkgs.nixlore.dev>
+References: <370138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370118#issuecomment-2848806971
-X-GitHub-Login: mrhota
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370138#issuecomment-2850249112
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to get the latest nixpkgs-unstable snapshot. After I upgraded my nixpkgs, everything works. I can log in (after specifying correct `allow-origins`, of course), and I can escalate to Administrative privileges.
+This has now landed on master.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mim-solvers: exclude flaky test
-Date: Sun, 04 May 2025 09:58:59 +0000
-Message-ID: <397664.merged.1746352739@nixpkgs.nixlore.dev>
-In-Reply-To: <397664@nixpkgs.nixlore.dev>
-References: <397664@nixpkgs.nixlore.dev>
+Subject: Re: technitium-dns-server: libmsquic not recognised
+Date: Mon, 05 May 2025 06:22:15 +0000
+Message-ID: <397623.c2850018334@nixpkgs.nixlore.dev>
+In-Reply-To: <397623@nixpkgs.nixlore.dev>
+References: <397623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397664
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397623#issuecomment-2850018334
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 034d3870acedf997a9f4faca911a78202ceda79d.
+Yes, I can confirm there is an issue. However, I'm not able to solve it currently. Perhaps we need to include libmsquic in the build process?!

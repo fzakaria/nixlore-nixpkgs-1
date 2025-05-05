@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilem: add gcc14 patch
-Date: Mon, 05 May 2025 21:36:58 +0000
-Message-ID: <404453.c2852394835@nixpkgs.nixlore.dev>
-In-Reply-To: <404453@nixpkgs.nixlore.dev>
-References: <404453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vi-mongo: 0.1.25 -> 0.1.26
+Date: Mon, 05 May 2025 21:37:03 +0000
+Message-ID: <404489.merged.1746481023@nixpkgs.nixlore.dev>
+In-Reply-To: <404489@nixpkgs.nixlore.dev>
+References: <404489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404453#issuecomment-2852394835
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404489
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This could do with more explanation - as it is it's a bit of a "mystery patch"
-
-I've added explanation in the commit message
+Merged into master as 0557b36057905983970a34f3c0e6bd3196dde97e.

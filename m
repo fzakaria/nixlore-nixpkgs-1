@@ -1,47 +1,55 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sdl2-compat: minor improvements
-Date: Mon, 05 May 2025 22:29:59 +0000
-Message-ID: <404501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sdl2-compat: simplify tests
+Date: Mon, 05 May 2025 22:30:00 +0000
+Message-ID: <404501.patch.adeef1ee8234@nixpkgs.nixlore.dev>
+In-Reply-To: <404501@nixpkgs.nixlore.dev>
+References: <404501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404501/commits/adeef1ee8234ebb828d8dc0b427866a33fd648a5
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation for each change can be found in the commit messages
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+SDL2 now points to this package, no need to override it manually.
 ---
+ pkgs/by-name/sd/sdl2-compat/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404501
-base-commit: 5da2cb42752803610c597f8eec20f91c52463a00
+diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+index 23da12cc8057..e7fec71ac32a 100644
+--- a/pkgs/by-name/sd/sdl2-compat/package.nix
++++ b/pkgs/by-name/sd/sdl2-compat/package.nix
+@@ -73,20 +73,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     tests =
+-      let
+-        replaceSDL2 = drv: drv.override { SDL2 = finalAttrs.finalPackage; };
+-      in
+       {
+-        pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+-        SDL2_ttf = replaceSDL2 SDL2_ttf;
+-        SDL2_net = replaceSDL2 SDL2_net;
+-        SDL2_gfx = replaceSDL2 SDL2_gfx;
+-        SDL2_sound = replaceSDL2 SDL2_sound;
+-        SDL2_mixer = replaceSDL2 SDL2_mixer;
+-        SDL2_image = replaceSDL2 SDL2_image;
++        pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++        inherit
++          SDL2_ttf
++          SDL2_net
++          SDL2_gfx
++          SDL2_sound
++          SDL2_mixer
++          SDL2_image
++          ;
+       }
+       // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+-        monado = replaceSDL2 monado;
++        inherit monado;
+       };
+ 
+     updateScript = nix-update-script {

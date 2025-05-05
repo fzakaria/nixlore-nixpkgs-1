@@ -1,117 +1,46 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/pgbackrest: prevent storing secrets in store
-Date: Mon, 05 May 2025 14:31:20 +0000
-Message-ID: <404384.patch.9d78475ae9a9@nixpkgs.nixlore.dev>
-In-Reply-To: <404384@nixpkgs.nixlore.dev>
-References: <404384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upower: add patch to fix udevadm verify issues
+Date: Mon, 05 May 2025 14:35:57 +0000
+Message-ID: <404385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404384/commits/9d78475ae9a9162d6ae03ad9082e9f4e435f2689
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404385
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we're not (fully) supporting the related features, yet, we already
-prevent accidental storage of secrets in the store. This will also avoid
-breaking changes in the future, when those features are properly
-supported.
----
- nixos/modules/services/backup/pgbackrest.nix | 56 +++++++++++++++++++-
- 1 file changed, 54 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/backup/pgbackrest.nix b/nixos/modules/services/backup/pgbackrest.nix
-index f361b68cf71a..1e1377818097 100644
---- a/nixos/modules/services/backup/pgbackrest.nix
-+++ b/nixos/modules/services/backup/pgbackrest.nix
-@@ -71,6 +71,23 @@ let
-       ) cfg.stanzas
-     )
-   );
-+
-+  disabledOption = lib.mkOption {
-+    default = null;
-+    readOnly = true;
-+    internal = true;
-+  };
-+
-+  secretPathOption =
-+    with lib.types;
-+    lib.mkOption {
-+      type = nullOr (pathWith {
-+        inStore = false;
-+        absolute = true;
-+      });
-+      default = null;
-+      internal = true;
-+    };
- in
- 
- {
-@@ -135,6 +152,22 @@ in
-                   The file must be accessible by both the pgbackrest and the postgres users.
-                 '';
-               };
-+
-+              # The following options should not be used; they would store secrets in the store.
-+              options.azure-key = disabledOption;
-+              options.cipher-pass = disabledOption;
-+              options.s3-key = disabledOption;
-+              options.s3-key-secret = disabledOption;
-+              options.s3-kms-key-id = disabledOption; # unsure whether that's a secret or not
-+              options.s3-sse-customer-key = disabledOption; # unsure whether that's a secret or not
-+              options.s3-token = disabledOption;
-+              options.sftp-private-key-passphrase = disabledOption;
-+
-+              # The following options are not fully supported / tested, yet, but point to files with secrets.
-+              # Users can already set those options, but we'll force non-store paths.
-+              options.gcs-key = secretPathOption;
-+              options.host-cert-file = secretPathOption;
-+              options.host-key-file = secretPathOption;
-             }
-           )
-         );
-@@ -211,6 +244,11 @@ in
-                         defaultText = lib.literalExpression ''if name == "localhost" then null else name'';
-                         description = "PostgreSQL host for operating remotely.";
-                       };
-+
-+                      # The following options are not fully supported / tested, yet, but point to files with secrets.
-+                      # Users can already set those options, but we'll force non-store paths.
-+                      options.host-cert-file = secretPathOption;
-+                      options.host-key-file = secretPathOption;
-                     }
-                   )
-                 );
-@@ -236,7 +274,14 @@ in
-             };
- 
-             settings = lib.mkOption {
--              type = settingsType;
-+              type = lib.types.submodule {
-+                freeformType = settingsType;
-+
-+                # The following options are not fully supported / tested, yet, but point to files with secrets.
-+                # Users can already set those options, but we'll force non-store paths.
-+                options.tls-server-cert-file = secretPathOption;
-+                options.tls-server-key-file = secretPathOption;
-+              };
-               default = { };
-               description = ''
-                 An attribute set of options as described in:
-@@ -262,7 +307,14 @@ in
-     };
- 
-     settings = lib.mkOption {
--      type = settingsType;
-+      type = lib.types.submodule {
-+        freeformType = settingsType;
-+
-+        # The following options are not fully supported / tested, yet, but point to files with secrets.
-+        # Users can already set those options, but we'll force non-store paths.
-+        options.tls-server-cert-file = secretPathOption;
-+        options.tls-server-key-file = secretPathOption;
-+      };
-       default = { };
-       description = ''
-         An attribute set of options as described in:
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404385
+base-commit: 178d3fc710e0dc517c49603c996751cd3b217473

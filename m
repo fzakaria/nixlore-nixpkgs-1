@@ -1,15 +1,17 @@
-From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firezone: bump GUI-client, headless-client and Gateway
-Date: Mon, 05 May 2025 06:55:20 +0000
-Message-ID: <404258.c2850076224@nixpkgs.nixlore.dev>
-In-Reply-To: <404258@nixpkgs.nixlore.dev>
-References: <404258@nixpkgs.nixlore.dev>
+Subject: Re: vscode: Invisible window on GNOME Wayland
+Date: Mon, 05 May 2025 06:57:27 +0000
+Message-ID: <404160.c2850079812@nixpkgs.nixlore.dev>
+In-Reply-To: <404160@nixpkgs.nixlore.dev>
+References: <404160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404258#issuecomment-2850076224
-X-GitHub-Login: thomaseizinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404160#issuecomment-2850079812
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are releasing clients fairly frequently (at least once a month). Is there a common way how these updates are automated?
+Right, is could you check if this bug is present on unstable?
+
+If not, then perhaps we need to backport a few versions.

@@ -1,73 +1,42 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clifm: cleanup
-Date: Mon, 05 May 2025 14:30:47 +0000
-Message-ID: <404383.patch.e4f758c7b96e@nixpkgs.nixlore.dev>
-In-Reply-To: <404383@nixpkgs.nixlore.dev>
-References: <404383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/pgbackrest: init
+Date: Mon, 05 May 2025 14:31:16 +0000
+Message-ID: <404384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404383/commits/e4f758c7b96e1786c7e44083bce53426edb6911c
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404384
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  - add versionCheckHook
-  - add nix-update-script
-  - use finalAttrs
-  - remove with lib
-  - shorten description
----
- pkgs/by-name/cl/clifm/package.nix | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+This adds a NixOS module for [pgBackRest](https://pgbackrest.org/).
 
-diff --git a/pkgs/by-name/cl/clifm/package.nix b/pkgs/by-name/cl/clifm/package.nix
-index 4dba26a424d3..61398c22a792 100644
---- a/pkgs/by-name/cl/clifm/package.nix
-+++ b/pkgs/by-name/cl/clifm/package.nix
-@@ -7,16 +7,18 @@
-   file,
-   readline,
-   python3,
-+  nix-update-script,
-+  versionCheckHook,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "clifm";
-   version = "1.25";
- 
-   src = fetchFromGitHub {
-     owner = "leo-arch";
-     repo = "clifm";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Q4BzkLclJJGybx6tnOhfRE3X5iFtuYTfbAvSLO7isX4=";
-   };
- 
-@@ -35,12 +37,18 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  nativeCheckInputs = [ versionCheckHook ];
-+  doCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     homepage = "https://github.com/leo-arch/clifm";
--    description = "CliFM is a CLI-based, shell-like, and non-curses terminal file manager written in C: simple, fast, extensible, and lightweight as hell";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ nadir-ishiguro ];
--    platforms = platforms.unix;
-+    changelog = "https://github.com/leo-arch/clifm/releases/tag/v${finalAttrs.version}";
-+    description = "A CLI-based, shell-like, and non-curses terminal file manager";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ nadir-ishiguro ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "clifm";
-   };
--}
-+})
+> pgBackRest is a reliable backup and restore solution for PostgreSQL that seamlessly scales up to the largest databases and workloads.
+
+This has a ton of options and flexibility, so harder than expected to put into sensible options. I think I have come up with something that should work and be extensible - there are still a few TODOs open for the future.
+
+Note: First commit is from #404315, not to be reviewed here.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404384
+base-commit: 9cbcbeec98a709a78ab85e69bbd8b30ed4894a9a

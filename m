@@ -1,32 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] borgbackup: reenable fixed test
-Date: Mon, 05 May 2025 23:18:55 +0000
-Message-ID: <404515.patch.a4ac5e846c84@nixpkgs.nixlore.dev>
-In-Reply-To: <404515@nixpkgs.nixlore.dev>
-References: <404515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot/tmp: introduce adaptive huge memory pages
+Date: Mon, 05 May 2025 23:24:48 +0000
+Message-ID: <404514.c2852641955@nixpkgs.nixlore.dev>
+In-Reply-To: <404514@nixpkgs.nixlore.dev>
+References: <404514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404515/commits/a4ac5e846c84507d5ce2f9397aa0a6a98f7399a0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404514#issuecomment-2852641955
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported upstream in 2023 and couldn't reproduce it anymore on 1.4.1.
----
- pkgs/by-name/bo/borgbackup/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
-index 0a9823869efa..afcc6d71902d 100644
---- a/pkgs/by-name/bo/borgbackup/package.nix
-+++ b/pkgs/by-name/bo/borgbackup/package.nix
-@@ -121,8 +121,6 @@ python.pkgs.buildPythonApplication rec {
-     "test_get_keys_dir"
-     "test_get_security_dir"
-     "test_get_config_dir"
--    # https://github.com/borgbackup/borg/issues/6573
--    "test_basic_functionality"
-   ];
- 
-   preCheck = ''
+Makefile to verify / benchmark:
+```code
+#!/bin/make
+disk:
+        ( touch /tmp/test && rm /tmp/test && dd if=/dev/zero of=/tmp/test oflag=direct bs=16M count=256 && rm /tmp/test )
+hyperdisk:
+        hyperfine --warmup 5 "make disk"
+```

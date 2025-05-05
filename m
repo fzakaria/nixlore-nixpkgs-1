@@ -1,49 +1,90 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixosTests.openssh: write a test for CVE-2025-32728
-Date: Mon, 05 May 2025 09:14:10 +0000
-Message-ID: <404319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.openssh: write a test for CVE-2025-32728
+Date: Mon, 05 May 2025 09:14:11 +0000
+Message-ID: <404319.patch.70760b342341@nixpkgs.nixlore.dev>
+In-Reply-To: <404319@nixpkgs.nixlore.dev>
+References: <404319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404319/commits/70760b342341329339e8208a57037bdd58ba5a61
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #401506 fixed CVE-2025-32728. We can write a test for it, because NixOS is awesome that way. So, check X11Forwarding and DisableForwarding in the test suite.
-
-(Once more, with feeling)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+PR #401506 fixed CVE-2025-32728. We can write a test for it, because
+NixOS is awesome that way. So, check X11Forwarding and DisableForwarding
+in the test suite.
 ---
+ nixos/tests/openssh.nix | 44 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404319
-base-commit: d9f6719fdddaebbc3393dcd40b6c3f764e1b9da6
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index d7ddf478d91a..074d36e3fbe5 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -35,6 +35,38 @@ import ./make-test-python.nix (
+           ];
+         };
+ 
++      server-x11 =
++        { ... }:
++
++        {
++          environment.systemPackages = [ pkgs.xorg.xauth ];
++          services.openssh = {
++            enable = true;
++            settings.X11Forwarding = true;
++          };
++          users.users.root.openssh.authorizedKeys.keys = [
++            snakeOilPublicKey
++          ];
++        };
++
++      server-x11-disable =
++        { ... }:
++
++        {
++          environment.systemPackages = [ pkgs.xorg.xauth ];
++          services.openssh = {
++            enable = true;
++            settings = {
++              X11Forwarding = true;
++              # CVE-2025-32728: the following line is ineffectual
++              DisableForwarding = true;
++            };
++          };
++          users.users.root.openssh.authorizedKeys.keys = [
++            snakeOilPublicKey
++          ];
++        };
++
+       server-allowed-users =
+         { ... }:
+ 
+@@ -240,6 +272,8 @@ import ./make-test-python.nix (
+       start_all()
+ 
+       server.wait_for_unit("sshd", timeout=30)
++      server_x11.wait_for_unit("sshd", timeout=30)
++      server_x11_disable.wait_for_unit("sshd", timeout=30)
+       server_allowed_users.wait_for_unit("sshd", timeout=30)
+       server_localhost_only.wait_for_unit("sshd", timeout=30)
+       server_match_rule.wait_for_unit("sshd", timeout=30)
+@@ -307,6 +341,16 @@ import ./make-test-python.nix (
+               timeout=30
+           )
+ 
++      with subtest("x11-forwarding"):
++          client.succeed(
++              "[ \"$(ssh -Y -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil server-x11 'xauth list' | tee /dev/stderr | wc -l)\" -eq 1 ]",
++              timeout=30
++          )
++          client.succeed(
++              "[ \"$(ssh -Y -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil server-x11-disable 'xauth list' | tee /dev/stderr | wc -l)\" -eq 0 ]",
++              timeout=30
++          )
++
+       with subtest("localhost-only"):
+           server_localhost_only.succeed("ss -nlt | grep '127.0.0.1:22'")
+           server_localhost_only_lazy.succeed("ss -nlt | grep '127.0.0.1:22'")

@@ -1,59 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.apache-beam: fix build by relaxing protobuf dependency
-Date: Mon, 05 May 2025 09:33:59 +0000
-Message-ID: <404316.c2850441194@nixpkgs.nixlore.dev>
-In-Reply-To: <404316@nixpkgs.nixlore.dev>
-References: <404316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 09:34:37 +0000
+Message-ID: <404226.rc2073137839@nixpkgs.nixlore.dev>
+In-Reply-To: <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev> <404226.patch.45c8c4b193a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404316#issuecomment-2850441194
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2073137839
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +
+> +  postFixup = ''
+> +    # Instruct Lux to search for the lux-specific shared libraries in the lux-lua bundle
+> +    # (temporary solution, until https://github.com/nvim-neorocks/lux/issues/655 is implemented)
+> +    wrapProgram $out/bin/lx --set LUX_LIB_DIR "${lux-lua-bundle}"
+> +  '';
+> +
+> +  meta = with lib; {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404316`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python312Packages.tensorflow-metadata
-- python312Packages.tensorflow-metadata.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-- python313Packages.tensorflow-metadata
-- python313Packages.tensorflow-metadata.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.mlcroissant
-- python312Packages.mlcroissant.dist
-- python312Packages.tensorflow-metadata
-- python312Packages.tensorflow-metadata.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.mlcroissant
-- python313Packages.mlcroissant.dist
-- python313Packages.tensorflow-metadata
-- python313Packages.tensorflow-metadata.dist
+Please avoid `with lib`

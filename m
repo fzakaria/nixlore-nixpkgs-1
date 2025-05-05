@@ -1,79 +1,57 @@
 From: "Mathew Polzin" <mpolzin@workwithopal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] beamPackages.mixRelease: support escript properly
-Date: Mon, 05 May 2025 16:27:38 +0000
-Message-ID: <404412.patch.17ebe93f77d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] beamPackages.ex_doc: use mixRelease escriptBinName
+Date: Mon, 05 May 2025 16:27:39 +0000
+Message-ID: <404412.patch.a5f67e6ba9a7@nixpkgs.nixlore.dev>
 In-Reply-To: <404412@nixpkgs.nixlore.dev>
 References: <404412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404412/commits/17ebe93f77d16441723c215e0fd1943609aeca09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404412/commits/a5f67e6ba9a7fbfd54778ced594eef6f3cacd9a1
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/mix-release.nix | 22 +++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ .../beam-modules/ex_doc/default.nix           | 21 ++-----------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-index 986ff9843864..59a56b98f012 100644
---- a/pkgs/development/beam-modules/mix-release.nix
-+++ b/pkgs/development/beam-modules/mix-release.nix
-@@ -31,6 +31,9 @@
-   # Build a particular named release.
-   # see https://hexdocs.pm/mix/1.12/Mix.Tasks.Release.html#content
-   mixReleaseName ? "",
-+  # If set, the given escript binary will be copied to the output
-+  # instead of the release
-+  escriptBinName ? null,
+diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
+index e5ec87da1e16..5313ef4b7d53 100644
+--- a/pkgs/development/beam-modules/ex_doc/default.nix
++++ b/pkgs/development/beam-modules/ex_doc/default.nix
+@@ -30,6 +30,8 @@ mixRelease {
+     elixir
+     ;
  
-   # Options to be passed to the Erlang compiler. As documented in the reference
-   # manual, these must be valid Erlang terms. They will be turned into an
-@@ -90,6 +93,7 @@ let
- in
- assert mixNixDeps != { } -> mixFodDeps == null;
- assert stripDebug -> !enableDebugInfo;
-+assert escriptBinName != null -> mixReleaseName == "";
- 
- stdenv.mkDerivation (
-   overridable
-@@ -116,7 +120,7 @@ stdenv.mkDerivation (
-           makeWrapper
-         ];
- 
--    buildInputs = buildInputs;
-+    buildInputs = buildInputs ++ lib.optionals (escriptBinName != null) [ erlang ];
- 
-     MIX_ENV = mixEnv;
-     MIX_DEBUG = if enableDebugInfo then 1 else 0;
-@@ -199,6 +203,10 @@ stdenv.mkDerivation (
- 
-         mix compile --no-deps-check ${lib.concatStringsSep " " compileFlags}
- 
-+        ${lib.optionalString (escriptBinName != null) ''
-+          mix escript.build --no-deps-check
-+        ''}
++  escriptBinName = "ex_doc";
 +
-         runHook postBuild
-       '';
+   stripDebug = true;
  
-@@ -206,7 +214,17 @@ stdenv.mkDerivation (
-       attrs.installPhase or ''
-         runHook preInstall
+   mixFodDeps = fetchMixDeps {
+@@ -38,25 +40,6 @@ mixRelease {
+     hash = "sha256-s4b6wuBJPdN0FPn76zbLCHzqJNEZ6E4nOyB1whUM2VY=";
+   };
  
--        mix release ${mixReleaseName} --no-deps-check --path "$out"
-+        ${
-+          if (escriptBinName != null) then
-+            ''
-+              mkdir -p $out/bin
-+              cp ${escriptBinName} $out/bin
-+            ''
-+          else
-+            ''
-+              mix release ${mixReleaseName} --no-deps-check --path "$out"
-+            ''
-+        }
- 
-         runHook postInstall
-       '';
+-  configurePhase = ''
+-    runHook preConfigure
+-    mix deps.compile --no-deps-check
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    mix do escript.build
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/bin
+-    cp -v ex_doc $out/bin
+-    runHook postInstall
+-  '';
+-
+   passthru = {
+     tests = {
+       # ex_doc is the doc generation for OTP 27+, so let's make sure they build

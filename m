@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bn-c" <bn-c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.311.0 -> 1.312.0
-Date: Mon, 05 May 2025 04:03:19 +0000
-Message-ID: <404269.patch.19e27e450c4e@nixpkgs.nixlore.dev>
-In-Reply-To: <404269@nixpkgs.nixlore.dev>
-References: <404269@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/modules/services/networking/cloudflared-managed.nix
+Date: Mon, 05 May 2025 04:03:31 +0000
+Message-ID: <404270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404269/commits/19e27e450c4ed73a5ea1034dc06013662a6eab6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404270
+X-GitHub-Login: bn-c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index c61f3de0d60a..177c173edba9 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -45,11 +45,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.311.0";
-+  version = "1.312.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-native-${finalAttrs.version}.zip";
--    hash = "sha256-wiEaQpdDyJ3K3BgFlpf8LtgRmRXSpdBGSnC5HAelrdc=";
-+    hash = "sha256-glZR72+5lpghItwHuzDZKd/KONsCrjjCwcyNK0k9jr8=";
-     stripRoot = false;
-   };
- 
+- Stable (24.11)
+
+### Describe the proposed module
+
+Per Cloudflare's documentation, we can start a tunnel instance using only the provided token:
+`docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token <token>`
+
+I would like to propose addling a light-weight service using the same method without the need for docker.
+```nix
+ services.cloudflared2 = {
+    enable = true;
+    package = pkgs.unstable.cloudflared; # Optional
+    tunnels.<tunnel-name>.token = "<secret-token>";
+  };
+```
+Currently the `services.cloudflared` (https://wiki.nixos.org/wiki/Cloudflared) is running in permission issues when it tries to read the .json credentialsFile from my homeuser location.
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404270

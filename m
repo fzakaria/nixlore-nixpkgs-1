@@ -1,27 +1,49 @@
-From: "stelcodes" <stelcodes@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/k3b: remove module as obsolete"
-Date: Mon, 05 May 2025 20:08:06 +0000
-Message-ID: <404257.rc2074116493@nixpkgs.nixlore.dev>
-In-Reply-To: <404257.rc2073028107@nixpkgs.nixlore.dev>
-References: <404257@nixpkgs.nixlore.dev> <404257.rc2073028107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klipper: 0.12.0-unstable-2025-03-25 -> 0.13.0-unstable-2025-05-02
+Date: Mon, 05 May 2025 20:08:22 +0000
+Message-ID: <404469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404257#discussion_r2074116493
-X-GitHub-Login: stelcodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404469
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/k3b.nix b/nixos/modules/programs/k3b.nix
-> @@ -1,11 +1,53 @@
-> [...]
-> +  options.programs.k3b = {
-> +    enable = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = false;
-> +      description = ''
-> +        Whether to enable k3b, the KDE disk burning application.
-> +
-> +        Additionally to installing `k3b` enabling this will
+Bumped genconf as well, so it prob should build
 
-I know, it's terrible 🥲
+Co-Authored-By: r-ryantm
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404469
+base-commit: 04ced10e56f4cf43e9422c6b19862c7cafb8d992

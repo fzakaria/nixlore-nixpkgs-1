@@ -1,39 +1,22 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20250424-4 -> 20250505
-Date: Mon, 05 May 2025 17:43:06 +0000
-Message-ID: <404424.patch.9be09f8e2d62@nixpkgs.nixlore.dev>
-In-Reply-To: <404424@nixpkgs.nixlore.dev>
-References: <404424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 17:43:54 +0000
+Message-ID: <404226.rc2073895806@nixpkgs.nixlore.dev>
+In-Reply-To: <404226.rc2073694148@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev> <404226.rc2073694148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404424/commits/9be09f8e2d623bf00cf7514692010888c448a92d
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2073895806
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20250424-4...20250505
----
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -711,6 +711,8 @@ in
+>      };
+>    });
+>  
+> +  lux-lua = final.callPackage ./lux-lua.nix { inherit lua; };
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index 6797d858aa6b..e2bd0c020a92 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20250424-4";
-+  version = "20250505";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     rev = version;
--    hash = "sha256-39deFHhrfWNxHQHbBt2hlW5hPeizSWNcZS27kmHS8nI=";
-+    hash = "sha256-LtvR/K+r0Wdnh2b0TkR6mzldF4GKGwKApf4Q+sNj4Ok=";
-   };
- 
-   nativeBuildInputs =
+@khaneliman you would prefer it to live in pkgs/top-level/lua-packages.nix ? which might make more sense maybe

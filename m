@@ -1,34 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fable: 4.24.0 -> 4.25.0
-Date: Mon, 05 May 2025 17:59:46 +0000
-Message-ID: <404427.patch.4178fa969be7@nixpkgs.nixlore.dev>
-In-Reply-To: <404427@nixpkgs.nixlore.dev>
-References: <404427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assaultcube: add missing inputs for sdl2-compat, unbreak
+Date: Mon, 05 May 2025 18:00:21 +0000
+Message-ID: <404253.r2815639638@nixpkgs.nixlore.dev>
+In-Reply-To: <404253@nixpkgs.nixlore.dev>
+References: <404253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404427/commits/4178fa969be7c77c26296d10b91ab78d530cc3d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404253#pullrequestreview-2815639638
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fa/fable/package.nix b/pkgs/by-name/fa/fable/package.nix
-index 31013115cb09..5d7244f21ba4 100644
---- a/pkgs/by-name/fa/fable/package.nix
-+++ b/pkgs/by-name/fa/fable/package.nix
-@@ -6,9 +6,9 @@
- 
- buildDotnetGlobalTool (finalAttrs: {
-   pname = "fable";
--  version = "4.24.0";
-+  version = "4.25.0";
- 
--  nugetHash = "sha256-ERewWqfEyyZKpHFFALpMGJT0fDWywBYY5buU/wTZZTg=";
-+  nugetHash = "sha256-1T6cJKODI5Rm6Ze0f7X/Ecdrrn1NulKSnO3lMW73W0M=";
- 
-   passthru.tests = testers.testVersion {
-     package = finalAttrs.finalPackage;
+Builds and runs well :video_game: !
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404253`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assaultcube
+
+Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>

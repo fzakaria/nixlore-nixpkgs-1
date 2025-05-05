@@ -1,10 +1,12 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skypeforlinux: remove
-Date: Mon, 05 May 2025 13:32:04 +0000
-Message-ID: <404374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skypeforlinux: remove
+Date: Mon, 05 May 2025 13:32:05 +0000
+Message-ID: <404374.patch.c96ec3711e6f@nixpkgs.nixlore.dev>
+In-Reply-To: <404374@nixpkgs.nixlore.dev>
+References: <404374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404374/commits/c96ec3711e6fafdc1da065f9615a3dd89068d5e4
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,221 @@ Content-Transfer-Encoding: 8bit
 
 Skype has been shut down in May 2025
 https://web.archive.org/web/20250505132201/https://support.microsoft.com/en-us/skype/skype-is-retiring-in-may-2025-what-you-need-to-know-2a7d2501-427f-485e-8be0-2068a9f90472
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sk/skypeforlinux/package.nix | 194 ----------------------
+ pkgs/top-level/aliases.nix                |   1 +
+ 2 files changed, 1 insertion(+), 194 deletions(-)
+ delete mode 100644 pkgs/by-name/sk/skypeforlinux/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404374
-base-commit: 7f345442bd1c23a44324598349b0f9a0b6f9718d
+diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
+deleted file mode 100644
+index 59e6d6d78aba..000000000000
+--- a/pkgs/by-name/sk/skypeforlinux/package.nix
++++ /dev/null
+@@ -1,194 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  squashfsTools,
+-  writeScript,
+-  alsa-lib,
+-  atk,
+-  cairo,
+-  cups,
+-  curl,
+-  dbus,
+-  expat,
+-  fontconfig,
+-  freetype,
+-  gdk-pixbuf,
+-  glib,
+-  glibc,
+-  gnome-keyring,
+-  gtk3,
+-  libappindicator-gtk3,
+-  libnotify,
+-  libpulseaudio,
+-  libsecret,
+-  libv4l,
+-  nspr,
+-  nss,
+-  pango,
+-  systemd,
+-  wrapGAppsHook3,
+-  xorg,
+-  at-spi2-atk,
+-  libuuid,
+-  at-spi2-core,
+-  libdrm,
+-  libgbm,
+-  libxkbcommon,
+-  libxshmfence,
+-}:
+-
+-let
+-
+-  # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+-  # source of the latter disappears much faster.
+-  version = "8.138.0.213";
+-  revision = "392";
+-
+-  rpath =
+-    lib.makeLibraryPath [
+-      alsa-lib
+-      atk
+-      at-spi2-atk
+-      at-spi2-core
+-      cairo
+-      cups
+-      curl
+-      dbus
+-      expat
+-      fontconfig
+-      freetype
+-      glib
+-      glibc
+-      libsecret
+-      libuuid
+-
+-      gdk-pixbuf
+-      gtk3
+-      libappindicator-gtk3
+-
+-      gnome-keyring
+-
+-      libnotify
+-      libpulseaudio
+-      nspr
+-      nss
+-      pango
+-      stdenv.cc.cc
+-      systemd
+-
+-      libv4l
+-      libdrm
+-      libgbm
+-      libxkbcommon
+-      libxshmfence
+-      xorg.libxkbfile
+-      xorg.libX11
+-      xorg.libXcomposite
+-      xorg.libXcursor
+-      xorg.libXdamage
+-      xorg.libXext
+-      xorg.libXfixes
+-      xorg.libXi
+-      xorg.libXrandr
+-      xorg.libXrender
+-      xorg.libXtst
+-      xorg.libXScrnSaver
+-      xorg.libxcb
+-    ]
+-    + ":${lib.getLib stdenv.cc.cc}/lib64";
+-
+-  src =
+-    if stdenv.hostPlatform.system == "x86_64-linux" then
+-      fetchurl {
+-        name = "skypeforlinux-${version}-${revision}.snap";
+-        url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
+-        hash = "sha512-ZLqmJMkIVlBvflHAXCStEt1T3eZgw/KMBlR754sR7mljIsr0liddGxFu2fjSijEBkx1mzoB+4ErOB/Il0KCXEA==";
+-      }
+-    else
+-      throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+-
+-in
+-stdenv.mkDerivation {
+-  pname = "skypeforlinux";
+-  inherit version revision;
+-
+-  system = "x86_64-linux";
+-
+-  inherit src;
+-
+-  nativeBuildInputs = [
+-    wrapGAppsHook3
+-    glib # For setup hook populating GSETTINGS_SCHEMA_PATH
+-  ];
+-
+-  buildInputs = [ squashfsTools ];
+-
+-  unpackPhase = ''
+-    runHook preUnpack
+-
+-    unsquashfs "$src" '/meta/gui/*.desktop' \
+-        /usr/share/{doc/skypeforlinux,'icons/hicolor/*/apps/skypeforlinux.png',kservices5,pixmaps,skypeforlinux}
+-    sourceRoot=squashfs-root
+-
+-    runHook postUnpack
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p "$out/bin"
+-    mv meta/gui usr/share/applications
+-    mv usr/share "$out"
+-    ln -s "$out/share/skypeforlinux/skypeforlinux" "$out/bin"
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* -or -name \*.node\* \) ); do
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
+-      patchelf --set-rpath ${rpath}:$out/share/skypeforlinux $file || true
+-    done
+-
+-    # Fix the desktop link
+-    substituteInPlace "$out/share/applications/"*.desktop \
+-      --replace-fail 'Exec=skype ' 'Exec=skypeforlinux ' \
+-      --replace-fail 'Icon=''${SNAP}/meta/gui/skypeforlinux.png' 'Icon=skypeforlinux'
+-    substituteInPlace "$out/share/kservices5/ServiceMenus/skypeforlinux.desktop" \
+-      --replace-fail 'Exec=/usr/bin/skypeforlinux ' 'Exec=skypeforlinux '
+-  '';
+-
+-  passthru.updateScript = writeScript "update-skypeforlinux" ''
+-    #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p common-updater-scripts curl jq
+-
+-    set -eu -o pipefail
+-
+-    data=$(curl -H 'X-Ubuntu-Series: 16' \
+-      'https://api.snapcraft.io/api/v1/snaps/details/skype?channel=stable&fields=download_sha512,revision,version')
+-
+-    version=$(jq -r .version <<<"$data")
+-
+-    if [[ "x$UPDATE_NIX_OLD_VERSION" != "x$version" ]]; then
+-
+-        revision=$(jq -r .revision <<<"$data")
+-        hash=$(nix hash to-sri "sha512:$(jq -r .download_sha512 <<<"$data")")
+-
+-        update-source-version "$UPDATE_NIX_ATTR_PATH" "$version" "$hash"
+-        update-source-version --ignore-same-hash --version-key=revision "$UPDATE_NIX_ATTR_PATH" "$revision" "$hash"
+-
+-    fi
+-  '';
+-
+-  meta = {
+-    description = "Linux client for Skype";
+-    homepage = "https://www.skype.com";
+-    changelog = "https://support.microsoft.com/en-us/skype/what-s-new-in-skype-for-windows-mac-linux-and-web-d32f674c-abb3-40a5-a0b7-ee269ca60831";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = [ lib.maintainers.mjoerg ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "skypeforlinux";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bbc45db63605..333147b93eae 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1653,6 +1653,7 @@ mapAliases {
+   shout = nodePackages.shout; # Added unknown; moved 2024-10-19
+   sky = throw "'sky' has been removed because its upstream website disappeared"; # Added 2024-07-21
+   SkypeExport = skypeexport; # Added 2024-06-12
++  skypeforlinux = throw "Skype has been shut down in May 2025"; # Added 2025-05-05
+   slack-dark = throw "'slack-dark' has been renamed to/replaced by 'slack'"; # Converted to throw 2024-10-17
+   slimerjs = throw "slimerjs does not work with any version of Firefox newer than 59; upstream ended the project in 2021. <https://slimerjs.org/faq.html#end-of-development>"; # added 2025-01-06
+   slurm-llnl = slurm; # renamed July 2017

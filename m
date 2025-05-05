@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: clip exporter fails
-Date: Mon, 05 May 2025 17:35:18 +0000
-Message-ID: <404146.c2851789607@nixpkgs.nixlore.dev>
-In-Reply-To: <404146@nixpkgs.nixlore.dev>
-References: <404146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: arm64 and Darwin ZHF fixes
+Date: Mon, 05 May 2025 17:37:19 +0000
+Message-ID: <404240.c2851806020@nixpkgs.nixlore.dev>
+In-Reply-To: <404240@nixpkgs.nixlore.dev>
+References: <404240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404146#issuecomment-2851789607
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404240#issuecomment-2851806020
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either way, it looks like things are working fine on the VAAPI end, and it's some sort of a Steam bug. At this point I think we just have to wait for Valve to fix it.
+Are you trying via Rosetta or native?
+
+In any case, if that failure is repeatable we may want to disable that test.

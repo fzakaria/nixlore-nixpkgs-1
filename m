@@ -1,31 +1,33 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.apache-beam: fix build by relaxing protobuf dependency
-Date: Mon, 05 May 2025 08:59:19 +0000
-Message-ID: <404316.patch.24d1d6313daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.tensorflow-matadata: fix build by relaxing protobuf dependency
+Date: Mon, 05 May 2025 08:59:20 +0000
+Message-ID: <404316.patch.b391284afdb5@nixpkgs.nixlore.dev>
 In-Reply-To: <404316@nixpkgs.nixlore.dev>
 References: <404316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404316/commits/24d1d6313daaec3e41d06a448b686f6712d6fbf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404316/commits/b391284afdb5ea398f287512f3512c22e357ef3e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apache-beam/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/tensorflow-metadata/default.nix            | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-index b38ad2e8ee05..3bcf99a4abf5 100644
---- a/pkgs/development/python-modules/apache-beam/default.nix
-+++ b/pkgs/development/python-modules/apache-beam/default.nix
-@@ -84,6 +84,8 @@ buildPythonPackage rec {
-     # See https://github.com/NixOS/nixpkgs/issues/156957
-     "dill"
+diff --git a/pkgs/development/python-modules/tensorflow-metadata/default.nix b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+index c1ccd3c3befd..d18f450d4d42 100644
+--- a/pkgs/development/python-modules/tensorflow-metadata/default.nix
++++ b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+@@ -36,6 +36,10 @@ buildPythonPackage rec {
  
+   build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [
 +    "protobuf"
++  ];
 +
-     # As of apache-beam v2.45.0, the requirement is pyarrow<10.0.0,>=0.15.1, but
-     # the current (2023-02-22) nixpkgs's pyarrow version is 11.0.0.
-     "pyarrow"
+   dependencies = [
+     absl-py
+     googleapis-common-protos

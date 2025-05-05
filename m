@@ -1,26 +1,19 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
-Date: Mon, 05 May 2025 02:15:43 +0000
-Message-ID: <403407.c2849748534@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 02:15:44 +0000
+Message-ID: <403407.r2813689384@nixpkgs.nixlore.dev>
 In-Reply-To: <403407@nixpkgs.nixlore.dev>
 References: <403407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#issuecomment-2849748534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#pullrequestreview-2813689384
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 403407`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brogue
+Reviewed-by: booxter <booxter@users.noreply.github.com>

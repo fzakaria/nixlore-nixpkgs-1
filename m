@@ -1,17 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govc: 0.46.3 -> 0.50.0
-Date: Mon, 05 May 2025 20:50:10 +0000
-Message-ID: <402723.r2816057818@nixpkgs.nixlore.dev>
-In-Reply-To: <402723@nixpkgs.nixlore.dev>
-References: <402723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] devbox: 0.14.0 -> 0.14.2
+Date: Mon, 05 May 2025 20:59:28 +0000
+Message-ID: <402615.merged.1746478768@nixpkgs.nixlore.dev>
+In-Reply-To: <402615@nixpkgs.nixlore.dev>
+References: <402615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402723#pullrequestreview-2816057818
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402615
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Merged into master as d4d30b86a9e7ba5d33578bed584cf478b8b30d06.

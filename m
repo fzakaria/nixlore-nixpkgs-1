@@ -1,15 +1,17 @@
-From: "XenGi" <XenGi@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Release_schedule?=
-Date: Mon, 05 May 2025 12:09:50 +0000
-Message-ID: <390768.c2850792294@nixpkgs.nixlore.dev>
-In-Reply-To: <390768@nixpkgs.nixlore.dev>
-References: <390768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fancy-cat: init at 0.4.0
+Date: Mon, 05 May 2025 17:18:27 +0000
+Message-ID: <390759.r2815511524@nixpkgs.nixlore.dev>
+In-Reply-To: <390759@nixpkgs.nixlore.dev>
+References: <390759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390768#issuecomment-2850792294
-X-GitHub-Login: XenGi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390759#pullrequestreview-2815511524
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whats the benefit of AoE instead of just using UTC?
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

@@ -1,35 +1,93 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: add preFetch hook
-Date: Mon, 05 May 2025 20:52:30 +0000
-Message-ID: <404488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: add preFetch hook
+Date: Mon, 05 May 2025 20:52:31 +0000
+Message-ID: <404488.patch.d95d3724d856@nixpkgs.nixlore.dev>
+In-Reply-To: <404488@nixpkgs.nixlore.dev>
+References: <404488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404488/commits/d95d3724d856cc5b75e40f5451383e87a3a9818d
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows running code to change the environment before the nix-prefetch-git script is run.  In particular, it allows setting things like NIX_PREFETCH_GIT_CHECKOUT_HOOK, which allows additional code to be run before deleting the .git directory.
+This allows running code to change the environment before the
+nix-prefetch-git script is run.  In particular, it allows setting things
+like NIX_PREFETCH_GIT_CHECKOUT_HOOK, which allows additional code to be
+run before deleting the .git directory.
 
-This also means there's potentially value in performing a deep clone then removing the .git directory, so remove the assertion that prevents doing so.
-
-My specific use case is building Git from source: when using the source in Git's own Git repository, it doesn't contain some of the files that are included in the distribution packages that Nixpkgs' `git` package builds from, and which need the `.git` directory to exist to build. Setting `leaveDotGit` and doing things in `postFetch` works, but means the build does a bunch of additional work to make the `.git` directory more deterministic. Setting `NIX_PREFETCH_GIT_CHECKOUT_HOOK` to do this step means the `.git` gets removed as normal, but not until the quick steps that need the `.git` directory have completed.
-
-## Things done
-
-- [x] Run tests.fetchgit on x86_64-linux
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Updated fetcher documentation.
-
+This also means there's potentially value in performing a deep clone
+then removing the .git directory, so remove the assertion that prevents
+doing so.
 ---
+ doc/build-helpers/fetchers.chapter.md   | 7 ++++++-
+ pkgs/build-support/fetchgit/builder.sh  | 2 ++
+ pkgs/build-support/fetchgit/default.nix | 7 ++++++-
+ 3 files changed, 14 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404488
-base-commit: e8f532dea2f4470f8e78da764bb6d2fae07ec4ce
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index cfd0730d031c..997f97f81bdb 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -773,9 +773,14 @@ Additionally, the following optional arguments can be given:
+ 
+ : Whether to fetch LFS objects.
+ 
++*`preFetch`* (String)
++
++: Shell code to be executed before the repository has been fetched, to allow
++  changing the environment the fetcher runs in.
++
+ *`postFetch`* (String)
+ 
+-: Shell code executed after the file has been fetched successfully.
++: Shell code executed after the repository has been fetched successfully.
+   This can do things like check or transform the file.
+ 
+ *`leaveDotGit`* (Boolean)
+diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
+index 0398121aca90..569a67182844 100644
+--- a/pkgs/build-support/fetchgit/builder.sh
++++ b/pkgs/build-support/fetchgit/builder.sh
+@@ -6,6 +6,8 @@
+ 
+ echo "exporting $url (rev $rev) into $out"
+ 
++runHook preFetch
++
+ $SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" --name "$name" \
+   ${leaveDotGit:+--leave-dotGit} \
+   ${fetchLFS:+--fetch-lfs} \
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 5145aa83116f..1da8d2591c5b 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -38,6 +38,11 @@ lib.makeOverridable (
+       nonConeMode ? false,
+       name ? null,
+       nativeBuildInputs ? [ ],
++      # Shell code executed before the file has been fetched.  This, in
++      # particular, can do things like set NIX_PREFETCH_GIT_CHECKOUT_HOOK to
++      # run operations between the checkout completing and deleting the .git
++      # directory.
++      preFetch ? "",
+       # Shell code executed after the file has been fetched
+       # successfully. This can do things like check or transform the file.
+       postFetch ? "",
+@@ -75,7 +80,6 @@ lib.makeOverridable (
+       server admins start using the new version?
+     */
+ 
+-    assert deepClone -> leaveDotGit;
+     assert nonConeMode -> (sparseCheckout != [ ]);
+ 
+     let
+@@ -130,6 +134,7 @@ lib.makeOverridable (
+           deepClone
+           branchName
+           nonConeMode
++          preFetch
+           postFetch
+           ;
+         rev = revWithTag;

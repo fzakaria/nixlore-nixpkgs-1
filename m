@@ -1,49 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] awscli2: 2.27.2 -> 2.27.8
-Date: Mon, 05 May 2025 23:39:56 +0000
-Message-ID: <404517.patch.d5d093ea0248@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python313Packages.pynamodb: 6.0.1 -> 6.0.2
+Date: Mon, 05 May 2025 23:39:57 +0000
+Message-ID: <404517.patch.8bef281794cd@nixpkgs.nixlore.dev>
 In-Reply-To: <404517@nixpkgs.nixlore.dev>
 References: <404517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404517/commits/d5d093ea02486842c23148ce6f323b5c4fb20926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404517/commits/8bef281794cdd31d42051e4974ce43a5a882d1ba
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws/aws-cli/compare/refs/tags/2.27.2...refs/tags/2.27.8
+Diff: https://github.com/pynamodb/PynamoDB/compare/refs/tags/6.0.1...refs/tags/6.0.2
 
-Changelog: https://github.com/aws/aws-cli/blob/2.27.8/CHANGELOG.rst
+Changelog: https://github.com/pynamodb/PynamoDB/releases/tag/6.0.2
 ---
- pkgs/by-name/aw/awscli2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pynamodb/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index 069be0822da0..7ebc9a3d24e3 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -64,20 +64,20 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.27.2"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.27.8"; # N.B: if you change this, check if overrides are still up-to-date
+diff --git a/pkgs/development/python-modules/pynamodb/default.nix b/pkgs/development/python-modules/pynamodb/default.nix
+index dfccf2bad32e..aeabc70b8688 100644
+--- a/pkgs/development/python-modules/pynamodb/default.nix
++++ b/pkgs/development/python-modules/pynamodb/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pynamodb";
+-  version = "6.0.1";
++  version = "6.0.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
+   disabled = pythonOlder "3.7";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "pynamodb";
+     repo = "PynamoDB";
      tag = version;
--    hash = "sha256-rdgjA6t5L4mNKnyRyNdIyzX6fjMUgbD0YCjresK94Dg=";
-+    hash = "sha256-AluBRKB5HKK+8Pb2UooUWqrE48ZNGffkW1z3mLHzVRg=";
+-    hash = "sha256-OcrES+1F95KjhRXpEukzbuDfTXU4hyJqxGjD1xMcdKE=";
++    hash = "sha256-i4cO1fzERKHJW2Ym0ogc2YID3IXVpBVDE33UumxvvHE=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail 'flit_core>=3.7.1,<3.9.1' 'flit_core>=3.7.1' \
--      --replace-fail 'awscrt==0.25.4' 'awscrt>=0.25.4' \
-+      --replace-fail 'awscrt==' 'awscrt>=' \
-       --replace-fail 'cryptography>=40.0.0,<43.0.2' 'cryptography>=43.0.0' \
-       --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
-       --replace-fail 'docutils>=0.10,<0.20' 'docutils>=0.10' \
+   build-system = [ setuptools ];
+@@ -57,6 +57,8 @@ buildPythonPackage rec {
+     # require a local dynamodb instance
+     "test_create_table"
+     "test_create_table__incompatible_indexes"
++    # https://github.com/pynamodb/PynamoDB/issues/1265
++    "test_connection_make_api_call__binary_attributes"
+   ];
+ 
+   meta = with lib; {

@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Mon, 05 May 2025 15:34:57 +0000
-Message-ID: <404226.rc2073679132@nixpkgs.nixlore.dev>
-In-Reply-To: <404226.rc2072732271@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev> <404226.rc2072732271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: add missing dependencies to update script
+Date: Mon, 05 May 2025 15:35:47 +0000
+Message-ID: <404392.c2851392259@nixpkgs.nixlore.dev>
+In-Reply-To: <404392@nixpkgs.nixlore.dev>
+References: <404392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2073679132
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404392#issuecomment-2851392259
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  buildAndTestSubdir = "lux-cli";
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-duyaLqwiprrGATTA9ZmvzNaOhnrq1EdlCNobBUCFYUc=";
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  versionCheckProgramArg = "--version";
+> This script requires go. Makes sense.
 
-Just curious, why?
+Exactly. This is the downside of using the upstream `version.sh` script, it's harder to keep track of which dependencies are needed, and the update script uses variables that don't seem to be set. However, it's also the most reliable and quickest way to get component versions, so I think it's worth the tradeoff.

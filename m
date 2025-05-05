@@ -1,32 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-stree: drop
-Date: Mon, 05 May 2025 08:11:34 +0000
-Message-ID: <404292.rc2073020432@nixpkgs.nixlore.dev>
-In-Reply-To: <404292.patch.96ba3cb4b90f@nixpkgs.nixlore.dev>
-References: <404292@nixpkgs.nixlore.dev> <404292.patch.96ba3cb4b90f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pympress: 1.8.5 -> 1.8.6, modernize, unbreak
+Date: Mon, 05 May 2025 08:12:54 +0000
+Message-ID: <404304.c2850233683@nixpkgs.nixlore.dev>
+In-Reply-To: <404304@nixpkgs.nixlore.dev>
+References: <404304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404292#discussion_r2073020432
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404304#issuecomment-2850233683
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -727,6 +727,7 @@ mapAliases {
->    ''; # Added 2024-10-12
->    git-backup = throw "git-backup has been removed, as it has been abandoned upstream. Consider using git-backup-go instead.";
->    git-credential-1password = throw "'git-credential-1password' has been removed, as the upstream project is deleted."; # Added 2024-05-20
-> +  git-stree = throw "'git-stree' has been deprecated by upstream. Consider using the recommended replacement 'git-subrepo' instead"; # Added 2025-05-05
+## `nixpkgs-review` result
 
-> the recommended replacement
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-this is a little ambiguous. Recommended by who? Either:
-```suggestion
-  git-stree = throw "'git-stree' has been deprecated by upstream. Consider using 'git-subrepo' instead"; # Added 2025-05-05
-```
+Command: `nixpkgs-review pr 404304`
 
-Or:
-```suggestion
-  git-stree = throw "'git-stree' has been deprecated by upstream. Upstream recommends using the replacement 'git-subrepo' instead"; # Added 2025-05-05
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pympress
+- pympress.dist

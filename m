@@ -1,40 +1,48 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Mon, 05 May 2025 18:15:21 +0000
-Message-ID: <404226.c2851917537@nixpkgs.nixlore.dev>
-In-Reply-To: <404226@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go-mockery: 2.53.3 -> 3.2.5
+Date: Mon, 05 May 2025 18:15:40 +0000
+Message-ID: <404433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2851917537
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404433
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixpkgs-reviews gives:
-> 
-> ```
-> ┃ error: builder for '/nix/store/wcjf15v86xf2cv5f7afdxq2avyar3kfs-lux-lua-0.1.0.drv' failed with exit code 101;
-> ┃        last 17 log lines:
-> ┃        > Running phase: unpackPhase
-> ┃        > unpacking source archive /nix/store/1avhjm2129cm9spvw3d66pvbcdjadcid-source
-> ┃        > source root is source
-> ┃        > Executing cargoSetupPostUnpackHook
-> ┃        > Finished cargoSetupPostUnpackHook
-> ┃        > Running phase: patchPhase
-> ┃        > Executing cargoSetupPostPatchHook
-> ┃        > Validating consistency between /build/source/Cargo.lock and /build/lux-lua-0.1.0-vendor/Cargo.lock
-> ┃        > Finished cargoSetupPostPatchHook
-> ┃        > Running phase: updateAutotoolsGnuConfigScriptsPhase
-> ┃        > Running phase: configurePhase
-> ┃        > Running phase: buildPhase
-> ┃        > Executing cargoBuildHook
-> ┃        > /build/source/lux-lua /build/source
-> ┃        > cargoBuildHook flags: -j 32 --target x86_64-unknown-linux-gnu --offline --profile release --no-default-features --f…
-> ┃        > error: the package 'lux-lua' does not contain this feature: lua21
-> ┃        > help: there are similarly named features: lua51, lua52, lua53, lua54, luajit
-> ┃        For full logs, run 'nix log /nix/store/wcjf15v86xf2cv5f7afdxq2avyar3kfs-lux-lua-0.1.0.drv'.
-> ```
+## Things done
+* bump in major version
+* replaced tests by the versionCheckHook
+* changelog: https://github.com/vektra/mockery/releases/tag/v3.2.5
 
-Ah, we have to treat luajit differently when determining the lua feature and the output directory.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404433
+base-commit: 34b47aacef098134a3fd13e7b706df313ff92b51

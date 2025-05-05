@@ -1,17 +1,15 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opkssh: 0.5.1 -> 0.6.1
-Date: Mon, 05 May 2025 15:10:57 +0000
-Message-ID: <404050.r2815162042@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 15:11:28 +0000
+Message-ID: <404050.c2851323922@nixpkgs.nixlore.dev>
 In-Reply-To: <404050@nixpkgs.nixlore.dev>
 References: <404050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404050#pullrequestreview-2815162042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404050#issuecomment-2851323922
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

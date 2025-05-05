@@ -1,45 +1,61 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixi-pack: 0.5.0 -> 0.6.2
-Date: Mon, 05 May 2025 13:18:06 +0000
-Message-ID: <404368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixi-pack: 0.5.0 -> 0.6.2
+Date: Mon, 05 May 2025 13:18:07 +0000
+Message-ID: <404368.patch.86ab244413b8@nixpkgs.nixlore.dev>
+In-Reply-To: <404368@nixpkgs.nixlore.dev>
+References: <404368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404368/commits/86ab244413b8bbc288bff53f8e7efe2a4e898eea
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/pixi-pack/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404368
-base-commit: e95a23432a43394c8e737b4d1520880112f445c8
+diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
+index 059c581e9cac..17d72dfda4b9 100644
+--- a/pkgs/by-name/pi/pixi-pack/package.nix
++++ b/pkgs/by-name/pi/pixi-pack/package.nix
+@@ -8,19 +8,19 @@
+   nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pixi-pack";
+-  version = "0.5.0";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Quantco";
+     repo = "pixi-pack";
+-    tag = "v${version}";
+-    hash = "sha256-th7hlxjnar9VoWINpxblzUGbxxz8hPKmLERd1y+mHKY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ccKJtGKhfYiJm8/2yOlCZtRECvax1dTgtNOtabzfhI4=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-AEqhJWztOI4byViex4d0m85wBlGGYMykPNjgUfPAt6Q=";
++  cargoHash = "sha256-+rwG9lPK0Ec7CCtVccwGrFOqfZqeXNA3WsN1QivABQA=";
+ 
+   buildInputs = [ openssl ];
+ 
+@@ -43,11 +43,11 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Pack and unpack conda environments created with pixi";
+     homepage = "https://github.com/Quantco/pixi-pack";
+-    changelog = "https://github.com/Quantco/pixi-pack/releases/tag/v${version}";
++    changelog = "https://github.com/Quantco/pixi-pack/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [
+       xiaoxiangmoe
+     ];
+     mainProgram = "pixi-pack";
+   };
+-}
++})

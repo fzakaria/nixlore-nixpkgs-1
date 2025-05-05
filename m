@@ -1,22 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Mon, 05 May 2025 15:53:20 +0000
-Message-ID: <404226.rc2073708510@nixpkgs.nixlore.dev>
-In-Reply-To: <404226.rc2073694148@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev> <404226.rc2073694148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openipmi: 2.0.36 -> 2.0.37
+Date: Mon, 05 May 2025 15:54:16 +0000
+Message-ID: <404244.r2815277143@nixpkgs.nixlore.dev>
+In-Reply-To: <404244@nixpkgs.nixlore.dev>
+References: <404244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2073708510
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404244#pullrequestreview-2815277143
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -711,6 +711,8 @@ in
->      };
->    });
->  
-> +  lux-lua = final.callPackage ./lux-lua.nix { inherit lua; };
+Approved.
 
-I think we can defer the discussion to avoid polluting an important and already commented PR.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

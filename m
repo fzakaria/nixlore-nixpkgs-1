@@ -1,27 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc9102: init at 9.10.2
-Date: Mon, 05 May 2025 13:06:30 +0000
-Message-ID: <403999.rc2073415478@nixpkgs.nixlore.dev>
-In-Reply-To: <403999.patch.719d5bde46cf@nixpkgs.nixlore.dev>
-References: <403999@nixpkgs.nixlore.dev> <403999.patch.719d5bde46cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Mon, 05 May 2025 13:06:39 +0000
+Message-ID: <403862.r2814727743@nixpkgs.nixlore.dev>
+In-Reply-To: <403862@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403999#discussion_r2073415478
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#pullrequestreview-2814727743
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -391,11 +391,36 @@ in
-> [...]
-> +        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-> +        llvmPackages = pkgs.llvmPackages_15;
-> +      };
->        ghc910 = compiler.ghc9101;
->        ghc9121 = callPackage ../development/compilers/ghc/9.12.1.nix {
->          bootPkgs =
->            # No suitable bindist packaged yet
-> -          bb.packages.ghc9101;
+Changes requested.
 
-Shouldn’t we rather use the default here? Or rather, isn’t this going to create tons of rebuilds?
+I took a look at the build system of this project and found that the static library is not needed to run the tests. I've submitted https://github.com/Stiffstream/sobjectizer/pull/95, which you can make use of with `fetchpatch`.

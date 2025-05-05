@@ -1,12 +1,12 @@
 From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fmpy: init at 0.3.23
-Date: Mon, 05 May 2025 12:31:28 +0000
-Message-ID: <397658.rc2073352958@nixpkgs.nixlore.dev>
-In-Reply-To: <397658.rc2066358392@nixpkgs.nixlore.dev>
-References: <397658@nixpkgs.nixlore.dev> <397658.rc2066358392@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 12:43:35 +0000
+Message-ID: <397658.rc2073369718@nixpkgs.nixlore.dev>
+In-Reply-To: <397658.rc2066391380@nixpkgs.nixlore.dev>
+References: <397658@nixpkgs.nixlore.dev> <397658.rc2066391380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#discussion_r2073352958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#discussion_r2073369718
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
 > @@ -0,0 +1,215 @@
 > [...]
+> +      sed --regexp-extended --in-place '/(.dll|.dylib|.exe)/d' pyproject.toml
 > +    ''
-> +    # C.f. upstream build-wheel CI job
-> +    + ''
-> +      python native/copy_sources.py
-> +
-> +      # native/compile_resources.py
-> +      substituteInPlace src/fmpy/gui/__init__.py \
-> +          --replace-fail "@QT6_LIBEXEC_DIR@" "${qt6.qtbase}/libexec/"
+> +    + lib.optionalString stdenv.isDarwin ''
+> +      sed --regexp-extended --in-place '/(.dll|.so|linux|.exe)/d' pyproject.toml
+> +    ''
+> +    + lib.optionalString (!enableRemoting) ''
+> +      sed --regexp-extended --in-place '/(client_tcp|server_tcp)/d' pyproject.toml
+> +    '';
 
-Moved to `postPatch` inline with the other substitution for now; a refactor to `postConfigure` breaks the build.
+Good news: the forced includes could trivially be make optional.

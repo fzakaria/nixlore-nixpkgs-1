@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "armadilloT" <armadilloT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] opshin: 0.24.1 -> 0.24.2
-Date: Mon, 05 May 2025 21:57:34 +0000
-Message-ID: <402433.c2852430760@nixpkgs.nixlore.dev>
-In-Reply-To: <402433@nixpkgs.nixlore.dev>
-References: <402433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kraken2: init at 2.1.5
+Date: Mon, 05 May 2025 23:48:43 +0000
+Message-ID: <402555.c2852729464@nixpkgs.nixlore.dev>
+In-Reply-To: <402555@nixpkgs.nixlore.dev>
+References: <402555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402433#issuecomment-2852430760
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402555#issuecomment-2852729464
+X-GitHub-Login: armadilloT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5450
+@jbedo how's this looking now.

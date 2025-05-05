@@ -1,38 +1,33 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dropbox: clean up meta
-Date: Mon, 05 May 2025 10:22:13 +0000
-Message-ID: <404331.patch.f04948a8560f@nixpkgs.nixlore.dev>
-In-Reply-To: <404331@nixpkgs.nixlore.dev>
-References: <404331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: arm64 and Darwin ZHF fixes
+Date: Mon, 05 May 2025 10:23:45 +0000
+Message-ID: <404240.r2814386139@nixpkgs.nixlore.dev>
+In-Reply-To: <404240@nixpkgs.nixlore.dev>
+References: <404240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404331/commits/f04948a8560fb9d7a958a11b828ade372ea3d2cf
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404240#pullrequestreview-2814386139
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dropbox/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I'm getting a test failure due to a test timing out:
+```
+[ RUN      ] regression-4582
+[       OK ] regression-4582 (47608 ms)
+[ RUN      ] regression-1118
+[  FAILED  ] regression-1118 (120000 ms): timed out after 120 seconds
+[ RUN      ] regression-4340
+[       OK ] regression-4340 (53928 ms)
+[ RUN      ] regression-4284
+[       OK ] regression-4284 (54865 ms)
+[==========] 
+[  PASSED  ] 140 test(s).
+[  FAILED  ] 1 test(s), listed below:
+[  FAILED  ] regression-1118
+make: *** [Makefile:240: test-full-programs-debug] Error 1
+```
+Probably not reproducable, not sure if we should do something about that.
 
-diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
-index 58b2cb4310a3..7a0cac1e3971 100644
---- a/pkgs/development/python-modules/dropbox/default.nix
-+++ b/pkgs/development/python-modules/dropbox/default.nix
-@@ -90,11 +90,11 @@ buildPythonPackage rec {
-     "test_bad_pins_session"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python library for Dropbox's HTTP-based Core and Datastore APIs";
-     homepage = "https://github.com/dropbox/dropbox-sdk-python";
--    changelog = "https://github.com/dropbox/dropbox-sdk-python/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ sfrijters ];
-+    changelog = "https://github.com/dropbox/dropbox-sdk-python/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sfrijters ];
-   };
- }
+Full log: https://gist.github.com/LordMZTE/682687d6da2b388a0134fe6e3eaaa016

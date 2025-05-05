@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gotrue-supabase: 2.171.0 -> 2.172.1
-Date: Mon, 05 May 2025 21:31:02 +0000
-Message-ID: <404389.r2816155759@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 21:31:10 +0000
+Message-ID: <404389.merged.1746480670@nixpkgs.nixlore.dev>
 In-Reply-To: <404389@nixpkgs.nixlore.dev>
 References: <404389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404389#pullrequestreview-2816155759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404389
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 63987a184e4ca608fda9e1e1f3c595d01f84fcda.

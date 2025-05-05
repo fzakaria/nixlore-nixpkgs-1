@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eduvpn-client: 4.4.0 -> 4.5.0
-Date: Mon, 05 May 2025 19:18:36 +0000
-Message-ID: <404318.r2815840128@nixpkgs.nixlore.dev>
-In-Reply-To: <404318@nixpkgs.nixlore.dev>
-References: <404318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: arm64 and Darwin ZHF fixes
+Date: Mon, 05 May 2025 19:21:30 +0000
+Message-ID: <404240.c2852096638@nixpkgs.nixlore.dev>
+In-Reply-To: <404240@nixpkgs.nixlore.dev>
+References: <404240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404318#pullrequestreview-2815840128
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404240#issuecomment-2852096638
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Oh, interesting. I tried on the exact same machine. Guess we're disabling that test.

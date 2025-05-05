@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell-modules: keep things sorted
-Date: Mon, 05 May 2025 20:20:38 +0000
-Message-ID: <401492.merged.1746476438@nixpkgs.nixlore.dev>
-In-Reply-To: <401492@nixpkgs.nixlore.dev>
-References: <401492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: 1.0.0-alpha.6 -> 1.0.0-alpha.7
+Date: Mon, 05 May 2025 22:42:25 +0000
+Message-ID: <401497.c2852525698@nixpkgs.nixlore.dev>
+In-Reply-To: <401497@nixpkgs.nixlore.dev>
+References: <401497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401492
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401497#issuecomment-2852525698
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 12d8b0ed80043b5451c69117254a3a4d49ac3be7.
+Given that COSMIC is currently unstable/buggy software, it *probably* makes sense to backport releases for now.

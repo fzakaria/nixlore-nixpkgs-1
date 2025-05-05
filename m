@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.15.8 -> 1.15.10
-Date: Mon, 05 May 2025 13:48:01 +0000
-Message-ID: <402429.merged.1746452881@nixpkgs.nixlore.dev>
-In-Reply-To: <402429@nixpkgs.nixlore.dev>
-References: <402429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labels: add backport label for automatic browser updates
+Date: Mon, 05 May 2025 15:58:11 +0000
+Message-ID: <402304.c2851468246@nixpkgs.nixlore.dev>
+In-Reply-To: <402304@nixpkgs.nixlore.dev>
+References: <402304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402429
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402304#issuecomment-2851468246
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 146a69ac95db29c2b327592fa97610923a8888de.
+This had to be reverted in #404405, because it doesn't work **and** breaks the backport label for CI files that was working before. Details over there.

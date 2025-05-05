@@ -1,68 +1,118 @@
-From: "Willy" <jemand771@gmx.net>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.ruffus: fix tests
-Date: Mon, 05 May 2025 22:18:08 +0000
-Message-ID: <404499.patch.861050f03ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <404499@nixpkgs.nixlore.dev>
-References: <404499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldc: Fix compiler and output crashing on macOS Sequoia 15.4
+Date: Mon, 05 May 2025 22:24:58 +0000
+Message-ID: <404245.c2852486280@nixpkgs.nixlore.dev>
+In-Reply-To: <404245@nixpkgs.nixlore.dev>
+References: <404245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404499/commits/861050f03ba9041bff5bf17813d491693e269ad6
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404245#issuecomment-2852486280
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re.error is re.PatternError now and the testsuite checks for the exact
-exception that's thrown (by string/name, not by instance).
-patch the excepted message for python >=3.13
-to make the assertion happy
+## `nixpkgs-review` result
 
-last commit to upstream master was 4 years ago,
-don't bother trying to fix there
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404245`
+
 ---
- .../python-modules/ruffus/default.nix         | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/ruffus/default.nix b/pkgs/development/python-modules/ruffus/default.nix
-index f7c96b10d3e1..06147e09686d 100644
---- a/pkgs/development/python-modules/ruffus/default.nix
-+++ b/pkgs/development/python-modules/ruffus/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   hostname,
-   pytest,
-+  pythonAtLeast,
-   lib,
-   stdenv,
- }:
-@@ -29,15 +30,21 @@ buildPythonPackage rec {
- 
-   # tests very flaky & hang often on darwin
-   doCheck = !stdenv.hostPlatform.isDarwin;
--  # test files do indeed need to be executed separately
--  checkPhase = ''
--    pushd ruffus/test
--    rm test_with_logger.py  # spawns 500 processes
--    for f in test_*.py ; do
--      HOME=$TMPDIR pytest -v --disable-warnings $f
--    done
--    popd
--  '';
-+  checkPhase =
-+    # https://docs.python.org/3/whatsnew/3.13.html#re
-+    lib.optionalString (pythonAtLeast "3.13") ''
-+      substituteInPlace ruffus/test/test_ruffus_utility.py \
-+        --replace-fail re.error re.PatternError
-+    ''
-+    # test files do indeed need to be executed separately
-+    + ''
-+      pushd ruffus/test
-+      rm test_with_logger.py  # spawns 500 processes
-+      for f in test_*.py ; do
-+        HOME=$TMPDIR pytest -v --disable-warnings $f
-+      done
-+      popd
-+    '';
-   pythonImportsCheck = [ "ruffus" ];
- 
-   meta = with lib; {
+  :white_check_mark: 21 packages built:
+
+- btdu
+- cheesecutter
+- dstep
+- dtools
+- dub
+- gtkd
+- inochi-creator
+- inochi-session
+- ldc
+- ldc.include
+- literate
+- luneta
+- onedrive
+- onedrive.doc
+- onedrive.man
+- onedrivegui
+- onedrivegui.dist
+- rund
+- sambamba
+- serve-d
+- tilix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- btdu
+- dstep
+- dtools
+- dub
+- gtkd
+- inochi-creator
+- inochi-session
+- ldc
+- ldc.include
+- literate
+- luneta
+- onedrive
+- onedrive.doc
+- onedrive.man
+- onedrivegui
+- onedrivegui.dist
+- rund
+- serve-d
+- tilix
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- inochi-creator
+- inochi-session
+
+  :x: 2 packages failed to build:
+
+- cheesecutter
+- sambamba
+
+  :white_check_mark: 10 packages built:
+
+- dstep
+- dtools
+- dub
+- gtkd
+- ldc
+- ldc.include
+- literate
+- luneta
+- rund
+- serve-d
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- inochi-creator
+- inochi-session
+
+  :white_check_mark: 10 packages built:
+
+- dstep
+- dtools
+- dub
+- gtkd
+- ldc
+- ldc.include
+- literate
+- luneta
+- rund
+- serve-d

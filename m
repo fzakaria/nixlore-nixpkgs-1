@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: remove unused pcre dependency
-Date: Mon, 05 May 2025 18:20:53 +0000
-Message-ID: <403750.merged.1746469253@nixpkgs.nixlore.dev>
-In-Reply-To: <403750@nixpkgs.nixlore.dev>
-References: <403750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Mon, 05 May 2025 18:40:01 +0000
+Message-ID: <403805.c2851982126@nixpkgs.nixlore.dev>
+In-Reply-To: <403805@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403750
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2851982126
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87c9fdb0c16708da7b9a169ba8d7eb6e247bf541.
+Diff LGTM, but I think that zeroad needs to be fixed before merging this.

@@ -1,34 +1,19 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/keep-sorted: make it fail
-Date: Mon, 05 May 2025 19:13:02 +0000
-Message-ID: <404450.patch.b36d85b7316a@nixpkgs.nixlore.dev>
-In-Reply-To: <404450@nixpkgs.nixlore.dev>
-References: <404450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 19:13:16 +0000
+Message-ID: <404226.r2815824833@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404450/commits/b36d85b7316a5d3b92f918a6e6f234fbed0183f0
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#pullrequestreview-2815824833
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This never worked as intended, because it relies on "-o pipefail", which
-is not set in GitHub Actions by default. It will be set when explicitly
-selecting the shell as bash, though.
+Approved.
 
-https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#exit-codes-and-error-action-preference
----
- .github/workflows/keep-sorted.yml | 1 +
- 1 file changed, 1 insertion(+)
+If everything is compiling, LGTM. We can handle organization of `luaPackages` outside of `overrides.nix` in another PR
 
-diff --git a/.github/workflows/keep-sorted.yml b/.github/workflows/keep-sorted.yml
-index b23295a23af4..8c7688ad42e3 100644
---- a/.github/workflows/keep-sorted.yml
-+++ b/.github/workflows/keep-sorted.yml
-@@ -36,5 +36,6 @@ jobs:
-         run: "nix-env -f '<nixpkgs>' -iAP keep-sorted jq"
- 
-       - name: Check that Nix files are sorted
-+        shell: bash
-         run: |
-           git ls-files | xargs keep-sorted --mode lint | jq --raw-output '.[] | "Please make sure any new entries in \(.path) are sorted alphabetically."'
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

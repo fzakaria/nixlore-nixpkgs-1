@@ -1,31 +1,37 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amd-libflame: fix build with gcc-14
-Date: Mon, 05 May 2025 19:44:37 +0000
-Message-ID: <404458.patch.6b803d782001@nixpkgs.nixlore.dev>
-In-Reply-To: <404458@nixpkgs.nixlore.dev>
-References: <404458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update Octodns providers
+Date: Mon, 05 May 2025 19:45:33 +0000
+Message-ID: <404452.c2852155929@nixpkgs.nixlore.dev>
+In-Reply-To: <404452@nixpkgs.nixlore.dev>
+References: <404452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404458/commits/6b803d782001fdff8f39534e3804cb8a1644fae3
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404452#issuecomment-2852155929
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amd-libflame/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/am/amd-libflame/package.nix b/pkgs/by-name/am/amd-libflame/package.nix
-index 6022742e05fc..d4828e66c4e9 100644
---- a/pkgs/by-name/am/amd-libflame/package.nix
-+++ b/pkgs/by-name/am/amd-libflame/package.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
-     substituteInPlace CMakeLists.txt --replace '-mtune=native' ""
-   '';
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
-+
-   passthru = {
-     inherit blas64;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404452`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- octodns-providers.bind
+- octodns-providers.bind.dist
+- octodns-providers.cloudflare
+- octodns-providers.cloudflare.dist
+- octodns-providers.gandi
+- octodns-providers.gandi.dist
+- octodns-providers.hetzner
+- octodns-providers.hetzner.dist
+- octodns-providers.powerdns
+- octodns-providers.powerdns.dist
+- octodns-providers.transip
+- octodns-providers.transip.dist

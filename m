@@ -1,30 +1,31 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mmh3: add sarahec as maintainer
-Date: Mon, 05 May 2025 20:13:54 +0000
-Message-ID: <404473.patch.1f0b6d0a8d14@nixpkgs.nixlore.dev>
-In-Reply-To: <404473@nixpkgs.nixlore.dev>
-References: <404473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 20:17:12 +0000
+Message-ID: <404226.c2852231773@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404473/commits/1f0b6d0a8d141532e025c6c33e97f6807275b9bc
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2852231773
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mmh3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mmh3/default.nix b/pkgs/development/python-modules/mmh3/default.nix
-index 33c90e5d9725..0917aa96b4d0 100644
---- a/pkgs/development/python-modules/mmh3/default.nix
-+++ b/pkgs/development/python-modules/mmh3/default.nix
-@@ -29,6 +29,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/hajimes/mmh3";
-     changelog = "https://github.com/hajimes/mmh3/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.cc0;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.sarahec ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404226`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli

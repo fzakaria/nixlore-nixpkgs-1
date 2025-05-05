@@ -1,71 +1,109 @@
-From: "rkunschke" <rkunschke@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: softmaker-office-nx (and maybe softmaker-office): system cursor theme not applied on plasma 6
-Date: Mon, 05 May 2025 12:57:22 +0000
-Message-ID: <404363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3 3.2.12 and sdl2-compat 2.32.56
+Date: Mon, 05 May 2025 12:58:42 +0000
+Message-ID: <404228.c2850921489@nixpkgs.nixlore.dev>
+In-Reply-To: <404228@nixpkgs.nixlore.dev>
+References: <404228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404363
-X-GitHub-Login: rkunschke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228#issuecomment-2850921489
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-I am using softmaker-office-nx on nixos unstable and plasma 6. The cursor shown in softmakeroffice isn't the breeze one and looks like a placeholder for me. I've compared that with the official fedora package installed in a distrobox. The breeze cursor was applied in that case.
-
-![Image](https://github.com/user-attachments/assets/c717c9b3-af9e-4f89-a105-3f79c0b919ea)
-
-![Image](https://github.com/user-attachments/assets/46c5fc17-ce6c-4eba-8cc3-e7ee3d32d889)
-
-The first image shows how the cursor looks in softmaker office. The second one shows how the cursor should look. I think there might be a missing dependency.
-I've also checked if it's something about plasmas svg cursors. But choosing a pixel-based cursor didn't change anything.
-
-I am not sure if the problem only on KDE (wayland session). If someone uses softmakeroffice on a different DE or on x11 it would be nice to write down if the problem is KDE-specific.
-
-### Steps to reproduce
-
-1. install and open softmakeroffice
-2. The cursor should be different in softmaker office than on other windows.
-
-### Expected behaviour
-
-The system cursor theme should be used by softmakeroffice
-
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.4-cachyos, NixOS, 25.05 (Warbler), 25.05.20250504.979daf3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/n5xdr9b74ni7iiqgbcv636a6d4ywfhbn-source`
-
-### Notify maintainers
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
- There are no maintainers inside the build file. I've notified the last persons who worked on that package.
-@liberodark @GaetanLepage 
-Thank you both for initializing that package and resolving my update request the last time. :)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 404228 --package-regex ffmpeg|(sdl.*)|(SDL.*)`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/404363
+### `aarch64-linux`
+
+  :white_check_mark: 84 packages built:
+
+- SDL (SDL_compat)
+- SDL2 (sdl2-compat)
+- SDL2.dev (sdl2-compat.dev)
+- SDL2_Pango
+- SDL2_Pango.dev
+- SDL2_classic_mixer
+- SDL2_classic_mixer.dev
+- SDL2_classic_mixer_2_0
+- SDL2_classic_mixer_2_0.dev
+- SDL2_gfx
+- SDL2_gfx.dev
+- SDL2_image
+- SDL2_mixer
+- SDL2_mixer.dev
+- SDL2_mixer_2_0
+- SDL2_mixer_2_0.dev
+- SDL2_net
+- SDL2_net.dev
+- SDL2_sound
+- SDL2_ttf
+- SDL_Pango
+- SDL_audiolib
+- SDL_gfx
+- SDL_image
+- SDL_image.dev
+- SDL_mixer
+- SDL_mixer.dev
+- SDL_net
+- SDL_sound
+- SDL_stretch
+- SDL_ttf
+- ffmpeg (ffmpeg_7)
+- ffmpeg-full (ffmpeg_7-full)
+- ffmpeg-full.bin (ffmpeg_7-full.bin)
+- ffmpeg-full.data (ffmpeg_7-full.data)
+- ffmpeg-full.dev (ffmpeg_7-full.dev)
+- ffmpeg-full.doc (ffmpeg_7-full.doc)
+- ffmpeg-full.lib (ffmpeg_7-full.lib)
+- ffmpeg-full.man (ffmpeg_7-full.man)
+- ffmpeg-normalize
+- ffmpeg-normalize.dist
+- ffmpeg.bin (ffmpeg_7.bin)
+- ffmpeg.data (ffmpeg_7.data)
+- ffmpeg.dev (ffmpeg_7.dev)
+- ffmpeg.doc (ffmpeg_7.doc)
+- ffmpeg.lib (ffmpeg_7.lib)
+- ffmpeg.man (ffmpeg_7.man)
+- ffmpeg_4
+- ffmpeg_4-full
+- ffmpeg_4-full.bin
+- ffmpeg_4-full.data
+- ffmpeg_4-full.dev
+- ffmpeg_4-full.doc
+- ffmpeg_4-full.lib
+- ffmpeg_4-full.man
+- ffmpeg_4.bin
+- ffmpeg_4.data
+- ffmpeg_4.dev
+- ffmpeg_4.doc
+- ffmpeg_4.lib
+- ffmpeg_4.man
+- ffmpeg_6
+- ffmpeg_6-full
+- ffmpeg_6-full.bin
+- ffmpeg_6-full.data
+- ffmpeg_6-full.dev
+- ffmpeg_6-full.doc
+- ffmpeg_6-full.lib
+- ffmpeg_6-full.man
+- ffmpeg_6.bin
+- ffmpeg_6.data
+- ffmpeg_6.dev
+- ffmpeg_6.doc
+- ffmpeg_6.lib
+- ffmpeg_6.man
+- sdl-jstest
+- sdl3
+- sdl3-image
+- sdl3-image.dev
+- sdl3-image.lib
+- sdl3-ttf
+- sdl3.dev
+- sdl3.lib
+- sdlpop

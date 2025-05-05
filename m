@@ -1,19 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 2.1.5 -> 2.1.6
-Date: Mon, 05 May 2025 14:53:53 +0000
-Message-ID: <404377.r2815110822@nixpkgs.nixlore.dev>
-In-Reply-To: <404377@nixpkgs.nixlore.dev>
-References: <404377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] k3s: update to latest versions
+Date: Mon, 05 May 2025 14:56:15 +0000
+Message-ID: <404341.c2851277161@nixpkgs.nixlore.dev>
+In-Reply-To: <404341@nixpkgs.nixlore.dev>
+References: <404341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404377#pullrequestreview-2815110822
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404341#issuecomment-2851277161
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Looks like it's just missing `go`, I will run a test

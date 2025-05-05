@@ -1,15 +1,17 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: 137.0.2-1 -> 138.0.1-2
-Date: Mon, 05 May 2025 22:03:46 +0000
-Message-ID: <404019.c2852441778@nixpkgs.nixlore.dev>
-In-Reply-To: <404019@nixpkgs.nixlore.dev>
-References: <404019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ory: 0.3.4 -> v1.1.0
+Date: Mon, 05 May 2025 22:13:42 +0000
+Message-ID: <403778.c2852458717@nixpkgs.nixlore.dev>
+In-Reply-To: <403778@nixpkgs.nixlore.dev>
+References: <403778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404019#issuecomment-2852441778
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403778#issuecomment-2852458717
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5451

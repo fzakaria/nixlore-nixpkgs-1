@@ -1,34 +1,60 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/54] haskell.packages.ghc9102.ghc-lib*: allow ghc-prim == 0.12.0
-Date: Mon, 05 May 2025 12:41:04 +0000
-Message-ID: <404362.patch.e68cfdab68d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/54] haskell.packages.ghc9102.ghcide: patch for changed ghci interface
+Date: Mon, 05 May 2025 12:41:05 +0000
+Message-ID: <404362.patch.09317d97fd05@nixpkgs.nixlore.dev>
 In-Reply-To: <404362@nixpkgs.nixlore.dev>
 References: <404362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404362/commits/e68cfdab68d49b90d2bf43288914cabebe849305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404362/commits/09317d97fd052c431027a009d4b425a69c0434b2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-ghc-9.10.x.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index 0c7ec2f79ec0..dcfa3b8859c0 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -67,8 +67,9 @@ self: super: {
-   # 2025-04-09: jailbreak to allow hedgehog >= 1.5, hspec-hedgehog >=0.2
-   extensions = doJailbreak (doDistribute self.extensions_0_1_0_2);
-   fourmolu = doDistribute self.fourmolu_0_16_0_0;
--  ghc-lib = doDistribute self.ghc-lib_9_10_2_20250503;
--  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_10_2_20250503;
-+  # https://github.com/digital-asset/ghc-lib/issues/600
-+  ghc-lib = doDistribute (doJailbreak self.ghc-lib_9_10_2_20250503);
-+  ghc-lib-parser = doDistribute (doJailbreak self.ghc-lib-parser_9_10_2_20250503);
-   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_10_0_0;
-   htree = doDistribute self.htree_0_2_0_0;
-   ormolu = doDistribute self.ormolu_0_7_7_0;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index dd4378a8bd39..2321fdd060e6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -203,17 +203,26 @@ self: super:
+     disableCabalFlag "auto" super.ghc-lib-parser-ex
+   );
+ 
+-  # Support hie-bios >= 0.15 (unreleased to hackage)
+-  ghcide = appendPatch (pkgs.fetchpatch2 {
+-    name = "ghcide-hie-bios-0.15.patch";
+-    url = "https://github.com/haskell/haskell-language-server/commit/eb06c6f6ad7d7fcc29ff4b62f679f428897147f8.patch";
+-    sha256 = "0im3mf71chsgk787lz942c8zlmq00gfsd5rclprlsncg0zli1whq";
+-    includes = [
+-      "ghcide.cabal"
+-      "**/Diagnostics.hs"
+-    ];
+-    stripLen = 1;
+-  }) super.ghcide;
++  ghcide = appendPatches [
++    # Support ghc == 9.10.2
++    (pkgs.fetchpatch2 {
++      name = "ghcide-ghc-9.10.2.patch";
++      url = "https://github.com/haskell/haskell-language-server/commit/fb17921128bd56ba74872cae9539767e63b9fd79.patch";
++      sha256 = "161kcpfnv3q0n1fgsc0rx2v1rqf16g3pnjqabayym47yg2kp1qiv";
++      stripLen = 1;
++    })
++    # Support hie-bios >= 0.15 (unreleased to hackage)
++    (pkgs.fetchpatch2 {
++      name = "ghcide-hie-bios-0.15.patch";
++      url = "https://github.com/haskell/haskell-language-server/commit/eb06c6f6ad7d7fcc29ff4b62f679f428897147f8.patch";
++      sha256 = "0im3mf71chsgk787lz942c8zlmq00gfsd5rclprlsncg0zli1whq";
++      includes = [
++        "ghcide.cabal"
++        "**/Diagnostics.hs"
++      ];
++      stripLen = 1;
++    })
++  ] super.ghcide;
+ 
+   ###########################################
+   ### END HASKELL-LANGUAGE-SERVER SECTION ###

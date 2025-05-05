@@ -1,192 +1,96 @@
-From: "Stel Clementine" <dev@stelclementine.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] everforest-gtk-theme: update source, parameterize build
-Date: Mon, 05 May 2025 06:58:57 +0000
-Message-ID: <404294.patch.77cb7a87f9b4@nixpkgs.nixlore.dev>
-In-Reply-To: <404294@nixpkgs.nixlore.dev>
-References: <404294@nixpkgs.nixlore.dev>
+Subject: fdroidserver: TypeError when running `fdroid` commands
+Date: Mon, 05 May 2025 07:00:06 +0000
+Message-ID: <404295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404294/commits/77cb7a87f9b41a1f794ee62981d357aa10a0ff87
-X-GitHub-Login: stelcodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404295
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The author of everforest-gtk-theme has many themes which share a common
-build system that has many options for design tweaks and icons. This
-commit copies the work done to the tokyonight-gtk-theme derivation to
-parameterize the build, allowing for much greater customization.
----
- .../ev/everforest-gtk-theme/package.nix       | 153 ++++++++++++++----
- 1 file changed, 121 insertions(+), 32 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ev/everforest-gtk-theme/package.nix b/pkgs/by-name/ev/everforest-gtk-theme/package.nix
-index 5b39290296ee..561b097a66d3 100644
---- a/pkgs/by-name/ev/everforest-gtk-theme/package.nix
-+++ b/pkgs/by-name/ev/everforest-gtk-theme/package.nix
-@@ -2,44 +2,133 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  gnome-shell,
-+  sassc,
-   gnome-themes-extra,
-   gtk-engine-murrine,
-+  unstableGitUpdater,
-+  # By default, install both dark and light themes and icon sets
-+  colorVariants ? [
-+    "dark"
-+    "light"
-+  ],
-+  sizeVariants ? [ "standard" ],
-+  themeVariants ? [ "default" ],
-+  tweakVariants ? [ ],
-+  iconVariants ? [
-+    "dark"
-+    "light"
-+  ],
- }:
- 
--stdenvNoCC.mkDerivation {
-+let
-   pname = "everforest-gtk-theme";
--  version = "0-unstable-2023-03-20";
-+  colorVariantList = [
-+    "dark"
-+    "light"
-+  ];
-+  sizeVariantList = [
-+    "compact"
-+    "standard"
-+  ];
-+  themeVariantList = [
-+    "default"
-+    "green"
-+    "grey"
-+    "orange"
-+    "pink"
-+    "purple"
-+    "red"
-+    "teal"
-+    "yellow"
-+    "all"
-+  ];
-+  tweakVariantList = [
-+    "soft"
-+    "medium"
-+    "black"
-+    "float"
-+    "outline"
-+  ];
-+  iconVariantList = [
-+    "dark"
-+    "light"
-+  ];
-+in
-+lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib.checkListOfEnum
-+  "${pname}: sizeVariants"
-+  sizeVariantList
-+  sizeVariants
-+  lib.checkListOfEnum
-+  "${pname}: themeVariants"
-+  themeVariantList
-+  themeVariants
-+  lib.checkListOfEnum
-+  "${pname}: tweakVariants"
-+  tweakVariantList
-+  tweakVariants
-+  lib.checkListOfEnum
-+  "${pname}: iconVariants"
-+  iconVariantList
-+  iconVariants
- 
--  src = fetchFromGitHub {
--    owner = "Fausto-Korpsvart";
--    repo = "Everforest-GTK-Theme";
--    rev = "8481714cf9ed5148694f1916ceba8fe21e14937b";
--    hash = "sha256-NO12ku8wnW/qMHKxi5TL/dqBxH0+cZbe+fU0iicb9JU=";
--  };
-+  stdenvNoCC.mkDerivation
-+  {
-+    inherit pname;
-+    version = "0-unstable-2025-04-24";
- 
--  propagatedUserEnvPkgs = [
--    gtk-engine-murrine
--  ];
-+    src = fetchFromGitHub {
-+      owner = "Fausto-Korpsvart";
-+      repo = "Everforest-GTK-Theme";
-+      rev = "934ca11a4d38d6ef1f3854bb6950fa559e15e65c";
-+      hash = "sha256-U5Qsr5RH+MfKuPgexAiyQiQfLfLS4cpSJqc/+jX/53s=";
-+    };
- 
--  buildInputs = [
--    gnome-themes-extra
--  ];
-+    propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-+    nativeBuildInputs = [
-+      gnome-shell
-+      sassc
-+    ];
-+    buildInputs = [ gnome-themes-extra ];
-+
-+    dontBuild = true;
-+
-+    passthru.updateScript = unstableGitUpdater { };
-+
-+    # Scanning 60000+ icons can be very slow
-+    dontPatchShebangs = true;
-+
-+    postPatch = ''
-+      patchShebangs themes/install.sh
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/share/themes
-+      cd themes
-+      ./install.sh -n Everforest \
-+      ${lib.optionalString (colorVariants != [ ]) "-c " + toString colorVariants} \
-+      ${lib.optionalString (sizeVariants != [ ]) "-s " + toString sizeVariants} \
-+      ${lib.optionalString (themeVariants != [ ]) "-t " + toString themeVariants} \
-+      ${lib.optionalString (tweakVariants != [ ]) "--tweaks " + toString tweakVariants} \
-+      -d "$out/share/themes"
-+      cd ../icons
-+      ${lib.optionalString (iconVariants != [ ]) ''
-+        mkdir -p $out/share/icons
-+        cp -a ${toString (map (v: "Everforest-${lib.toSentenceCase v}") iconVariants)} $out/share/icons/
-+      ''}
-+      runHook postInstall
-+    '';
-+
-+    # Scanning 60000+ icons can be very slow
-+    dontFixup = true;
- 
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p "$out/share/"{themes,icons}
--    cp -a icons/* "$out/share/icons/"
--    cp -a themes/* "$out/share/themes/"
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    description = "Everforest colour palette for GTK";
--    homepage = "https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ jn-sena ];
--    platforms = platforms.unix;
--  };
--}
-+    meta = with lib; {
-+      description = "Everforest colour palette for GTK";
-+      homepage = "https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme";
-+      license = licenses.gpl3Only;
-+      maintainers = with maintainers; [ jn-sena ];
-+      platforms = platforms.unix;
-+    };
-+  }
+- Stable (24.11)
+
+### Describe the bug
+
+When I run `fdroid` commands, a TypeError is thrown.
+
+### Steps to reproduce
+```shell
+git clone https://gitlab.com/fdroid/fdroiddata.git
+cd fdroiddata
+nix-shell -p fdroidserver --run 'fdroid readmeta'
+```
+### Expected behaviour
+
+Runs the command without an error.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+2025-05-04 23:58:30,981 WARNING: unsafe permissions on 'config.yml' (should be 0600)!
+2025-05-04 23:58:30,981 CRITICAL: Unknown exception found!
+Traceback (most recent call last):
+  File "/nix/store/nml950105spw11fq91k171mgq32d0flz-fdroidserver-2.3a2/bin/.fdroid-wrapped", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/nix/store/nml950105spw11fq91k171mgq32d0flz-fdroidserver-2.3a2/lib/python3.12/site-packages/fdroidserver/__main__.py", line 222, in main
+    raise e
+  File "/nix/store/nml950105spw11fq91k171mgq32d0flz-fdroidserver-2.3a2/lib/python3.12/site-packages/fdroidserver/__main__.py", line 203, in main
+    mod.main()
+  File "/nix/store/nml950105spw11fq91k171mgq32d0flz-fdroidserver-2.3a2/lib/python3.12/site-packages/fdroidserver/readmeta.py", line 30, in main
+    common.read_config()
+  File "/nix/store/nml950105spw11fq91k171mgq32d0flz-fdroidserver-2.3a2/lib/python3.12/site-packages/fdroidserver/common.py", line 544, in read_config
+    fill_config_defaults(config)
+  File "/nix/store/nml950105spw11fq91k171mgq32d0flz-fdroidserver-2.3a2/lib/python3.12/site-packages/fdroidserver/common.py", line 328, in fill_config_defaults
+    exp = expand_path(v)
+          ^^^^^^^^^^^^^^
+  File "/nix/store/nml950105spw11fq91k171mgq32d0flz-fdroidserver-2.3a2/lib/python3.12/site-packages/fdroidserver/common.py", line 320, in expand_path
+    path = os.path.expanduser(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 259, in expanduser
+TypeError: expected str, bytes or os.PathLike object, not dict
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.87, NixOS, 24.11 (Vicuna), 24.11.717296.5630cf13ccea`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - channels(root): `"nixos-24.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+@linsui @jugendhacker
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404295

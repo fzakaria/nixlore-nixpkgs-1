@@ -1,29 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "othercriteria" <othercriteria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `finalAttrs.src.tag` breaks if `src` is overriden to use `rev`
-Date: Thu, 01 May 2025 11:05:16 +0000
-Message-ID: <367739.c2844651906@nixpkgs.nixlore.dev>
-In-Reply-To: <367739@nixpkgs.nixlore.dev>
-References: <367739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.15.0-rc.3 -> 1.17.5
+Date: Mon, 05 May 2025 15:17:51 +0000
+Message-ID: <367769.c2851341556@nixpkgs.nixlore.dev>
+In-Reply-To: <367769@nixpkgs.nixlore.dev>
+References: <367769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367739#issuecomment-2844651906
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367769#issuecomment-2851341556
+X-GitHub-Login: othercriteria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fetchers have two inputs, `tag` and `rev`. No matter how we refer to those inputs, it's bad for overriding. What we actually need is an **output** for the fetcher.
+This change has obsoleted the setup in the docs here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/docs/examples/NVIDIA.md
 
-> I've seen many examples of tags that change format (e.g. from `"v${version}"` to just `version`) but where people forgot to change the format in the changelog. Defining the tag in only one place makes sure the changelog URL stays correct.
+I think it requires at least going to
 
-We have the same problem for `owner` and `repo` etc. - this also exists in two places.
+```
+      [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.nvidia.options]
+      BinaryName = "${pkgs.nvidia-container-toolkit.tools}/bin/nvidia-container-runtime.cdi"
+      SystemdCgroup = false
+```
 
-Thus, I suggest to add some `passthru` arguments to the forge-fetchers:
-- `src.blob` returns `"https://github.com/${owner}/${repo}/blob/${tag or rev}"`.
-- `src.release` returns `"https://github.com/${owner}/${repo}/releases/tag/${tag}"` - or null, when tag is not set
+but I don't seem to be in a fully working setup yet, due to library issues in gpu-operator
 
-We can then use those in the changelog, for example: `changelog = "${finalAttrs.src.blob}/CHANGELOG.md";`
+```
+❯ kubectl logs nvidia-operator-validator-hs5jn -n gpu-operator -c toolkit-validation
+/bin/sh: symbol lookup error: /nix/store/vbrdc5wgzn0w1zdp10xd2favkjn5fk7y-glibc-2.40-66/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE
+```
 
----
-
-Of course, now you say that this is also bad for overriding, because your overridden source might not have `blob` as passthru. But in contrast to `tag` vs `rev`, where you can only specify one of them at the same time, you can add an empty `blob` passthru to your overridden source as well. Also, it's much rarer to override with a different fetcher than with a different revision, I think.
+I found some possibly relevant analysis in https://fangpenlin.com/posts/2025/03/01/nvidia-gpu-on-bare-metal-nixos-k8s-explained/.

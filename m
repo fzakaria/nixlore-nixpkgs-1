@@ -1,35 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labels: fix backport labels for CI workflows
-Date: Mon, 05 May 2025 15:10:34 +0000
-Message-ID: <404395.patch.54331e110177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labels: fix backport labels for CI workflows
+Date: Mon, 05 May 2025 15:11:12 +0000
+Message-ID: <404395.merged.1746457872@nixpkgs.nixlore.dev>
 In-Reply-To: <404395@nixpkgs.nixlore.dev>
 References: <404395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404395/commits/54331e1101775c0e8c0cdc642016ec1a79935cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404395
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke in #402304.
-
-According to the upstream docs it's possible to use the same label
-multiple times, this should work.
----
- .github/labeler-no-sync.yml | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
-index 013156bf26a3..0ae69549d6dc 100644
---- a/.github/labeler-no-sync.yml
-+++ b/.github/labeler-no-sync.yml
-@@ -28,6 +28,8 @@
-       - any-glob-to-any-file:
-         - .github/workflows/*
-         - ci/**/*.*
-+
-+"backport release-24.11":
-   - all:
-     - head-branch:
-       # r-ryantm's branches have this prefix.
+Merged into master as 543f803373886ce68d0bb180aed0d509d9e28c05.

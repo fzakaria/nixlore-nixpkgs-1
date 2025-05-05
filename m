@@ -1,47 +1,104 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hmetis: drop
-Date: Mon, 05 May 2025 13:52:50 +0000
-Message-ID: <404376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hmetis: drop
+Date: Mon, 05 May 2025 13:52:51 +0000
+Message-ID: <404376.patch.128697f058fa@nixpkgs.nixlore.dev>
+In-Reply-To: <404376@nixpkgs.nixlore.dev>
+References: <404376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404376/commits/128697f058fa84f1630ed80458e86f48bf9c49ff
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Upstream is dead so there's no way to download the tarball and use/build the software.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/math/hmetis/default.nix           | 51 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/hmetis/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404376
-base-commit: 3c307089120b2d68aac32bac4c9e0ad402181e3a
+diff --git a/pkgs/applications/science/math/hmetis/default.nix b/pkgs/applications/science/math/hmetis/default.nix
+deleted file mode 100644
+index c8bacea5acb7..000000000000
+--- a/pkgs/applications/science/math/hmetis/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  ghostscript,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "hmetis";
+-  version = "1.5";
+-
+-  src = fetchurl {
+-    url = "http://glaros.dtc.umn.edu/gkhome/fetch/sw/hmetis/hmetis-${version}-linux.tar.gz";
+-    sha256 = "e835a098c046e9c26cecb8addfea4d18ff25214e49585ffd87038e72819be7e1";
+-  };
+-
+-  nativeBuildInputs = [ ghostscript ];
+-
+-  binaryFiles = "hmetis khmetis shmetis";
+-
+-  patchPhase = ''
+-    for binaryfile in $binaryFiles; do
+-      patchelf \
+-        --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2 \
+-        --set-rpath ${stdenv.cc.libc}/lib \
+-        $binaryfile
+-    done
+-  '';
+-
+-  buildPhase = ''
+-    gs -sOutputFile=manual.pdf -sDEVICE=pdfwrite -SNOPAUSE -dBATCH manual.ps
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/doc/hmetis $out/lib
+-    mv $binaryFiles $out/bin
+-    mv manual.pdf $out/share/doc/hmetis
+-    mv libhmetis.a $out/lib
+-  '';
+-
+-  meta = with lib; {
+-    description = "hMETIS is a set of programs for partitioning hypergraphs";
+-    homepage = "http://glaros.dtc.umn.edu/gkhome/metis/hmetis/overview";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    platforms = [
+-      "i686-linux"
+-      "x86_64-linux"
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bbc45db63605..fc011c1a5029 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -832,6 +832,7 @@ mapAliases {
+   HentaiAtHome = hentai-at-home; # Added 2024-06-12
+   hll2390dw-cups = throw "The hll2390dw-cups package was dropped since it was unmaintained."; # Added 2024-06-21
+   hoarder = throw "'hoarder' has been renamed to 'karakeep'"; # Added 2025-04-21
++  hmetis = throw "'hmetis' has been removed as it was unmaintained and the upstream was unavailable"; # Added 2025-05-05
+   hop-cli = throw "hop-cli has been removed as the service has been shut-down"; # Added 2024-08-13
+   hpp-fcl = coal; # Added 2024-11-15
+   ht-rust = throw "'ht-rust' has been renamed to/replaced by 'xh'"; # Converted to throw 2024-10-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d35d3f0b7e8..3a920a31c20a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3172,8 +3172,6 @@ with pkgs;
+ 
+   gemstash = callPackage ../development/tools/gemstash { };
+ 
+-  hmetis = pkgsi686Linux.callPackage ../applications/science/math/hmetis { };
+-
+   libbtbb = callPackage ../development/libraries/libbtbb { };
+ 
+   lpd8editor = libsForQt5.callPackage ../applications/audio/lpd8editor { };

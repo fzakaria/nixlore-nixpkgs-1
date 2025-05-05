@@ -1,27 +1,75 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.sklearn-compat: init at 0.1.3, python3packages.imbalanced-learn: fix build
-Date: Mon, 05 May 2025 02:57:12 +0000
-Message-ID: <392405.rc2072796131@nixpkgs.nixlore.dev>
-In-Reply-To: <392405.rc2072783183@nixpkgs.nixlore.dev>
-References: <392405@nixpkgs.nixlore.dev> <392405.rc2072783183@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 03:14:49 +0000
+Message-ID: <392405.c2849804227@nixpkgs.nixlore.dev>
+In-Reply-To: <392405@nixpkgs.nixlore.dev>
+References: <392405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392405#discussion_r2072796131
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392405#issuecomment-2849804227
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imbalanced-learn/default.nix b/pkgs/development/python-modules/imbalanced-learn/default.nix
-> @@ -60,19 +63,33 @@ buildPythonPackage rec {
-> [...]
-> +    cd $out/${python.sitePackages}
->    '';
->  
->    disabledTestPaths = [
->      # require tensorflow and keras, but we don't want to
->      # add them to nativeCheckInputs just for this tests
->      "imblearn/keras/_generator.py"
-> +    "imblearn/keras/tests/test_generator.py"
+## `nixpkgs-review` result
 
-I have a faint recollection of also thinking that when i read the comment, trying that, and it not working, but I can quickly take another look at it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392405`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.imbalanced-learn
+- python312Packages.imbalanced-learn.dist
+- python312Packages.sklearn-compat
+- python312Packages.sklearn-compat.dist
+- python313Packages.imbalanced-learn
+- python313Packages.imbalanced-learn.dist
+- python313Packages.sklearn-compat
+- python313Packages.sklearn-compat.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.imbalanced-learn
+- python312Packages.imbalanced-learn.dist
+- python312Packages.sklearn-compat
+- python312Packages.sklearn-compat.dist
+- python313Packages.imbalanced-learn
+- python313Packages.imbalanced-learn.dist
+- python313Packages.sklearn-compat
+- python313Packages.sklearn-compat.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.imbalanced-learn
+- python312Packages.imbalanced-learn.dist
+- python312Packages.sklearn-compat
+- python312Packages.sklearn-compat.dist
+- python313Packages.imbalanced-learn
+- python313Packages.imbalanced-learn.dist
+- python313Packages.sklearn-compat
+- python313Packages.sklearn-compat.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.imbalanced-learn
+- python312Packages.imbalanced-learn.dist
+- python312Packages.sklearn-compat
+- python312Packages.sklearn-compat.dist
+- python313Packages.imbalanced-learn
+- python313Packages.imbalanced-learn.dist
+- python313Packages.sklearn-compat
+- python313Packages.sklearn-compat.dist

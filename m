@@ -1,15 +1,19 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monophony: 2.15.0 -> 3.3.2
-Date: Mon, 05 May 2025 13:17:53 +0000
-Message-ID: <398946.c2850982080@nixpkgs.nixlore.dev>
-In-Reply-To: <398946@nixpkgs.nixlore.dev>
-References: <398946@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extensions.ms-dotnettools.csharp: debugging does not start in vscode for dotnet console application
+Date: Mon, 05 May 2025 15:07:38 +0000
+Message-ID: <398984.c2851313105@nixpkgs.nixlore.dev>
+In-Reply-To: <398984@nixpkgs.nixlore.dev>
+References: <398984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398946#issuecomment-2850982080
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398984#issuecomment-2851313105
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, yes, that makes sense, but I would have expected at least some manual testing. I'm not the one who added this upgrade script, otherwise I would have added tests. Like you said, I did not close the last PR. I'll look into properly fixing this package soon, but I'm very busy right now. Thanks.
+Okay, it seems that adding the fixes the .NET binary build does to the self-contained binaries makes `vsdbg` work again:
+
+![Image](https://github.com/user-attachments/assets/cebb5b05-dd08-437a-8df6-ab8298312bb2)
+
+I'll be making a PR to adjust this now.

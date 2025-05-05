@@ -1,40 +1,22 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.albumentations: 2.0.5 -> 2.0.6
-Date: Mon, 05 May 2025 16:18:22 +0000
-Message-ID: <404411.patch.0d18a6c046ad@nixpkgs.nixlore.dev>
-In-Reply-To: <404411@nixpkgs.nixlore.dev>
-References: <404411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3 3.2.12 and sdl2-compat 2.32.56
+Date: Mon, 05 May 2025 16:18:36 +0000
+Message-ID: <404228.rc2073756159@nixpkgs.nixlore.dev>
+In-Reply-To: <404228.rc2073594734@nixpkgs.nixlore.dev>
+References: <404228@nixpkgs.nixlore.dev> <404228.rc2073594734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404411/commits/0d18a6c046ad54f9759f6808d1fad3e3378c11d9
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228#discussion_r2073756159
+X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/albumentations/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+> @@ -69,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      # allow as a drop in replacement for SDL2
+>      # Can be removed after treewide switch from pkg-config to pkgconf
+>      ln -s $dev/lib/pkgconfig/sdl2-compat.pc $dev/lib/pkgconfig/sdl2.pc
+> +    ln -s $dev/lib/pkgconfig/sdl2-compat.pc $dev/lib/pkgconfig/sdl2_compat.pc
 
-diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
-index dec489e20a0b..c20117d3b363 100644
---- a/pkgs/development/python-modules/albumentations/default.nix
-+++ b/pkgs/development/python-modules/albumentations/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "albumentations";
--  version = "2.0.5";
-+  version = "2.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "albumentations-team";
-     repo = "albumentations";
-     tag = version;
--    hash = "sha256-WqU25I1DxBqZAXd2+sNMUv/HOL4towlGTnFnpCGmMgY=";
-+    hash = "sha256-n00WE8RwwLx/vHRkIrOhrampFPVkPhAkS6zZ4XjEHTk=";
-   };
- 
-   patches = [
+I'll remove it

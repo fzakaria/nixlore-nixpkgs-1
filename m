@@ -1,27 +1,26 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ealap" <ealap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: 1.4.3 -> 1.5.1
-Date: Mon, 05 May 2025 18:37:46 +0000
-Message-ID: <404436.rc2073974043@nixpkgs.nixlore.dev>
-In-Reply-To: <404436.patch.5f7fd26d5a99@nixpkgs.nixlore.dev>
-References: <404436@nixpkgs.nixlore.dev> <404436.patch.5f7fd26d5a99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: Add native build using graalvm
+Date: Mon, 05 May 2025 18:37:55 +0000
+Message-ID: <404324.c2851977270@nixpkgs.nixlore.dev>
+In-Reply-To: <404324@nixpkgs.nixlore.dev>
+References: <404324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404436#discussion_r2073974043
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404324#issuecomment-2851977270
+X-GitHub-Login: ealap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/corectrl/package.nix b/pkgs/by-name/co/corectrl/package.nix
-> @@ -18,32 +19,33 @@
-> [...]
->  
->    nativeBuildInputs = [
-> -    extra-cmake-modules
-> -    libsForQt5.wrapQtAppsHook
-> +    cmake
-> +    pkg-config
-> +    polkit
-> +    kdePackages.extra-cmake-modules
+> Also, I saw [someone upstream](https://github.com/apple/pkl/issues/113#issuecomment-2692313632) package it so that the `temurin` requirement is not needed anymore, should we implement that in a seperate PR?
+> 
+> > ```
+> > substituteInPlace buildSrc/build.gradle.kts \ 
+> > --replace-fail "vendor = JvmVendorSpec.ADOPTIUM" "" 
+> > substituteInPlace buildSrc/src/main/kotlin/pklJavaLibrary.gradle.kts \
+> > --replace-fail "vendor = info.jdkVendor" "" 
+> > substituteInPlace buildSrc/src/main/kotlin/BuildInfo.kt \
+> > --replace-fail "vendor.set(jdkVendor)" ""
+> > ```
 
-Are any binaries from these two run at build time? If not, they belong to `buildInputs`
+I can confirm that this works! Could I include here on a separate commit or is it much preferred here to create separate PR?

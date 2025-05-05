@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.akregator: Internal Browser Renderer Is Blank/Corrupted
-Date: Mon, 05 May 2025 05:18:47 +0000
-Message-ID: <404277.c2849939520@nixpkgs.nixlore.dev>
-In-Reply-To: <404277@nixpkgs.nixlore.dev>
-References: <404277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] vencord: 1.11.9 -> 1.12.0
+Date: Mon, 05 May 2025 05:18:58 +0000
+Message-ID: <404280.merged.1746422338@nixpkgs.nixlore.dev>
+In-Reply-To: <404280@nixpkgs.nixlore.dev>
+References: <404280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404277#issuecomment-2849939520
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404280
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like an upstream qtwebengine issue, yes.
+Merged into release-24.11 as 5b35d248e9206c1f3baf8de6a7683fee126364aa.

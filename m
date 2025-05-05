@@ -1,27 +1,27 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
-Date: Mon, 05 May 2025 01:27:35 +0000
-Message-ID: <404027.rc2072769073@nixpkgs.nixlore.dev>
-In-Reply-To: <404027.patch.c4381dafbc17@nixpkgs.nixlore.dev>
-References: <404027@nixpkgs.nixlore.dev> <404027.patch.c4381dafbc17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
+Date: Mon, 05 May 2025 01:30:02 +0000
+Message-ID: <403805.rc2072769670@nixpkgs.nixlore.dev>
+In-Reply-To: <403805.patch.5471af1bc7b0@nixpkgs.nixlore.dev>
+References: <403805@nixpkgs.nixlore.dev> <403805.patch.5471af1bc7b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2072769073
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#discussion_r2072769670
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
-> @@ -0,0 +1,125 @@
+> diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+> @@ -10,49 +10,58 @@
 > [...]
-> +    readline
-> +    zlib
-> +    # TODO: just some hacky tests, remove this later
-> +    extensions
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
+> +    ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+>        Foundation
+>        readline
+>      ];
+>  
+> -  patches = [ ./no-curl-ca.patch ];
+> +  # patches = [ ./no-curl-ca.patch ];
 
-This is handled by https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/cm/cmake/setup-hook.sh#L109C31-L109C48
+remove?

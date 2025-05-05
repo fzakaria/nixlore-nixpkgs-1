@@ -1,45 +1,96 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] ci: allow running jobs locally
-Date: Mon, 05 May 2025 20:02:25 +0000
-Message-ID: <404466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] workflows/lib-tests: rename from eval-lib-tests
+Date: Mon, 05 May 2025 20:02:26 +0000
+Message-ID: <404466.patch.e90894103a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <404466@nixpkgs.nixlore.dev>
+References: <404466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466/commits/e90894103a9d811b90b3e5950e58d8adcaf19334
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The goal is to be able to run `nix-build ci` locally to run (almost) all CI jobs. For contributors, but also for those who work on CI to easily test most of the CI code.
-
-This first step already gets us a good step towards that goal. With the exception of the `nixpks-vet` workflow, which needs more preparation (starting in #405853), the main workflows can now be run with 3 commands:
-- `nix-shell --run treefmt` runs `nixfmt`, `keep-sorted` and `editorconfig-checker`. This was introduced in earlier PRs.
-- `nix-build ci` runs the `check-shell`, `lib-tests`, `manual-nixos`, `manual-nixpkgs`, `nix-parse` jobs just like in CI, but only for the local system, while CI runs some of them on different systems as well.
-- `nix-build ci -A eval.full` runs the eval jobs, as documented in the `ci/eval/README.md` file.
-
-I think it doesn't make sense to run the full eval by default when doing `nix-build ci`, because most people would probably rather let CI do the big eval (?). The same goes for `nix-build ci -A fmt.check`, which runs the formatters - but I think it's more convenient to run the formatters via `treefmt`, which can benefit from caching.
-
-While working on the parse check, I moved the `nix-instantiate` call inside the nix sandbox, thus allowing us to run the minimum nix version without security concerns, as discussed in https://github.com/NixOS/nixpkgs/pull/398122#issuecomment-2800742360. While at it, we also parse with `lix` to make sure the many contributors using that will not suddenly get parse errors eventually (shouldn't happen, but you never know).
-
-## Things done
-
-Ran `nix-build ci --argstr system <system>` for the below platforms.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Test run in a fork's CI.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+They are not really related to eval.yml.
 ---
+ .github/workflows/eval-lib-tests.yml | 31 ----------------------------
+ .github/workflows/lib-tests.yml      | 31 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 31 deletions(-)
+ delete mode 100644 .github/workflows/eval-lib-tests.yml
+ create mode 100644 .github/workflows/lib-tests.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404466
-base-commit: 797c149b3edda00e63ae60499f62fb8979197582
+diff --git a/.github/workflows/eval-lib-tests.yml b/.github/workflows/eval-lib-tests.yml
+deleted file mode 100644
+index 722371ac19a2..000000000000
+--- a/.github/workflows/eval-lib-tests.yml
++++ /dev/null
+@@ -1,31 +0,0 @@
+-name: "Building Nixpkgs lib-tests"
+-
+-on:
+-  pull_request_target:
+-    paths:
+-      - 'lib/**'
+-      - 'maintainers/**'
+-
+-permissions: {}
+-
+-jobs:
+-  get-merge-commit:
+-    uses: ./.github/workflows/get-merge-commit.yml
+-
+-  nixpkgs-lib-tests:
+-    name: nixpkgs-lib-tests
+-    runs-on: ubuntu-24.04
+-    needs: get-merge-commit
+-    if: needs.get-merge-commit.outputs.mergedSha
+-    steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+-        with:
+-          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+-
+-      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+-        with:
+-          extra_nix_config: sandbox = true
+-
+-      - name: Building Nixpkgs lib-tests
+-        run: |
+-          nix-build --arg pkgs "(import ./ci/. {}).pkgs" ./lib/tests/release.nix
+diff --git a/.github/workflows/lib-tests.yml b/.github/workflows/lib-tests.yml
+new file mode 100644
+index 000000000000..722371ac19a2
+--- /dev/null
++++ b/.github/workflows/lib-tests.yml
+@@ -0,0 +1,31 @@
++name: "Building Nixpkgs lib-tests"
++
++on:
++  pull_request_target:
++    paths:
++      - 'lib/**'
++      - 'maintainers/**'
++
++permissions: {}
++
++jobs:
++  get-merge-commit:
++    uses: ./.github/workflows/get-merge-commit.yml
++
++  nixpkgs-lib-tests:
++    name: nixpkgs-lib-tests
++    runs-on: ubuntu-24.04
++    needs: get-merge-commit
++    if: needs.get-merge-commit.outputs.mergedSha
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        with:
++          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
++
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
++        with:
++          extra_nix_config: sandbox = true
++
++      - name: Building Nixpkgs lib-tests
++        run: |
++          nix-build --arg pkgs "(import ./ci/. {}).pkgs" ./lib/tests/release.nix

@@ -1,15 +1,17 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
-Date: Mon, 05 May 2025 18:40:42 +0000
-Message-ID: <404438.patch.58bd00f517c2@nixpkgs.nixlore.dev>
-In-Reply-To: <404438@nixpkgs.nixlore.dev>
-References: <404438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 18:43:41 +0000
+Message-ID: <404226.c2851990680@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404438/commits/58bd00f517c20ee6e39502a5ec7c69ea86f10cb2
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2851990680
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 58bd00f517c20ee6e39502a5ec7c69ea86f10cb2 is a merge and has no patch of its own.]
+> I think this is where I found a different property that contained the correlating luaVersion in luajit in another PR... I'll try to find what property it was.
+
+Should be fixed already. Lux installs luajit packages to a `jit` subdirectory and the mlua feature is `luajit`.

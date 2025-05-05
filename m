@@ -1,25 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] octave: 9.4.0 -> 10.1.0
-Date: Mon, 05 May 2025 09:09:56 +0000
-Message-ID: <394495.c2850372171@nixpkgs.nixlore.dev>
-In-Reply-To: <394495@nixpkgs.nixlore.dev>
-References: <394495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Waveforms
+Date: Mon, 05 May 2025 17:45:17 +0000
+Message-ID: <394237.c2851836884@nixpkgs.nixlore.dev>
+In-Reply-To: <394237@nixpkgs.nixlore.dev>
+References: <394237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394495#issuecomment-2850372171
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237#issuecomment-2851836884
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for doing this @doronbehar. I've been swamped this past month and couldn't get to it. There a whole bunch of outstanding auto-updates to some Octave packages that can be looked at too. Some of these minor version bumps may fix the incompatibilities with Octave 10.
+So I'm able to intercept `opendir` via LD_PRELOAD:
+```
+LD_PRELOAD=$PWD/libredirect.so strace -o file9 ./dwf_test 
+ opendir redirect: /usr/share/digilent/adept/data/ -> /nix/store/0jq08j6niszsyjyqg26sbpsjahxci12q-adept2-runtime-2.27.9/share/digilent/adept/data/
+```
 
-I iterated all `octavePackages` and have updated everything I could. The packages that were marked as broken all had a last commit years ago.
+And with BPF the `openat`, however as it's direct syscall the LD_PRELOAD hook fails:
+```
+sudo bpftrace -e '
+tracepoint:syscalls:sys_enter_openat
+/str(args->filename) == "/usr/share/digilent/waveforms/firmware/EExplorerVmtr.hex"/
+{
+  printf(" openat: %s (pid: %d)\n", str(args->filename), pid);
+}
+'
+Attaching 1 probe...
+openat: /usr/share/digilent/waveforms/firmware/EExplorerVmtr.hex (pid: 2924599)
+openat: /usr/share/digilent/waveforms/firmware/EExplorerVmtr.hex (pid: 2924875)
 
-> Perhaps we should use a predicate function to mark if an octave package is broken? Something like
-> 
-> ```nix
-> meta.broken = version-greater 10 (packageVersion finalOctave)
-> ```
-
-That looks nice, but TBH it looks a bit tricky and I don't have time to try it out in the near future.
+```

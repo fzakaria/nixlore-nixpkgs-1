@@ -1,39 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2: 2.32.54 -> 2.32.56
-Date: Mon, 05 May 2025 05:57:09 +0000
-Message-ID: <404288.patch.9c690c06d80c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: 2.32.54 -> 2.32.56
+Date: Mon, 05 May 2025 05:58:25 +0000
+Message-ID: <404288.c2849984349@nixpkgs.nixlore.dev>
 In-Reply-To: <404288@nixpkgs.nixlore.dev>
 References: <404288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404288/commits/9c690c06d80c282555b5a53b849474fc3ee83bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404288#issuecomment-2849984349
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/libsdl-org/sdl2-compat/releases/tag/release-2.32.56
----
- pkgs/by-name/sd/sdl2-compat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think it depends on `SDL3` update I have locally:
 
-diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
-index 23da12cc8057..807af8db75fa 100644
---- a/pkgs/by-name/sd/sdl2-compat/package.nix
-+++ b/pkgs/by-name/sd/sdl2-compat/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl2-compat";
--  version = "2.32.54";
-+  version = "2.32.56";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "sdl2-compat";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-tkiKJ/YPipeqAiioWZKlL1dXKPnvbW57v97rtITpV0Y=";
-+    hash = "sha256-Xg886KX54vwGANIhTAFslzPw/sZs2SvpXzXUXcOKgMs=";
-   };
- 
-   nativeBuildInputs = [
+```
+sdl2-compat> /build/source/src/sdl2_compat.c: In function 'Event3to2':
+sdl2-compat> /build/source/src/sdl2_compat.c:2339:37: error: 'SDL_MouseWheelEvent' has no member named 'integer_x'
+sdl2-compat>  2339 |             wheel->x = event3->wheel.integer_x;
+sdl2-compat>       |                                     ^
+sdl2-compat> /build/source/src/sdl2_compat.c:2340:37: error: 'SDL_MouseWheelEvent' has no member named 'integer_y'
+sdl2-compat>  2340 |             wheel->y = event3->wheel.integer_y;
+sdl2-compat>       |                                     ^
+```
+
+Converting to draft.

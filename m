@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-05-03
-Date: Mon, 05 May 2025 19:00:01 +0000
-Message-ID: <401828.c2852033057@nixpkgs.nixlore.dev>
-In-Reply-To: <401828@nixpkgs.nixlore.dev>
-References: <401828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
+Date: Mon, 05 May 2025 19:36:57 +0000
+Message-ID: <401807.c2852132507@nixpkgs.nixlore.dev>
+In-Reply-To: <401807@nixpkgs.nixlore.dev>
+References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401828#issuecomment-2852033057
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2852132507
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- NixOS/nixpkgs#404445
+Can you please rebase on top of master now that https://github.com/NixOS/nixpkgs/pull/404351 has been merged?
+
+edit: let's wait for https://github.com/NixOS/nixpkgs/pull/404462
+
+edit: both in :)

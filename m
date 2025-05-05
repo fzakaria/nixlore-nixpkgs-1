@@ -1,30 +1,43 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci/OWNERS: add warp-terminal maintainers as they were not getting pings previously
-Date: Mon, 05 May 2025 22:40:44 +0000
-Message-ID: <404505.patch.de3a96102ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <404505@nixpkgs.nixlore.dev>
-References: <404505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 22:40:51 +0000
+Message-ID: <404226.c2852519838@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404505/commits/de3a96102ae3dd159d208b8ec97c162095b644c9
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2852519838
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
----
- ci/OWNERS | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 13b5c0ac4f0a..5d517e0c4da4 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -472,3 +472,6 @@ pkgs/by-name/oc/octodns/ @anthonyroussel
- 
- # Teleport
- pkgs/servers/teleport   @arianvp @justinas @sigma @tomberek @freezeboy @techknowlogick @JuliusFreudenberger
-+
-+# Warp-terminal
-+pkgs/by-name/wa/warp-terminal/  @emilytrau @imadnyc @donteatoreo @johnrtitor
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404226`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli

@@ -1,32 +1,96 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] workflows/backport: fix typo
-Date: Mon, 05 May 2025 16:00:58 +0000
-Message-ID: <404407.patch.e4b08dffa873@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build(deps): bump actions/create-github-app-token from 2.0.2 to 2.0.6
+Date: Mon, 05 May 2025 16:00:59 +0000
+Message-ID: <404407.patch.70e4701847c5@nixpkgs.nixlore.dev>
 In-Reply-To: <404407@nixpkgs.nixlore.dev>
 References: <404407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404407/commits/e4b08dffa873444e66736640f389aa079f1dd8aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404407/commits/70e4701847c510f0802970c13768b6607db2d777
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50f6847c351f5d9f77a3298a1389c3cbb7c04352)
+Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 2.0.2 to 2.0.6.
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Commits](https://github.com/actions/create-github-app-token/compare/3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5...df432ceedc7162793a195dd1713ff69aefc7379e)
+
 ---
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-version: 2.0.6
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit 77ea92cfca273e4adc3fa01d01506676cc1fe009)
+---
+ .github/workflows/backport.yml       | 2 +-
+ .github/workflows/codeowners-v2.yml  | 4 ++--
+ .github/workflows/eval.yml           | 2 +-
+ .github/workflows/periodic-merge.yml | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index a38150e470b3..2231dafff20a 100644
+index 2231dafff20a..6621fd8ec8c8 100644
 --- a/.github/workflows/backport.yml
 +++ b/.github/workflows/backport.yml
-@@ -43,7 +43,7 @@ jobs:
-             Bot-based backport to `${target_branch}`, triggered by a label in #${pull_number}.
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
++      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index 831a58fdd74a..37e269c9c8bb 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -63,7 +63,7 @@ jobs:
+       - name: Build codeowners validator
+         run: nix-build base/ci -A codeownersValidator
  
-             * [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
--              * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-+              * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+-      - uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
++      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_RO_APP_ID }}
+@@ -98,7 +98,7 @@ jobs:
+       # This is intentional, because we need to request the review of owners as declared in the base branch.
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
  
-       - name: "Add 'has: port to stable' label"
-         if: steps.backport.outputs.created_pull_numbers != ''
+-      - uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
++      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_APP_ID }}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index abed73db63e4..15dfedb1fb55 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -244,7 +244,7 @@ jobs:
+     steps:
+       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
+       # Can't use the token received from permissions above, because it can't get enough permissions
+-      - uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
++      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_APP_ID }}
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+index 4a083b050e22..7b0bb953da73 100644
+--- a/.github/workflows/periodic-merge.yml
++++ b/.github/workflows/periodic-merge.yml
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
++      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}

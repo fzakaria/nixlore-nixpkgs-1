@@ -1,47 +1,48 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-utils.buildVscodeExtension: set passthru.updateScript default to vscode-extension-update-script
-Date: Mon, 05 May 2025 22:37:31 +0000
-Message-ID: <404503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-utils.buildVscodeExtension: set passthru.updateScript default to vscode-extension-update-script
+Date: Mon, 05 May 2025 22:37:32 +0000
+Message-ID: <404503.patch.ee87d6ee0d70@nixpkgs.nixlore.dev>
+In-Reply-To: <404503@nixpkgs.nixlore.dev>
+References: <404503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404503/commits/ee87d6ee0d7015ee0c11926543bedc39795d36ac
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This script has been in use for some time, and I think it can now be set as the default to reduce the maintenance burden on maintainers. It is used in #396204 #395472. It was used in the following bulk updates #399772 #396986
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/vscode-utils.nix       | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404503
-base-commit: 971434e9eb625c9a7dbaed4df8e54e8ad7d34bba
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+index 8d1e2392c0c1..f0e8b1ef6305 100644
+--- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
++++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+@@ -7,6 +7,7 @@
+   vscode,
+   unzip,
+   jq,
++  vscode-extension-update-script,
+ }:
+ let
+   buildVscodeExtension = lib.extendMkDerivation {
+@@ -40,9 +41,14 @@ let
+       {
+         pname = "vscode-extension-${pname}";
+ 
+-        passthru = passthru // {
+-          inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
+-        };
++        passthru =
++          {
++            updateScript = vscode-extension-update-script { };
++          }
++          // passthru
++          // {
++            inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
++          };
+ 
+         inherit
+           configurePhase

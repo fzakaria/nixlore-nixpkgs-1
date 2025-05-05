@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kraken2: init at 2.1.5
-Date: Mon, 05 May 2025 04:49:43 +0000
-Message-ID: <402555.r2813794705@nixpkgs.nixlore.dev>
-In-Reply-To: <402555@nixpkgs.nixlore.dev>
-References: <402555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.11.1 -> 2.11.2
+Date: Mon, 05 May 2025 06:22:22 +0000
+Message-ID: <402107.c2850018513@nixpkgs.nixlore.dev>
+In-Reply-To: <402107@nixpkgs.nixlore.dev>
+References: <402107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402555#pullrequestreview-2813794705
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402107#issuecomment-2850018513
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+closing in favor of https://github.com/NixOS/nixpkgs/pull/404290

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parfive: disable failing test
-Date: Mon, 05 May 2025 07:26:14 +0000
-Message-ID: <404201.merged.1746429974@nixpkgs.nixlore.dev>
-In-Reply-To: <404201@nixpkgs.nixlore.dev>
-References: <404201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firezone: bump GUI-client, headless-client and Gateway
+Date: Mon, 05 May 2025 07:28:50 +0000
+Message-ID: <404258.c2850138561@nixpkgs.nixlore.dev>
+In-Reply-To: <404258@nixpkgs.nixlore.dev>
+References: <404258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404201
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404258#issuecomment-2850138561
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2fcd3c67464e30282bf737fccc6b3804f690139.
+They are already automated, but it usually takes a few days for the ryantm bot to create the PR

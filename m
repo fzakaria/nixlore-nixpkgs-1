@@ -1,27 +1,26 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.mne: 1.9.0 -> 1.9.0-unstable-2025-05-01, unbreak
-Date: Mon, 05 May 2025 14:54:05 +0000
-Message-ID: <403725.rc2073612553@nixpkgs.nixlore.dev>
-In-Reply-To: <403725.rc2073571229@nixpkgs.nixlore.dev>
-References: <403725@nixpkgs.nixlore.dev> <403725.rc2073571229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: 0.5.1 -> 0.6.1
+Date: Mon, 05 May 2025 15:02:49 +0000
+Message-ID: <404050.c2851299300@nixpkgs.nixlore.dev>
+In-Reply-To: <404050@nixpkgs.nixlore.dev>
+References: <404050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403725#discussion_r2073612553
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404050#issuecomment-2851299300
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mne/default.nix b/pkgs/development/python-modules/mne/default.nix
-> @@ -18,26 +18,38 @@
-> [...]
-> +    hash = "sha256-BCLejk0sVym+HRCfnTl5LTOGUMrQdxZbqhrCnIpzsvM=";
->    };
->  
-> +  env.SETUPTOOLS_SCM_PRETEND_VERSION = stableVersion;
-> +
->    postPatch = ''
->      substituteInPlace pyproject.toml  \
->        --replace-fail "--cov-report=" ""  \
+## `nixpkgs-review` result
 
-Never mind, just realized this isn't part of the PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404050`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opkssh

@@ -1,19 +1,27 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] LPCNet: 0.5 -> 0.5-unstable-2025-01-19
-Date: Mon, 05 May 2025 14:26:50 +0000
-Message-ID: <404338.c2851191104@nixpkgs.nixlore.dev>
-In-Reply-To: <404338@nixpkgs.nixlore.dev>
-References: <404338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/k3b: remove module as obsolete"
+Date: Mon, 05 May 2025 14:26:59 +0000
+Message-ID: <404257.rc2073561234@nixpkgs.nixlore.dev>
+In-Reply-To: <404257.rc2073028107@nixpkgs.nixlore.dev>
+References: <404257@nixpkgs.nixlore.dev> <404257.rc2073028107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404338#issuecomment-2851191104
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404257#discussion_r2073561234
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the offending test: https://github.com/drowe67/LPCNet/blob/v0.5/CMakeLists.txt#L220
+> diff --git a/nixos/modules/programs/k3b.nix b/nixos/modules/programs/k3b.nix
+> @@ -1,11 +1,53 @@
+> [...]
+> +  options.programs.k3b = {
+> +    enable = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      description = ''
+> +        Whether to enable k3b, the KDE disk burning application.
+> +
+> +        Additionally to installing `k3b` enabling this will
 
-It is used unconditionally and so I think we should add definitely add it to `nativeCheckInputs`.
-
-I am confused about why the test passes on `x86_64-linux` despite `sox` not being part of the build closure.
+Ew.

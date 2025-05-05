@@ -1,47 +1,46 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/initrd-ssh: include sshd-auth binary in initrd
-Date: Mon, 05 May 2025 15:13:27 +0000
-Message-ID: <404396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/initrd-ssh: include sshd-auth binary in initrd
+Date: Mon, 05 May 2025 15:13:28 +0000
+Message-ID: <404396.patch.3b42616f4b38@nixpkgs.nixlore.dev>
+In-Reply-To: <404396@nixpkgs.nixlore.dev>
+References: <404396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404396/commits/3b42616f4b389f54960825f5bc912c10cd848052
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The upgrade to openssh 10.x (#397626) broke the initrd-ssh module, because it introduced the new sshd-auth binary which is now required for sshd to start up.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/initrd-ssh.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404396
-base-commit: 2bbb3ff841a34848018c1f0c42faf5630c1a9d63
+diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
+index 474f89e1ccf3..76d036766101 100644
+--- a/nixos/modules/system/boot/initrd-ssh.nix
++++ b/nixos/modules/system/boot/initrd-ssh.nix
+@@ -210,6 +210,7 @@ in
+           }
+ 
+           ${optionalString (!config.boot.initrd.systemd.enable) ''
++            SshdAuthPath /bin/sshd-auth
+             SshdSessionPath /bin/sshd-session
+           ''}
+ 
+@@ -239,6 +240,7 @@ in
+ 
+       boot.initrd.extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
+         copy_bin_and_libs ${package}/bin/sshd
++        copy_bin_and_libs ${package}/libexec/sshd-auth
+         copy_bin_and_libs ${package}/libexec/sshd-session
+         cp -pv ${pkgs.glibc.out}/lib/libnss_files.so.* $out/lib
+       '';
+@@ -328,6 +330,7 @@ in
+         };
+         storePaths = [
+           "${package}/bin/sshd"
++          "${package}/libexec/sshd-auth"
+           "${package}/libexec/sshd-session"
+         ];
+ 

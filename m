@@ -1,13 +1,13 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: 137.0.2-1 -> 138.0.1-2
-Date: Mon, 05 May 2025 22:18:06 +0000
-Message-ID: <404019.c2852470518@nixpkgs.nixlore.dev>
-In-Reply-To: <404019@nixpkgs.nixlore.dev>
-References: <404019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: 1.90.1-61364 -> 1.91.2-62278
+Date: Mon, 05 May 2025 22:25:13 +0000
+Message-ID: <403919.c2852486698@nixpkgs.nixlore.dev>
+In-Reply-To: <403919@nixpkgs.nixlore.dev>
+References: <403919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404019#issuecomment-2852470518
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403919#issuecomment-2852486698
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
+Command: `nixpkgs-review pr 403919`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- librewolf-bin
-- librewolf-bin-unwrapped
+- arc-browser
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arc-browser

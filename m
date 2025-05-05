@@ -1,52 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python313Packages.pynamodb: 6.0.1 -> 6.0.2
-Date: Mon, 05 May 2025 23:39:57 +0000
-Message-ID: <404517.patch.8bef281794cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python313Packages.moto: 5.1.1 -> 5.1.4
+Date: Mon, 05 May 2025 23:39:58 +0000
+Message-ID: <404517.patch.6e288d877267@nixpkgs.nixlore.dev>
 In-Reply-To: <404517@nixpkgs.nixlore.dev>
 References: <404517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404517/commits/8bef281794cdd31d42051e4974ce43a5a882d1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404517/commits/6e288d877267319c18a2b53e778389c49af69bcc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pynamodb/PynamoDB/compare/refs/tags/6.0.1...refs/tags/6.0.2
+Diff: https://github.com/getmoto/moto/compare/refs/tags/5.1.1...refs/tags/5.1.4
 
-Changelog: https://github.com/pynamodb/PynamoDB/releases/tag/6.0.2
+Changelog: https://github.com/getmoto/moto/blob/5.1.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/pynamodb/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/moto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynamodb/default.nix b/pkgs/development/python-modules/pynamodb/default.nix
-index dfccf2bad32e..aeabc70b8688 100644
---- a/pkgs/development/python-modules/pynamodb/default.nix
-+++ b/pkgs/development/python-modules/pynamodb/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index ec8898371c8f..c282a30c8601 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -37,7 +37,7 @@
  
  buildPythonPackage rec {
-   pname = "pynamodb";
--  version = "6.0.1";
-+  version = "6.0.2";
+   pname = "moto";
+-  version = "5.1.1";
++  version = "5.1.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "pynamodb";
-     repo = "PynamoDB";
+   disabled = pythonOlder "3.8";
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     owner = "getmoto";
+     repo = "moto";
      tag = version;
--    hash = "sha256-OcrES+1F95KjhRXpEukzbuDfTXU4hyJqxGjD1xMcdKE=";
-+    hash = "sha256-i4cO1fzERKHJW2Ym0ogc2YID3IXVpBVDE33UumxvvHE=";
+-    hash = "sha256-KMIOLM7KQqF2JwYWHWAD9GVKRTd2adVBubwWrnlHGoQ=";
++    hash = "sha256-bDRd1FTBpv6t2j8cBzcYiK4B0F4sLcoW9K0Wnd0oo+4=";
    };
  
-   build-system = [ setuptools ];
-@@ -57,6 +57,8 @@ buildPythonPackage rec {
-     # require a local dynamodb instance
-     "test_create_table"
-     "test_create_table__incompatible_indexes"
-+    # https://github.com/pynamodb/PynamoDB/issues/1265
-+    "test_connection_make_api_call__binary_attributes"
-   ];
- 
-   meta = with lib; {
+   build-system = [

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_gssapi: correct Debian patch URL
-Date: Mon, 05 May 2025 07:55:41 +0000
-Message-ID: <404293.merged.1746431741@nixpkgs.nixlore.dev>
-In-Reply-To: <404293@nixpkgs.nixlore.dev>
-References: <404293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 0.51.0 -> 0.51.1
+Date: Mon, 05 May 2025 07:56:15 +0000
+Message-ID: <404115.merged.1746431775@nixpkgs.nixlore.dev>
+In-Reply-To: <404115@nixpkgs.nixlore.dev>
+References: <404115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404293
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404115
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 57a868c03dee585126691f36ae5cb06f4b4d2ae6.
+Merged into master as 1e06ca4eb57a9d0eaca230ed8157cd24517f21f6.

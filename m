@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdl: suppress gcc14 warning
-Date: Mon, 05 May 2025 13:40:47 +0000
-Message-ID: <404197.merged.1746452447@nixpkgs.nixlore.dev>
-In-Reply-To: <404197@nixpkgs.nixlore.dev>
-References: <404197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: remove
+Date: Mon, 05 May 2025 13:42:18 +0000
+Message-ID: <404374.r2814865741@nixpkgs.nixlore.dev>
+In-Reply-To: <404374@nixpkgs.nixlore.dev>
+References: <404374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404197
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404374#pullrequestreview-2814865741
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb672a7674e6e2a557cc709d76dd0277f3623f3d.
+Approved.
+
+The service is not, and will not be useful again so lets indeed drop the package!
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

@@ -1,47 +1,163 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: nixos/services.journald: add settings option and depricate extraConfig
-Date: Mon, 05 May 2025 19:01:41 +0000
-Message-ID: <404446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services.journald: add settings option and depricate extraConfig
+Date: Mon, 05 May 2025 19:01:42 +0000
+Message-ID: <404446.patch.0cd28d374c19@nixpkgs.nixlore.dev>
+In-Reply-To: <404446@nixpkgs.nixlore.dev>
+References: <404446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404446/commits/0cd28d374c19b688ef4c89066a9518f97ac075e6
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-make it easier to modulize journald config
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/system/boot/systemd/journald.nix  | 72 +++++++++++++------
+ 1 file changed, 51 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404446
-base-commit: dc8152a2145919b8f6c9c18e0c24ca68ddf45296
+diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+index c30630e04e4b..bf193829664f 100644
+--- a/nixos/modules/system/boot/systemd/journald.nix
++++ b/nixos/modules/system/boot/systemd/journald.nix
+@@ -7,6 +7,25 @@
+ }:
+ let
+   cfg = config.services.journald;
++  format = pkgs.formats.systemd;
++
++  journaldSettings = {
++    Journal =
++      cfg.settings
++      // {
++        Storage = cfg.storage;
++        RateLimitInterval = cfg.rateLimitInterval;
++        RateLimitBurst = toString cfg.rateLimitBurst;
++        Audit = utils.systemdUtils.lib.toOption cfg.audit;
++      }
++      // lib.optional (cfg.console != "") {
++        ForwardToConsole = "yes";
++        TTYPath = cfg.console;
++      }
++      // lib.optional cfg.forwardToSyslog {
++        ForwardToSyslog = "yes";
++      };
++  };
+ in
+ {
+   imports = [
+@@ -16,14 +35,14 @@ in
+     )
+   ];
+ 
+-  options = {
+-    services.journald.console = lib.mkOption {
++  options.services.journald = {
++    console = lib.mkOption {
+       default = "";
+       type = lib.types.str;
+       description = "If non-empty, write log messages to the specified TTY device.";
+     };
+ 
+-    services.journald.rateLimitInterval = lib.mkOption {
++    rateLimitInterval = lib.mkOption {
+       default = "30s";
+       type = lib.types.str;
+       description = ''
+@@ -39,7 +58,7 @@ in
+       '';
+     };
+ 
+-    services.journald.storage = lib.mkOption {
++    storage = lib.mkOption {
+       default = "persistent";
+       type = lib.types.enum [
+         "persistent"
+@@ -53,7 +72,7 @@ in
+       '';
+     };
+ 
+-    services.journald.rateLimitBurst = lib.mkOption {
++    rateLimitBurst = lib.mkOption {
+       default = 10000;
+       type = lib.types.int;
+       description = ''
+@@ -78,7 +97,7 @@ in
+       '';
+     };
+ 
+-    services.journald.audit = lib.mkOption {
++    audit = lib.mkOption {
+       default = null;
+       type = lib.types.nullOr lib.types.bool;
+       description = ''
+@@ -95,17 +114,35 @@ in
+       '';
+     };
+ 
+-    services.journald.extraConfig = lib.mkOption {
++    settings = lib.mkOption {
++      default = { };
++      description = ''
++        Configuration for systemd-journald. See {manpage}`journald.conf(5)`
++        for available options.
++
++        Note that the dedicated options like {option}`services.journald.storage` will
++        take precedence over the values specified here.
++      '';
++      type = lib.types.submodule {
++        freeformType = format.type;
++        options = { };
++      };
++    };
++
++    extraConfig = lib.mkOption {
+       default = "";
+       type = lib.types.lines;
+       example = "Storage=volatile";
+-      description = ''
++      description = lib.mdDoc ''
+         Extra config options for systemd-journald. See {manpage}`journald.conf(5)`
+         for available options.
++
++        Note: This option is deprecated. Please use {option}`services.journald.settings`
++        instead, which supports proper type checking and option merging.
+       '';
+     };
+ 
+-    services.journald.forwardToSyslog = lib.mkOption {
++    forwardToSyslog = lib.mkOption {
+       default = config.services.rsyslogd.enable || config.services.syslog-ng.enable;
+       defaultText = lib.literalExpression "services.rsyslogd.enable || services.syslog-ng.enable";
+       type = lib.types.bool;
+@@ -116,6 +153,10 @@ in
+   };
+ 
+   config = {
++    warnings =
++      lib.optional (cfg.extraConfig != "")
++        "The option 'services.journald.extraConfig' is deprecated. Please use 'services.journald.settings' instead.";
++
+     systemd.additionalUpstreamSystemUnits =
+       [
+         "systemd-journald.socket"
+@@ -140,18 +181,7 @@ in
+ 
+     environment.etc = {
+       "systemd/journald.conf".text = ''
+-        [Journal]
+-        Storage=${cfg.storage}
+-        RateLimitInterval=${cfg.rateLimitInterval}
+-        RateLimitBurst=${toString cfg.rateLimitBurst}
+-        ${lib.optionalString (cfg.console != "") ''
+-          ForwardToConsole=yes
+-          TTYPath=${cfg.console}
+-        ''}
+-        ${lib.optionalString (cfg.forwardToSyslog) ''
+-          ForwardToSyslog=yes
+-        ''}
+-        Audit=${utils.systemdUtils.lib.toOption cfg.audit}
++        ${format.generate "journald.conf" journaldSettings}
+         ${cfg.extraConfig}
+       '';
+     };

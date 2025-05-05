@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.k3s: There is no way of uninstalling, breaking reproducibility
-Date: Mon, 05 May 2025 18:07:27 +0000
-Message-ID: <404216.c2851897322@nixpkgs.nixlore.dev>
-In-Reply-To: <404216@nixpkgs.nixlore.dev>
-References: <404216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcgroup: fix static build
+Date: Mon, 05 May 2025 18:08:03 +0000
+Message-ID: <404243.rc2073931423@nixpkgs.nixlore.dev>
+In-Reply-To: <404243.patch.deb0b2908f17@nixpkgs.nixlore.dev>
+References: <404243@nixpkgs.nixlore.dev> <404243.patch.deb0b2908f17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404216#issuecomment-2851897322
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2073931423
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it should be more of an interactive cli command that performs the reset because it's unclear to me what the semantic of a clusterReset option would be. Also feels a bit dangerous if someone rollsback to an older generation with this flag enabled.
+> diff --git a/pkgs/by-name/li/libcgroup/package.nix b/pkgs/by-name/li/libcgroup/package.nix
+> @@ -21,15 +23,30 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  configureFlags =
+> +    [
+> +      (lib.enableFeature enableSystemd "systemd")
+> +    ]
+> +    # implicit declaration of function 'rpl_malloc', ; did you mean 'realloc'
+> +    #
+> +    # It looks like in case of cross-compilation, autoconf assumes that malloc of the
+
+Shouldn't this be a broader check that also catches other cross-compilation methods?

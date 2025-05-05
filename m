@@ -1,15 +1,22 @@
-From: "koffydrop" <koffydrop@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushellPlugins.semver: init at 0.11.4
-Date: Mon, 05 May 2025 01:17:59 +0000
-Message-ID: <404014.c2849685048@nixpkgs.nixlore.dev>
-In-Reply-To: <404014@nixpkgs.nixlore.dev>
-References: <404014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.mne: 1.9.0 -> 1.9.0-unstable-2025-05-01, unbreak
+Date: Mon, 05 May 2025 01:21:02 +0000
+Message-ID: <403725.rc2072767435@nixpkgs.nixlore.dev>
+In-Reply-To: <403725.patch.a32bcc1665ad@nixpkgs.nixlore.dev>
+References: <403725@nixpkgs.nixlore.dev> <403725.patch.a32bcc1665ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404014#issuecomment-2849685048
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403725#discussion_r2072767435
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It didn't even occur to me, I can certainly make those changes.
+> diff --git a/pkgs/development/python-modules/mne/default.nix b/pkgs/development/python-modules/mne/default.nix
+> @@ -78,6 +90,15 @@ buildPythonPackage rec {
+>      "test_plotting_scalebars"
+>      # tries to write a datetime object to hdf5, which fails:
+>      "test_hitachi_basic"
+> +    # flaky
+
+~~since we have urls to bug reports upstream, it would make sense to link to them here so that we know when to clean up skips.~~ Nevermind, I misinterpreted what we have. It's just vibes in comments. :)

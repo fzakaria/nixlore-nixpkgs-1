@@ -1,50 +1,46 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.11] rke2: update to latest versions
-Date: Mon, 05 May 2025 12:30:59 +0000
-Message-ID: <404357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rke2_stable: 1.31.7+rke2r1 -> 1.31.8+rke2r1
+Date: Mon, 05 May 2025 12:31:00 +0000
+Message-ID: <404357.patch.80873b692a54@nixpkgs.nixlore.dev>
+In-Reply-To: <404357@nixpkgs.nixlore.dev>
+References: <404357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404357/commits/80873b692a54c8586c37cc899c7201e515bbc7be
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- rke2_stable: 1.31.7+rke2r1 -> 1.31.8+rke2r1
-- rke2_latest: 1.32.3+rke2r1 -> 1.32.4+rke2r1
-
-@zimbatm @stefan-bordei
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/rancher/rke2/releases/tag/v1.31.8%2Brke2r1
 ---
+ .../networking/cluster/rke2/stable/versions.nix  | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404357
-base-commit: 62756f4191e2804ebb8062211dddc28e9b1ab569
+diff --git a/pkgs/applications/networking/cluster/rke2/stable/versions.nix b/pkgs/applications/networking/cluster/rke2/stable/versions.nix
+index bc94b035fd06..cd45034bc8b8 100644
+--- a/pkgs/applications/networking/cluster/rke2/stable/versions.nix
++++ b/pkgs/applications/networking/cluster/rke2/stable/versions.nix
+@@ -1,14 +1,14 @@
+ {
+-  rke2Version = "1.31.7+rke2r1";
+-  rke2Commit = "7b18bda1c5ec1e110cec206f9163f6aba3a2154d";
+-  rke2TarballHash = "sha256-u7U5eGLTrm1mxatl3v4iCBzw/Rin8wlndSs/OKLWtiw=";
+-  rke2VendorHash = "sha256-UiFpAZHic2GVvdW4RDJxH2j5N2x8ec43YFfvBDR4fyM=";
+-  k8sVersion = "v1.31.7";
+-  k8sImageTag = "v1.31.7-rke2r1-build20250312";
+-  etcdVersion = "v3.5.19-k3s1-build20250306";
++  rke2Version = "1.31.8+rke2r1";
++  rke2Commit = "f598b218a6f58bd566d6d757a352efb8260de42e";
++  rke2TarballHash = "sha256-RwgIE2l0e6WYI6CLYwwdPFzcjKwUpr5NcQ5eFctZBYc=";
++  rke2VendorHash = "sha256-PwNzAA+1qWw8me3SXI+97B/c6qo2QsE/5n+3uPUVLCM=";
++  k8sVersion = "v1.31.8";
++  k8sImageTag = "v1.31.8-rke2r1-build20250423";
++  etcdVersion = "v3.5.21-k3s1-build20250411";
+   pauseVersion = "3.6";
+   ccmVersion = "v1.31.2-0.20241016053446-0955fa330f90-build20241016";
+-  dockerizedVersion = "v1.31.7-rke2r1";
++  dockerizedVersion = "v1.31.8-rke2r1";
+   golangVersion = "go1.23.6";
+   eol = "2025-10-28";
+ }

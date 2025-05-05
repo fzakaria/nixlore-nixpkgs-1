@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluebubbles: init at 1.15.4
-Date: Mon, 05 May 2025 20:49:18 +0000
-Message-ID: <404147.r2816056212@nixpkgs.nixlore.dev>
-In-Reply-To: <404147@nixpkgs.nixlore.dev>
-References: <404147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.loopy: 2024.1 -> 2025.1
+Date: Mon, 05 May 2025 20:49:52 +0000
+Message-ID: <404179.rc2074167408@nixpkgs.nixlore.dev>
+In-Reply-To: <404179.rc2074158569@nixpkgs.nixlore.dev>
+References: <404179@nixpkgs.nixlore.dev> <404179.rc2074158569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404147#pullrequestreview-2816056212
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404179#discussion_r2074167408
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/constantdict/default.nix b/pkgs/development/python-modules/constantdict/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    hatchling
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "constantdict"
+> +  ];
+> +
+> +  # Hash value equals on each Python execution in sandbox environment
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Any suggestion for how to rephrase it.

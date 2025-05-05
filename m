@@ -1,15 +1,24 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrct2: 0.4.21 -> 0.4.22
-Date: Mon, 05 May 2025 06:37:38 +0000
-Message-ID: <404200.c2850044657@nixpkgs.nixlore.dev>
-In-Reply-To: <404200@nixpkgs.nixlore.dev>
-References: <404200@nixpkgs.nixlore.dev>
+Subject: Re: vscode: Invisible window on GNOME Wayland
+Date: Mon, 05 May 2025 06:38:41 +0000
+Message-ID: <404160.c2850046652@nixpkgs.nixlore.dev>
+In-Reply-To: <404160@nixpkgs.nixlore.dev>
+References: <404160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404200#issuecomment-2850044657
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404160#issuecomment-2850046652
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kylerisse: How about adding yourself to the list of package maintainers? Either you or @keenanweaver have always raced me for the last updates, and honestly, in this decade, I have only started OpenRCT2 to check that the package update works.
+I tried both of these:
+
+```bash
+env --unset ELECTRON_OZONE_PLATFORM_HINT NIXPKGS_ALLOW_UNFREE=1 NIXOS_OZONE_WL=1 nix run --impure nixpkgs/release-24.05#vscode
+env --unset NIXOS_OZONE_WL NIXPKGS_ALLOW_UNFREE=1 ELECTRON_OZONE_PLATFORM_HINT=auto nix run --impure nixpkgs/release-24.05#vscode
+```
+
+Both of them display a VSCode window correctly.
+
+I'm already on 24.11 FWIW (that's where I'm experiencing the regression).

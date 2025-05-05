@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paretosecurity: 0.2.13 -> 0.2.14
-Date: Mon, 05 May 2025 10:20:16 +0000
-Message-ID: <403899.merged.1746440416@nixpkgs.nixlore.dev>
-In-Reply-To: <403899@nixpkgs.nixlore.dev>
-References: <403899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
+Date: Mon, 05 May 2025 10:52:25 +0000
+Message-ID: <404027.rc2073230268@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.rc2072583183@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.rc2072583183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403899
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2073230268
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1f224f5ed493d292048dcf5394237641be34605.
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +     "-DPython3_EXECUTABLE=${python3}/bin/python3"
+> +     "-DPython_EXECUTABLE=${python3}/bin/python3"
+> +  ];
+> +
+> +  buildPhase = ''
+> +    cmake -S . -B build
+> +    cmake --build build --parallel
+> +  '';
+
+closing this, as build issues got tackled, now focusing on the `installPhase`

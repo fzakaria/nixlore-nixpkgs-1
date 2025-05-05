@@ -1,52 +1,42 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] k3s: update to latest versions
-Date: Mon, 05 May 2025 11:09:06 +0000
-Message-ID: <404341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxslim: init at 0.1.51
+Date: Mon, 05 May 2025 11:09:07 +0000
+Message-ID: <404222.c2850654698@nixpkgs.nixlore.dev>
+In-Reply-To: <404222@nixpkgs.nixlore.dev>
+References: <404222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404341
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404222#issuecomment-2850654698
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- k3s_1_29: remove
-- k3s_1_30: 1.30.11+k3s1 -> 1.30.12+k3s1
-- k3s_1_31: 1.31.7+k3s1 -> 1.31.8+k3s1
-- k3s_1_32: 1.32.3+k3s1 -> 1.32.4+k3s1
-
-@NixOS/k3s
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404341
-base-commit: a9984e4a73ed8a23c1364e4ffe404808495ef7d3
+> ```
+> 
+> Traceback (most recent call last):
+> 
+>   File "/nix/store/4any9q37ylwvv79fc1lc98ayclwh50fw-python3.12-onnxslim-0.1.51/bin/.onnxslim-wrapped", line 6, in <module>
+> 
+>     from onnxslim.cli import main
+> 
+>   File "/nix/store/x7wwcszj23ikwcfskks39542rfkj4q39-python3.13-onnxslim-0.1.51/lib/python3.13/site-packages/onnxslim/__init__.py", line 4, in <module>
+> 
+>     from onnxslim.cli import slim
+> 
+>   File "/nix/store/x7wwcszj23ikwcfskks39542rfkj4q39-python3.13-onnxslim-0.1.51/lib/python3.13/site-packages/onnxslim/cli/__init__.py", line 1, in <module>
+> 
+>     from onnxslim.cli._main import main, slim
+> 
+>   File "/nix/store/x7wwcszj23ikwcfskks39542rfkj4q39-python3.13-onnxslim-0.1.51/lib/python3.13/site-packages/onnxslim/cli/_main.py", line 3, in <module>
+> 
+>     import onnx
+> 
+>   File "/nix/store/yydj3mszqwm6clngv7alvd6b1whb3fks-python3.13-onnx-1.17.0/lib/python3.13/site-packages/onnx/__init__.py", line 77, in <module>
+> 
+>     from onnx.onnx_cpp2py_export import ONNX_ML
+> 
+> ImportError: cannot import name 'ONNX_ML' from 'onnx.onnx_cpp2py_export' (unknown location)
+> 
+> ```
+Are you trying it out already? I was using it converting PyTorch model to onnx. There indeed might be something missing for other converters

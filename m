@@ -1,28 +1,38 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rke2: update to latest versions
-Date: Mon, 05 May 2025 17:37:23 +0000
-Message-ID: <404354.c2851806509@nixpkgs.nixlore.dev>
-In-Reply-To: <404354@nixpkgs.nixlore.dev>
-References: <404354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 17:42:58 +0000
+Message-ID: <404226.c2851831845@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404354#issuecomment-2851806509
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2851831845
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+nixpkgs-reviews gives: 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404354`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- rke2
-- rke2_1_30
-- rke2_1_32
+```
+┃ error: builder for '/nix/store/wcjf15v86xf2cv5f7afdxq2avyar3kfs-lux-lua-0.1.0.drv' failed with exit code 101;
+┃        last 17 log lines:
+┃        > Running phase: unpackPhase
+┃        > unpacking source archive /nix/store/1avhjm2129cm9spvw3d66pvbcdjadcid-source
+┃        > source root is source
+┃        > Executing cargoSetupPostUnpackHook
+┃        > Finished cargoSetupPostUnpackHook
+┃        > Running phase: patchPhase
+┃        > Executing cargoSetupPostPatchHook
+┃        > Validating consistency between /build/source/Cargo.lock and /build/lux-lua-0.1.0-vendor/Cargo.lock
+┃        > Finished cargoSetupPostPatchHook
+┃        > Running phase: updateAutotoolsGnuConfigScriptsPhase
+┃        > Running phase: configurePhase
+┃        > Running phase: buildPhase
+┃        > Executing cargoBuildHook
+┃        > /build/source/lux-lua /build/source
+┃        > cargoBuildHook flags: -j 32 --target x86_64-unknown-linux-gnu --offline --profile release --no-default-features --f…
+┃        > error: the package 'lux-lua' does not contain this feature: lua21
+┃        > help: there are similarly named features: lua51, lua52, lua53, lua54, luajit
+┃        For full logs, run 'nix log /nix/store/wcjf15v86xf2cv5f7afdxq2avyar3kfs-lux-lua-0.1.0.drv'.
+```

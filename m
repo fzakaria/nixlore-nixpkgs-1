@@ -1,65 +1,56 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] octodns-providers.bind: 0.0.7 -> 1.0.1
-Date: Mon, 05 May 2025 19:26:32 +0000
-Message-ID: <404452.patch.032053ce70e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] octodns-providers.cloudflare: 0.0.9 -> 1.0.0
+Date: Mon, 05 May 2025 19:26:33 +0000
+Message-ID: <404452.patch.ad192fc81dc0@nixpkgs.nixlore.dev>
 In-Reply-To: <404452@nixpkgs.nixlore.dev>
 References: <404452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404452/commits/032053ce70e15af4eab06650582f61ba8b8b87a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404452/commits/ad192fc81dc081abc855c48005360ae4800a8105
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/octodns/octodns-bind/compare/v0.0.7...v1.0.1
+Diff: https://github.com/octodns/octodns-cloudflare/compare/refs/tags/v0.0.9...refs/tags/v1.0.0
 
-Changelog: https://github.com/octodns/octodns-bind/blob/v1.0.1/CHANGELOG.md
+Changelog: https://github.com/octodns/octodns-cloudflare/blob/v1.0.0/CHANGELOG.md
 ---
- pkgs/by-name/oc/octodns/providers/bind/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../oc/octodns/providers/cloudflare/package.nix       | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/oc/octodns/providers/bind/package.nix b/pkgs/by-name/oc/octodns/providers/bind/package.nix
-index 6f79bbc48a75..8354be694115 100644
---- a/pkgs/by-name/oc/octodns/providers/bind/package.nix
-+++ b/pkgs/by-name/oc/octodns/providers/bind/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/oc/octodns/providers/cloudflare/package.nix b/pkgs/by-name/oc/octodns/providers/cloudflare/package.nix
+index 9dbd63e272d5..21b69d8166ad 100644
+--- a/pkgs/by-name/oc/octodns/providers/cloudflare/package.nix
++++ b/pkgs/by-name/oc/octodns/providers/cloudflare/package.nix
+@@ -12,14 +12,16 @@
  
  buildPythonPackage rec {
-   pname = "octodns-bind";
--  version = "0.0.7";
-+  version = "1.0.1";
+   pname = "octodns-cloudflare";
+-  version = "0.0.9";
++  version = "1.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -19,15 +19,15 @@ buildPythonPackage rec {
++  disabled = pythonOlder "3.9";
++
    src = fetchFromGitHub {
      owner = "octodns";
-     repo = "octodns-bind";
--    rev = "v${version}";
--    hash = "sha256-cJbmGh0YNIu9fYH4It5SZG39ZsFoiOBERQXRd7kz8FY=";
-+    tag = "v${version}";
-+    hash = "sha256-ezLaNeqJoi3fcfwQFkiEyYUSlw7cTCikmv0qmPTzrvI=";
+     repo = "octodns-cloudflare";
+     tag = "v${version}";
+-    hash = "sha256-VHmi/ClCZCruz0wSSZC81nhN7i31vK29TsYzyrRJNTY=";
++    hash = "sha256-8ORqUGmbmKQ1QbGLi3TFF9DCgF/raSpSEFZ62NfNAOQ=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     octodns
-     dnspython
-   ];
-@@ -43,8 +43,8 @@ buildPythonPackage rec {
+   build-system = [
+@@ -41,8 +43,9 @@ buildPythonPackage rec {
    meta = {
-     description = "RFC compliant (Bind9) provider for octoDNS";
-     homepage = "https://github.com/octodns/octodns-bind";
--    changelog = "https://github.com/octodns/octodns-bind/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/octodns/octodns-bind/blob/${src.tag}/CHANGELOG.md";
+     description = "Cloudflare API provider for octoDNS";
+     homepage = "https://github.com/octodns/octodns-cloudflare/";
+-    changelog = "https://github.com/octodns/octodns-cloudflare/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/octodns/octodns-cloudflare/blob/${src.tag}/CHANGELOG.md";
      license = lib.licenses.mit;
--    maintainers = lib.teams.octodns.members;
+-    maintainers = lib.teams.octodns.members ++ [ lib.maintainers.ret2pop ];
++    maintainers = [ lib.maintainers.ret2pop ];
 +    teams = [ lib.teams.octodns ];
    };
  }

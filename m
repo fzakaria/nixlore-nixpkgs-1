@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 2.0.2 to 2.0.6
-Date: Mon, 05 May 2025 15:09:30 +0000
-Message-ID: <404346.c2851318356@nixpkgs.nixlore.dev>
-In-Reply-To: <404346@nixpkgs.nixlore.dev>
-References: <404346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] labels: fix backport labels for CI workflows
+Date: Mon, 05 May 2025 15:10:33 +0000
+Message-ID: <404395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404346#issuecomment-2851318356
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404395
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+This broke in #402304.
+
+According to the upstream docs it's possible to use the same label multiple times, this should work.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404395
+base-commit: 541f05042033467730fb8cedb08355dc91b94c74

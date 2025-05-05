@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin: 137.0.2-1 -> 138.0.1-2
-Date: Mon, 05 May 2025 03:04:34 +0000
-Message-ID: <404019.c2849795742@nixpkgs.nixlore.dev>
-In-Reply-To: <404019@nixpkgs.nixlore.dev>
-References: <404019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: Update typst packages 05/04/2025
+Date: Mon, 05 May 2025 03:29:22 +0000
+Message-ID: <404042.merged.1746415762@nixpkgs.nixlore.dev>
+In-Reply-To: <404042@nixpkgs.nixlore.dev>
+References: <404042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404019#issuecomment-2849795742
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404042
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should update this to 138.0.1-2, 1-1 has a pretty big issue around the user agent string https://codeberg.org/librewolf/issues/issues/2459
+Merged into master as 025771dc82288551a47fb2f4d35bf9b3a0cce109.

@@ -1,49 +1,135 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caffe: fix compatibility with glog 0.7.x
-Date: Mon, 05 May 2025 08:48:47 +0000
-Message-ID: <404313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] caffe: fix compatibility with glog 0.7.x
+Date: Mon, 05 May 2025 08:48:48 +0000
+Message-ID: <404313.patch.f349c0d6266f@nixpkgs.nixlore.dev>
+In-Reply-To: <404313@nixpkgs.nixlore.dev>
+References: <404313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404313/commits/f349c0d6266f61370f8a22199d7d5fbc43138659
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a simple patch to fix compilation against glog 0.7.x
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/math/caffe/default.nix            |  1 +
+ .../science/math/caffe/glog-cmake.patch       | 97 +++++++++++++++++++
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/applications/science/math/caffe/glog-cmake.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404313
-base-commit: 2af25f271f18f9e23e5ace4d21f548bb47bd907d
+diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+index 6314ee84599c..71e498e38bb3 100644
+--- a/pkgs/applications/science/math/caffe/default.nix
++++ b/pkgs/applications/science/math/caffe/default.nix
+@@ -116,6 +116,7 @@ stdenv.mkDerivation rec {
+   patches =
+     [
+       ./darwin.patch
++      ./glog-cmake.patch
+       (fetchpatch {
+         name = "support-opencv4";
+         url = "https://github.com/BVLC/caffe/pull/6638/commits/0a04cc2ccd37ba36843c18fea2d5cbae6e7dd2b5.patch";
+diff --git a/pkgs/applications/science/math/caffe/glog-cmake.patch b/pkgs/applications/science/math/caffe/glog-cmake.patch
+new file mode 100644
+index 000000000000..a7d550fee98d
+--- /dev/null
++++ b/pkgs/applications/science/math/caffe/glog-cmake.patch
+@@ -0,0 +1,97 @@
++From 38b81bb53304d7a3f6aed36f7b4e77b6efa78338 Mon Sep 17 00:00:00 2001
++From: uku <hi@uku.moe>
++Date: Wed, 14 May 2025 16:55:15 +0200
++Subject: [PATCH] fix linking against glog 0.7.x
++
++---
++ cmake/Dependencies.cmake     |  2 +-
++ cmake/External/glog.cmake    |  4 +--
++ cmake/Modules/FindGlog.cmake | 48 ------------------------------------
++ 3 files changed, 3 insertions(+), 51 deletions(-)
++ delete mode 100644 cmake/Modules/FindGlog.cmake
++
++diff --git a/cmake/Dependencies.cmake b/cmake/Dependencies.cmake
++index 4a5bac47..88aa123f 100644
++--- a/cmake/Dependencies.cmake
+++++ b/cmake/Dependencies.cmake
++@@ -32,7 +32,7 @@ endif()
++ # ---[ Google-glog
++ include("cmake/External/glog.cmake")
++ list(APPEND Caffe_INCLUDE_DIRS PUBLIC ${GLOG_INCLUDE_DIRS})
++-list(APPEND Caffe_LINKER_LIBS PUBLIC ${GLOG_LIBRARIES})
+++list(APPEND Caffe_LINKER_LIBS PUBLIC glog::glog)
++ 
++ # ---[ Google-gflags
++ include("cmake/External/gflags.cmake")
++diff --git a/cmake/External/glog.cmake b/cmake/External/glog.cmake
++index f9d0549c..43414544 100644
++--- a/cmake/External/glog.cmake
+++++ b/cmake/External/glog.cmake
++@@ -5,8 +5,8 @@ if (NOT __GLOG_INCLUDED)
++   set(__GLOG_INCLUDED TRUE)
++ 
++   # try the system-wide glog first
++-  find_package(Glog)
++-  if (GLOG_FOUND)
+++  find_package(glog REQUIRED)
+++  if (glog_FOUND)
++       set(GLOG_EXTERNAL FALSE)
++   else()
++     # fetch and build glog from github
++diff --git a/cmake/Modules/FindGlog.cmake b/cmake/Modules/FindGlog.cmake
++deleted file mode 100644
++index 99abbe47..00000000
++--- a/cmake/Modules/FindGlog.cmake
+++++ /dev/null
++@@ -1,48 +0,0 @@
++-# - Try to find Glog
++-#
++-# The following variables are optionally searched for defaults
++-#  GLOG_ROOT_DIR:            Base directory where all GLOG components are found
++-#
++-# The following are set after configuration is done:
++-#  GLOG_FOUND
++-#  GLOG_INCLUDE_DIRS
++-#  GLOG_LIBRARIES
++-#  GLOG_LIBRARYRARY_DIRS
++-
++-include(FindPackageHandleStandardArgs)
++-
++-set(GLOG_ROOT_DIR "" CACHE PATH "Folder contains Google glog")
++-
++-if(WIN32)
++-    find_path(GLOG_INCLUDE_DIR glog/logging.h
++-        PATHS ${GLOG_ROOT_DIR}/src/windows)
++-else()
++-    find_path(GLOG_INCLUDE_DIR glog/logging.h
++-        PATHS ${GLOG_ROOT_DIR})
++-endif()
++-
++-if(MSVC)
++-    find_library(GLOG_LIBRARY_RELEASE libglog_static
++-        PATHS ${GLOG_ROOT_DIR}
++-        PATH_SUFFIXES Release)
++-
++-    find_library(GLOG_LIBRARY_DEBUG libglog_static
++-        PATHS ${GLOG_ROOT_DIR}
++-        PATH_SUFFIXES Debug)
++-
++-    set(GLOG_LIBRARY optimized ${GLOG_LIBRARY_RELEASE} debug ${GLOG_LIBRARY_DEBUG})
++-else()
++-    find_library(GLOG_LIBRARY glog
++-        PATHS ${GLOG_ROOT_DIR}
++-        PATH_SUFFIXES lib lib64)
++-endif()
++-
++-find_package_handle_standard_args(Glog DEFAULT_MSG GLOG_INCLUDE_DIR GLOG_LIBRARY)
++-
++-if(GLOG_FOUND)
++-  set(GLOG_INCLUDE_DIRS ${GLOG_INCLUDE_DIR})
++-  set(GLOG_LIBRARIES ${GLOG_LIBRARY})
++-  message(STATUS "Found glog    (include: ${GLOG_INCLUDE_DIR}, library: ${GLOG_LIBRARY})")
++-  mark_as_advanced(GLOG_ROOT_DIR GLOG_LIBRARY_RELEASE GLOG_LIBRARY_DEBUG
++-                                 GLOG_LIBRARY GLOG_INCLUDE_DIR)
++-endif()
++-- 
++2.49.0
++

@@ -1,19 +1,17 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] multiqc: 1.26 -> 1.28
-Date: Mon, 05 May 2025 21:14:49 +0000
-Message-ID: <404381.c2852355677@nixpkgs.nixlore.dev>
-In-Reply-To: <404381@nixpkgs.nixlore.dev>
-References: <404381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aiven: 4.38.0 -> 4.39.0
+Date: Mon, 05 May 2025 21:16:14 +0000
+Message-ID: <404273.r2816130161@nixpkgs.nixlore.dev>
+In-Reply-To: <404273@nixpkgs.nixlore.dev>
+References: <404273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404381#issuecomment-2852355677
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404273#pullrequestreview-2816130161
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update. With `nixpkgs-review, I have a hash mismatch in test data:
+Approved.
 
-error: hash mismatch in fixed-output derivation '/nix/store/xzsndgq81ymh898xrcrx73wxh1qp28zm-test-data.drv':
-         specified: sha256-uxBpMx22gWJmnbF9tVuVIdYdiqUh7n51swzu5hnfZQ0=
-         got:    sha256-oYmPIJSy6dOKPcMr3B4foGoWcerA29x0XeGoU4dSYsA=
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

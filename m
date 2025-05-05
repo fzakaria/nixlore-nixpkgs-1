@@ -1,40 +1,76 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/54] haskellPackages: Stackage 23.19 -> 23.21
-Date: Mon, 05 May 2025 12:40:17 +0000
-Message-ID: <404362@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/54] haskellPackages: remove unneeded jailbreaks
+Date: Mon, 05 May 2025 12:40:18 +0000
+Message-ID: <404362.patch.d655219d6fcc@nixpkgs.nixlore.dev>
+In-Reply-To: <404362@nixpkgs.nixlore.dev>
+References: <404362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404362/commits/d655219d6fcc690a9c9f2a88456e73104317e088
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `staging`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
-More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
-
 ---
+ .../haskell-modules/configuration-common.nix        | 13 -------------
+ .../haskell-modules/configuration-ghc-9.8.x.nix     |  1 -
+ 2 files changed, 14 deletions(-)
 
-This is the follow-up to #401105. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404362
-base-commit: 375f063181840f22fe287f56bf18bc3683a0b814
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5074fd6cd091..6c814d36e398 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -411,9 +411,6 @@ self: super:
+   # As well as deepseq < 1.5 (so it forbids GHC 9.8)
+   hw-fingertree = doJailbreak super.hw-fingertree;
+ 
+-  # hedgehog < 1.5
+-  hw-prim = doJailbreak super.hw-prim;
+-
+   # Test suite is slow and sometimes comes up with counter examples.
+   # Upstream is aware (https://github.com/isovector/nspace/issues/1),
+   # if it's a bug, at least doesn't seem to be nixpkgs-specific.
+@@ -909,10 +906,6 @@ self: super:
+   # "base" dependency.
+   haddock-cheatsheet = doJailbreak super.haddock-cheatsheet;
+ 
+-  # Too strict bounds on bytestring < 0.12
+-  # https://github.com/Gabriella439/Haskell-Pipes-HTTP-Library/issues/18
+-  pipes-http = doJailbreak super.pipes-http;
+-
+   # no haddock since this is an umbrella package.
+   cloud-haskell = dontHaddock super.cloud-haskell;
+ 
+@@ -2149,9 +2142,6 @@ self: super:
+     sha256 = "0l15ccfdys100jf50s9rr4p0d0ikn53bkh7a9qlk9i0y0z5jc6x1";
+   }) super.basic-cpuid;
+ 
+-  # 2025-02-11: Too strict bounds on bytestring
+-  streamly-bytestring = doJailbreak super.streamly-bytestring;
+-
+   # Allow building with language-docker >= 13 (!); waiting for 2.13 release.
+   hadolint = doJailbreak (
+     appendPatches [
+@@ -2500,9 +2490,6 @@ self: super:
+     };
+   } super.hoogle;
+ 
+-  # Too strict upper bound on HTTP
+-  oeis = doJailbreak super.oeis;
+-
+   inherit
+     (
+       let
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index fc4fe254d1e8..ad2433fec1b7 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -71,7 +71,6 @@ self: super: {
+     sha256 = "sha256-Mo65FfP1nh7QTY+oLia22hj4eV2v9hpXlYsrFKljA3E=";
+   }) super.hevm;
+   HaskellNet-SSL = doJailbreak super.HaskellNet-SSL; # bytestring >=0.9 && <0.12
+-  saltine = doJailbreak super.saltine; # bytestring  && <0.12, deepseq <1.5, text > 1.2 && <1.3 || >=2.0 && <2.1
+   inflections = doJailbreak super.inflections; # text >=0.2 && <2.1
+ 
+   #

@@ -1,19 +1,20 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.11.1 -> 2.11.3
-Date: Mon, 05 May 2025 13:01:59 +0000
-Message-ID: <404290.r2814738637@nixpkgs.nixlore.dev>
-In-Reply-To: <404290@nixpkgs.nixlore.dev>
-References: <404290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: Add native build using graalvm
+Date: Mon, 05 May 2025 13:03:59 +0000
+Message-ID: <404324.c2850944038@nixpkgs.nixlore.dev>
+In-Reply-To: <404324@nixpkgs.nixlore.dev>
+References: <404324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404290#pullrequestreview-2814738637
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404324#issuecomment-2850944038
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+### `aarch64-darwin`
 
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+  :x: 1 package failed to build:
+
+- pkl

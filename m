@@ -1,50 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python313Packages.s3transfer: 0.11.2 -> 0.12.0
-Date: Mon, 05 May 2025 23:39:53 +0000
-Message-ID: <404517.patch.4f0712ad6090@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python313Packages.botocore: 1.36.21 -> 1.38.9
+Date: Mon, 05 May 2025 23:39:54 +0000
+Message-ID: <404517.patch.347fb90ca5ff@nixpkgs.nixlore.dev>
 In-Reply-To: <404517@nixpkgs.nixlore.dev>
 References: <404517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404517/commits/4f0712ad6090eab7fa870d2e1cfed661181875f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404517/commits/347fb90ca5ff3d3c0bab0f05ca9c621f794624e5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/boto/s3transfer/compare/refs/tags/0.11.2...refs/tags/0.12.0
+Diff: https://github.com/boto/botocore/compare/refs/tags/1.36.21...refs/tags/1.38.9
 
-Changelog: https://github.com/boto/s3transfer/blob/0.12.0/CHANGELOG.rst
+Changelog: https://github.com/boto/botocore/blob/1.38.9/CHANGELOG.rst
 ---
- pkgs/development/python-modules/s3transfer/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/boto3/default.nix    | 2 +-
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
-index dcf80fc53d4e..358fee1ad867 100644
---- a/pkgs/development/python-modules/s3transfer/default.nix
-+++ b/pkgs/development/python-modules/s3transfer/default.nix
-@@ -5,22 +5,19 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index ad414dbdecae..5d58a7171c12 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "boto";
+     repo = "boto3";
+     tag = version;
+-    hash = "sha256-89GUr0isFEKmBevWgPW5z4uU1zOTQ1kM8RX1mlsvdXw=";
++    hash = "sha256-OYD/PC/UO6jqBBlMwXJE+5kdIIX72C1Bpz4iswmQ/IA=";
+   };
+ 
+   build-system = [
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 41709defbe1c..2fb38ef93148 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "s3transfer";
--  version = "0.11.2";
-+  version = "0.12.0";
+   pname = "botocore";
+-  version = "1.36.21"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.38.9"; # N.B: if you change this, change boto3 and awscli to a matching version
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
      owner = "boto";
-     repo = "s3transfer";
+     repo = "botocore";
      tag = version;
--    hash = "sha256-59uyCgormgRX1JnOUtZv6wRXQiy5CvM/2sSzSC3h1Rc=";
-+    hash = "sha256-CCsZUQHP/DsRozynbDeVOuAXjRAy+klaPGVJY3h/FAs=";
+-    hash = "sha256-wk3KCRagEju4ywJfoBR8/4dH3xYgzGgaSHavDYCd5XY=";
++    hash = "sha256-rFLnSM7SwzXS08+Qde2FqU+sP5SIVAawP34iG8keAtM=";
    };
  
    build-system = [

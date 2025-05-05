@@ -1,22 +1,15 @@
-From: "kylerisse" <kylerisse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3 3.2.12 and sdl2-compat 2.32.56
-Date: Mon, 05 May 2025 16:18:36 +0000
-Message-ID: <404228.rc2073756159@nixpkgs.nixlore.dev>
-In-Reply-To: <404228.rc2073594734@nixpkgs.nixlore.dev>
-References: <404228@nixpkgs.nixlore.dev> <404228.rc2073594734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move to by-name
+Date: Mon, 05 May 2025 16:19:23 +0000
+Message-ID: <404398.merged.1746461963@nixpkgs.nixlore.dev>
+In-Reply-To: <404398@nixpkgs.nixlore.dev>
+References: <404398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228#discussion_r2073756159
-X-GitHub-Login: kylerisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404398
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
-> @@ -69,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
->      # allow as a drop in replacement for SDL2
->      # Can be removed after treewide switch from pkg-config to pkgconf
->      ln -s $dev/lib/pkgconfig/sdl2-compat.pc $dev/lib/pkgconfig/sdl2.pc
-> +    ln -s $dev/lib/pkgconfig/sdl2-compat.pc $dev/lib/pkgconfig/sdl2_compat.pc
-
-I'll remove it
+Merged into master as e7eb97fc0bedacd43f1f11666e9abaf38c13b45f.

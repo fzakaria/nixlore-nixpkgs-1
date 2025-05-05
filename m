@@ -1,53 +1,29 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: add missing dependencies to update script
-Date: Mon, 05 May 2025 15:03:46 +0000
-Message-ID: <404392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: add missing dependencies to update script
+Date: Mon, 05 May 2025 15:03:47 +0000
+Message-ID: <404392.patch.12203133cd8a@nixpkgs.nixlore.dev>
+In-Reply-To: <404392@nixpkgs.nixlore.dev>
+References: <404392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404392/commits/12203133cd8a875decd5df8c9f1a9696592a6edc
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Noticed in https://github.com/NixOS/nixpkgs/pull/404341#issuecomment-2851099495
-
-The update bot fails for k3s, because `go` is not listed as dependency: https://r.ryantm.com/log/k3s/2025-05-05.log. This adds `go` and also `git` (it was missing as well but didn't cause any problems).
-
-Tested with `nix-shell --pure -p nix cacert --keep NIX_PATH --run "./pkgs/applications/networking/cluster/k3s/update-script.sh 32"`
-
-@NixOS/k3s
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/k3s/update-script.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404392
-base-commit: aa9eb30e13398042ac4abd4d8eb6c5379b09ca27
+diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
+index 8dc14006ee0f..bb77d1e53674 100755
+--- a/pkgs/applications/networking/cluster/k3s/update-script.sh
++++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnugrep gnused jq nurl yq-go
++#!nix-shell -i bash -p curl git gnugrep gnused go jq nurl yq-go
+ 
+ set -x -eu -o pipefail
+ 

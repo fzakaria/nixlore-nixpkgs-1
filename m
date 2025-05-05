@@ -1,30 +1,27 @@
-From: "Tert0" <tert0byte@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velocity: run mitmCache update in update script
-Date: Mon, 05 May 2025 17:07:52 +0000
-Message-ID: <404419.patch.7b5b93ef1925@nixpkgs.nixlore.dev>
-In-Reply-To: <404419@nixpkgs.nixlore.dev>
-References: <404419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] beamPackages.mixRelease: support escript properly
+Date: Mon, 05 May 2025 17:08:04 +0000
+Message-ID: <404412.rc2073831495@nixpkgs.nixlore.dev>
+In-Reply-To: <404412.patch.17ebe93f77d1@nixpkgs.nixlore.dev>
+References: <404412@nixpkgs.nixlore.dev> <404412.patch.17ebe93f77d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404419/commits/7b5b93ef1925bd8851ded7acc1e30d1c69c244d0
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404412#discussion_r2073831495
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/velocity/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
+> @@ -199,14 +203,28 @@ stdenv.mkDerivation (
+>  
+>          mix compile --no-deps-check ${lib.concatStringsSep " " compileFlags}
+>  
+> +        ${lib.optionalString (escriptBinName != null) ''
+> +          mix do escript.build
 
-diff --git a/pkgs/by-name/ve/velocity/package.nix b/pkgs/by-name/ve/velocity/package.nix
-index e45aa4516f39..c5ad981940d3 100644
---- a/pkgs/by-name/ve/velocity/package.nix
-+++ b/pkgs/by-name/ve/velocity/package.nix
-@@ -122,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-       rm -rf "$tmpdir"
- 
-       update-source-version "$UPDATE_NIX_ATTR_PATH" "$main_version-unstable-$commit_date" --rev="$commit_hash"
-+      $(nix-build -A velocity.mitmCache.updateScript)
-     '';
-     tests.velocity = nixosTests.velocity;
-   };
+```suggestion
+          mix escript.build --no-deps-check
+```
+
+do is unnecessary for a single task, but more importantly mix may try and check deps while building.

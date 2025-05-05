@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.ical: 9.1.0 -> 9.2.0
-Date: Mon, 05 May 2025 18:18:31 +0000
-Message-ID: <404435.patch.c794c4060ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <404435@nixpkgs.nixlore.dev>
-References: <404435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcgroup: fix static build
+Date: Mon, 05 May 2025 18:19:24 +0000
+Message-ID: <404243.rc2073945873@nixpkgs.nixlore.dev>
+In-Reply-To: <404243.rc2073931423@nixpkgs.nixlore.dev>
+References: <404243@nixpkgs.nixlore.dev> <404243.rc2073931423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404435/commits/c794c4060ce6833e3a221ce8bf0fb60812bef425
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404243#discussion_r2073945873
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/ical/compare/refs/tags/9.1.0...refs/tags/9.2.0
+> diff --git a/pkgs/by-name/li/libcgroup/package.nix b/pkgs/by-name/li/libcgroup/package.nix
+> @@ -21,15 +23,30 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  configureFlags =
+> +    [
+> +      (lib.enableFeature enableSystemd "systemd")
+> +    ]
+> +    # implicit declaration of function 'rpl_malloc', ; did you mean 'realloc'
+> +    #
+> +    # It looks like in case of cross-compilation, autoconf assumes that malloc of the
 
-Changelog: https://github.com/allenporter/ical/releases/tag/9.2.0
----
- pkgs/development/python-modules/ical/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index 1b672c802b58..839f4a238954 100644
---- a/pkgs/development/python-modules/ical/default.nix
-+++ b/pkgs/development/python-modules/ical/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "ical";
--  version = "9.1.0";
-+  version = "9.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "ical";
-     tag = version;
--    hash = "sha256-E5CIvjWi18E8PYuOsXhsQempa2pPw1frSWK+/R3UqmQ=";
-+    hash = "sha256-i3bfXdjTM3XLuTxxTV/qq+zDJvj8UVm2+8o1WbU8KLA=";
-   };
- 
-   build-system = [ setuptools ];
+Good point. Added `host != build` check instead.

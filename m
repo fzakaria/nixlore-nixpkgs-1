@@ -1,25 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: init at 2.3.0
-Date: Mon, 05 May 2025 19:08:47 +0000
-Message-ID: <404423.rc2074027860@nixpkgs.nixlore.dev>
-In-Reply-To: <404423.patch.9ef6ff7289b8@nixpkgs.nixlore.dev>
-References: <404423@nixpkgs.nixlore.dev> <404423.patch.9ef6ff7289b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 19:09:56 +0000
+Message-ID: <404226.c2852069736@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404423#discussion_r2074027860
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2852069736
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/etherpad-lite/package.nix b/pkgs/by-name/et/etherpad-lite/package.nix
-> @@ -0,0 +1,87 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  fetchpatch,
+> > I think this is where I found a different property that contained the correlating luaVersion in luajit in another PR... I'll try to find what property it was.
+> 
+> Should be fixed already. Lux installs luajit packages to a `jit` subdirectory and the mlua feature is `luajit`.
 
-Unused
-```suggestion
-```
+Ah, sorry. I see that was the force push before the comment.

@@ -1,13 +1,13 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixosTests: fix some eval errors and warnings
-Date: Mon, 05 May 2025 05:39:37 +0000
-Message-ID: <401553.rc2072865134@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 05:42:36 +0000
+Message-ID: <401553.rc2072867296@nixpkgs.nixlore.dev>
 In-Reply-To: <401553.rc2072861817@nixpkgs.nixlore.dev>
 References: <401553@nixpkgs.nixlore.dev> <401553.rc2072861817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401553#discussion_r2072865134
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401553#discussion_r2072867296
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        nixpkgs.hostPlatform = pkgs.system;
 > +        nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform.system;
 
-It is if you eval with `config.allowAliases = false;`
+True though do we support running the tests with `allowAliases` off currently?

@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Sebaguardian" <Sebaguardian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.torch: fix tests
-Date: Mon, 05 May 2025 20:35:23 +0000
-Message-ID: <404474.r2816028471@nixpkgs.nixlore.dev>
-In-Reply-To: <404474@nixpkgs.nixlore.dev>
-References: <404474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gocheat: init at 0.1.1
+Date: Mon, 05 May 2025 20:35:45 +0000
+Message-ID: <404481.closed.1746477345@nixpkgs.nixlore.dev>
+In-Reply-To: <404481@nixpkgs.nixlore.dev>
+References: <404481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404474#pullrequestreview-2816028471
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404481
+X-GitHub-Login: Sebaguardian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-did not test but LGTM
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Closed without merging.

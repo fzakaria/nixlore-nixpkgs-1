@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 4.18.0 -> 4.19.0
-Date: Mon, 05 May 2025 14:25:40 +0000
-Message-ID: <403957.merged.1746455140@nixpkgs.nixlore.dev>
-In-Reply-To: <403957@nixpkgs.nixlore.dev>
-References: <403957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: restore darwin support
+Date: Mon, 05 May 2025 14:28:19 +0000
+Message-ID: <403993.c2851195612@nixpkgs.nixlore.dev>
+In-Reply-To: <403993@nixpkgs.nixlore.dev>
+References: <403993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403957
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403993#issuecomment-2851195612
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bd313f3f423f52e438961699bd9b5ac5970203c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403993`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zoom-us

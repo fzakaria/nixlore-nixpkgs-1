@@ -1,17 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gz-cmake: add updateScript, 4.1.1 -> 4.2.0
-Date: Mon, 05 May 2025 06:55:00 +0000
-Message-ID: <404235.r2813938227@nixpkgs.nixlore.dev>
-In-Reply-To: <404235@nixpkgs.nixlore.dev>
-References: <404235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firezone: bump GUI-client, headless-client and Gateway
+Date: Mon, 05 May 2025 06:55:20 +0000
+Message-ID: <404258.c2850076224@nixpkgs.nixlore.dev>
+In-Reply-To: <404258@nixpkgs.nixlore.dev>
+References: <404258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404235#pullrequestreview-2813938227
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404258#issuecomment-2850076224
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+We are releasing clients fairly frequently (at least once a month). Is there a common way how these updates are automated?

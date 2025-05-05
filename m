@@ -1,23 +1,28 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] espanso: adding packages from espanso/hub as plugins
-Date: Mon, 05 May 2025 08:01:00 +0000
-Message-ID: <403156.c2850207725@nixpkgs.nixlore.dev>
-In-Reply-To: <403156@nixpkgs.nixlore.dev>
-References: <403156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnunet-messenger-cli: init at 0.3.1
+Date: Mon, 05 May 2025 08:15:55 +0000
+Message-ID: <403256.rc2073025869@nixpkgs.nixlore.dev>
+In-Reply-To: <403256.rc2070492048@nixpkgs.nixlore.dev>
+References: <403256@nixpkgs.nixlore.dev> <403256.rc2070492048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156#issuecomment-2850207725
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403256#discussion_r2073025869
+X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the feedback. I have structured the commits as follows:
+> diff --git a/pkgs/by-name/li/libgnunetchat/package.nix b/pkgs/by-name/li/libgnunetchat/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +    set -eu -o pipefail
+> +
+> +    latest_tag="0.5.3"  # Use the latest tag fetched earlier
+> +
+> +    echo "Latest version is $latest_tag"
+> +    update-source-version libgnunetchat "$latest_tag"
+> +  '';
 
-1. One commit to add myself to the list of maintainers.
-2. One commit for initializing `espansoPlugins`.
-3. Individual commits for each plugin.
-
-To streamline the process of committing each plugin, I add the `--commit-changes` flag to the update script, which automatically formats and commits each file. However, since `nix fmt` takes a considerable amount of time to run, this resulted in a lengthy process overall. The only manual addition I needed to make was for the licensing information.
-
-If there are any further suggestions or adjustments needed, please let me know.
+@ethancedwards8 ready for review.
+i had to remove the ` nix-update-script ` as it isn't working

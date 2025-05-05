@@ -1,133 +1,33 @@
 From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.ms-dotnettools.csharp: fix .NET patching.
-Date: Mon, 05 May 2025 15:24:10 +0000
-Message-ID: <404400.patch.0b41e43fe907@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.ms-dotnettools.csharp: fix license.
+Date: Mon, 05 May 2025 15:24:11 +0000
+Message-ID: <404400.patch.24090ebb6abb@nixpkgs.nixlore.dev>
 In-Reply-To: <404400@nixpkgs.nixlore.dev>
 References: <404400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404400/commits/0b41e43fe9073d5902ec161e8515bd1518625466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404400/commits/24090ebb6abbbdc2d06ba0c1f7b4579796ad1732
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Initially the C# extension was fully open source and had the MIT license, however, after changing to the Roslyn language server and adding the vsdbg binary, it has switched to a non-free license. It even has builtin guards against running on non-microsoft VSCode builds now.
+Some things in the C# extension can be built from source, but the debugging layer is fully based on vsdbg which is part of Visual Studio which is proprietary, so the extension as a whole is unfree because of it.
 ---
- .../ms-dotnettools.csharp/default.nix         | 75 +++++++++++++++++--
- 1 file changed, 68 insertions(+), 7 deletions(-)
+ .../editors/vscode/extensions/ms-dotnettools.csharp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-index c014337b6796..4b6af5ca1d0b 100644
+index 4b6af5ca1d0b..4cce24b6b7d9 100644
 --- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-@@ -7,7 +7,10 @@
-   openssl,
-   libz,
-   glibc,
-+  libkrb5,
-   coreutils,
-+  jq,
-+  patchelf,
- }:
- let
-   extInfo = (
-@@ -40,16 +43,18 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     inherit (extInfo) hash arch;
-   };
- 
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    autoPatchelfHook
-+    jq
-+    patchelf
-+  ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
--    (lib.getLib stdenv.cc.cc) # libstdc++.so.6
-     (lib.getLib glibc) # libgcc_s.so.1
--    (lib.getLib libz) # libz.so.1
--  ];
--  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
--    (lib.getLib openssl) # libopenssl.so.3
-     (lib.getLib icu) # libicui18n.so libicuuc.so
-+    (lib.getLib libkrb5) # libgssapi_krb5.so
-     (lib.getLib libz) # libz.so.1
-+    (lib.getLib openssl) # libopenssl.so.3
-+    (lib.getLib stdenv.cc.cc) # libstdc++.so.6
-   ];
- 
-   postPatch = ''
-@@ -59,17 +64,73 @@ vscode-utils.buildVscodeMarketplaceExtension {
- 
-   preFixup = ''
-     (
-+      set -euo pipefail
-       shopt -s globstar
-       shopt -s dotglob
-+
-+      # Fix all binaries.
-       for file in "$out"/**/*; do
--        if [[ ! -f "$file" || "$file" == *.so || "$file" == *.dylib ]] ||
-+        if [[ ! -f "$file" || "$file" == *.so || "$file" == *.a || "$file" == *.dylib ]] ||
-             (! isELF "$file" && ! isMachO "$file"); then
-             continue
-         fi
- 
-         echo Making "$file" executable...
-         chmod +x "$file"
-+
-+        ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+          # Add .NET deps if it is an apphost.
-+          if grep 'You must install .NET to run this application.' "$file" > /dev/null; then
-+            echo "Adding .NET needed libraries to: $file"
-+            patchelf \
-+              --add-needed libicui18n.so \
-+              --add-needed libicuuc.so \
-+              --add-needed libgssapi_krb5.so \
-+              --add-needed libssl.so \
-+              "$file"
-+          fi
-+        ''}
-       done
-+
-+      ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+        # Add the ICU libraries as needed to the globalization DLLs.
-+        for file in "$out"/**/{libcoreclr.so,*System.Globalization.Native.so}; do
-+          echo "Adding ICU libraries to: $file"
-+          patchelf \
-+            --add-needed libicui18n.so \
-+            --add-needed libicuuc.so \
-+            "$file"
-+        done
-+
-+        # Add the Kerberos libraries as needed to the native security DLL.
-+        for file in "$out"/**/*System.Net.Security.Native.so; do
-+          echo "Adding Kerberos libraries to: $file"
-+          patchelf \
-+            --add-needed libgssapi_krb5.so \
-+            "$file"
-+        done
-+
-+        # Add the OpenSSL libraries as needed to the OpenSSL native security DLL.
-+        for file in "$out"/**/*System.Security.Cryptography.Native.OpenSsl.so; do
-+          echo "Adding OpenSSL libraries to: $file"
-+          patchelf \
-+            --add-needed libssl.so \
-+            "$file"
-+        done
-+
-+        # Add the needed binaries to the apphost binaries.
-+        for file in $(jq -r '.runtimeDependencies | map(select(.binaries != null) | .installPath + "/" + .binaries[]) | sort | unique | map(sub("/\\./"; "/")) | .[]' < "$out"/share/vscode/extensions/ms-dotnettools.csharp/package.json); do
-+          [ -f "$out"/share/vscode/extensions/ms-dotnettools.csharp/"$file" ] || continue
-+
-+          echo "Adding .NET needed libraries to: $out/share/vscode/extensions/ms-dotnettools.csharp/$file"
-+          patchelf \
-+            --add-needed libicui18n.so \
-+            --add-needed libicuuc.so \
-+            --add-needed libgssapi_krb5.so \
-+            --add-needed libssl.so \
-+            "$out"/share/vscode/extensions/ms-dotnettools.csharp/"$file"
-+        done
-+      ''}
-     )
-   '';
- 
+@@ -139,7 +139,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   meta = {
+     description = "Official C# support for Visual Studio Code";
+     homepage = "https://github.com/dotnet/vscode-csharp";
+-    license = lib.licenses.mit;
++    license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [ ggg ];
+     platforms = [
+       "x86_64-linux"

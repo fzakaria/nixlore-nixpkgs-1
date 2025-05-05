@@ -1,27 +1,39 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: Add native build using graalvm
-Date: Mon, 05 May 2025 18:29:37 +0000
-Message-ID: <404324.rc2073963443@nixpkgs.nixlore.dev>
-In-Reply-To: <404324.patch.7ff32209c5c0@nixpkgs.nixlore.dev>
-References: <404324@nixpkgs.nixlore.dev> <404324.patch.7ff32209c5c0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_qbittorrent:_5.0.4_=E2=86=92_5.1.0,_qbittorrent-enh?= =?utf-8?q?anced:_5.0.4.10_->_5.0.5.10?=
+Date: Mon, 05 May 2025 18:29:46 +0000
+Message-ID: <404437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404324#discussion_r2073963443
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404437
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkl/package.nix b/pkgs/by-name/pk/pkl/package.nix
-> @@ -8,11 +8,24 @@
-> [...]
-> +    aarch64-darwin = "pkl-macos-aarch64";
-> +    aarch64-linux = "pkl-linux-aarch64";
-> +    x86_64-darwin = "pkl-macos-amd64";
-> +    x86_64-linux = "pkl-linux-amd64";
-> +    java = "jpkl";
-> +  };
-> +  inherit (stdenv.hostPlatform) system;
-> +  nativeBuild = (builtins.hasAttr system binaries) && buildNative;
+Resolves #404413
 
-Good solution to automatically choose the java version when native isn't supported. I initially wanted to suggest a change to `meta.platforms` but this works even better!
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404437
+base-commit: 87c9fdb0c16708da7b9a169ba8d7eb6e247bf541

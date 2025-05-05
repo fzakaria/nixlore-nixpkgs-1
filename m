@@ -1,864 +1,886 @@
 From: "John Locke" <john@freelock.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] style(perl-packages): reformat using nix fmt
-Date: Mon, 05 May 2025 17:22:32 +0000
-Message-ID: <404421.patch.6709381b70f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] fix(perl-packages): Fix LocaleCLDRLocals build type -- build with buildPerlModule instead of buildPerlPackage
+Date: Mon, 05 May 2025 17:22:33 +0000
+Message-ID: <404421.patch.5440ded6c392@nixpkgs.nixlore.dev>
 In-Reply-To: <404421@nixpkgs.nixlore.dev>
 References: <404421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404421/commits/6709381b70f5bebc059fa365622edf7f570001dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404421/commits/5440ded6c3922430ecc09e6be460df5a84f11586
 X-GitHub-Login: freelock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 414 +++++++++++++++++++++++++------
- 1 file changed, 341 insertions(+), 73 deletions(-)
+ pkgs/top-level/perl-packages.nix | 566 ++++++++++++++++++++++---------
+ 1 file changed, 404 insertions(+), 162 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fe2dad557c94..a1402accf4a0 100644
+index a1402accf4a0..239dd2049679 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2359,12 +2359,23 @@ with self;
-       url = "mirror://cpan/authors/id/P/PR/PREACTION/Beam-Emitter-1.007.tar.gz";
-       hash = "sha256-cBmNscasPWIX2Nl8ZXfRZpVBijuM+q6FOIojUJ9GnZU=";
+@@ -19358,459 +19358,701 @@ with self;
      };
--    buildInputs = [ TestAPI TestFatal TestLib ];
--    propagatedBuildInputs = [ ModuleRuntime Moo TypeTiny ];
-+    buildInputs = [
-+      TestAPI
-+      TestFatal
-+      TestLib
-+    ];
+   };
+ 
+-  LocaleCLDRLocalesAr = buildPerlPackage {
++  LocaleCLDRLocalesAr = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Ar";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Ar-v0.46.0.tar.gz";
+-      sha256 = "04sbjh38gh0qhl1rzqs52ix6hjw6sbrlh04bnpd36d8fwmzi29wv";
++      hash = "sha256-mycRf+UONTPatYsASPPShktoehRF458DhRjAhwaUSxM=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Ar locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
 +    propagatedBuildInputs = [
-+      ModuleRuntime
-+      Moo
-+      TypeTiny
-+    ];
-     meta = {
-       homepage = "https://github.com/preaction/Beam-Emitter";
-       description = "Role for event emitting classes";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -2376,11 +2387,17 @@ with self;
-       hash = "sha256-YSj9I8RZC/jYBYoBV6VgoiU3fDx7iZJYsD/BcZBZUdQ=";
-     };
-     buildInputs = [ TestFatal ];
--    propagatedBuildInputs = [ Moo TypeTiny ];
-+    propagatedBuildInputs = [
-+      Moo
-+      TypeTiny
-+    ];
-     meta = {
-       homepage = "https://github.com/preaction/Beam-Service";
-       description = "Role for services to access Beam::Wire features";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -2391,12 +2408,31 @@ with self;
-       url = "mirror://cpan/authors/id/P/PR/PREACTION/Beam-Wire-1.026.tar.gz";
-       hash = "sha256-L+6L9WXeEQpGu0ZQAn6cdLjTaQqWlCdxEaJdwAI632c=";
-     };
--    buildInputs = [ TestDeep TestDifferences TestException TestLib ];
--    propagatedBuildInputs = [ BeamEmitter BeamService ConfigAny DataDPath ModuleRuntime Moo PathTiny Throwable TypeTiny YAML ];
-+    buildInputs = [
-+      TestDeep
-+      TestDifferences
-+      TestException
-+      TestLib
-+    ];
-+    propagatedBuildInputs = [
-+      BeamEmitter
-+      BeamService
-+      ConfigAny
-+      DataDPath
-+      ModuleRuntime
-+      Moo
-+      PathTiny
-+      Throwable
-+      TypeTiny
-+      YAML
-+    ];
-     meta = {
-       homepage = "https://github.com/preaction/Beam-Wire";
-       description = "Lightweight Dependency Injection Container";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -8086,11 +8122,19 @@ with self;
-       hash = "sha256-mfRCbUWMW7jUxRDgwmKcioiuT0ZhwLHkXFVQNi+S7ME=";
-     };
-     buildInputs = [ TestDeep ];
--    propagatedBuildInputs = [ ClassXSAccessor IteratorUtil SubExporter aliased ];
-+    propagatedBuildInputs = [
-+      ClassXSAccessor
-+      IteratorUtil
-+      SubExporter
-+      aliased
-+    ];
-     meta = {
-       homepage = "http://metacpan.org/release/Data-DPath";
-       description = "DPath is not XPath!";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -9080,7 +9124,10 @@ with self;
-     meta = {
-       homepage = "https://metacpan.org/release/DateTime-Format-Duration-ISO8601";
-       description = "Parse and format ISO8601 duration";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -13824,7 +13871,10 @@ with self;
-     propagatedBuildInputs = [ ParamsUtil ];
-     meta = {
-       description = "Find a file within a set of paths (like @INC or Java classpaths)";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -13838,7 +13888,10 @@ with self;
-     propagatedBuildInputs = [ TestException ];
-     meta = {
-       description = "Recursive versions of mkdir() and rmdir() without as much overhead as File::Path";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -17941,7 +17994,10 @@ with self;
-       url = "mirror://cpan/authors/id/R/RO/ROODE/Iterator-Util-0.02.tar.gz";
-       hash = "sha256-YYLkiPHxlh2GU9a7PssSIndv8oNbUawSCRjFI4wetWM=";
-     };
--    propagatedBuildInputs = [ ExceptionClass Iterator ];
-+    propagatedBuildInputs = [
-+      ExceptionClass
-+      Iterator
-+    ];
-     meta = {
-     };
-   };
-@@ -19282,11 +19338,23 @@ with self;
-       hash = "sha256-UMQgOSWX4L9LARxdPsQ/Ft9BT0vT+SleaAERh0xPMZI=";
-     };
-     buildInputs = [ TestException ];
--    propagatedBuildInputs = [ ClassLoad DateTime DateTimeLocale Moo MooXClassAttribute TypeTiny UnicodeRegexSet namespaceautoclean ];
-+    propagatedBuildInputs = [
-+      ClassLoad
 +      DateTime
-+      DateTimeLocale
++      LocaleCLDR
 +      Moo
 +      MooXClassAttribute
 +      TypeTiny
-+      UnicodeRegexSet
-+      namespaceautoclean
 +    ];
-     meta = {
-       homepage = "https://github.com/ThePilgrim/perlcldr";
-       description = "A Module to create locale objects with localisation data from the CLDR";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Arabic )";
 +      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
+         artistic1
+         gpl1Plus
+       ];
      };
    };
  
-@@ -19300,7 +19368,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Ar locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
+-  LocaleCLDRLocalesBg = buildPerlPackage {
++  LocaleCLDRLocalesBg = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Bg";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Bg-v0.46.0.tar.gz";
+-      sha256 = "1qj9dzna6ycaqfwd1qr4xhi0lmbxi4p6vdx710z29pin2a717k20";
++      hash = "sha256-QMwTjhI23iQ+CKe3bS6JfVUKIuwk49C4w4p5o+xvSeI=";
      };
-   };
- 
-@@ -19314,7 +19385,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Bg locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19328,7 +19402,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Ca locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19342,7 +19419,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Cs locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19356,7 +19436,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Da locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19370,7 +19453,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the De locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19384,7 +19470,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the El locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19398,7 +19487,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the En locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19412,7 +19504,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Es locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19426,7 +19521,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Et locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19440,7 +19538,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Fi locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19454,7 +19555,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Fr locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19468,7 +19572,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Hu locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19482,7 +19589,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Id locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19496,7 +19606,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Is locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19510,7 +19623,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the It locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19524,7 +19640,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Lt locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19538,7 +19657,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Ms locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19552,7 +19674,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Nb locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19566,7 +19691,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Nl locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19580,7 +19708,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Pl locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19594,7 +19725,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Pt locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19608,7 +19742,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Ru locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19622,7 +19759,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Sv locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19636,7 +19776,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Tr locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19650,7 +19793,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Uk locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19664,7 +19810,10 @@ with self;
-     propagatedBuildInputs = [ LocaleCLDR ];
-     meta = with lib; {
-       description = "CLDR data for the Zh locale";
--      license = with licenses; [ artistic1 gpl1Plus ];
-+      license = with licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -19816,7 +19965,12 @@ with self;
-       url = "mirror://cpan/authors/id/D/DM/DMUEY/Locales-0.34.tar.gz";
-       hash = "sha256-6k3c6fTc/5PSBeF7xYSCQJDXqlpbrtVjMFwm6IngkM0=";
-     };
--    propagatedBuildInputs = [ FileSlurp ModuleWant StringUnicodeUTF8 TestCarp ];
-+    propagatedBuildInputs = [
-+      FileSlurp
-+      ModuleWant
-+      StringUnicodeUTF8
-+      TestCarp
-+    ];
-     meta = {
-       description = "Methods for getting localized CLDR language/territory names (and a subset of other data)";
-     };
-@@ -22971,7 +23125,10 @@ with self;
-       url = "mirror://cpan/authors/id/D/DM/DMUEY/Module-Want-0.6.tar.gz";
-       hash = "sha256-xyUkQjT1qncmI/7gDTDz9tnFOaQW3i2wXz7KU7O6Nt4=";
-     };
--    propagatedBuildInputs = [ FilePathTiny TestCarp ];
-+    propagatedBuildInputs = [
-+      FilePathTiny
-+      TestCarp
-+    ];
-     meta = {
-       description = "Check @INC once for modules that you want but may not have";
-     };
-@@ -23894,8 +24051,15 @@ with self;
-       url = "mirror://cpan/authors/id/D/DR/DROLSKY/MooseX-ClassAttribute-0.29.tar.gz";
-       hash = "sha256-YUTHfFJ3DU+DHK22yto3ElyAs+T/yyRtp+6dVZIu5yU=";
-     };
--    buildInputs = [ TestFatal TestRequires ];
--    propagatedBuildInputs = [ Moose namespaceautoclean namespaceclean ];
-+    buildInputs = [
-+      TestFatal
-+      TestRequires
-+    ];
-+    propagatedBuildInputs = [
-+      Moose
-+      namespaceautoclean
-+      namespaceclean
-+    ];
-     meta = {
-       homepage = "http://metacpan.org/release/MooseX-ClassAttribute";
-       description = "Declare class attributes Moose-style";
-@@ -23903,7 +24067,6 @@ with self;
-     };
-   };
- 
--
-   MooseXStorageFormatJSONpm = buildPerlPackage {
-     pname = "MooseX-Storage-Format-JSONpm";
-     version = "0.093094";
-@@ -24010,11 +24173,18 @@ with self;
-       url = "mirror://cpan/authors/id/T/TO/TOBYINK/MooX-ClassAttribute-0.011.tar.gz";
-       hash = "sha256-wLmKZi7ynJv2X0SknCR6VS6Jhic1oXimVoExgf0NQ/M=";
-     };
--    propagatedBuildInputs = [ ExporterTiny Moo RoleTiny ];
-+    propagatedBuildInputs = [
-+      ExporterTiny
-+      Moo
-+      RoleTiny
-+    ];
-     meta = {
-       homepage = "https://metacpan.org/release/MooX-ClassAttribute";
-       description = "Declare class attributes Moose-style... but without Moose";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -27009,7 +27179,10 @@ with self;
-     meta = {
-       homepage = "https://github.com/rjbs/Number-Tolerant";
-       description = "Tolerance ranges for inexact numbers";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -28122,7 +28295,12 @@ with self;
-       hash = "sha256-zrqlPujd6TDNlFlrwfOseR1s4EtD9zITr/GOOiO19r8=";
-     };
-     buildInputs = [ TestException ];
--    propagatedBuildInputs = [ CarpClan DBDPg ListMoreUtils LogAny ];
-+    propagatedBuildInputs = [
-+      CarpClan
-+      DBDPg
-+      ListMoreUtils
-+      LogAny
-+    ];
-     meta = {
-       description = "A toolkit integrating intelligent PostgreSQL dbs into Perl objects";
-       license = lib.licenses.bsd3;
-@@ -28136,7 +28314,11 @@ with self;
-       url = "mirror://cpan/authors/id/E/EH/EHUELS/PGObject-Simple-3.1.0.tar.gz";
-       hash = "sha256-9qG1vjnqZw5r62gFR8/qVtDI04Z4I36Z4UVJVg0858M=";
-     };
--    propagatedBuildInputs = [ CarpClan LogAny PGObject ];
-+    propagatedBuildInputs = [
-+      CarpClan
-+      LogAny
-+      PGObject
-+    ];
-     meta = {
-       description = "Minimalist stored procedure mapper based on LedgerSMB's DBObject";
-       license = lib.licenses.bsd3;
-@@ -28151,7 +28333,13 @@ with self;
-       hash = "sha256-scoiO8sjkzBA0/8WI66lYr10I/1jZgDo6NqYH4QdvHM=";
-     };
-     # nix-generate-from-cpan did not pick up required TestException dep
--    propagatedBuildInputs = [ CarpClan LogAny Moo TestException PGObjectSimple ];
-+    propagatedBuildInputs = [
-+      CarpClan
-+      LogAny
-+      Moo
-+      TestException
-+      PGObjectSimple
-+    ];
-     meta = {
-       description = "Moo/Moose mappers for minimalist PGObject framework";
-       license = lib.licenses.bsd3;
-@@ -28179,7 +28367,13 @@ with self;
-       url = "mirror://cpan/authors/id/E/EI/EINHVERFR/PGObject-Type-DateTime-2.1.1.tar.gz";
-       hash = "sha256-UXCgDzbiILMHWZ3FaemhSSZKmUmB6Jz1vLqFQ951n1k=";
-     };
--    propagatedBuildInputs = [ DateTime DateTimeTimeZone PGObject TermTable TestSimple ];
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Bg locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
 +    propagatedBuildInputs = [
 +      DateTime
-+      DateTimeTimeZone
-+      PGObject
-+      TermTable
-+      TestSimple
-+    ];
-     meta = {
-       description = "DateTime Wrappers for PGObject";
-       license = lib.licenses.bsd3;
-@@ -28194,7 +28388,11 @@ with self;
-       hash = "sha256-9FG++wsSIQicvAtvYNFApT0uorV6ijXorWi0xft9odU=";
-     };
-     buildInputs = [ FileSlurp ];
--    propagatedBuildInputs = [ DBDPg PGObject RefUtil ];
-+    propagatedBuildInputs = [
-+      DBDPg
-+      PGObject
-+      RefUtil
-+    ];
-     meta = {
-       description = "Wrapper for raw strings mapping to BYTEA columns";
-       license = lib.licenses.bsd3;
-@@ -28221,8 +28419,20 @@ with self;
-       url = "mirror://cpan/authors/id/E/EH/EHUELS/PGObject-Util-DBAdmin-1.6.2.tar.gz";
-       hash = "sha256-lMu6KNKVgpYvigwZ7w4GEpjIcpcog0r15AqQHt7kGtY=";
-     };
--    buildInputs = [ PerlCritic PerlCriticStricterSubs TestException ];
--    propagatedBuildInputs = [ CaptureTiny DBDPg DBI LogAny Moo ScopeGuard namespaceclean ];
-+    buildInputs = [
-+      PerlCritic
-+      PerlCriticStricterSubs
-+      TestException
-+    ];
-+    propagatedBuildInputs = [
-+      CaptureTiny
-+      DBDPg
-+      DBI
-+      LogAny
++      LocaleCLDR
 +      Moo
-+      ScopeGuard
-+      namespaceclean
++      MooXClassAttribute
++      TypeTiny
 +    ];
-     meta = {
-       description = "PostgreSQL Database Management Facilities for PGObject";
-       license = lib.licenses.bsd3;
-@@ -28501,11 +28711,19 @@ with self;
-       hash = "sha256-zeFNMUMEKUdE0q3ZIzhrMEf0MLx9Cn0mZAUqTtv8KgM=";
-     };
-     buildInputs = [ TestWarnings ];
--    propagatedBuildInputs = [ FilePathList ListMoreUtils PPI PerlCritic ];
-+    propagatedBuildInputs = [
-+      FilePathList
-+      ListMoreUtils
-+      PPI
-+      PerlCritic
-+    ];
-     meta = {
-       homepage = "http://perlcritic.com";
-       description = "Perl::Critic plugin for stricter subroutine checking";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Bulgarian )";
 +      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
+         artistic1
+         gpl1Plus
+       ];
      };
    };
  
-@@ -28860,11 +29078,18 @@ with self;
-       url = "mirror://cpan/authors/id/K/KA/KAZEBURO/Plack-Builder-Conditionals-0.05.tar.gz";
-       hash = "sha256-TUyym5kmx76eTL4vnNPUdUJpxcQEaYh0Mx39Gdb6cIs=";
+-  LocaleCLDRLocalesCa = buildPerlPackage {
++  LocaleCLDRLocalesCa = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Ca";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Ca-v0.46.0.tar.gz";
+-      sha256 = "1l7v0a1qcbp6f6swr8q80y9j3pwy8xw3j60s0xzskcjkvszcvi9v";
++      hash = "sha256-O8XNvt5Tsql/BxoYOXhHnt8hkwcIo8y1ceYuhoMC+9A=";
      };
--    propagatedBuildInputs = [ ListMoreUtils NetCIDRLite Plack ];
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Ca locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
 +    propagatedBuildInputs = [
-+      ListMoreUtils
-+      NetCIDRLite
-+      Plack
-+    ];
-     meta = {
-       homepage = "https://github.com/kazeburo/Plack-Builder-Conditionals";
-       description = "Plack::Builder extension";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -29098,12 +29323,21 @@ with self;
-       url = "mirror://cpan/authors/id/M/MO/MOZNION/Plack-Request-WithEncoding-0.14.tar.gz";
-       hash = "sha256-+4xC1epaGPx+8Fv2TJolmU/PBZzV0EFFuxENBFj+tAc=";
-     };
--    buildInputs = [ HTTPMessage ModuleBuildTiny ];
--    propagatedBuildInputs = [ HashMultiValue Plack ];
-+    buildInputs = [
-+      HTTPMessage
-+      ModuleBuildTiny
-+    ];
-+    propagatedBuildInputs = [
-+      HashMultiValue
-+      Plack
-+    ];
-     meta = {
-       homepage = "https://github.com/moznion/Plack-Request-WithEncoding";
-       description = "Subclass of L<Plack::Request> which supports encoded requests";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-     };
-   };
- 
-@@ -31236,8 +31470,23 @@ with self;
-       url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/Session-Storage-Secure-1.000.tar.gz";
-       hash = "sha256-WLLwTrpWqZJElLs+3dQmr/p1w93tHFY/gpb8wT+OZms=";
-     };
--    buildInputs = [ NumberTolerant TestDeep TestFatal ];
--    propagatedBuildInputs = [ CryptCBC CryptRijndael CryptURandom MathRandomISAACXS Moo MooXTypesMooseLike SerealDecoder SerealEncoder StringCompareConstantTime namespaceclean ];
-+    buildInputs = [
-+      NumberTolerant
-+      TestDeep
-+      TestFatal
-+    ];
-+    propagatedBuildInputs = [
-+      CryptCBC
-+      CryptRijndael
-+      CryptURandom
-+      MathRandomISAACXS
++      DateTime
++      LocaleCLDR
 +      Moo
-+      MooXTypesMooseLike
-+      SerealDecoder
-+      SerealEncoder
-+      StringCompareConstantTime
-+      namespaceclean
++      MooXClassAttribute
++      TypeTiny
 +    ];
-     meta = {
-       homepage = "https://github.com/dagolden/Session-Storage-Secure";
-       description = "Encrypted, expiring, compressed, serialized session data with integrity";
-@@ -32545,10 +32794,17 @@ with self;
-       url = "mirror://cpan/authors/id/D/DM/DMUEY/String-UnicodeUTF8-0.23.tar.gz";
-       hash = "sha256-NqYZfdb6S482FR3xAIZVyquN799qHo/uql45azbuRVo=";
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Catalan )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
      };
--    propagatedBuildInputs = [ BFlags ModuleWant StringUnquotemeta ];
+   };
+ 
+-  LocaleCLDRLocalesCs = buildPerlPackage {
++  LocaleCLDRLocalesCs = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Cs";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Cs-v0.46.0.tar.gz";
+-      sha256 = "0y1qbkhyrac9v58nnbw2211ks36i50jl3z25n8idygpycbh34zni";
++      hash = "sha256-0X4y4GL+Pt8iskX8QSUo0Qw9QxCCL2tR2Ymp7OFcOHg=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Cs locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
 +    propagatedBuildInputs = [
-+      BFlags
-+      ModuleWant
-+      StringUnquotemeta
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
 +    ];
-     meta = {
-       description = "Non-collation related unicode/utf-8 bytes string-type-agnostic utils that work as far back as perl 5.6";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Czech )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesDa = buildPerlPackage {
++  LocaleCLDRLocalesDa = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Da";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Da-v0.46.0.tar.gz";
+-      sha256 = "0ki0j7ly2fbgkfxbgc99ziqlkmq0a3z2xpvzhqzz6rhj2vng6klp";
++      hash = "sha256-l07z7BYSZvM/hn/fLv5QANdJcfwpsbe6m2854emRIE4=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Da locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Danish )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesDe = buildPerlPackage {
++  LocaleCLDRLocalesDe = buildPerlModule {
+     pname = "Locale-CLDR-Locales-De";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-De-v0.46.0.tar.gz";
+-      sha256 = "0rbrkqa502y63nsgww3c1z1ysvgwkcrirnzzy1ym1q1z1idmq7mz";
++      hash = "sha256-vx5cWww/4FB98P/bHDOb/G3tww9scP60HcYLUBSeeWU=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the De locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for German )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesEl = buildPerlPackage {
++  LocaleCLDRLocalesEl = buildPerlModule {
+     pname = "Locale-CLDR-Locales-El";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-El-v0.46.0.tar.gz";
+-      sha256 = "10ls1cpyi0gkykm67i70gkzimwwly5l1p0g9zkg5lwlk30ibwvr4";
++      hash = "sha256-JG++IhiTclre/OmBG2jxlPMa/3zgxGPq9POB6C8LmoI=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the El locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Greek )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesEn = buildPerlPackage {
++  LocaleCLDRLocalesEn = buildPerlModule {
+     pname = "Locale-CLDR-Locales-En";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-En-v0.46.0.tar.gz";
+-      sha256 = "0lcp364ns3dj7ggd90w0rhkfdgwps78x1dh8g13gwppzysq5y431";
++      hash = "sha256-YRBfsPb/Xv5GeAi20NHRl7/mJsyAg9TeO7INbYkZl1E=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the En locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for English )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesEs = buildPerlPackage {
++  LocaleCLDRLocalesEs = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Es";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Es-v0.46.0.tar.gz";
+-      sha256 = "094mis7wgir5f9d3nsx0wvq759zs3svd8i05r1rphfxdyq0m513m";
++      hash = "sha256-dYRSAfatO3hzyAVE1LYe+qdy8OagaztaciXHx4+OlSQ=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Es locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Spanish )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesEt = buildPerlPackage {
++  LocaleCLDRLocalesEt = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Et";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Et-v0.46.0.tar.gz";
+-      sha256 = "0khin62c036vqbqn6v12pgb4n3mlshwgjyvh3dw9jzc8xziwmpnk";
++      hash = "sha256-097K4++IfZl4G3B7+TjUtA5L1rsibGPxwtsMwISxEU4=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Et locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Estonian )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesFi = buildPerlPackage {
++  LocaleCLDRLocalesFi = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Fi";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Fi-v0.46.0.tar.gz";
+-      sha256 = "173a2yphbk0dq90nig9rchwsvdlkpk4d9gravrm6kgzz033kq9bj";
++      hash = "sha256-ciU8xwD/v2lq3iq/1Mi8k7atOWQ5vWhBwg3MBa8Xapw=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Fi locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Finnish )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesFr = buildPerlPackage {
++  LocaleCLDRLocalesFr = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Fr";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Fr-v0.46.0.tar.gz";
+-      sha256 = "02b4r3fli897b40y16bm6izzsav17nc8fy01jd0cy9zq02d9n97m";
++      hash = "sha256-9SSbmgD4J89AkwF4h5g9YSv9fzR1meABWSehSN3IZAk=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Fr locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for French )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesHu = buildPerlPackage {
++  LocaleCLDRLocalesHu = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Hu";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Hu-v0.46.0.tar.gz";
+-      sha256 = "1k1zkbbvc4yayz4q7qbrjdnr53gg3ayjc1l8si6789549cnbwq3x";
++      hash = "sha256-fWC+LEukJHRM1IgGJr0a742SbZN54YPJ98oTtteaP8w=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Hu locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Hungarian )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesId = buildPerlPackage {
++  LocaleCLDRLocalesId = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Id";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Id-v0.46.0.tar.gz";
+-      sha256 = "0cfb7n88kvp9qxwmvmk7gwh8gby9d3fq4axrhv8k1nfq7vv7p2zz";
++      hash = "sha256-/4t79j7Y2TDRhrkrgt1oya+HIH9n1l15x+nuiZA9yzE=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Id locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Indonesian )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesIs = buildPerlPackage {
++  LocaleCLDRLocalesIs = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Is";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Is-v0.46.0.tar.gz";
+-      sha256 = "12mi9kcv51h74ahm0c0sl2hff10yr32yrdzxh2ivpv9jidi4qv58";
++      hash = "sha256-qGxMYosy7bujgP237MXIHgTnoKAaMFChIgeGstlMsYo=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Is locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Icelandic )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesIt = buildPerlPackage {
++  LocaleCLDRLocalesIt = buildPerlModule {
+     pname = "Locale-CLDR-Locales-It";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-It-v0.46.0.tar.gz";
+-      sha256 = "04f24zfhg25ccrkpaj4dx41s5x2ckgh6nmzfy3df32l3lwdrdqhj";
++      hash = "sha256-EuKWG6eDiuHa8O5Xa+CbTPSiA+mNSHVnZqyIB90nwhE=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the It locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Italian )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesLt = buildPerlPackage {
++  LocaleCLDRLocalesLt = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Lt";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Lt-v0.46.0.tar.gz";
+-      sha256 = "1lllzgjzi37ar0s0b7jqvfqrcqqyxac4pgq6wbaf6s3s3d9lz1jv";
++      hash = "sha256-W4ZPUxt6aOPU4ga/S5jqHmOWsdtYngU0yOqM+OX7lNI=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Lt locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Lithuanian )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesMs = buildPerlPackage {
++  LocaleCLDRLocalesMs = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Ms";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Ms-v0.46.0.tar.gz";
+-      sha256 = "121f4m5hz4bhhavhrvzl22zkwpcrxh7cb8i37wr689qs1q8sr4bz";
++      hash = "sha256-f5GsEQ4aJ2QyPyOixQ7smV0+vxD07wy3gnCRD0slLog=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Ms locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Malay )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesNb = buildPerlPackage {
++  LocaleCLDRLocalesNb = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Nb";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Nb-v0.46.0.tar.gz";
+-      sha256 = "0xcf8p0ha6zbf65d7nf2a9cx78mfb17i011lqmsb8j2ry5ihxdnv";
++      hash = "sha256-27YOY/FZSLR0xTQEEE9YrqLTWVLC2dOKcesbBcFFjnU=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Nb locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      LocaleCLDRLocalesNo
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Norwegian Bokml )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesNl = buildPerlPackage {
++  LocaleCLDRLocalesNl = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Nl";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Nl-v0.46.0.tar.gz";
+-      sha256 = "196gx0r4d4lsifhhcrbbrqarjcwv9iad8c5r9cw2zbk45xdkh03a";
++      hash = "sha256-agA4Wy9kri84S7kw1FRMmzOZFc5rZQahi5qSRjLoz6Q=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Nl locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Dutch )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesPl = buildPerlPackage {
++  LocaleCLDRLocalesNo = buildPerlModule {
++    pname = "Locale-CLDR-Locales-No";
++    version = "0.46.0";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-No-v0.46.0.tar.gz";
++      hash = "sha256-p5+h0USizdgXQD/v9mktiYmhDqj9S/eI7Jh9DKXue0k=";
++    };
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Norwegian )";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
 +      ];
++    };
++  };
++
++  LocaleCLDRLocalesPl = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Pl";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Pl-v0.46.0.tar.gz";
+-      sha256 = "07ickr23wq6v95838mn795qc9m9iznx63v25yczg25w3dw65725n";
++      hash = "sha256-tohTDG+DF/E+80XsYbr9MdXEcEnHVjRQSdtgPkSeLB4=";
      };
-   };
- 
-@@ -33885,7 +34141,10 @@ with self;
-     };
-     meta = {
-       description = "Format a header and rows into a table";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Pl locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Polish )";
 +      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
+         artistic1
+         gpl1Plus
+       ];
      };
    };
  
-@@ -34070,7 +34329,10 @@ with self;
-     buildInputs = [ TermTable ];
-     meta = {
-       description = "Basic utilities for writing tests";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
+-  LocaleCLDRLocalesPt = buildPerlPackage {
++  LocaleCLDRLocalesPt = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Pt";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Pt-v0.46.0.tar.gz";
+-      sha256 = "13n53v1hyv5dlmfbwv0844s78js8div8dpm895grq9g7pqf6nd0w";
++      hash = "sha256-HDRrHL7nJZxfSajehnZsSEt0NCEIbL5cpa1sD8MexY4=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Pt locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Portuguese )";
 +      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
+         artistic1
+         gpl1Plus
+       ];
      };
    };
  
-@@ -34997,7 +35259,10 @@ with self;
+-  LocaleCLDRLocalesRu = buildPerlPackage {
++  LocaleCLDRLocalesRu = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Ru";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Ru-v0.46.0.tar.gz";
+-      sha256 = "19nyv65r4aq6ri1k3npzrlwlfl6ggs29fif8jdanpyqbd5hifpjj";
++      hash = "sha256-Ul4XYWkL+2tVk8hFl4R+z1BHOc3/2jFDzAYrkovZ3qY=";
      };
-     meta = {
-       description = "Use libraries from a t/lib directory";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Ru locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Russian )";
 +      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
+         artistic1
+         gpl1Plus
+       ];
      };
    };
  
-@@ -38179,7 +38444,10 @@ with self;
+-  LocaleCLDRLocalesSv = buildPerlPackage {
++  LocaleCLDRLocalesSv = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Sv";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Sv-v0.46.0.tar.gz";
+-      sha256 = "0acdjz3n29x9i6qz99bh9mdgif8y217j2ivylvddry6cyhsljxvj";
++      hash = "sha256-cndJNfTM+Nzapn5HIU8QHrn4Wk1wpfSxiaknYceXjSk=";
      };
-     meta = {
-       description = "Subtraction and Intersection of Character Sets in Unicode Regular Expressions";
--      license = with lib.licenses; [ artistic1 gpl1Plus ];
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Sv locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Swedish )";
 +      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
+         artistic1
+         gpl1Plus
+       ];
      };
    };
  
+-  LocaleCLDRLocalesTr = buildPerlPackage {
++  LocaleCLDRLocalesTr = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Tr";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Tr-v0.46.0.tar.gz";
+-      sha256 = "1614ahdzwfqc7qws08rxm1axx1dms0540asm5pj13hbr86s7cdk7";
++      hash = "sha256-ZzZ2tEF5wRHkLVUrQArQtYXeVag9I6A5Pgw7/htUJJg=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Tr locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Turkish )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesUk = buildPerlPackage {
++  LocaleCLDRLocalesUk = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Uk";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Uk-v0.46.0.tar.gz";
+-      sha256 = "0l0my33c0a1h727qb89kh2fmjrxfhdhg4rhlrvmamh6x1jnv2ap2";
++      hash = "sha256-4iqxrQzdwKrqzhRm8mCDrmdZnYAzoYWPODAowMbwFVA=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Uk locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Ukrainian )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];
+     };
+   };
+ 
+-  LocaleCLDRLocalesZh = buildPerlPackage {
++  LocaleCLDRLocalesZh = buildPerlModule {
+     pname = "Locale-CLDR-Locales-Zh";
+     version = "0.46.0";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JG/JGNI/Locale-CLDR-Locales-Zh-v0.46.0.tar.gz";
+-      sha256 = "1igh5qna28ccym6z5i18kx9vc2kavi49agkd2rkh6r3xsl3q3c53";
++      hash = "sha256-o7CBB9V9ZANnFm0+lUjcagq2U58oxPJN9YwhoSwu8MU=";
+     };
+-    propagatedBuildInputs = [ LocaleCLDR ];
+-    meta = with lib; {
+-      description = "CLDR data for the Zh locale";
+-      license = with licenses; [
++    buildInputs = [ TestException ];
++    propagatedBuildInputs = [
++      DateTime
++      LocaleCLDR
++      Moo
++      MooXClassAttribute
++      TypeTiny
++    ];
++    meta = {
++      homepage = "https://github.com/ThePilgrim/perlcldr";
++      description = "Locale::CLDR - Data Package ( Perl localization data for Chinese )";
++      license = with lib.licenses; [
+         artistic1
+         gpl1Plus
+       ];

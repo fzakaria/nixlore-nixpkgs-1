@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory: 0.3.4 -> v1.1.0
-Date: Mon, 05 May 2025 22:13:42 +0000
-Message-ID: <403778.c2852458717@nixpkgs.nixlore.dev>
-In-Reply-To: <403778@nixpkgs.nixlore.dev>
-References: <403778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jhentai: 8.0.6+279 -> 8.0.7
+Date: Mon, 05 May 2025 22:15:06 +0000
+Message-ID: <403941.merged.1746483306@nixpkgs.nixlore.dev>
+In-Reply-To: <403941@nixpkgs.nixlore.dev>
+References: <403941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403778#issuecomment-2852458717
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403941
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5451
+Merged into master as d622a72ee7a51973d4584c7d8629f434fa241b53.

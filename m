@@ -1,43 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Mon, 05 May 2025 21:10:10 +0000
-Message-ID: <404226.c2852347005@nixpkgs.nixlore.dev>
-In-Reply-To: <404226@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] multiqc: 1.26 -> 1.28
+Date: Mon, 05 May 2025 21:14:49 +0000
+Message-ID: <404381.c2852355677@nixpkgs.nixlore.dev>
+In-Reply-To: <404381@nixpkgs.nixlore.dev>
+References: <404381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2852347005
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404381#issuecomment-2852355677
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for the update. With `nixpkgs-review, I have a hash mismatch in test data:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404226`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- luajitPackages.lux-lua
-- lux-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- luajitPackages.lux-lua
-- lux-cli
+error: hash mismatch in fixed-output derivation '/nix/store/xzsndgq81ymh898xrcrx73wxh1qp28zm-test-data.drv':
+         specified: sha256-uxBpMx22gWJmnbF9tVuVIdYdiqUh7n51swzu5hnfZQ0=
+         got:    sha256-oYmPIJSy6dOKPcMr3B4foGoWcerA29x0XeGoU4dSYsA=

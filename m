@@ -1,15 +1,36 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 24.3.7.30 -> 25.3.3.42
-Date: Mon, 05 May 2025 21:32:43 +0000
-Message-ID: <401723.c2852387604@nixpkgs.nixlore.dev>
-In-Reply-To: <401723@nixpkgs.nixlore.dev>
-References: <401723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
+Date: Mon, 05 May 2025 21:52:54 +0000
+Message-ID: <401807.c2852423744@nixpkgs.nixlore.dev>
+In-Reply-To: <401807@nixpkgs.nixlore.dev>
+References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401723#issuecomment-2852387604
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2852423744
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to help getting this merged, however breaking changes to master are currently restricted due to the NixOS 25.05 release schedule, and we need to wait until the branchoff on the 16th. Or does anyone contest that this is a breaking update in the sense of the freeze?
+to fix `x86_64-darwin` we need to apply this change (for whatever reason this is not needed for `aarch64-darwin`, but it does not hurt to add the following in general, other packages seem to do the same):
+
+``` patch
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -42,6 +42,7 @@
+   # Build inputs
+   apple-sdk_13,
+   numactl,
++  llvmPackages,
+ 
+   # dependencies
+   astunparse,
+@@ -517,6 +518,7 @@ buildPythonPackage rec {
+       blas
+       blas.provider
+     ]
++    ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ]
+     ++ lib.optionals cudaSupport (
+       with cudaPackages;
+       [
+```

@@ -1,40 +1,58 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/postgresql: improve local peer authentication with default map
-Date: Mon, 05 May 2025 08:55:29 +0000
-Message-ID: <404315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/hydra: avoid conflicts for local postgres ident map
+Date: Mon, 05 May 2025 08:55:30 +0000
+Message-ID: <404315.patch.f93404428232@nixpkgs.nixlore.dev>
+In-Reply-To: <404315@nixpkgs.nixlore.dev>
+References: <404315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404315/commits/f93404428232e6449821cb26ee06f29d26b20524
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to easily map allowed database roles to system users.
+The key change here is, that the match was on the hydra database only
+previously, but is now limited to to the hydra role instead. This avoids
+conflicts with rules that are created by other modules or downstream
+users.
 
-Background: As mentioned elsewhere, I'm currently adding a NixOS module for pgBackRest. I'll need to give pgBackRest superuser access to the local PostgreSQL cluster. To do so, I have 3 different options:
-- Run pgBackRest as the `postgres` system user. This is not satisfying, because it would have write access on the filesystem level, which is discouraged. Read-only should be enough.
-- Add a `pgbackrest` database role matching the `pgbackrest` system user. This quickly leads to #346886 during recovery and #403645 to solve it... and we're not sure whether we want to do that.
-- Add a map between the `pgbackrest` system and the `postgres` database user. To do that, I would need to modify the `authentication` / `pg_hba.conf` part via pgbackrest's module. This is annoying, because it might lead to conflicts with user defined rules.
+With this change, we can remove the additional "postgres postgres" line,
+because the default pg_hba line will kick in again and allow the
+postgres user access to the postgres role.
 
-It's better to use a map for local peer authentication by default, which can then be easily extended upon by lines in `identMap`.
+Renaming the map from hydra-users to hydra is for consistency, so that
+all modules can define maps matching in name with the role they manage.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The change from ident to peer is just cosmetic, ident is only used for
+TCP connections and falls back to peer anyway.
 ---
+ .../continuous-integration/hydra/default.nix         | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404315
-base-commit: 839f5b328c3578698c2614f4a2660609217b1bcb
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index d83db34b9aa3..df586356306a 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -564,16 +564,14 @@ in
+     services.postgresql.enable = lib.mkIf haveLocalDB true;
+ 
+     services.postgresql.identMap = lib.optionalString haveLocalDB ''
+-      hydra-users hydra hydra
+-      hydra-users hydra-queue-runner hydra
+-      hydra-users hydra-www hydra
+-      hydra-users root hydra
+-      # The postgres user is used to create the pg_trgm extension for the hydra database
+-      hydra-users postgres postgres
++      hydra hydra hydra
++      hydra hydra-queue-runner hydra
++      hydra hydra-www hydra
++      hydra root hydra
+     '';
+ 
+     services.postgresql.authentication = lib.optionalString haveLocalDB ''
+-      local hydra all ident map=hydra-users
++      local all hydra peer map=hydra
+     '';
+ 
+   };

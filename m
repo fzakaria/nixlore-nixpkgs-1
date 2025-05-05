@@ -1,68 +1,258 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.2.0 to 31.3.0
-Date: Mon, 05 May 2025 11:37:18 +0000
-Message-ID: <404347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump cachix/install-nix-action from 31.2.0 to 31.3.0
+Date: Mon, 05 May 2025 11:37:19 +0000
+Message-ID: <404347.patch.f068c68b2e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <404347@nixpkgs.nixlore.dev>
+References: <404347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404347/commits/f068c68b2e8fd8cdddf6c2fbe7068c12f032b5b6
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.2.0 to 31.3.0.
-
-Release notes
-*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
-<blockquote>
-<h2>v31.3.0</h2>
-<h2>What's Changed</h2>
-
-- feat: Pin actions to hashes by `@​l0b0` <https://github.com/l0b0> in cachix/install-nix-action#201 <https://redirect.github.com/cachix/install-nix-action/pull/201>
-- chore(deps): bump actions/checkout from 4.1.1 to 4.2.2 by `@​dependabot` <https://github.com/dependabot> in cachix/install-nix-action#234 <https://redirect.github.com/cachix/install-nix-action/pull/234>
-- docs: document how to provide AWS credentials to the nix-daemon by `@​sandydoo` <https://github.com/sandydoo> in cachix/install-nix-action#235 <https://redirect.github.com/cachix/install-nix-action/pull/235>
-- nix: 2.28.2 -&gt; 2.28.3 by `@​Mic92` <https://github.com/Mic92> in cachix/install-nix-action#236 <https://redirect.github.com/cachix/install-nix-action/pull/236>
-
-**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31.2.0...v31.3.0 <https://github.com/cachix/install-nix-action/compare/v31.2.0...v31.3.0>
-</blockquote>
-
-Commits
-
-- `5261181` <https://github.com/cachix/install-nix-action/commit/526118121621777ccd86f79b04685a9319637641> Merge pull request #236 <https://redirect.github.com/cachix/install-nix-action/issues/236> from Mic92/nix-2.28.3
-- `b2b89c6` <https://github.com/cachix/install-nix-action/commit/b2b89c6cb12d1cf229b3b605413344a7b701a4b5> nix: 2.28.2 -&gt; 2.28.3
-- `0c65bbe` <https://github.com/cachix/install-nix-action/commit/0c65bbe3c162ed9a89926c7e842b24c44237f29f> Merge pull request #235 <https://redirect.github.com/cachix/install-nix-action/issues/235> from cachix/docs-aws-creds
-- `4f800b7` <https://github.com/cachix/install-nix-action/commit/4f800b725cedc2e2ce9fe7ab2693296ba2fd559f> docs: document how to provide AWS credentials to the nix-daemon
-- `80f8d94` <https://github.com/cachix/install-nix-action/commit/80f8d94dab904685e22213330f7fd9811096f55f> Merge pull request #234 <https://redirect.github.com/cachix/install-nix-action/issues/234> from cachix/dependabot/github_actions/actions/checkou...
-- `83772d1` <https://github.com/cachix/install-nix-action/commit/83772d105a0277f40fbedafc4d2a510eb498a42c> chore(deps): bump actions/checkout from 4.1.1 to 4.2.2
-- `48cf9b5` <https://github.com/cachix/install-nix-action/commit/48cf9b584964ef5392f873d37873fb6476b7ecdd> Merge pull request #201 <https://redirect.github.com/cachix/install-nix-action/issues/201> from l0b0/feat/pin-actions
-- `eafea80` <https://github.com/cachix/install-nix-action/commit/eafea807c1589a882490ac9966da36927d394cb4> remove unused gitignores
-- `9b4ef2f` <https://github.com/cachix/install-nix-action/commit/9b4ef2ff2d3ee4f8f56a24c61504009201dadd94> docs: add release notes
-- `f3ff3f9` <https://github.com/cachix/install-nix-action/commit/f3ff3f99d80ed5a150e133764915d1b0a94da318> feat: Pin actions to hashes
-- See full diff in compare view <https://github.com/cachix/install-nix-action/compare/754537aaedb35f72ab11a60cc162c49ef3016495...526118121621777ccd86f79b04685a9319637641>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=31.2.0&new-version=31.3.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/install-nix-action/compare/754537aaedb35f72ab11a60cc162c49ef3016495...526118121621777ccd86f79b04685a9319637641)
 
 ---
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-version: 31.3.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot merge` will merge this PR after your CI passes on it
-- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
-- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
-- `@dependabot reopen` will reopen this PR if it is closed
-- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/404347
-base-commit: 75a9d87dd496b6f937c71b52131520091353bb75
+ .github/workflows/check-maintainers-sorted.yml |  2 +-
+ .github/workflows/check-nix-format.yml         |  2 +-
+ .github/workflows/check-nixf-tidy.yml          |  2 +-
+ .github/workflows/check-shell.yml              |  2 +-
+ .github/workflows/codeowners-v2.yml            |  4 ++--
+ .github/workflows/editorconfig-v2.yml          |  2 +-
+ .github/workflows/eval-lib-tests.yml           |  2 +-
+ .github/workflows/eval.yml                     | 10 +++++-----
+ .github/workflows/keep-sorted.yml              |  2 +-
+ .github/workflows/manual-nixos-v2.yml          |  2 +-
+ .github/workflows/manual-nixpkgs-v2.yml        |  2 +-
+ .github/workflows/nix-parse-v2.yml             |  2 +-
+ .github/workflows/nixpkgs-vet.yml              |  2 +-
+ 13 files changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/.github/workflows/check-maintainers-sorted.yml b/.github/workflows/check-maintainers-sorted.yml
+index dcc4806e9375..3b9b5ee7fba2 100644
+--- a/.github/workflows/check-maintainers-sorted.yml
++++ b/.github/workflows/check-maintainers-sorted.yml
+@@ -20,7 +20,7 @@ jobs:
+             lib
+             maintainers
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+index 910403e0bb00..8c35196e4944 100644
+--- a/.github/workflows/check-nix-format.yml
++++ b/.github/workflows/check-nix-format.yml
+@@ -23,7 +23,7 @@ jobs:
+         with:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+index 91a5d4c6c90f..1bb43c746bc5 100644
+--- a/.github/workflows/check-nixf-tidy.yml
++++ b/.github/workflows/check-nixf-tidy.yml
+@@ -34,7 +34,7 @@ jobs:
+           rev=$(jq -r .rev ci/pinned-nixpkgs.json)
+           echo "url=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_ENV"
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+           nix_path: nixpkgs=${{ env.url }}
+diff --git a/.github/workflows/check-shell.yml b/.github/workflows/check-shell.yml
+index 9c02e26be178..d148563c4311 100644
+--- a/.github/workflows/check-shell.yml
++++ b/.github/workflows/check-shell.yml
+@@ -27,7 +27,7 @@ jobs:
+         with:
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       - name: Build shell
+         run: nix-build shell.nix
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index 831a58fdd74a..ad190487590a 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -45,7 +45,7 @@ jobs:
+     needs: get-merge-commit
+     if: github.repository_owner == 'NixOS' && needs.get-merge-commit.outputs.mergedSha
+     steps:
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+         with:
+@@ -92,7 +92,7 @@ jobs:
+     runs-on: ubuntu-24.04
+     if: github.repository_owner == 'NixOS'
+     steps:
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       # Important: Because we use pull_request_target, this checks out the base branch of the PR, not the PR head.
+       # This is intentional, because we need to request the review of owners as declared in the base branch.
+diff --git a/.github/workflows/editorconfig-v2.yml b/.github/workflows/editorconfig-v2.yml
+index 436b7c339e8c..c2428ce64e29 100644
+--- a/.github/workflows/editorconfig-v2.yml
++++ b/.github/workflows/editorconfig-v2.yml
+@@ -32,7 +32,7 @@ jobs:
+         with:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           # nixpkgs commit is pinned so that it doesn't break
+           # editorconfig-checker 2.4.0
+diff --git a/.github/workflows/eval-lib-tests.yml b/.github/workflows/eval-lib-tests.yml
+index 84d9562c220d..722371ac19a2 100644
+--- a/.github/workflows/eval-lib-tests.yml
++++ b/.github/workflows/eval-lib-tests.yml
+@@ -22,7 +22,7 @@ jobs:
+         with:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index abed73db63e4..77f4a2693674 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -43,7 +43,7 @@ jobs:
+           echo "targetSha=$targetSha" >> "$GITHUB_OUTPUT"
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -71,7 +71,7 @@ jobs:
+           path: nixpkgs
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -111,7 +111,7 @@ jobs:
+           path: nixpkgs
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -152,7 +152,7 @@ jobs:
+           path: nixpkgs
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -260,7 +260,7 @@ jobs:
+           path: comparison
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       # Important: This workflow job runs with extra permissions,
+       # so we need to make sure to not run untrusted code from PRs
+diff --git a/.github/workflows/keep-sorted.yml b/.github/workflows/keep-sorted.yml
+index b23295a23af4..ed334e961ab4 100644
+--- a/.github/workflows/keep-sorted.yml
++++ b/.github/workflows/keep-sorted.yml
+@@ -27,7 +27,7 @@ jobs:
+           rev=$(jq -r .rev ci/pinned-nixpkgs.json)
+           echo "url=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_ENV"
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+           nix_path: nixpkgs=${{ env.url }}
+diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
+index abe8ac3d2d4f..26fa03aba9b4 100644
+--- a/.github/workflows/manual-nixos-v2.yml
++++ b/.github/workflows/manual-nixos-v2.yml
+@@ -33,7 +33,7 @@ jobs:
+         with:
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
+index 88356e1d229f..a97bd0aac719 100644
+--- a/.github/workflows/manual-nixpkgs-v2.yml
++++ b/.github/workflows/manual-nixpkgs-v2.yml
+@@ -20,7 +20,7 @@ jobs:
+         with:
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/nix-parse-v2.yml b/.github/workflows/nix-parse-v2.yml
+index f149dc481ca7..cc988e20bd6e 100644
+--- a/.github/workflows/nix-parse-v2.yml
++++ b/.github/workflows/nix-parse-v2.yml
+@@ -32,7 +32,7 @@ jobs:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+         if: ${{ env.CHANGED_FILES && env.CHANGED_FILES != '' }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+           nix_path: nixpkgs=channel:nixpkgs-unstable
+diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+index b46f926d8cad..80d6ba0b9aba 100644
+--- a/.github/workflows/nixpkgs-vet.yml
++++ b/.github/workflows/nixpkgs-vet.yml
+@@ -43,7 +43,7 @@ jobs:
+           git worktree add "$target" "$(git rev-parse HEAD^1)"
+           echo "target=$target" >> "$GITHUB_ENV"
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       - name: Fetching the pinned tool
+         # Update the pinned version using ci/nixpkgs-vet/update-pinned-tool.sh

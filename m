@@ -1,17 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: support fetching helm charts from OCI registries
-Date: Mon, 05 May 2025 15:34:29 +0000
-Message-ID: <404328.r2815223855@nixpkgs.nixlore.dev>
-In-Reply-To: <404328@nixpkgs.nixlore.dev>
-References: <404328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 15:34:57 +0000
+Message-ID: <404226.rc2073679132@nixpkgs.nixlore.dev>
+In-Reply-To: <404226.rc2072732271@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev> <404226.rc2072732271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404328#pullrequestreview-2815223855
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2073679132
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  buildAndTestSubdir = "lux-cli";
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-duyaLqwiprrGATTA9ZmvzNaOhnrq1EdlCNobBUCFYUc=";
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = "--version";
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Just curious, why?

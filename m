@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move to by-name
-Date: Mon, 05 May 2025 08:51:58 +0000
-Message-ID: <400547.c2850329549@nixpkgs.nixlore.dev>
-In-Reply-To: <400547@nixpkgs.nixlore.dev>
-References: <400547@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: input-leap
+Date: Mon, 05 May 2025 14:28:02 +0000
+Message-ID: <400513.c2851194801@nixpkgs.nixlore.dev>
+In-Reply-To: <400513@nixpkgs.nixlore.dev>
+References: <400513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400547#issuecomment-2850329549
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400513#issuecomment-2851194801
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can run the script again now 😇
+@shymega Looks like your upstream MR was merged, but it hasn't made it into a tag yet. Just wanted to remind you in case you forgot (I know I lose track of things like that...).

@@ -1,19 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.mathcomp: new boot and order subpackages
-Date: Mon, 05 May 2025 13:10:49 +0000
-Message-ID: <403709.r2814765302@nixpkgs.nixlore.dev>
-In-Reply-To: <403709@nixpkgs.nixlore.dev>
-References: <403709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rpy2: add zstd
+Date: Mon, 05 May 2025 13:11:02 +0000
+Message-ID: <403646.c2850962726@nixpkgs.nixlore.dev>
+In-Reply-To: <403646@nixpkgs.nixlore.dev>
+References: <403646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403709#pullrequestreview-2814765302
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403646#issuecomment-2850962726
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Built sage on both x86-linux and aarch64-darwin. It’s ok on linux, but the build failed on aarch64-darwin due to some test. Tried it again, and the second time it worked. So there seems to be some flaky test for sage on darwin. So I don’t know if that’s an issue that the maintainers of sage are already aware of or not.
 
-Do you want to keep the three commits or shall I squash them into one when merging?
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Do you remember which test failed?

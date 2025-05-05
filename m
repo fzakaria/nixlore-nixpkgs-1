@@ -1,41 +1,64 @@
 From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Cameo007
-Date: Mon, 05 May 2025 20:00:23 +0000
-Message-ID: <404465.patch.20bbc34557d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] andcli: init at 2.1.3
+Date: Mon, 05 May 2025 20:00:24 +0000
+Message-ID: <404465.patch.007a2be65fdd@nixpkgs.nixlore.dev>
 In-Reply-To: <404465@nixpkgs.nixlore.dev>
 References: <404465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404465/commits/20bbc34557d0ecba52df9431ea1c9191128b5c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404465/commits/007a2be65fddbaf30e29a479e7de7327d03b7886
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/an/andcli/package.nix | 39 ++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/an/andcli/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7628b396dff5..87066ebcaf7a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3996,6 +3996,18 @@
-     githubId = 141733;
-     name = "Andrew Bruce";
-   };
-+  Cameo007 = {
-+    name = "Pascal Dietrich";
-+    email = "pascal.1.dietrich@hotmail.com";
-+    matrix = "@cameo007:mintux.de";
-+    github = "Cameo007";
-+    githubId = 80521473;
-+    keys = [
-+      {
-+        fingerprint = "2D62 24B9 1250 86AF E318 12A0 F1D1 5228 0511 FB91";
-+      }
-+    ];
+diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
+new file mode 100644
+index 000000000000..eef0b52280f0
+--- /dev/null
++++ b/pkgs/by-name/an/andcli/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "andcli";
++  version = "2.1.3";
++
++  subPackages = [ "cmd/andcli" ];
++
++  src = fetchFromGitHub {
++    owner = "tjblackheart";
++    repo = "andcli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MfhChaowSkCggeyubYdlcmU3+dd+yXlVrgdr85xjlI8=";
 +  };
-   camerondugan = {
-     email = "cameron.dugan@protonmail.com";
-     github = "camerondugan";
++
++  vendorHash = "sha256-C5XW3nxTUjcH6YaFYSxuKdtMF5SvrbOjErWIQXNwSJA=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/tjblackheart/andcli/v2/internal/buildinfo.Commit=${finalAttrs.src.tag}"
++    "-X github.com/tjblackheart/andcli/v2/internal/buildinfo.AppVersion=${finalAttrs.src.tag}"
++  ];
++
++  # As stated in #404465 the versionCheckHook does not work so it is not used here
++
++  meta = {
++    homepage = "https://github.com/tjblackheart/andcli";
++    description = "2FA TUI for your shell";
++    changelog = "https://github.com/tjblackheart/andcli/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    mainProgram = "andcli";
++  };
++})

@@ -1,17 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3 3.2.12 and sdl2-compat 2.32.56
-Date: Mon, 05 May 2025 20:23:03 +0000
-Message-ID: <404228.r2816002735@nixpkgs.nixlore.dev>
-In-Reply-To: <404228@nixpkgs.nixlore.dev>
-References: <404228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 20:23:38 +0000
+Message-ID: <404226.c2852245424@nixpkgs.nixlore.dev>
+In-Reply-To: <404226@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404228#pullrequestreview-2816002735
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2852245424
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+What about fetch issues as described here? https://github.com/NixOS/nixpkgs/pull/404226#issuecomment-2849491409 I still get them when running `nixpkgs-review`.

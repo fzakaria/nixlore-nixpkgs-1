@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.11 -> 0.8.12
-Date: Mon, 05 May 2025 06:00:47 +0000
-Message-ID: <404281.c2849987715@nixpkgs.nixlore.dev>
-In-Reply-To: <404281@nixpkgs.nixlore.dev>
-References: <404281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.6 -> 1.4.8
+Date: Mon, 05 May 2025 06:03:41 +0000
+Message-ID: <404196.c2849991584@nixpkgs.nixlore.dev>
+In-Reply-To: <404196@nixpkgs.nixlore.dev>
+References: <404196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404281#issuecomment-2849987715
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404196#issuecomment-2849991584
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer merge not permitted (#305350): 
-CommitterPR: pr author is not committer
-R-Ryantm Maintainer merge: pr author is not r-ryantm
+Closed in favor of #404196

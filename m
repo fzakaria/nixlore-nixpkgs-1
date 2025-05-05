@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangojuice: 0.8.3 -> 0.8.4
-Date: Mon, 05 May 2025 06:29:23 +0000
-Message-ID: <404291.patch.1889cac39baf@nixpkgs.nixlore.dev>
-In-Reply-To: <404291@nixpkgs.nixlore.dev>
-References: <404291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
+Date: Mon, 05 May 2025 06:32:28 +0000
+Message-ID: <404226.rc2072903396@nixpkgs.nixlore.dev>
+In-Reply-To: <404226.rc2072732961@nixpkgs.nixlore.dev>
+References: <404226@nixpkgs.nixlore.dev> <404226.rc2072732961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404291/commits/1889cac39baf59a16e004c316bb5dd66ebcc6e30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2072903396
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangojuice/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    paths = [
+> +      lua51Packages.lux-lua
+> +      lua52Packages.lux-lua
+> +      lua53Packages.lux-lua
+> +      lua54Packages.lux-lua
+> +    ];
+> +  };
+> +in
 
-diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
-index 5c2908802ff9..24e11a5329f2 100644
---- a/pkgs/by-name/ma/mangojuice/package.nix
-+++ b/pkgs/by-name/ma/mangojuice/package.nix
-@@ -25,13 +25,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mangojuice";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "radiolamp";
-     repo = "mangojuice";
-     tag = finalAttrs.version;
--    hash = "sha256-373Ws+U7fuwWLrKOnj1dD9gIJPKOd1b6I78VWOtOjTM=";
-+    hash = "sha256-LsXTzPSDELw1SKTDtgOMQe1FOPwdVft7VFacE4WezNQ=";
-   };
- 
-   patches = [
+Yep. This is a temporary solution, until https://github.com/nvim-neorocks/lux/issues/655 has been implemented.
+I left a comment about that in the `postFixup` phase.

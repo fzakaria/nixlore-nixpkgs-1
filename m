@@ -1,39 +1,61 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcc: 0.0.7-unstable-2025-01-13 -> 0.0.7-unstable-2025-04-30
-Date: Mon, 05 May 2025 22:52:13 +0000
-Message-ID: <403181.c2852558047@nixpkgs.nixlore.dev>
-In-Reply-To: <403181@nixpkgs.nixlore.dev>
-References: <403181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fenics-ufl: init at 2025.1.0
+Date: Mon, 05 May 2025 22:54:07 +0000
+Message-ID: <403406.c2852561988@nixpkgs.nixlore.dev>
+In-Reply-To: <403406@nixpkgs.nixlore.dev>
+References: <403406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403181#issuecomment-2852558047
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403406#issuecomment-2852561988
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 403181`
+Command: `nixpkgs-review pr 403406`
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- wcc
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14847800682
 
 ---
-### `aarch64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- wcc
-```
-error: build of '/nix/store/4gkmn614mrhxjh3afyg53vyg3dzlh33x-source.drv':
-        likely URL: https://github.com/endrazine/wcc.git
-         specified: sha256-JH03V1cW967yGhapk8A6iWttHHB8TKUN9hPAMP+n5bY=
-            got:    sha256-f19EqkXJ97k0gjVBEBLzfNqYZ/J7sCCGBEeFsSax3uU=
-```
+- python312Packages.fenics-ufl
+- python312Packages.fenics-ufl.dist
+- python313Packages.fenics-ufl
+- python313Packages.fenics-ufl.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics-ufl
+- python312Packages.fenics-ufl.dist
+- python313Packages.fenics-ufl
+- python313Packages.fenics-ufl.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics-ufl
+- python312Packages.fenics-ufl.dist
+- python313Packages.fenics-ufl
+- python313Packages.fenics-ufl.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fenics-ufl
+- python312Packages.fenics-ufl.dist
+- python313Packages.fenics-ufl
+- python313Packages.fenics-ufl.dist

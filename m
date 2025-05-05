@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.13.11 -> 0.13.12
-Date: Sun, 04 May 2025 09:49:59 +0000
-Message-ID: <374926.c2849116080@nixpkgs.nixlore.dev>
-In-Reply-To: <374926@nixpkgs.nixlore.dev>
-References: <374926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
+Date: Mon, 05 May 2025 20:46:43 +0000
+Message-ID: <374771.c2852295442@nixpkgs.nixlore.dev>
+In-Reply-To: <374771@nixpkgs.nixlore.dev>
+References: <374771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374926#issuecomment-2849116080
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2852295442
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #404079
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5449

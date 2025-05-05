@@ -1,49 +1,88 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Cabia Rangris" <cab@cab.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klipper: 0.12.0-unstable-2025-03-25 -> 0.13.0-unstable-2025-05-02
-Date: Mon, 05 May 2025 20:08:22 +0000
-Message-ID: <404469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klipper: 0.12.0-unstable-2025-03-25 -> 0.13.0-unstable-2025-05-02
+Date: Mon, 05 May 2025 20:08:23 +0000
+Message-ID: <404469.patch.02da8bd7279f@nixpkgs.nixlore.dev>
+In-Reply-To: <404469@nixpkgs.nixlore.dev>
+References: <404469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404469/commits/02da8bd7279f490ab263d627aaeca9c5891285bf
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped genconf as well, so it prob should build
+Bumped genconf as well
 
 Co-Authored-By: r-ryantm
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/klipper/default.nix   |  6 +++---
+ pkgs/servers/klipper/simulator.cfg | 23 +++++++++++++++++------
+ 2 files changed, 20 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404469
-base-commit: 04ced10e56f4cf43e9422c6b19862c7cafb8d992
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index 2f87a3e928ad..34ec693f0fa5 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "klipper";
+-  version = "0.12.0-unstable-2025-03-25";
++  version = "0.13.0-unstable-2025-05-02";
+ 
+   src = fetchFromGitHub {
+     owner = "KevinOConnor";
+     repo = "klipper";
+-    rev = "68dbbc8d411d0d4961fd0837b00244a6bba1eefd";
+-    sha256 = "sha256-H9zoytYqmQmKevAiE8Y/gFcfIcC/zypBF8bH6yEi8m0=";
++    rev = "1cc63980747b80516f8fc4f022eedf18ae739086";
++    sha256 = "sha256-0VKlbCdfVE8XxGoKZQd5Gab5Aq3oq4EHdtCh3tEkgwI=";
+   };
+ 
+   sourceRoot = "${src.name}/klippy";
+diff --git a/pkgs/servers/klipper/simulator.cfg b/pkgs/servers/klipper/simulator.cfg
+index 11e8d77b03c3..adabf7f95afc 100644
+--- a/pkgs/servers/klipper/simulator.cfg
++++ b/pkgs/servers/klipper/simulator.cfg
+@@ -5,7 +5,7 @@
+ # CONFIG_MACH_LPC176X is not set
+ # CONFIG_MACH_STM32 is not set
+ # CONFIG_MACH_HC32F460 is not set
+-# CONFIG_MACH_RP2040 is not set
++# CONFIG_MACH_RPXXXX is not set
+ # CONFIG_MACH_PRU is not set
+ # CONFIG_MACH_AR100 is not set
+ # CONFIG_MACH_LINUX is not set
+@@ -18,15 +18,26 @@ CONFIG_SERIAL_BAUD=250000
+ CONFIG_USB_VENDOR_ID=0x1d50
+ CONFIG_USB_DEVICE_ID=0x614e
+ CONFIG_USB_SERIAL_NUMBER="12345"
+-CONFIG_WANT_GPIO_BITBANGING=y
+-CONFIG_WANT_DISPLAYS=y
+-CONFIG_WANT_SENSORS=y
+-CONFIG_WANT_LIS2DW=y
++CONFIG_WANT_ADC=y
++CONFIG_WANT_SPI=y
+ CONFIG_WANT_SOFTWARE_SPI=y
++CONFIG_WANT_HARD_PWM=y
++CONFIG_WANT_BUTTONS=y
++CONFIG_WANT_TMCUART=y
++CONFIG_WANT_NEOPIXEL=y
++CONFIG_WANT_PULSE_COUNTER=y
++CONFIG_WANT_ST7920=y
++CONFIG_WANT_HD44780=y
++CONFIG_WANT_ADXL345=y
++CONFIG_WANT_LIS2DW=y
++CONFIG_WANT_THERMOCOUPLE=y
++CONFIG_WANT_HX71X=y
++CONFIG_WANT_ADS1220=y
++CONFIG_WANT_SENSOR_ANGLE=y
+ CONFIG_NEED_SENSOR_BULK=y
+ CONFIG_CANBUS_FREQUENCY=1000000
++CONFIG_INLINE_STEPPER_HACK=y
+ CONFIG_HAVE_GPIO=y
+ CONFIG_HAVE_GPIO_ADC=y
+ CONFIG_HAVE_GPIO_SPI=y
+ CONFIG_HAVE_GPIO_HARD_PWM=y
+-CONFIG_INLINE_STEPPER_HACK=y

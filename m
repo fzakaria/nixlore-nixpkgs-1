@@ -1,15 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: Invisible window on GNOME Wayland
-Date: Mon, 05 May 2025 07:53:07 +0000
-Message-ID: <404160.c2850190731@nixpkgs.nixlore.dev>
-In-Reply-To: <404160@nixpkgs.nixlore.dev>
-References: <404160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_gssapi: correct Debian patch URL
+Date: Mon, 05 May 2025 07:55:41 +0000
+Message-ID: <404293.merged.1746431741@nixpkgs.nixlore.dev>
+In-Reply-To: <404293@nixpkgs.nixlore.dev>
+References: <404293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404160#issuecomment-2850190731
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404293
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this have any relationship with the fact [I'm now compiling a new and updated NVIDIA driver](https://gitlab.com/moduon/islands/-/commit/4133eddf8bec441d731bcd8a38f22b9245a5f617) to workaround https://github.com/NixOS/nixpkgs/issues/396716?
+Merged into staging-next as 57a868c03dee585126691f36ae5cb06f4b4d2ae6.

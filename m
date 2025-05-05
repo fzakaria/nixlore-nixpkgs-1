@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Update OpenStack clients
-Date: Mon, 05 May 2025 14:12:33 +0000
-Message-ID: <403165.rc2073531425@nixpkgs.nixlore.dev>
-In-Reply-To: <403165.patch.bd798bc09b43@nixpkgs.nixlore.dev>
-References: <403165@nixpkgs.nixlore.dev> <403165.patch.bd798bc09b43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amule: fix and improve
+Date: Mon, 05 May 2025 14:19:08 +0000
+Message-ID: <403310.c2851166749@nixpkgs.nixlore.dev>
+In-Reply-To: <403310@nixpkgs.nixlore.dev>
+References: <403310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403165#discussion_r2073531425
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403310#issuecomment-2851166749
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
-> @@ -16,30 +15,22 @@
-> [...]
-> +    flit-core
->    ];
->  
-> -  propagatedBuildInputs = [
-> +  dependencies = [
->      cliff
->      fixtures
->      future
+Requesting a review from @ymarkus since he created the module currently present in nixpkgs.
+Also requesting reviews from @snicket2100 and @someone-stole-my-name since they are the authors of the two PRs mentioned above (which should be superseded by this PR).
 
-```suggestion
-```
-https://github.com/search?q=repo%3Amtreinish%2Fstestr+future+language%3APython&type=code&l=Python
+Sorry for the noise but since there are no maintainers I don't know who to ping.
+
+EDIT: apparently I cannot request a review from @snicket2100 and @someone-stole-my-name, probably it's because they are not in the organization

@@ -1,26 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.11 -> 0.8.12
-Date: Mon, 05 May 2025 06:22:04 +0000
-Message-ID: <404281.c2850018066@nixpkgs.nixlore.dev>
-In-Reply-To: <404281@nixpkgs.nixlore.dev>
-References: <404281@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tor: add option for obfs 4 port
+Date: Mon, 05 May 2025 06:24:33 +0000
+Message-ID: <404090.c2850021686@nixpkgs.nixlore.dev>
+In-Reply-To: <404090@nixpkgs.nixlore.dev>
+References: <404090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404281#issuecomment-2850018066
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404090#issuecomment-2850021686
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi, even though the module does not expose this option specifically, you can still use it:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404281`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- meli
+```nix
+services.tor.settings.ServerTransportListenAddr = "obfs4 0.0.0.0:443";
+```

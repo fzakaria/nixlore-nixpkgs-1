@@ -1,50 +1,118 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: fix .NET patching
-Date: Mon, 05 May 2025 15:43:29 +0000
-Message-ID: <404404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ms-dotnettools.csdevkit: fix .NET patching.
+Date: Mon, 05 May 2025 15:43:30 +0000
+Message-ID: <404404.patch.d2f7caa73675@nixpkgs.nixlore.dev>
+In-Reply-To: <404404@nixpkgs.nixlore.dev>
+References: <404404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404404/commits/d2f7caa736754ca9a58c9842a506c55dbc93aa76
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the patching of the binaries included in the extension to more closely match the patching we do in the .NET binary distribution packaging (similar to what was done in #404400):
-https://github.com/NixOS/nixpkgs/blob/65a965068e7f9a1b1766b9520957d8a1d2da1509/pkgs/development/compilers/dotnet/build-dotnet.nix#L169-L182
-
-cc: @corngood (since we discussed this patchelf-ing) and @superherointj (since you previously mentioned you'd like to be made aware of changes in this package)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ms-dotnettools.csdevkit/default.nix       | 61 ++++++++++++++++---
+ 1 file changed, 54 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404404
-base-commit: e73c3bf29132da092f9c819b97b6e214367eb71f
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
+index 9fc62ecad5a5..b7b37a545685 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
+@@ -8,6 +8,8 @@
+   libz,
+   glibc,
+   libxml2,
++  libkrb5,
++  patchelf,
+ }:
+ let
+   extInfo = (
+@@ -41,16 +43,18 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   };
+   sourceRoot = "extension"; # This has more than one folder.
+ 
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    autoPatchelfHook
++    patchelf
++  ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    (lib.getLib stdenv.cc.cc) # libstdc++.so.6
+     (lib.getLib glibc) # libgcc_s.so.1
+-    (lib.getLib libxml2) # libxml2.so.2
+-  ];
+-  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
+-    (lib.getLib openssl) # libopenssl.so.3
+     (lib.getLib icu) # libicui18n.so libicuuc.so
++    (lib.getLib libkrb5) # libgssapi_krb5.so
++    (lib.getLib libxml2) # libxml2.so.2
+     (lib.getLib libz) # libz.so.1
++    (lib.getLib openssl) # libopenssl.so.3
++    (lib.getLib stdenv.cc.cc) # libstdc++.so.6
+   ];
+ 
+   postPatch = ''
+@@ -64,17 +68,60 @@ vscode-utils.buildVscodeMarketplaceExtension {
+ 
+   preFixup = ''
+     (
++      set -euo pipefail
+       shopt -s globstar
+       shopt -s dotglob
++
++      # Fix all binaries.
+       for file in "$out"/**/*; do
+-        if [[ ! -f "$file" || "$file" == *.so || "$file" == *.dylib ]] ||
++        if [[ ! -f "$file" || "$file" == *.so || "$file" == *.a || "$file" == *.dylib ]] ||
+             (! isELF "$file" && ! isMachO "$file"); then
+             continue
+         fi
+ 
+         echo Making "$file" executable...
+         chmod +x "$file"
++
++        ${lib.optionalString stdenv.hostPlatform.isLinux ''
++          # Add .NET deps if it is an apphost.
++          if grep 'You must install .NET to run this application.' "$file" > /dev/null; then
++            echo "Adding .NET needed libraries to: $file"
++            patchelf \
++              --add-needed libicui18n.so \
++              --add-needed libicuuc.so \
++              --add-needed libgssapi_krb5.so \
++              --add-needed libssl.so \
++              "$file"
++          fi
++        ''}
+       done
++
++      ${lib.optionalString stdenv.hostPlatform.isLinux ''
++        # Add the ICU libraries as needed to the globalization DLLs.
++        for file in "$out"/**/{libcoreclr.so,*System.Globalization.Native.so}; do
++          echo "Adding ICU libraries to: $file"
++          patchelf \
++            --add-needed libicui18n.so \
++            --add-needed libicuuc.so \
++            "$file"
++        done
++
++        # Add the Kerberos libraries as needed to the native security DLL.
++        for file in "$out"/**/*System.Net.Security.Native.so; do
++          echo "Adding Kerberos libraries to: $file"
++          patchelf \
++            --add-needed libgssapi_krb5.so \
++            "$file"
++        done
++
++        # Add the OpenSSL libraries as needed to the OpenSSL native security DLL.
++        for file in "$out"/**/*System.Security.Cryptography.Native.OpenSsl.so; do
++          echo "Adding OpenSSL libraries to: $file"
++          patchelf \
++            --add-needed libssl.so \
++            "$file"
++        done
++      ''}
+     )
+   '';
+ 

@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: arm64 and Darwin ZHF fixes
-Date: Mon, 05 May 2025 17:04:46 +0000
-Message-ID: <404240.c2851662396@nixpkgs.nixlore.dev>
-In-Reply-To: <404240@nixpkgs.nixlore.dev>
-References: <404240@nixpkgs.nixlore.dev>
+Subject: Re: Steam: clip exporter fails
+Date: Mon, 05 May 2025 17:06:24 +0000
+Message-ID: <404146.c2851668731@nixpkgs.nixlore.dev>
+In-Reply-To: <404146@nixpkgs.nixlore.dev>
+References: <404146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404240#issuecomment-2851662396
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404146#issuecomment-2851668731
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have to try on the community builder (with --system) - what was the error for x86_64-darwin? It worked last night, but that was before the staging-next merge.
+It looks like I have mesa 25.0.5 now, I wonder what happened. Github actually has a message length limit I didn't know about.
+
+https://pastebin.com/PjsEdTZV

@@ -1,43 +1,21 @@
-From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlrc: 1.11.0 -> 1.11.1
-Date: Mon, 05 May 2025 18:08:27 +0000
-Message-ID: <404431.patch.680fcd2f0fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <404431@nixpkgs.nixlore.dev>
-References: <404431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: disable flaky test
+Date: Mon, 05 May 2025 18:09:14 +0000
+Message-ID: <404247.c2851903537@nixpkgs.nixlore.dev>
+In-Reply-To: <404247@nixpkgs.nixlore.dev>
+References: <404247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404431/commits/680fcd2f0fb7b9094b65fea68d5232e293c65a03
-X-GitHub-Login: acuteenvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404247#issuecomment-2851903537
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlrc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+FYI, it just happened again during a nixpkgs-review under high load:
+```sh
+       > FAILED tests/test_core.py::test_github_oidc_flow_works_with_azure - requests.exceptions.ChunkedEncodingError: ("Connection broken: ConnectionRe...
+```
+which probably means a timeout (or it doesn't like the sandbox).
 
-diff --git a/pkgs/by-name/tl/tlrc/package.nix b/pkgs/by-name/tl/tlrc/package.nix
-index 87147b7fa4a7..fd8c7f19b16f 100644
---- a/pkgs/by-name/tl/tlrc/package.nix
-+++ b/pkgs/by-name/tl/tlrc/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tlrc";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "tldr-pages";
-     repo = "tlrc";
-     rev = "v${version}";
--    hash = "sha256-LXuURq+MSSkd8+VzhltX2VqKsU3PWcQLMQTqqS5oLMg=";
-+    hash = "sha256-SPYLQ7o3sbrjy3MmBAB0YoVJI1rSmePbrZY0yb2SnFE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-nA24qjxo1C0t4twTv2/Uu05ELiSzYLrnsRgAIFKsIxg=";
-+  cargoHash = "sha256-i2nSwsQnwhiMhG8QJb0z0zPuNxTLwuO1dgJxI4e4FqY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Let's keep an eye on the x86-64-darwin Hydra build as that frequently surfaces timing-sensitive tests.

@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "renpy: drop `RENPY_DEPS_INSTALL`"
-Date: Mon, 05 May 2025 21:49:23 +0000
-Message-ID: <404470.c2852416886@nixpkgs.nixlore.dev>
-In-Reply-To: <404470@nixpkgs.nixlore.dev>
-References: <404470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: add preFetch hook
+Date: Mon, 05 May 2025 21:49:42 +0000
+Message-ID: <404488.c2852417363@nixpkgs.nixlore.dev>
+In-Reply-To: <404488@nixpkgs.nixlore.dev>
+References: <404488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404470#issuecomment-2852416886
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404488#issuecomment-2852417363
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if darwin needs libGL and libX11 because sdl2-compat stopped propagating it, then likely linux needs it too
+Current use case, which is never going to be appropriate for replacing the existing `git` package if only because it'd introduce bootstrap problems (can't build `git` without `git`...), but which I'm planning on using to run regular tests to spot regressions or other packaging issues on the various upstream Git branches.
 
-EDIT: ah, didn't see the `!`
+https://github.com/me-and/nixpkgs/blob/git-tip/pkgs/by-name/gi/git-tip/package.nix

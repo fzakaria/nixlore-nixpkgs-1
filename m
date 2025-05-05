@@ -1,20 +1,31 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
-Date: Mon, 05 May 2025 09:35:38 +0000
-Message-ID: <401807.c2850445192@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 09:57:43 +0000
+Message-ID: <401807.c2850498395@nixpkgs.nixlore.dev>
 In-Reply-To: <401807@nixpkgs.nixlore.dev>
 References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2850445192
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2850498395
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will have a look in the following days.
+`torchWithCuda` fails in `configurePhase` with:
+```
+CMake Error at cmake/public/cuda.cmake:279 (set_property):
+  The link interface of target "torch::cufile" contains:
 
-For now, small typos in the commit messages:
+    CUDA::cuFile
 
-- 5ea73c542220610b51bb20f66db71e3740a7d15d - `2.8.0` should be `2.6.0` (two occurences)
-- 7bcd05efb6e9f49c3b3d2d51790f49553070e870 - extra line containing `u`
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+Call Stack (most recent call first):
+  cmake/Dependencies.cmake:44 (include)
+  CMakeLists.txt:868 (include)
+```

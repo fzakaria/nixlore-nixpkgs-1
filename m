@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_soupault:_4.11.0_=E2=86=92_5.0.0;_ocamlPackages?= =?utf-8?q?.tsort:_2.1.0_=E2=86=92_2.2.0?=
-Date: Mon, 05 May 2025 08:45:04 +0000
-Message-ID: <401598.merged.1746434704@nixpkgs.nixlore.dev>
-In-Reply-To: <401598@nixpkgs.nixlore.dev>
-References: <401598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.application-insights: 1.2.3 -> 2.0.0b1
+Date: Mon, 05 May 2025 09:24:28 +0000
+Message-ID: <401883.merged.1746437068@nixpkgs.nixlore.dev>
+In-Reply-To: <401883@nixpkgs.nixlore.dev>
+References: <401883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401598
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401883
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6758d64536826ccab0cdff4652d263039e705528.
+Merged into master as 3e7a0529cc5c9ca655bd5441252a431037169e4d.

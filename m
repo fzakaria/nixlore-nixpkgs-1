@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bun: 1.2.11 -> 1.2.12
-Date: Mon, 05 May 2025 21:16:42 +0000
-Message-ID: <404267.r2816130971@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 21:16:47 +0000
+Message-ID: <404267.merged.1746479807@nixpkgs.nixlore.dev>
 In-Reply-To: <404267@nixpkgs.nixlore.dev>
 References: <404267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404267#pullrequestreview-2816130971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404267
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1fd34d549fb564170b001eb8bbbdc60e11935359.

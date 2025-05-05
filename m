@@ -1,27 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] rke2: update to latest versions
-Date: Mon, 05 May 2025 17:44:32 +0000
-Message-ID: <404357.c2851835307@nixpkgs.nixlore.dev>
-In-Reply-To: <404357@nixpkgs.nixlore.dev>
-References: <404357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: fix tests on zfs
+Date: Mon, 05 May 2025 17:44:34 +0000
+Message-ID: <404279.r2815592645@nixpkgs.nixlore.dev>
+In-Reply-To: <404279@nixpkgs.nixlore.dev>
+References: <404279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404357#issuecomment-2851835307
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404279#pullrequestreview-2815592645
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We should not be disabling tests when they indicate that something might be legitimately wrong with the built program without understanding what's going on, especially when it's something important for security like this.
 
-Command: `nixpkgs-review pr 404357`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- rke2
-- rke2_latest
+The upstream issue for musl was closed btw, so it looks like we should be able to re-enable the tests there too.

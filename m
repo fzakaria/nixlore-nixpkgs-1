@@ -1,19 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
-Date: Mon, 05 May 2025 02:15:44 +0000
-Message-ID: <403407.r2813689384@nixpkgs.nixlore.dev>
+Date: Mon, 05 May 2025 02:21:04 +0000
+Message-ID: <403407.c2849753309@nixpkgs.nixlore.dev>
 In-Reply-To: <403407@nixpkgs.nixlore.dev>
 References: <403407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#pullrequestreview-2813689384
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#issuecomment-2849753309
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+We were not that far of dropping it, i'm glad to have found that ggdrive export link trick :sweat_smile:

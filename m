@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] haskellPackages.cborg: drop obsolete override
-Date: Mon, 05 May 2025 20:23:49 +0000
-Message-ID: <403468.closed.1746476629@nixpkgs.nixlore.dev>
-In-Reply-To: <403468@nixpkgs.nixlore.dev>
-References: <403468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
+Date: Mon, 05 May 2025 20:24:55 +0000
+Message-ID: <403126.c2852248182@nixpkgs.nixlore.dev>
+In-Reply-To: <403126@nixpkgs.nixlore.dev>
+References: <403126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403468
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#issuecomment-2852248182
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I re-ran `nixpkgs-review`, and I _think_ none of the breakages are due to the version bump here. I think this PR is good to go.

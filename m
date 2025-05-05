@@ -1,38 +1,51 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libeduvpn-common: 2.1.0 -> 3.0.0
-Date: Mon, 05 May 2025 09:12:46 +0000
-Message-ID: <404318.patch.0ec14ca0fc38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eduvpn-client: 4.4.0 -> 4.5.0
+Date: Mon, 05 May 2025 09:12:47 +0000
+Message-ID: <404318.patch.bb5a9136acb9@nixpkgs.nixlore.dev>
 In-Reply-To: <404318@nixpkgs.nixlore.dev>
 References: <404318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404318/commits/0ec14ca0fc380b99c2c72587dfa243fa2ef24e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404318/commits/bb5a9136acb9ab46b0b81553707ea657dc6d6094
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/eduVPN/eduvpn-common/releases/tag/3.0.0
+https://codeberg.org/eduVPN/linux-app/releases/tag/4.5.0
 ---
- pkgs/by-name/li/libeduvpn-common/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ed/eduvpn-client/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/li/libeduvpn-common/package.nix b/pkgs/by-name/li/libeduvpn-common/package.nix
-index 0b052cd5c3d4..a511858b0a5b 100644
---- a/pkgs/by-name/li/libeduvpn-common/package.nix
-+++ b/pkgs/by-name/li/libeduvpn-common/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/ed/eduvpn-client/package.nix b/pkgs/by-name/ed/eduvpn-client/package.nix
+index c5f26ab71b49..6286d6e841fd 100644
+--- a/pkgs/by-name/ed/eduvpn-client/package.nix
++++ b/pkgs/by-name/ed/eduvpn-client/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  fetchurl,
++  fetchFromGitea,
+   gdk-pixbuf,
+   gobject-introspection,
+   gtk3,
+@@ -13,12 +13,15 @@
  
- buildGoModule rec {
-   pname = "libeduvpn-common";
--  version = "2.1.0";
-+  version = "3.0.0";
+ python3Packages.buildPythonApplication rec {
+   pname = "eduvpn-client";
+-  version = "4.4.0";
++  version = "4.5.0";
+   format = "pyproject";
  
-   src = fetchurl {
--    url = "https://github.com/eduvpn/eduvpn-common/releases/download/${version}/eduvpn-common-${version}.tar.xz";
--    hash = "sha256-OgcinEeKMDtZj3Tw+7cMsF385ZZTBR/J5dqIihDTlj8=";
-+    url = "https://codeberg.org/eduVPN/eduvpn-common/releases/download/${version}/eduvpn-common-${version}.tar.xz";
-+    hash = "sha256-aQpOoY3rDF9DeQ/8tRYdBs4s2IdwAe62y9KfXPMsb4k=";
+-  src = fetchurl {
+-    url = "https://codeberg.org/eduVPN/linux-app/releases/download/${version}/python-${pname}-${version}.tar.xz";
+-    hash = "sha256-IHRIjryAIeGcFqz5BMWsE0/gClaSmnwWhjc1f1c69vk=";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "eduVPN";
++    repo = "linux-app";
++    rev = version;
++    hash = "sha256-cm1N/Z6/9zyhWBYUIUIYeB+KphHl+89MD4M9mO/tNMg=";
    };
  
-   vendorHash = null;
+   nativeBuildInputs = [

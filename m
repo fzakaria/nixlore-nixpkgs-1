@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vrcx: Build from source
-Date: Sun, 04 May 2025 23:25:17 +0000
-Message-ID: <402174.merged.1746401117@nixpkgs.nixlore.dev>
-In-Reply-To: <402174@nixpkgs.nixlore.dev>
-References: <402174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitSetupHook: init
+Date: Mon, 05 May 2025 00:31:44 +0000
+Message-ID: <402320.r2813641519@nixpkgs.nixlore.dev>
+In-Reply-To: <402320@nixpkgs.nixlore.dev>
+References: <402320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402174
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#pullrequestreview-2813641519
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc604ae9e41dd8971efa5924140d91791b91df4.
+Approved.
+
+I like the idea and the diff LGTM!
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

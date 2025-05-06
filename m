@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Tue, 06 May 2025 07:27:35 +0000
-Message-ID: <404226.rc2074879561@nixpkgs.nixlore.dev>
-In-Reply-To: <404226.rc2074776165@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev> <404226.rc2074776165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: arm64 and Darwin ZHF fixes
+Date: Tue, 06 May 2025 07:43:51 +0000
+Message-ID: <404240.c2853576098@nixpkgs.nixlore.dev>
+In-Reply-To: <404240@nixpkgs.nixlore.dev>
+References: <404240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2074879561
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404240#issuecomment-2853576098
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/lux-lua.nix b/pkgs/development/lua-modules/lux-lua.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nvim-neorocks";
-> +    repo = "lux";
-> +    # NOTE: Lux's tags represent the lux-cli version, which may differ from the lux-lua version
-> +    rev = "v0.3.14";
-
-I think that you forgot to push.
+Builds on all platforms.

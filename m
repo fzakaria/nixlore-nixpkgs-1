@@ -1,27 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
-Date: Tue, 06 May 2025 19:06:16 +0000
-Message-ID: <401584.rc2076088984@nixpkgs.nixlore.dev>
-In-Reply-To: <401584.rc2076070797@nixpkgs.nixlore.dev>
-References: <401584@nixpkgs.nixlore.dev> <401584.rc2076070797@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 19:46:48 +0000
+Message-ID: <401584.merged.1746560808@nixpkgs.nixlore.dev>
+In-Reply-To: <401584@nixpkgs.nixlore.dev>
+References: <401584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2076088984
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    repo = "desktop";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-sGbjFPidPncCu9LqaeClrXoKQUzhbR1XbX8RoLuz+N8=";
-> +  };
-> +
-> +  buildInputs = [
-> +    kdePackages.extra-cmake-modules
-> +    kdePackages.qtbase
-
-alrighty
+Merged into master as 428b49b28ebc8938a6d9f6c540d32d7a06713972.

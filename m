@@ -1,15 +1,17 @@
-From: "supinie" <supinie@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: servo: fails to launch on aarch64-linux
-Date: Tue, 06 May 2025 09:04:41 +0000
-Message-ID: <403813.c2853801865@nixpkgs.nixlore.dev>
-In-Reply-To: <403813@nixpkgs.nixlore.dev>
-References: <403813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: install frontend dependencies with `--ignore-engines` until upstream supports Node.js 20+
+Date: Tue, 06 May 2025 09:07:56 +0000
+Message-ID: <403959.c2853811211@nixpkgs.nixlore.dev>
+In-Reply-To: <403959@nixpkgs.nixlore.dev>
+References: <403959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403813#issuecomment-2853801865
-X-GitHub-Login: supinie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403959#issuecomment-2853811211
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @theoparis, thanks for bringing this to our attention. I've put together a PR including the additional build flag as mentioned in the servo issue and am currently running a test build on my machine now. I will publish if that passes and link it to this issue for you to test (I do not have an aarch64 machine) if that's okay :)
+Node20 only has one breaking change with node20, which is the `url.parse` function (source https://www.itmagination.com/blog/introducing-node-js-20-new-features-updates-and-improvements), and I could not find this code anywhere in the codebase of mealie.
+
+So that should not break anything, and should be safe as a temporary hack before the migration to Nuxt3 is completed on their side.

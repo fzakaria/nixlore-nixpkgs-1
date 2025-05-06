@@ -1,17 +1,15 @@
-From: "snaakey" <snaakey@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: init at 0.5.0-rc.5; nixos/matrix-continuwuity: init
-Date: Tue, 06 May 2025 13:01:25 +0000
-Message-ID: <400637.r2818194953@nixpkgs.nixlore.dev>
-In-Reply-To: <400637@nixpkgs.nixlore.dev>
-References: <400637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.async-lru: 2.0.4 -> 2.0.5
+Date: Tue, 06 May 2025 14:03:56 +0000
+Message-ID: <400581.merged.1746540236@nixpkgs.nixlore.dev>
+In-Reply-To: <400581@nixpkgs.nixlore.dev>
+References: <400581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400637#pullrequestreview-2818194953
-X-GitHub-Login: snaakey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400581
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: snaakey <snaakey@users.noreply.github.com>
+Merged into master as 539d6917a551d8c137f3537a77211829c9f7f480.

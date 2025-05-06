@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mud: 1.0.13 -> 1.0.14
-Date: Tue, 06 May 2025 20:13:35 +0000
-Message-ID: <404737.patch.3da0a8b95d19@nixpkgs.nixlore.dev>
-In-Reply-To: <404737@nixpkgs.nixlore.dev>
-References: <404737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] bird2: 2.17 -> 2.17.1
+Date: Tue, 06 May 2025 20:16:45 +0000
+Message-ID: <404738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404737/commits/3da0a8b95d19b3d5605ec1576dfbbb56e3422d07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mud/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #404441.
 
-diff --git a/pkgs/by-name/mu/mud/package.nix b/pkgs/by-name/mu/mud/package.nix
-index dba30e320701..69cc3077fee0 100644
---- a/pkgs/by-name/mu/mud/package.nix
-+++ b/pkgs/by-name/mu/mud/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mud";
--  version = "1.0.13";
-+  version = "1.0.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jasursadikov";
-     repo = "mud";
-     tag = "v${version}";
--    hash = "sha256-DRkr4SYXzYZg7IvPwKGeqcJVDyJr4TdJ4TKuBu7iHEc=";
-+    hash = "sha256-nYmMz91ElYZDelyHGAF6FlEhXqORODRgdLbxha4sUb8=";
-   };
- 
-   build-system = with python3Packages; [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404738
+base-commit: d30125e98b05342aaa8b0013fe3e8425292ac795

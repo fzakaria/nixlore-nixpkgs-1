@@ -1,40 +1,40 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/59] python312Packages.albucore: 0.0.23 -> 0.0.24
-Date: Tue, 06 May 2025 04:48:56 +0000
-Message-ID: <404557.patch.a7419476c307@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/59] python312Packages.albumentations: 2.0.5 -> 2.0.6
+Date: Tue, 06 May 2025 04:48:57 +0000
+Message-ID: <404557.patch.0d18a6c046ad@nixpkgs.nixlore.dev>
 In-Reply-To: <404557@nixpkgs.nixlore.dev>
 References: <404557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/a7419476c307a76a12d9c639ad6892f2e1c01278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/0d18a6c046ad54f9759f6808d1fad3e3378c11d9
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/albucore/default.nix | 4 ++--
+ pkgs/development/python-modules/albumentations/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/albucore/default.nix b/pkgs/development/python-modules/albucore/default.nix
-index 83d9b4921316..4ca66b260401 100644
---- a/pkgs/development/python-modules/albucore/default.nix
-+++ b/pkgs/development/python-modules/albucore/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
+index dec489e20a0b..c20117d3b363 100644
+--- a/pkgs/development/python-modules/albumentations/default.nix
++++ b/pkgs/development/python-modules/albumentations/default.nix
+@@ -31,7 +31,7 @@
  
  buildPythonPackage rec {
-   pname = "albucore";
--  version = "0.0.23";
-+  version = "0.0.24";
+   pname = "albumentations";
+-  version = "2.0.5";
++  version = "2.0.6";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
      owner = "albumentations-team";
-     repo = "albucore";
+     repo = "albumentations";
      tag = version;
--    hash = "sha256-jyNOrtQbQ62bQouu5WLYBWqVS5wUDZFsiqkMMb5p7Ek=";
-+    hash = "sha256-frVMPW3au/6vPRY89GIt7chCPkUMl13DpPqCPqIjz/o=";
+-    hash = "sha256-WqU25I1DxBqZAXd2+sNMUv/HOL4towlGTnFnpCGmMgY=";
++    hash = "sha256-n00WE8RwwLx/vHRkIrOhrampFPVkPhAkS6zZ4XjEHTk=";
    };
  
-   pythonRelaxDeps = [ "opencv-python" ];
+   patches = [

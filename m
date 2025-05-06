@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_grafana_11.6.0_=E2=86=92_12.0.0?=
-Date: Tue, 06 May 2025 11:24:12 +0000
-Message-ID: <404580.c2854213901@nixpkgs.nixlore.dev>
-In-Reply-To: <404580@nixpkgs.nixlore.dev>
-References: <404580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amazon-q-cli: 1.8.0 -> 1.9.1
+Date: Tue, 06 May 2025 11:25:46 +0000
+Message-ID: <404584.merged.1746530746@nixpkgs.nixlore.dev>
+In-Reply-To: <404584@nixpkgs.nixlore.dev>
+References: <404584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404580#issuecomment-2854213901
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404584
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to do it later today.
+Merged into master as 4b879da19fd45614787b69fb1b979fe165a41285.

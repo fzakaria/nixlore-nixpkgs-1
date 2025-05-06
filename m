@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qmmp: 2.1.8 -> 2.2.5, move to by-name
-Date: Tue, 06 May 2025 15:26:29 +0000
-Message-ID: <397854.c2855021020@nixpkgs.nixlore.dev>
-In-Reply-To: <397854@nixpkgs.nixlore.dev>
-References: <397854@nixpkgs.nixlore.dev>
+Subject: Re: nixos/stunnel: No way to specify SNI configurations for servers
+Date: Tue, 06 May 2025 16:02:48 +0000
+Message-ID: <397835.c2855132277@nixpkgs.nixlore.dev>
+In-Reply-To: <397835@nixpkgs.nixlore.dev>
+References: <397835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397854#issuecomment-2855021020
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397835#issuecomment-2855132277
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zendo: I see you have rebased after my last message, but the version bump commit still has lots of changed lines that I don't think has anything to do with the version bump. Please factor it out into a "modernize expression" commit or something.
+> I found a workaround; explicitly setting `accept` to `null` in the service entry will do the Right Thing for SNI.
+
+Do you want to create a PR to fix this? I think either documenting this behavior or making `accept` optional / default-null is probably fine too?
+
+FWIW, I have not used this module in ages and would gladly give up maintainership.

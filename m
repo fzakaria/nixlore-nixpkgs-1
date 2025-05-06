@@ -1,15 +1,18 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.luau-lsp-nvim: init at 2025-02-01
-Date: Tue, 06 May 2025 13:16:37 +0000
-Message-ID: <404504.c2854548855@nixpkgs.nixlore.dev>
-In-Reply-To: <404504@nixpkgs.nixlore.dev>
-References: <404504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mkDerivation rec {} -> mkDerivation (finalAttrs: {})
+Date: Tue, 06 May 2025 13:22:40 +0000
+Message-ID: <404265.c2854569511@nixpkgs.nixlore.dev>
+In-Reply-To: <404265@nixpkgs.nixlore.dev>
+References: <404265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404504#issuecomment-2854548855
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404265#issuecomment-2854569511
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this plugin wouldn't work without `luau-lsp`, we shouldn't merge it
+> see also the discussions on #293452
+
+Well I didn't know there was an ongoing automation effort :sweat_smile: 
+Maybe this isn't going to be a long pr chain after all!

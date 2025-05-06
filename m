@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Halbaroth" <Halbaroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.url-normalize: 1.4.3 -> 2.2.1
-Date: Tue, 06 May 2025 15:25:41 +0000
-Message-ID: <404612.merged.1746545141@nixpkgs.nixlore.dev>
-In-Reply-To: <404612@nixpkgs.nixlore.dev>
-References: <404612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add `noNakedPointer` option to the ocaml package
+Date: Tue, 06 May 2025 15:26:53 +0000
+Message-ID: <404668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404612
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404668
+X-GitHub-Login: Halbaroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 236c99e24588106f681be08a40abe8d5f7922b7f.
+This PR exposes the `--disable-naked-pointers` flag of the configure script of OCaml 4. This flag has been removed in OCaml 5, where it essentially becomes the default behavior.
+
+The [Ancient library](https://github.com/OCamlPro/ocaml-ancient) requires this flag for OCaml 4.
+
+Note that some OCaml packages does not function properly with OCaml 4 when this flag is enabled. I’m not an expert in Nix, and I don't know how to prevent Nix users from installing these packages with this flag.
+
+I believe these changes should not cause compilation crashes, as the `--disable-naked-pointers` flag only changes the runtime behavior of OCaml. This means that issues related to the flag would only occur during runtime, not at compile time.
+
+I tested the PR with the flake on https://github.com/Halbaroth/ocaml-ancient/tree/update-nix-flake 
+
+`ocamlc -config` returns `naked_pointers: false` as expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404668
+base-commit: 34c9f250814e04564b216cff803ef5473062fcb6

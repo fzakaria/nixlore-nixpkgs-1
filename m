@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proksi: 0.5.3 -> 0.5.3-unstable-2025-05-05
-Date: Tue, 06 May 2025 12:31:29 +0000
-Message-ID: <404456.merged.1746534689@nixpkgs.nixlore.dev>
-In-Reply-To: <404456@nixpkgs.nixlore.dev>
-References: <404456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nushell: add system-clipboard to features
+Date: Tue, 06 May 2025 12:33:23 +0000
+Message-ID: <404387.c2854407792@nixpkgs.nixlore.dev>
+In-Reply-To: <404387@nixpkgs.nixlore.dev>
+References: <404387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404456
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404387#issuecomment-2854407792
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26e707c225d9f8936d659a8e9cd98c490c522ce7.
+I don't believe this is needed. If you want `nushell` with the system clipboard feature you can use `nushell.override { additionalFeatures = [ "system-clipboard" ]; }`
+
+And with [upsteam](https://github.com/NixOS/nixpkgs/pull/404387#issuecomment-2852961260) not including it by default, I'm not sure if this is really a thing we should be doing in nixpkgs.

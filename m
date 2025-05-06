@@ -1,40 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: 0.0.93 -> 0.0.94
-Date: Tue, 06 May 2025 23:04:23 +0000
-Message-ID: <404781.patch.4e444c6314f3@nixpkgs.nixlore.dev>
-In-Reply-To: <404781@nixpkgs.nixlore.dev>
-References: <404781@nixpkgs.nixlore.dev>
+Subject: firefox: Screen recording permission requires granting bash the same permission
+Date: Tue, 06 May 2025 23:09:53 +0000
+Message-ID: <404782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404781/commits/4e444c6314f3510b8c5324ea495c8c876973855d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404782
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index b57338d8ac5e..140372f8b0ec 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -9,7 +9,7 @@ let
-   versions =
-     if stdenv.hostPlatform.isLinux then
-       {
--        stable = "0.0.93";
-+        stable = "0.0.94";
-         ptb = "0.0.141";
-         canary = "0.0.668";
-         development = "0.0.74";
-@@ -26,7 +26,7 @@ let
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://stable.dl2.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-/CTgRWMi7RnsIrzWrXHE5D9zFte7GgqimxnvJTj3hFY=";
-+        hash = "sha256-035nfbEyvdsNxZh6fkXh2JhY7EXQtwUnS4sUKr74MRQ=";
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+- Unstable (25.05)
+
+### Describe the bug
+
+The problem is that the wrapper uses makeWrapper, not makeBinaryWrapper. I've tested with binary and it works, draft patch here: https://github.com/NixOS/nixpkgs/pull/404775
+
+Sadly, makeBinaryWrapper doesn't support some features of makeWrapper, namely `--run` used for native messaging hosts. This will have to be implemented first in the wrapper itself.
+
+### Steps to reproduce
+
+Try to share screen using Darwin Firefox build in a webapp like Google Meet. It will complain about permissions. Adding Firefox to the allowed apps won't work and you'll have to also enable the same permission for `bash` that is wrapping the original binary when wrapped derivation is used.
+
+Another workaround is, probably, using `firefox-unwrapped`, but this has its own problems (e.g. `MOZ_*` variables are not set which fix issues with Home Manager generated profiles; plus obviously any other functionality the wrapper provides won't work).
+
+### Expected behaviour
+
+Screen sharing requires only permissions for Firefox app itself, not `bash` too.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.4.0, macOS 15.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/9239biv46qmqym6njxxzx9d8c957208x-source`
+```
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404782

@@ -1,24 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
-Date: Tue, 06 May 2025 18:54:30 +0000
-Message-ID: <401807.c2855597437@nixpkgs.nixlore.dev>
-In-Reply-To: <401807@nixpkgs.nixlore.dev>
-References: <401807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
+Date: Tue, 06 May 2025 18:55:41 +0000
+Message-ID: <401584.rc2076075144@nixpkgs.nixlore.dev>
+In-Reply-To: <401584.rc2061544583@nixpkgs.nixlore.dev>
+References: <401584@nixpkgs.nixlore.dev> <401584.rc2061544583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2855597437
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2076075144
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCm build now fails with the following error:
+> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  ];
+> +
+> +  strictDeps = true;
+> +  wrapGApps = false;
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/opencloudcmd";
+> +  versionCheckProgramArg = "--version";
 
-```
-In file included from /build/pytorch/aten/src/ATen/native/hip/bgemm_kernels/bgemm_kernel_bf16bf16bf16_128_128x16x64_16x16_4x1_8x16x1_8x16x1_1x16x1x8_2_Intrawave_v2.hip:3:
-In file included from /build/pytorch/aten/src/ATen/native/hip/bgemm_kernels/bgemm_kernel_template.h:6:
-In file included from /build/pytorch/aten/src/ATen/native/hip/ck_types.h:19:
-/build/pytorch/aten/src/ATen/../../../third_party/composable_kernel/include/ck/ck.hpp:6:10: fatal error: 'ck/config.h' file not found
-    6 | #include "ck/config.h"
-      |          ^~~~~~~~~~~~~
-```
+although it's part of the default it minimizes the versionCheckHook trying to run --help and version before this

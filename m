@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-flamegraph: 0.6.7 -> 0.6.8
-Date: Tue, 06 May 2025 22:19:39 +0000
-Message-ID: <404766.patch.dfa3f7706b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <404766@nixpkgs.nixlore.dev>
-References: <404766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.langchain-deepseek: init at 0.1.3"
+Date: Tue, 06 May 2025 22:21:15 +0000
+Message-ID: <404757.c2856254347@nixpkgs.nixlore.dev>
+In-Reply-To: <404757@nixpkgs.nixlore.dev>
+References: <404757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404766/commits/dfa3f7706b7a1aa6512437add280669c2ff91c6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404757#issuecomment-2856254347
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-flamegraph/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-flamegraph/default.nix b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-index 8a37c1d524db..63c8b27b195e 100644
---- a/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-+++ b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-flamegraph";
--  version = "0.6.7";
-+  version = "0.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "flamegraph-rs";
-     repo = "flamegraph";
-     rev = "v${version}";
--    sha256 = "sha256-OpneGyulSreUKhmnLfsJ2sEbkDPCcrDjkRu9ccKZcJc=";
-+    sha256 = "sha256-JGUABNCZhDyTTrjFCRsT+wkuAeZn9mCHCI6XgGYEl7Y=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-uErlNPkacAmURNKAZp1wLsV2NB1w9HfjLZl5PgeMRu0=";
-+  cargoHash = "sha256-FjLjEoorbZC2WZ424w2aFLmd4dIfy5s13sR8BSRVNIo=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
- 
+Sorry, I'm still figuring this out.

@@ -1,15 +1,69 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] premake5: fix build on Darwin and aarch64 (linux & darwin)
-Date: Tue, 06 May 2025 19:46:50 +0000
-Message-ID: <403805.c2855760500@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 19:49:35 +0000
+Message-ID: <403805.c2855766517@nixpkgs.nixlore.dev>
 In-Reply-To: <403805@nixpkgs.nixlore.dev>
 References: <403805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2855760500
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403805#issuecomment-2855766517
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to fix up a merge conflict (a treewide change landed while we were all working on this).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 403805`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- otfcc
+
+  :white_check_mark: 4 packages built:
+
+- edopro
+- premake5
+- yojimbo
+- zeroad-unwrapped
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- otfcc
+
+  :white_check_mark: 3 packages built:
+
+- edopro
+- premake5
+- zeroad-unwrapped
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- otfcc
+
+  :white_check_mark: 2 packages built:
+
+- premake5
+- yojimbo
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- otfcc
+
+  :white_check_mark: 1 package built:
+
+- premake5

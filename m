@@ -1,27 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] andcli: init at 2.1.3
-Date: Tue, 06 May 2025 15:13:39 +0000
-Message-ID: <404465.rc2075698078@nixpkgs.nixlore.dev>
-In-Reply-To: <404465.rc2075643921@nixpkgs.nixlore.dev>
-References: <404465@nixpkgs.nixlore.dev> <404465.rc2075643921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: add gitMinimal to wrapper
+Date: Tue, 06 May 2025 15:22:48 +0000
+Message-ID: <404133.merged.1746544968@nixpkgs.nixlore.dev>
+In-Reply-To: <404133@nixpkgs.nixlore.dev>
+References: <404133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404465#discussion_r2075698078
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404133
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "andcli";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-xqLSKMdviwwSQY4D+h0NxjwSLgYLPqbmzZsg2gC95WM=";
-> +  };
-> +
-> +  vendorHash = "sha256-C5XW3nxTUjcH6YaFYSxuKdtMF5SvrbOjErWIQXNwSJA=";
-> +
-> +  meta = with lib; {
-
-No problem, makes sense as not all fields use lib.
+Merged into master as bc8121549d12ae791599ef7ad149011e9065bb06.

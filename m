@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camilladsp: init at 3.0.1
-Date: Tue, 06 May 2025 21:33:40 +0000
-Message-ID: <403234.c2856065502@nixpkgs.nixlore.dev>
-In-Reply-To: <403234@nixpkgs.nixlore.dev>
-References: <403234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-deepseek: init at 0.1.3
+Date: Tue, 06 May 2025 21:37:43 +0000
+Message-ID: <403132.c2856097901@nixpkgs.nixlore.dev>
+In-Reply-To: <403132@nixpkgs.nixlore.dev>
+References: <403132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403234#issuecomment-2856065502
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403132#issuecomment-2856097901
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a Darwin machine either, but you can just use the build workflow in nixpkgs-review-gha (or something similar) to start a GitHub Actions runner which you can ssh into to test and debug your build. If it turns out that supporting Darwin would be non-trivial you can just set meta.platforms to linux only.
+@natsukium help! the langchain 0.3.25 update in this is incorrect and is breaking on Hydra. How do I revert this and introduce the proper fix? (Just that one file needs to go)

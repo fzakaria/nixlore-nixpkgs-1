@@ -1,17 +1,15 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ventoy*: Questionable upstream
-Date: Tue, 06 May 2025 20:24:57 +0000
-Message-ID: <404663.c2855881190@nixpkgs.nixlore.dev>
-In-Reply-To: <404663@nixpkgs.nixlore.dev>
-References: <404663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] readest: 0.9.38 -> 0.9.40; add TTS dependencies
+Date: Tue, 06 May 2025 20:26:30 +0000
+Message-ID: <404705.c2855884631@nixpkgs.nixlore.dev>
+In-Reply-To: <404705@nixpkgs.nixlore.dev>
+References: <404705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2855881190
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404705#issuecomment-2855884631
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> every day we inch closer to `lib.licenses.illegal`.
-
-Yeah, that is probably closer to the license of ventoy (and also jdownloader comes to mind). To, me `unfree` implies proprietary software but this kind of "apparently open source, but everything is inside blobs" is a very different thing. How did they even end up this way?
+So looking at the upstream issues, there appears to be some number of [regressions for Android](https://github.com/readest/readest/issues?q=is%3Aissue%20state%3Aopen%200.9.39), which might be the reason the release was changed to pre-release. This shouldn't really affect us and I indeed don't see anything wrong from testing this.

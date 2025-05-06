@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.mypy-boto3-mediaconvert: 1.38.0 -> 1.38.9
-Date: Tue, 06 May 2025 09:09:10 +0000
-Message-ID: <404592.patch.73d9f1ab488d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python313Packages.botocore-stubs: 1.38.8 -> 1.38.9
+Date: Tue, 06 May 2025 09:09:11 +0000
+Message-ID: <404592.patch.505777ef5776@nixpkgs.nixlore.dev>
 In-Reply-To: <404592@nixpkgs.nixlore.dev>
 References: <404592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404592/commits/73d9f1ab488dd522ee80f133afd7cb3028f95d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404592/commits/505777ef57761252f938d9b1f5bab7e5bcf455b9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5f3556c94f53..36078d7dd0d4 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -862,8 +862,8 @@ rec {
-       "sha256-F6Yv7tgHnzgsekH7HJ8s7/Kpq1JiZkHs+qZEez5snUI=";
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index 231201911ab6..4fabea742f49 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -10,7 +10,7 @@
  
-   mypy-boto3-mediaconvert =
--    buildMypyBoto3Package "mediaconvert" "1.38.0"
--      "sha256-b3Qjbd4tarXBC5HwA6BjnJy5ClnBnaO4xOqBnOUG3w8=";
-+    buildMypyBoto3Package "mediaconvert" "1.38.9"
-+      "sha256-n6yMEzEVwlorfkyPVf3wYsNjbTVvujEd6GR/SRPTCOk=";
+ buildPythonPackage rec {
+   pname = "botocore-stubs";
+-  version = "1.38.8";
++  version = "1.38.9";
+   pyproject = true;
  
-   mypy-boto3-medialive =
-     buildMypyBoto3Package "medialive" "1.38.0"
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit version;
+-    hash = "sha256-1/N4O2ZAKaf52hQFMLghk8yyrQ8qnhN0j7NaeAPD/8A=";
++    hash = "sha256-qfpLd669RjpuBRiWHcZi8OabuOtP4DWIj+mh278XmyE=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];

@@ -1,27 +1,39 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: init at 0.3.14, luaPackages.lux-lua: init at 0.1.0
-Date: Tue, 06 May 2025 10:16:17 +0000
-Message-ID: <404226.rc2075161409@nixpkgs.nixlore.dev>
-In-Reply-To: <404226.rc2074776165@nixpkgs.nixlore.dev>
-References: <404226@nixpkgs.nixlore.dev> <404226.rc2074776165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] LPCNet: 0.5 -> 0.5-unstable-2025-01-19
+Date: Tue, 06 May 2025 10:18:39 +0000
+Message-ID: <404338.c2854034401@nixpkgs.nixlore.dev>
+In-Reply-To: <404338@nixpkgs.nixlore.dev>
+References: <404338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404226#discussion_r2075161409
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404338#issuecomment-2854034401
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/lux-lua.nix b/pkgs/development/lua-modules/lux-lua.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nvim-neorocks";
-> +    repo = "lux";
-> +    # NOTE: Lux's tags represent the lux-cli version, which may differ from the lux-lua version
-> +    rev = "v0.3.14";
+## `nixpkgs-review` result
 
-Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404338 --package codec2 --package freedv`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- codec2
+- codec2.dev (codec2.dev.dev, codec2.dev.lib)
+- codec2.lib (codec2.lib.dev, codec2.lib.lib)
+- freedv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- codec2
+- codec2.dev (codec2.dev.dev, codec2.dev.lib)
+- codec2.lib (codec2.lib.dev, codec2.lib.lib)
+- freedv

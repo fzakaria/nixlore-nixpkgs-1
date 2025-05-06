@@ -1,12 +1,12 @@
 From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
-Date: Tue, 06 May 2025 18:38:44 +0000
-Message-ID: <401584.rc2076052223@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 18:43:10 +0000
+Message-ID: <401584.rc2076058053@nixpkgs.nixlore.dev>
 In-Reply-To: <401584.rc2076036190@nixpkgs.nixlore.dev>
 References: <401584@nixpkgs.nixlore.dev> <401584.rc2076036190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2076052223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2076058053
 X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    kdePackages.qtkeychain
 > +    kdePackages.qtwebengine
 
-ohh okay I understand, thanks for clarifying it :)
+yep, I tried to build after your suggestions it looks good thanks :)

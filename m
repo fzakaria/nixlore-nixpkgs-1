@@ -1,27 +1,35 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
-Date: Tue, 06 May 2025 19:59:37 +0000
-Message-ID: <401807.c2855787758@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 20:02:03 +0000
+Message-ID: <401807.c2855794753@nixpkgs.nixlore.dev>
 In-Reply-To: <401807@nixpkgs.nixlore.dev>
 References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2855787758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2855794753
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ROCm build now fails with the following error:
+> ## `nixpkgs-review` result
 > 
-> ```
-> In file included from /build/pytorch/aten/src/ATen/native/hip/bgemm_kernels/bgemm_kernel_bf16bf16bf16_128_128x16x64_16x16_4x1_8x16x1_8x16x1_1x16x1x8_2_Intrawave_v2.hip:3:
-> In file included from /build/pytorch/aten/src/ATen/native/hip/bgemm_kernels/bgemm_kernel_template.h:6:
-> In file included from /build/pytorch/aten/src/ATen/native/hip/ck_types.h:19:
-> /build/pytorch/aten/src/ATen/../../../third_party/composable_kernel/include/ck/ck.hpp:6:10: fatal error: 'ck/config.h' file not found
->     6 | #include "ck/config.h"
->       |          ^~~~~~~~~~~~~
-> ```
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 401807 --package python313Packages.torchaudio --package python313Packages.torch --package python312Packages.torchaudio --package python3Packages.torch.tests.mnist-example --package python312Packages.torch`
+> ### `x86_64-linux`
+> ✅ 15 packages built:
+> 
+> 
+> ### `aarch64-linux`
+> ✅ 15 packages built:
+> 
+> 
+> ### `x86_64-darwin`
+> ✅ 15 packages built:
+> 
+> 
+> ### `aarch64-darwin`
+> ✅ 15 packages built:
 
-Let's mark it as broken (it was not even evaluating before).
-I think we should be able to merge this now.
+With CUDA disabled, everything builds on all platforms.

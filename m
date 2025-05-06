@@ -1,17 +1,23 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rook-ceph: 0.9.3 -> 0.9.4
-Date: Tue, 06 May 2025 18:31:58 +0000
-Message-ID: <404659.r2819261107@nixpkgs.nixlore.dev>
-In-Reply-To: <404659@nixpkgs.nixlore.dev>
-References: <404659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: fix syntax error causing patches to not be applied
+Date: Tue, 06 May 2025 18:32:40 +0000
+Message-ID: <404700.rc2076044366@nixpkgs.nixlore.dev>
+In-Reply-To: <404700.rc2076040514@nixpkgs.nixlore.dev>
+References: <404700@nixpkgs.nixlore.dev> <404700.rc2076040514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404659#pullrequestreview-2819261107
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404700#discussion_r2076044366
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+> @@ -15,7 +15,7 @@ rec {
+>  
+>    extraPostPatch = ''
+>      while read patch_name; do
+> -      if [ "$patch_name" -neq "patches/macos-import-vector.patch"]; then
+> +      if [ "$patch_name" -neq "patches/macos-import-vector.patch" ]; then
 
-Reviewed-by: vinylen <vinylen@users.noreply.github.com>
+Done

@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
-Date: Tue, 06 May 2025 19:24:11 +0000
-Message-ID: <403407.rc2076113706@nixpkgs.nixlore.dev>
-In-Reply-To: <403407.patch.c846a4c531b4@nixpkgs.nixlore.dev>
-References: <403407@nixpkgs.nixlore.dev> <403407.patch.c846a4c531b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camilladsp: init at 3.0.1
+Date: Tue, 06 May 2025 20:14:49 +0000
+Message-ID: <403234.c2855846231@nixpkgs.nixlore.dev>
+In-Reply-To: <403234@nixpkgs.nixlore.dev>
+References: <403234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#discussion_r2076113706
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403234#issuecomment-2855846231
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brogue/package.nix b/pkgs/by-name/br/brogue/package.nix
-> @@ -14,9 +14,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
-> +    tar -xf $src
-> +    sourceRoot=$(echo brogue-*)
-> +    chmod -R u+w $sourceRoot
-> +
-> +    runHook postUnpack
-> +  '';
-> +
+Yes, indeed it does not build on darwin anymore because you requested - explicit - to remove the darwin support here, so yes it was successful!? 
 
-You can use [`unpackCmd`](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-unpackCmd). Better yet, if you add the extension to the fetcher by adding `name = "brogue.tar.gz"` to `fetchurl` (or `extension = "tar.gz"` to fetchzip) automatic unpacking will work without having to specify the command
+https://github.com/NixOS/nixpkgs/commit/1655861c95c08fce1d262ca1a7f5d2fe4153e592

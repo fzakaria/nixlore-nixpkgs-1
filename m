@@ -1,22 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuspell: Fix RiscV cross-compile
-Date: Tue, 06 May 2025 09:15:14 +0000
-Message-ID: <404135.rc2075063190@nixpkgs.nixlore.dev>
-In-Reply-To: <404135.rc2073335855@nixpkgs.nixlore.dev>
-References: <404135@nixpkgs.nixlore.dev> <404135.rc2073335855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: fix debugger
+Date: Tue, 06 May 2025 09:18:08 +0000
+Message-ID: <404536.c2853842677@nixpkgs.nixlore.dev>
+In-Reply-To: <404536@nixpkgs.nixlore.dev>
+References: <404536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404135#discussion_r2075063190
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404536#issuecomment-2853842677
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
-> @@ -7,6 +7,7 @@
->    pkg-config,
->    icu,
->    catch2_3,
-> +  enableManpages ? !stdenv.buildPlatform.isRiscV64 && !stdenv.buildPlatform.isLoongArch64,
+## `nixpkgs-review` result
 
-No need for tryEval — we have `lib.meta.availableOn` for this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404536`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mame
+- mame-tools (mame-tools.tools, mame.tools)

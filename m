@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/59] openimageio: 3.0.5.0 -> 3.0.6.1
-Date: Tue, 06 May 2025 04:48:55 +0000
-Message-ID: <404557.patch.b2448102b84a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/59] python312Packages.albucore: 0.0.23 -> 0.0.24
+Date: Tue, 06 May 2025 04:48:56 +0000
+Message-ID: <404557.patch.a7419476c307@nixpkgs.nixlore.dev>
 In-Reply-To: <404557@nixpkgs.nixlore.dev>
 References: <404557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/b2448102b84a9be98cd45a705f6fc13b53335dd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/a7419476c307a76a12d9c639ad6892f2e1c01278
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openimageio/package.nix | 4 ++--
+ pkgs/development/python-modules/albucore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openimageio/package.nix b/pkgs/by-name/op/openimageio/package.nix
-index 00965236dc63..884b9d61b331 100644
---- a/pkgs/by-name/op/openimageio/package.nix
-+++ b/pkgs/by-name/op/openimageio/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/albucore/default.nix b/pkgs/development/python-modules/albucore/default.nix
+index 83d9b4921316..4ca66b260401 100644
+--- a/pkgs/development/python-modules/albucore/default.nix
++++ b/pkgs/development/python-modules/albucore/default.nix
+@@ -13,7 +13,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openimageio";
--  version = "3.0.5.0";
-+  version = "3.0.6.1";
+ buildPythonPackage rec {
+   pname = "albucore";
+-  version = "0.0.23";
++  version = "0.0.24";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "OpenImageIO";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CG2tb6jf7xmQnrLaTqEFKG3g4nkEwZoI44bXxdCRmrM=";
-+    hash = "sha256-ymg7uSnPBKotnV6/FaVBIndsz6oEP5gfZ1+poMIdR4I=";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "albumentations-team";
+     repo = "albucore";
+     tag = version;
+-    hash = "sha256-jyNOrtQbQ62bQouu5WLYBWqVS5wUDZFsiqkMMb5p7Ek=";
++    hash = "sha256-frVMPW3au/6vPRY89GIt7chCPkUMl13DpPqCPqIjz/o=";
    };
  
-   outputs = [
+   pythonRelaxDeps = [ "opencv-python" ];

@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/27] ldc: Fix compiler and output crashing on macOS Sequoia 15.4 (#404245)
-Date: Tue, 06 May 2025 21:21:39 +0000
-Message-ID: <404756.patch.b098c89e709a@nixpkgs.nixlore.dev>
-In-Reply-To: <404756@nixpkgs.nixlore.dev>
-References: <404756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typical: fix build
+Date: Tue, 06 May 2025 21:21:40 +0000
+Message-ID: <404654.merged.1746566500@nixpkgs.nixlore.dev>
+In-Reply-To: <404654@nixpkgs.nixlore.dev>
+References: <404654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/b098c89e709a71df39ed1f6eebed9dcf48d6d1f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404654
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b098c89e709a71df39ed1f6eebed9dcf48d6d1f4 is a merge and has no patch of its own.]
+Merged into master as 84f9e77302913b7828e4a46b4f353e8ef4105cf8.

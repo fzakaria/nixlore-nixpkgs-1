@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csvlens: 0.11.0 -> 0.12.0
-Date: Tue, 06 May 2025 04:24:48 +0000
-Message-ID: <404550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csvlens: 0.11.0 -> 0.12.0
+Date: Tue, 06 May 2025 04:24:49 +0000
+Message-ID: <404550.patch.5bccea1fb4df@nixpkgs.nixlore.dev>
+In-Reply-To: <404550@nixpkgs.nixlore.dev>
+References: <404550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404550/commits/5bccea1fb4df38cd1aabf331080fcb8ec143816f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,46 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/YS-L/csvlens/compare/refs/tags/v0.11.0...refs/tags/v0.12.0
 
 Changelog: https://github.com/YS-L/csvlens/blob/refs/tags/v0.12.0/CHANGELOG.md
-
-closes #391683
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cs/csvlens/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404550
-base-commit: 72eadb18d97ee469b69fe65c098404d18bed903b
+diff --git a/pkgs/by-name/cs/csvlens/package.nix b/pkgs/by-name/cs/csvlens/package.nix
+index 6d84f0302b14..eeff5047f1b8 100644
+--- a/pkgs/by-name/cs/csvlens/package.nix
++++ b/pkgs/by-name/cs/csvlens/package.nix
+@@ -2,21 +2,31 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch2,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "csvlens";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "YS-L";
+     repo = "csvlens";
+     tag = "v${version}";
+-    hash = "sha256-JlyDw+VL/vpKTvvBlDIwVIovhKJX2pV4UTY47cLR1IE=";
++    hash = "sha256-kyUfpZaOpLP8nGrXH8t9cOutXFkZsmZnPmIu3t6uaWU=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/YS-L/csvlens/pull/129
++      name = "fix-flaky-test.patch";
++      url = "https://github.com/YS-L/csvlens/commit/8544e9d4179eef10e8d1a625a41c0e1ef3eb188b.patch";
++      hash = "sha256-j02H+R14Hfm7ZEHFPRGqTY/GEzj5ETXp72kk7os9Zso=";
++    })
++  ];
++
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-nfw8mMauOTDCBh9O2ye96p8WXDFta4DXXb9kJVz7f3E=";
++  cargoHash = "sha256-lr1pqFodqgsKHRFGonXj0nG4elomiSMETulBdCLMR3w=";
+ 
+   meta = with lib; {
+     description = "Command line csv viewer";

@@ -1,62 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/84] conkeyscan: pin pyrate-limiter at 2.10.0
-Date: Tue, 06 May 2025 14:23:43 +0000
-Message-ID: <404653.patch.1030af5883ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/84] python313Packages.firebase-messaging: unpin protobuf
+Date: Tue, 06 May 2025 14:23:44 +0000
+Message-ID: <404653.patch.8f3572a19660@nixpkgs.nixlore.dev>
 In-Reply-To: <404653@nixpkgs.nixlore.dev>
 References: <404653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/1030af5883eeccdc486585073ec09e8c003a0cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/8f3572a19660e61b40bbad8b94b97432eeb5500c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The requests-ratelimiter package is lagging behind.
 ---
- pkgs/by-name/co/conkeyscan/package.nix | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/firebase-messaging/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/co/conkeyscan/package.nix b/pkgs/by-name/co/conkeyscan/package.nix
-index b3563b5b54ef..ebf74e92eb16 100644
---- a/pkgs/by-name/co/conkeyscan/package.nix
-+++ b/pkgs/by-name/co/conkeyscan/package.nix
-@@ -4,7 +4,25 @@
-   fetchFromGitHub,
- }:
+diff --git a/pkgs/development/python-modules/firebase-messaging/default.nix b/pkgs/development/python-modules/firebase-messaging/default.nix
+index 502dab1746b7..e0f69f7d4e68 100644
+--- a/pkgs/development/python-modules/firebase-messaging/default.nix
++++ b/pkgs/development/python-modules/firebase-messaging/default.nix
+@@ -51,6 +51,7 @@ buildPythonPackage rec {
  
--python3.pkgs.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    self = python3;
-+    packageOverrides = self: super: {
-+      pyrate-limiter = super.pyrate-limiter.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.10.0";
-+        src = fetchFromGitHub {
-+          inherit (oldAttrs.src) owner repo;
-+          tag = "v${version}";
-+          hash = "sha256-CPusPeyTS+QyWiMHsU0ii9ZxPuizsqv0wQy3uicrDw0=";
-+        };
-+        doCheck = false;
-+      });
-+    };
-+  };
-+
-+in
-+
-+python.pkgs.buildPythonApplication rec {
-   pname = "conkeyscan";
-   version = "1.1.0";
-   pyproject = true;
-@@ -21,9 +39,9 @@ python3.pkgs.buildPythonApplication rec {
-       --replace-fail "{{VERSION_PLACEHOLDER}}" "${version}"
-   '';
+   pythonRelaxDeps = [
+     "http-ece"
++    "protobuf"
+   ];
  
--  build-system = with python3.pkgs; [ setuptools ];
-+  build-system = with python.pkgs; [ setuptools ];
- 
--  dependencies = with python3.pkgs; [
-+  dependencies = with python.pkgs; [
-     atlassian-python-api
-     beautifulsoup4
-     clize
+   dependencies = [

@@ -1,43 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabiew: 0.9.0 -> 0.9.4
-Date: Tue, 06 May 2025 21:09:53 +0000
-Message-ID: <404753.patch.9041615e2fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <404753@nixpkgs.nixlore.dev>
-References: <404753@nixpkgs.nixlore.dev>
+Subject: Re: ventoy*: Questionable upstream
+Date: Tue, 06 May 2025 21:10:42 +0000
+Message-ID: <404663.c2855993784@nixpkgs.nixlore.dev>
+In-Reply-To: <404663@nixpkgs.nixlore.dev>
+References: <404663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404753/commits/9041615e2fc17b892208a200d02e4d9553308ceb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2855993784
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabiew/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> "apparently open source, but everything is inside blobs"
+Meme
+![Image](https://github.com/user-attachments/assets/65fb659e-9131-4c30-b311-58733ab0f7ce)
 
-diff --git a/pkgs/by-name/ta/tabiew/package.nix b/pkgs/by-name/ta/tabiew/package.nix
-index 2ff18651d061..d34cdfa877a1 100644
---- a/pkgs/by-name/ta/tabiew/package.nix
-+++ b/pkgs/by-name/ta/tabiew/package.nix
-@@ -6,17 +6,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "tabiew";
--  version = "0.9.0";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "shshemi";
-     repo = "tabiew";
-     tag = "v${version}";
--    hash = "sha256-eGSlRFcSkQPXmnHQM81UYBokvH6dIn9EhrFbSfsJ22I=";
-+    hash = "sha256-5zeYqSWM/EbwjX7nHqMhERivk0gVra0QntYNh1dIp5Y=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xzdi3LGVC0/GxE+fmQZ9VsnCreU9tEGvDa97l9TRtfY=";
-+  cargoHash = "sha256-Yic8maNIjo4Kg6nZ29dtN2PougtOa2WCMMMUiIt9iEs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+> How did they even end up this way?
+
+Most plausible theory I've seen: ensuring some reproducability (no sudden breakages out of nowhere) without wanting to touch any proper build system
+
+For anyone curious: Made a custom NixOS ISO with additional tooling preinstalled, notably other disto package managers and/or bootstrapping tools as well as other useful tools, nix-index-database and `comma`

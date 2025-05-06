@@ -1,16 +1,15 @@
-From: "cococolanosugar" <cococolanosugar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goframe-gf: init at 2.9.3
-Date: Tue, 06 May 2025 14:28:01 +0000
-Message-ID: <402425.c2854787061@nixpkgs.nixlore.dev>
-In-Reply-To: <402425@nixpkgs.nixlore.dev>
-References: <402425@nixpkgs.nixlore.dev>
+Subject: Re: pre-commit: pre-commit has an undeclared dependency on Git
+Date: Tue, 06 May 2025 15:22:49 +0000
+Message-ID: <402113.closed.1746544969@nixpkgs.nixlore.dev>
+In-Reply-To: <402113@nixpkgs.nixlore.dev>
+References: <402113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402425#issuecomment-2854787061
-X-GitHub-Login: cococolanosugar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402113
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the GoFrame team does not maintain a correct and complete go.sum file for the gf CLI. 
-I’ve already created an issue for it, and I’ll try again once they’ve resolved the problem.
+Closed.

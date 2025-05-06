@@ -1,19 +1,39 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-05-03
-Date: Tue, 06 May 2025 06:25:46 +0000
-Message-ID: <401828.c2853413641@nixpkgs.nixlore.dev>
-In-Reply-To: <401828@nixpkgs.nixlore.dev>
-References: <401828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
+Date: Tue, 06 May 2025 06:43:43 +0000
+Message-ID: <401807.c2853445004@nixpkgs.nixlore.dev>
+In-Reply-To: <401807@nixpkgs.nixlore.dev>
+References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401828#issuecomment-2853413641
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2853445004
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, as always, @JohnRTitor. Please let me know if these review requests are annoying you, else I'll be pinging you even more in the future 😄
+> to fix `x86_64-darwin` we need to apply this change (for whatever reason this is not needed for `aarch64-darwin`, but it does not hurt to add the following in general, other packages seem to do the same):
+> 
+> ```diff
+> --- a/pkgs/development/python-modules/torch/source/default.nix
+> +++ b/pkgs/development/python-modules/torch/source/default.nix
+> @@ -42,6 +42,7 @@
+>    # Build inputs
+>    apple-sdk_13,
+>    numactl,
+> +  llvmPackages,
+>  
+>    # dependencies
+>    astunparse,
+> @@ -517,6 +518,7 @@ buildPythonPackage rec {
+>        blas
+>        blas.provider
+>      ]
+> +    ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ]
+>      ++ lib.optionals cudaSupport (
+>        with cudaPackages;
+>        [
+> ```
 
-On that note, I'd like to share my goal of reducing the time it takes to merge a xanmod update to less than 72H with the rest of the maintainers, but given that I'm a recent-ish maintainer, myself, I think I may be missing some prior context or details on the issues that could hinder this and I hope that some of you can help shed some light on the situation.
-
-For instance, is our biggest bottleneck really just needing someone with merge access or is there more to it? is there anything we can/should automate? anything you'd like to see change or improved? ...
+Thanks done!
+It should now be building on all platforms.

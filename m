@@ -1,47 +1,67 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openshot-qt: fix runtime error
-Date: Tue, 06 May 2025 05:21:59 +0000
-Message-ID: <404562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libsForQt5.libopenshot-audio: 0.3.3 -> 0.4.0
+Date: Tue, 06 May 2025 05:22:00 +0000
+Message-ID: <404562.patch.f1909d639c42@nixpkgs.nixlore.dev>
+In-Reply-To: <404562@nixpkgs.nixlore.dev>
+References: <404562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404562/commits/f1909d639c422f04451b13dd9af842bfcdc4a77a
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/345314
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+release: https://github.com/OpenShot/libopenshot-audio/releases/tag/v0.4.0
 ---
+ .../0001-undef-fpret-on-aarch64-darwin.patch        | 13 -------------
+ .../libraries/libopenshot-audio/default.nix         |  9 ++-------
+ 2 files changed, 2 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libopenshot-audio/0001-undef-fpret-on-aarch64-darwin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404562
-base-commit: 56b76fe8346695015d8f0a257aa25def349348bf
+diff --git a/pkgs/development/libraries/libopenshot-audio/0001-undef-fpret-on-aarch64-darwin.patch b/pkgs/development/libraries/libopenshot-audio/0001-undef-fpret-on-aarch64-darwin.patch
+deleted file mode 100644
+index c391f77dda8b..000000000000
+--- a/pkgs/development/libraries/libopenshot-audio/0001-undef-fpret-on-aarch64-darwin.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/JuceLibraryCode/modules/juce_core/native/juce_osx_ObjCHelpers.h b/JuceLibraryCode/modules/juce_core/native/juce_osx_ObjCHelpers.h
+-index 2593790..0b5983d 100644
+---- a/JuceLibraryCode/modules/juce_core/native/juce_osx_ObjCHelpers.h
+-+++ b/JuceLibraryCode/modules/juce_core/native/juce_osx_ObjCHelpers.h
+-@@ -209,7 +209,7 @@ static inline ReturnValue ObjCMsgSendSuper (struct objc_super* s, SEL sel, Param
+- typedef id (*MsgSendSuperFn) (struct objc_super*, SEL, ...);
+- static inline MsgSendSuperFn getMsgSendSuperFn() noexcept   { return (MsgSendSuperFn) (void*) objc_msgSendSuper; }
+- 
+--#if ! JUCE_IOS
+-+#if JUCE_INTEL && ! JUCE_IOS
+- typedef double (*MsgSendFPRetFn) (id, SEL op, ...);
+- static inline MsgSendFPRetFn getMsgSendFPRetFn() noexcept   { return (MsgSendFPRetFn) (void*) objc_msgSend_fpret; }
+- #endif
+diff --git a/pkgs/development/libraries/libopenshot-audio/default.nix b/pkgs/development/libraries/libopenshot-audio/default.nix
+index 8e861f455809..bbd92ab9e625 100644
+--- a/pkgs/development/libraries/libopenshot-audio/default.nix
++++ b/pkgs/development/libraries/libopenshot-audio/default.nix
+@@ -17,20 +17,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libopenshot-audio";
+-  version = "0.3.3";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenShot";
+     repo = "libopenshot-audio";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-9iHeVMoyzTQae/PVYJqON0qOPo3SJlhrqbcp2u1Y8MA=";
++    hash = "sha256-FTSITx6GoH1cGWeWNWtz1Ih+zozK8aA+u54Y4s0DylQ=";
+   };
+ 
+-  patches = [
+-    # https://forum.juce.com/t/juce-and-macos-11-arm/40285/24
+-    ./0001-undef-fpret-on-aarch64-darwin.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     doxygen

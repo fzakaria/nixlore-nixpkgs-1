@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.40.0 -> 0.41.1
-Date: Tue, 06 May 2025 00:45:59 +0000
-Message-ID: <402738.merged.1746492359@nixpkgs.nixlore.dev>
-In-Reply-To: <402738@nixpkgs.nixlore.dev>
-References: <402738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] U-Boot and firmware update
+Date: Tue, 06 May 2025 02:06:20 +0000
+Message-ID: <402768.c2853062341@nixpkgs.nixlore.dev>
+In-Reply-To: <402768@nixpkgs.nixlore.dev>
+References: <402768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402738
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402768#issuecomment-2853062341
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47ef6f2f014f7967c681dd87a6bb0853e46dd751.
+Failed checks look to be either confused by 2 quick force pushes (fixed some commit messages), or is finding issues in other unrelated files. I have rebased to trigger another run.

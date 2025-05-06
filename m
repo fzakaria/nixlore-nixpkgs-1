@@ -1,48 +1,33 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libsForQt5.libopenshot: 0.3.3 -> 0.4.0
-Date: Tue, 06 May 2025 05:22:01 +0000
-Message-ID: <404562.patch.937de3982775@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libsForQt5.libopenshot: unpin python
+Date: Tue, 06 May 2025 05:22:02 +0000
+Message-ID: <404562.patch.8bdf8af6c54e@nixpkgs.nixlore.dev>
 In-Reply-To: <404562@nixpkgs.nixlore.dev>
 References: <404562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404562/commits/937de3982775f0432ffc4405d14e2f3e057ed328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404562/commits/8bdf8af6c54ed892d109298652a82b0b27c32f98
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release: https://github.com/OpenShot/libopenshot/releases/tag/v0.4.0
 ---
- pkgs/development/libraries/libopenshot/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/qt5-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libopenshot/default.nix b/pkgs/development/libraries/libopenshot/default.nix
-index 478e5e50ade8..2d8798acff10 100644
---- a/pkgs/development/libraries/libopenshot/default.nix
-+++ b/pkgs/development/libraries/libopenshot/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 2fab1e0d8527..1555a92859f7 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -190,9 +190,7 @@ makeScopeWithSplicing' {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libopenshot";
--  version = "0.3.3";
-+  version = "0.4.0";
+         liblastfm = callPackage ../development/libraries/liblastfm { };
  
-   src = fetchFromGitHub {
-     owner = "OpenShot";
-     repo = "libopenshot";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9X2UIRDD+1kNLbV8AnnPabdO2M0OfTDxQ7xyZtsE10k=";
-+    hash = "sha256-zroTnJRYIIglhha6jQvaVNTgnIV6kUWcu7s5zEvgH6Q=";
-   };
+-        libopenshot = callPackage ../development/libraries/libopenshot {
+-          python3 = pkgs.python311;
+-        };
++        libopenshot = callPackage ../development/libraries/libopenshot { };
  
-   patches = lib.optionals stdenv.hostPlatform.isDarwin [
-@@ -69,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "ENABLE_RUBY" false)
-+    (lib.cmakeBool "ENABLE_PYTHON" true)
-+    (lib.cmakeOptionType "filepath" "PYTHON_EXECUTABLE" (lib.getExe python3))
-     (lib.cmakeOptionType "filepath" "PYTHON_MODULE_PATH" python3.sitePackages)
-   ];
+         packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
  

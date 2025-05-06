@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acpuchades" <acpuchades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
-Date: Tue, 06 May 2025 20:53:49 +0000
-Message-ID: <401807.rc2076263969@nixpkgs.nixlore.dev>
-In-Reply-To: <401807.rc2076246111@nixpkgs.nixlore.dev>
-References: <401807@nixpkgs.nixlore.dev> <401807.rc2076246111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plink-ng2: init at 2.0.0-a.6.12
+Date: Tue, 06 May 2025 23:16:10 +0000
+Message-ID: <402038.c2856454012@nixpkgs.nixlore.dev>
+In-Reply-To: <402038@nixpkgs.nixlore.dev>
+References: <402038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#discussion_r2076263969
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402038#issuecomment-2856454012
+X-GitHub-Login: acpuchades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-> @@ -280,7 +291,7 @@ buildPythonPackage rec {
->        ./clang19-template-warning.patch
->        # fix invalid static cast in XNNPACK
->        # https://github.com/google/XNNPACK/issues/7489
-> -      ./xnnpack-bfloat16.patch
-> +      # ./xnnpack-bfloat16.patch
-
-Indeed! Done.
-Thanks for your help too!
+@emaryn do you think I could add myself as maintainer of plink-ng also as part of this PR?

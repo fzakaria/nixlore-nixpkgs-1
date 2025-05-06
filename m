@@ -1,15 +1,16 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atf: 0.22 -> 0.23
-Date: Tue, 06 May 2025 22:31:50 +0000
-Message-ID: <403962.merged.1746570710@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 22:32:36 +0000
+Message-ID: <403962.c2856285938@nixpkgs.nixlore.dev>
 In-Reply-To: <403962@nixpkgs.nixlore.dev>
 References: <403962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403962
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403962#issuecomment-2856285938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3ceffaef6b22ea0e0056aa2cca80e1bf81232f25.
+Successfully created backport PR for `staging-24.11`:
+- #404771

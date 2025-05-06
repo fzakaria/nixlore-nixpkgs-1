@@ -1,31 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.peek-nvim: build JS
-Date: Tue, 06 May 2025 01:42:02 +0000
-Message-ID: <403252.c2852990898@nixpkgs.nixlore.dev>
-In-Reply-To: <403252@nixpkgs.nixlore.dev>
-References: <403252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-deepseek: init at 0.1.3
+Date: Tue, 06 May 2025 02:08:41 +0000
+Message-ID: <403132.rc2074618177@nixpkgs.nixlore.dev>
+In-Reply-To: <403132.patch.66b010bdb9e1@nixpkgs.nixlore.dev>
+References: <403132@nixpkgs.nixlore.dev> <403132.patch.66b010bdb9e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403252#issuecomment-2852990898
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403132#discussion_r2074618177
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't get this to work with my neovim setup. I call `require("peek").open()` and my browser opens with a blank page that says `Not Found`.
+> diff --git a/pkgs/development/python-modules/langchain-deepseek/default.nix b/pkgs/development/python-modules/langchain-deepseek/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    hash = "sha256-nkL8QO1H29sA6g61Hgt7QrRAfwD3t+0m5JEHyPx8B7Y=";
+> +  };
+> +
+> +  sourceRoot = "${src.name}/libs/partners/deepseek";
+> +
+> +  build-system = [
+> +    pdm-backend
+> +    poetry-core
 
-Thanks for testing!
-
-> The issue is that the value `Deno.mainModule` is expected to be `public/main.bundle.js`, not `app/src/main.ts`.
-
-Am I understanding that the only issue is the URL is relative to `app/src` instead of `public`?
-
-I would've expected the index.html file to be in `/tmp` or something 🤔
-
-> But beyond that issue, I don't get how this is going to work because the build step is still missing?
-
-Is building actually necessary? Does it do anything beyond converting the typescript to javascript?
-
-I don't see how we'll get a solution for building without something like https://github.com/NixOS/nixpkgs/pull/358252. I guess, as it's only one dependency, we could fetch _that_ dependency manually and trick `deno` into thinking it's cached?
-
-Personally, I'm unfamiliar with this plugin, and deno more generally.
+```suggestion
+```
+I don't think it needs `poetry-core`.

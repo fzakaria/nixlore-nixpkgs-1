@@ -1,22 +1,19 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedimint: 0.5.1 -> 0.7.1
-Date: Mon, 05 May 2025 23:05:51 +0000
-Message-ID: <397967.rc2074350970@nixpkgs.nixlore.dev>
-In-Reply-To: <397967.patch.c0f52c28cd35@nixpkgs.nixlore.dev>
-References: <397967@nixpkgs.nixlore.dev> <397967.patch.c0f52c28cd35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-llms-openai: 0.3.29 -> 0.3.33
+Date: Tue, 06 May 2025 08:46:00 +0000
+Message-ID: <397824.r2817409515@nixpkgs.nixlore.dev>
+In-Reply-To: <397824@nixpkgs.nixlore.dev>
+References: <397824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397967#discussion_r2074350970
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397824#pullrequestreview-2817409515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fedimint/package.nix b/pkgs/by-name/fe/fedimint/package.nix
-> @@ -45,7 +45,7 @@ rustPlatform.buildRustPackage rec {
->      mkdir -p $fedimint/bin $fedimintCli/bin $gateway/bin $gatewayCli/bin $devimint/bin
->  
->      # delete fuzzing targets and other binaries no one cares about
-> -    binsToKeep=(fedimint-cli fedimint-dbtool recoverytool fedimintd gatewayd gateway-cli gateway-cln-extension devimint)
+Approved.
 
-This binary does not exist anymore.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

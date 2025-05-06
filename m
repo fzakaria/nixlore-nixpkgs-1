@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot/tmp: introduce adaptive huge memory pages
-Date: Tue, 06 May 2025 20:51:59 +0000
-Message-ID: <404514.c2855945932@nixpkgs.nixlore.dev>
-In-Reply-To: <404514@nixpkgs.nixlore.dev>
-References: <404514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-utils.buildVscodeExtension: set passthru.updateScript default to vscode-extension-update-script
+Date: Tue, 06 May 2025 21:05:40 +0000
+Message-ID: <404503.rc2076279026@nixpkgs.nixlore.dev>
+In-Reply-To: <404503.patch.ee87d6ee0d70@nixpkgs.nixlore.dev>
+References: <404503@nixpkgs.nixlore.dev> <404503.patch.ee87d6ee0d70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404514#issuecomment-2855945932
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404503#discussion_r2076279026
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+> @@ -40,9 +41,14 @@ let
+> [...]
+> -        passthru = passthru // {
+> -          inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
+> -        };
+> +        passthru =
+> +          {
+> +            updateScript = vscode-extension-update-script { };
+> +          }
+> +          // passthru
 
-https://discourse.nixos.org/t/tmpfs-iommu-h-w-support-via-huge-pages-memory-alloc/63930/1
+@ShamrockLee Can you have a look at this and let me know if this is the proper way to do this?

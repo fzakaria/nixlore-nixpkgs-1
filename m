@@ -1,33 +1,51 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "supinie" <supinie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgrest: make unix-socket accessible for other services
-Date: Tue, 06 May 2025 09:18:19 +0000
-Message-ID: <404596.patch.0f9a499fbc60@nixpkgs.nixlore.dev>
-In-Reply-To: <404596@nixpkgs.nixlore.dev>
-References: <404596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] servo: aarch64 use system allocator
+Date: Tue, 06 May 2025 09:25:41 +0000
+Message-ID: <404597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404596/commits/0f9a499fbc60edfbadde25130b05c57374be3308
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404597
+X-GitHub-Login: supinie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/postgrest.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Adds conditional build flag for aarch64 systems to resolve jemalloc error.
 
-diff --git a/nixos/modules/services/databases/postgrest.nix b/nixos/modules/services/databases/postgrest.nix
-index 34d36bae0bee..e9e03089a8b2 100644
---- a/nixos/modules/services/databases/postgrest.nix
-+++ b/nixos/modules/services/databases/postgrest.nix
-@@ -245,6 +245,10 @@ in
-       lib.optional (cfg.settings.admin-server-port != null && cfg.settings.server-host != "127.0.0.1")
-         "The PostgREST admin server is potentially listening on a public host. This may expose sensitive information via the `/config` endpoint.";
- 
-+    # Since we're using DynamicUser, we can't add the e.g. nginx user to
-+    # a postgrest group, so the unix socket must be world-readable to make it useful.
-+    services.postgrest.settings.service-unix-socket-mode = "666";
-+
-     systemd.services.postgrest = {
-       description = "PostgREST";
- 
+See:
+- https://github.com/servo/servo/issues/36819
+- resolves https://github.com/NixOS/nixpkgs/issues/403813
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404597
+base-commit: cd6c09ebc5d9da1139903c9b8581b48d774175fe

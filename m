@@ -1,68 +1,258 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/27] k3s_1_32: 1.32.3+k3s1 -> 1.32.4+k3s1
-Date: Tue, 06 May 2025 21:21:29 +0000
-Message-ID: <404756.patch.02b963f5eeef@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/27] build(deps): bump cachix/install-nix-action from 31.2.0 to 31.3.0
+Date: Tue, 06 May 2025 21:21:30 +0000
+Message-ID: <404756.patch.f068c68b2e8f@nixpkgs.nixlore.dev>
 In-Reply-To: <404756@nixpkgs.nixlore.dev>
 References: <404756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/02b963f5eeefdf93c692be81b52d25ffa7c24b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/f068c68b2e8fd8cdddf6c2fbe7068c12f032b5b6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/k3s-io/k3s/releases/tag/v1.32.4%2Bk3s1
----
- .../cluster/k3s/1_32/images-versions.json        | 16 ++++++++--------
- .../networking/cluster/k3s/1_32/versions.nix     |  8 ++++----
- 2 files changed, 12 insertions(+), 12 deletions(-)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.2.0 to 31.3.0.
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/install-nix-action/compare/754537aaedb35f72ab11a60cc162c49ef3016495...526118121621777ccd86f79b04685a9319637641)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_32/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_32/images-versions.json
-index 0e30a88e86ec..fe7dd8574860 100644
---- a/pkgs/applications/networking/cluster/k3s/1_32/images-versions.json
-+++ b/pkgs/applications/networking/cluster/k3s/1_32/images-versions.json
-@@ -1,18 +1,18 @@
- {
-   "airgap-images-amd64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.3%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
--    "sha256": "2c81a3f3527c590180cd71717ea23d83d023669b38439720fdce62fe23543536"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.4%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
-+    "sha256": "2c27bf09b90459947dff497ca5028adefa8f8f3d2ae96a3164c11b8a5ed3bb86"
-   },
-   "airgap-images-arm": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.3%2Bk3s1/k3s-airgap-images-arm.tar.zst",
--    "sha256": "97ae9c9825844a0fc034b8a4cb35e739cf10991e633ad2a586899d2a5aa6492d"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.4%2Bk3s1/k3s-airgap-images-arm.tar.zst",
-+    "sha256": "5a3b7228988bfe725b6bfca0a8cf357dc4fe474ea910663a29d2fe58ab8065c9"
-   },
-   "airgap-images-arm64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.3%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
--    "sha256": "80423c5023a7d2e3ad65e59293e46a01f5d5679c371a444d76a86b1cd2f474d1"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.4%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
-+    "sha256": "3b9131e8f51b9e8b9c1a1ceb5e51ebc245959aa50446def1a4323cf9340dfe0c"
-   },
-   "images-list": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.3%2Bk3s1/k3s-images.txt",
--    "sha256": "11373c7d60ed0db9b761b07b80b66240b426bef0ecc34d6f1ac91cd9d1ff085e"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.32.4%2Bk3s1/k3s-images.txt",
-+    "sha256": "aa8e10337aef453cb17e6408dbaec9eb2da409ca6ba1f8bc7332fcef97fdaf3a"
-   }
- }
-diff --git a/pkgs/applications/networking/cluster/k3s/1_32/versions.nix b/pkgs/applications/networking/cluster/k3s/1_32/versions.nix
-index f5aa4ee5a829..976a65943bc3 100644
---- a/pkgs/applications/networking/cluster/k3s/1_32/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_32/versions.nix
-@@ -1,8 +1,8 @@
- {
--  k3sVersion = "1.32.3+k3s1";
--  k3sCommit = "079ffa8d99fb859cb8c001455e47efa65535d832";
--  k3sRepoSha256 = "1cvd0668ca06ahhmkhrxwymfpssw75rjfv5n9yajzg1dmkv0cmrv";
--  k3sVendorHash = "sha256-1Kd6gt1envXmzFAtwhjPe9LLsllt2bQ7sryamGcaLRs=";
-+  k3sVersion = "1.32.4+k3s1";
-+  k3sCommit = "6b330558e47a257134434508c851193bb4e9bf9d";
-+  k3sRepoSha256 = "1ss7w5b5k7hjd9szx7p7cqvdqddb71iddqsf6dxkk9r1g5z7sbs5";
-+  k3sVendorHash = "sha256-e7uLDjCR/q04HwOHTb1E5gGiwKDN2Hbxmym7qJxfpWU=";
-   chartVersions = import ./chart-versions.nix;
-   imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
-   k3sRootVersion = "0.14.1";
+---
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-version: 31.3.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+---
+ .github/workflows/check-maintainers-sorted.yml |  2 +-
+ .github/workflows/check-nix-format.yml         |  2 +-
+ .github/workflows/check-nixf-tidy.yml          |  2 +-
+ .github/workflows/check-shell.yml              |  2 +-
+ .github/workflows/codeowners-v2.yml            |  4 ++--
+ .github/workflows/editorconfig-v2.yml          |  2 +-
+ .github/workflows/eval-lib-tests.yml           |  2 +-
+ .github/workflows/eval.yml                     | 10 +++++-----
+ .github/workflows/keep-sorted.yml              |  2 +-
+ .github/workflows/manual-nixos-v2.yml          |  2 +-
+ .github/workflows/manual-nixpkgs-v2.yml        |  2 +-
+ .github/workflows/nix-parse-v2.yml             |  2 +-
+ .github/workflows/nixpkgs-vet.yml              |  2 +-
+ 13 files changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/.github/workflows/check-maintainers-sorted.yml b/.github/workflows/check-maintainers-sorted.yml
+index dcc4806e9375..3b9b5ee7fba2 100644
+--- a/.github/workflows/check-maintainers-sorted.yml
++++ b/.github/workflows/check-maintainers-sorted.yml
+@@ -20,7 +20,7 @@ jobs:
+             lib
+             maintainers
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+index 910403e0bb00..8c35196e4944 100644
+--- a/.github/workflows/check-nix-format.yml
++++ b/.github/workflows/check-nix-format.yml
+@@ -23,7 +23,7 @@ jobs:
+         with:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+index 91a5d4c6c90f..1bb43c746bc5 100644
+--- a/.github/workflows/check-nixf-tidy.yml
++++ b/.github/workflows/check-nixf-tidy.yml
+@@ -34,7 +34,7 @@ jobs:
+           rev=$(jq -r .rev ci/pinned-nixpkgs.json)
+           echo "url=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_ENV"
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+           nix_path: nixpkgs=${{ env.url }}
+diff --git a/.github/workflows/check-shell.yml b/.github/workflows/check-shell.yml
+index 9c02e26be178..d148563c4311 100644
+--- a/.github/workflows/check-shell.yml
++++ b/.github/workflows/check-shell.yml
+@@ -27,7 +27,7 @@ jobs:
+         with:
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       - name: Build shell
+         run: nix-build shell.nix
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index 831a58fdd74a..ad190487590a 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -45,7 +45,7 @@ jobs:
+     needs: get-merge-commit
+     if: github.repository_owner == 'NixOS' && needs.get-merge-commit.outputs.mergedSha
+     steps:
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+         with:
+@@ -92,7 +92,7 @@ jobs:
+     runs-on: ubuntu-24.04
+     if: github.repository_owner == 'NixOS'
+     steps:
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       # Important: Because we use pull_request_target, this checks out the base branch of the PR, not the PR head.
+       # This is intentional, because we need to request the review of owners as declared in the base branch.
+diff --git a/.github/workflows/editorconfig-v2.yml b/.github/workflows/editorconfig-v2.yml
+index 436b7c339e8c..c2428ce64e29 100644
+--- a/.github/workflows/editorconfig-v2.yml
++++ b/.github/workflows/editorconfig-v2.yml
+@@ -32,7 +32,7 @@ jobs:
+         with:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           # nixpkgs commit is pinned so that it doesn't break
+           # editorconfig-checker 2.4.0
+diff --git a/.github/workflows/eval-lib-tests.yml b/.github/workflows/eval-lib-tests.yml
+index 84d9562c220d..722371ac19a2 100644
+--- a/.github/workflows/eval-lib-tests.yml
++++ b/.github/workflows/eval-lib-tests.yml
+@@ -22,7 +22,7 @@ jobs:
+         with:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index abed73db63e4..77f4a2693674 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -43,7 +43,7 @@ jobs:
+           echo "targetSha=$targetSha" >> "$GITHUB_OUTPUT"
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -71,7 +71,7 @@ jobs:
+           path: nixpkgs
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -111,7 +111,7 @@ jobs:
+           path: nixpkgs
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -152,7 +152,7 @@ jobs:
+           path: nixpkgs
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -260,7 +260,7 @@ jobs:
+           path: comparison
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       # Important: This workflow job runs with extra permissions,
+       # so we need to make sure to not run untrusted code from PRs
+diff --git a/.github/workflows/keep-sorted.yml b/.github/workflows/keep-sorted.yml
+index b23295a23af4..ed334e961ab4 100644
+--- a/.github/workflows/keep-sorted.yml
++++ b/.github/workflows/keep-sorted.yml
+@@ -27,7 +27,7 @@ jobs:
+           rev=$(jq -r .rev ci/pinned-nixpkgs.json)
+           echo "url=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_ENV"
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+           nix_path: nixpkgs=${{ env.url }}
+diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
+index abe8ac3d2d4f..26fa03aba9b4 100644
+--- a/.github/workflows/manual-nixos-v2.yml
++++ b/.github/workflows/manual-nixos-v2.yml
+@@ -33,7 +33,7 @@ jobs:
+         with:
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
+index 88356e1d229f..a97bd0aac719 100644
+--- a/.github/workflows/manual-nixpkgs-v2.yml
++++ b/.github/workflows/manual-nixpkgs-v2.yml
+@@ -20,7 +20,7 @@ jobs:
+         with:
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/nix-parse-v2.yml b/.github/workflows/nix-parse-v2.yml
+index f149dc481ca7..cc988e20bd6e 100644
+--- a/.github/workflows/nix-parse-v2.yml
++++ b/.github/workflows/nix-parse-v2.yml
+@@ -32,7 +32,7 @@ jobs:
+           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+         if: ${{ env.CHANGED_FILES && env.CHANGED_FILES != '' }}
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+         with:
+           extra_nix_config: sandbox = true
+           nix_path: nixpkgs=channel:nixpkgs-unstable
+diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+index b46f926d8cad..80d6ba0b9aba 100644
+--- a/.github/workflows/nixpkgs-vet.yml
++++ b/.github/workflows/nixpkgs-vet.yml
+@@ -43,7 +43,7 @@ jobs:
+           git worktree add "$target" "$(git rev-parse HEAD^1)"
+           echo "target=$target" >> "$GITHUB_ENV"
+ 
+-      - uses: cachix/install-nix-action@754537aaedb35f72ab11a60cc162c49ef3016495 # v31
++      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+ 
+       - name: Fetching the pinned tool
+         # Update the pinned version using ci/nixpkgs-vet/update-pinned-tool.sh

@@ -1,57 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/84] home-assistant-custom-components.frigate: 5.8.0 -> 5.9.2
-Date: Tue, 06 May 2025 14:23:27 +0000
-Message-ID: <404653.patch.a07924d1bf60@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/84] home-assistant-custom-components.frigidaire: 0.1.1 -> 0.1.2
+Date: Tue, 06 May 2025 14:23:28 +0000
+Message-ID: <404653.patch.3de2b1885153@nixpkgs.nixlore.dev>
 In-Reply-To: <404653@nixpkgs.nixlore.dev>
 References: <404653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/a07924d1bf60008334f5c47f489f7e7e88165b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/3de2b18851536b4c4dd15e024d94bd79e00e3eff
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.9.0
-https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.9.1
-https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.9.2
+https://github.com/bm1549/home-assistant-frigidaire/compare/refs/tags/0.1.1...refs/tags/0.1.2
 ---
- .../custom-components/frigate/package.nix           | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../home-assistant/custom-components/frigidaire/package.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/frigate/package.nix b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
-index da3a78d9d1ed..c32451dfa188 100644
---- a/pkgs/servers/home-assistant/custom-components/frigate/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix b/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
+index 8e74450717f8..aa1d8c201d45 100644
+--- a/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/frigidaire/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "blakeblackshear";
-   domain = "frigate";
--  version = "5.8.0";
-+  version = "5.9.2";
+   owner = "bm1549";
+   domain = "frigidaire";
+-  version = "0.1.1";
++  version = "0.1.2";
  
    src = fetchFromGitHub {
-     owner = "blakeblackshear";
-     repo = "frigate-hass-integration";
-     tag = "v${version}";
--    hash = "sha256-sQgi3F44eT/iL3cE9YuKyjJmE4nZM+OcwirUyl3maGo=";
-+    hash = "sha256-XVHw9AjngzbMnzRPJ/VL1Hy0gG3q+rV4Gfh8K7pIW6M=";
+     inherit owner;
+     repo = "home-assistant-frigidaire";
+     tag = version;
+-    hash = "sha256-Jynm0e5y/mSgyd5Pyus+nIVV3XSjsm5z+oNuGIhCu9s=";
++    hash = "sha256-7SyOsB16P0O0RHEUXy79cqil+QFO2PilyWWlpv428g0=";
    };
  
-   dependencies = [ hass-web-proxy-lib ];
-@@ -41,12 +41,9 @@ buildHomeAssistantComponent rec {
-     ++ (homeassistant.getPackages "mqtt" homeassistant.python.pkgs)
-     ++ (homeassistant.getPackages "stream" homeassistant.python.pkgs);
- 
--  disabledTests = [
--    # uses deprecated and removed constants
--    # https://github.com/blakeblackshear/frigate-hass-integration/issues/860
--    "test_duplicate"
--    "test_options_advanced"
--    "test_options"
-+  disabledTestPaths = [
-+    # https://github.com/blakeblackshear/frigate-hass-integration/issues/907
-+    "tests/test_media_source.py"
-   ];
- 
-   meta = with lib; {
+   dependencies = [ frigidaire ];

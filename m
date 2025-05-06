@@ -1,15 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: add preFetch hook
-Date: Tue, 06 May 2025 17:12:25 +0000
-Message-ID: <404488.merged.1746551545@nixpkgs.nixlore.dev>
-In-Reply-To: <404488@nixpkgs.nixlore.dev>
-References: <404488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plant-it: init at 0.10.0
+Date: Tue, 06 May 2025 17:29:43 +0000
+Message-ID: <404158.rc2075954053@nixpkgs.nixlore.dev>
+In-Reply-To: <404158.rc2072675144@nixpkgs.nixlore.dev>
+References: <404158@nixpkgs.nixlore.dev> <404158.rc2072675144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404488
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404158#discussion_r2075954053
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fd3d5bc7bbfed0386efe38b8dfe9f11065ecbb6.
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -393,6 +393,8 @@
+>  
+>  - `ddclient` was updated from 3.11.2 to 4.0.0 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
+>  
+> +- `plant-it` package was introduced at version 0.10.0. [Homepage](https://docs.plant-it.org/0.9.0/)
+
+Hi! Thank you for your review.
+
+Where should I put it then? I thought the section named "Other notable changes" was appropriate...

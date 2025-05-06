@@ -1,17 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] k3s: update to latest versions
-Date: Tue, 06 May 2025 16:29:15 +0000
-Message-ID: <404341.r2818933773@nixpkgs.nixlore.dev>
-In-Reply-To: <404341@nixpkgs.nixlore.dev>
-References: <404341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] sourcehut.*: update
+Date: Tue, 06 May 2025 16:33:39 +0000
+Message-ID: <404203.c2855232168@nixpkgs.nixlore.dev>
+In-Reply-To: <404203@nixpkgs.nixlore.dev>
+References: <404203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404341#pullrequestreview-2818933773
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404203#issuecomment-2855232168
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> At least builds.sr.ht needs [core-go commit 6ba248d8b](https://git.sr.ht/~sircmpwn/core-go/commit/6ba248d8be1b8406d106daa4cae13f0c810bae30) for redis unix sockets to work. 
+>
+> I guess we can patch the core-go dependency by overriding [`goModules`](https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-goModules-override)?
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+I've overridden the dependency for `builds` using patches but other services need this as well. I'm not familiar with `goModules` overrides, would using them be simpler than individual patches?

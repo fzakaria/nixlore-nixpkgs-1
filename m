@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kraken2: init at 2.1.5
-Date: Tue, 06 May 2025 04:22:04 +0000
-Message-ID: <402555.c2853234713@nixpkgs.nixlore.dev>
-In-Reply-To: <402555@nixpkgs.nixlore.dev>
-References: <402555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse: 6.0.1 -> 7.0.1
+Date: Tue, 06 May 2025 04:38:27 +0000
+Message-ID: <402444.c2853255569@nixpkgs.nixlore.dev>
+In-Reply-To: <402444@nixpkgs.nixlore.dev>
+References: <402444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402555#issuecomment-2853234713
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402444#issuecomment-2853255569
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest placing them in `libexec/kraken2` and then linking `kraken2`, `kraken2-build`, `kraken2-inspect`, and possibly `k2` to `bin/`. `k2` also needs `python3` as part of the build inputs.
+It would be better to directly include the [7.0.1](https://github.com/sigp/lighthouse/releases) (which includes hotfixes).

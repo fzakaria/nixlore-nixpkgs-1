@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hercules-ci-*.nix: 2.24 -> 2.28
-Date: Tue, 06 May 2025 08:07:06 +0000
-Message-ID: <404495.merged.1746518826@nixpkgs.nixlore.dev>
-In-Reply-To: <404495@nixpkgs.nixlore.dev>
-References: <404495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.26.1 -> 1.27.0
+Date: Tue, 06 May 2025 08:13:29 +0000
+Message-ID: <404537.r2817309492@nixpkgs.nixlore.dev>
+In-Reply-To: <404537@nixpkgs.nixlore.dev>
+References: <404537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404495
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404537#pullrequestreview-2817309492
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb1c02a6b1b7cf67e3d7731cbbf327a53da9679.
+Approved.
+
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>

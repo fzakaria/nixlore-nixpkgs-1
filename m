@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 138.0b9 -> 139.0b3
-Date: Tue, 06 May 2025 20:09:02 +0000
-Message-ID: <404298.c2855821089@nixpkgs.nixlore.dev>
-In-Reply-To: <404298@nixpkgs.nixlore.dev>
-References: <404298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangojuice: 0.8.3 -> 0.8.4
+Date: Tue, 06 May 2025 20:09:13 +0000
+Message-ID: <404291.r2819508061@nixpkgs.nixlore.dev>
+In-Reply-To: <404291@nixpkgs.nixlore.dev>
+References: <404291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404298#issuecomment-2855821089
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404291#pullrequestreview-2819508061
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-404298-to-release-24.11 origin/release-24.11
-cd .worktree/backport-404298-to-release-24.11
-git switch --create backport-404298-to-release-24.11
-git cherry-pick -x 2b66c5399d4c48eb8060005cc993a9e6c4baf550
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,21 +1,35 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/amule: fix and improve
-Date: Tue, 06 May 2025 12:11:58 +0000
-Message-ID: <403310.c2854345604@nixpkgs.nixlore.dev>
-In-Reply-To: <403310@nixpkgs.nixlore.dev>
-References: <403310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jai: init at 0.2.010
+Date: Tue, 06 May 2025 12:12:20 +0000
+Message-ID: <403469.rc2075335937@nixpkgs.nixlore.dev>
+In-Reply-To: <403469.rc2074850153@nixpkgs.nixlore.dev>
+References: <403469@nixpkgs.nixlore.dev> <403469.rc2074850153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403310#issuecomment-2854345604
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2075335937
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's just a matter of taste I suppose 😅 I wanted config file to look exactly as specified by the user without hidden magic underneath. Your change forces a new CryptoKadUDPKey every time the config changes, right? If that works, that's fine too :)
+> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      name = zipName;
+> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
+> +    };
+> +    nativeBuildInputs = [ unzip ];
+> +    buildCommand = "unzip $src -d $out";
+> +  };
+> +  meta = {
+> +    description = "General-purpose statically-typed imperative programming language";
 
-I changed my mind several times, I did as you but then I've realized that I'm not very confident that `CryptoKadUDPKey` is meant to be public so I've tried to leave it empty and `aMule` still works perfectly. It doesn't populate that value but works, I've briefly tried looking at the code but honestly I didn't understand.
+@winterqt thanks so much for reviewing!
 
-> Sorry, I'm a bit surprised as I can't remember ever having anything to do with this, so I can't help.
+I wasn't able to find an official description, so I constructed my original one by splicing together different parts of the documentation; for instance, this sentence from a documentation page about the metaprogramming facilities:
 
-Don't worry about that and thank you for answering!
+> But, suffice to say, our goal is to make a language with powerful features, where those features are used to do things in simple ways.
+
+So no, unfortunately that was not the upstream/official description; I was doing the best I could to write something that looked similar to existing programming language package descriptions on Nixpkgs, using the philosophy described in the documentation for this language.
+
+Personally I don't care that much what the `description` is here, but I would feel frustrated if the description actually ended up being the totally generic "General-purpose statically-typed imperative programming language" as resulted from the earlier exchange (since that describes dozens if not hundreds of languages), so I would like for it to incorporate at least something from upstream.

@@ -1,17 +1,18 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jake-arkinstall" <jake-arkinstall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: fix syntax error causing patches to not be applied
-Date: Tue, 06 May 2025 18:29:48 +0000
-Message-ID: <404700.r2819255971@nixpkgs.nixlore.dev>
-In-Reply-To: <404700@nixpkgs.nixlore.dev>
-References: <404700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wfview: init at 2.10, {libsForQt5,kdePackages}.qcustomplot: init at 2.1.1
+Date: Tue, 06 May 2025 18:30:59 +0000
+Message-ID: <404699.c2855542129@nixpkgs.nixlore.dev>
+In-Reply-To: <404699@nixpkgs.nixlore.dev>
+References: <404699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404700#pullrequestreview-2819255971
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404699#issuecomment-2855542129
+X-GitHub-Login: jake-arkinstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> CC @jake-arkinstall you may interested in it
+> 
 
-Well, I fucked this up. :) Needs another fix. Cannot push this.
+Alas I have performed mutiny and crossed over to team Yaesu, so I cannot test, but it's good to see it being picked up again!

@@ -1,17 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.6.5 -> 0.6.6
-Date: Tue, 06 May 2025 02:37:24 +0000
-Message-ID: <404417.c2853115808@nixpkgs.nixlore.dev>
-In-Reply-To: <404417@nixpkgs.nixlore.dev>
-References: <404417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmsman: 3.18.0 -> 4.0.1
+Date: Tue, 06 May 2025 02:58:08 +0000
+Message-ID: <404533.c2853137612@nixpkgs.nixlore.dev>
+In-Reply-To: <404533@nixpkgs.nixlore.dev>
+References: <404533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404417#issuecomment-2853115808
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404533#issuecomment-2853137612
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open-webui/open-webui/commit/f0447b24ab5c8e3de7d84221823f948ec5c2b013
+## `nixpkgs-review` result
 
-The license should have been updated.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404533`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- helmsman

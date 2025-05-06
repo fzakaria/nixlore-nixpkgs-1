@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-apiserver: 3.29.3 -> 3.30.0
-Date: Tue, 06 May 2025 20:46:05 +0000
-Message-ID: <404747.patch.9298a94f6345@nixpkgs.nixlore.dev>
-In-Reply-To: <404747@nixpkgs.nixlore.dev>
-References: <404747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 570.123.07 -> 570.123.11
+Date: Tue, 06 May 2025 20:46:15 +0000
+Message-ID: <404693.r2819598023@nixpkgs.nixlore.dev>
+In-Reply-To: <404693@nixpkgs.nixlore.dev>
+References: <404693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404747/commits/9298a94f63454c3685c6985f61ab74d19abf0b65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404693#pullrequestreview-2819598023
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 4da964a3c7bf..af8c26c2ba44 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -14,16 +14,16 @@ builtins.mapAttrs
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "3.29.3";
-+      version = "3.30.0";
- 
-       src = fetchFromGitHub {
-         owner = "projectcalico";
-         repo = "calico";
-         rev = "v${version}";
--        hash = "sha256-JK/iKVLXT8h+xZpkjVBEI8vfgRuoTHwWaoKikjBsJgI=";
-+        hash = "sha256-twq0Yp2M1f9qtcAQ+kcZoBxXXtw1VrV9ZrtEnEPv+Ks=";
-       };
- 
--      vendorHash = "sha256-dkBOhuX/tf+emLLeZ+7fI+z1pKwZLD0ZqZNxUMS32NE=";
-+      vendorHash = "sha256-hvAFSr64YsGaSbbG3aEsSO+gprtQy51/BsdYAhAgH3Q=";
- 
-       inherit doCheck subPackages;
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,49 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] python3Packages.vacuum-map-parser-base: 0.1.3 -> 0.1.5
-Date: Tue, 06 May 2025 21:21:48 +0000
-Message-ID: <404756.patch.9a39bdf7c716@nixpkgs.nixlore.dev>
-In-Reply-To: <404756@nixpkgs.nixlore.dev>
-References: <404756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add stasbadzi
+Date: Tue, 06 May 2025 21:22:19 +0000
+Message-ID: <404632.c2856025576@nixpkgs.nixlore.dev>
+In-Reply-To: <404632@nixpkgs.nixlore.dev>
+References: <404632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/9a39bdf7c7161b84fdfc43bfc4e3e7606d93dd37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404632#issuecomment-2856025576
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vacuum-map-parser-base/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hello,
 
-diff --git a/pkgs/development/python-modules/vacuum-map-parser-base/default.nix b/pkgs/development/python-modules/vacuum-map-parser-base/default.nix
-index 10b2af6260e8..4470581880f3 100644
---- a/pkgs/development/python-modules/vacuum-map-parser-base/default.nix
-+++ b/pkgs/development/python-modules/vacuum-map-parser-base/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "vacuum-map-parser-base";
--  version = "0.1.3";
-+  version = "0.1.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "PiotrMachowski";
-     repo = "Python-package-${pname}";
-     tag = "v${version}";
--    hash = "sha256-wX7RsJKSNZmi6uIDqsKxWe8VaYJPg4I3pwHHckMUOw4=";
-+    hash = "sha256-jB3/m2qlaDnc9fVTlM0wR2ROZmJQ1h6a+awauOa312g=";
-   };
- 
-   postPatch = ''
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base";
-     description = "Common code for vacuum map parsers";
--    changelog = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base/releases/tag/v${version}";
-+    changelog = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-base/releases/tag/${src.tag}";
-     maintainers = with maintainers; [ jamiemagee ];
-     license = licenses.asl20;
-   };
+Thank you for your request and your interest in Nix! 
+
+Could you please provide some context or motivation behind your request to be added to the maintainer list? Understanding how this aligns with your intentions or contributions to the project would be helpful.
+
+In my opinion, it might be more effective to create a PR that demonstrates why being included in the maintainer list is relevant. For instance:
+
+- Are you planning to contribute to `NixOS/nixpkgs`?
+- Do you intend to adopt and maintain specific packages?
+
+If your goal is to adopt packages, there's no need for a separate PR for this request. Instead, you can include a commit in a PR where it is clear which packages you would like to maintain.
+
+This is not about discouraging new contributors — **on the contrary**! We value new maintainers, and some contextual information will help us streamline the process and support your contributions effectively.
+
+Since this request lacks sufficient context, I will close the PR for now. However, please feel free to open a new PR with more details or reach out if you need any guidance.
+
+Thank you!

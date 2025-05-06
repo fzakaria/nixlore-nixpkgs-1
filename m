@@ -1,53 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.184.8 -> 0.184.10
-Date: Tue, 06 May 2025 18:00:13 +0000
-Message-ID: <404675.c2855463184@nixpkgs.nixlore.dev>
-In-Reply-To: <404675@nixpkgs.nixlore.dev>
-References: <404675@nixpkgs.nixlore.dev>
+Subject: Re: ventoy*: Questionable upstream
+Date: Tue, 06 May 2025 18:05:29 +0000
+Message-ID: <404663.c2855478207@nixpkgs.nixlore.dev>
+In-Reply-To: <404663@nixpkgs.nixlore.dev>
+References: <404663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404675#issuecomment-2855463184
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2855478207
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> `meta.license = lib.licenses.unfree` to at band-aid inherited licensing issues
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+every day we inch closer to `lib.licenses.illegal`.
 
-Command: `nixpkgs-review pr 404675`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+I think removal is probably the way to go here. I know a lot of people like Ventoy, but they really shouldn't be using it.

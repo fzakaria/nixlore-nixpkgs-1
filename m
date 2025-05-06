@@ -1,50 +1,93 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/27] process-compose: 1.46.0 -> 1.63.0
-Date: Tue, 06 May 2025 21:21:33 +0000
-Message-ID: <404756.patch.82ffb7539da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/27] fetchgit: add preFetch hook
+Date: Tue, 06 May 2025 21:21:34 +0000
+Message-ID: <404756.patch.d95d3724d856@nixpkgs.nixlore.dev>
 In-Reply-To: <404756@nixpkgs.nixlore.dev>
 References: <404756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/82ffb7539da205b4f58ef87f0218f8ca61574af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/d95d3724d856cc5b75e40f5451383e87a3a9818d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/F1bonacc1/process-compose/releases/tag/v1.63.0
+This allows running code to change the environment before the
+nix-prefetch-git script is run.  In particular, it allows setting things
+like NIX_PREFETCH_GIT_CHECKOUT_HOOK, which allows additional code to be
+run before deleting the .git directory.
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+This also means there's potentially value in performing a deep clone
+then removing the .git directory, so remove the assertion that prevents
+doing so.
 ---
- pkgs/by-name/pr/process-compose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/build-helpers/fetchers.chapter.md   | 7 ++++++-
+ pkgs/build-support/fetchgit/builder.sh  | 2 ++
+ pkgs/build-support/fetchgit/default.nix | 7 ++++++-
+ 3 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/process-compose/package.nix b/pkgs/by-name/pr/process-compose/package.nix
-index e88658dcb0bb..c0f717f787a0 100644
---- a/pkgs/by-name/pr/process-compose/package.nix
-+++ b/pkgs/by-name/pr/process-compose/package.nix
-@@ -10,13 +10,13 @@ let
- in
- buildGoModule rec {
-   pname = "process-compose";
--  version = "1.46.0";
-+  version = "1.63.0";
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index cfd0730d031c..997f97f81bdb 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -773,9 +773,14 @@ Additionally, the following optional arguments can be given:
  
-   src = fetchFromGitHub {
-     owner = "F1bonacc1";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-E7ovd/dNSMxVld7CS4ZjxZxUVDXLuoQR7W4ZZ1cPMP0=";
-+    hash = "sha256-FnxpaaZLpYMqLGXv/9HP3jh0DuujXoDH2H+omRzgeyQ=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -45,7 +45,7 @@ buildGoModule rec {
-     installShellFiles
-   ];
+ : Whether to fetch LFS objects.
  
--  vendorHash = "sha256-pztub6PsHhF56ks4UFG9u/mGrvKFUZi+7EudpP9DVYE=";
-+  vendorHash = "sha256-4ktj2mRSrY81xvQJd76jo9WJw/ohHXypWuSANp9C+6U=";
++*`preFetch`* (String)
++
++: Shell code to be executed before the repository has been fetched, to allow
++  changing the environment the fetcher runs in.
++
+ *`postFetch`* (String)
  
-   doCheck = false;
+-: Shell code executed after the file has been fetched successfully.
++: Shell code executed after the repository has been fetched successfully.
+   This can do things like check or transform the file.
  
+ *`leaveDotGit`* (Boolean)
+diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
+index 0398121aca90..569a67182844 100644
+--- a/pkgs/build-support/fetchgit/builder.sh
++++ b/pkgs/build-support/fetchgit/builder.sh
+@@ -6,6 +6,8 @@
+ 
+ echo "exporting $url (rev $rev) into $out"
+ 
++runHook preFetch
++
+ $SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" --name "$name" \
+   ${leaveDotGit:+--leave-dotGit} \
+   ${fetchLFS:+--fetch-lfs} \
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 5145aa83116f..1da8d2591c5b 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -38,6 +38,11 @@ lib.makeOverridable (
+       nonConeMode ? false,
+       name ? null,
+       nativeBuildInputs ? [ ],
++      # Shell code executed before the file has been fetched.  This, in
++      # particular, can do things like set NIX_PREFETCH_GIT_CHECKOUT_HOOK to
++      # run operations between the checkout completing and deleting the .git
++      # directory.
++      preFetch ? "",
+       # Shell code executed after the file has been fetched
+       # successfully. This can do things like check or transform the file.
+       postFetch ? "",
+@@ -75,7 +80,6 @@ lib.makeOverridable (
+       server admins start using the new version?
+     */
+ 
+-    assert deepClone -> leaveDotGit;
+     assert nonConeMode -> (sparseCheckout != [ ]);
+ 
+     let
+@@ -130,6 +134,7 @@ lib.makeOverridable (
+           deepClone
+           branchName
+           nonConeMode
++          preFetch
+           postFetch
+           ;
+         rev = revWithTag;

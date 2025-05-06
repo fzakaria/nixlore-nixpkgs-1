@@ -1,19 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
-Date: Mon, 05 May 2025 17:33:20 +0000
-Message-ID: <367552.r2815558352@nixpkgs.nixlore.dev>
-In-Reply-To: <367552@nixpkgs.nixlore.dev>
-References: <367552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imager: init at 4.4-01
+Date: Tue, 06 May 2025 14:00:54 +0000
+Message-ID: <367248.c2854693621@nixpkgs.nixlore.dev>
+In-Reply-To: <367248@nixpkgs.nixlore.dev>
+References: <367248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#pullrequestreview-2815558352
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2854693621
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Command: `nixpkgs-review pr 367248`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gildas
+- imager

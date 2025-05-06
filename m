@@ -1,15 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
-Date: Mon, 05 May 2025 10:57:38 +0000
-Message-ID: <388514.c2850628394@nixpkgs.nixlore.dev>
-In-Reply-To: <388514@nixpkgs.nixlore.dev>
-References: <388514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .editorconfig: unify free-standing bash indent with Nix-embedded bash indent
+Date: Tue, 06 May 2025 22:08:28 +0000
+Message-ID: <388089.merged.1746569308@nixpkgs.nixlore.dev>
+In-Reply-To: <388089@nixpkgs.nixlore.dev>
+References: <388089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#issuecomment-2850628394
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388089
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Defelo maybe you could have a look again?
+Merged into master as c0f9d9e3bc4094f8890ebb2d9e48fef38f7bd6ce.

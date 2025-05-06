@@ -1,47 +1,39 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Mathew Polzin" <mpolzin@workwithopal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.idris2-nvim: 2024-11-28 -> 2025-05-04
-Date: Tue, 06 May 2025 16:32:53 +0000
-Message-ID: <404682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.idris2-nvim: 2024-11-28 -> 2025-05-04
+Date: Tue, 06 May 2025 16:32:54 +0000
+Message-ID: <404682.patch.2bd91fe97ce6@nixpkgs.nixlore.dev>
+In-Reply-To: <404682@nixpkgs.nixlore.dev>
+References: <404682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404682/commits/2bd91fe97ce6451c6571efd0572d9d1dfbd236e3
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `vimPlugins.idris2-nvim` to capture a change that fixes a neovim deprecation warning (https://github.com/idris-community/idris2-nvim/pull/40).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes deprecation warning. See https://github.com/idris-community/idris2-nvim/pull/40
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404682
-base-commit: 34c9f250814e04564b216cff803ef5473062fcb6
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d4e4338ca38c..1f59c49ec957 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6092,12 +6092,12 @@ final: prev: {
+ 
+   idris2-nvim = buildVimPlugin {
+     pname = "idris2-nvim";
+-    version = "2024-11-28";
++    version = "2025-05-04";
+     src = fetchFromGitHub {
+       owner = "idris-community";
+       repo = "idris2-nvim";
+-      rev = "fd051fa8dde6541a6d345e020a05d2cc8f7a3f8d";
+-      sha256 = "0pqrnwa3685p9lbfmy09c72nq6d3l54qbi4r9xpk43vl4b6q6j83";
++      rev = "bd282b74068e53e94d0c40ccc52f59eed3be909a";
++      sha256 = "0z4airqw1cdnrhd0gdgpym981dyjrj40b3ah15wwmnmbgyvmgqjl";
+     };
+     meta.homepage = "https://github.com/idris-community/idris2-nvim/";
+     meta.hydraPlatforms = [ ];

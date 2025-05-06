@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mealie: add 'database.createLocally'
-Date: Tue, 06 May 2025 12:45:41 +0000
-Message-ID: <403670.merged.1746535541@nixpkgs.nixlore.dev>
-In-Reply-To: <403670@nixpkgs.nixlore.dev>
-References: <403670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.26.1 -> 1.26.2
+Date: Tue, 06 May 2025 12:50:39 +0000
+Message-ID: <404030.c2854457569@nixpkgs.nixlore.dev>
+In-Reply-To: <404030@nixpkgs.nixlore.dev>
+References: <404030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403670
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404030#issuecomment-2854457569
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8f532dea2f4470f8e78da764bb6d2fae07ec4ce.
+Looking at the release on github, it mentions a fair few security fixes. Are those an issue in the release of freshrss in stable? (Should it be backported)? The CVEs seem to be private for some reason so I can't immediately see what affected versions exist.

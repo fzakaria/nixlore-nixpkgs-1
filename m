@@ -1,17 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "DutchGerman" <DutchGerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firezone: bump GUI-client, headless-client and Gateway
-Date: Tue, 06 May 2025 11:03:56 +0000
-Message-ID: <404258.r2817852060@nixpkgs.nixlore.dev>
-In-Reply-To: <404258@nixpkgs.nixlore.dev>
-References: <404258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pgbackrest: init
+Date: Tue, 06 May 2025 11:08:29 +0000
+Message-ID: <404384.r2817863118@nixpkgs.nixlore.dev>
+In-Reply-To: <404384@nixpkgs.nixlore.dev>
+References: <404384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404258#pullrequestreview-2817852060
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404384#pullrequestreview-2817863118
+X-GitHub-Login: DutchGerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+Reviewed-by: DutchGerman <DutchGerman@users.noreply.github.com>

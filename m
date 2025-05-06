@@ -1,55 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.deebot-client: 12.5.0 -> 13.0.1
-Date: Tue, 06 May 2025 02:46:15 +0000
-Message-ID: <403874.c2853125825@nixpkgs.nixlore.dev>
-In-Reply-To: <403874@nixpkgs.nixlore.dev>
-References: <403874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.livekit-protocol: 1.0.2 -> 1.0.7
+Date: Tue, 06 May 2025 08:05:52 +0000
+Message-ID: <403901.rc2074945325@nixpkgs.nixlore.dev>
+In-Reply-To: <403901.rc2074651244@nixpkgs.nixlore.dev>
+References: <403901@nixpkgs.nixlore.dev> <403901.rc2074651244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403874#issuecomment-2853125825
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403901#discussion_r2074945325
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/livekit-protocol/default.nix b/pkgs/development/python-modules/livekit-protocol/default.nix
+> @@ -8,14 +8,14 @@
+> [...]
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "livekit";
+>      repo = "python-sdks";
+> -    tag = "protocol-v${version}";
+> -    hash = "sha256-1La7XYTo9onQFNx84CwabPM6N6LXIn/7swH50hFQvB8=";
+> +    tag = "rtc-v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403874`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.ecovacs <https://gist.github.com/natsukium/0798293ffb42b29c4d3c6a75b8b12f37>
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.deebot-client
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.ecovacs <https://gist.github.com/natsukium/bd4a92baba3c15bd64b4f7c3aa2d7a73>
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.deebot-client
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.deebot-client
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.deebot-client
+Indeed, there is no update: I made the PR https://github.com/NixOS/nixpkgs/pull/404310 to fix updateScripts

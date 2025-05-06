@@ -1,49 +1,114 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "Karol Chmist" <info+github@chmist.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] various: Remove maintainer karolchmist
-Date: Tue, 06 May 2025 13:47:53 +0000
-Message-ID: <404644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove maintainer karolchmist
+Date: Tue, 06 May 2025 13:47:54 +0000
+Message-ID: <404644.patch.fa74c47f6102@nixpkgs.nixlore.dev>
+In-Reply-To: <404644@nixpkgs.nixlore.dev>
+References: <404644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404644/commits/fa74c47f610236ef64a77181a28c7bdd68262f9e
 X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-
-For personal reasons, I must remove myself as a maintainer in nixpkgs. Thank you all.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                            | 6 ------
+ pkgs/by-name/de/devilutionx/package.nix                    | 1 -
+ pkgs/by-name/fh/fheroes2/package.nix                       | 2 +-
+ pkgs/by-name/sm/smpq/package.nix                           | 1 -
+ pkgs/by-name/st/stormlib/package.nix                       | 1 -
+ pkgs/development/compilers/scala/bare.nix                  | 1 -
+ pkgs/development/python-modules/sphinx-autoapi/default.nix | 2 +-
+ 7 files changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404644
-base-commit: 8c742e834fd39a9b912a9237b5a6453cb4ec222b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 559f59b5bf29..1d15ebd3cede 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12566,12 +12566,6 @@
+     githubId = 34152449;
+     name = "Karl Hallsby";
+   };
+-  karolchmist = {
+-    email = "info+nix@chmist.com";
+-    github = "karolchmist";
+-    githubId = 1927188;
+-    name = "karolchmist";
+-  };
+   kashw2 = {
+     email = "supra4keanu@hotmail.com";
+     github = "kashw2";
+diff --git a/pkgs/by-name/de/devilutionx/package.nix b/pkgs/by-name/de/devilutionx/package.nix
+index bf72f91e1285..a3f8d21ba257 100644
+--- a/pkgs/by-name/de/devilutionx/package.nix
++++ b/pkgs/by-name/de/devilutionx/package.nix
+@@ -101,7 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
+     longDescription = "In order to play this game a copy of diabdat.mpq is required. Place a copy of diabdat.mpq in ~/.local/share/diasurgical/devilution before executing the game.";
+     license = lib.licenses.sustainableUse;
+     maintainers = with lib.maintainers; [
+-      karolchmist
+       aanderse
+     ];
+     platforms = with lib.platforms; linux ++ windows;
+diff --git a/pkgs/by-name/fh/fheroes2/package.nix b/pkgs/by-name/fh/fheroes2/package.nix
+index e7f229193b2c..b7d9455064b4 100644
+--- a/pkgs/by-name/fh/fheroes2/package.nix
++++ b/pkgs/by-name/fh/fheroes2/package.nix
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+       On linux, the data can be placed in ~/.local/share/fheroes2 folder.
+     '';
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.karolchmist ];
++    maintainers = [ ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/by-name/sm/smpq/package.nix b/pkgs/by-name/sm/smpq/package.nix
+index e32f27e6fd63..817b2077d04b 100644
+--- a/pkgs/by-name/sm/smpq/package.nix
++++ b/pkgs/by-name/sm/smpq/package.nix
+@@ -32,7 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "smpq";
+     maintainers = with lib.maintainers; [
+       aanderse
+-      karolchmist
+     ];
+     platforms = lib.platforms.all;
+   };
+diff --git a/pkgs/by-name/st/stormlib/package.nix b/pkgs/by-name/st/stormlib/package.nix
+index 55b1badd1c83..cf7f4d7ebcf2 100644
+--- a/pkgs/by-name/st/stormlib/package.nix
++++ b/pkgs/by-name/st/stormlib/package.nix
+@@ -56,7 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       aanderse
+-      karolchmist
+     ];
+     platforms = lib.platforms.all;
+     broken = stdenv.hostPlatform.isDarwin; # installation directory mismatch
+diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
+index d3e79fdde206..a8e74ed19767 100644
+--- a/pkgs/development/compilers/scala/bare.nix
++++ b/pkgs/development/compilers/scala/bare.nix
+@@ -43,7 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = platforms.all;
+     mainProgram = "scala";
+     maintainers = with maintainers; [
+-      karolchmist
+       virusdave
+       kashw2
+       natsukagami
+diff --git a/pkgs/development/python-modules/sphinx-autoapi/default.nix b/pkgs/development/python-modules/sphinx-autoapi/default.nix
+index a600c758f336..5baa2f0cd3a2 100644
+--- a/pkgs/development/python-modules/sphinx-autoapi/default.nix
++++ b/pkgs/development/python-modules/sphinx-autoapi/default.nix
+@@ -68,6 +68,6 @@ buildPythonPackage rec {
+       import the project being documented.
+     '';
+     license = licenses.mit;
+-    maintainers = with maintainers; [ karolchmist ];
++    maintainers = with maintainers; [ ];
+   };
+ }

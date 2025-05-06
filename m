@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abpoa: 1.5.3 -> 1.5.4
-Date: Tue, 06 May 2025 04:07:50 +0000
-Message-ID: <404548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abpoa: 1.5.3 -> 1.5.4
+Date: Tue, 06 May 2025 04:07:51 +0000
+Message-ID: <404548.patch.0a698b067a74@nixpkgs.nixlore.dev>
+In-Reply-To: <404548@nixpkgs.nixlore.dev>
+References: <404548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404548/commits/0a698b067a7431ca0c0fe3b18151900a7465bc25
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/yangao07/abPOA/compare/refs/tags/v1.5.3...refs/tags/v1.5.4
 
 Changelog: https://github.com/yangao07/abPOA/releases/tag/v1.5.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ab/abpoa/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404548
-base-commit: df372dcaba0309fd081f19bf6490e27ac186078c
+diff --git a/pkgs/by-name/ab/abpoa/package.nix b/pkgs/by-name/ab/abpoa/package.nix
+index 8cef3f0efb35..a7f23fc035e9 100644
+--- a/pkgs/by-name/ab/abpoa/package.nix
++++ b/pkgs/by-name/ab/abpoa/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "${lib.optionalString enablePython "py"}abpoa";
+-  version = "1.5.3";
++  version = "1.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "yangao07";
+     repo = "abPOA";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-90mkXp4cC0Omnx0C7ab7NNs/M2oedIcICTUJl3qhcyo=";
++    hash = "sha256-E6XdiRULgJy9rf4NfXGBqUC+m0pMZKMsA5pHvCNNLJk=";
+   };
+ 
+   patches = [ ./simd-arch.patch ];
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = lib.optionalString (!enablePython) ''
+     runHook preInstall
+ 
+-    install -Dm755 ./bin/abpoa -t $out/bin
++    install -Dm755 ./bin/abpoa* $out/bin/abpoa
+ 
+     runHook postInstall
+   '';

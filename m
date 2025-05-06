@@ -1,17 +1,51 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: Restore abseil-cpp and protobuf pins to fix build failure
-Date: Tue, 06 May 2025 20:56:29 +0000
-Message-ID: <404701.c2855957207@nixpkgs.nixlore.dev>
-In-Reply-To: <404701@nixpkgs.nixlore.dev>
-References: <404701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.152 -> 9.2.153
+Date: Tue, 06 May 2025 20:59:22 +0000
+Message-ID: <404749.c2855963056@nixpkgs.nixlore.dev>
+In-Reply-To: <404749@nixpkgs.nixlore.dev>
+References: <404749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404701#issuecomment-2855957207
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404749#issuecomment-2855963056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The openroad failure is two years old, so presumably unrelated.
+## `nixpkgs-review` result
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.openroad.aarch64-linux/all
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404749`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist
+- python313Packages.ailment
+- python313Packages.ailment.dist
+- python313Packages.archinfo
+- python313Packages.archinfo.dist
+- python313Packages.claripy
+- python313Packages.claripy.dist
+- python313Packages.cle
+- python313Packages.cle.dist
+- python313Packages.pyvex
+- python313Packages.pyvex.dist

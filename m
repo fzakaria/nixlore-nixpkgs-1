@@ -1,36 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarto: 1.7.29 -> 1.7.30
-Date: Tue, 06 May 2025 01:13:19 +0000
-Message-ID: <404530.patch.38e61638090d@nixpkgs.nixlore.dev>
-In-Reply-To: <404530@nixpkgs.nixlore.dev>
-References: <404530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mne: use pytest-cov-stub
+Date: Tue, 06 May 2025 01:15:24 +0000
+Message-ID: <404493.c2852895191@nixpkgs.nixlore.dev>
+In-Reply-To: <404493@nixpkgs.nixlore.dev>
+References: <404493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404530/commits/38e61638090db3a4351a0689f16f7a558a1864fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404493#issuecomment-2852895191
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/quarto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-index c580f114b490..9daf80dd746c 100644
---- a/pkgs/development/libraries/quarto/default.nix
-+++ b/pkgs/development/libraries/quarto/default.nix
-@@ -20,11 +20,11 @@
- }:
- stdenv.mkDerivation (final: {
-   pname = "quarto";
--  version = "1.7.29";
-+  version = "1.7.30";
- 
-   src = fetchurl {
-     url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${final.version}/quarto-${final.version}-linux-amd64.tar.gz";
--    hash = "sha256-UFXNyovsvRmLTAHQ3P/XYZwL4su9xwmrTQCFy3VXkak=";
-+    hash = "sha256-JcDeZGexvVxCLf1Vcgs59IslLYACs0bgIaGMIphiw/k=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404493`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mne
+- python312Packages.mne.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mne
+- python312Packages.mne.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.mne
+- python313Packages.mne.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.mne
+- python312Packages.mne.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.mne
+- python312Packages.mne.dist
+- python313Packages.mne
+- python313Packages.mne.dist

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.48 -> 0.4.49
-Date: Tue, 06 May 2025 06:46:21 +0000
-Message-ID: <404547.c2853449429@nixpkgs.nixlore.dev>
-In-Reply-To: <404547@nixpkgs.nixlore.dev>
-References: <404547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gancio: 1.25.1 -> 1.26.1
+Date: Tue, 06 May 2025 06:50:24 +0000
+Message-ID: <404525.r2817054679@nixpkgs.nixlore.dev>
+In-Reply-To: <404525@nixpkgs.nixlore.dev>
+References: <404525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404547#issuecomment-2853449429
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404525#pullrequestreview-2817054679
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: jbgi <jbgi@users.noreply.github.com>

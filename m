@@ -1,19 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst-plugins-base: disable `xshm` without `enableX11`
-Date: Tue, 06 May 2025 17:53:47 +0000
-Message-ID: <404695.c2855443687@nixpkgs.nixlore.dev>
-In-Reply-To: <404695@nixpkgs.nixlore.dev>
-References: <404695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Vulkan 1.4.313
+Date: Tue, 06 May 2025 17:58:56 +0000
+Message-ID: <404696.merged.1746554336@nixpkgs.nixlore.dev>
+In-Reply-To: <404696@nixpkgs.nixlore.dev>
+References: <404696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404695#issuecomment-2855443687
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404696
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404695`
+Merged into staging as ff8fd7b9af03261ee7f67d24e64585b8ef96e8a0.

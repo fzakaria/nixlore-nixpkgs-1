@@ -1,15 +1,23 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm-lock-export: drop
-Date: Tue, 06 May 2025 21:42:40 +0000
-Message-ID: <404755.c2856126839@nixpkgs.nixlore.dev>
-In-Reply-To: <404755@nixpkgs.nixlore.dev>
-References: <404755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python3Packages.langchain-deepseek: init at 0.1.3"
+Date: Tue, 06 May 2025 21:43:19 +0000
+Message-ID: <404757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404755#issuecomment-2856126839
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404757
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe you forgot to add a throw entry into the top level alias.
+Hydra: https://hydra.nixos.org/build/296531859
+
+Reverts my #403132 -- it contained a bad build of langchain.
+
+Will redo this properly. New PR to be sent with high embarrassment factor.
+
+ZHF: #403336
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404757
+base-commit: 03d65b92ee71a3f57c315edbbee65cb41b0e135f

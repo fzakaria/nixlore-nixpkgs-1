@@ -1,15 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.1 -> 2.3.2
-Date: Tue, 06 May 2025 18:36:31 +0000
-Message-ID: <403467.c2855555206@nixpkgs.nixlore.dev>
-In-Reply-To: <403467@nixpkgs.nixlore.dev>
-References: <403467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amule: fix and improve
+Date: Tue, 06 May 2025 18:53:35 +0000
+Message-ID: <403310.c2855595248@nixpkgs.nixlore.dev>
+In-Reply-To: <403310@nixpkgs.nixlore.dev>
+References: <403310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403467#issuecomment-2855555206
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403310#issuecomment-2855595248
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alp409alp Yes, usually I wait about a week-ish.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5455

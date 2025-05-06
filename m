@@ -1,27 +1,16 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ryubing: 1.2.86 -> 1.3.1
-Date: Tue, 06 May 2025 19:37:49 +0000
-Message-ID: <404103.rc2076135292@nixpkgs.nixlore.dev>
-In-Reply-To: <404103.rc2076126317@nixpkgs.nixlore.dev>
-References: <404103@nixpkgs.nixlore.dev> <404103.rc2076126317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.2.0 to 31.3.0
+Date: Tue, 06 May 2025 19:47:28 +0000
+Message-ID: <404347.c2855761788@nixpkgs.nixlore.dev>
+In-Reply-To: <404347@nixpkgs.nixlore.dev>
+References: <404347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404103#discussion_r2076135292
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404347#issuecomment-2855761788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ry/ryubing/updater.sh b/pkgs/by-name/ry/ryubing/updater.sh
-> @@ -4,34 +4,12 @@
-> [...]
-> -            https://api.github.com/repos/Ryubing/Ryujinx/releases
-> -    )
-> -    if [ -z "$RELEASE_DATA" ] || [[ $RELEASE_DATA =~ "rate limit exceeded" ]]; then
-> -        echo "failed to get release job data" >&2
-> -        exit 1
-> -    fi
-> -    NEW_VERSION=$(echo "$RELEASE_DATA" | jq -r '.[0].name')
-> +    echo "Please set NEW_VERSION or COMMIT to the new version or commit hash"
-
-You're right, will add this.
+Successfully created backport PR for `release-24.11`:
+- #404730

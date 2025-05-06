@@ -1,15 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: arm64 and Darwin ZHF fixes
-Date: Tue, 06 May 2025 10:09:40 +0000
-Message-ID: <404240.merged.1746526180@nixpkgs.nixlore.dev>
-In-Reply-To: <404240@nixpkgs.nixlore.dev>
-References: <404240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] LPCNet: 0.5 -> 0.5-unstable-2025-01-19
+Date: Tue, 06 May 2025 10:16:02 +0000
+Message-ID: <404338.c2854028007@nixpkgs.nixlore.dev>
+In-Reply-To: <404338@nixpkgs.nixlore.dev>
+References: <404338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404240
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404338#issuecomment-2854028007
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9fef94de72ce125b357a9e87d569cd163ea0208.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404338`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- freedv
+- lpcnet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- freedv
+- lpcnet

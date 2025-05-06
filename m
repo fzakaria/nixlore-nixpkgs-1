@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unixODBCDrivers.mdb: init as mdbtools alias
-Date: Fri, 02 May 2025 05:57:30 +0000
-Message-ID: <347347.c2846430493@nixpkgs.nixlore.dev>
-In-Reply-To: <347347@nixpkgs.nixlore.dev>
-References: <347347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
+Date: Tue, 06 May 2025 16:59:49 +0000
+Message-ID: <347353.c2855301850@nixpkgs.nixlore.dev>
+In-Reply-To: <347353@nixpkgs.nixlore.dev>
+References: <347353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347347#issuecomment-2846430493
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#issuecomment-2855301850
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff lgtm. one suggestion I can make wrt nix code is to adopt finalAttrs syntax instead of `rec` for stdenv.mkDerivation.
-
-but I know nothing about mdbtools or odbc to test it properly.
+Thanks for packaging and creating the module! I am testing this currently for my own use :+1: . However, during archiving of a link, `chromium` crashed. See log: <https://gist.github.com/nialov/9445b36042fc47dc6341399826ab34de>. Will report if other issues come up.

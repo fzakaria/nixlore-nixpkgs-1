@@ -1,53 +1,52 @@
-From: "1adept" <1adept@users.noreply.github.com>
+From: "1adept" <69433209+1adept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] carapace-bridge 1.2.7 -> 1.2.9; carapace: 1.3.0 -> 1.3.1; modernize
-Date: Tue, 06 May 2025 15:50:36 +0000
-Message-ID: <404674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] carapace-bridge: use rec -> finalAttrs
+Date: Tue, 06 May 2025 15:50:37 +0000
+Message-ID: <404674.patch.b7a43e0e650d@nixpkgs.nixlore.dev>
+In-Reply-To: <404674@nixpkgs.nixlore.dev>
+References: <404674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404674/commits/b7a43e0e650d506a26ee6a8850327761a8704270
 X-GitHub-Login: 1adept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #404625
-
-Modernize and update `carapace` +  `carapace-bridge`
-|  Package | old | new | Changelog |
-| - | - | - | - |
-| carapace-bridge | 1.2.7 | 1.2.9 | [Changelog](https://github.com/carapace-sh/carapace-bridge/releases/tag/v1.2.9) |
-| carapace | 1.3.0 | 1.3.1 |  [Changelog](https://github.com/carapace-sh/carapace-bin/releases/tag/v1.3.1) |
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/carapace-bridge/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404674
-base-commit: b098c89e709a71df39ed1f6eebed9dcf48d6d1f4
+diff --git a/pkgs/by-name/ca/carapace-bridge/package.nix b/pkgs/by-name/ca/carapace-bridge/package.nix
+index f85cf9bf13ef..6fa22ed8ccd3 100644
+--- a/pkgs/by-name/ca/carapace-bridge/package.nix
++++ b/pkgs/by-name/ca/carapace-bridge/package.nix
+@@ -6,15 +6,15 @@
+   nix-update-script,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "carapace-bridge";
+   version = "1.2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "carapace-sh";
+     repo = "carapace-bridge";
+-    tag = "v${version}";
+     hash = "sha256-8i516GwXJFEB4VdvsV1KS0q2U9ZbpRBmZxqzTrzYlPk=";
++    tag = "v${finalAttrs.version}";
+   };
+ 
+   # buildGoModule try to run `go mod vendor` instead of `go work vendor` on the
+@@ -36,9 +36,9 @@ buildGoModule rec {
+   meta = {
+     description = "Multi-shell completion bridge for carapace";
+     homepage = "https://carapace.sh/";
+-    changelog = "https://github.com/carapace-sh/carapace-bridge/releases/tag/v${version}";
++    changelog = "https://github.com/carapace-sh/carapace-bridge/releases/tag/v${finalAttrs.version}";
+     maintainers = with lib.maintainers; [ famfo ];
+     license = lib.licenses.mit;
+     mainProgram = "carapace-bridge";
+   };
+-}
++})

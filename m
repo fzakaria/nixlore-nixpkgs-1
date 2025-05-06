@@ -1,29 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: Fix reverse toposort with independent packages
-Date: Tue, 06 May 2025 21:41:27 +0000
-Message-ID: <404751.rc2076353270@nixpkgs.nixlore.dev>
-In-Reply-To: <404751.patch.ba986f9464df@nixpkgs.nixlore.dev>
-References: <404751@nixpkgs.nixlore.dev> <404751.patch.ba986f9464df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
+Date: Tue, 06 May 2025 21:41:51 +0000
+Message-ID: <404715.rc2076353769@nixpkgs.nixlore.dev>
+In-Reply-To: <404715.patch.227700a843f4@nixpkgs.nixlore.dev>
+References: <404715@nixpkgs.nixlore.dev> <404715.patch.227700a843f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404751#discussion_r2076353270
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404715#discussion_r2076353769
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -116,10 +119,20 @@ def requisites_to_attrs(
-> [...]
->      for dependent, dependencies in graph.items():
-> +        if not dependencies:
-> +            reversed_graph.setdefault(
-> +                FAKE_ROOT_FOR_INDEPENDENT_DEPENDENCIES,
-> +                set(),
-> +            ).add(dependent)
-> +            continue
-> +
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -87,6 +88,12 @@
+>    bpftools,
+>    libbpf,
+>  
+> +  # vmlinux.h file containing the kernel's BTF information,
+> +  # used throughout systemd's BPF programs.
+> +  # When building systemd for a customized kernel, you'll want
 
-```suggestion
-        dependencies = dependencies or FAKE_ROOTS_FOR_INDEPENDENT_DEPENDENCIES
-```
+Would I want to do that? I think no, these are basically `linuxHeaders`. While it might make sense to make this overridable, I think the comment makes the weird suggestion that `vmlinux.h` needs to be "synchronized" with the kernel which is just not necessary.

@@ -1,49 +1,44 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/59] python3Packages.mne: use pytest-cov-stub
-Date: Tue, 06 May 2025 04:49:07 +0000
-Message-ID: <404557.patch.9042474643c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/59] python3Packages.latex2mathml: 3.77.0 -> 3.78.0
+Date: Tue, 06 May 2025 04:49:08 +0000
+Message-ID: <404557.patch.fe667f70bc42@nixpkgs.nixlore.dev>
 In-Reply-To: <404557@nixpkgs.nixlore.dev>
 References: <404557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/9042474643c43e82ca0ff155199a2fbf7af15fb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/fe667f70bc428037627bac57d6598b258db60688
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mne/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../python-modules/latex2mathml/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mne/default.nix b/pkgs/development/python-modules/mne/default.nix
-index 1cf7dcc1f19b..308e455b6cd4 100644
---- a/pkgs/development/python-modules/mne/default.nix
-+++ b/pkgs/development/python-modules/mne/default.nix
-@@ -7,6 +7,7 @@
-   numpy,
-   scipy,
-   pytestCheckHook,
-+  pytest-cov-stub,
-   pytest-timeout,
-   matplotlib,
-   decorator,
-@@ -41,10 +42,6 @@ buildPythonPackage rec {
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = stableVersion;
+diff --git a/pkgs/development/python-modules/latex2mathml/default.nix b/pkgs/development/python-modules/latex2mathml/default.nix
+index 0cf23f39e3e9..a7efb6665205 100644
+--- a/pkgs/development/python-modules/latex2mathml/default.nix
++++ b/pkgs/development/python-modules/latex2mathml/default.nix
+@@ -11,16 +11,16 @@
  
-   postPatch = ''
--    substituteInPlace pyproject.toml  \
--      --replace-fail "--cov-report=" ""  \
--      --replace-fail "--cov-branch" ""
--
-     substituteInPlace doc/conf.py \
-       --replace-fail '"optipng"' '"${lib.getExe optipng}"'
-     substituteInPlace mne/utils/config.py \
-@@ -76,6 +73,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "latex2mathml";
+-  version = "3.77.0";
++  version = "3.78.0";
+   pyproject = true;
  
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-cov-stub
-     pytest-timeout
-   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
+   src = fetchFromGitHub {
+     owner = "roniemartinez";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-DLdSFMsNA0gD6Iw0kn+0IrbvyI0VEGOpz0ZYD48nRkY=";
++    repo = "latex2mathml";
++    tag = version;
++    hash = "sha256-FB1VM2z9y17q+6/wv4oTrhe/rD2QzdAc0VMbFmcrIAw=";
+   };
+ 
+   build-system = [ poetry-core ];

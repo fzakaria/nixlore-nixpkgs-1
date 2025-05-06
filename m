@@ -1,15 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tor: add option for obfs 4 port
-Date: Tue, 06 May 2025 18:13:28 +0000
-Message-ID: <404090.closed.1746555208@nixpkgs.nixlore.dev>
-In-Reply-To: <404090@nixpkgs.nixlore.dev>
-References: <404090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.18.0 -> 1.18.1
+Date: Tue, 06 May 2025 18:38:17 +0000
+Message-ID: <404524.merged.1746556697@nixpkgs.nixlore.dev>
+In-Reply-To: <404524@nixpkgs.nixlore.dev>
+References: <404524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404090
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404524
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ebcc0f73f450f49083b0c5f16e22598825552c8a.

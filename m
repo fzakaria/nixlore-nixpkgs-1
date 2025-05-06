@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-app-policy: 3.29.3 -> 3.30.0
+Subject: [PATCH 1/1] calico-apiserver: 3.29.3 -> 3.30.0
 Date: Tue, 06 May 2025 20:46:05 +0000
-Message-ID: <404746.patch.aabcf2a8c1f4@nixpkgs.nixlore.dev>
-In-Reply-To: <404746@nixpkgs.nixlore.dev>
-References: <404746@nixpkgs.nixlore.dev>
+Message-ID: <404747.patch.9298a94f6345@nixpkgs.nixlore.dev>
+In-Reply-To: <404747@nixpkgs.nixlore.dev>
+References: <404747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404746/commits/aabcf2a8c1f4db2a0c219a1bd573122f445a3a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404747/commits/9298a94f63454c3685c6985f61ab74d19abf0b65
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

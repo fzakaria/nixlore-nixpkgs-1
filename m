@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
-Date: Tue, 06 May 2025 16:52:16 +0000
-Message-ID: <401807.c2855284335@nixpkgs.nixlore.dev>
-In-Reply-To: <401807@nixpkgs.nixlore.dev>
-References: <401807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: init at 1.0.0
+Date: Tue, 06 May 2025 18:26:00 +0000
+Message-ID: <401584.rc2076035022@nixpkgs.nixlore.dev>
+In-Reply-To: <401584.patch.cfc0080deeeb@nixpkgs.nixlore.dev>
+References: <401584@nixpkgs.nixlore.dev> <401584.patch.cfc0080deeeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2855284335
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401584#discussion_r2076035022
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to build torch, torchaudio and torchvision (all with CUDA) on my x86_64-linux box 👍
+> diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    owner = "opencloud-eu";
+> +    repo = "desktop";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-sGbjFPidPncCu9LqaeClrXoKQUzhbR1XbX8RoLuz+N8=";
+> +  };
+> +
+> +  # exporting this envars for cmake to pick up the directories where both ECM and qt6keychain are
+> +  prePatch = ''
+
+Unnecessary, both of those just need to be in `buildInputs`.

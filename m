@@ -1,53 +1,25 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.43.1 -> 0.43.2
-Date: Tue, 06 May 2025 16:38:57 +0000
-Message-ID: <404681.c2855250572@nixpkgs.nixlore.dev>
-In-Reply-To: <404681@nixpkgs.nixlore.dev>
-References: <404681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/nix: 2.24 -> ...
+Date: Tue, 06 May 2025 16:39:06 +0000
+Message-ID: <404589.r2818978777@nixpkgs.nixlore.dev>
+In-Reply-To: <404589@nixpkgs.nixlore.dev>
+References: <404589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404681#issuecomment-2855250572
-X-GitHub-Login: LoCrealloc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404589#pullrequestreview-2818978777
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#404681](https://github.com/NixOS/nixpkgs/pull/404681)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 404681`
-
-Logs: https://github.com/LoCrealloc/nixpkgs-review-gha/actions/runs/14864751432
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- netbird
-- netbird-ui
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- netbird
-- netbird-ui
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- netbird
-- netbird-ui
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- netbird
-- netbird-ui
+```
+❯ git log --oneline pinned-nixpkgs.json
+ffe6651ecebf Revert "ci: Update pinned Nixpkgs"
+0fe5843ab46e ci: Update pinned Nixpkgs
+1d6ee7d8eef7 ci: Update pinned Nixpkgs
+d51aeeb1fbc7 ci: Update pinned Nixpkgs
+d979e89d8811 ci: Update pinned Nixpkgs
+c9bbb9962cf7 ci: Update pinned Nixpkgs
+7aa5bc804303 ci: Update pinned Nixpkgs
+8e1b9b9eb381 ci/pinned-nixpkgs.json: update
+b33ac05d043c ci: reusable Nix format Nixpkgs pin

@@ -1,41 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] vulkan-headers: 1.4.309.0 -> 1.4.313.0
-Date: Tue, 06 May 2025 17:48:14 +0000
-Message-ID: <404696.patch.7a66c7d7480b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] vulkan-loader: 1.4.309.0 -> 1.4.313.0
+Date: Tue, 06 May 2025 17:48:15 +0000
+Message-ID: <404696.patch.ffde3c74d31d@nixpkgs.nixlore.dev>
 In-Reply-To: <404696@nixpkgs.nixlore.dev>
 References: <404696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404696/commits/7a66c7d7480b417896d45e188f56d176a1d1534e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404696/commits/ffde3c74d31da56960d7e42e2b01851e9079f496
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/Vulkan-Headers/compare/vulkan-sdk-1.4.309.0...vulkan-sdk-1.4.313.0
+Diff: https://github.com/KhronosGroup/Vulkan-Loader/compare/vulkan-sdk-1.4.309.0...vulkan-sdk-1.4.313.0
 ---
- pkgs/by-name/vu/vulkan-headers/package.nix | 4 ++--
+ pkgs/by-name/vu/vulkan-loader/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vulkan-headers/package.nix b/pkgs/by-name/vu/vulkan-headers/package.nix
-index 27a43db9ff61..8510c2fb43af 100644
---- a/pkgs/by-name/vu/vulkan-headers/package.nix
-+++ b/pkgs/by-name/vu/vulkan-headers/package.nix
-@@ -7,7 +7,7 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "vulkan-headers";
+diff --git a/pkgs/by-name/vu/vulkan-loader/package.nix b/pkgs/by-name/vu/vulkan-loader/package.nix
+index 2b3aa2179263..712d91733b52 100644
+--- a/pkgs/by-name/vu/vulkan-loader/package.nix
++++ b/pkgs/by-name/vu/vulkan-loader/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vulkan-loader";
 -  version = "1.4.309.0";
 +  version = "1.4.313.0";
  
-   # Adding `ninja` here to enable Ninja backend. Otherwise on gcc-14 or
-   # later the build fails as:
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-Headers";
-     rev = "vulkan-sdk-${version}";
--    hash = "sha256-LfJ7um+rzc4HdkJerHWkuPWeEc7ZFSBafbP+svAjklk=";
-+    hash = "sha256-cbt0QHifjRCak+3V9J5PjNXDIEBvnwVYFa7rcmNv1VU=";
+     repo = "Vulkan-Loader";
+     rev = "vulkan-sdk-${finalAttrs.version}";
+-    hash = "sha256-LZRACulOrnlL9do216zTeCTXGfy2pLxqs+f9phDD3Pg=";
++    hash = "sha256-CeIjyW90Ri0MvhyFfYgss5Rjh5fHKhQf7CgBEcB/nPk=";
    };
  
-   passthru.updateScript = ./update.sh;
+   patches = [ ./fix-pkgconfig.patch ];

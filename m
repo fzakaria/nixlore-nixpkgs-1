@@ -1,151 +1,49 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i4tools: init at 3.07.001
-Date: Tue, 06 May 2025 23:16:43 +0000
-Message-ID: <404785.patch.d567f7336a50@nixpkgs.nixlore.dev>
-In-Reply-To: <404785@nixpkgs.nixlore.dev>
-References: <404785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: 2.4.0 -> 2.5.1
+Date: Tue, 06 May 2025 23:24:00 +0000
+Message-ID: <404786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404785/commits/d567f7336a50e21222135ec495b41a66021cc10b
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404786
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/i4/i4tools/package.nix | 93 +++++++++++++++++++++++++++++
- pkgs/by-name/i4/i4tools/update.sh   | 25 ++++++++
- 2 files changed, 118 insertions(+)
- create mode 100644 pkgs/by-name/i4/i4tools/package.nix
- create mode 100755 pkgs/by-name/i4/i4tools/update.sh
+- Fixed wrong spacing in test.
+- Removed `withDBengine` workaround and reset it to the default `true`.
+- Update frontend
 
-diff --git a/pkgs/by-name/i4/i4tools/package.nix b/pkgs/by-name/i4/i4tools/package.nix
-new file mode 100644
-index 000000000000..901af3328ddf
---- /dev/null
-+++ b/pkgs/by-name/i4/i4tools/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  rpmextract,
-+  autoPatchelfHook,
-+  makeWrapper,
-+
-+  p11-kit,
-+  glibc,
-+  libGL,
-+  xorg,
-+}:
-+
-+let
-+  version = "3.07.001";
-+  src = fetchurl {
-+    # The URL is taken from update check API, which is updated by the updater script.
-+    # The version number in this URL does not need to be interpolated string for this reason.
-+    # It somehow is HTTP instead of HTTPS, but should not matter because of the hash check.
-+    url = "http://d.updater.i4.cn/i4linux/deb/i4tools_v3.07.001.rpm";
-+    hash = "sha256-OJiCsAc57ympqMJ+U53Q/sZ8/PmZUpTEQWGmo4u0jj0=";
-+  };
-+in
-+stdenv.mkDerivation {
-+  inherit version src;
-+  pname = "i4tools";
-+
-+  nativeBuildInputs = [
-+    rpmextract
-+    autoPatchelfHook
-+    makeWrapper
-+    p11-kit
-+  ];
-+
-+  sourceRoot = src.name;
-+  unpackCmd = ''
-+    mkdir $sourceRoot && pushd $sourceRoot
-+    rpmextract $src
-+    popd
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/opt
-+    phome=$out/opt/i4Tools
-+    cp -a opt/apps/cn.i4Tools $phome
-+
-+    mkdir -p $out/bin
-+    makeWrapper $phome/run.sh $out/bin/i4Tools \
-+      --suffix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath (
-+          [
-+            glibc
-+            libGL
-+          ]
-+          ++ (with xorg; [
-+            libX11
-+            libXext
-+          ])
-+        )
-+      }
-+
-+    mkdir -p $out/share/icons/hicolor/scalable/apps
-+    ln -s $phome/resources/logo.svg $out/share/icons/hicolor/scalable/apps/i4Tools.svg
-+    mkdir -p $out/share/pixmaps
-+    ln -s $phome/resources/logo.png $out/share/pixmaps/i4Tools.png
-+    mkdir -p $out/share/applications
-+    cp opt/apps/cn.i4Tools/cn.i4Tools.desktop $out/share/applications/i4Tools.desktop
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    desktop=$out/share/applications/i4Tools.desktop
-+    sed -i "/Version=.*/d" $desktop
-+    sed -i "s|Exec=.*|Exec=i4Tools %u|" $desktop
-+    sed -i "s|Icon=.*|Icon=i4Tools|" $desktop
-+  '';
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "iOS device management tool";
-+    homepage = "https://www.i4.cn";
-+    license = lib.licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ ulysseszhan ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "i4Tools";
-+  };
-+}
-diff --git a/pkgs/by-name/i4/i4tools/update.sh b/pkgs/by-name/i4/i4tools/update.sh
-new file mode 100755
-index 000000000000..bc66f75b5500
---- /dev/null
-+++ b/pkgs/by-name/i4/i4tools/update.sh
-@@ -0,0 +1,25 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl common-updater-scripts
-+
-+set -eu -o pipefail
-+
-+attr=i4tools
-+currentVersion=$(nix-instantiate --eval --strict --attr $attr.version | tr -d '"')
-+
-+api() {
-+    curl "https://app4.i4.cn/linuxUpdatelogJson.xhtml?type=0&pc_vs=$currentVersion"
-+}
-+
-+info=$(api | jq -r '.[0]')
-+version=$(echo "$info" | jq -r '.version')
-+if [ "$version" = "null" ]; then
-+    echo "Error: Unable to fetch the latest version from the API."
-+    exit 1
-+fi
-+if [ "$version" = "$currentVersion" ]; then
-+    echo "i4tools is already at the latest version: $version"
-+    exit 0
-+fi
-+
-+url=$(echo "$info" | jq -r '.urlRpm')
-+update-source-version $attr $version "" $url
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404786
+base-commit: 9c55b12a4505ff4aba61a17e8f34b068351bc6e6

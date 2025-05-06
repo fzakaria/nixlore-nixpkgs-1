@@ -1,15 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] versionCheckHook: add `versionCheckDontIgnoreEnvironment` parameter
-Date: Tue, 06 May 2025 18:22:43 +0000
-Message-ID: <403971.c2855520287@nixpkgs.nixlore.dev>
-In-Reply-To: <403971@nixpkgs.nixlore.dev>
-References: <403971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwl: init module
+Date: Tue, 06 May 2025 18:44:53 +0000
+Message-ID: <403978.c2855575536@nixpkgs.nixlore.dev>
+In-Reply-To: <403978@nixpkgs.nixlore.dev>
+References: <403978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403971#issuecomment-2855520287
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#issuecomment-2855575536
+X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to see a version with whitelisted/passed env vars, but I agree this is a good improvement in meantime.
+DWL with bar patch, and custom config.h with this module!
+
+![image](https://github.com/user-attachments/assets/d300f337-5f81-4070-b80f-13ea016b6747)

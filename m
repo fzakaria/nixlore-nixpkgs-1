@@ -1,15 +1,15 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/27] fetchgit: add preFetch hook (#404488)
-Date: Tue, 06 May 2025 21:21:46 +0000
-Message-ID: <404756.patch.3fd3d5bc7bbf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_26/27]_build(deps):_bump_cachix/install-nix-action_from_?= =?utf-8?q?31.2.0_to_31.3.0_(#4=E2=80=A6?=
+Date: Tue, 06 May 2025 21:21:47 +0000
+Message-ID: <404756.patch.e7072d135f40@nixpkgs.nixlore.dev>
 In-Reply-To: <404756@nixpkgs.nixlore.dev>
 References: <404756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/3fd3d5bc7bbfed0386efe38b8dfe9f11065ecbb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404756/commits/e7072d135f40c89bbb37fc5316dd9723967ee06a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3fd3d5bc7bbfed0386efe38b8dfe9f11065ecbb6 is a merge and has no patch of its own.]
+[nixlore: commit e7072d135f40c89bbb37fc5316dd9723967ee06a is a merge and has no patch of its own.]

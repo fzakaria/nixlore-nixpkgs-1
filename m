@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.async-lru: 2.0.4 -> 2.0.5
-Date: Tue, 06 May 2025 14:03:56 +0000
-Message-ID: <400581.merged.1746540236@nixpkgs.nixlore.dev>
-In-Reply-To: <400581@nixpkgs.nixlore.dev>
-References: <400581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: fix provisioning patches for 1.4.x -> 1.5.x update migrations
+Date: Tue, 06 May 2025 18:59:10 +0000
+Message-ID: <400850.r2819320334@nixpkgs.nixlore.dev>
+In-Reply-To: <400850@nixpkgs.nixlore.dev>
+References: <400850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400581
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400850#pullrequestreview-2819320334
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 539d6917a551d8c137f3537a77211829c9f7f480.
+Approved.
+
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>

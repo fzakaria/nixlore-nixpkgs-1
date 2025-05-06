@@ -1,22 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: Fix reverse toposort with independent packages
-Date: Tue, 06 May 2025 22:25:31 +0000
-Message-ID: <404751.rc2076430109@nixpkgs.nixlore.dev>
-In-Reply-To: <404751.rc2076353926@nixpkgs.nixlore.dev>
-References: <404751@nixpkgs.nixlore.dev> <404751.rc2076353926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.23.1 -> 0.23.2
+Date: Tue, 06 May 2025 22:31:25 +0000
+Message-ID: <404734.r2819852158@nixpkgs.nixlore.dev>
+In-Reply-To: <404734@nixpkgs.nixlore.dev>
+References: <404734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404751#discussion_r2076430109
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404734#pullrequestreview-2819852158
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -413,6 +426,8 @@ async def populate_queue(
->          ready_packages = list(sorter.get_ready())
->          eprint(f"Enqueuing group of {len(ready_packages)} packages")
->          for package in ready_packages:
-> +            if package == FAKE_ROOT_FOR_INDEPENDENT_DEPENDENCIES:
+Approved.
 
-this one is needed since I made it a Sequence instead of a single str (and renamed it)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poetry: 2.1.2 -> 2.1.3
-Date: Tue, 06 May 2025 11:11:05 +0000
-Message-ID: <404614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poetry: 2.1.2 -> 2.1.3
+Date: Tue, 06 May 2025 11:11:06 +0000
+Message-ID: <404614.patch.350a3af7f50c@nixpkgs.nixlore.dev>
+In-Reply-To: <404614@nixpkgs.nixlore.dev>
+References: <404614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404614/commits/350a3af7f50c55f190e29e1692be5ae052605a09
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,74 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/python-poetry/poetry/compare/refs/tags/2.1.2...refs/tags/2.1.3
 
 Changelog: https://github.com/python-poetry/poetry/blob/refs/tags/2.1.3/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/poetry/package.nix   |  4 ++--
+ pkgs/by-name/po/poetry/unwrapped.nix | 13 +++++++------
+ 2 files changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404614
-base-commit: 694814ad5ded753c4d266d60950d5687d77d58c0
+diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
+index 5b1058a4be21..b17bd307b3dd 100644
+--- a/pkgs/by-name/po/poetry/package.nix
++++ b/pkgs/by-name/po/poetry/package.nix
+@@ -17,12 +17,12 @@ let
+       # We keep the override around even when the versions match, as
+       # it's likely to become relevant again after the next Poetry update.
+       poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+-        version = "2.1.2";
++        version = "2.1.3";
+         src = fetchFromGitHub {
+           owner = "python-poetry";
+           repo = "poetry-core";
+           tag = version;
+-          hash = "sha256-fNj/LI4A4RjjPzYT+0ekwqmm3qzzZL3aACOe8BHviuk=";
++          hash = "sha256-CgaWlqjvBTN7GuerzmO5IiEdXxYH6pmTDj9IsNJlCBE=";
+         };
+       });
+     }
+diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
+index 767b4c68fc66..6c70694ff3f6 100644
+--- a/pkgs/by-name/po/poetry/unwrapped.nix
++++ b/pkgs/by-name/po/poetry/unwrapped.nix
+@@ -37,7 +37,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "poetry";
+-  version = "2.1.2";
++  version = "2.1.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     owner = "python-poetry";
+     repo = "poetry";
+     tag = version;
+-    hash = "sha256-51pO/PP5OwTmi+1uy26CK/1oQ/P21wPBoRVE9Jv0TjA=";
++    hash = "sha256-aMmYgFdQhgMd99atAtr5MD0yniaIi+QTPJ0rMI2jMxk=";
+   };
+ 
+   build-system = [
+@@ -132,6 +132,7 @@ buildPythonPackage rec {
+     "test_builder_should_execute_build_scripts"
+     "test_env_system_packages_are_relative_to_lib"
+     "test_install_warning_corrupt_root"
++    "test_no_additional_output_in_verbose_mode"
+     "test_project_plugins_are_installed_in_project_folder"
+     "test_application_command_not_found_messages"
+     # PermissionError: [Errno 13] Permission denied: '/build/pytest-of-nixbld/pytest-0/popen-gw3/test_find_poetry_managed_pytho1/.local/share/pypoetry/python/pypy@3.10.8/bin/python'
+@@ -160,12 +161,12 @@ buildPythonPackage rec {
+   # in the Python script, which runs after the wrapper.
+   makeWrapperArgs = [ "--unset PYTHONPATH" ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/python-poetry/poetry/blob/${src.rev}/CHANGELOG.md";
++  meta = {
++    changelog = "https://github.com/python-poetry/poetry/blob/${src.tag}/CHANGELOG.md";
+     homepage = "https://python-poetry.org/";
+     description = "Python dependency management and packaging made easy";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       jakewaksbaum
+       dotlambda
+     ];

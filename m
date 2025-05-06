@@ -1,134 +1,178 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] dolfinx: init at 0.9.0.post1
-Date: Tue, 06 May 2025 11:08:35 +0000
-Message-ID: <404613.patch.f76bdc0af6d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.fenics-dolfinx: init at 0.9.0.post1
+Date: Tue, 06 May 2025 11:08:36 +0000
+Message-ID: <404613.patch.2bbc507c013b@nixpkgs.nixlore.dev>
 In-Reply-To: <404613@nixpkgs.nixlore.dev>
 References: <404613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404613/commits/f76bdc0af6d53336f8eca12f340b5fe430755c00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404613/commits/2bbc507c013b3c55028d88671bcbd336e57e5090
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dolfinx/package.nix | 114 ++++++++++++++++++++++++++++
- 1 file changed, 114 insertions(+)
- create mode 100644 pkgs/by-name/do/dolfinx/package.nix
+ .../python-modules/fenics-dolfinx/default.nix | 157 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 159 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fenics-dolfinx/default.nix
 
-diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
+diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
 new file mode 100644
-index 000000000000..db7d0659601f
+index 000000000000..ffb5ead74482
 --- /dev/null
-+++ b/pkgs/by-name/do/dolfinx/package.nix
-@@ -0,0 +1,114 @@
++++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
+@@ -0,0 +1,157 @@
 +{
 +  lib,
 +  stdenv,
++  toPythonModule,
 +  fetchFromGitHub,
++  buildPythonPackage,
++
++  # build-system
++  scikit-build-core,
++  nanobind,
++
++  # nativeBuildInputs
 +  cmake,
++  ninja,
 +  pkg-config,
-+  spdlog,
-+  pugixml,
-+  boost,
-+  petsc,
-+  slepc,
-+  kahip,
++
++  # buildInputs
++  dolfinx,
++
++  # dependency
++  numpy,
++  cffi,
++  mpi4py,
++  petsc4py,
++  slepc4py,
 +  adios2,
-+  python3Packages,
-+  catch2_3,
++  kahip,
++  fenics-ffcx,
++  fenics-basix,
++  fenics-ufl,
++
++  # nativeCheckInputs
++  scipy,
++  matplotlib,
++  pytest-xdist,
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
++  mpiCheckPhaseHook,
++
++  # custom options
 +  withParmetis ? false,
++
++  # passthru.tests
++  fenics-dolfinx,
++  mpich,
 +}:
++
 +let
-+  dolfinxPackages = petsc.petscPackages.overrideScope (
++  fenicsPackages = petsc4py.petscPackages.overrideScope (
 +    final: prev: {
-+      slepc = final.callPackage slepc.override { };
++      slepc = final.callPackage slepc4py.override { };
 +      adios2 = final.callPackage adios2.override { };
 +      kahip = final.callPackage kahip.override { };
++      dolfinx = final.callPackage dolfinx.override { inherit withParmetis; };
 +    }
 +  );
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  version = "0.9.0.post1";
-+  pname = "dolfinx";
++buildPythonPackage rec {
++  inherit (dolfinx)
++    version
++    src
++    ;
++  pname = "fenics-dolfinx";
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "fenics";
-+    repo = "dolfinx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4IIx7vUZeDwOGVdyC2PBvfhVjrmGZeVQKAwgDYScbY0=";
-+  };
++  pythonRelaxDeps = [
++    "cffi"
++    "fenics-ufl"
++  ];
 +
 +  preConfigure = ''
-+    cd cpp
++    cd python
 +  '';
++
++  dontUseCmakeConfigure = true;
++
++  build-system = [
++    scikit-build-core
++    nanobind
++  ];
 +
 +  nativeBuildInputs = [
 +    cmake
++    ninja
 +    pkg-config
++    fenicsPackages.mpi
 +  ];
 +
 +  buildInputs = [
-+    dolfinxPackages.kahip
-+    dolfinxPackages.scotch
-+  ] ++ lib.optional withParmetis dolfinxPackages.parmetis;
-+
-+  propagatedBuildInputs = [
-+    spdlog
-+    pugixml
-+    boost
-+    petsc
-+    dolfinxPackages.hdf5
-+    dolfinxPackages.slepc
-+    dolfinxPackages.adios2
-+    python3Packages.fenics-basix
-+    python3Packages.fenics-ffcx
++    fenicsPackages.dolfinx
 +  ];
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "DOLFINX_ENABLE_ADIOS2" true)
-+    (lib.cmakeBool "DOLFINX_ENABLE_PETSC" true)
-+    (lib.cmakeBool "DOLFIN_ENABLE_PARMETIS" withParmetis)
-+    (lib.cmakeBool "DOLFINX_ENABLE_SCOTCH" true)
-+    (lib.cmakeBool "DOLFINX_ENABLE_SLEPC" true)
-+    (lib.cmakeBool "DOLFINX_ENABLE_KAHIP" true)
-+    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++  dependencies = [
++    numpy
++    cffi
++    fenics-basix
++    fenics-ffcx
++    fenics-ufl
++    petsc4py
++    fenicsPackages.slepc
++    fenicsPackages.adios2
++    fenicsPackages.kahip
++    (mpi4py.override { inherit (fenicsPackages) mpi; })
 +  ];
 +
-+  passthru.tests = {
-+    unittests = stdenv.mkDerivation {
-+      pname = "${finalAttrs.pname}-unittests";
-+      inherit (finalAttrs) version src;
++  doCheck = true;
 +
-+      preConfigure = ''
-+        cd cpp/test
-+      '';
++  nativeCheckInputs = [
++    scipy
++    matplotlib
++    pytest-xdist
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++    mpiCheckPhaseHook
++  ];
 +
-+      nativeBuildInputs = [
-+        cmake
-+        pkg-config
-+      ];
++  preCheck = ''
++    rm -rf dolfinx
++  '';
 +
-+      buildInputs = [ finalAttrs.finalPackage ];
++  pythonImportsCheck = [
++    "dolfinx"
++  ];
 +
-+      nativeCheckInputs = [ catch2_3 ];
++  disabledTests = [
++    # require cffi<1.17
++    "test_cffi_expression"
++    "test_hexahedron_mesh"
++  ];
 +
-+      doCheck = true;
-+
-+      installPhase = ''
-+        touch $out
-+      '';
-+    };
++  passthru = {
++    tests =
++      {
++        complex = fenics-dolfinx.override {
++          petsc4py = petsc4py.override { scalarType = "complex"; };
++        };
++      }
++      // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++        mpich = fenics-dolfinx.override {
++          petsc4py = petsc4py.override { mpi = mpich; };
++        };
++      };
 +  };
 +
 +  meta = {
 +    homepage = "https://fenicsproject.org";
 +    downloadPage = "https://github.com/fenics/dolfinx";
 +    description = "Computational environment of FEniCSx and implements the FEniCS Problem Solving Environment in C++ and Python";
-+    changelog = "https://github.com/fenics/dolfinx/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/fenics/dolfinx/releases/tag/${src.tag}";
 +    license = with lib.licenses; [
 +      bsd2
 +      lgpl3Plus
@@ -136,4 +180,17 @@ index 000000000000..db7d0659601f
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ qbisi ];
 +  };
-+})
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a34b96108028..1df25bc30548 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4861,6 +4861,8 @@ self: super: with self; {
+ 
+   fenics-basix = callPackage ../development/python-modules/fenics-basix { };
+ 
++  fenics-dolfinx = callPackage ../development/python-modules/fenics-dolfinx { };
++
+   fenics-ffcx = callPackage ../development/python-modules/fenics-ffcx { };
+ 
+   fenics-ufl = callPackage ../development/python-modules/fenics-ufl { };

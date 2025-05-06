@@ -1,19 +1,47 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] luau-lsp: init at 1.45.0
-Date: Tue, 06 May 2025 20:44:32 +0000
-Message-ID: <395892.r2819594767@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 21:07:49 +0000
+Message-ID: <395892.c2855984980@nixpkgs.nixlore.dev>
 In-Reply-To: <395892@nixpkgs.nixlore.dev>
 References: <395892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#pullrequestreview-2819594767
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#issuecomment-2855984980
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Command: `nixpkgs-review pr 395892`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- luau-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp

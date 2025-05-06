@@ -1,67 +1,47 @@
-From: "XYenon" <i@xyenon.bid>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/59] python3Packages.mocket: 3.13.4 -> 3.13.5
-Date: Tue, 06 May 2025 04:49:39 +0000
-Message-ID: <404557.patch.0f89fc7f4d78@nixpkgs.nixlore.dev>
-In-Reply-To: <404557@nixpkgs.nixlore.dev>
-References: <404557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.optuna: 4.2.1 -> 4.3.0
+Date: Tue, 06 May 2025 04:57:28 +0000
+Message-ID: <404558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/0f89fc7f4d78effcdf7377f0224175afc8a1756d
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404558
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mocket/default.nix         | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+Changelog: https://github.com/optuna/optuna/releases/tag/v4.3.0
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index f4f048060795..cbd4243c8254 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -36,12 +36,12 @@
- 
- buildPythonPackage rec {
-   pname = "mocket";
--  version = "3.13.4";
-+  version = "3.13.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KoZ2V0M4ezW58c65wc9vJHrYMZ2ywKUjCOietKYS94Q=";
-+    hash = "sha256-sc1SPBBjRK1+XhHSWHT/QR8XfSjTyjTbdqrr0f+SC84=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -79,20 +79,15 @@ buildPythonPackage rec {
- 
-   _darwinAllowLocalNetworking = true;
- 
--  disabledTests =
--    [
--      # tests that require network access (like DNS lookups)
--      "test_truesendall_with_dump_from_recording"
--      "test_aiohttp"
--      "test_asyncio_record_replay"
--      "test_gethostbyname"
--      # httpx read failure
--      "test_no_dangling_fds"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      # fails on darwin due to upstream bug: https://github.com/mindflayer/python-mocket/issues/287
--      "test_httprettish_httpx_session"
--    ];
-+  disabledTests = [
-+    # tests that require network access (like DNS lookups)
-+    "test_truesendall_with_dump_from_recording"
-+    "test_aiohttp"
-+    "test_asyncio_record_replay"
-+    "test_gethostbyname"
-+    # httpx read failure
-+    "test_no_dangling_fds"
-+  ];
- 
-   pythonImportsCheck = [ "mocket" ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404558
+base-commit: 4564976c3b3ee263551d8abb98c93529826b0766

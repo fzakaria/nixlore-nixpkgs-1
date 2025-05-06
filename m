@@ -1,48 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.aiohttp-client-cache: 0.12.4 -> 0.13.0
-Date: Tue, 06 May 2025 11:02:02 +0000
-Message-ID: <404612.patch.1ddbbe1b819c@nixpkgs.nixlore.dev>
-In-Reply-To: <404612@nixpkgs.nixlore.dev>
-References: <404612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python312Pacakges.fenics-dolfinx: init at 0.9.0.post1
+Date: Tue, 06 May 2025 11:08:30 +0000
+Message-ID: <404613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404612/commits/1ddbbe1b819c96e1880a3ac6b46fc96d98fdbbd9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404613
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/requests-cache/aiohttp-client-cache/blob/v0.13.0/HISTORY.md
----
- .../python-modules/aiohttp-client-cache/default.nix        | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+python3Packages.fenics-dolfinx is the next generation FEniCS problem solving environment.
+While the  python3Packages.fenics in nixpkgs is the legacy one.
+## Things done
 
-diff --git a/pkgs/development/python-modules/aiohttp-client-cache/default.nix b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
-index e7e1812db0ff..23e833ac89ed 100644
---- a/pkgs/development/python-modules/aiohttp-client-cache/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-client-cache/default.nix
-@@ -14,22 +14,19 @@
-   poetry-core,
-   pytest-aiohttp,
-   pytestCheckHook,
--  pythonOlder,
-   redis,
-   url-normalize,
- }:
- 
- buildPythonPackage rec {
-   pname = "aiohttp-client-cache";
--  version = "0.12.4";
-+  version = "0.13.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchPypi {
-     pname = "aiohttp_client_cache";
-     inherit version;
--    hash = "sha256-5g/oFhNrWx1m87trJyq4HZeFTqHk2bVwhaNgQmln0mU=";
-+    hash = "sha256-3FzWI0CtvuGOD+3HsMN1Qmkt8I+O2ZRddRtykqBDOFM=";
-   };
- 
-   build-system = [ poetry-core ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404613
+base-commit: 963bb20b2cb3591aa5f80772aa3e0fd21539830d

@@ -1,15 +1,15 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] multiqc: 1.26 -> 1.28
-Date: Tue, 06 May 2025 06:33:24 +0000
-Message-ID: <404381.c2853426679@nixpkgs.nixlore.dev>
-In-Reply-To: <404381@nixpkgs.nixlore.dev>
-References: <404381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torch: fix tests
+Date: Tue, 06 May 2025 06:36:04 +0000
+Message-ID: <404474.merged.1746513364@nixpkgs.nixlore.dev>
+In-Reply-To: <404474@nixpkgs.nixlore.dev>
+References: <404474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404381#issuecomment-2853426679
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404474
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting me know. I've updated `test-data` to the latest commit. It works now.
+Merged into master as 246654b4fe2d8e20855bcbd726954beaf5966018.

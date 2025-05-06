@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: use binaryWrapper on darwin
-Date: Tue, 06 May 2025 22:42:02 +0000
-Message-ID: <404775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: use binaryWrapper on darwin
+Date: Tue, 06 May 2025 22:42:03 +0000
+Message-ID: <404775.patch.b9efd9397cc0@nixpkgs.nixlore.dev>
+In-Reply-To: <404775@nixpkgs.nixlore.dev>
+References: <404775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404775/commits/b9efd9397cc0e57a36b16a1f481889d6d96be01c
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,38 +19,56 @@ Google Meet to work.
 I've tested with the binary wrapper, and it's enough to add Firefox app
 only to the permissions list for the functionality to work.
 
+On non-Darwin platforms, keep using shell wrapper because it supports
+--run, which is needed for native messaging hosts. (These are broken on
+Darwin, so it's of no consequence.)
+
 Closes: #404782
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
+ .../networking/browsers/firefox/wrapper.nix   | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404775
-base-commit: e481f916e39560b6d9327037f8001bf43e3f336f
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index f2e7b430f825..d0d27ec58b27 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -2,7 +2,8 @@
+   stdenv,
+   lib,
+   makeDesktopItem,
+-  makeWrapper,
++  makeShellWrapper,
++  makeBinaryWrapper,
+   lndir,
+   config,
+   buildPackages,
+@@ -284,11 +285,22 @@ let
+         )
+       );
+ 
+-      nativeBuildInputs = [
+-        makeWrapper
+-        lndir
+-        jq
+-      ];
++      nativeBuildInputs =
++        [
++          lndir
++          jq
++        ]
++        ++ lib.optionals (!isDarwin) [
++          # Use shell wrapper because it supports --run.
++          makeShellWrapper
++        ]
++        ++ lib.optionals isDarwin [
++          # Use binary wrapper because it e.g. allows to avoid granting
++          # permissions for Screen Recording to bash for Google Meets.
++          # Note: we don't care about --run not supported because the wrapper
++          # doesn't support wrapping native messaging hosts at the moment.
++          makeBinaryWrapper
++        ];
+       buildInputs = lib.optionals (!isDarwin) [ browser.gtk3 ];
+ 
+       makeWrapperArgs =

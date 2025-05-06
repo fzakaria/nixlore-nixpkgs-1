@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-index-llms-openai: 0.3.29 -> 0.3.33
-Date: Tue, 06 May 2025 08:46:06 +0000
-Message-ID: <397824.merged.1746521166@nixpkgs.nixlore.dev>
-In-Reply-To: <397824@nixpkgs.nixlore.dev>
-References: <397824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qmmp: 2.1.8 -> 2.2.5, move to by-name
+Date: Tue, 06 May 2025 15:26:29 +0000
+Message-ID: <397854.c2855021020@nixpkgs.nixlore.dev>
+In-Reply-To: <397854@nixpkgs.nixlore.dev>
+References: <397854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397824
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397854#issuecomment-2855021020
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94ee91a1127031368d92facf77161dd2288a7003.
+@zendo: I see you have rebased after my last message, but the version bump commit still has lots of changed lines that I don't think has anything to do with the version bump. Please factor it out into a "modernize expression" commit or something.

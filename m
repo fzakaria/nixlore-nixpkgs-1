@@ -1,96 +1,26 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Pacakges.fenics-dolfinx: init at 0.9.0.post1
-Date: Tue, 06 May 2025 13:26:45 +0000
-Message-ID: <404613.c2854582232@nixpkgs.nixlore.dev>
-In-Reply-To: <404613@nixpkgs.nixlore.dev>
-References: <404613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.39.0 -> 0.40.0
+Date: Tue, 06 May 2025 13:27:17 +0000
+Message-ID: <404601.c2854583737@nixpkgs.nixlore.dev>
+In-Reply-To: <404601@nixpkgs.nixlore.dev>
+References: <404601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404613#issuecomment-2854582232
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404601#issuecomment-2854583737
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 404613`
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14860105976
+Command: `nixpkgs-review pr 404601`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-dolfinx
-- python312Packages.fenics-dolfinx.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-dolfinx
-- python312Packages.fenics-dolfinx.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.fenics-dolfinx
-- python312Packages.fenics-dolfinx.dist
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.fenics-basix
-- python312Packages.fenics-basix.dist
-- python312Packages.fenics-dolfinx
-- python312Packages.fenics-dolfinx.dist
-- python312Packages.fenics-ffcx
-- python312Packages.fenics-ffcx.dist
-- python313Packages.fenics-basix
-- python313Packages.fenics-basix.dist
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.fenics-ffcx
-- python313Packages.fenics-ffcx.dist
+- kubectl-gadget

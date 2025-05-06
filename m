@@ -1,47 +1,69 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "Luna Simons" <luna@bddvlpr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasm-pkg-tools: init at 0.10.0
-Date: Tue, 06 May 2025 12:58:58 +0000
-Message-ID: <404629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm-pkg-tools: init at 0.10.0
+Date: Tue, 06 May 2025 12:58:59 +0000
+Message-ID: <404629.patch.853d189671db@nixpkgs.nixlore.dev>
+In-Reply-To: <404629@nixpkgs.nixlore.dev>
+References: <404629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404629/commits/853d189671db54d9a8e9d449af16c17f15f64ce4
 X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are disabled due to most of them failing upstream and e2e tests requiring Docker to run `testcontainers`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/wasm-pkg-tools/package.nix | 44 ++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wasm-pkg-tools/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404629
-base-commit: 20752397049c5a619960ec90feb4e35fa9887fc1
+diff --git a/pkgs/by-name/wa/wasm-pkg-tools/package.nix b/pkgs/by-name/wa/wasm-pkg-tools/package.nix
+new file mode 100644
+index 000000000000..222c743a97b5
+--- /dev/null
++++ b/pkgs/by-name/wa/wasm-pkg-tools/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "wasm-pkg-tools";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "bytecodealliance";
++    repo = "wasm-pkg-tools";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-VZ+rUZi6o2onMFxK/BMyi6ZjuDS0taJh5w3r33KCZTU=";
++  };
++
++  cargoHash = "sha256-dHhJT/edEYagLQoUcXCLPA4fUJdN9ZoOITLpWAH5p/0=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  checkFlags = [
++    "--skip=build_and_publish_with_metadata"
++    "--skip=publish_and_fetch_smoke_test"
++    "--skip=test_fetch::case_1::output_1_OutputType__Wasm"
++    "--skip=test_fetch::case_1::output_2_OutputType__Wit"
++    "--skip=test_fetch::case_2::output_1_OutputType__Wasm"
++    "--skip=test_fetch::case_2::output_2_OutputType__Wit"
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/wkg";
++
++  meta = {
++    description = "Tools to package up WebAssembly components";
++    homepage = "https://github.com/bytecodealliance/wasm-pkg-tools";
++    changelog = "https://github.com/bytecodealliance/wasm-pkg-tools/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ bddvlpr ];
++    mainProgram = "wkg";
++  };
++})

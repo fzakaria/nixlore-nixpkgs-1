@@ -1,10 +1,12 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/scripts/update.nix: Fix reverse toposort with independent packages
-Date: Tue, 06 May 2025 21:03:57 +0000
-Message-ID: <404751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/scripts/update.nix: Fix reverse toposort with independent packages
+Date: Tue, 06 May 2025 21:03:58 +0000
+Message-ID: <404751.patch.ba986f9464df@nixpkgs.nixlore.dev>
+In-Reply-To: <404751@nixpkgs.nixlore.dev>
+References: <404751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404751/commits/ba986f9464df48cf1ee3501ac6611a696a969467
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +18,59 @@ When updating GNOME packages in reverse topological order using the following co
 
 the `update.py` script would crash with `ValueError` on calling `ordered.index("adwaita-fonts")`.
 
-This happened because the `adwaita-fonts` does not depend on any other GNOME package, nor it is depended upon by one. As a result, it had been discarded by the `reverse_edges` function.
+This happened because the `adwaita-fonts` does not depend on any other GNOME package, nor it is depended upon by one.
+As a result, it had been discarded by the `reverse_edges` function.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (using the command at the top in `gnome` branch)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Philip Taron <philip.taron@gmail.com>
 ---
+ maintainers/scripts/update.py | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404751
-base-commit: c0f9d9e3bc4094f8890ebb2d9e48fef38f7bd6ce
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+index cfa051087ae5..576332b76607 100644
+--- a/maintainers/scripts/update.py
++++ b/maintainers/scripts/update.py
+@@ -1,6 +1,6 @@
+ from graphlib import TopologicalSorter
+ from pathlib import Path
+-from typing import Any, Generator, Literal
++from typing import Any, Final, Generator, Literal
+ import argparse
+ import asyncio
+ import contextlib
+@@ -15,6 +15,11 @@ import tempfile
+ Order = Literal["arbitrary", "reverse-topological", "topological"]
+ 
+ 
++FAKE_DEPENDENCY_FOR_INDEPENDENT_PACKAGES: Final[str] = (
++    "::fake_dependency_for_independent_packages"
++)
++
++
+ class CalledProcessError(Exception):
+     process: asyncio.subprocess.Process
+     stderr: bytes | None
+@@ -116,10 +121,14 @@ def requisites_to_attrs(
+ def reverse_edges(graph: dict[str, set[str]]) -> dict[str, set[str]]:
+     """
+     Flips the edges of a directed graph.
++
++    Packages without any dependency relation in the updated set
++    will be added to `FAKE_DEPENDENCY_FOR_INDEPENDENT_PACKAGES` node.
+     """
+ 
+     reversed_graph: dict[str, set[str]] = {}
+     for dependent, dependencies in graph.items():
++        dependencies = dependencies or {FAKE_DEPENDENCY_FOR_INDEPENDENT_PACKAGES}
+         for dependency in dependencies:
+             reversed_graph.setdefault(dependency, set()).add(dependent)
+ 
+@@ -413,6 +422,8 @@ async def populate_queue(
+         ready_packages = list(sorter.get_ready())
+         eprint(f"Enqueuing group of {len(ready_packages)} packages")
+         for package in ready_packages:
++            if package == FAKE_DEPENDENCY_FOR_INDEPENDENT_PACKAGES:
++                continue
+             await packages_to_update.put(attr_packages[package])
+         await packages_to_update.join()
+         sorter.done(*ready_packages)

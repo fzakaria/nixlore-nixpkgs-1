@@ -1,29 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-deepseek: init at 0.1.3
-Date: Tue, 06 May 2025 02:21:27 +0000
-Message-ID: <403132.rc2074635044@nixpkgs.nixlore.dev>
-In-Reply-To: <403132.rc2074618177@nixpkgs.nixlore.dev>
-References: <403132@nixpkgs.nixlore.dev> <403132.rc2074618177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.streamlit: 1.44.1 -> 1.45.0
+Date: Tue, 06 May 2025 02:48:59 +0000
+Message-ID: <403250.closed.1746499739@nixpkgs.nixlore.dev>
+In-Reply-To: <403250@nixpkgs.nixlore.dev>
+References: <403250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403132#discussion_r2074635044
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403250
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-deepseek/default.nix b/pkgs/development/python-modules/langchain-deepseek/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    hash = "sha256-nkL8QO1H29sA6g61Hgt7QrRAfwD3t+0m5JEHyPx8B7Y=";
-> +  };
-> +
-> +  sourceRoot = "${src.name}/libs/partners/deepseek";
-> +
-> +  build-system = [
-> +    pdm-backend
-> +    poetry-core
-
-Oops :blush:
-
-Fixed
+Closed without merging.

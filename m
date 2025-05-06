@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.35.4 -> 2.35.8
-Date: Tue, 06 May 2025 09:09:35 +0000
-Message-ID: <404594.patch.a6390c8ad7bb@nixpkgs.nixlore.dev>
-In-Reply-To: <404594@nixpkgs.nixlore.dev>
-References: <404594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oils-for-unix: 0.28.0 -> 0.29.0
+Date: Tue, 06 May 2025 09:11:04 +0000
+Message-ID: <404583.merged.1746522664@nixpkgs.nixlore.dev>
+In-Reply-To: <404583@nixpkgs.nixlore.dev>
+References: <404583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404594/commits/a6390c8ad7bb95fe0e5d84724d91cb7d857dc295
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404583
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index b3c8ae469dc7..cc144e717e26 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "werf";
--  version = "2.35.4";
-+  version = "2.35.8";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bp0KtTsKSBfCLwKfHseLKnGh9ub09+FC841y0I+KNtw=";
-+    hash = "sha256-akrhVRjoWrBdSrYWe4MZnCAMdT2KfXxAI4oBvrHBwC8=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-vWjFdwcVbw8lxJl2mR54O8DpiwbGzyCy50Heu7NFLA8=";
-+  vendorHash = "sha256-9caBSJ/eMEdVQ55eebjibtsZJOMZk4OcP1D/NckWxCQ=";
- 
-   subPackages = [ "cmd/werf" ];
- 
+Merged into master as 26e8eaba9fbc22de559059f4e153bd789c511817.

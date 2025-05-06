@@ -1,17 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] bird2: 2.17 -> 2.17.1
-Date: Tue, 06 May 2025 21:16:57 +0000
-Message-ID: <404738.r2819670054@nixpkgs.nixlore.dev>
-In-Reply-To: <404738@nixpkgs.nixlore.dev>
-References: <404738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] doas-keepenv: init at 1.0
+Date: Tue, 06 May 2025 21:18:02 +0000
+Message-ID: <404690.r2819674874@nixpkgs.nixlore.dev>
+In-Reply-To: <404690@nixpkgs.nixlore.dev>
+References: <404690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404738#pullrequestreview-2819670054
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404690#pullrequestreview-2819674874
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+I am sorry, but please read what I posted above. You do not seem to either have nix installed and are guessing and checking, have not read the contribution guidelines very well, and your package does not particularly meet the guidelines for being merged into nixpkgs. 
+
+You continue to not test the package, you reverted a change that should be done, and the package, as is currently written, will not work correctly.

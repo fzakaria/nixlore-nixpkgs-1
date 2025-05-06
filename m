@@ -1,26 +1,59 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gac3k" <gac3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amazon-q-cli: 1.8.0 -> 1.9.1
-Date: Tue, 06 May 2025 09:58:40 +0000
-Message-ID: <404584.c2853965248@nixpkgs.nixlore.dev>
-In-Reply-To: <404584@nixpkgs.nixlore.dev>
-References: <404584@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_postman_11.32.2_=E2=86=92_11.44.0?=
+Date: Tue, 06 May 2025 10:10:20 +0000
+Message-ID: <404604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404584#issuecomment-2853965248
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404604
+X-GitHub-Login: gac3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 404584`
+### Package name
+
+postman
+
+### Upstream version
+
+11.44.0
+
+### Nixpkgs version
+
+11.32.2
+
+### Changelog
+
+https://www.postman.com/release-notes/postman-app/#v11-44-0
+
+### Additional context
+
+There are new packages capabilities in the april release that would be nice to use.
+
+### Notify maintainers
+
+@johnrichardrinehart @evanjs @tricktron @Craftzman7
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- amazon-q-cli
+GitHub: https://github.com/NixOS/nixpkgs/issues/404604

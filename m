@@ -1,15 +1,24 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] LPCNet: 0.5 -> 0.5-unstable-2025-01-19
-Date: Tue, 06 May 2025 08:28:43 +0000
-Message-ID: <404338.c2853699133@nixpkgs.nixlore.dev>
-In-Reply-To: <404338@nixpkgs.nixlore.dev>
-References: <404338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuspell: Fix RiscV cross-compile
+Date: Tue, 06 May 2025 08:38:41 +0000
+Message-ID: <404135.rc2074998987@nixpkgs.nixlore.dev>
+In-Reply-To: <404135.rc2073335855@nixpkgs.nixlore.dev>
+References: <404135@nixpkgs.nixlore.dev> <404135.rc2073335855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404338#issuecomment-2853699133
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404135#discussion_r2074998987
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree. At least from the code, `sox` is clearly required. I also checked [the logs for x86_64-linux](https://hydra.nixos.org/build/296111869/nixlog/1), and the tests were indeed run, but when I entered the x86_64-linux build environment to inspect, `sox` was missing.
+> diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
+> @@ -7,6 +7,7 @@
+>    pkg-config,
+>    icu,
+>    catch2_3,
+> +  enableManpages ? !stdenv.buildPlatform.isRiscV64 && !stdenv.buildPlatform.isLoongArch64,
+
+~It wouldn't be for ghc, it would be for built Haskell packages.~
+
+Actually would need to be both I think.

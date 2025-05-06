@@ -1,50 +1,69 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soundfont-generaluser: 1.471 -> 2.0.2-unstable-2025-04-21, adopt and modernize
-Date: Tue, 06 May 2025 00:28:32 +0000
-Message-ID: <404523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soundfont-generaluser: 1.471 -> 2.0.2-unstable-2025-04-21, adopt and modernize
+Date: Tue, 06 May 2025 00:28:33 +0000
+Message-ID: <404523.patch.c0826d818e47@nixpkgs.nixlore.dev>
+In-Reply-To: <404523@nixpkgs.nixlore.dev>
+References: <404523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404523/commits/c0826d818e47d5b98d3c2310543f3e6ef284aa36
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bumped to latest version
-- Swapped to GitHub source
-- Updated to current `nixpkgs` standards
-- Added me as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../so/soundfont-generaluser/package.nix      | 32 ++++++++++---------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404523
-base-commit: 5a8253c01997d18a5b74f4f087465492d84d1b1c
+diff --git a/pkgs/by-name/so/soundfont-generaluser/package.nix b/pkgs/by-name/so/soundfont-generaluser/package.nix
+index df1a24af9589..72be24893163 100644
+--- a/pkgs/by-name/so/soundfont-generaluser/package.nix
++++ b/pkgs/by-name/so/soundfont-generaluser/package.nix
+@@ -1,29 +1,31 @@
+ {
+   lib,
+   stdenv,
+-  fetchzip,
++  fetchFromGitHub,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "generaluser";
+-  version = "1.471";
++  version = "2.0.2-unstable-2025-04-21";
+ 
+-  # we can't use fetchurl since stdenv does not handle unpacking *.zip's by default.
+-  src = fetchzip {
+-    # Linked on https://www.schristiancollins.com/generaluser.php:
+-    url = "https://www.dropbox.com/s/4x27l49kxcwamp5/GeneralUser_GS_${version}.zip";
+-    sha256 = "sha256-lwUlWubXiVZ8fijKuNF54YQjT0uigjNAbjKaNjmC51s=";
++  src = fetchFromGitHub {
++    owner = "mrbumpy409";
++    repo = "GeneralUser-GS";
++    rev = "74d4cfe4042a61ddab17d4f86dbccd9d2570eb2a";
++    hash = "sha256-I27l8F/BFAo6YSNbtAV14AKVsPIJTHFG2eGudseWmjo=";
+   };
+ 
+   installPhase = ''
+-    install -Dm644 GeneralUser*.sf2 $out/share/soundfonts/GeneralUser-GS.sf2
++    runHook preInstall
++    install -Dm644 $src/GeneralUser-GS.sf2 $out/share/soundfonts/GeneralUser-GS.sf2
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
+-    description = "SoundFont bank featuring 259 instrument presets and 11 drum kits";
++  meta = {
++    description = "General MIDI SoundFont with a low memory footprint";
+     homepage = "https://www.schristiancollins.com/generaluser.php";
+-    license = licenses.generaluser;
+-    platforms = platforms.all;
+-    maintainers = [ ];
++    license = lib.licenses.generaluser;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.all;
+   };
+-}
++})

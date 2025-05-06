@@ -1,43 +1,77 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] odoo: 20250213 -> 20250506
-Date: Tue, 06 May 2025 08:21:11 +0000
-Message-ID: <404582.patch.cd04f9592caf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] odoo: remove with lib
+Date: Tue, 06 May 2025 08:21:12 +0000
+Message-ID: <404582.patch.94edfb41faf8@nixpkgs.nixlore.dev>
 In-Reply-To: <404582@nixpkgs.nixlore.dev>
 References: <404582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404582/commits/cd04f9592caf537117bcc45c85991550525e87e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404582/commits/94edfb41faf8ec0c42493ea6068391cd48b82cdf
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes nixosTests.odoo
-
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/od/odoo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/od/odoo/package.nix   | 6 +++---
+ pkgs/by-name/od/odoo16/package.nix | 6 +++---
+ pkgs/by-name/od/odoo17/package.nix | 6 +++---
+ 3 files changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/od/odoo/package.nix b/pkgs/by-name/od/odoo/package.nix
-index 254459e62081..8c208f2061a7 100644
+index 8c208f2061a7..ceef961f1fd8 100644
 --- a/pkgs/by-name/od/odoo/package.nix
 +++ b/pkgs/by-name/od/odoo/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   odoo_version = "18.0";
--  odoo_release = "20250213";
-+  odoo_release = "20250506";
-   python = python312.override {
-     self = python;
-   };
-@@ -24,7 +24,7 @@ python.pkgs.buildPythonApplication rec {
-     # find latest version on https://nightly.odoo.com/${odoo_version}/nightly/src
-     url = "https://nightly.odoo.com/${odoo_version}/nightly/src/odoo_${version}.zip";
-     name = "odoo-${version}";
--    hash = "sha256-iohlJ5OQ10iUaWjC4AFYmBwXuf9OOXAdCgdhdJAchYQ="; # odoo
-+    hash = "sha256-rNG0He+51DnRT5g1SovGZ9uiE1HWXtcmAybcadBMjY4="; # odoo
+@@ -97,11 +97,11 @@ python.pkgs.buildPythonApplication rec {
+     };
    };
  
-   makeWrapperArgs = [
+-  meta = with lib; {
++  meta = {
+     description = "Open Source ERP and CRM";
+     homepage = "https://www.odoo.com/";
+-    license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [
+       mkg20001
+       siriobalmelli
+     ];
+diff --git a/pkgs/by-name/od/odoo16/package.nix b/pkgs/by-name/od/odoo16/package.nix
+index e8d4f1cad4d0..6e95a6909def 100644
+--- a/pkgs/by-name/od/odoo16/package.nix
++++ b/pkgs/by-name/od/odoo16/package.nix
+@@ -96,10 +96,10 @@ python.pkgs.buildPythonApplication rec {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open Source ERP and CRM";
+     homepage = "https://www.odoo.com/";
+-    license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [ mkg20001 ];
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [ mkg20001 ];
+   };
+ }
+diff --git a/pkgs/by-name/od/odoo17/package.nix b/pkgs/by-name/od/odoo17/package.nix
+index 3e4a9634e636..ac5db5d4ff76 100644
+--- a/pkgs/by-name/od/odoo17/package.nix
++++ b/pkgs/by-name/od/odoo17/package.nix
+@@ -116,11 +116,11 @@ python.pkgs.buildPythonApplication rec {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open Source ERP and CRM";
+     homepage = "https://www.odoo.com/";
+-    license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [
+       mkg20001
+       siriobalmelli
+     ];

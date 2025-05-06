@@ -1,19 +1,15 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mealie: add 'database.createLocally'
-Date: Tue, 06 May 2025 09:11:51 +0000
-Message-ID: <403670.r2817491224@nixpkgs.nixlore.dev>
-In-Reply-To: <403670@nixpkgs.nixlore.dev>
-References: <403670@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ponyc on aarch64-linux
+Date: Tue, 06 May 2025 10:09:41 +0000
+Message-ID: <403967.closed.1746526181@nixpkgs.nixlore.dev>
+In-Reply-To: <403967@nixpkgs.nixlore.dev>
+References: <403967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403670#pullrequestreview-2817491224
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403967
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works perfectly, thanks for the change !
-
-Reviewed-by: litchipi <litchipi@users.noreply.github.com>
+Closed.

@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dillo: hardcode fltk to fully encapsulate package.nix
-Date: Mon, 05 May 2025 19:20:09 +0000
-Message-ID: <398470.closed.1746472809@nixpkgs.nixlore.dev>
-In-Reply-To: <398470@nixpkgs.nixlore.dev>
-References: <398470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.wandb: 0.19.8 -> 0.19.10
+Date: Tue, 06 May 2025 10:50:11 +0000
+Message-ID: <398221.c2854122645@nixpkgs.nixlore.dev>
+In-Reply-To: <398221@nixpkgs.nixlore.dev>
+References: <398221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398470
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398221#issuecomment-2854122645
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Version 0.19.10 [has been released 2 weeks ago](https://github.com/wandb/wandb/releases/tag/v0.19.10), would it make sense to bump immediately to that version ?

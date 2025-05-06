@@ -1,64 +1,43 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "JeanCASPAR" <JeanCASPAR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] amazon-q-cli: add `versionCheckHook`
-Date: Tue, 06 May 2025 08:26:48 +0000
-Message-ID: <404584.patch.57c566abdc68@nixpkgs.nixlore.dev>
-In-Reply-To: <404584@nixpkgs.nixlore.dev>
-References: <404584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.vscoq-language-server: 2.2.1 -> 2.2.5
+Date: Tue, 06 May 2025 08:27:29 +0000
+Message-ID: <404585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404584/commits/57c566abdc68181e66998dc667f1d10f861bddac
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404585
+X-GitHub-Login: JeanCASPAR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amazon-q-cli/package.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+https://github.com/coq-community/vscoq/releases
+Support rocq 9.0
 
-diff --git a/pkgs/by-name/am/amazon-q-cli/package.nix b/pkgs/by-name/am/amazon-q-cli/package.nix
-index 404cad014e9b..32bd757e68a3 100644
---- a/pkgs/by-name/am/amazon-q-cli/package.nix
-+++ b/pkgs/by-name/am/amazon-q-cli/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   rustPlatform,
-   protobuf_26,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -24,6 +25,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "-p"
-     "q_cli"
-   ];
-+
-+  nativeBuildInputs = [
-+    protobuf_26
-+  ];
-+
-+  postInstall = ''
-+    install -m 0755 $out/bin/q_cli $out/bin/amazon-q
-+  '';
-+
-   cargoTestFlags = [
-     "-p"
-     "q_cli"
-@@ -52,13 +62,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=init_lint_zsh_pre_zshrc"
-   ];
- 
--  nativeBuildInputs = [
--    protobuf_26
--  ];
--
--  postInstall = ''
--    install -m 0755 $out/bin/q_cli $out/bin/amazon-q
--  '';
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/amazon-q";
-+  versionCheckProgramArg = "--version";
- 
-   meta = {
-     description = "Amazon Q Developer AI coding agent CLI";
+I don't know how it works, however it would be great if it is was available in the 25.05 release, as there is no version of vscoq-language-server compatible with rocq 9.0 available yet.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404585
+base-commit: 7e0d9abae1446dff1ebabd2c0622f657878f31fa

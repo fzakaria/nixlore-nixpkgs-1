@@ -1,12 +1,12 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] korrect: init at 0.1.3
-Date: Tue, 06 May 2025 06:19:17 +0000
-Message-ID: <403417.rc2074796405@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 06:27:01 +0000
+Message-ID: <403417.rc2074804527@nixpkgs.nixlore.dev>
 In-Reply-To: <403417.rc2072559261@nixpkgs.nixlore.dev>
 References: <403417@nixpkgs.nixlore.dev> <403417.rc2072559261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403417#discussion_r2074796405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403417#discussion_r2074804527
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # TODO updatescript
 
-I hope so, but this is the first package where I can use that, so I haven't gotten around to that. I'll test that next though.
+I was able to test an update from the old version 0.1.0 to 0.1.1, so yea that was it! :) Thanks @nicolas-goudry

@@ -1,31 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/84] python313Packages.requests-ratelimiter: mark broken
-Date: Tue, 06 May 2025 14:23:38 +0000
-Message-ID: <404653.patch.4cec7c070240@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/84] python313Packages.moddb: 0.9.0 -> 0.12.0
+Date: Tue, 06 May 2025 14:23:39 +0000
+Message-ID: <404653.patch.c2970dbd131c@nixpkgs.nixlore.dev>
 In-Reply-To: <404653@nixpkgs.nixlore.dev>
 References: <404653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/4cec7c070240748980a84ba3f75c917a79dd1213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/c2970dbd131c80be05af1f56a7c6231c097983cf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ClementJ18/moddb/compare/v0.9.0...v0.12.0
 ---
- .../development/python-modules/requests-ratelimiter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/moddb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-ratelimiter/default.nix b/pkgs/development/python-modules/requests-ratelimiter/default.nix
-index a7814d9a0126..68b8da53b3d6 100644
---- a/pkgs/development/python-modules/requests-ratelimiter/default.nix
-+++ b/pkgs/development/python-modules/requests-ratelimiter/default.nix
-@@ -41,6 +41,8 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "requests_ratelimiter" ];
+diff --git a/pkgs/development/python-modules/moddb/default.nix b/pkgs/development/python-modules/moddb/default.nix
+index 9da9cb837c51..c1f5f6e62b49 100644
+--- a/pkgs/development/python-modules/moddb/default.nix
++++ b/pkgs/development/python-modules/moddb/default.nix
+@@ -10,14 +10,14 @@
  
-   meta = with lib; {
-+    # https://github.com/JWCook/requests-ratelimiter/issues/78
-+    broken = lib.versionAtLeast pyrate-limiter.version "3";
-     description = "Module for rate-limiting for requests";
-     homepage = "https://github.com/JWCook/requests-ratelimiter";
-     changelog = "https://github.com/JWCook/requests-ratelimiter/blob/${src.rev}/HISTORY.md";
+ buildPythonPackage rec {
+   pname = "moddb";
+-  version = "0.9.0";
++  version = "0.12.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "ClementJ18";
+     repo = "moddb";
+     rev = "v${version}";
+-    hash = "sha256-2t5QQAmSLOrdNCl0XdsFPdP2UF10/qq69DovqeQ1Vt8=";
++    hash = "sha256-idBja/W9r8iX69Af+x2TZcLpSLy45fC9pmrMKJZ0RsA=";
+   };
+ 
+   propagatedBuildInputs = [

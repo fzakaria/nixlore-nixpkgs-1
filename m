@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.aioautomower: 2025.3.2 -> 2025.5.1
-Date: Tue, 06 May 2025 14:23:28 +0000
-Message-ID: <403734.merged.1746541408@nixpkgs.nixlore.dev>
-In-Reply-To: <403734@nixpkgs.nixlore.dev>
-References: <403734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rpy2: add zstd
+Date: Tue, 06 May 2025 14:30:01 +0000
+Message-ID: <403646.c2854793564@nixpkgs.nixlore.dev>
+In-Reply-To: <403646@nixpkgs.nixlore.dev>
+References: <403646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403734
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403646#issuecomment-2854793564
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+@b-rodrigues The line below is enough to report an upstream bug (I haven't seen it before). Thanks!
+
+```
+sage -t --long --warn-long 30.0 --random-seed=191821661734391574338507465572033333578 /nix/store/2rz1qz2q2f1yyyifhch1mrfrrqq26h9k-sage-src-10.6/src/sage/rings/factorint_pari.pyx  # 1 doctest failed
+```

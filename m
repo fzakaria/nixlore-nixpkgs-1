@@ -1,28 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiovodafone: 0.9.0 -> 0.11.0
-Date: Tue, 06 May 2025 15:32:53 +0000
-Message-ID: <401806.rc2075740902@nixpkgs.nixlore.dev>
-In-Reply-To: <401806.patch.8ae7b882ad47@nixpkgs.nixlore.dev>
-References: <401806@nixpkgs.nixlore.dev> <401806.patch.8ae7b882ad47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
+Date: Tue, 06 May 2025 16:25:19 +0000
+Message-ID: <401807.c2855204438@nixpkgs.nixlore.dev>
+In-Reply-To: <401807@nixpkgs.nixlore.dev>
+References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401806#discussion_r2075740902
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2855204438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-> @@ -12,7 +12,7 @@
->  
->  buildPythonPackage rec {
->    pname = "aiovodafone";
-> -  version = "0.9.0";
-> +  version = "0.11.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.11";
+> rocm build fails with
+> 
+> ```
+> substituteStream() in derivation python3.12-torch-2.7.0: ERROR: pattern /opt/rocm doesn't match anything in file 'third_party/kineto/libkineto/CMakeLists.txt'
+> ```
 
-```suggestion
-  disabled = pythonOlder "3.12";
-```
+This is actually already happening on `master`. I have removed the broken patch.

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/amule: fix and improve
-Date: Tue, 06 May 2025 18:53:35 +0000
-Message-ID: <403310.c2855595248@nixpkgs.nixlore.dev>
-In-Reply-To: <403310@nixpkgs.nixlore.dev>
-References: <403310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
+Date: Tue, 06 May 2025 19:24:11 +0000
+Message-ID: <403407.rc2076113706@nixpkgs.nixlore.dev>
+In-Reply-To: <403407.patch.c846a4c531b4@nixpkgs.nixlore.dev>
+References: <403407@nixpkgs.nixlore.dev> <403407.patch.c846a4c531b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403310#issuecomment-2855595248
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#discussion_r2076113706
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/br/brogue/package.nix b/pkgs/by-name/br/brogue/package.nix
+> @@ -14,9 +14,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +    tar -xf $src
+> +    sourceRoot=$(echo brogue-*)
+> +    chmod -R u+w $sourceRoot
+> +
+> +    runHook postUnpack
+> +  '';
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5455
+You can use [`unpackCmd`](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-unpackCmd). Better yet, if you add the extension to the fetcher by adding `name = "brogue.tar.gz"` to `fetchurl` (or `extension = "tar.gz"` to fetchzip) automatic unpacking will work without having to specify the command

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shopify-cli: 3.69.3 -> 3.81.2
-Date: Thu, 24 Apr 2025 06:30:07 +0000
-Message-ID: <362959.c2826521593@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 06:17:38 +0000
+Message-ID: <362959.c2853394368@nixpkgs.nixlore.dev>
 In-Reply-To: <362959@nixpkgs.nixlore.dev>
 References: <362959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362959#issuecomment-2826521593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362959#issuecomment-2853394368
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for shopify-cli is: CLI which helps you build against the Shopi
 
 meta.homepage for shopify-cli is: https://github.com/Shopify/cli
 
-meta.changelog for shopify-cli is: https://github.com/Shopify/cli/releases/tag/3.78.1
+meta.changelog for shopify-cli is: https://github.com/Shopify/cli/releases/tag/3.79.0
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for shopify-cli is: https://github.com/Shopify/cli/releases/tag/3
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.78.1 with grep in /nix/store/9ynmq1g58pz20c43rzgw6bc6qm4n0n13-shopify-3.78.1
-- found 3.78.1 in filename of file in /nix/store/9ynmq1g58pz20c43rzgw6bc6qm4n0n13-shopify-3.78.1
+- found 3.79.0 with grep in /nix/store/vxhmbjczw87vvsybnvy73k12qs7kf77s-shopify-3.79.0
+- found 3.79.0 in filename of file in /nix/store/vxhmbjczw87vvsybnvy73k12qs7kf77s-shopify-3.79.0
 
 ---
 
@@ -53,7 +53,7 @@ shopify-cli
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/9ynmq1g58pz20c43rzgw6bc6qm4n0n13-shopify-3.78.1 \
+nix-store -r /nix/store/vxhmbjczw87vvsybnvy73k12qs7kf77s-shopify-3.79.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A shopify-cli https://github.com/r-ryantm/nixpkgs/archive/b39acb4094bd5b734ef3a7f167d4e4958f4d4499.tar.gz
+nix-build -A shopify-cli https://github.com/r-ryantm/nixpkgs/archive/df4e4393c123a4eb6b5fecf960d9a67d49e2d42c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/b39acb4094bd5b734ef3a7f167d4e4958f4d4499#shopify-cli
+nix build github:r-ryantm/nixpkgs/df4e4393c123a4eb6b5fecf960d9a67d49e2d42c#shopify-cli
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/9ynmq1g58pz20c43rzgw6bc6qm4n0n13-shopify-3.78.1
-ls -la /nix/store/9ynmq1g58pz20c43rzgw6bc6qm4n0n13-shopify-3.78.1/bin
+ls -la /nix/store/vxhmbjczw87vvsybnvy73k12qs7kf77s-shopify-3.79.0
+ls -la /nix/store/vxhmbjczw87vvsybnvy73k12qs7kf77s-shopify-3.79.0/bin
 ```
 ---
 

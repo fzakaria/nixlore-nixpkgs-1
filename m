@@ -1,19 +1,51 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jai: init at 0.2.010
-Date: Tue, 06 May 2025 07:08:35 +0000
-Message-ID: <403469.r2817101416@nixpkgs.nixlore.dev>
-In-Reply-To: <403469@nixpkgs.nixlore.dev>
-References: <403469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pep8-naming: 0.14.1 -> 0.15.0
+Date: Tue, 06 May 2025 07:15:26 +0000
+Message-ID: <403180.c2853511172@nixpkgs.nixlore.dev>
+In-Reply-To: <403180@nixpkgs.nixlore.dev>
+References: <403180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#pullrequestreview-2817101416
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403180#issuecomment-2853511172
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Command: `nixpkgs-review pr 403180`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pep8-naming
+- python313Packages.pep8-naming
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pep8-naming
+- python313Packages.pep8-naming
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pep8-naming
+- python313Packages.pep8-naming
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pep8-naming
+- python313Packages.pep8-naming

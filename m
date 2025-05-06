@@ -1,13 +1,13 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ryubing: 1.2.86 -> 1.3.1
-Date: Tue, 06 May 2025 19:31:58 +0000
-Message-ID: <404103.rc2076126317@nixpkgs.nixlore.dev>
-In-Reply-To: <404103.patch.d241d22daad1@nixpkgs.nixlore.dev>
-References: <404103@nixpkgs.nixlore.dev> <404103.patch.d241d22daad1@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 19:37:49 +0000
+Message-ID: <404103.rc2076135292@nixpkgs.nixlore.dev>
+In-Reply-To: <404103.rc2076126317@nixpkgs.nixlore.dev>
+References: <404103@nixpkgs.nixlore.dev> <404103.rc2076126317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404103#discussion_r2076126317
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404103#discussion_r2076135292
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    NEW_VERSION=$(echo "$RELEASE_DATA" | jq -r '.[0].name')
 > +    echo "Please set NEW_VERSION or COMMIT to the new version or commit hash"
 
-This breaks auto-updates with r-ryantm, right?
-
-This is working for me to fetch the latest non-Canary tag if we still want auto-updates.
-```bash
-NEW_VERSION="$(git ls-remote --tags --sort="v:refname" https://git.ryujinx.app/ryubing/ryujinx.git | grep -v '{}' | grep -v 'Canary-' | tail -1 | sed 's|^.*refs/tags/\(.*\)|\1|')"
-```
+You're right, will add this.

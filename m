@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/59] marimo: 0.13.1 -> 0.13.4
-Date: Tue, 06 May 2025 04:48:58 +0000
-Message-ID: <404557.patch.6c522ebec642@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/59] python3Packages.apt-repo: disable tests (network required)
+Date: Tue, 06 May 2025 04:48:59 +0000
+Message-ID: <404557.patch.a823ebc5b6e9@nixpkgs.nixlore.dev>
 In-Reply-To: <404557@nixpkgs.nixlore.dev>
 References: <404557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/6c522ebec642b2498d0ef0d426b4e44a2c33f673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/a823ebc5b6e9000b3141a90dcd20c78bf625bcaa
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/apt-repo/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index 153cad0501af..3d5de208c7d9 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -33,13 +33,13 @@
+diff --git a/pkgs/development/python-modules/apt-repo/default.nix b/pkgs/development/python-modules/apt-repo/default.nix
+index 05cf66705bdf..53063db2eb64 100644
+--- a/pkgs/development/python-modules/apt-repo/default.nix
++++ b/pkgs/development/python-modules/apt-repo/default.nix
+@@ -5,7 +5,6 @@
  
- buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.13.1";
-+  version = "0.13.4";
+   buildPythonPackage,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
+ 
+@@ -13,7 +12,6 @@ buildPythonPackage {
+   pname = "apt-repo";
+   version = "0.5-unstable-2023-09-27";
    pyproject = true;
+-  disabled = pythonOlder "3.5";
  
-   # The github archive does not include the static assets
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-++GyVa6WaZw30apjqsBeZcCdaYMiUDaf1db6fxzHfiI=";
-+    hash = "sha256-Lm1WsYCoMne7/L78throAHSfe64FnlLDicTTi9lJQA4=";
-   };
+   src = fetchFromGitHub {
+     owner = "brennerm";
+@@ -24,7 +22,8 @@ buildPythonPackage {
+   passthru.updateScript = unstableGitUpdater { };
  
-   build-system = [ hatchling ];
+   build-system = [ setuptools ];
+-  nativeBuildInputs = [ pytestCheckHook ];
++
++  doCheck = false; # All tests require a network connection
+ 
+   pythonImportsCheck = [ "apt_repo" ];
+ 

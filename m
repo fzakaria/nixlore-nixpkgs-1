@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.143.3 -> 0.144.0
-Date: Tue, 06 May 2025 20:28:17 +0000
-Message-ID: <404546.merged.1746563297@nixpkgs.nixlore.dev>
-In-Reply-To: <404546@nixpkgs.nixlore.dev>
-References: <404546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenn-cli: 0.1.157 -> 0.1.159
+Date: Tue, 06 May 2025 20:29:04 +0000
+Message-ID: <404543.r2819561757@nixpkgs.nixlore.dev>
+In-Reply-To: <404543@nixpkgs.nixlore.dev>
+References: <404543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404543#pullrequestreview-2819561757
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58ec12e75dba8e6f60ea141b2d4d574bfe92308c.
+Does `pnpmDeps` hash need an update?

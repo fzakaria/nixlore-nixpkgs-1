@@ -1,54 +1,22 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.optuna: 4.2.1 -> 4.3.0
-Date: Tue, 06 May 2025 04:57:29 +0000
-Message-ID: <404558.patch.3716329d6b19@nixpkgs.nixlore.dev>
-In-Reply-To: <404558@nixpkgs.nixlore.dev>
-References: <404558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] python3Packages.mocket: 3.13.4 -> 3.13.5
+Date: Tue, 06 May 2025 04:59:13 +0000
+Message-ID: <404557.c2853281993@nixpkgs.nixlore.dev>
+In-Reply-To: <404557@nixpkgs.nixlore.dev>
+References: <404557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404558/commits/3716329d6b196b2020f2541079ba392763b52ed1
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557#issuecomment-2853281993
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/optuna/optuna/releases/tag/v4.3.0
----
- pkgs/development/python-modules/optuna/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
-index 32ed3ccd3d5e..2d968cf7aecd 100644
---- a/pkgs/development/python-modules/optuna/default.nix
-+++ b/pkgs/development/python-modules/optuna/default.nix
-@@ -43,14 +43,14 @@
- 
- buildPythonPackage rec {
-   pname = "optuna";
--  version = "4.2.1";
-+  version = "4.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "optuna";
-     repo = "optuna";
-     tag = "v${version}";
--    hash = "sha256-WLrdHrdfCtCZMW2J375N8vmod7FcKCMwQPGKicRA878=";
-+    hash = "sha256-itveI4MGslOEvV+ILDE23k6DwcxyXMa2kyoAFWOakZc=";
-   };
- 
-   build-system = [
-@@ -140,10 +140,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "optuna" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Hyperparameter optimization framework";
-     homepage = "https://optuna.org/";
--    changelog = "https://github.com/optuna/optuna/releases/tag/${version}";
-+    changelog = "https://github.com/optuna/optuna/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ natsukium ];
-     mainProgram = "optuna";
+The PR's base branch is set to staging, but 58 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto f309d7115b574c9f6033230678d909725293bbf6 72eadb18d97ee469b69fe65c098404d18bed903b
+  git push --force-with-lease
+  ```

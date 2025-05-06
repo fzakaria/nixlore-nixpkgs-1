@@ -1,16 +1,18 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.imeon-inverter-api: init at 0.3.12
-Date: Tue, 06 May 2025 12:46:29 +0000
-Message-ID: <404626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pyisy: 3.4.0 -> 3.4.1
+Date: Tue, 06 May 2025 12:50:17 +0000
+Message-ID: <404627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404627
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for an upcoming [Home Assistant module](https://rc.home-assistant.io/integrations/imeon_inverter)
+Diff: https://github.com/automicus/PyISY/compare/refs/tags/v3.4.0...refs/tags/v3.4.1
+
+Changelog: https://github.com/automicus/PyISY/releases/tag/v3.4.1
 
 ## Things done
 
@@ -27,7 +29,7 @@ for an upcoming [Home Assistant module](https://rc.home-assistant.io/integration
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
 - [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
@@ -43,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/404626
-base-commit: 89197cb35ece98f37693c9eecdeaaa3d6363aeba
+GitHub: https://github.com/NixOS/nixpkgs/pull/404627
+base-commit: e8f532dea2f4470f8e78da764bb6d2fae07ec4ce

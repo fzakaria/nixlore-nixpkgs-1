@@ -1,49 +1,104 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netdata: 2.4.0 -> 2.5.1
-Date: Tue, 06 May 2025 23:24:00 +0000
-Message-ID: <404786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netdata: 2.4.0 -> 2.5.1
+Date: Tue, 06 May 2025 23:24:01 +0000
+Message-ID: <404786.patch.8c4ec38841e7@nixpkgs.nixlore.dev>
+In-Reply-To: <404786@nixpkgs.nixlore.dev>
+References: <404786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404786/commits/8c4ec38841e7760cfe01a16b9b478bc0e8ce8cd2
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixed wrong spacing in test.
-- Removed `withDBengine` workaround and reset it to the default `true`.
-- Update frontend
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/netdata.nix               |  8 ++++----
+ pkgs/tools/system/netdata/default.nix | 18 ++++++++----------
+ 2 files changed, 12 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404786
-base-commit: 9c55b12a4505ff4aba61a17e8f34b068351bc6e6
+diff --git a/nixos/tests/netdata.nix b/nixos/tests/netdata.nix
+index 97a033f831a1..77c34e70e7d0 100644
+--- a/nixos/tests/netdata.nix
++++ b/nixos/tests/netdata.nix
+@@ -33,12 +33,12 @@ import ./make-test-python.nix (
+     };
+ 
+     testScript = ''
+-        start_all()
++      start_all()
+ 
+-        netdata.wait_for_unit("netdata.service")
++      netdata.wait_for_unit("netdata.service")
+ 
+-        # wait for the service to listen before sending a request
+-        netdata.wait_for_open_port(19999)
++      # wait for the service to listen before sending a request
++      netdata.wait_for_open_port(19999)
+ 
+       # check if the netdata main page loads.
+       netdata.succeed("curl --fail http://127.0.0.1:19999")
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index dc2f5a516949..1c298715b44a 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -44,7 +44,7 @@
+   withConnPrometheus ? false,
+   withConnPubSub ? false,
+   withCups ? false,
+-  withDBengine ? false,
++  withDBengine ? true,
+   withDebug ? false,
+   withEbpf ? false,
+   withIpmi ? (stdenv.hostPlatform.isLinux),
+@@ -57,14 +57,14 @@
+   withML ? true,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.4.0";
++  version = "2.5.1";
+   pname = "netdata";
+ 
+   src = fetchFromGitHub {
+     owner = "netdata";
+     repo = "netdata";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-egHsWmhnrl8D59gr7uD5hBnleCOI8gVEBGwdO5GSnOg=";
++    hash = "sha256-77k93mg7iED53k38jATbS2Y1N0eLKhjo0RYyinApkuE=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -133,10 +133,10 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional withCloudUi (
+       replaceVars ./dashboard-v3-add.patch {
+         # FIXME web.archive.org link can be replace once https://github.com/netdata/netdata-cloud/issues/1081 resolved
+-        # last update 03/16/2025 23:56:24
++        # last update 04/01/2025 04:45:14
+         dashboardTarball = fetchurl {
+-          url = "https://web.archive.org/web/20250316235624/https://app.netdata.cloud/agent.tar.gz";
+-          hash = "sha256-Vtw+CbBgqGRenkis0ZR2/TLsoM83NjNA6mbndb95EK8=";
++          url = "https://web.archive.org/web/20250401044514/https://app.netdata.cloud/agent.tar.gz";
++          hash = "sha256-NtmM1I3VrvFErMoBl+w63Nt0DzOOsaB98cxE/axm8mE=";
+         };
+       }
+     );
+@@ -220,9 +220,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     "-DWEB_DIR=share/netdata/web"
+     (lib.cmakeBool "ENABLE_DASHBOARD" withCloudUi)
+-    # FIXME uncomment when https://github.com/netdata/netdata/issues/19901#issuecomment-2819701451 resolved
+-    (lib.cmakeBool "ENABLE_DBENGINE" true)
+-    # (lib.cmakeBool "ENABLE_DBENGINE" withDBengine)
++    (lib.cmakeBool "ENABLE_DBENGINE" withDBengine)
+     (lib.cmakeBool "ENABLE_EXPORTER_PROMETHEUS_REMOTE_WRITE" withConnPrometheus)
+     (lib.cmakeBool "ENABLE_JEMALLOC" true)
+     (lib.cmakeBool "ENABLE_LIBBACKTRACE" withLibbacktrace)
+@@ -260,7 +258,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+         sourceRoot = "${finalAttrs.src.name}/src/go/plugin/go.d";
+ 
+-        vendorHash = "sha256-PgQs3+++iD9Lg8psTBVzF4b+kGJzhV5yNQBkw/+Dqks=";
++        vendorHash = "sha256-N03IGTtF78PCo4kf0Sdtzv6f8z47ohg8g3YIXtINRjU=";
+         doCheck = false;
+         proxyVendor = true;
+ 

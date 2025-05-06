@@ -1,13 +1,13 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Tue, 06 May 2025 14:00:54 +0000
-Message-ID: <367248.c2854693621@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 15:18:30 +0000
+Message-ID: <367248.c2854979458@nixpkgs.nixlore.dev>
 In-Reply-To: <367248@nixpkgs.nixlore.dev>
 References: <367248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2854693621
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2854979458
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,11 +17,3 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 367248`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gildas
-- imager

@@ -1,46 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert bad langchain update
-Date: Tue, 06 May 2025 22:54:47 +0000
-Message-ID: <404770.c2856394344@nixpkgs.nixlore.dev>
-In-Reply-To: <404770@nixpkgs.nixlore.dev>
-References: <404770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: use binaryWrapper on darwin
+Date: Tue, 06 May 2025 22:56:32 +0000
+Message-ID: <404775.c2856397028@nixpkgs.nixlore.dev>
+In-Reply-To: <404775@nixpkgs.nixlore.dev>
+References: <404775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404770#issuecomment-2856394344
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404775#issuecomment-2856397028
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This comment suggested to add some tests for the wrapper the last time we made the mistake: https://github.com/NixOS/nixpkgs/pull/385148#issuecomment-2684747783 We should probably heed this advice now...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404770`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-
-  :white_check_mark: 14 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python312Packages.langchain
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain.dist
-- python313Packages.langchain
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain.dist
+My understanding of the issue is that `--run` is supported for shell wrapper only. I hope it's not some architectural stopper and just an oversight / missing feature parity. I'll take a look.

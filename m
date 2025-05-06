@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lilypond: modernise, enable docs
-Date: Tue, 06 May 2025 07:05:26 +0000
-Message-ID: <393173.merged.1746515126@nixpkgs.nixlore.dev>
-In-Reply-To: <393173@nixpkgs.nixlore.dev>
-References: <393173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noseyparker: use vectorscan instead of hyperscan
+Date: Tue, 06 May 2025 12:30:03 +0000
+Message-ID: <393525.c2854398430@nixpkgs.nixlore.dev>
+In-Reply-To: <393525@nixpkgs.nixlore.dev>
+References: <393525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393173
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393525#issuecomment-2854398430
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c202d0e2664f7ec1333202f79a275f3452ad5ec.
+No objection on merging this.

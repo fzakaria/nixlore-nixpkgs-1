@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter332: init at 3.32.0-0.3.pre
-Date: Tue, 06 May 2025 03:39:41 +0000
-Message-ID: <401583.r2816778329@nixpkgs.nixlore.dev>
-In-Reply-To: <401583@nixpkgs.nixlore.dev>
-References: <401583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.manga-reader: 0-unstable-2025-04-16 -> 0-unstable-2025-05-01
+Date: Tue, 06 May 2025 05:28:14 +0000
+Message-ID: <402025.r2816908364@nixpkgs.nixlore.dev>
+In-Reply-To: <402025@nixpkgs.nixlore.dev>
+References: <402025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401583#pullrequestreview-2816778329
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402025#pullrequestreview-2816908364
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Reviewed-by: idlip <idlip@users.noreply.github.com>

@@ -1,28 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymiele: 0.2.0 -> 0.4.3
-Date: Tue, 06 May 2025 16:11:15 +0000
-Message-ID: <403969.rc2075811452@nixpkgs.nixlore.dev>
-In-Reply-To: <403969.patch.398460c6e293@nixpkgs.nixlore.dev>
-References: <403969@nixpkgs.nixlore.dev> <403969.patch.398460c6e293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.asyncpraw: init at 7.8.1
+Date: Tue, 06 May 2025 16:20:23 +0000
+Message-ID: <403929.r2818889964@nixpkgs.nixlore.dev>
+In-Reply-To: <403929@nixpkgs.nixlore.dev>
+References: <403929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403969#discussion_r2075811452
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403929#pullrequestreview-2818889964
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
-> @@ -9,14 +9,14 @@
->  
->  buildPythonPackage rec {
->    pname = "pymiele";
-> -  version = "0.2.0";
-> +  version = "0.4.3";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.11";
+Approved.
 
-```suggestion
-  disabled = pythonOlder "3.13";
-```
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

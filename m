@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-v2v: missing dependency libnbd
-Date: Tue, 06 May 2025 19:28:20 +0000
-Message-ID: <402462.closed.1746559700@nixpkgs.nixlore.dev>
-In-Reply-To: <402462@nixpkgs.nixlore.dev>
-References: <402462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
+Date: Tue, 06 May 2025 21:33:36 +0000
+Message-ID: <402399.c2856064794@nixpkgs.nixlore.dev>
+In-Reply-To: <402399@nixpkgs.nixlore.dev>
+References: <402399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402462
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#issuecomment-2856064794
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`overrideAttrs`+ `makeWrapper` is not working in my testing

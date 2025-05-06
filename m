@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.luau-lsp-nvim: init at 2025-02-01
-Date: Tue, 06 May 2025 19:50:52 +0000
-Message-ID: <404504.merged.1746561052@nixpkgs.nixlore.dev>
-In-Reply-To: <404504@nixpkgs.nixlore.dev>
-References: <404504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grig: fix for hamlib-4.6.2
+Date: Tue, 06 May 2025 20:05:33 +0000
+Message-ID: <404320.c2855805531@nixpkgs.nixlore.dev>
+In-Reply-To: <404320@nixpkgs.nixlore.dev>
+References: <404320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404504
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404320#issuecomment-2855805531
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf9af9ce9230e1976f29a3e58a5fab00d4a55a13.
+Please split the maintainer addition to another commit, otherwise LGTM!

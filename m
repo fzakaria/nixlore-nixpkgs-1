@@ -1,15 +1,25 @@
-From: "armadilloT" <armadilloT@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kraken2: init at 2.1.5
-Date: Mon, 05 May 2025 23:48:43 +0000
-Message-ID: <402555.c2852729464@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 00:14:13 +0000
+Message-ID: <402555.r2816470354@nixpkgs.nixlore.dev>
 In-Reply-To: <402555@nixpkgs.nixlore.dev>
 References: <402555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402555#issuecomment-2852729464
-X-GitHub-Login: armadilloT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402555#pullrequestreview-2816470354
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbedo how's this looking now.
+Changes requested.
+
+`$out/bin` is full of a bunch of random scripts that shouldn't be included
+```
+16S_gg_installation.sh       build_kraken2_db.sh          download_genomic_library.sh  kraken2                      mask_low_complexity.sh
+16S_rdp_installation.sh      build_rdp_taxonomy.pl        download_taxonomy.sh         kraken2-build                rsync_from_ncbi.pl
+16S_silva_installation.sh    build_silva_taxonomy.pl      dump_table                   kraken2-inspect              scan_fasta_file.pl
+add_to_library.sh            classify                     estimate_capacity            lookup_accession_numbers     standard_installation.sh
+build_db                     clean_db.sh                  k2                           lookup_accession_numbers.pl
+build_gg_taxonomy.pl         cp_into_tempfile.pl          k2mask                       make_seqid2taxid_map.pl
+```

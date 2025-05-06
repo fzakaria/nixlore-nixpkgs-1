@@ -1,43 +1,46 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "LoC" <loc@locrealloc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbird: 0.43.1 -> 0.43.2
-Date: Tue, 06 May 2025 16:22:20 +0000
-Message-ID: <404681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: 0.43.1 -> 0.43.2
+Date: Tue, 06 May 2025 16:22:21 +0000
+Message-ID: <404681.patch.a9a329c03b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <404681@nixpkgs.nixlore.dev>
+References: <404681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404681/commits/a9a329c03b5a935ace4e8208373f41e8cd787009
 X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple update. Also added myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/netbird/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404681
-base-commit: 34c9f250814e04564b216cff803ef5473062fcb6
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index 2a1f77365015..c2ffdade1216 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -31,13 +31,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "netbird";
+-  version = "0.43.1";
++  version = "0.43.2";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "netbird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-otjdzt+RLjic3VyoRh/uneP6qChy8QaxkIQT9YFS1pY=";
++    hash = "sha256-VZWd7KXMfh/OOnvprF5S69ztDK3N5w3lmfO2OGUC+FQ=";
+   };
+ 
+   vendorHash = "sha256-/STnSegRtpdMhh9RaCqwc6dSXvt7UO5GVz7/M9JzamM=";
+@@ -119,6 +119,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       vrifox
+       saturn745
++      loc
+     ];
+     mainProgram = if ui then "netbird-ui" else "netbird";
+   };

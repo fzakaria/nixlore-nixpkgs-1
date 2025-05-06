@@ -1,49 +1,29 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-dashboard: 2.9.0 -> 2.12.0
-Date: Tue, 06 May 2025 16:22:38 +0000
-Message-ID: <403844.c2855195936@nixpkgs.nixlore.dev>
-In-Reply-To: <403844@nixpkgs.nixlore.dev>
-References: <403844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
+Date: Tue, 06 May 2025 16:25:31 +0000
+Message-ID: <404027.rc2075845475@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.patch.c4381dafbc17@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.patch.c4381dafbc17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403844#issuecomment-2855195936
-X-GitHub-Login: LoCrealloc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2075845475
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#403844](https://github.com/NixOS/nixpkgs/pull/403844)
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +  # TODO: I'll remove this as well, just testing stuff
+> +  extensions = buildEnv {
+> +    name = "postgresql-custom";
+> +    paths = [
+> +      postgresql
+> +      postgresqlPackages.plpython3
+> +    ];
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+@wolfgangwalther I want some feedback on how to proceed here.
 
-Command: `nixpkgs-review pr 403844`
-
-Logs: https://github.com/LoCrealloc/nixpkgs-review-gha/actions/runs/14864558309
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- netbird-dashboard
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- netbird-dashboard
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- netbird-dashboard
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- netbird-dashboard
+I found out that `plpython3` and `pgcrypto` are required at build time, my idea here is to just merge these derivations and then use the whatever is inside the extensions directory.

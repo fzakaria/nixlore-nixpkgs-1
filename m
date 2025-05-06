@@ -1,39 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] glslang: 15.1.0 -> 15.3.0
-Date: Tue, 06 May 2025 17:48:13 +0000
-Message-ID: <404696.patch.9fb9ce99b3e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] vulkan-headers: 1.4.309.0 -> 1.4.313.0
+Date: Tue, 06 May 2025 17:48:14 +0000
+Message-ID: <404696.patch.7a66c7d7480b@nixpkgs.nixlore.dev>
 In-Reply-To: <404696@nixpkgs.nixlore.dev>
 References: <404696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404696/commits/9fb9ce99b3e0e99df98a722e68c3e73fee807560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404696/commits/7a66c7d7480b417896d45e188f56d176a1d1534e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/glslang/compare/15.1.0...15.3.0
+Diff: https://github.com/KhronosGroup/Vulkan-Headers/compare/vulkan-sdk-1.4.309.0...vulkan-sdk-1.4.313.0
 ---
- pkgs/by-name/gl/glslang/package.nix | 4 ++--
+ pkgs/by-name/vu/vulkan-headers/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glslang/package.nix b/pkgs/by-name/gl/glslang/package.nix
-index 6feecafc1612..47fcfdf24115 100644
---- a/pkgs/by-name/gl/glslang/package.nix
-+++ b/pkgs/by-name/gl/glslang/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/vu/vulkan-headers/package.nix b/pkgs/by-name/vu/vulkan-headers/package.nix
+index 27a43db9ff61..8510c2fb43af 100644
+--- a/pkgs/by-name/vu/vulkan-headers/package.nix
++++ b/pkgs/by-name/vu/vulkan-headers/package.nix
+@@ -7,7 +7,7 @@
  }:
  stdenv.mkDerivation rec {
-   pname = "glslang";
--  version = "15.1.0";
-+  version = "15.3.0";
+   pname = "vulkan-headers";
+-  version = "1.4.309.0";
++  version = "1.4.313.0";
  
-   src = fetchFromGitHub {
+   # Adding `ninja` here to enable Ninja backend. Otherwise on gcc-14 or
+   # later the build fails as:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
      owner = "KhronosGroup";
-     repo = "glslang";
-     rev = version;
--    hash = "sha256-E1Zenf7XSGoozx4hxdOlMu+XZ6mJROSu7jIVYPWe3go=";
-+    hash = "sha256-HwFP4KJuA+BMQVvBWV0BCRj9U5I3CLEU+5bBtde2f6w=";
+     repo = "Vulkan-Headers";
+     rev = "vulkan-sdk-${version}";
+-    hash = "sha256-LfJ7um+rzc4HdkJerHWkuPWeEc7ZFSBafbP+svAjklk=";
++    hash = "sha256-cbt0QHifjRCak+3V9J5PjNXDIEBvnwVYFa7rcmNv1VU=";
    };
  
-   outputs = [
+   passthru.updateScript = ./update.sh;

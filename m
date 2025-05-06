@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Bush-cat" <Bush-cat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fancy-cat: init at 0.4.0
-Date: Mon, 05 May 2025 17:18:51 +0000
-Message-ID: <390759.merged.1746465531@nixpkgs.nixlore.dev>
-In-Reply-To: <390759@nixpkgs.nixlore.dev>
-References: <390759@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Release_schedule?=
+Date: Tue, 06 May 2025 09:59:04 +0000
+Message-ID: <390768.c2853966792@nixpkgs.nixlore.dev>
+In-Reply-To: <390768@nixpkgs.nixlore.dev>
+References: <390768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390759
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390768#issuecomment-2853966792
+X-GitHub-Login: Bush-cat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6abbec93e4288a9d6fff73e968e826f8d0a95f8.
+> Whats the benefit of AoE instead of just using UTC?
+
+I guess to reduce confusion because the Date is passed everywhere on the earth in that timezone

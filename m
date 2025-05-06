@@ -1,151 +1,486 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monero-{cli,gui}: 0.18.3.4 -> 0.18.4.0
-Date: Tue, 06 May 2025 01:37:56 +0000
-Message-ID: <404534.patch.a516c5650f97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monero-gui: move to pkgs/by-name
+Date: Tue, 06 May 2025 01:37:57 +0000
+Message-ID: <404534.patch.3b2a2472d4c4@nixpkgs.nixlore.dev>
 In-Reply-To: <404534@nixpkgs.nixlore.dev>
 References: <404534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404534/commits/a516c5650f97c3f7c63eef241ce178276c595882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404534/commits/3b2a2472d4c4de82879329c9c063bf8fc1b66c98
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/monero-gui/default.nix             |  8 ++++----
- pkgs/by-name/mo/monero-cli/package.nix             | 14 +++++---------
- .../mo/monero-cli/use-system-libraries.patch       |  9 +++++----
- 3 files changed, 14 insertions(+), 17 deletions(-)
+ .../blockchains/monero-gui/default.nix        | 157 ------------------
+ .../monero-gui/move-log-file.patch            |  14 --
+ .../monero-gui/use-system-libquirc.patch      |  37 -----
+ .../by-name/mo/monero-gui/move-log-file.patch |  14 ++
+ pkgs/by-name/mo/monero-gui/package.nix        | 148 +++++++++++++++++
+ .../mo/monero-gui/use-system-libquirc.patch   |  37 +++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 7 files changed, 199 insertions(+), 210 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/monero-gui/default.nix
+ delete mode 100644 pkgs/applications/blockchains/monero-gui/move-log-file.patch
+ delete mode 100644 pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch
+ create mode 100644 pkgs/by-name/mo/monero-gui/move-log-file.patch
+ create mode 100644 pkgs/by-name/mo/monero-gui/package.nix
+ create mode 100644 pkgs/by-name/mo/monero-gui/use-system-libquirc.patch
 
 diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 790f691b79b2..0b2df56aa999 100644
+deleted file mode 100644
+index 0b2df56aa999..000000000000
 --- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -30,20 +30,20 @@
-   trezorSupport ? true,
-   hidapi,
-   libusb1,
--  protobuf,
++++ /dev/null
+@@ -1,157 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  makeDesktopItem,
+-  boost186,
+-  cmake,
+-  libgcrypt,
+-  libgpg-error,
+-  libsodium,
+-  miniupnpc,
+-  monero-cli,
+-  pkg-config,
+-  qtbase,
+-  qtdeclarative,
+-  qtgraphicaleffects,
+-  qtmacextras,
+-  qtmultimedia,
+-  qtquickcontrols,
+-  qtquickcontrols2,
+-  qttools,
+-  qtxmlpatterns,
+-  quirc,
+-  randomx,
+-  rapidjson,
+-  stdenv,
+-  unbound,
+-  wrapQtAppsHook,
+-  zeromq,
+-
+-  trezorSupport ? true,
+-  hidapi,
+-  libusb1,
+-  protobuf_21,
+-  python3,
+-  udev,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "monero-gui";
+-  version = "0.18.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "monero-project";
+-    repo = "monero-gui";
+-    rev = "v${version}";
+-    hash = "sha256-JwYx5TjGp3VPPSgjN0+w1A4RoZGm7A73Gpg44fre1/c=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wrapQtAppsHook
+-    (lib.getDev qttools)
+-  ];
+-
+-  buildInputs =
+-    [
+-      boost186 # uses boost/asio/io_service.hpp
+-      libgcrypt
+-      libgpg-error
+-      libsodium
+-      miniupnpc
+-      qtbase
+-      qtdeclarative
+-      qtgraphicaleffects
+-      qtmultimedia
+-      qtquickcontrols
+-      qtquickcontrols2
+-      qtxmlpatterns
+-      quirc
+-      randomx
+-      rapidjson
+-      unbound
+-      zeromq
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ qtmacextras ]
+-    ++ lib.optionals trezorSupport [
+-      hidapi
+-      libusb1
+-      protobuf_21
+-      python3
+-    ]
+-    ++ lib.optionals (trezorSupport && stdenv.hostPlatform.isLinux) [
+-      udev
+-    ];
+-
+-  postUnpack = ''
+-    # copy monero sources here
+-    # (needs to be writable)
+-    cp -r ${monero-cli.source}/* source/monero
+-    chmod -R +w source/monero
+-  '';
+-
+-  patches = [
+-    ./move-log-file.patch
+-    ./use-system-libquirc.patch
+-  ];
+-
+-  postPatch = ''
+-    # set monero-gui version
+-    substituteInPlace src/version.js.in \
+-       --replace '@VERSION_TAG_GUI@' '${version}'
+-
+-    # use monerod from the monero package
+-    substituteInPlace src/daemon/DaemonManager.cpp \
+-      --replace 'QApplication::applicationDirPath() + "' '"${monero-cli}/bin'
+-
+-    # 1: only build external deps, *not* the full monero
+-    # 2: use nixpkgs libraries
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'add_subdirectory(monero)' \
+-                'add_subdirectory(monero EXCLUDE_FROM_ALL)' \
+-      --replace 'add_subdirectory(external)' ""
+-  '';
+-
+-  cmakeFlags =
+-    [ "-DARCH=default" ]
+-    ++ lib.optional trezorSupport [
+-      # fix build on recent gcc versions
+-      "-DCMAKE_CXX_FLAGS=-fpermissive"
+-    ];
+-
+-  desktopItem = makeDesktopItem {
+-    name = "monero-wallet-gui";
+-    exec = "monero-wallet-gui";
+-    icon = "monero";
+-    desktopName = "Monero";
+-    genericName = "Wallet";
+-    categories = [
+-      "Network"
+-      "Utility"
+-    ];
+-  };
+-
+-  postInstall = ''
+-    # install desktop entry
+-    install -Dm644 -t $out/share/applications \
+-      ${desktopItem}/share/applications/*
+-
+-    # install icons
+-    for n in 16 24 32 48 64 96 128 256; do
+-      size=$n"x"$n
+-      install -Dm644 \
+-        $src/images/appicons/$size.png \
+-        $out/share/icons/hicolor/$size/apps/monero.png
+-    done;
+-  '';
+-
+-  meta = {
+-    description = "Private, secure, untraceable currency";
+-    homepage = "https://getmonero.org/";
+-    license = lib.licenses.bsd3;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ rnhmjoj ];
+-    mainProgram = "monero-wallet-gui";
+-  };
+-}
+diff --git a/pkgs/applications/blockchains/monero-gui/move-log-file.patch b/pkgs/applications/blockchains/monero-gui/move-log-file.patch
+deleted file mode 100644
+index 6d3313624e37..000000000000
+--- a/pkgs/applications/blockchains/monero-gui/move-log-file.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/src/main/main.cpp b/src/main/main.cpp
+-index c5210e5f..45794d72 100644
+---- a/src/main/main.cpp
+-+++ b/src/main/main.cpp
+-@@ -220,6 +220,9 @@ int main(int argc, char *argv[])
+-     QCommandLineOption logPathOption(QStringList() << "l" << "log-file",
+-         QCoreApplication::translate("main", "Log to specified file"),
+-         QCoreApplication::translate("main", "file"));
+-+    logPathOption.setDefaultValue(
+-+        QStandardPaths::writableLocation(QStandardPaths::CacheLocation)
+-+        + "/monero-wallet-gui.log");
+- 
+-     QCommandLineOption testQmlOption("test-qml");
+-     testQmlOption.setFlags(QCommandLineOption::HiddenFromHelp);
+diff --git a/pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch b/pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch
+deleted file mode 100644
+index b60057294b10..000000000000
+--- a/pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch
++++ /dev/null
+@@ -1,37 +0,0 @@
+-diff --git a/src/QR-Code-scanner/CMakeLists.txt b/src/QR-Code-scanner/CMakeLists.txt
+-index 15e288df..2e9b3305 100644
+---- a/src/QR-Code-scanner/CMakeLists.txt
+-+++ b/src/QR-Code-scanner/CMakeLists.txt
+-@@ -1,11 +1,18 @@
+-+find_library(QUIRC_LIBRARY quirc REQUIRED)
+-+find_path(QUIRC_INCLUDE_DIR quirc.h REQUIRED)
+-+
+- add_library(qrdecoder STATIC
+-     Decoder.cpp
+- )
+-+target_include_directories(qrdecoder
+-+    PUBLIC
+-+        ${QUIRC_INCLUDE_DIR}
+-+)
+- target_link_libraries(qrdecoder
+-     PUBLIC
+-         Qt5::Gui
+-     PRIVATE
+--        quirc
+-+        ${QUIRC_LIBRARY}
+- )
+- 
+- if(WITH_SCANNER)
+-diff --git a/src/QR-Code-scanner/Decoder.cpp b/src/QR-Code-scanner/Decoder.cpp
+-index 1bb99140..353ca189 100644
+---- a/src/QR-Code-scanner/Decoder.cpp
+-+++ b/src/QR-Code-scanner/Decoder.cpp
+-@@ -30,7 +30,7 @@
+- 
+- #include <limits>
+- 
+--#include "quirc.h"
+-+#include <quirc.h>
+- 
+- QrDecoder::QrDecoder()
+-     : m_qr(quirc_new())
+diff --git a/pkgs/by-name/mo/monero-gui/move-log-file.patch b/pkgs/by-name/mo/monero-gui/move-log-file.patch
+new file mode 100644
+index 000000000000..6d3313624e37
+--- /dev/null
++++ b/pkgs/by-name/mo/monero-gui/move-log-file.patch
+@@ -0,0 +1,14 @@
++diff --git a/src/main/main.cpp b/src/main/main.cpp
++index c5210e5f..45794d72 100644
++--- a/src/main/main.cpp
+++++ b/src/main/main.cpp
++@@ -220,6 +220,9 @@ int main(int argc, char *argv[])
++     QCommandLineOption logPathOption(QStringList() << "l" << "log-file",
++         QCoreApplication::translate("main", "Log to specified file"),
++         QCoreApplication::translate("main", "file"));
+++    logPathOption.setDefaultValue(
+++        QStandardPaths::writableLocation(QStandardPaths::CacheLocation)
+++        + "/monero-wallet-gui.log");
++ 
++     QCommandLineOption testQmlOption("test-qml");
++     testQmlOption.setFlags(QCommandLineOption::HiddenFromHelp);
+diff --git a/pkgs/by-name/mo/monero-gui/package.nix b/pkgs/by-name/mo/monero-gui/package.nix
+new file mode 100644
+index 000000000000..d1683b09a684
+--- /dev/null
++++ b/pkgs/by-name/mo/monero-gui/package.nix
+@@ -0,0 +1,148 @@
++{
++  lib,
++  fetchFromGitHub,
++  makeDesktopItem,
++  boost186,
++  cmake,
++  libgcrypt,
++  libgpg-error,
++  libsodium,
++  miniupnpc,
++  monero-cli,
++  pkg-config,
++  qt5,
++  quirc,
++  randomx,
++  rapidjson,
++  stdenv,
++  unbound,
++  zeromq,
++
++  trezorSupport ? true,
++  hidapi,
++  libusb1,
 +  protobuf_21,
-   python3,
-   udev,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.18.3.4";
++  python3,
++  udev,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "monero-gui";
 +  version = "0.18.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero-gui";
-     rev = "v${version}";
--    hash = "sha256-wnU24EmZig2W/psy4OhaQVy2WwR0CgljlyYwOg4bzwM=";
++
++  src = fetchFromGitHub {
++    owner = "monero-project";
++    repo = "monero-gui";
++    rev = "v${version}";
 +    hash = "sha256-JwYx5TjGp3VPPSgjN0+w1A4RoZGm7A73Gpg44fre1/c=";
-   };
- 
-   nativeBuildInputs = [
-@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals trezorSupport [
-       hidapi
-       libusb1
--      protobuf
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt5.wrapQtAppsHook
++    (lib.getDev qt5.qttools)
++  ];
++
++  buildInputs =
++    [
++      boost186 # uses boost/asio/io_service.hpp
++      libgcrypt
++      libgpg-error
++      libsodium
++      miniupnpc
++      qt5.qtbase
++      qt5.qtdeclarative
++      qt5.qtgraphicaleffects
++      qt5.qtmultimedia
++      qt5.qtquickcontrols
++      qt5.qtquickcontrols2
++      qt5.qtxmlpatterns
++      quirc
++      randomx
++      rapidjson
++      unbound
++      zeromq
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ qt5.qtmacextras ]
++    ++ lib.optionals trezorSupport [
++      hidapi
++      libusb1
 +      protobuf_21
-       python3
-     ]
-     ++ lib.optionals (trezorSupport && stdenv.hostPlatform.isLinux) [
-diff --git a/pkgs/by-name/mo/monero-cli/package.nix b/pkgs/by-name/mo/monero-cli/package.nix
-index 0ad489b74309..2fddc205709d 100644
---- a/pkgs/by-name/mo/monero-cli/package.nix
-+++ b/pkgs/by-name/mo/monero-cli/package.nix
-@@ -19,7 +19,7 @@
-   trezorSupport ? true,
-   hidapi,
-   libusb1,
--  protobuf,
-+  protobuf_21,
-   udev,
- }:
++      python3
++    ]
++    ++ lib.optionals (trezorSupport && stdenv.hostPlatform.isLinux) [
++      udev
++    ];
++
++  postUnpack = ''
++    # copy monero sources here
++    # (needs to be writable)
++    cp -r ${monero-cli.source}/* source/monero
++    chmod -R +w source/monero
++  '';
++
++  patches = [
++    ./move-log-file.patch
++    ./use-system-libquirc.patch
++  ];
++
++  postPatch = ''
++    # set monero-gui version
++    substituteInPlace src/version.js.in \
++       --replace '@VERSION_TAG_GUI@' '${version}'
++
++    # use monerod from the monero package
++    substituteInPlace src/daemon/DaemonManager.cpp \
++      --replace 'QApplication::applicationDirPath() + "' '"${monero-cli}/bin'
++
++    # 1: only build external deps, *not* the full monero
++    # 2: use nixpkgs libraries
++    substituteInPlace CMakeLists.txt \
++      --replace 'add_subdirectory(monero)' \
++                'add_subdirectory(monero EXCLUDE_FROM_ALL)' \
++      --replace 'add_subdirectory(external)' ""
++  '';
++
++  cmakeFlags =
++    [ "-DARCH=default" ]
++    ++ lib.optional trezorSupport [
++      # fix build on recent gcc versions
++      "-DCMAKE_CXX_FLAGS=-fpermissive"
++    ];
++
++  desktopItem = makeDesktopItem {
++    name = "monero-wallet-gui";
++    exec = "monero-wallet-gui";
++    icon = "monero";
++    desktopName = "Monero";
++    genericName = "Wallet";
++    categories = [
++      "Network"
++      "Utility"
++    ];
++  };
++
++  postInstall = ''
++    # install desktop entry
++    install -Dm644 -t $out/share/applications \
++      ${desktopItem}/share/applications/*
++
++    # install icons
++    for n in 16 24 32 48 64 96 128 256; do
++      size=$n"x"$n
++      install -Dm644 \
++        $src/images/appicons/$size.png \
++        $out/share/icons/hicolor/$size/apps/monero.png
++    done;
++  '';
++
++  meta = {
++    description = "Private, secure, untraceable currency";
++    homepage = "https://getmonero.org/";
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ rnhmjoj ];
++    mainProgram = "monero-wallet-gui";
++  };
++}
+diff --git a/pkgs/by-name/mo/monero-gui/use-system-libquirc.patch b/pkgs/by-name/mo/monero-gui/use-system-libquirc.patch
+new file mode 100644
+index 000000000000..b60057294b10
+--- /dev/null
++++ b/pkgs/by-name/mo/monero-gui/use-system-libquirc.patch
+@@ -0,0 +1,37 @@
++diff --git a/src/QR-Code-scanner/CMakeLists.txt b/src/QR-Code-scanner/CMakeLists.txt
++index 15e288df..2e9b3305 100644
++--- a/src/QR-Code-scanner/CMakeLists.txt
+++++ b/src/QR-Code-scanner/CMakeLists.txt
++@@ -1,11 +1,18 @@
+++find_library(QUIRC_LIBRARY quirc REQUIRED)
+++find_path(QUIRC_INCLUDE_DIR quirc.h REQUIRED)
+++
++ add_library(qrdecoder STATIC
++     Decoder.cpp
++ )
+++target_include_directories(qrdecoder
+++    PUBLIC
+++        ${QUIRC_INCLUDE_DIR}
+++)
++ target_link_libraries(qrdecoder
++     PUBLIC
++         Qt5::Gui
++     PRIVATE
++-        quirc
+++        ${QUIRC_LIBRARY}
++ )
++ 
++ if(WITH_SCANNER)
++diff --git a/src/QR-Code-scanner/Decoder.cpp b/src/QR-Code-scanner/Decoder.cpp
++index 1bb99140..353ca189 100644
++--- a/src/QR-Code-scanner/Decoder.cpp
+++++ b/src/QR-Code-scanner/Decoder.cpp
++@@ -30,7 +30,7 @@
++ 
++ #include <limits>
++ 
++-#include "quirc.h"
+++#include <quirc.h>
++ 
++ QrDecoder::QrDecoder()
++     : m_qr(quirc_new())
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6215f373cde0..e85982fcc56f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14846,8 +14846,6 @@ with pkgs;
  
-@@ -40,22 +40,17 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "monero-cli";
--  version = "0.18.3.4";
-+  version = "0.18.4.0";
+   ledger-agent = with python3Packages; toPythonApplication ledger-agent;
  
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero";
-     rev = "v${version}";
--    hash = "sha256-nDiFJjhsISYM8kTgJUaPYL44iyccnz5+Pd5beBh+lsM=";
-+    hash = "sha256-0byMtX2f+8FqNhLPN1oLxIUTWg5RSbHfwiL8pUIAcgQ=";
-   };
+-  monero-gui = libsForQt5.callPackage ../applications/blockchains/monero-gui { };
+-
+   napari = with python3Packages; toPythonApplication napari;
  
-   patches = [
-     ./use-system-libraries.patch
--    # https://github.com/monero-project/monero/pull/9462
--    (fetchpatch2 {
--      url = "https://github.com/monero-project/monero/commit/65568d3a884857ce08d1170f5801a6891a5c187c.patch?full_index=1";
--      hash = "sha256-Btuy69y02UyVMmsOiCRPZhM7qW5+FRNujOZjNMRdACQ=";
--    })
-   ];
- 
-   postPatch = ''
-@@ -88,7 +83,7 @@ stdenv.mkDerivation rec {
-       python3
-       hidapi
-       libusb1
--      protobuf
-+      protobuf_21
-     ]
-     ++ lib.optionals (trezorSupport && stdenv.hostPlatform.isLinux) [ udev ];
- 
-@@ -99,6 +94,7 @@ stdenv.mkDerivation rec {
-       # required by monero-gui
-       "-DBUILD_GUI_DEPS=ON"
-       "-DReadline_ROOT_DIR=${readline.dev}"
-+      "-Wno-dev"
-     ]
-     ++ lib.optional stdenv.hostPlatform.isDarwin "-DBoost_USE_MULTITHREADED=OFF"
-     ++ lib.optional trezorSupport [
-diff --git a/pkgs/by-name/mo/monero-cli/use-system-libraries.patch b/pkgs/by-name/mo/monero-cli/use-system-libraries.patch
-index adb41fb4ac25..33dc84018bcb 100644
---- a/pkgs/by-name/mo/monero-cli/use-system-libraries.patch
-+++ b/pkgs/by-name/mo/monero-cli/use-system-libraries.patch
-@@ -1,8 +1,8 @@
- diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
--index 5b7f69a56..cc4b0a346 100644
-+index 538e4d215..cc4b0a346 100644
- --- a/external/CMakeLists.txt
- +++ b/external/CMakeLists.txt
--@@ -35,25 +35,14 @@
-+@@ -35,26 +35,14 @@
-  # ...except for FreeBSD, because FreeBSD is a special case that doesn't play well with
-  # others.
-  
-@@ -10,6 +10,7 @@ index 5b7f69a56..cc4b0a346 100644
- -
- -message(STATUS "Using in-tree miniupnpc")
- -set(UPNPC_NO_INSTALL TRUE CACHE BOOL "Disable miniupnp installation" FORCE)
-+-set(UPNPC_BUILD_SHARED OFF CACHE BOOL "Disable building shared library" FORCE)
- -add_subdirectory(miniupnp/miniupnpc)
- -set_property(TARGET libminiupnpc-static PROPERTY FOLDER "external")
- -set_property(TARGET libminiupnpc-static PROPERTY POSITION_INDEPENDENT_CODE ON)
-@@ -34,13 +35,13 @@ index 5b7f69a56..cc4b0a346 100644
-  
-  if(NOT UNBOUND_INCLUDE_DIR)
-    die("Could not find libunbound")
--@@ -69,4 +58,3 @@ endif()
-+@@ -70,4 +58,3 @@ endif()
-  add_subdirectory(db_drivers)
-  add_subdirectory(easylogging++)
-  add_subdirectory(qrcodegen)
- -add_subdirectory(randomx EXCLUDE_FROM_ALL)
- diff --git a/src/p2p/net_node.inl b/src/p2p/net_node.inl
--index 71f5393e8..bb48083d0 100644
-+index 884a7b5fc..24c10334e 100644
- --- a/src/p2p/net_node.inl
- +++ b/src/p2p/net_node.inl
- @@ -60,9 +60,9 @@
+   nano-wallet = libsForQt5.callPackage ../applications/blockchains/nano-wallet { };

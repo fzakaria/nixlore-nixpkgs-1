@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 138.0b9 -> 139.0b4
-Date: Tue, 06 May 2025 20:47:38 +0000
-Message-ID: <404691.c2855936560@nixpkgs.nixlore.dev>
+Date: Tue, 06 May 2025 20:47:40 +0000
+Message-ID: <404691.c2855936643@nixpkgs.nixlore.dev>
 In-Reply-To: <404691@nixpkgs.nixlore.dev>
 References: <404691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404691#issuecomment-2855936560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404691#issuecomment-2855936643
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

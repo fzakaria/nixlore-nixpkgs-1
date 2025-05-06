@@ -1,60 +1,53 @@
-From: "emilylange" <git@emilylange.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_24: backport CL662496 to fix segfault at runtime
-Date: Tue, 06 May 2025 14:20:31 +0000
-Message-ID: <404652.patch.3595707ca45a@nixpkgs.nixlore.dev>
-In-Reply-To: <404652@nixpkgs.nixlore.dev>
-References: <404652@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/84] home-assistant: 2025.4.4 -> 2025.5.0
+Date: Tue, 06 May 2025 14:22:20 +0000
+Message-ID: <404653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404652/commits/3595707ca45aee12998dea7f19dc3d3a3c671778
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch has been merged upstream and will be part of the next Go 1.24
-release.
+https://www.home-assistant.io/blog/2025/05/07/release-20255
 
-Fedora 42 did the same in https://src.fedoraproject.org/rpms/golang/c/782a5318128373eddf80085ee2898a4dd9eb5654?branch=rawhide
+## Things done
 
-See https://go-review.googlesource.com/c/go/+/662496
-and https://github.com/golang/go/issues/73141
-and https://github.com/golang/go/issues/73144
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Fixes https://github.com/NixOS/nixpkgs/issues/392815 (and possibly a lot
-more that haven't been reported yet).
+closes https://github.com/NixOS/nixpkgs/pull/397998
+closes https://github.com/NixOS/nixpkgs/pull/403988
+closes https://github.com/NixOS/nixpkgs/pull/403816
+closes https://github.com/NixOS/nixpkgs/pull/391660
+closes https://github.com/NixOS/nixpkgs/pull/402650
+
 ---
- pkgs/development/compilers/go/1.24.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-index 6991b06118b6..b749a755db7f 100644
---- a/pkgs/development/compilers/go/1.24.nix
-+++ b/pkgs/development/compilers/go/1.24.nix
-@@ -12,6 +12,7 @@
-   testers,
-   skopeo,
-   buildGo124Module,
-+  fetchpatch2,
- }:
- 
- let
-@@ -49,6 +50,18 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   patches = [
-+    # Backport "runtime: cleanup M vgetrandom state before dropping P" (CL 662496)
-+    # to fix segfault in Go 1.24.
-+    # https://go-review.googlesource.com/c/go/+/662496
-+    # https://github.com/golang/go/issues/73141
-+    # https://github.com/golang/go/issues/73144
-+    # https://github.com/NixOS/nixpkgs/issues/392815
-+    (fetchpatch2 {
-+      name = "backport-cleanup-M-vgetrandom-state-before-dropping-P.patch";
-+      url = "https://go.googlesource.com/go/+/0ab64e2caad9c09f6db3de23898a2294b07b9fd3^!?format=TEXT";
-+      decode = "base64 -d";
-+      hash = "sha256-XS4VACiMLaYxq1i3Wy26x0ifD9HoYajg7v4/RX42dsA=";
-+    })
-     (replaceVars ./iana-etc-1.17.patch {
-       iana = iana-etc;
-     })
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404653
+base-commit: f7ff8c60f4b8e411fe192f90bed4abd0bf2f4ee5

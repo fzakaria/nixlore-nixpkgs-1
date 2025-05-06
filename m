@@ -1,19 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rpy2: add zstd
-Date: Tue, 06 May 2025 14:30:01 +0000
-Message-ID: <403646.c2854793564@nixpkgs.nixlore.dev>
-In-Reply-To: <403646@nixpkgs.nixlore.dev>
-References: <403646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] laurel: 0.7.0 -> 0.7.2
+Date: Tue, 06 May 2025 14:39:53 +0000
+Message-ID: <403627.merged.1746542393@nixpkgs.nixlore.dev>
+In-Reply-To: <403627@nixpkgs.nixlore.dev>
+References: <403627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403646#issuecomment-2854793564
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403627
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@b-rodrigues The line below is enough to report an upstream bug (I haven't seen it before). Thanks!
-
-```
-sage -t --long --warn-long 30.0 --random-seed=191821661734391574338507465572033333578 /nix/store/2rz1qz2q2f1yyyifhch1mrfrrqq26h9k-sage-src-10.6/src/sage/rings/factorint_pari.pyx  # 1 doctest failed
-```
+Merged into master as b410fabf444a936d8a8b18aadea5cfe87cc806eb.

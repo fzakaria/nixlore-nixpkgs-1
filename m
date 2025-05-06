@@ -1,26 +1,24 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 3.9.4 -> 3.9.6
-Date: Tue, 06 May 2025 19:44:49 +0000
-Message-ID: <404728.c2855756329@nixpkgs.nixlore.dev>
-In-Reply-To: <404728@nixpkgs.nixlore.dev>
-References: <404728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/check-maintainers-sorted: drop and replace with keep-sorted
+Date: Tue, 06 May 2025 19:45:05 +0000
+Message-ID: <404725.c2855756858@nixpkgs.nixlore.dev>
+In-Reply-To: <404725@nixpkgs.nixlore.dev>
+References: <404725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404728#issuecomment-2855756329
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404725#issuecomment-2855756858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404728`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scalafmt
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-404725-to-release-24.11 origin/release-24.11
+cd .worktree/backport-404725-to-release-24.11
+git switch --create backport-404725-to-release-24.11
+git cherry-pick -x 224de839f1473399e894f1d11fc2b98bb4a14a59 d74522fef072c0155ca7ccf270c6ba888c302b99
+```

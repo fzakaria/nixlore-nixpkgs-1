@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komodo: 1.17.1 -> 1.17.5
-Date: Tue, 06 May 2025 07:46:16 +0000
-Message-ID: <401315.merged.1746517576@nixpkgs.nixlore.dev>
-In-Reply-To: <401315@nixpkgs.nixlore.dev>
-References: <401315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemat: init at 0.4.0
+Date: Tue, 06 May 2025 12:02:06 +0000
+Message-ID: <401101.c2854315613@nixpkgs.nixlore.dev>
+In-Reply-To: <401101@nixpkgs.nixlore.dev>
+References: <401101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401315
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401101#issuecomment-2854315613
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8edb045bd92ada0e6a3e92972c4b7808a362d3c6.
+I've had no experience with update scripts and have not found any relevant (up to date) documentation. Could you please provide me some?

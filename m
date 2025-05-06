@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.114.1 -> 1.116.0
-Date: Tue, 06 May 2025 01:19:41 +0000
-Message-ID: <404440.c2852916927@nixpkgs.nixlore.dev>
-In-Reply-To: <404440@nixpkgs.nixlore.dev>
-References: <404440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.latex2mathml: 3.77.0 -> 3.78.0, clean up meta
+Date: Tue, 06 May 2025 01:20:27 +0000
+Message-ID: <404508.r2816527465@nixpkgs.nixlore.dev>
+In-Reply-To: <404508@nixpkgs.nixlore.dev>
+References: <404508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404440#issuecomment-2852916927
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404508#pullrequestreview-2816527465
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

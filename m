@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: more accurate pandoc availability check
-Date: Tue, 06 May 2025 10:40:47 +0000
-Message-ID: <404599.c2854094450@nixpkgs.nixlore.dev>
-In-Reply-To: <404599@nixpkgs.nixlore.dev>
-References: <404599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripe-atlas-tools: fix build
+Date: Tue, 06 May 2025 10:50:02 +0000
+Message-ID: <404607.c2854122280@nixpkgs.nixlore.dev>
+In-Reply-To: <404607@nixpkgs.nixlore.dev>
+References: <404607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404599#issuecomment-2854094450
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404607#issuecomment-2854122280
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is indeed the correct way to do it, though I wonder whether we should expose this as a purpose built function from `ghc.passthru` so this snippet doesn't need to be duplicated everywhere?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404607`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ripe-atlas-tools
+- ripe-atlas-tools.dist

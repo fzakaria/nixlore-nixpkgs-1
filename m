@@ -1,18 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Keyhenge" <Keyhenge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: mkDerivation rec {} -> mkDerivation (finalAttrs: {})
-Date: Tue, 06 May 2025 13:22:40 +0000
-Message-ID: <404265.c2854569511@nixpkgs.nixlore.dev>
-In-Reply-To: <404265@nixpkgs.nixlore.dev>
-References: <404265@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.akregator: Internal Browser Renderer Is Blank/Corrupted
+Date: Tue, 06 May 2025 13:25:14 +0000
+Message-ID: <404277.c2854577444@nixpkgs.nixlore.dev>
+In-Reply-To: <404277@nixpkgs.nixlore.dev>
+References: <404277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404265#issuecomment-2854569511
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404277#issuecomment-2854577444
+X-GitHub-Login: Keyhenge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> see also the discussions on #293452
-
-Well I didn't know there was an ongoing automation effort :sweat_smile: 
-Maybe this isn't going to be a long pr chain after all!
+Related, as qutebrowser uses qtwebengine as well and has the same issues (appears blank) on my machine: https://github.com/qutebrowser/qutebrowser/issues/8535
+At least there, I can use the workaround of disabling GBM rendering via `QTWEBENGINE_FORCE_USE_GBM=0` and falling back to Vulkan rendering, not sure if Akregator has the same/something similar.

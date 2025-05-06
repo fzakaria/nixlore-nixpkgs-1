@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httm: 0.46.10 -> 0.47.0
-Date: Tue, 06 May 2025 20:35:30 +0000
-Message-ID: <404566.merged.1746563730@nixpkgs.nixlore.dev>
-In-Reply-To: <404566@nixpkgs.nixlore.dev>
-References: <404566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.infoblox: 2.9.0 -> 2.10.0
+Date: Tue, 06 May 2025 20:35:36 +0000
+Message-ID: <404565.r2819577416@nixpkgs.nixlore.dev>
+In-Reply-To: <404565@nixpkgs.nixlore.dev>
+References: <404565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404565#pullrequestreview-2819577416
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bfe7e414661f08d4a973897577b906224356404.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

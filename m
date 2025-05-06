@@ -1,39 +1,63 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/59] python3Packages.latex2mathml: clean up meta
-Date: Tue, 06 May 2025 04:49:09 +0000
-Message-ID: <404557.patch.49e8a93af338@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/59] evcc: 0.203.4 -> 0.203.5
+Date: Tue, 06 May 2025 04:49:10 +0000
+Message-ID: <404557.patch.773e792d859c@nixpkgs.nixlore.dev>
 In-Reply-To: <404557@nixpkgs.nixlore.dev>
 References: <404557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/49e8a93af338e839cca557510a065f569b93db2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404557/commits/773e792d859c1b78d4c1a33801eeb4ba7ca74ee0
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/evcc-io/evcc/releases/tag/0.203.5
 ---
- pkgs/development/python-modules/latex2mathml/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ev/evcc/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/latex2mathml/default.nix b/pkgs/development/python-modules/latex2mathml/default.nix
-index a7efb6665205..bbc45d55b25c 100644
---- a/pkgs/development/python-modules/latex2mathml/default.nix
-+++ b/pkgs/development/python-modules/latex2mathml/default.nix
-@@ -38,12 +38,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
+index 1b077ac62b02..07cdb76523ea 100644
+--- a/pkgs/by-name/ev/evcc/package.nix
++++ b/pkgs/by-name/ev/evcc/package.nix
+@@ -17,16 +17,16 @@
+ }:
  
-   pythonImportsCheck = [ "latex2mathml" ];
+ let
+-  version = "0.203.4";
++  version = "0.203.5";
  
--  meta = with lib; {
-+  meta = {
-     description = "Pure Python library for LaTeX to MathML conversion";
-     homepage = "https://github.com/roniemartinez/latex2mathml";
--    changelog = "https://github.com/roniemartinez/latex2mathml/releases/tag/${version}";
--    license = licenses.mit;
-+    changelog = "https://github.com/roniemartinez/latex2mathml/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-     mainProgram = "latex2mathml";
--    maintainers = with maintainers; [ sfrijters ];
-+    maintainers = with lib.maintainers; [ sfrijters ];
+   src = fetchFromGitHub {
+     owner = "evcc-io";
+     repo = "evcc";
+     tag = version;
+-    hash = "sha256-b171SajnGf9WZ7EID+cAWvmr9cKGclIW1cvjG8pyrgs=";
++    hash = "sha256-xU8vSYn8+Z4bmpHKYJ+tBo5CtHhO60TXaEYP/Z5bbrI=";
    };
- }
+ 
+-  vendorHash = "sha256-nD4585oOE8QCz+EulvJsy5VHqqQShc+BS9ravUGZPGU=";
++  vendorHash = "sha256-FTVXjYMv5ReFie6mJfolQzR3bb0wcxaCkZDV772HroA=";
+ 
+   commonMeta = with lib; {
+     license = licenses.mit;
+@@ -52,7 +52,7 @@ buildGo124Module rec {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-5d6GoFrNgMV6Teb9/cE8MYrO7FowlZfwcGxHjsymQWM=";
++    hash = "sha256-2hmW7+wKSZl1tDxw5GBCpc8arDMb1e7qsPSdWFE+F2c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -82,8 +82,8 @@ buildGo124Module rec {
+   ];
+ 
+   ldflags = [
+-    "-X github.com/evcc-io/evcc/server.Version=${version}"
+-    "-X github.com/evcc-io/evcc/server.Commit=${src.tag}"
++    "-X github.com/evcc-io/evcc/util.Version=${version}"
++    "-X github.com/evcc-io/evcc/util.Commit=${src.tag}"
+     "-s"
+     "-w"
+   ];

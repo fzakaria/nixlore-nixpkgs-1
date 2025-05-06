@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/84] home-assistant-custom-components.volvo_cars: 1.5.1 -> 1.5.3
-Date: Tue, 06 May 2025 14:23:32 +0000
-Message-ID: <404653.patch.16e5d53404de@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/84] home-assistant-custom-components.xiaomi_miot: 1.0.17 -> 1.0.18
+Date: Tue, 06 May 2025 14:23:33 +0000
+Message-ID: <404653.patch.87f3f9e34875@nixpkgs.nixlore.dev>
 In-Reply-To: <404653@nixpkgs.nixlore.dev>
 References: <404653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/16e5d53404de9ee95e2388f8a477f0327812bd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653/commits/87f3f9e3487570b4eb9ca3e2942d50a0e802ea9e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thomasddn/ha-volvo-cars/releases/tag/v1.5.2
-https://github.com/thomasddn/ha-volvo-cars/releases/tag/v1.5.3
+https://github.com/al-one/hass-xiaomi-miot/releases/tag/v1.0.18
 ---
- .../home-assistant/custom-components/volvo_cars/package.nix   | 4 ++--
+ .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix b/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
-index ccabb0c55eaf..7934cb9bb2b7 100644
---- a/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+index 99f3845722b5..271f860592e8 100644
+--- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+@@ -11,13 +11,13 @@
  buildHomeAssistantComponent rec {
-   owner = "thomasddn";
-   domain = "volvo_cars";
--  version = "1.5.1";
-+  version = "1.5.3";
+   owner = "al-one";
+   domain = "xiaomi_miot";
+-  version = "1.0.17";
++  version = "1.0.18";
  
    src = fetchFromGitHub {
-     owner = "thomasddn";
-     repo = "ha-volvo-cars";
-     tag = "v${version}";
--    hash = "sha256-UG/anp9ThEOQsRWraTayuyx6kS9r2vTH/8Bak4ZzYzo";
-+    hash = "sha256-f7+RBAOkNUVJ4P/B/cMK7eGFrTnn8TGsC26vfSHc8Z4=";
+     owner = "al-one";
+     repo = "hass-xiaomi-miot";
+     rev = "v${version}";
+-    hash = "sha256-jiskzH2MsddF1rdCnrdJyALQQxFrFUBpOjdR/zbTxh0=";
++    hash = "sha256-eKh3oa/dPmOIywdTkRhItzP4LQNLguNDfkQWMJjQkpo=";
    };
  
-   meta = with lib; {
+   dependencies = [

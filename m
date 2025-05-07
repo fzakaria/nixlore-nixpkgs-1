@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yeahconsole: fix platforms, modernize
-Date: Wed, 07 May 2025 20:33:27 +0000
-Message-ID: <404539.rc2078450396@nixpkgs.nixlore.dev>
-In-Reply-To: <404539.patch.3533cf2e4f25@nixpkgs.nixlore.dev>
-References: <404539@nixpkgs.nixlore.dev> <404539.patch.3533cf2e4f25@nixpkgs.nixlore.dev>
+Date: Wed, 07 May 2025 20:34:45 +0000
+Message-ID: <404539.rc2078452012@nixpkgs.nixlore.dev>
+In-Reply-To: <404539.rc2078450396@nixpkgs.nixlore.dev>
+References: <404539@nixpkgs.nixlore.dev> <404539.rc2078450396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404539#discussion_r2078450396
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404539#discussion_r2078452012
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = lib.platforms.all;
 > +    platforms = lib.platforms.linux;
 
-Is there something the fundamentally prevents this running on BSD? If not, it's probably more appropriate to instead just mark it as `broken` on darwin (darwin can hypothetically run X of course)
+I'm not sure. I don't have a BSD system to test.

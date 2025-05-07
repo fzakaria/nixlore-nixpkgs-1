@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/37] azure-cli-extensions.front-door: 1.2.0 -> 1.3.0
-Date: Wed, 07 May 2025 06:46:08 +0000
-Message-ID: <404857.patch.8c7689f846f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/37] azure-cli-extensions.customlocation: 0.1.3 -> 0.1.4
+Date: Wed, 07 May 2025 06:46:09 +0000
+Message-ID: <404857.patch.7c28c4415dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <404857@nixpkgs.nixlore.dev>
 References: <404857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/8c7689f846f41f9837accf0cd84921abe13f8490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/7c28c4415dcfe25f1821dd0884fd20d3be91425c
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 0d8c04145a02..6a7eba292a64 100644
+index 6a7eba292a64..5266c003ab6b 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -463,9 +463,9 @@
+@@ -267,9 +267,9 @@
    },
-   "front-door": {
-     "pname": "front-door",
--    "version": "1.2.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/front_door-1.2.0-py3-none-any.whl",
--    "hash": "sha256-Iyunss0kJA1Ohtgg5fp4oRFDs6Yk7ZU6NFEhBQDt++A=",
-+    "version": "1.3.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/front_door-1.3.0-py3-none-any.whl",
-+    "hash": "sha256-kJXpPk8IfhFbVbInxaBLq894/nzyxalvVZQkQ37PTRk=",
-     "description": "Manage networking Front Doors"
+   "customlocation": {
+     "pname": "customlocation",
+-    "version": "0.1.3",
+-    "url": "https://arcplatformcliextprod.z13.web.core.windows.net/customlocation-0.1.3-py2.py3-none-any.whl",
+-    "hash": "sha256-XjZDWxqB3iXnTnDEXCrJ+YBlE4w1BQ8pIQrkDBhITig=",
++    "version": "0.1.4",
++    "url": "https://arcplatformcliextprod.z13.web.core.windows.net/customlocation-0.1.4-py2.py3-none-any.whl",
++    "hash": "sha256-4Ou6/8XRwH5c1hXZy54hJE7fxEeyjLAYcTmhGNyIkrc=",
+     "description": "Microsoft Azure Command-Line Tools Customlocation Extension"
    },
-   "fzf": {
+   "databox": {

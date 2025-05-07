@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyezviz: 0.2.2.4a -> 0.2.2.4
-Date: Mon, 28 Apr 2025 17:38:02 +0000
-Message-ID: <364186.closed.1745861882@nixpkgs.nixlore.dev>
-In-Reply-To: <364186@nixpkgs.nixlore.dev>
-References: <364186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: exclude apple code signatures when unpacking DMG with 7zz
+Date: Wed, 07 May 2025 05:12:40 +0000
+Message-ID: <364450.r2820367539@nixpkgs.nixlore.dev>
+In-Reply-To: <364450@nixpkgs.nixlore.dev>
+References: <364450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364186
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364450#pullrequestreview-2820367539
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+This fixes Joplin Desktop on `aarch64-darwin` for me
+
+Reviewed-by: Enzime <Enzime@users.noreply.github.com>

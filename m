@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/37] azure-cli-extensions.image-copy-extension: 1.0.1 -> 1.0.2
-Date: Wed, 07 May 2025 06:46:29 +0000
-Message-ID: <404857.patch.dee24c66cb14@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/37] azure-cli-extensions.ip-group: 0.1.2 -> 1.0.1
+Date: Wed, 07 May 2025 06:46:30 +0000
+Message-ID: <404857.patch.86f935089981@nixpkgs.nixlore.dev>
 In-Reply-To: <404857@nixpkgs.nixlore.dev>
 References: <404857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/dee24c66cb14118033112a70aabcc1906a839b26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/86f935089981cf45fb9c0b3085042e52e3de23dd
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 7539dbbc226d..219618b4660a 100644
+index 219618b4660a..b2e2e56fb0fb 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -540,9 +540,9 @@
+@@ -582,9 +582,9 @@
    },
-   "image-copy-extension": {
-     "pname": "image-copy-extension",
--    "version": "1.0.1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/image_copy_extension-1.0.1-py2.py3-none-any.whl",
--    "hash": "sha256-XYMjEh5KX8bdlXXEBhasDLjDZx7DvFK2jDmwTnZPZZQ=",
-+    "version": "1.0.2",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/image_copy_extension-1.0.2-py2.py3-none-any.whl",
-+    "hash": "sha256-POLkBXJTiA9mZ8ezYUJDcl3/CSClNdffYBcQbJTbolY=",
-     "description": "Support for copying managed vm images between regions"
+   "ip-group": {
+     "pname": "ip-group",
+-    "version": "0.1.2",
+-    "url": "https://azurecliprod.blob.core.windows.net/cli-extensions/ip_group-0.1.2-py2.py3-none-any.whl",
+-    "hash": "sha256-r7otiophKGO2P1BNbP9tVZYQuWHkx33C/Um5/gPsZ6I=",
++    "version": "1.0.1",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/ip_group-1.0.1-py2.py3-none-any.whl",
++    "hash": "sha256-d/Yzd3mdYssQDJO9kSTZKHC2hY4OleQ1XQf1pLDfax0=",
+     "description": "Microsoft Azure Command-Line Tools IpGroup Extension"
    },
-   "image-gallery": {
+   "k8s-extension": {

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/37] azure-cli-extensions.amg: 2.5.5 -> 2.6.0
-Date: Wed, 07 May 2025 06:46:28 +0000
-Message-ID: <404857.patch.114f9ca84b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/37] azure-cli-extensions.image-copy-extension: 1.0.1 -> 1.0.2
+Date: Wed, 07 May 2025 06:46:29 +0000
+Message-ID: <404857.patch.dee24c66cb14@nixpkgs.nixlore.dev>
 In-Reply-To: <404857@nixpkgs.nixlore.dev>
 References: <404857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/114f9ca84b5edb3220d6e53ee3a63effbc07d843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/dee24c66cb14118033112a70aabcc1906a839b26
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 1bf43f464cb0..7539dbbc226d 100644
+index 7539dbbc226d..219618b4660a 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -78,9 +78,9 @@
+@@ -540,9 +540,9 @@
    },
-   "amg": {
-     "pname": "amg",
--    "version": "2.5.5",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/amg-2.5.5-py3-none-any.whl",
--    "hash": "sha256-uCgv54CC2Ed5coMxxWbX1OQLbFNYIh8gRnYM87U/9WU=",
-+    "version": "2.6.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/amg-2.6.0-py3-none-any.whl",
-+    "hash": "sha256-I8WRrhs2VdqwpIuT5fqPeITwvfy14X3hWZLFN5IEz80=",
-     "description": "Microsoft Azure Command-Line Tools Azure Managed Grafana Extension"
+   "image-copy-extension": {
+     "pname": "image-copy-extension",
+-    "version": "1.0.1",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/image_copy_extension-1.0.1-py2.py3-none-any.whl",
+-    "hash": "sha256-XYMjEh5KX8bdlXXEBhasDLjDZx7DvFK2jDmwTnZPZZQ=",
++    "version": "1.0.2",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/image_copy_extension-1.0.2-py2.py3-none-any.whl",
++    "hash": "sha256-POLkBXJTiA9mZ8ezYUJDcl3/CSClNdffYBcQbJTbolY=",
+     "description": "Support for copying managed vm images between regions"
    },
-   "amlfs": {
+   "image-gallery": {

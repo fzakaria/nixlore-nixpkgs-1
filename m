@@ -1,27 +1,49 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
-Date: Wed, 07 May 2025 20:23:23 +0000
-Message-ID: <404973.rc2078436657@nixpkgs.nixlore.dev>
-In-Reply-To: <404973.rc2078424774@nixpkgs.nixlore.dev>
-References: <404973@nixpkgs.nixlore.dev> <404973.rc2078424774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] r53-ddns: 1.1.0 -> 1.3.0
+Date: Wed, 07 May 2025 20:25:37 +0000
+Message-ID: <405048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078436657
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405048
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -127,30 +143,53 @@ let
-> [...]
->          releasesModule = ../development/cuda-modules/tensorrt/releases.nix;
->          shimsFn = ../development/cuda-modules/tensorrt/shims.nix;
-> -        fixupFn = ../development/cuda-modules/tensorrt/fixup.nix;
->        })
-> -      (callPackage ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion; })
-> -      (callPackage ../development/cuda-modules/cuda-library-samples/extension.nix { })
-> +      (import ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion lib stdenv; })
-> +      (import ../development/cuda-modules/cuda-library-samples/extension.nix { inherit lib stdenv; })
+Bumped r53-ddns from 1.1 to 1.3 and updated the module accordingly to add an option for the new flag.
 
-Why convert them to `import`? Because we benefit directly from import caching, rather than hiding `import` inside of a `callPackage`.
+New flag is not a breaking change, and tested both the module and the package on my server.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405048
+base-commit: 5da2cb42752803610c597f8eec20f91c52463a00

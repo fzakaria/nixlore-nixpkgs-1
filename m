@@ -1,21 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: patch shebang in build script
-Date: Wed, 07 May 2025 21:34:02 +0000
-Message-ID: <404992.r2823263941@nixpkgs.nixlore.dev>
-In-Reply-To: <404992@nixpkgs.nixlore.dev>
-References: <404992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.76.0 -> 0.76.1
+Date: Wed, 07 May 2025 21:34:13 +0000
+Message-ID: <404861.r2823264230@nixpkgs.nixlore.dev>
+In-Reply-To: <404861@nixpkgs.nixlore.dev>
+References: <404861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404992#pullrequestreview-2823263941
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404861#pullrequestreview-2823264230
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-builds as expected with
-`nix shell github:nixos/nixpkgs?ref=pull/404992/head#odin`
-
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

@@ -1,17 +1,34 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdl2-compat: minor improvements
-Date: Wed, 07 May 2025 17:16:27 +0000
-Message-ID: <404501.c2859416048@nixpkgs.nixlore.dev>
-In-Reply-To: <404501@nixpkgs.nixlore.dev>
-References: <404501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: deprecate strip
+Date: Wed, 07 May 2025 17:18:19 +0000
+Message-ID: <404512.rc2078112865@nixpkgs.nixlore.dev>
+In-Reply-To: <404512.patch.98313e2b81c0@nixpkgs.nixlore.dev>
+References: <404512@nixpkgs.nixlore.dev> <404512.patch.98313e2b81c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404501#issuecomment-2859416048
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404512#discussion_r2078112865
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah damn this has an awkward merge base...
+> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+> @@ -132,13 +132,22 @@ let
+> [...]
+> +    (lib.mkRemovedOptionModule [ "boot" "initrd" "systemd" "strip" ] ''
+> +      It only saved ~1MiB of initramfs size.
+> +
+> +      And potentially caused many issues by causing kernel modules to
+> +      be unloadable.
+> +    '')
+> +
+> +  ];
 
-Rebased onto nixos-unstable
+```suggestion
+    (lib.mkRemovedOptionModule [ "boot" "initrd" "systemd" "strip" ] ''
+      The option to strip ELF files in initrd has been removed.
+      It only saved ~1MiB of initramfs size, but caused a few issues
+      like unloadable kernel modules.
+    '')
+  ];
+```

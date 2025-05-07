@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.docling-serve: 0.8.0 -> 0.10.1
-Date: Wed, 07 May 2025 13:11:56 +0000
-Message-ID: <404909.merged.1746623516@nixpkgs.nixlore.dev>
-In-Reply-To: <404909@nixpkgs.nixlore.dev>
-References: <404909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
+Date: Wed, 07 May 2025 13:12:26 +0000
+Message-ID: <404906.r2821701434@nixpkgs.nixlore.dev>
+In-Reply-To: <404906@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404909
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#pullrequestreview-2821701434
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f303c2b3fd36dc6431ab8b005907a87264c3bc68.
+Approved.
+
+It builds and runs on `aarch64-darwin`, I logged in just fine. Diff looks alright to me.
+
+Reviewed-by: usertam <usertam@users.noreply.github.com>

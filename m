@@ -1,55 +1,20 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sudo-rs: cleanup
-Date: Wed, 07 May 2025 18:41:24 +0000
-Message-ID: <405013.patch.7bc3861c8810@nixpkgs.nixlore.dev>
-In-Reply-To: <405013@nixpkgs.nixlore.dev>
-References: <405013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/84] home-assistant: 2025.4.4 -> 2025.5.0
+Date: Wed, 07 May 2025 18:42:04 +0000
+Message-ID: <404653.c2859858887@nixpkgs.nixlore.dev>
+In-Reply-To: <404653@nixpkgs.nixlore.dev>
+References: <404653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405013/commits/7bc3861c8810391cdd7eb81a08e17d32b1b6b969
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653#issuecomment-2859858887
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sudo-rs/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The following things should be packaged in order to maintain support for all components we currently support:
 
-diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-index 5c7a2cdfa4f5..ed9ec2611308 100644
---- a/pkgs/by-name/su/sudo-rs/package.nix
-+++ b/pkgs/by-name/su/sudo-rs/package.nix
-@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "trifectatechfoundation";
-     repo = "sudo-rs";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-vZv3IVSW6N0puoWJBYQPmNntgHPt9SPV07TEuWN/bHw=";
-   };
-   useFetchCargoVendor = true;
-@@ -79,19 +79,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     tests = nixosTests.sudo-rs;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Memory safe implementation of sudo and su";
-     homepage = "https://github.com/trifectatechfoundation/sudo-rs";
-     changelog = "${finalAttrs.meta.homepage}/blob/v${finalAttrs.version}/CHANGELOG.md";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       asl20
-       mit
-     ];
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       nicoo
-       rvdp
-     ];
-     mainProgram = "sudo";
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
- })
+* [x] googlemaps was replaced with [google-maps-routing](https://pypi.org/project/google-maps-routing/)
+      cc @Scriptkiddi 
+* [x] pymelcloud was replaced with [python-melcloud](https://pypi.org/project/python-melcloud/)
+      cc @fabaff

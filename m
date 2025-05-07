@@ -1,19 +1,27 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: split xess derivation into a separate package
-Date: Wed, 07 May 2025 23:58:38 +0000
-Message-ID: <404923.r2823497711@nixpkgs.nixlore.dev>
-In-Reply-To: <404923@nixpkgs.nixlore.dev>
-References: <404923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 23:58:54 +0000
+Message-ID: <404973.rc2078679135@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078651406@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078651406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404923#pullrequestreview-2823497711
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078679135
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -20,13 +20,35 @@
+> [...]
+> +
+> +  # Extension-building functions
+> +  mkMultiplexExtension = import ../development/cuda-modules/generic-builders/multiplex.nix;
+> +  mkCudaExtension = import ../development/cuda-modules/cuda/extension.nix;
+> +  mkCudaSamplesExtension = import ../development/cuda-modules/cuda-samples/extension.nix;
+> +  mkCudaLibrarySamplesExtension = import ../development/cuda-modules/cuda-library-samples/extension.nix;
+> +  mkCuTensorExtension = import ../development/cuda-modules/cutensor/extension.nix;
+> +  mkCuSparseLtExtension = import ../development/cuda-modules/cusparselt/extension.nix;
 
-Okay, LGTM
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Nix definitely could, it doesn't currently because that sort of functionality falls under the purview of an optimizing interpreter ;)

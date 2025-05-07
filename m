@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wine64Packages.{unstable,staging}: 10.5 -> 10.7
-Date: Wed, 07 May 2025 04:15:20 +0000
-Message-ID: <402028.c2856980208@nixpkgs.nixlore.dev>
-In-Reply-To: <402028@nixpkgs.nixlore.dev>
-References: <402028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiovodafone: 0.9.0 -> 0.11.0
+Date: Wed, 07 May 2025 06:24:33 +0000
+Message-ID: <401806.merged.1746599073@nixpkgs.nixlore.dev>
+In-Reply-To: <401806@nixpkgs.nixlore.dev>
+References: <401806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402028#issuecomment-2856980208
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401806
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything looks good to me, but I think we should wait until after the 25.05 release to merge since unstable/staging bumps are likely to include breaking changes.
+Merged into home-assistant as 0ddfde94d363c9d5317e4b8b6721e746319dc366.

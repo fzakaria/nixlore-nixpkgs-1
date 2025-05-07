@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
-Date: Wed, 07 May 2025 19:52:05 +0000
-Message-ID: <404973.rc2078374984@nixpkgs.nixlore.dev>
+Date: Wed, 07 May 2025 19:53:51 +0000
+Message-ID: <404973.rc2078378996@nixpkgs.nixlore.dev>
 In-Reply-To: <404973@nixpkgs.nixlore.dev>
 References: <404973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078374984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078378996
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/cuda-modules/fixups/cuda/cuda_nvcc.nix b/pkgs/development/cuda-modules/fixups/cuda/cuda_nvcc.nix
 > @@ -0,0 +1,77 @@
 > [...]
-> +    '';
+> +  # backend-stdenv.nix
 > +
-> +  # NOTE(@connorbaker):
-> +  # Though it might seem odd or counter-intuitive to add the setup hook to `propagatedBuildInputs` instead of
-> +  # `propagatedNativeBuildInputs`, it is necessary! If you move the setup hook from `propagatedBuildInputs` to
-> +  # `propagatedNativeBuildInputs`, it stops being propagated to downstream packages during their build because
-> +  # setup hooks in `propagatedNativeBuildInputs` are not designed to affect the runtime or build environment of
-> +  # dependencies; they are only meant to affect the build environment of the package that directly includes them.
+> +  postPatch =
+> +    let
+> +      nvvmReplace = lib.optionalString (cudaOlder "12.5") ''
+> +        --replace-fail \
+> +          '$(TOP)/$(_NVVM_BRANCH_)' \
+> +          "''${!outputBin}/nvvm" \
 
-I thought there used to be a different message here (talking about offsets), and I'm kind of confused by the new one. "only meant to affect the build environment of the package that directly includes them"?
+H'm, has this forward-slash always been here? Seems dangerous, unless we never put `nvvmReplace` last

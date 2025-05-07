@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: 1.32.1 -> 1.32.2
-Date: Wed, 07 May 2025 21:46:50 +0000
-Message-ID: <403392.merged.1746654410@nixpkgs.nixlore.dev>
-In-Reply-To: <403392@nixpkgs.nixlore.dev>
-References: <403392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.1.2504251709 -> 0.1.2504301751
+Date: Wed, 07 May 2025 21:57:48 +0000
+Message-ID: <403374.c2860487267@nixpkgs.nixlore.dev>
+In-Reply-To: <403374@nixpkgs.nixlore.dev>
+References: <403374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403392
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403374#issuecomment-2860487267
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 809637ecf66a34cd7dbfe7611838067e2e8321fa.
+@NickCao, can you merge if this looks good to you?

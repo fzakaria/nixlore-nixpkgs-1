@@ -1,34 +1,21 @@
-From: "noahgitsham" <noahgitsham@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baudline: fix source url 404
-Date: Wed, 07 May 2025 21:39:09 +0000
-Message-ID: <404933.c2860455418@nixpkgs.nixlore.dev>
-In-Reply-To: <404933@nixpkgs.nixlore.dev>
-References: <404933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papi: 7.0.1 -> 7.1.0
+Date: Wed, 07 May 2025 21:39:18 +0000
+Message-ID: <404624.r2823271899@nixpkgs.nixlore.dev>
+In-Reply-To: <404624@nixpkgs.nixlore.dev>
+References: <404624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404933#issuecomment-2860455418
-X-GitHub-Login: noahgitsham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404624#pullrequestreview-2823271899
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to run it and it failed like this:
-> 
-> ```
-> $ /nix/store/m0k0a15bvnrpv520mdhnyd95hg55lkmx-baudline-1.08/bin/baudline
-> could not open 10x20 font
-> could not open 5x7 font
-> X Error of failed request:  BadWindow (invalid Window parameter)
->   Major opcode of failed request:  3 (X_GetWindowAttributes)
->   Resource id in failed request:  0x0
->   Serial number of failed request:  509
->   Current serial number in output stream:  510
-> ```
-> 
-> I'm on NixOS 24.11 with GNOME.
-> 
-> @noahgitsham: Does it run for you?
+Approved.
 
-I believe this is a separate issue. I also get this error on Wayland, but yes it runs fine on X11.
+`nixpkgs-review` happy, nixos x86_64.
 
-Haven't looked too deep into it, but since it's closed-source, it's not very easy to. Hard to tell if this is an issue with Baudline, XWayland, NixOS, or a combination of the above.
+On aarch64-linux, the tests for `tasty-papi` fail: `Failed to add counter TOT_INS: Permission level does not permit operation [-15]`, but I guess that'll be a platform thing and the nix sandbox lacking the privileges.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

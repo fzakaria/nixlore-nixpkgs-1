@@ -1,33 +1,26 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
-Date: Wed, 07 May 2025 20:07:36 +0000
-Message-ID: <404973.rc2078401354@nixpkgs.nixlore.dev>
-In-Reply-To: <404973.rc2078390336@nixpkgs.nixlore.dev>
-References: <404973@nixpkgs.nixlore.dev> <404973.rc2078390336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverter: 1.7.0 -> 1.8.2
+Date: Wed, 07 May 2025 20:08:34 +0000
+Message-ID: <405038.c2860204510@nixpkgs.nixlore.dev>
+In-Reply-To: <405038@nixpkgs.nixlore.dev>
+References: <405038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078401354
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405038#issuecomment-2860204510
+X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/fixups/default.nix b/pkgs/development/cuda-modules/fixups/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +in
-> +foldlAttrs (
-> +  acc: fileName: fileType:
-> +  acc
-> +  // optionalAttrs (fileType == "directory") {
-> +    ${fileName} = mkFixups (./. + "/${fileName}");
-> +  }
-> +) { } (readDir ./.)
+## `nixpkgs-review` result
 
-I had considered that, but I like the grouping a lot because tells us where a package comes from and it mirrors the structure of `manifests`: https://github.com/ConnorBaker/cuda-packages/tree/main/pkgs/development/cuda-modules/manifests.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-EDIT: More words.
+Command: `nixpkgs-review pr 405038`
 
-These fixups need to be `callPackage`'d by the final CUDA package set scope. What I've currently got in mind involves keeping `fixups` as an attribute set of attribute sets where the values are file paths: https://github.com/ConnorBaker/cuda-packages/blob/7731ebdf397c5ce123571abf2dc41ebac86237d3/pkgs/top-level/cuda-packages.nix#L17. Since it depends only on `lib`, we can benefit from the import cache.
+---
+### `aarch64-darwin`
 
-I guess I could use `packagesFromDirectoryRecursive` to handle the actual traversal, but we'd need to replace the `callPackage` argument with something like `lib.const` (so it takes the path and an empty attribute set and returns the path) and potentially change the `newScope` argument.
+  :white_check_mark: 1 package built:
+
+- goverter

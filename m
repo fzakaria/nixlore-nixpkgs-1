@@ -1,39 +1,23 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libepoxy: propagate buildInputs
-Date: Wed, 07 May 2025 07:46:42 +0000
-Message-ID: <403479.c2857464865@nixpkgs.nixlore.dev>
-In-Reply-To: <403479@nixpkgs.nixlore.dev>
-References: <403479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
+Date: Wed, 07 May 2025 09:02:54 +0000
+Message-ID: <403126.c2857761896@nixpkgs.nixlore.dev>
+In-Reply-To: <403126@nixpkgs.nixlore.dev>
+References: <403126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403479#issuecomment-2857464865
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#issuecomment-2857761896
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sidenote: the correct fix to https://github.com/NixOS/nixpkgs/pull/403483 would have been to just add `libGL` to the `openGLSupport` section:
+With current HEAD I get 117 packages that build, and no breakages except for the four that are marked as broken:
 
-```diff
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 841415a4b6e2..5d9e7dafbb50 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -29,6 +29,7 @@
-   attr,
-   libcap,
-   libcap_ng,
-+  libGL,
-   socat,
-   libslirp,
-   apple-sdk_13,
-@@ -239,6 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals openGLSupport [
-       libgbm
-       libepoxy
-+      libGL
-       libdrm
-     ]
-     ++ lib.optionals rutabagaSupport [ rutabaga_gfx ]
 ```
-But eh, propagation would catch that.
+--------- Report for 'x86_64-linux' ---------
+4 packages marked as broken and skipped:
+python312Packages.django-mailman3 python312Packages.django-mailman3.dist python313Packages.django-mailman3 python313Packages.django-mailman3.dist
+```
+
+I think is is safe to merge now, thanks for the reviews.

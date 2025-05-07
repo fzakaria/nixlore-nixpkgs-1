@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bdffont: 0.0.30 -> 0.0.31
-Date: Wed, 07 May 2025 17:00:03 +0000
-Message-ID: <404979.patch.23b42966ae2f@nixpkgs.nixlore.dev>
-In-Reply-To: <404979@nixpkgs.nixlore.dev>
-References: <404979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] workflows/editorconfig.editorconfig-checker: 2.4.0 -> 3.2.0
+Date: Wed, 07 May 2025 17:00:15 +0000
+Message-ID: <404980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404979/commits/23b42966ae2f2c8e1b9daab5cb6b62fb49beab07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404980
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bdffont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We have a pinned nixpkgs revision for all our CI tools, but we're not making use of it for editorconfig-checker. Instead, it has it's own, unmaintained, pin.
 
-diff --git a/pkgs/development/python-modules/bdffont/default.nix b/pkgs/development/python-modules/bdffont/default.nix
-index 8dc2349f202c..385114a6b9a3 100644
---- a/pkgs/development/python-modules/bdffont/default.nix
-+++ b/pkgs/development/python-modules/bdffont/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "bdffont";
--  version = "0.0.30";
-+  version = "0.0.31";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "bdffont";
-     inherit version;
--    hash = "sha256-DKZZSXZ3+s92K7RI1lMb8Er5+Tzj9AFJXgNwGs5qeMU=";
-+    hash = "sha256-jE6k1gym4UCHpQJTPEip+c5e+9QxNpT41v3fK9WVoLc=";
-   };
- 
-   build-system = [ hatchling ];
+Let's fix that. On the way, we're upgrading the tool to 3.2.1, which requires adjusting our .editorconfig file slightly to ignore auto-generated package-lock.json files.
+
+But before I even got there, I fixed the existing editorconfig violations. Since the CI job is only checking the changed files for each PR, it didn't complain about what was there / sneaked in over time. This is now cleaned up.
+
+I wondered whether we should run `editorconfig-checker` on all files in CI instead, but it's a node-based tool and rather slow. It takes around 90s on my machine to run through all of nixpkgs. I also looked into an alternative tool in [eclint](https://gitlab.com/greut/eclint), which is written in Go and much faster - but that's not ready for us feature-wise, yet.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404980
+base-commit: cc4eb12f0a61e1c485d1a731e896e93a00279ad7

@@ -1,47 +1,45 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-flamegraph: 0.6.7 -> 0.6.8, move to by-name
-Date: Wed, 07 May 2025 05:55:50 +0000
-Message-ID: <404842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-flamegraph: 0.6.7 -> 0.6.8
+Date: Wed, 07 May 2025 05:55:51 +0000
+Message-ID: <404842.patch.d7bb93c20b22@nixpkgs.nixlore.dev>
+In-Reply-To: <404842@nixpkgs.nixlore.dev>
+References: <404842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404842/commits/d7bb93c20b22b94894a6b8b708bf4f84a5293a92
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #404766
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit dfa3f7706b7a1aa6512437add280669c2ff91c6a)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/development/tools/rust/cargo-flamegraph/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404842
-base-commit: 995a647278046e4da069f1a40976b1bddadecdf2
+diff --git a/pkgs/development/tools/rust/cargo-flamegraph/default.nix b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
+index 8a37c1d524db..63c8b27b195e 100644
+--- a/pkgs/development/tools/rust/cargo-flamegraph/default.nix
++++ b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
+@@ -10,17 +10,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-flamegraph";
+-  version = "0.6.7";
++  version = "0.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "flamegraph-rs";
+     repo = "flamegraph";
+     rev = "v${version}";
+-    sha256 = "sha256-OpneGyulSreUKhmnLfsJ2sEbkDPCcrDjkRu9ccKZcJc=";
++    sha256 = "sha256-JGUABNCZhDyTTrjFCRsT+wkuAeZn9mCHCI6XgGYEl7Y=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-uErlNPkacAmURNKAZp1wLsV2NB1w9HfjLZl5PgeMRu0=";
++  cargoHash = "sha256-FjLjEoorbZC2WZ424w2aFLmd4dIfy5s13sR8BSRVNIo=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
+ 

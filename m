@@ -1,15 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/buffybox: 3.2.0-unstable-2025-03-16 -> 3.3.0
-Date: Wed, 07 May 2025 09:53:42 +0000
-Message-ID: <403179.c2857929436@nixpkgs.nixlore.dev>
-In-Reply-To: <403179@nixpkgs.nixlore.dev>
-References: <403179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renovate: 39.208.1 -> 39.264.0
+Date: Wed, 07 May 2025 10:31:16 +0000
+Message-ID: <403101.r2821251534@nixpkgs.nixlore.dev>
+In-Reply-To: <403101@nixpkgs.nixlore.dev>
+References: <403101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403179#issuecomment-2857929436
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403101#pullrequestreview-2821251534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's also more fixes and compilation should take less time now, but this has caught my eye.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

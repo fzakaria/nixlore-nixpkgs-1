@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Update Octodns providers
-Date: Wed, 07 May 2025 17:48:44 +0000
-Message-ID: <404452.merged.1746640124@nixpkgs.nixlore.dev>
-In-Reply-To: <404452@nixpkgs.nixlore.dev>
-References: <404452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jrl-cmakemodules: 0-unstable-2025-01-29 -> 0-unstable-2025-05-04
+Date: Wed, 07 May 2025 17:56:54 +0000
+Message-ID: <404339.closed.1746640614@nixpkgs.nixlore.dev>
+In-Reply-To: <404339@nixpkgs.nixlore.dev>
+References: <404339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404452
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404339
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 692a3d02d8459e655985faaf9e6ac1e28b1da8e8.
+Closed without merging.

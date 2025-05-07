@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skimpdf: 1.7.3 -> 1.7.9
-Date: Wed, 07 May 2025 15:28:54 +0000
-Message-ID: <404780.merged.1746631734@nixpkgs.nixlore.dev>
-In-Reply-To: <404780@nixpkgs.nixlore.dev>
-References: <404780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autopsy: fix java.lang.UnsatisfiedLinkError
+Date: Wed, 07 May 2025 15:33:56 +0000
+Message-ID: <404797.r2822284780@nixpkgs.nixlore.dev>
+In-Reply-To: <404797@nixpkgs.nixlore.dev>
+References: <404797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404780
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404797#pullrequestreview-2822284780
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b4bb7dfd03a98d5e6933195dc04e458dc5eb1c9.
+Approved.
+
+Tested and built using `nixpkgs-review`, LGTM
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>

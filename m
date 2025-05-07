@@ -1,53 +1,51 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] netgen: add support for Darwin platform
-Date: Wed, 07 May 2025 03:32:39 +0000
-Message-ID: <404813.c2856918321@nixpkgs.nixlore.dev>
-In-Reply-To: <404813@nixpkgs.nixlore.dev>
-References: <404813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dbgate: 6.3.3 -> 6.4.1, improve update script
+Date: Wed, 07 May 2025 03:32:56 +0000
+Message-ID: <404825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404813#issuecomment-2856918321
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404825
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/dbgate/dbgate/compare/v6.3.3...v6.4.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+~~Fix update script which was broken since the package was moved to `by-name`~~
 
-Command: `nixpkgs-review pr 404813`
+Make the script runnable from any directory now, not only the root of nixpkgs
 
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14874128116
+## Things done
 
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- netgen (python312Packages.netgen-mesher)
-- python313Packages.netgen-mesher
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- netgen (python312Packages.netgen-mesher)
-- python313Packages.netgen-mesher
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- netgen (python312Packages.netgen-mesher)
-- python313Packages.netgen-mesher
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- netgen (python312Packages.netgen-mesher)
-- python313Packages.netgen-mesher
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404825
+base-commit: a2fe2cfd7793713f183e1c42dbb04e9eefc8f26d

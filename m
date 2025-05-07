@@ -1,106 +1,120 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] slack: autoformat
-Date: Wed, 07 May 2025 12:36:42 +0000
-Message-ID: <404906.patch.b205906bd461@nixpkgs.nixlore.dev>
-In-Reply-To: <404906@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev>
+Subject: nixos/grub: failed to get blkid info
+Date: Wed, 07 May 2025 12:41:35 +0000
+Message-ID: <404907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906/commits/b205906bd461e73c93c557f37d8fd51c76f379af
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404907
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slack/package.nix | 77 +++++++++++++++----------------
- 1 file changed, 38 insertions(+), 39 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
-index f35536abf26f..43c44d7bcd97 100644
---- a/pkgs/by-name/sl/slack/package.nix
-+++ b/pkgs/by-name/sl/slack/package.nix
-@@ -172,45 +172,44 @@ let
-     dontBuild = true;
-     dontPatchELF = true;
- 
--    installPhase =
--      ''
--        runHook preInstall
--
--        # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
--        dpkg --fsys-tarfile $src | tar --extract
--        rm -rf usr/share/lintian
--
--        mkdir -p $out
--        mv usr/* $out
--
--        # Otherwise it looks "suspicious"
--        chmod -R g-w $out
--
--        for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
--          patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
--          patchelf --set-rpath ${rpath}:$out/lib/slack $file || true
--        done
--
--        # Replace the broken bin/slack symlink with a startup wrapper.
--        # Make xdg-open overrideable at runtime.
--        rm $out/bin/slack
--        makeWrapper $out/lib/slack/slack $out/bin/slack \
--          --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
--          --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
--          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
--
--        # Fix the desktop link
--        substituteInPlace $out/share/applications/slack.desktop \
--          --replace-fail /usr/bin/ $out/bin/ \
--          --replace-fail /usr/share/pixmaps/slack.png slack \
--          --replace-fail bin/slack "bin/slack -s"
--
--        # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
--        # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
--        sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
--
--        runHook postInstall
--      '';
-+    installPhase = ''
-+      runHook preInstall
-+
-+      # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
-+      dpkg --fsys-tarfile $src | tar --extract
-+      rm -rf usr/share/lintian
-+
-+      mkdir -p $out
-+      mv usr/* $out
-+
-+      # Otherwise it looks "suspicious"
-+      chmod -R g-w $out
-+
-+      for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
-+        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
-+        patchelf --set-rpath ${rpath}:$out/lib/slack $file || true
-+      done
-+
-+      # Replace the broken bin/slack symlink with a startup wrapper.
-+      # Make xdg-open overrideable at runtime.
-+      rm $out/bin/slack
-+      makeWrapper $out/lib/slack/slack $out/bin/slack \
-+        --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
-+        --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
-+
-+      # Fix the desktop link
-+      substituteInPlace $out/share/applications/slack.desktop \
-+        --replace-fail /usr/bin/ $out/bin/ \
-+        --replace-fail /usr/share/pixmaps/slack.png slack \
-+        --replace-fail bin/slack "bin/slack -s"
-+
-+      # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
-+      # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
-+      sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
-+
-+      runHook postInstall
-+    '';
-   };
- 
-   darwin = stdenv.mkDerivation {
+- Unstable (25.05)
+
+### Describe the bug
+
+```
+updating GRUB 2 menu...
+Failed to get blkid info (returned 512) for / on /dev/disk/by-partlabel/disk-vda-root at /nix/store/zwwx435rnhfvaxy9v21ydy5dy4a7zxxk-install-grub.pl line 213.
+Failed to install bootloader
+```
+
+### Steps to reproduce
+
+Use a disko config on a legacy bios boot machine:
+
+```nix
+{
+  disko.devices.disk.vda = {
+    device = "/dev/vda";
+    type = "disk";
+    content = {
+      type = "gpt";
+      partitions = {
+        bios = {
+          size = "1M";
+          type = "EF02";
+        };
+        root = {
+          size = "100%";
+          content = {
+            type = "filesystem";
+            format = "ext4";
+            mountpoint = "/";
+          };
+        };
+      };
+    };
+  };
+}
+```
+
+Run `nixos-rebuild switch`
+
+### Expected behaviour
+
+Update successful
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Looks like a bug of util-linux 2.41.
+
+`sudo /nix/store/q6lh1ywsmby6sp96bnh8f1jlnwxvfkva-util-linux-2.39.4-bin/bin/blkid -o export /dev/disk/by-partlabel/disk-vda-root` has a normal output:
+
+```
+DEVNAME=/dev/disk/by-partlabel/disk-vda-root
+UUID=5121867d-fd04-4d19-8e75-2c6a5c4c02b2
+BLOCK_SIZE=4096
+TYPE=ext4
+PARTLABEL=disk-vda-root
+PARTUUID=7b4bb58a-9e24-4623-9439-90ba3fac1a2b
+```
+
+but `sudo /nix/store/583p5x4ywdkkfz4s94ddyixz7v77msya-util-linux-2.41-bin/bin/blkid -o export /dev/disk/by-partlabel/disk-vda-root` returns 2 without any output.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.19, NixOS, 25.05 (Warbler), 25.05.20250505.3730d8a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/9rc9abg9f664bjfhzfp4cb8mrwh7b5y4-source`
+
+### Notify maintainers
+
+@numinit 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404907

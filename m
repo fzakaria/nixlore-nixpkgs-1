@@ -1,29 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] gnome48Extensions: init
-Date: Wed, 07 May 2025 07:31:03 +0000
-Message-ID: <403591.rc2076987302@nixpkgs.nixlore.dev>
-In-Reply-To: <403591.patch.b34b339d4e7c@nixpkgs.nixlore.dev>
-References: <403591@nixpkgs.nixlore.dev> <403591.patch.b34b339d4e7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Wed, 07 May 2025 07:31:48 +0000
+Message-ID: <403862.rc2076988425@nixpkgs.nixlore.dev>
+In-Reply-To: <403862.patch.2c503c36992b@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev> <403862.patch.2c503c36992b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591#discussion_r2076987302
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2076988425
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-> @@ -295,54 +283,71 @@ def scrape_extensions_index() -> List[Dict[str, Any]]:
+> diff --git a/pkgs/by-name/so/sobjectizer/package.nix b/pkgs/by-name/so/sobjectizer/package.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> -        out.write("]\n")
-> +    return processed_extensions
->  
-> -    logging.info(
-> -        f"Done. Writing results to extensions.json ({len(processed_extensions)} extensions in total)"
-> -    )
-> +
-> +def find_collisions():
+> +  pkgs,
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  fetchpatch,
+> +  cmake,
+> +  withStatic ? true,
+> +  withShared ? true,
 
-```suggestion
-def find_collisions() -> Dict[PackageName, List[Uuid]]:
+```nix
+  withStatic ? stdenv.hostPlatform.isStatic,
+  withShared ? !withStatic,
 ```
+
+`stdenv.hostPlatform.isStatic` is false by default, so `withShared` becomes true, which leads to the tests being run. 😉

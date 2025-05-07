@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: allow commandLineArgs to be set
-Date: Wed, 07 May 2025 19:10:36 +0000
-Message-ID: <405004.c2859933179@nixpkgs.nixlore.dev>
-In-Reply-To: <405004@nixpkgs.nixlore.dev>
-References: <405004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.42.1 -> 1.42.2
+Date: Wed, 07 May 2025 19:11:40 +0000
+Message-ID: <404968.c2859935381@nixpkgs.nixlore.dev>
+In-Reply-To: <404968@nixpkgs.nixlore.dev>
+References: <404968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405004#issuecomment-2859933179
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404968#issuecomment-2859935381
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's getting late here, I have updated the PR title, and will squash merge tomorrow if you approve/everything's all right. With squash merge, we can rename the resulting commit, so I can just do it then.
+@NixOS/nixpkgs-merge-bot merge

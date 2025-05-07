@@ -1,32 +1,20 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.django: adjust setuptools contraint
-Date: Wed, 07 May 2025 22:53:14 +0000
-Message-ID: <405083.patch.baf88e6866ba@nixpkgs.nixlore.dev>
-In-Reply-To: <405083@nixpkgs.nixlore.dev>
-References: <405083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python313Packages.django_5: 5.1.8 -> 5.1.9
+Date: Wed, 07 May 2025 22:53:38 +0000
+Message-ID: <405084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405083/commits/baf88e6866ba0fb89a699235e867a6bac6cf9e89
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/4.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #405061.
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 166421f15e60..d842d4ef0060 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -93,6 +93,9 @@ buildPythonPackage rec {
- 
-   postPatch =
-     ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail "setuptools>=75.8.1" setuptools
-+
-       substituteInPlace tests/utils_tests/test_autoreload.py \
-         --replace "/usr/bin/python" "${python.interpreter}"
-     ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405084
+base-commit: f2104b1aca17b797a7e1759bac25677e9a9a4d5d

@@ -1,49 +1,58 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.2.0-qt6 -> 1.3.0-qt6
-Date: Wed, 07 May 2025 15:58:02 +0000
-Message-ID: <404963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] applyPatches: passthru common src attributes
+Date: Wed, 07 May 2025 15:58:03 +0000
+Message-ID: <404702.c2859149034@nixpkgs.nixlore.dev>
+In-Reply-To: <404702@nixpkgs.nixlore.dev>
+References: <404702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404963
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404702#issuecomment-2859149034
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supports Minecraft Bedrock Version 1.21.80
+> Pretty ugly but it works
 
-EDIT:
-Closes #404912
-## Things done
+We could simplify this by disallowing `meta` and `passthru` inputs to `applyPatches`, this would also make the `then` and `else` case match
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404963
-base-commit: c50cc4dbc5d094dbdbd835605560af9784f2dbbd
+```patch
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 9079cff7bb1a..75a309c1ad95 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -1025,6 +1025,8 @@ rec {
+       postPatch ? "",
+       ...
+     }@args:
++    assert lib.assertMsg (!args ? meta) "applyPatches will not merge 'meta', change it in 'src' instead";
++    assert lib.assertMsg (!args ? passthru) "applyPatches will not merge 'passthru', change it in 'src' instead";
+     if patches == [ ] && prePatch == "" && postPatch == "" then
+       src # nothing to do, so use original src to avoid additional drv
+     else
+@@ -1052,19 +1054,17 @@ rec {
+           phases = "unpackPhase patchPhase installPhase";
+           installPhase = "cp -R ./ $out";
+         }
+-        # Carry and merge information from the underlying `src` if present.
+-        // (optionalAttrs (src ? meta || args ? meta) {
+-          meta = src.meta or { } // args.meta or { };
++        # Carry (and merge) information from the underlying `src` if present.
++        // (optionalAttrs (src ? meta) {
++          inherit (src) meta;
+         })
+-        // (optionalAttrs (extraPassthru != { } || src ? passthru || args ? passthru) {
+-          passthru = extraPassthru // src.passthru or { } // args.passthru or { };
++        // (optionalAttrs (extraPassthru != { } || src ? passthru) {
++          passthru = extraPassthru // src.passthru or { };
+         })
+         # Forward any additional arguments to the derviation
+         // (removeAttrs args [
+           "src"
+           "name"
+-          "meta"
+-          "passthru"
+           "patches"
+           "prePatch"
+           "postPatch"
+```

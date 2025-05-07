@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_24: 1.24.2 -> 1.24.3
-Date: Wed, 07 May 2025 05:42:35 +0000
-Message-ID: <404777.merged.1746596555@nixpkgs.nixlore.dev>
-In-Reply-To: <404777@nixpkgs.nixlore.dev>
-References: <404777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2024.3.1.15 -> 2024.3.2.14
+Date: Wed, 07 May 2025 05:43:31 +0000
+Message-ID: <404791.merged.1746596611@nixpkgs.nixlore.dev>
+In-Reply-To: <404791@nixpkgs.nixlore.dev>
+References: <404791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404777
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404791
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d08a3814dd1f4555c02565fcd9f2166d617bee5f.
+Merged into master as 995a647278046e4da069f1a40976b1bddadecdf2.

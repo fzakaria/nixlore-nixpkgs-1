@@ -1,27 +1,26 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lon 0.3.0 -> 0.4.0
-Date: Wed, 07 May 2025 14:30:58 +0000
-Message-ID: <404623.rc2077773620@nixpkgs.nixlore.dev>
-In-Reply-To: <404623.rc2077481101@nixpkgs.nixlore.dev>
-References: <404623@nixpkgs.nixlore.dev> <404623.rc2077481101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmw: disable asan and ubsan from subproject, add `gettext` for Darwin
+Date: Wed, 07 May 2025 14:32:10 +0000
+Message-ID: <404929.c2858823858@nixpkgs.nixlore.dev>
+In-Reply-To: <404929@nixpkgs.nixlore.dev>
+References: <404929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404623#discussion_r2077773620
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404929#issuecomment-2858823858
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lon/package.nix b/pkgs/by-name/lo/lon/package.nix
-> @@ -2,23 +2,42 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/lon --prefix PATH : ${
-> +      lib.makeBinPath [
-> +        nix-prefetch-git
-> +        gitMinimal
-> +      ]
-> +    }
+## `nixpkgs-review` result
 
-No worries :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404929`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rmw

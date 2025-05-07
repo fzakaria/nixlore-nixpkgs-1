@@ -1,17 +1,26 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.11.0 -> 1.12.0
-Date: Wed, 07 May 2025 17:44:12 +0000
-Message-ID: <404937.r2822668804@nixpkgs.nixlore.dev>
-In-Reply-To: <404937@nixpkgs.nixlore.dev>
-References: <404937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.9 -> 2.0.10
+Date: Wed, 07 May 2025 17:44:20 +0000
+Message-ID: <404994.c2859579861@nixpkgs.nixlore.dev>
+In-Reply-To: <404994@nixpkgs.nixlore.dev>
+References: <404994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404937#pullrequestreview-2822668804
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404994#issuecomment-2859579861
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: usertam <usertam@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404994`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bloop

@@ -1,45 +1,81 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beancount-share: 2023-12-31 -> 0.1.11
-Date: Wed, 07 May 2025 06:08:55 +0000
-Message-ID: <404848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beancount-share: 2023-12-31 -> 0.1.11
+Date: Wed, 07 May 2025 06:08:56 +0000
+Message-ID: <404848.patch.5b8e0bdaebad@nixpkgs.nixlore.dev>
+In-Reply-To: <404848@nixpkgs.nixlore.dev>
+References: <404848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404848/commits/5b8e0bdaebad18212ae023169a26482620956ead
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ .../office/beancount/beancount_share.nix       | 18 +++++++++++-------
+ pkgs/top-level/all-packages.nix                |  4 +++-
+ 2 files changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404848
-base-commit: 1a9eb0c32281989e9a38d9d7b2ef40c6ae5697f0
+diff --git a/pkgs/applications/office/beancount/beancount_share.nix b/pkgs/applications/office/beancount/beancount_share.nix
+index 48951fe6ce41..9e2a0c29c411 100644
+--- a/pkgs/applications/office/beancount/beancount_share.nix
++++ b/pkgs/applications/office/beancount/beancount_share.nix
+@@ -2,21 +2,28 @@
+   lib,
+   python3,
+   fetchFromGitHub,
++  beancount,
++  beancount-plugin-utils,
+ }:
+ 
+-python3.pkgs.buildPythonApplication {
++python3.pkgs.buildPythonApplication rec {
+   pname = "beancount_share";
+-  version = "2023-12-31";
++  version = "0.1.11";
+ 
+   src = fetchFromGitHub {
+     owner = "akuukis";
+     repo = "beancount_share";
+-    rev = "8f925422b9947e88babbeab3fdf7d71c53c9aa9e";
+-    sha256 = "sha256-+ZA84VS0wf9TdrYleYB5OeKz7T8sDtrl4BM7Ft+k7OI=";
++    rev = "v${version}";
++    sha256 = "sha256-BW2KEC0pmervT71FBixPcQciEuGcElCd2wW7BZL1xUg=";
+   };
+ 
+   format = "pyproject";
+ 
++  propagatedBuildInputs = [
++    beancount
++    beancount-plugin-utils
++  ];
++
+   buildInputs = [
+     python3.pkgs.setuptools
+   ];
+@@ -26,8 +33,5 @@ python3.pkgs.buildPythonApplication {
+     description = "Beancount plugin to share expenses with external partners within one ledger";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ matthiasbeyer ];
+-    broken = true;
+-    # At 2024-06-29, missing unpacked dependency
+-    # https://hydra.nixos.org/build/262800507/nixlog/1
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af08305faa5c..63b2e59df542 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14983,7 +14983,9 @@ with pkgs;
+ 
+   beancount-ing-diba = callPackage ../applications/office/beancount/beancount-ing-diba.nix { };
+ 
+-  beancount-share = callPackage ../applications/office/beancount/beancount_share.nix { };
++  beancount-share = callPackage ../applications/office/beancount/beancount_share.nix {
++    inherit (python3Packages) beancount beancount-plugin-utils;
++  };
+ 
+   cataclysmDDA = callPackage ../games/cataclysm-dda { };
+ 

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frp: 0.62.0 -> 0.62.1
-Date: Wed, 07 May 2025 22:46:26 +0000
-Message-ID: <404783.merged.1746657986@nixpkgs.nixlore.dev>
-In-Reply-To: <404783@nixpkgs.nixlore.dev>
-References: <404783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp: 1.33.0 -> 1.34.0
+Date: Wed, 07 May 2025 22:46:47 +0000
+Message-ID: <404774.r2823372654@nixpkgs.nixlore.dev>
+In-Reply-To: <404774@nixpkgs.nixlore.dev>
+References: <404774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404774#pullrequestreview-2823372654
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b70a7262e36aba7c58d171c112f3157d856c5f98.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

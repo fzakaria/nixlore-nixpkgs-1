@@ -1,15 +1,19 @@
-From: "sh4k095" <sh4k095@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ovito
-Date: Wed, 07 May 2025 11:04:05 +0000
-Message-ID: <404853.c2858133862@nixpkgs.nixlore.dev>
-In-Reply-To: <404853@nixpkgs.nixlore.dev>
-References: <404853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbeaver-bin: 25.0.2 -> 25.0.4, improve update script
+Date: Wed, 07 May 2025 11:05:47 +0000
+Message-ID: <404824.c2858138176@nixpkgs.nixlore.dev>
+In-Reply-To: <404824@nixpkgs.nixlore.dev>
+References: <404824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404853#issuecomment-2858133862
-X-GitHub-Login: sh4k095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404824#issuecomment-2858138176
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @CHN-beta for providing the overlay. With that I can successfully build `ovito`. I will stick to that solution while waiting for your PR to get merged. Should I mark this issue as closed?
+I've updated the workaround to make the build pass.
+
+> https://nixpkgs-update-logs.nix-community.org/dbeaver-bin/2025-05-05.log The bot did not turn on automatic updates because the build failed. Need to fix build
+
+Thanks — I didn’t know there was a log for the update script!

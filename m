@@ -1,59 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-notify_push: 1.0.0 -> 1.1.0
-Date: Wed, 07 May 2025 21:35:11 +0000
-Message-ID: <405068.patch.d4531c1d7996@nixpkgs.nixlore.dev>
-In-Reply-To: <405068@nixpkgs.nixlore.dev>
-References: <405068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.libsbuf: add meta.platforms
+Date: Wed, 07 May 2025 21:36:24 +0000
+Message-ID: <405069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405068/commits/d4531c1d7996651c5363b4027c9e0c1435b18db2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405069
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/notify_push.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ZHF: #403336
 
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index b24c99df8acf..fb053039fb88 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -13,23 +13,23 @@ rustPlatform.buildRustPackage rec {
-   # in nixpkgs!
-   # For that, check the `<dependencies>` section of `appinfo/info.xml`
-   # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = "notify_push";
-     tag = "v${version}";
--    hash = "sha256-Y71o+ARi/YB2BRDfEyORbrA9HPvsUlWdh5UjM8hzmcA=";
-+    hash = "sha256-mHoVNKvE4Hszi1wg9fIHjRMJp5+CIBCgUPzreJ6Jnew=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-bO3KN+ynxNdbnFv1ZHJSSPWd4SxWQGIis3O3Gfba8jw=";
-+  cargoHash = "sha256-PkRWyz4Gd2gGg9n4yChtR96QNOjEK5HNVhBwkkVjVPE=";
- 
-   passthru = rec {
-     app = fetchNextcloudApp {
-       appName = "notify_push";
-       appVersion = version;
--      hash = "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=";
-+      hash = "sha256-nxbmzRaW4FYmwTF27P9K7SebKYiL5KOMdyU5unif+NQ=";
-       license = "agpl3Plus";
-       homepage = "https://github.com/nextcloud/notify_push";
-       url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
-@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage rec {
-       buildAndTestSubdir = "test_client";
- 
-       useFetchCargoVendor = true;
--      cargoHash = "sha256-bO3KN+ynxNdbnFv1ZHJSSPWd4SxWQGIis3O3Gfba8jw=";
-+      cargoHash = "sha256-PkRWyz4Gd2gGg9n4yChtR96QNOjEK5HNVhBwkkVjVPE=";
- 
-       meta = meta // {
-         mainProgram = "test_client";
+fixes https://hydra.nixos.org/job/nixpkgs/trunk/darwin.libsbuf.x86_64-linux
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405069
+base-commit: 9b722b7bcd79a04af9373ae57b15acc28063dfcd

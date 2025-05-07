@@ -1,61 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.doubleratchet: init at 1.1.0
-Date: Wed, 07 May 2025 13:40:16 +0000
-Message-ID: <402718.c2858656435@nixpkgs.nixlore.dev>
-In-Reply-To: <402718@nixpkgs.nixlore.dev>
-References: <402718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: switch to tmpfiles
+Date: Wed, 07 May 2025 13:42:01 +0000
+Message-ID: <402646.rc2077668292@nixpkgs.nixlore.dev>
+In-Reply-To: <402646.patch.5fffaee9e9f2@nixpkgs.nixlore.dev>
+References: <402646@nixpkgs.nixlore.dev> <402646.patch.5fffaee9e9f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402718#issuecomment-2858656435
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402646#discussion_r2077668292
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
+> @@ -94,18 +97,45 @@ in
+> [...]
+>      systemd.services.oxidized = {
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>  
+>        preStart = ''
+> -        mkdir -p ${cfg.dataDir}/.config/oxidized
+> -        ln -f -s ${cfg.routerDB} ${cfg.dataDir}/.config/oxidized/router.db
+>          ln -f -s ${cfg.configFile} ${cfg.dataDir}/.config/oxidized/config
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 402718`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14884585481
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.doubleratchet
-- python312Packages.doubleratchet.dist
-- python313Packages.doubleratchet
-- python313Packages.doubleratchet.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.doubleratchet
-- python312Packages.doubleratchet.dist
-- python313Packages.doubleratchet
-- python313Packages.doubleratchet.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.doubleratchet
-- python312Packages.doubleratchet.dist
-- python313Packages.doubleratchet
-- python313Packages.doubleratchet.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.doubleratchet
-- python312Packages.doubleratchet.dist
-- python313Packages.doubleratchet
-- python313Packages.doubleratchet.dist
+Wer can also so those with tmpfiles

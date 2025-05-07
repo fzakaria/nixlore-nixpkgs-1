@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] internetarchive: 5.3.0 -> 5.4.0
-Date: Wed, 07 May 2025 20:38:20 +0000
-Message-ID: <405050.patch.af0d9fbdb5be@nixpkgs.nixlore.dev>
-In-Reply-To: <405050@nixpkgs.nixlore.dev>
-References: <405050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 20:38:48 +0000
+Message-ID: <404973.rc2078457820@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078424774@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078424774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405050/commits/af0d9fbdb5bea91dbd63a0c83f25619eee51a8a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078457820
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/internetarchive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -127,30 +143,53 @@ let
+> [...]
+>          releasesModule = ../development/cuda-modules/tensorrt/releases.nix;
+>          shimsFn = ../development/cuda-modules/tensorrt/shims.nix;
+> -        fixupFn = ../development/cuda-modules/tensorrt/fixup.nix;
+>        })
+> -      (callPackage ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion; })
+> -      (callPackage ../development/cuda-modules/cuda-library-samples/extension.nix { })
+> +      (import ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion lib stdenv; })
+> +      (import ../development/cuda-modules/cuda-library-samples/extension.nix { inherit lib stdenv; })
 
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index 51b1a8171551..b13e862d8b5f 100644
---- a/pkgs/development/python-modules/internetarchive/default.nix
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "internetarchive";
--  version = "5.3.0";
-+  version = "5.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "jjjake";
-     repo = "internetarchive";
-     tag = "v${version}";
--    hash = "sha256-1DJ4ZPL1Px1BKP9RHY/evoIwLzxG0aQNq9gteBi4RZs=";
-+    hash = "sha256-2IL4VUt958atKDqCmj6rZ9I74tBRsA42EF1F1YT433E=";
-   };
- 
-   build-system = [ setuptools ];
+Ah so the difference is it's easier to prove the result doesn't depend on `self`? I wonder if there's any source other than C++ sources that actually clearly lays out our memoization rules...

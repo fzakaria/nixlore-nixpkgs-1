@@ -1,26 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbgate: 6.3.3 -> 6.4.1, improve update script
-Date: Wed, 07 May 2025 09:35:34 +0000
-Message-ID: <404825.c2857876745@nixpkgs.nixlore.dev>
-In-Reply-To: <404825@nixpkgs.nixlore.dev>
-References: <404825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount-ing-diba: 0.6.0 -> 1.1.0
+Date: Wed, 07 May 2025 09:35:35 +0000
+Message-ID: <404849.merged.1746610535@nixpkgs.nixlore.dev>
+In-Reply-To: <404849@nixpkgs.nixlore.dev>
+References: <404849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404825#issuecomment-2857876745
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404849
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404825`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dbgate
+Merged into master as 1405c669ffd1df3413964f58ee4f8ec61d1950a0.

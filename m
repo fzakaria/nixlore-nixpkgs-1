@@ -1,46 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype-heart: 0.40.19 -> 0.40.20
-Date: Wed, 07 May 2025 16:00:18 +0000
-Message-ID: <404964.patch.f6d4871d421f@nixpkgs.nixlore.dev>
-In-Reply-To: <404964@nixpkgs.nixlore.dev>
-References: <404964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-vtsls: init at 2025-04-27
+Date: Wed, 07 May 2025 16:00:28 +0000
+Message-ID: <404942.c2859155181@nixpkgs.nixlore.dev>
+In-Reply-To: <404942@nixpkgs.nixlore.dev>
+References: <404942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404964/commits/f6d4871d421f833da44052e25a92de45be9d0ada
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404942#issuecomment-2859155181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype-heart/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
-index 787c9dc93826..d24f461ee3ea 100644
---- a/pkgs/by-name/an/anytype-heart/package.nix
-+++ b/pkgs/by-name/an/anytype-heart/package.nix
-@@ -11,12 +11,12 @@
- 
- let
-   pname = "anytype-heart";
--  version = "0.40.19";
-+  version = "0.40.20";
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "anytype-heart";
-     tag = "v${version}";
--    hash = "sha256-BUQZmZ7jKWdbBcWtx7rbbeEJbo5FncYHmp/5FVd0vdI=";
-+    hash = "sha256-cCsbO9KqgCL4UP7aQ7HgXIJLSDy9P8tvZs18oSKb180=";
-   };
- 
-   arch =
-@@ -34,7 +34,7 @@ in
- buildGoModule {
-   inherit pname version src;
- 
--  vendorHash = "sha256-xsxgeoS1wIi0/LNGmZZyWKWzhkMJUnCEslXcIz+Dw8U=";
-+  vendorHash = "sha256-WsYRkAIYDkKWkQpq843dD7Rqc993eHSgee2IX6PomcU=";
- 
-   subPackages = [ "cmd/grpcserver" ];
-   tags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404942`

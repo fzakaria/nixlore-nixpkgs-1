@@ -1,45 +1,46 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bloop: 2.0.9 -> 2.0.10
-Date: Wed, 07 May 2025 17:36:22 +0000
-Message-ID: <404994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bloop: 2.0.9 -> 2.0.10
+Date: Wed, 07 May 2025 17:36:23 +0000
+Message-ID: <404994.patch.8df7737bbfbc@nixpkgs.nixlore.dev>
+In-Reply-To: <404994@nixpkgs.nixlore.dev>
+References: <404994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404994/commits/8df7737bbfbcf191811bb4357aed49962b10582d
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bl/bloop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404994
-base-commit: 4123a803e84d48b5e2fb1197a0a3dcd47b959a17
+diff --git a/pkgs/by-name/bl/bloop/package.nix b/pkgs/by-name/bl/bloop/package.nix
+index b794a28a68c0..ab2b5897d490 100644
+--- a/pkgs/by-name/bl/bloop/package.nix
++++ b/pkgs/by-name/bl/bloop/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bloop";
+-  version = "2.0.9";
++  version = "2.0.10";
+ 
+   platform =
+     if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then
+@@ -42,11 +42,11 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-${platform}";
+     sha256 =
+       if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 then
+-        "sha256-mslCzvJ+z5VNQkVa9HXjw2bUBprMgs3bAy3RmEt8OlI="
++        "sha256-GoWHVYIA98YMMmhYj1bBysABBq2UxEcELXqDi+XRnQ4="
+       else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then
+-        "sha256-XdMPo9O7ADhInmGFIOHihl1z4yPKAyDjCH7m3tCtKNo="
++        "sha256-hE54Z2QLlAt4S+LQOAD0jLf1y2/PkKO9JAT2L6M8lWA="
+       else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then
+-        "sha256-sJM00f2KBI6fnVj3U/h/pYAFT7QjZkfJ7ubDfFlRJ0Q="
++        "sha256-8gtaiSilf1yL50QSsy4K686R1J9W5NL1JyB7onMSTOw="
+       else
+         throw "unsupported platform";
+   };

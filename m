@@ -1,43 +1,60 @@
-From: "Antonio" <vozaanthony@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autopsy: fix java.lang.UnsatisfiedLinkError
-Date: Wed, 07 May 2025 00:34:01 +0000
-Message-ID: <404797.patch.b58041abb1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <404797@nixpkgs.nixlore.dev>
-References: <404797@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_knossosnet_1.2.4_=E2=86=92_1.3.1?=
+Date: Wed, 07 May 2025 00:53:32 +0000
+Message-ID: <404798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404797/commits/b58041abb1aaf09cde92843107f0288a191d6290
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404798
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/338870
----
- pkgs/by-name/au/autopsy/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/au/autopsy/package.nix b/pkgs/by-name/au/autopsy/package.nix
-index e9fc15a10076..1eec7007d043 100644
---- a/pkgs/by-name/au/autopsy/package.nix
-+++ b/pkgs/by-name/au/autopsy/package.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-     testdisk
-     imagemagick
-     jdkWithJfx
-+    sleuthkit
-   ];
- 
-   installPhase = ''
-@@ -44,9 +45,11 @@ stdenv.mkDerivation rec {
-     # Run the provided setup script to make files executable and copy sleuthkit
-     TSK_JAVA_LIB_PATH="${sleuthkit}/share/java" bash $out/unix_setup.sh -j '${jdkWithJfx}' -n autopsy
- 
-+    # --add-flags "--nosplash" -> https://github.com/sleuthkit/autopsy/issues/6980
-     substituteInPlace $out/bin/autopsy \
-       --replace-warn 'APPNAME=`basename "$PRG"`' 'APPNAME=autopsy'
-     wrapProgram $out/bin/autopsy \
-+      --add-flags "--nosplash" \
-       --run 'export SOLR_LOGS_DIR="$HOME/.autopsy/dev/var/log"' \
-       --run 'export SOLR_PID_DIR="$HOME/.autopsy/dev"' \
-       --prefix PATH : "${
+- Unstable (25.05)
+
+### Package name
+
+knossosnet
+
+### Upstream version
+
+1.3.1
+
+### Nixpkgs version
+
+1.2.4
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@cdombroski
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404798

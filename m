@@ -1,21 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] gnome48Extensions: init
-Date: Wed, 07 May 2025 08:07:02 +0000
-Message-ID: <403591.r2820628386@nixpkgs.nixlore.dev>
-In-Reply-To: <403591@nixpkgs.nixlore.dev>
-References: <403591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Wed, 07 May 2025 08:42:30 +0000
+Message-ID: <403862.rc2077127254@nixpkgs.nixlore.dev>
+In-Reply-To: <403862.rc2076988425@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev> <403862.rc2076988425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591#pullrequestreview-2820628386
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#discussion_r2077127254
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for continuing handling this.
+> diff --git a/pkgs/by-name/so/sobjectizer/package.nix b/pkgs/by-name/so/sobjectizer/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  pkgs,
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  fetchpatch,
+> +  cmake,
+> +  withStatic ? true,
+> +  withShared ? true,
 
-Looks mostly good.
-
-> A follow-up commit is expected to include GNOME 48 extensions in the gnomeExtensions set, so should I target staging branch?
-
-This can go to master for easier testing, with the follow up targetting staging-next.
+Also consider adding `assert buildExamples -> withStatic;`

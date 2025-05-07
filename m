@@ -1,17 +1,15 @@
-From: "Pheoxy" <Pheoxy@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg > 6.0 should have oneVPL enabled
-Date: Wed, 07 May 2025 05:36:04 +0000
-Message-ID: <303074.c2857114734@nixpkgs.nixlore.dev>
-In-Reply-To: <303074@nixpkgs.nixlore.dev>
-References: <303074@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.tcl
+Date: Wed, 07 May 2025 22:06:40 +0000
+Message-ID: <303259.c2860512022@nixpkgs.nixlore.dev>
+In-Reply-To: <303259@nixpkgs.nixlore.dev>
+References: <303259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303074#issuecomment-2857114734
-X-GitHub-Login: Pheoxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303259#issuecomment-2860512022
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any one got any updates on this?
-
-My Intel Arc Battlemage B580 needs this and while I'm all for backwards compatibility I'd expect this to not be a issue just ffmpeg chooses the right backend.
+Has there been any progress on this issue?

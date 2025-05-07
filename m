@@ -1,13 +1,13 @@
-From: "bn-c" <bn-c@users.noreply.github.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/cloudflared-service: Add support for token based tunnels
-Date: Wed, 07 May 2025 12:04:05 +0000
-Message-ID: <404337.rc2077473543@nixpkgs.nixlore.dev>
+Date: Wed, 07 May 2025 12:12:34 +0000
+Message-ID: <404337.rc2077486994@nixpkgs.nixlore.dev>
 In-Reply-To: <404337.rc2076888252@nixpkgs.nixlore.dev>
 References: <404337@nixpkgs.nixlore.dev> <404337.rc2076888252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404337#discussion_r2077473543
-X-GitHub-Login: bn-c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404337#discussion_r2077486994
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            else if tunnel.tokenFile != null then
 > +              "${cfg.package}/bin/cloudflared tunnel run --token-file ${lib.escapeShellArg tunnel.token}"
 
-Could you clarify a bit? Are you talking about the .pem file?
+the module you are modifying loads the old credentialfile via the systemd loadcredential mechanism. You might also want to do that for your newly implemented tokenfile.

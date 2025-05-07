@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] postgresql_16: 16.8 -> 16.9
-Date: Wed, 07 May 2025 19:06:57 +0000
-Message-ID: <405019.r2822918969@nixpkgs.nixlore.dev>
-In-Reply-To: <405019@nixpkgs.nixlore.dev>
-References: <405019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: allow commandLineArgs to be set
+Date: Wed, 07 May 2025 19:07:13 +0000
+Message-ID: <405004.c2859926071@nixpkgs.nixlore.dev>
+In-Reply-To: <405004@nixpkgs.nixlore.dev>
+References: <405004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405019#pullrequestreview-2822918969
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405004#issuecomment-2859926071
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@JohnRTitor thank you! That was an oversight on my part. 
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+One request: please change the package name to `code-cursor` on this PR and your commit.

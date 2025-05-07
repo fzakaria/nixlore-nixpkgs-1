@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch-joypad-autoconfig: 1.20.0 -> 1.21.1
-Date: Wed, 07 May 2025 06:40:40 +0000
-Message-ID: <404856.patch.3faf2060a3bc@nixpkgs.nixlore.dev>
-In-Reply-To: <404856@nixpkgs.nixlore.dev>
-References: <404856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.famous-quotes-nvim: init at 2025-05-07
+Date: Wed, 07 May 2025 06:40:49 +0000
+Message-ID: <404844.c2857287566@nixpkgs.nixlore.dev>
+In-Reply-To: <404844@nixpkgs.nixlore.dev>
+References: <404844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404856/commits/3faf2060a3bcc45a769af2864d945140463a1a36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404844#issuecomment-2857287566
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Still failing on my side, please go ahead with a force-push.
+>
+> As you have not created a proper feature branch on your repo, I am not able to force-push. Please apply the patch yourself: <more>
 
-diff --git a/pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix b/pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix
-index 7205a20196dd..7f4c0c8e163f 100644
---- a/pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix
-+++ b/pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "retroarch-joypad-autoconfig";
--  version = "1.20.0";
-+  version = "1.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "retroarch-joypad-autoconfig";
-     rev = "v${version}";
--    hash = "sha256-TdNyQOMLBgwpeYDE8qrRrIMUYcagiBJ02rSVU4Ycn1o=";
-+    hash = "sha256-yLxJaHvscNHvuX1ak1bQ1yGMYv5yO4gTj53neT+JsRo=";
-   };
- 
-   makeFlags = [
+Done! Let me know if there is anything else to do @GaetanLepage :)

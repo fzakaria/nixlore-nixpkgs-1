@@ -1,38 +1,50 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpaper: 0.7.4 -> 0.7.5
-Date: Wed, 07 May 2025 13:09:15 +0000
-Message-ID: <404916.patch.50960c1fbdae@nixpkgs.nixlore.dev>
-In-Reply-To: <404916@nixpkgs.nixlore.dev>
-References: <404916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 2.0.43 -> 2.0.47, factorio-experimental: 2.0.45 -> 2.0.47
+Date: Wed, 07 May 2025 13:10:35 +0000
+Message-ID: <404917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404916/commits/50960c1fbdaed09a1c4c9a93847e65c4ca5660d1
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404917
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprpaper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- 2.0.47: https://forums.factorio.com/viewtopic.php?t=128461
+- 2.0.46: https://forums.factorio.com/viewtopic.php?t=128444
+- 2.0.45: https://forums.factorio.com/viewtopic.php?t=128162
+- 2.0.44: https://forums.factorio.com/viewtopic.php?t=128050
 
-diff --git a/pkgs/by-name/hy/hyprpaper/package.nix b/pkgs/by-name/hy/hyprpaper/package.nix
-index 29b633df1d0e..3b349ea80d00 100644
---- a/pkgs/by-name/hy/hyprpaper/package.nix
-+++ b/pkgs/by-name/hy/hyprpaper/package.nix
-@@ -33,13 +33,13 @@
- 
- gcc14Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprpaper";
--  version = "0.7.4";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprpaper";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-pmkJCzjflvsOytiu2mgn2wfSeyL6mTfoi214T4A2OZQ=";
-+    hash = "sha256-Q5gDH48MqkiglGvRtD0Uj653kYzu46j27JIB0h1ecEg=";
-   };
- 
-   prePatch = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404917
+base-commit: 50b6a3768306d13fb7d0b013c6ff679bd31854ac

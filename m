@@ -1,51 +1,64 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix update providers script and update aws terraform provider to prove it works
-Date: Wed, 07 May 2025 22:37:00 +0000
-Message-ID: <405081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] terraform-providers: Only update to latest stable version
+Date: Wed, 07 May 2025 22:37:01 +0000
+Message-ID: <405081.patch.b9002aa5cec4@nixpkgs.nixlore.dev>
+In-Reply-To: <405081@nixpkgs.nixlore.dev>
+References: <405081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405081/commits/b9002aa5cec4adc4b571de295931790544c9f0d4
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that terraform providers that have unstable release will never update, since the update script will always take the last version and fail if that version is unstable (like it currently does for AWS since last version at the time of writing this is 6.0.0-beta1)
-
-I've changed the update-provide script so that the last stable version is selected.
-
-Furthermore, I've also run the script to update AWS provider to prove this works.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../terraform-providers/update-provider       | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405081
-base-commit: ffeb8dd463c4a98883220d8d26422786a28dd89f
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
+index 4d380a141b8f..38ce1f0b7fcf 100755
+--- a/pkgs/applications/networking/cluster/terraform-providers/update-provider
++++ b/pkgs/applications/networking/cluster/terraform-providers/update-provider
+@@ -8,6 +8,7 @@
+ #
+ set -euo pipefail
+ shopt -s inherit_errexit
++set -x
+ 
+ show_usage() {
+   cat <<DOC
+@@ -97,6 +98,10 @@ echo_provider() {
+   echo "== terraform-providers.${provider}: $* =="
+ }
+ 
++is_stable_version() {
++  [[ $1 =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
++}
++
+ pushd "$(dirname "$0")" >/dev/null
+ 
+ if [[ ${provider} =~ ^[^/]+/[^/]+$ ]]; then
+@@ -112,10 +117,19 @@ fi
+ 
+ homepage="$(read_attr homepage)"
+ 
+-registry_response=$(curl -s "${homepage//providers/v1/providers}")
+-
+ old_rev="$(read_attr rev)"
+-rev="$(jq -r '.tag' <<<"${registry_response}")"
++registry_response_unstable=$(curl -s "${homepage//providers/v1/providers}")
++
++if is_stable_version "${old_rev}"; then
++  version_stable=$(jq -r '.versions | map(select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))) | last' <<<${registry_response_unstable})
++  registry_response_stable=$(curl -s "${homepage//providers/v1/providers}/${version_stable}")
++  rev="$(jq -r '.tag' <<<${registry_response_stable})"
++  registry_response=$registry_response_stable
++else
++  rev="$(jq -r '.tag' <<<${registry_response_unstable})"
++  registry_response=$registry_response_unstable
++fi
++
+ if [[ ${force} != 1 ]]; then
+   if [[ ${old_rev} == "${rev}" ]]; then
+     echo_provider "already at version ${rev}"

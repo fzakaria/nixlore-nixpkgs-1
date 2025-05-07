@@ -1,27 +1,15 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "supinie" <supinie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] gnome48Extensions: init
-Date: Wed, 07 May 2025 11:41:33 +0000
-Message-ID: <403591.rc2077437216@nixpkgs.nixlore.dev>
-In-Reply-To: <403591.rc2077354757@nixpkgs.nixlore.dev>
-References: <403591@nixpkgs.nixlore.dev> <403591.rc2077354757@nixpkgs.nixlore.dev>
+Subject: Re: servo: fails to launch on aarch64-linux
+Date: Wed, 07 May 2025 14:00:12 +0000
+Message-ID: <403813.c2858718268@nixpkgs.nixlore.dev>
+In-Reply-To: <403813@nixpkgs.nixlore.dev>
+References: <403813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591#discussion_r2077437216
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403813#issuecomment-2858718268
+X-GitHub-Login: supinie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-> @@ -306,43 +299,57 @@ def scrape_extensions_index() -> List[Dict[str, Any]]:
-> [...]
-> -        f"Done. Writing results to extensions.json ({len(processed_extensions)} extensions in total)"
-> -    )
-> +
-> +def find_collisions() -> Dict[PackageName, List[Uuid]]:
-> +    """
-> +    Finds name collisions for the `major_versions`
-> +    """
-> +    with open(updater_dir_path / "extensions.json", "r") as f:
-
-Looks really good to me. I'll make a PR about this in a few days
+@theoparis, I've noticed that the passthru checks are giving errors related to the new flag on aarch64, are you able to compile/run servo from the PR? You should just be able to run `nixpkgs-review pr 404597`.

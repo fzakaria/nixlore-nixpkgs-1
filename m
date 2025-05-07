@@ -1,40 +1,15 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: 10.05.0 -> 10.05.1
-Date: Wed, 07 May 2025 06:27:53 +0000
-Message-ID: <404855.patch.a7bece561f69@nixpkgs.nixlore.dev>
-In-Reply-To: <404855@nixpkgs.nixlore.dev>
-References: <404855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.famous-quotes-nvim: init at 2025-05-07
+Date: Wed, 07 May 2025 06:28:26 +0000
+Message-ID: <404844.c2857260711@nixpkgs.nixlore.dev>
+In-Reply-To: <404844@nixpkgs.nixlore.dev>
+References: <404844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404855/commits/a7bece561f69d6ff5c2753038e15c957440b16d0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404844#issuecomment-2857260711
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://ghostscript.readthedocs.io/en/gs10.05.1/News.html
-(cherry picked from commit 313962f485315a3bde1153e01d27973eb3a867d5)
----
- pkgs/by-name/gh/ghostscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
-index c3b881563e1a..420cd5a0f643 100644
---- a/pkgs/by-name/gh/ghostscript/package.nix
-+++ b/pkgs/by-name/gh/ghostscript/package.nix
-@@ -63,13 +63,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
--  version = "10.05.0";
-+  version = "10.05.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
-       lib.replaceStrings [ "." ] [ "" ] version
-     }/ghostscript-${version}.tar.xz";
--    hash = "sha256-qsnE/fYYBadvYiABJzXBroMoE3iDFL/AQFXMDIlZuaM=";
-+    hash = "sha256-IvK9yhXCiDDJcVzdxcKW6maJi/2rC2BKTgvP6wOvbK0=";
-   };
- 
-   patches = [
+Still failing on my side, please go ahead with a force-push.

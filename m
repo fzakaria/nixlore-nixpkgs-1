@@ -1,21 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rpy2: add zstd
-Date: Wed, 07 May 2025 06:06:17 +0000
-Message-ID: <403646.c2857169035@nixpkgs.nixlore.dev>
-In-Reply-To: <403646@nixpkgs.nixlore.dev>
-References: <403646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] gnome48Extensions: init
+Date: Wed, 07 May 2025 06:15:58 +0000
+Message-ID: <403591.c2857191039@nixpkgs.nixlore.dev>
+In-Reply-To: <403591@nixpkgs.nixlore.dev>
+References: <403591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403646#issuecomment-2857169035
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591#issuecomment-2857191039
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @b-rodrigues The line below is enough to report an upstream bug (I haven't seen it before). Thanks!
-> 
-> ```
-> sage -t --long --warn-long 30.0 --random-seed=191821661734391574338507465572033333578 /nix/store/2rz1qz2q2f1yyyifhch1mrfrrqq26h9k-sage-src-10.6/src/sage/rings/factorint_pari.pyx  # 1 doctest failed
-> ```
+It would be good to have this before GNOME 48 landing on the unstable channel, @jtojnar 
 
-it seems it’s already being tracked: https://github.com/sagemath/sage/issues/39872
+A follow-up commit is expected to include GNOME 48 extensions in the `gnomeExtensions` set, so should I target staging branch?

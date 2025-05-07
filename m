@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: umpv script for mpv
-Date: Wed, 07 May 2025 13:47:29 +0000
-Message-ID: <404827.c2858678162@nixpkgs.nixlore.dev>
-In-Reply-To: <404827@nixpkgs.nixlore.dev>
-References: <404827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
+Date: Wed, 07 May 2025 13:48:22 +0000
+Message-ID: <404864.rc2077681724@nixpkgs.nixlore.dev>
+In-Reply-To: <404864.rc2077502851@nixpkgs.nixlore.dev>
+References: <404864@nixpkgs.nixlore.dev> <404864.rc2077502851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404827#issuecomment-2858678162
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#discussion_r2077681724
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sidenote: The NixOS wiki is at [https://wiki.nixos.org/](https://wiki.nixos.org/wiki/MPV). The domain you linked is unofficial.
+> diff --git a/pkgs/os-specific/linux/systemd/vmlinux-btf.nix b/pkgs/os-specific/linux/systemd/vmlinux-btf.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  # that systemd uses.
+> +  configfile =
+> +    (linuxConfig {
+> +      inherit (linuxHeaders) src;
+> +      makeTarget = "allnoconfig";
+> +    }).overrideAttrs
+> +      (oldAttrs: {
+> +        depsBuildBuild = oldAttrs.depsBuildBuild ++ [ pahole ];
+
+After a quick skim, I couldn't identify any other options needing specific tools.

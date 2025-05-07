@@ -1,30 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] labels: prevent labelling PRs to staging-next as backport
-Date: Wed, 07 May 2025 10:25:55 +0000
-Message-ID: <404883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labels: prevent labelling PRs to staging-next as backport
+Date: Wed, 07 May 2025 10:25:56 +0000
+Message-ID: <404883.patch.b8ca313e970e@nixpkgs.nixlore.dev>
+In-Reply-To: <404883@nixpkgs.nixlore.dev>
+References: <404883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404883/commits/b8ca313e970eb1a07c905c50c91206db5afde718
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #402332, I introduced the `4.workflow: backport` label, which should be applied to all PRs targeting stable branches. However, it was added to PRs targeting `staging-next` as well. Examples: #398213, #404293, #403479
-
-This change should not do that anymore.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/labeler.yml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404883
-base-commit: 4e1ce256113ae5221deb775021c140da6b6809e5
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index ef7483d6e20b..03d218711774 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -7,7 +7,8 @@
+   - any:
+     - base-branch:
+       - '^release-'
+-      - '^staging-'
++      - '^staging-\d'
++      - '^staging-next-\d'
+ 
+ # NOTE: bsd, darwin and cross-compilation labels are handled by ofborg
+ "6.topic: agda":

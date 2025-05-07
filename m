@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] opencloud-web: init at 2.4.0
-Date: Wed, 07 May 2025 10:56:00 +0000
-Message-ID: <404891.patch.733af62ab358@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] opencloud-idp-web: init at 2.3.0
+Date: Wed, 07 May 2025 10:56:01 +0000
+Message-ID: <404891.patch.3c20fdf1f837@nixpkgs.nixlore.dev>
 In-Reply-To: <404891@nixpkgs.nixlore.dev>
 References: <404891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891/commits/733af62ab3580af9b8ba0ac950ddfda12e9ba111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891/commits/3c20fdf1f83773473aeac99e1f5b85c91211307f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/by-name/op/opencloud/package.nix |  2 +
- pkgs/by-name/op/opencloud/web.nix     | 57 +++++++++++++++++++++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/op/opencloud/web.nix
+ pkgs/by-name/op/opencloud/idp-web.nix | 55 +++++++++++++++++++++++++++
+ pkgs/by-name/op/opencloud/package.nix |  1 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/op/opencloud/idp-web.nix
 
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index 089e33c8ae7c..3362c1459bf1 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  callPackage,
-   buildGoModule,
-   fetchFromGitHub,
-   ncurses,
-@@ -94,6 +95,7 @@ buildGoModule rec {
-   excludedPackages = [ "tests/*" ];
- 
-   passthru = {
-+    web = callPackage ./web.nix { };
-     tests = { inherit (nixosTests) opencloud; };
-     updateScript = nix-update-script { };
-   };
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
+diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
 new file mode 100644
-index 000000000000..665ca2fd8586
+index 000000000000..914915399118
 --- /dev/null
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/op/opencloud/idp-web.nix
+@@ -0,0 +1,55 @@
 +{
-+  lib,
 +  stdenvNoCC,
-+  fetchFromGitHub,
-+  nodejs,
++  lib,
++  opencloud,
 +  pnpm_10,
-+  nix-update-script,
++  nodejs,
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "opencloud-web";
-+  version = "2.4.0";
++  pname = "opencloud-idp-web";
 +
-+  src = fetchFromGitHub {
-+    owner = "opencloud-eu";
-+    repo = "web";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-64Dwkx5IEwlaIX1z6Roi6cSWB2ETBldQcNWxgWiUX18=";
-+  };
++  inherit (opencloud) version src;
++
++  pnpmRoot = "services/idp";
 +
 +  pnpmDeps = pnpm_10.fetchDeps {
 +    inherit (finalAttrs) pname version src;
-+    hash = "sha256-UKgtthdRnI+iR4Qn07nabQOzWZFATjIfrQfwxhKJkx8=";
++    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
++    hash = "sha256-gFhWDYk3DcwUowZ9AQjCqHZL1oniK3YCNiG1cDGabYg=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -76,24 +53,26 @@ index 000000000000..665ca2fd8586
 +
 +  buildPhase = ''
 +    runHook preBuild
++    cd $pnpmRoot
 +    pnpm build
++    mkdir -p assets/identifier/static
++    cp -v src/images/favicon.svg assets/identifier/static/favicon.svg
++    cp -v src/images/icon-lilac.svg assets/identifier/static/icon-lilac.svg
 +    runHook postBuild
 +  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +    mkdir $out
-+    cp -r dist/* $out
++    cp -r assets $out
 +    runHook postInstall
 +  '';
 +
-+  passthru.updateScript = nix-update-script { };
-+
 +  meta = {
-+    description = "Web UI for OpenCloud built with Vue.js and TypeScript";
-+    homepage = "https://github.com/opencloud-eu/web";
-+    changelog = "https://github.com/opencloud-eu/web/blob/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
++    description = "OpenCloud - IDP Web UI";
++    homepage = "https://github.com/opencloud-eu/opencloud";
++    changelog = "https://github.com/opencloud-eu/opencloud/blob/v${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      christoph-heiss
 +      k900
@@ -101,3 +80,15 @@ index 000000000000..665ca2fd8586
 +    platforms = lib.platforms.all;
 +  };
 +})
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index 3362c1459bf1..a3736dacbf12 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -96,6 +96,7 @@ buildGoModule rec {
+ 
+   passthru = {
+     web = callPackage ./web.nix { };
++    idp-web = callPackage ./idp-web.nix { };
+     tests = { inherit (nixosTests) opencloud; };
+     updateScript = nix-update-script { };
+   };

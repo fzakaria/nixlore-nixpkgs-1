@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ventoy*: Questionable upstream
-Date: Wed, 07 May 2025 21:12:31 +0000
-Message-ID: <404663.c2860392042@nixpkgs.nixlore.dev>
-In-Reply-To: <404663@nixpkgs.nixlore.dev>
-References: <404663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: add *bin files
+Date: Wed, 07 May 2025 21:13:32 +0000
+Message-ID: <405024.c2860398275@nixpkgs.nixlore.dev>
+In-Reply-To: <405024@nixpkgs.nixlore.dev>
+References: <405024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2860392042
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024#issuecomment-2860398275
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GRUB is also on the chopping block. The plan is to someday stop supporting it entirely, at least for EFI.
+Thanks for explaining. I don't use zapret myself but I think paths to `${pkgs.zapret}/share/...` are ok and the wrappers are not necessary.

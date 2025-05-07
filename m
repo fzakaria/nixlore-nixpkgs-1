@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sachk" <sachk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgrest: make unix-socket accessible for other services
-Date: Wed, 07 May 2025 14:40:22 +0000
-Message-ID: <404596.merged.1746628822@nixpkgs.nixlore.dev>
-In-Reply-To: <404596@nixpkgs.nixlore.dev>
-References: <404596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
+Date: Wed, 07 May 2025 14:40:24 +0000
+Message-ID: <404938.c2858861464@nixpkgs.nixlore.dev>
+In-Reply-To: <404938@nixpkgs.nixlore.dev>
+References: <404938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404596
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2858861464
+X-GitHub-Login: sachk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6739a5d2bf8eb57e3d785101e47496978a3b1835.
+Oh, looks like we need #387337? Not sure why that didn't show up locally.

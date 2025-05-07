@@ -1,49 +1,78 @@
-From: "snue" <snue@users.noreply.github.com>
+From: =?utf-8?q?Stefan_N=C3=BCrnberger?= <stefan.nuernberger@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.ply: 2.1.1+ -> 2.4.0
-Date: Wed, 07 May 2025 17:03:07 +0000
-Message-ID: <404981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.ply: 2.1.1+ -> 2.4.0
+Date: Wed, 07 May 2025 17:03:08 +0000
+Message-ID: <404981.patch.afb970bb13d2@nixpkgs.nixlore.dev>
+In-Reply-To: <404981@nixpkgs.nixlore.dev>
+References: <404981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404981/commits/afb970bb13d2da0701ef29a45bdbdcdeed623112
 X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was not updated in a while. The new self-tests (`-T`) at least succeed with the update.
-
-https://github.com/wkz/ply/blob/master/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/ply/default.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404981
-base-commit: c65409508878d63185ee476dc35d43124e4304e2
+diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
+index b26faa7779ae..9da2d9be9d7b 100644
+--- a/pkgs/os-specific/linux/ply/default.nix
++++ b/pkgs/os-specific/linux/ply/default.nix
+@@ -8,11 +8,13 @@
+   flex,
+   p7zip,
+   rsync,
++  nix-update-script,
++  fetchpatch2,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ply";
+-  version = "2.1.1-${lib.substring 0 7 src.rev}";
++  version = "2.4.0";
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -25,10 +27,18 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "iovisor";
+     repo = "ply";
+-    rev = "e25c9134b856cc7ffe9f562ff95caf9487d16b59";
+-    sha256 = "1178z7vvnjwnlxc98g2962v16878dy7bd0b2njsgn4vqgrnia7i5";
++    tag = finalAttrs.version;
++    sha256 = "sha256-PJaCEiM1BRUEtInd93bK+xZNJzO9EZy+JXkp9cdPrgs=";
+   };
+ 
++  patches = [
++    # Fix union member initialization for GCC 15.
++    (fetchpatch2 {
++      url = "https://github.com/iovisor/ply/commit/5e78db85a625cff64e5714afcf3163c882a0435a.patch?full_index=1";
++      hash = "sha256-mKPHPIZy0KztyVgHuM/kzyLytKghv8c8XvKt3pYUYDU=";
++    })
++  ];
++
+   preAutoreconf = ''
+     # If kernel sources are a folder (i.e. fetched from git), we just copy them in
+     # Since they are owned by uid 0 and read-only, we need to fix permissions
+@@ -46,6 +56,8 @@ stdenv.mkDerivation rec {
+     ./autogen.sh --prefix=$out
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Dynamic tracing in Linux";
+     mainProgram = "ply";
+@@ -54,7 +66,8 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [
+       mic92
+       mbbx6spp
++      snu
+     ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

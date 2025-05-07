@@ -1,27 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gysmo: init at 0.2.0
-Date: Wed, 07 May 2025 14:21:05 +0000
-Message-ID: <404903.rc2077750463@nixpkgs.nixlore.dev>
-In-Reply-To: <404903.patch.040fc645af37@nixpkgs.nixlore.dev>
-References: <404903@nixpkgs.nixlore.dev> <404903.patch.040fc645af37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.98.0 -> 0.99.0
+Date: Wed, 07 May 2025 14:21:08 +0000
+Message-ID: <404662.merged.1746627668@nixpkgs.nixlore.dev>
+In-Reply-To: <404662@nixpkgs.nixlore.dev>
+References: <404662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404903#discussion_r2077750463
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404662
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gy/gysmo/package.nix b/pkgs/by-name/gy/gysmo/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "gysmo";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "grosheth";
-> +    repo = "gysmo";
-> +    rev = "v${version}";
-
-`rev` -> `tag`, `sha256` -> `hash`. BTW, you can set `hash = "";` and run `nix build .#gysmo` to get a hash string.
+Merged into master as a1ed2917098bb86886733f974d77df78f5251205.

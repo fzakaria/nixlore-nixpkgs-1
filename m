@@ -1,15 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: chiaki-ng
-Date: Wed, 07 May 2025 21:29:31 +0000
-Message-ID: <404865.closed.1746653371@nixpkgs.nixlore.dev>
-In-Reply-To: <404865@nixpkgs.nixlore.dev>
-References: <404865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knossosnet: 1.2.4 -> 1.3.1
+Date: Wed, 07 May 2025 21:31:13 +0000
+Message-ID: <404926.r2823259792@nixpkgs.nixlore.dev>
+In-Reply-To: <404926@nixpkgs.nixlore.dev>
+References: <404926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404865
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404926#pullrequestreview-2823259792
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Thanks for the quick turnaround!
+
+Working great for me.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404926`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- knossosnet
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

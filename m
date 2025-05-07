@@ -1,138 +1,60 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nemonical" <nemonical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.docling-serve: 0.8.0 -> 0.10.1
-Date: Wed, 07 May 2025 12:48:06 +0000
-Message-ID: <404909.patch.b7a2f556e92d@nixpkgs.nixlore.dev>
-In-Reply-To: <404909@nixpkgs.nixlore.dev>
-References: <404909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_librepcb_1.2.0_=E2=86=92_1.3.0?=
+Date: Wed, 07 May 2025 12:48:21 +0000
+Message-ID: <404910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404909/commits/b7a2f556e92d83043653febae20d1ccae6b85d9c
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404910
+X-GitHub-Login: nemonical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docling-serve/package.nix     | 14 ++++-
- .../python-modules/docling-serve/default.nix  | 51 +++++++++++++++----
- 2 files changed, 53 insertions(+), 12 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/do/docling-serve/package.nix b/pkgs/by-name/do/docling-serve/package.nix
-index ff8e4514d60e..38fee14abdcc 100644
---- a/pkgs/by-name/do/docling-serve/package.nix
-+++ b/pkgs/by-name/do/docling-serve/package.nix
-@@ -2,9 +2,21 @@
-   python3Packages,
-   nixosTests,
-   withUI ? false,
-+  withTesserocr ? false,
-+  withRapidocr ? false,
-+  withCPU ? false,
- }:
- 
--(python3Packages.toPythonApplication (python3Packages.docling-serve.override { inherit withUI; }))
-+(python3Packages.toPythonApplication (
-+  python3Packages.docling-serve.override {
-+    inherit
-+      withUI
-+      withTesserocr
-+      withRapidocr
-+      withCPU
-+      ;
-+  }
-+))
- // {
-   passthru.tests = {
-     docling-serve = nixosTests.docling-serve;
-diff --git a/pkgs/development/python-modules/docling-serve/default.nix b/pkgs/development/python-modules/docling-serve/default.nix
-index 16694ea49e2f..9cbf5b6339f3 100644
---- a/pkgs/development/python-modules/docling-serve/default.nix
-+++ b/pkgs/development/python-modules/docling-serve/default.nix
-@@ -12,24 +12,37 @@
-   python-multipart,
-   uvicorn,
-   websockets,
-+  tesserocr,
-+  rapidocr-onnxruntime,
-+  onnxruntime,
-+  torch,
-+  torchvision,
-   gradio,
-   nodejs,
-   which,
-   withUI ? false,
-+  withTesserocr ? false,
-+  withRapidocr ? false,
-+  withCPU ? false,
- }:
- 
- buildPythonPackage rec {
-   pname = "docling-serve";
--  version = "0.8.0";
-+  version = "0.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-serve";
-     tag = "v${version}";
--    hash = "sha256-ACoqhaGiYHf2dqulxfHQDH/JIhuUlH7wyu0JY4hd0U8=";
-+    hash = "sha256-ApI8I14X2BBenEZ9mLXifhgtY1DHdPljMd1LvjbNUXM=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"kfp[kubernetes]>=2.10.0",' ""
-+  '';
-+
-   build-system = [
-     hatchling
-     setuptools-scm
-@@ -39,15 +52,20 @@ buildPythonPackage rec {
-     "websockets"
-   ];
- 
--  dependencies = [
--    docling
--    fastapi
--    httpx
--    pydantic-settings
--    python-multipart
--    uvicorn
--    websockets
--  ] ++ lib.optionals withUI optional-dependencies.ui;
-+  dependencies =
-+    [
-+      docling
-+      fastapi
-+      httpx
-+      pydantic-settings
-+      python-multipart
-+      uvicorn
-+      websockets
-+    ]
-+    ++ lib.optionals withUI optional-dependencies.ui
-+    ++ lib.optionals withTesserocr optional-dependencies.tesserocr
-+    ++ lib.optionals withRapidocr optional-dependencies.rapidocr
-+    ++ lib.optionals withCPU optional-dependencies.cpu;
- 
-   optional-dependencies = {
-     ui = [
-@@ -55,6 +73,17 @@ buildPythonPackage rec {
-       nodejs
-       which
-     ];
-+    tesserocr = [
-+      tesserocr
-+    ];
-+    rapidocr = [
-+      rapidocr-onnxruntime
-+      onnxruntime
-+    ];
-+    cpu = [
-+      torch
-+      torchvision
-+    ];
-   };
- 
-   pythonImportsCheck = [
+- Unstable (25.05)
+
+### Package name
+
+librepcb
+
+### Upstream version
+
+1.3.0
+
+### Nixpkgs version
+
+1.2.0
+
+### Changelog
+
+https://librepcb.org/blog/2025-03-24_release_1.3.0/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Luz 
+@thoughtpolice 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/404910

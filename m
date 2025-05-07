@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp: 1.33.0 -> 1.34.0
-Date: Wed, 07 May 2025 22:46:52 +0000
-Message-ID: <404774.merged.1746658012@nixpkgs.nixlore.dev>
-In-Reply-To: <404774@nixpkgs.nixlore.dev>
-References: <404774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
+Date: Wed, 07 May 2025 22:47:38 +0000
+Message-ID: <404906.c2860622751@nixpkgs.nixlore.dev>
+In-Reply-To: <404906@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404774
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#issuecomment-2860622751
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d45116ee740d9da5661cc0cab098323b2d58927.
+> Thank you for taking care of the update. Please don't remove this conditional:
+> 
+> ```
+> lib.optionalString stdenv.hostPlatform.isLinux
+> ```
+
+That's redundant, see line 238.

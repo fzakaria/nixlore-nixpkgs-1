@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xmlschema: 3.4.5 -> 4.0.1
-Date: Wed, 07 May 2025 23:57:13 +0000
-Message-ID: <405096.patch.e43e288b616c@nixpkgs.nixlore.dev>
-In-Reply-To: <405096@nixpkgs.nixlore.dev>
-References: <405096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python313Packages.django_5: 5.1.8 -> 5.1.9
+Date: Wed, 07 May 2025 23:59:23 +0000
+Message-ID: <405084.merged.1746662363@nixpkgs.nixlore.dev>
+In-Reply-To: <405084@nixpkgs.nixlore.dev>
+References: <405084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405096/commits/e43e288b616c0def09e0d48e06711111b6ca34c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405084
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index 3c3e3a07db27..9e27d760c19e 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "xmlschema";
--  version = "3.4.5";
-+  version = "4.0.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     tag = "v${version}";
--    hash = "sha256-4PU3q3VU+H+Rho1qELTNJ+YJX5dF0u8N52TiYeFw8po=";
-+    hash = "sha256-J2A1dBLo5LtO1ldRuopfTjaew38B27D4wE+y387bQvs=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into release-24.11 as 30ece0005f607654dee9b6c2f8bfa1d182a9f301.

@@ -1,17 +1,23 @@
-From: "grosheth" <grosheth@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gysmo: init at 0.2.0
-Date: Wed, 07 May 2025 21:54:51 +0000
-Message-ID: <404903.c2860480999@nixpkgs.nixlore.dev>
-In-Reply-To: <404903@nixpkgs.nixlore.dev>
-References: <404903@nixpkgs.nixlore.dev>
+Subject: Re: teamviewer: incoming connection (Windows -> NixOS) doesn't work
+Date: Wed, 07 May 2025 21:55:03 +0000
+Message-ID: <404645.c2860481242@nixpkgs.nixlore.dev>
+In-Reply-To: <404645@nixpkgs.nixlore.dev>
+References: <404645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404903#issuecomment-2860480999
-X-GitHub-Login: grosheth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404645#issuecomment-2860481242
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much for the review, I think I got most things. 
+> firewall issue? Open up the port
 
-I will rebase if the latest commit is okay! :)
+Probably not, teamviewer should be doing nat-hole-punching. So the firewall couldn't probably care less.
+
+> Also, this is suspicious [...] teamviewerd[...]: sh: Zeile 1: su: Kommando nicht gefunden.
+> why is it trying to switch users?
+
+For the non-german speaking among us: this means `sh: Line 1: su: Command not found`
+My uneducated guess would be that team-viewer runs as some daemon-user and switches to the correct user on demand or uses root commands`

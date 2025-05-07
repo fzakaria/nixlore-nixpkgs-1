@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renderdoc: 1.37 -> 1.38
-Date: Wed, 07 May 2025 18:24:07 +0000
-Message-ID: <405005.patch.aef67089a737@nixpkgs.nixlore.dev>
-In-Reply-To: <405005@nixpkgs.nixlore.dev>
-References: <405005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: 13.20 -> 13.21, 14.17 -> 14.18, 15.12 -> 15.13, 16.8 -> 16.9, 17.4 -> 17.5
+Date: Wed, 07 May 2025 18:24:59 +0000
+Message-ID: <404572.c2859794829@nixpkgs.nixlore.dev>
+In-Reply-To: <404572@nixpkgs.nixlore.dev>
+References: <404572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405005/commits/aef67089a7374c3d55b32e42c96e4abdef940191
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404572#issuecomment-2859794829
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renderdoc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The new minor releases have been "stamped", but not tagged, yet.
 
-diff --git a/pkgs/by-name/re/renderdoc/package.nix b/pkgs/by-name/re/renderdoc/package.nix
-index f4b20fb253c9..dba59f5d201a 100644
---- a/pkgs/by-name/re/renderdoc/package.nix
-+++ b/pkgs/by-name/re/renderdoc/package.nix
-@@ -32,13 +32,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renderdoc";
--  version = "1.37";
-+  version = "1.38";
- 
-   src = fetchFromGitHub {
-     owner = "baldurk";
-     repo = "renderdoc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-udi3v5DyJ9aDBsfTv+T9VTa7SyhNAyuNB3LF5G8vZVg=";
-+    hash = "sha256-6DvBV2amPfQff3LleXaqfoKzWvoHUJ0dh/bg/WcGIeA=";
-   };
- 
-   outputs = [
+Tagged now and adjusted. All tests were good.
+
+> Tested compilation of all packages that depend on this change using
+
+Did that, no relevant breakage. nixpkgs-review didn't finish, because some packages time out with valkey tests or so - not related here.
+
+> > Package: added 0, removed 0, changed 759, Rebuild: linux 758, darwin 635
+> 
+> Now, the question is whether that's good enough for master, or whether we should do #389938. This would reduce it by ~ 180 rebuilds, but I'm not sure whether it's worth the additional complexity.
+
+@vcunat WDYT?

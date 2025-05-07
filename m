@@ -1,17 +1,29 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coiled: 1.92.0 -> 1.93.0
-Date: Wed, 07 May 2025 12:06:24 +0000
-Message-ID: <402384.c2858332090@nixpkgs.nixlore.dev>
-In-Reply-To: <402384@nixpkgs.nixlore.dev>
-References: <402384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: init toCamelCase
+Date: Wed, 07 May 2025 12:17:17 +0000
+Message-ID: <402372.rc2077494657@nixpkgs.nixlore.dev>
+In-Reply-To: <402372.patch.24e8a790b73b@nixpkgs.nixlore.dev>
+References: <402372@nixpkgs.nixlore.dev> <402372.patch.24e8a790b73b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402384#issuecomment-2858332090
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402372#discussion_r2077494657
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this as well as the license part has been already fixed [c.f](https://github.com/NixOS/nixpkgs/pull/404854#event-17551868911) ?
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -969,6 +969,13 @@ runTests {
+>  
+>    testToSentenceCasePath = testingThrow (strings.toSentenceCase ./.);
+>  
+> +  testToCamelCase = {
+> +    expr = strings.toCamelCase "hello world";
+> +    expected = "helloWorld";
+> +  };
 
-cc @natsukium @GaetanLepage
+If this function has the ability to 
+>    Handles snake_case, PascalCase,
+>    kebab-case strings as well as strings delimited by spaces
+
+These features should have tests as well.

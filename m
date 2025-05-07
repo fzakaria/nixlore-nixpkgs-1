@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.odoo, odoo16, odoo17
-Date: Wed, 07 May 2025 06:21:09 +0000
-Message-ID: <404556.closed.1746598869@nixpkgs.nixlore.dev>
-In-Reply-To: <404556@nixpkgs.nixlore.dev>
-References: <404556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.img2pdf: 0.6.0 -> 0.6.1
+Date: Wed, 07 May 2025 06:21:25 +0000
+Message-ID: <404633.merged.1746598885@nixpkgs.nixlore.dev>
+In-Reply-To: <404633@nixpkgs.nixlore.dev>
+References: <404633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404556
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404633
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7681dbb5c1d9ac21155447916cd40a4596f3c332.

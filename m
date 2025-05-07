@@ -1,15 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libXft: 2.3.8 -> 2.3.9
-Date: Wed, 07 May 2025 06:32:07 +0000
-Message-ID: <401635.merged.1746599527@nixpkgs.nixlore.dev>
-In-Reply-To: <401635@nixpkgs.nixlore.dev>
-References: <401635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine64Packages.{unstable,staging}: 10.5 -> 10.7
+Date: Wed, 07 May 2025 06:45:55 +0000
+Message-ID: <402028.c2857305890@nixpkgs.nixlore.dev>
+In-Reply-To: <402028@nixpkgs.nixlore.dev>
+References: <402028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401635
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402028#issuecomment-2857305890
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 126e66a5336eec4476fc47dd962463f65f6f26cd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402028`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- pipelight
+- vinegar
+- vtfedit
+- wine-staging (winePackages.stagingFull)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWow64Packages.unstable
+- wineWow64Packages.unstableFull
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull

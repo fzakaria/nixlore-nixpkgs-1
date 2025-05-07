@@ -1,35 +1,20 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/37] azure-cli-extensions.internet-analyzer: 1.0.0b1 -> 1.0.0b2
-Date: Wed, 07 May 2025 06:46:20 +0000
-Message-ID: <404857.patch.83701137ac3e@nixpkgs.nixlore.dev>
-In-Reply-To: <404857@nixpkgs.nixlore.dev>
-References: <404857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.famous-quotes-nvim: init at 2025-05-07
+Date: Wed, 07 May 2025 06:46:21 +0000
+Message-ID: <404844.r2820552261@nixpkgs.nixlore.dev>
+In-Reply-To: <404844@nixpkgs.nixlore.dev>
+References: <404844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/83701137ac3e43cc0b021fc9d246726449b91a90
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404844#pullrequestreview-2820552261
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 21b67c32c7d4..28ea29c807f9 100644
---- a/pkgs/by-name/az/azure-cli/extensions-generated.json
-+++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -575,9 +575,9 @@
-   },
-   "internet-analyzer": {
-     "pname": "internet-analyzer",
--    "version": "1.0.0b1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/internet_analyzer-1.0.0b1-py2.py3-none-any.whl",
--    "hash": "sha256-RWSIGnyQus/YgcYppBgjmAB8iG0JnqiNuX4f8QBTpcQ=",
-+    "version": "1.0.0b2",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/internet_analyzer-1.0.0b2-py2.py3-none-any.whl",
-+    "hash": "sha256-0VPsQG6yLh+rTMGNKgMJLgNTGHBzj5OYCKPOr5y322k=",
-     "description": "Microsoft Azure Command-Line Tools Internet Analyzer Extension"
-   },
-   "ip-group": {
+All good!
+Let's wait for eval.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

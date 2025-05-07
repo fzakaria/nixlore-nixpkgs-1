@@ -1,99 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.dbt-common: fix build; 1.22.0 -> 1.23.0-unstable-2025-04-21; enable tests
-Date: Wed, 07 May 2025 04:18:21 +0000
-Message-ID: <404807.c2856984309@nixpkgs.nixlore.dev>
-In-Reply-To: <404807@nixpkgs.nixlore.dev>
-References: <404807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-04-22 -> 0-unstable-2025-05-04
+Date: Wed, 07 May 2025 04:27:18 +0000
+Message-ID: <404750.c2857000594@nixpkgs.nixlore.dev>
+In-Reply-To: <404750@nixpkgs.nixlore.dev>
+References: <404750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404807#issuecomment-2856984309
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404750#issuecomment-2857000594
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404807`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- dbt (python312Packages.dbt-core)
-- dbt.dist (python312Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- dbt (python312Packages.dbt-core)
-- dbt.dist (python312Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- dbt (python312Packages.dbt-core)
-- dbt.dist (python312Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- dbt (python312Packages.dbt-core)
-- dbt.dist (python312Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
+@NixOS/nixpkgs-merge-bot merge

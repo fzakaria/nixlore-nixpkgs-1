@@ -1,38 +1,111 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fleet: 4.67.2 -> 4.67.3
-Date: Wed, 07 May 2025 01:57:23 +0000
-Message-ID: <404811.patch.64aa280c8487@nixpkgs.nixlore.dev>
-In-Reply-To: <404811@nixpkgs.nixlore.dev>
-References: <404811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.dbt-common: fix build; 1.22.0 -> 1.23.0-unstable-2025-04-21; enable tests
+Date: Wed, 07 May 2025 01:57:51 +0000
+Message-ID: <404807.c2856798387@nixpkgs.nixlore.dev>
+In-Reply-To: <404807@nixpkgs.nixlore.dev>
+References: <404807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404811/commits/64aa280c84872f472e431d2b64e700b2a464c58c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404807#issuecomment-2856798387
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fleet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index 71338621fefd..ce3a0ead609e 100644
---- a/pkgs/by-name/fl/fleet/package.nix
-+++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fleet";
--  version = "4.67.2";
-+  version = "4.67.3";
- 
-   src = fetchFromGitHub {
-     owner = "fleetdm";
-     repo = "fleet";
-     tag = "fleet-v${finalAttrs.version}";
--    hash = "sha256-iMLD9M4EzXHRxvc5px9UcXEdjRIO1jm+hYwhaYaFON8=";
-+    hash = "sha256-d574YSeMbb/+1wxEMAN0URfpb58NpG8NuOHGQs0GyLk=";
-   };
-   vendorHash = "sha256-UkdHwjCcxNX7maI4QClLm5WWaLXwGlEu80eZXVoYy60=";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404807`
+
+---
+### `x86_64-linux`
+
+  :x: 12 packages failed to build:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+
+---
+### `aarch64-linux`
+
+  :x: 12 packages failed to build:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 12 packages failed to build:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 12 packages failed to build:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist

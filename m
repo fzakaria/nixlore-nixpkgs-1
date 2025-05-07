@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_052/100]_tinysparql:_3.9.rc_=E2=86=92_3.9.1?=
-Date: Wed, 07 May 2025 06:53:39 +0000
-Message-ID: <404858.patch.8604f29713b4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_053/100]_at-spi2-core:_2.55.90_=E2=86=92_2.56.0?=
+Date: Wed, 07 May 2025 06:53:40 +0000
+Message-ID: <404858.patch.815dba9e4fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <404858@nixpkgs.nixlore.dev>
 References: <404858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404858/commits/8604f29713b4e3499a045a92502feae5ce6ba789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404858/commits/815dba9e4fd423420adf29e7560f6f02e500846a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tinysparql/-/compare/3.9.rc...3.9.1
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.55.90...2.56.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/ti/tinysparql/package.nix | 4 ++--
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
-index 028af092a31f..b734edae04e9 100644
---- a/pkgs/by-name/ti/tinysparql/package.nix
-+++ b/pkgs/by-name/ti/tinysparql/package.nix
-@@ -37,7 +37,7 @@
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index b24e397accbd..0f7b7b641739 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -27,7 +27,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tinysparql";
--  version = "3.9.rc";
-+  version = "3.9.1";
+ stdenv.mkDerivation rec {
+   pname = "at-spi2-core";
+-  version = "2.55.90";
++  version = "2.56.0";
  
    outputs = [
      "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "mirror://gnome/sources/tinysparql/${lib.versions.majorMinor version}/tinysparql-${version}.tar.xz";
--    hash = "sha256-IWxMRC1d09R2t0YVpMwrOSs4+21NFtFqo7kV3JLy0hM=";
-+    hash = "sha256-mOiTO5RtjFSnfq2r1/HRTN3Yj6Q+7w0KzjwPzOZGcis=";
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor version}/at-spi2-core-${version}.tar.xz";
+-    hash = "sha256-rz3qkeGNKV72lFpxBGJMjq44P4EhsR4TQX8ZB2LBykc=";
++    hash = "sha256-gNfo6gvpJOBFUlNn+QnWZo390+h81AeSxs/QjmtY6Vw=";
    };
  
-   strictDeps = true;
+   nativeBuildInputs =

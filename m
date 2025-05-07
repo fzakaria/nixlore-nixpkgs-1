@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whenever: 0.7.3 -> 0.8.0
-Date: Wed, 07 May 2025 22:40:45 +0000
-Message-ID: <404718.merged.1746657645@nixpkgs.nixlore.dev>
-In-Reply-To: <404718@nixpkgs.nixlore.dev>
-References: <404718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 22:43:07 +0000
+Message-ID: <404973.rc2078590199@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078579254@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078579254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404718
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078590199
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81d65ca4ccbd158e3168bc34dc271a118eadfe89.
+> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+
+I like the second form best ;)

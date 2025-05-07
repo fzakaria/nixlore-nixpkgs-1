@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sdl2-compat: minor improvements
-Date: Wed, 07 May 2025 18:00:04 +0000
-Message-ID: <404501.rc2078195072@nixpkgs.nixlore.dev>
-In-Reply-To: <404501.patch.6753ce53f161@nixpkgs.nixlore.dev>
-References: <404501@nixpkgs.nixlore.dev> <404501.patch.6753ce53f161@nixpkgs.nixlore.dev>
+Date: Wed, 07 May 2025 18:08:24 +0000
+Message-ID: <404501.rc2078209148@nixpkgs.nixlore.dev>
+In-Reply-To: <404501.rc2078195072@nixpkgs.nixlore.dev>
+References: <404501@nixpkgs.nixlore.dev> <404501.rc2078195072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404501#discussion_r2078195072
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404501#discussion_r2078209148
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  doCheck = testSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 > +  doCheck = testSupport;
 
-why can't this be `true` unconditionally?
+Good point, `testSupport` is unnecessary with `overrideAttrs`

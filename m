@@ -1,19 +1,18 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "ivalery111" <ivalery111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rpy2: add zstd
-Date: Wed, 07 May 2025 06:17:13 +0000
-Message-ID: <403646.r2820473903@nixpkgs.nixlore.dev>
-In-Reply-To: <403646@nixpkgs.nixlore.dev>
-References: <403646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Wed, 07 May 2025 06:17:30 +0000
+Message-ID: <403862.c2857209834@nixpkgs.nixlore.dev>
+In-Reply-To: <403862@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403646#pullrequestreview-2820473903
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#issuecomment-2857209834
+X-GitHub-Login: ivalery111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@bengsparks :
 
-tested and working on aarch64-darwin
-
-Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
+Please take a look.
+Thanks.

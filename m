@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netpbm: 11.9.3 -> 11.10.2
-Date: Wed, 07 May 2025 17:57:11 +0000
-Message-ID: <398578.merged.1746640631@nixpkgs.nixlore.dev>
-In-Reply-To: <398578@nixpkgs.nixlore.dev>
-References: <398578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: 11.0.5 -> 11.0.6
+Date: Wed, 07 May 2025 19:44:18 +0000
+Message-ID: <398688.c2860037806@nixpkgs.nixlore.dev>
+In-Reply-To: <398688@nixpkgs.nixlore.dev>
+References: <398688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398578
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398688#issuecomment-2860037806
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ed48817a12b9704738e2acd169f10e1fa188906.
+Fixes CVE-2025-31650 and CVE-2025-31651.
+Backport in #405035

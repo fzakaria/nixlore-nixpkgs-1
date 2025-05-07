@@ -1,17 +1,17 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysmartdl: fix tests
-Date: Wed, 07 May 2025 20:03:05 +0000
-Message-ID: <404507.c2860160197@nixpkgs.nixlore.dev>
-In-Reply-To: <404507@nixpkgs.nixlore.dev>
-References: <404507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unclutter: fix build
+Date: Wed, 07 May 2025 20:03:52 +0000
+Message-ID: <404065.r2823052907@nixpkgs.nixlore.dev>
+In-Reply-To: <404065@nixpkgs.nixlore.dev>
+References: <404065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404507#issuecomment-2860160197
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404065#pullrequestreview-2823052907
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter sure! any guidance on what a good max line length would be? (also for future reference)
+Approved.
 
-I know about the ancient tradition of 79 characters from "back in the day", but that seems very outdated to me
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

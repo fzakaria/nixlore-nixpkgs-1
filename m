@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 13.20 -> 13.21, 14.17 -> 14.18, 15.12 -> 15.13, 16.8 -> 16.9, 17.4 -> 17.5
-Date: Wed, 07 May 2025 18:39:25 +0000
-Message-ID: <404572.c2859841586@nixpkgs.nixlore.dev>
-In-Reply-To: <404572@nixpkgs.nixlore.dev>
-References: <404572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.28.2 -> 0.29.0
+Date: Wed, 07 May 2025 18:40:19 +0000
+Message-ID: <405006.c2859845298@nixpkgs.nixlore.dev>
+In-Reply-To: <405006@nixpkgs.nixlore.dev>
+References: <405006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404572#issuecomment-2859841586
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405006#issuecomment-2859845298
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Do the [packaging changes](https://github.com/jj-vcs/jj/blob/v0.29.0/CHANGELOG.md#packaging-changes-1) effect the nixpkg?

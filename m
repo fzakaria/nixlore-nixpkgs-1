@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "ConorHK" <ConorHK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Wed, 07 May 2025 13:38:41 +0000
-Message-ID: <404906.c2858651974@nixpkgs.nixlore.dev>
-In-Reply-To: <404906@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docbook_sgml_dtd: fix unreachable source
+Date: Wed, 07 May 2025 13:40:13 +0000
+Message-ID: <404879.c2858656309@nixpkgs.nixlore.dev>
+In-Reply-To: <404879@nixpkgs.nixlore.dev>
+References: <404879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#issuecomment-2858651974
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404879#issuecomment-2858656309
+X-GitHub-Login: ConorHK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that works too! I also switched from `--replace` to `--replace-fail` now, as the warning told me to.
+Fixes: https://github.com/NixOS/nixpkgs/issues/403122

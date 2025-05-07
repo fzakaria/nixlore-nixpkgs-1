@@ -1,42 +1,33 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Wed, 07 May 2025 13:20:25 +0000
-Message-ID: <404906.c2858575694@nixpkgs.nixlore.dev>
-In-Reply-To: <404906@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpaper: 0.7.4 -> 0.7.5
+Date: Wed, 07 May 2025 13:20:58 +0000
+Message-ID: <404916.c2858577303@nixpkgs.nixlore.dev>
+In-Reply-To: <404916@nixpkgs.nixlore.dev>
+References: <404916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#issuecomment-2858575694
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404916#issuecomment-2858577303
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 404906`
-
-Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/14884305055
+Command: `nixpkgs-review pr 404916`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- slack
+- hyprpaper
 
 ---
-### `x86_64-darwin`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- slack
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- slack
+- hyprpaper

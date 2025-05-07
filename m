@@ -1,52 +1,49 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.famous-quotes-nvim: init at 2025-05-07
-Date: Wed, 07 May 2025 06:23:58 +0000
-Message-ID: <404844.c2857251079@nixpkgs.nixlore.dev>
-In-Reply-To: <404844@nixpkgs.nixlore.dev>
-References: <404844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.coiled: update license
+Date: Wed, 07 May 2025 06:25:00 +0000
+Message-ID: <404854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404844#issuecomment-2857251079
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404854
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @GaetanLepage I did run that command: `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "mahyarmirrashed/famous-quotes.nvim"'` I had found it in the documentation. Regarding the description, sure, will do now.
->
-> Ok good! I am also experiencing some issues on my side...
->
-> ```
-> ❯ vim-plugins-updater add mahyarmirrashed/famous-quotes.nvim
-> path is '/nix/store/3wczhikbc26yx63292m5bj8812dph7sy-dc493abfb51581b6716986b4311c367c6a100bab.tar.gz'
-> HTTP Error 429: Too Many Requests, Retrying in 3 seconds...
-> HTTP Error 429: Too Many Requests, Retrying in 3 seconds...
-> HTTP Error 429: Too Many Requests, Retrying in 6 seconds...
-> HTTP Error 429: Too Many Requests, Retrying in 6 seconds...
-> HTTP Error 429: Too Many Requests, Retrying in 12 seconds...
-> HTTP Error 429: Too Many Requests, Retrying in 12 seconds...
-> 2 of 1664 were checked
-> Traceback (most recent call last):
->   File "/nix/store/4i2xz1mj0p4iccgg4ycbw9kfcswrcxys-vim-plugins-updater-0.1/bin/..vim-plugins-updater-wrapped-wrapped", line 187, in <module>
->     main()
->   File "/nix/store/4i2xz1mj0p4iccgg4ycbw9kfcswrcxys-vim-plugins-updater-0.1/bin/..vim-plugins-updater-wrapped-wrapped", line 183, in main
->     editor.run()
->   File "/nix/store/xibmvar7r9228dhpgl5bbzpq5r5n26s5-pluginupdate-py/pluginupdate.py", line 691, in run
->     getattr(self, command)(args)
->   File "/nix/store/xibmvar7r9228dhpgl5bbzpq5r5n26s5-pluginupdate-py/pluginupdate.py", line 402, in add
->     update()
->   File "/nix/store/xibmvar7r9228dhpgl5bbzpq5r5n26s5-pluginupdate-py/pluginupdate.py", line 538, in update
->     results = self.merge_results(current_plugins, results)
->               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
->   File "/nix/store/xibmvar7r9228dhpgl5bbzpq5r5n26s5-pluginupdate-py/pluginupdate.py", line 561, in merge_results
->     result[plugin.normalized_name] = (plugin_desc, plugin, redirect)
->            ^^^^^^^^^^^^^^^^^^^^^^
->   File "/nix/store/fqm9bqqlmaqqr02qbalm1bazp810qfiw-python3-3.12.9/lib/python3.12/tempfile.py", line 494, in __getattr__
->     a = getattr(file, name)
->         ^^^^^^^^^^^^^^^^^^^
-> AttributeError: 'HTTPResponse' object has no attribute 'normalized_name'
-> ```
->
-> Maybe GitHub is unstable right now.
+## Things done
 
-Interesting, that is exactly what I was experiencing just a second ago when I tried running `nix-shell -p vimPluginsUpdater --run vim-plugins-updater` to generate the `generated.nix`...
+See https://github.com/coiled/feedback/issues/322#issuecomment-2856693753
+
+cc @daspk04
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404854
+base-commit: 7681dbb5c1d9ac21155447916cd40a4596f3c332

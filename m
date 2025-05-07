@@ -1,40 +1,30 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: add *bin files
-Date: Wed, 07 May 2025 21:07:34 +0000
-Message-ID: <405024.c2860366084@nixpkgs.nixlore.dev>
-In-Reply-To: <405024@nixpkgs.nixlore.dev>
-References: <405024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baudline: fix source url 404
+Date: Wed, 07 May 2025 21:10:47 +0000
+Message-ID: <404933.c2860376959@nixpkgs.nixlore.dev>
+In-Reply-To: <404933@nixpkgs.nixlore.dev>
+References: <404933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024#issuecomment-2860366084
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404933#issuecomment-2860376959
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I tried to run it and it failed like this:
 
-> there is `services.zapret.params` where users list params for `zapret`; there they can use ~`${pkgs.zapret}/files/fake/`~ `${pkgs.zapret}/share/*.bin`. i could add wrappers for all of `*.bin` files for users to use something like `zapret.<binfilename>`.
+```
+$ /nix/store/m0k0a15bvnrpv520mdhnyd95hg55lkmx-baudline-1.08/bin/baudline
+could not open 10x20 font
+could not open 5x7 font
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  3 (X_GetWindowAttributes)
+  Resource id in failed request:  0x0
+  Serial number of failed request:  509
+  Current serial number in output stream:  510
+```
 
-code snippet will be something like this:
-```Nix
-{ pkgs, ...}: { 
-  services.zapret = {
-    enable = true;
-    params = [
-      "--dpi-desync-fake-quic=${pkgs.zapret}/share/quic_initial_www_google_com.bin"
-    ];
-  };
-}
-```
-or, ~if i figure out how~:
-```Nix
-{ pkgs, ...}: { 
-  services.zapret = {
-    enable = true;
-    params = [
-      "--dpi-desync-fake-quic=${pkgs.zapret.quic_initial_www_google_com}"
-    ];
-  };
-}
-```
-maybe there is better way to do this, i just need a hint..
+I'm on NixOS 24.11 with GNOME.
+
+@noahgitsham: Does it run for you?

@@ -1,27 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
-Date: Wed, 07 May 2025 06:11:12 +0000
-Message-ID: <395656.rc2076861163@nixpkgs.nixlore.dev>
-In-Reply-To: <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
-References: <395656@nixpkgs.nixlore.dev> <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luau-lsp: init at 1.45.0
+Date: Wed, 07 May 2025 06:13:40 +0000
+Message-ID: <395892.rc2076863983@nixpkgs.nixlore.dev>
+In-Reply-To: <395892.rc2076420383@nixpkgs.nixlore.dev>
+References: <395892@nixpkgs.nixlore.dev> <395892.rc2076420383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#discussion_r2076861163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#discussion_r2076863983
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +  postInstall = ''
-> +    rm $out/bin/betterctl
-> +    chmod +x $out/share/better-control/better_control.py
-> +    patchShebangs --build $out/bin
-> +    substituteInPlace $out/bin/better-control \
-> +      --replace-fail "python3" ""
-> +    substituteInPlace $out/bin/control \
-> +      --replace-fail "python3" ""
+> +    changelog = "https://github.com/JohnnyMorganz/luau-lsp/blob/${finalAttrs.version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      anninzy
+> +      HeitorAugustoLN
+> +    ];
+> +    mainProgram = "luau-lsp";
+> +    platforms = lib.platforms.all;
 
-This should now be removed.
+Not much. The error message is slightly less confusing.

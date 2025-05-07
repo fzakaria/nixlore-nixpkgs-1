@@ -1,45 +1,27 @@
-From: "SlothOfAnarchy" <SlothOfAnarchy@users.noreply.github.com>
+From: "Rodev007" <Rodev007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librespot: Add mdns lib depencency
-Date: Wed, 07 May 2025 16:18:51 +0000
-Message-ID: <404241.c2859209009@nixpkgs.nixlore.dev>
-In-Reply-To: <404241@nixpkgs.nixlore.dev>
-References: <404241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.x3dh: init at 1.1.0
+Date: Wed, 07 May 2025 16:21:10 +0000
+Message-ID: <404210.rc2078022487@nixpkgs.nixlore.dev>
+In-Reply-To: <404210.rc2072752350@nixpkgs.nixlore.dev>
+References: <404210@nixpkgs.nixlore.dev> <404210.rc2072752350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404241#issuecomment-2859209009
-X-GitHub-Login: SlothOfAnarchy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404210#discussion_r2078022487
+X-GitHub-Login: Rodev007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems sensible to me. Do you see librespot announcing itself now?
+> diff --git a/pkgs/development/python-modules/x3dh/default.nix b/pkgs/development/python-modules/x3dh/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pythonImportsCheck = [ "x3dh" ];
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-@Mindavi yes, this fixed my setup
-
-@paulmiro 
-
-> This looks like a duplicate of #396637
-
-You're right, this is a duplicate, I wasn't aware of this.
-
-> Also, in my testing, both the build and the resulting binary work just fine without the `mdns` package. So I believe it isn't needed.
-
-The binary does run, but I wasn't able to get discovery working with the default settings. 
-
-My call: 
-```
-librespot -n 'Music Laptop'  \
-  --device-type stb  \
-  -b 320  \
-  --backend pulseaudio  \
-  --enable-volume-normalisation  \
-  --zeroconf-port 15353
-```
-
-results in this error with the application stopping and discovery not working
-```
-[2025-05-04T17:33:50Z INFO  librespot] librespot 0.6.0 VERGEN_IDEMPOTENT_OUTPUT (Built on 1980-01-01, Build ID: 315532800, Profile: release)
-[2025-05-04T17:33:50Z ERROR librespot] Credentials are required if discovery and oauth login are disabled.
-```
-
-This worked before upgrading from 24.05 (librespot `0.4.2` -> `0.6.0`)
+Thanks for pointing this out. You were absolutely right, the script is already included in `buildPythonPackage`. I have already fixed it.

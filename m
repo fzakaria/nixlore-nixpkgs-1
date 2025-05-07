@@ -1,27 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jai: init at 0.2.010
-Date: Wed, 07 May 2025 18:26:19 +0000
-Message-ID: <403469.rc2078250784@nixpkgs.nixlore.dev>
-In-Reply-To: <403469.rc2074850153@nixpkgs.nixlore.dev>
-References: <403469@nixpkgs.nixlore.dev> <403469.rc2074850153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxide-rs: 0.9.0+20241204.0.0 -> 0.12.0+20250604.0.0
+Date: Wed, 07 May 2025 18:32:33 +0000
+Message-ID: <403094.c2859822115@nixpkgs.nixlore.dev>
+In-Reply-To: <403094@nixpkgs.nixlore.dev>
+References: <403094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2078250784
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403094#issuecomment-2859822115
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      name = zipName;
-> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
-> +    };
-> +    nativeBuildInputs = [ unzip ];
-> +    buildCommand = "unzip $src -d $out";
-> +  };
-> +  meta = {
-> +    description = "General-purpose statically-typed imperative programming language";
+I've managed to reproduce the issue on a 24.11 host where lix is the daemon. It is random and does not fail every time. The failure also happens if i use nix 2.24.14 to invoke the lix daemon. I cannot reproduce the issue on my nixos-unstable lix host. Looking at the expression i see leaveDotGit being set, and it is known to be unstable. You can grep around in nixpkgs for `leaveDotGit` to view common workarounds which usually entails extracting the info you need then deleting .git 
 
-I think reverting it back is the best course of action here.
+EDIT: remember to refresh the hash each time you modify src.postFetch

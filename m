@@ -1,30 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baudline: fix source url 404
-Date: Wed, 07 May 2025 21:10:47 +0000
-Message-ID: <404933.c2860376959@nixpkgs.nixlore.dev>
-In-Reply-To: <404933@nixpkgs.nixlore.dev>
-References: <404933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
+Date: Wed, 07 May 2025 21:11:43 +0000
+Message-ID: <404938.c2860386269@nixpkgs.nixlore.dev>
+In-Reply-To: <404938@nixpkgs.nixlore.dev>
+References: <404938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404933#issuecomment-2860376959
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2860386269
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to run it and it failed like this:
-
-```
-$ /nix/store/m0k0a15bvnrpv520mdhnyd95hg55lkmx-baudline-1.08/bin/baudline
-could not open 10x20 font
-could not open 5x7 font
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  3 (X_GetWindowAttributes)
-  Resource id in failed request:  0x0
-  Serial number of failed request:  509
-  Current serial number in output stream:  510
-```
-
-I'm on NixOS 24.11 with GNOME.
-
-@noahgitsham: Does it run for you?
+This is seriously starting to get be a PITA, we got to get that merged as soon as possible atp.

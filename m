@@ -1,19 +1,15 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
-Date: Wed, 07 May 2025 20:49:42 +0000
-Message-ID: <403407.r2823176571@nixpkgs.nixlore.dev>
-In-Reply-To: <403407@nixpkgs.nixlore.dev>
-References: <403407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jai: init at 0.2.010
+Date: Wed, 07 May 2025 21:13:12 +0000
+Message-ID: <403469.merged.1746652392@nixpkgs.nixlore.dev>
+In-Reply-To: <403469@nixpkgs.nixlore.dev>
+References: <403469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#pullrequestreview-2823176571
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Source could be hosted in a forge, otherwise perfect thx. Builds and run on my x86_64 linux machine.
-
-Reviewed-by: gileri <gileri@users.noreply.github.com>
+Merged into master as a0206d564f3b1a29eeef99f228496a93d144caeb.

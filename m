@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "noahgitsham" <noahgitsham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 13.20 -> 13.21, 14.17 -> 14.18, 15.12 -> 15.13, 16.8 -> 16.9, 17.4 -> 17.5
-Date: Wed, 07 May 2025 18:38:06 +0000
-Message-ID: <404572.c2859837848@nixpkgs.nixlore.dev>
-In-Reply-To: <404572@nixpkgs.nixlore.dev>
-References: <404572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baudline: fix source url 404
+Date: Wed, 07 May 2025 18:38:18 +0000
+Message-ID: <404933.c2859838286@nixpkgs.nixlore.dev>
+In-Reply-To: <404933@nixpkgs.nixlore.dev>
+References: <404933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404572#issuecomment-2859837848
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404933#issuecomment-2859838286
+X-GitHub-Login: noahgitsham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #405011 for the libpq part going through staging.
+Thanks for the pointers, I've implemented them, but it feels wrong including an unanswered question in a commit message.
+
+> I'd like to see that info also in the git commit message.
+
+Should we not instead come to a conclusion as to why the hash has changed, and include that reason in the commit message?

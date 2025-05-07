@@ -1,16 +1,16 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 136.0.7103.59-1 -> 136.0.7103.92-1
-Date: Wed, 07 May 2025 21:04:18 +0000
-Message-ID: <405060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 136.0.7103.59-1 -> 136.0.7103.92-1
+Date: Wed, 07 May 2025 21:04:19 +0000
+Message-ID: <405060.patch.60c0d9a6438f@nixpkgs.nixlore.dev>
+In-Reply-To: <405060@nixpkgs.nixlore.dev>
+References: <405060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405060/commits/60c0d9a6438f34f1e7f49fae9cf31b7e2b177eba
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Same underlying changes as #404779
 
 https://chromereleases.googleblog.com/2025/05/stable-channel-update-for-desktop.html
 
@@ -18,37 +18,52 @@ This update includes 2 security fixes.
 
 CVEs:
 CVE-2025-4372
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/chromium/info.json         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405060
-base-commit: 221cd6de4326d2b9c83fe7d540bde236691133ac
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index 2d1d17ba5c43..c6a08a161f98 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -797,7 +797,7 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "136.0.7103.59",
++    "version": "136.0.7103.92",
+     "deps": {
+       "depot_tools": {
+         "rev": "f40ddcd8d51626fb7be3ab3c418b3f3be801623f",
+@@ -808,16 +808,16 @@
+         "hash": "sha256-vDKMt23RMDI+KX6CmjfeOhRv2haf/mDOuHpWKnlODcg="
+       },
+       "ungoogled-patches": {
+-        "rev": "136.0.7103.59-1",
+-        "hash": "sha256-wUxcLssPyiVP+YErykRrLn4Nx24z224pW+dCigaBn4Q="
++        "rev": "136.0.7103.92-1",
++        "hash": "sha256-mZ/qG7tWKJH1pGE4Onw9P50/WBYva7bvKeAiy4Ckjd0="
+       },
+       "npmHash": "sha256-QRjk9X4rJW3ofizK33R4T1qym1riqcnpBhDF+FfNZLo="
+     },
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "d4b493843f5f23217df99a83aa28747602841382",
+-        "hash": "sha256-5SKNNEPYSAxQUWtcCq/LW7gxGjjEhuw0Uxo1ob+F7to=",
++        "rev": "cb81a4cc5087a8303a6c8827ee2b80b71d26e334",
++        "hash": "sha256-mySbSMnbM/KBEGnOyJKJMr4WD4PNgIDDeNK0fTPfcnI=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -1437,8 +1437,8 @@
+       },
+       "src/third_party/sqlite/src": {
+         "url": "https://chromium.googlesource.com/chromium/deps/sqlite.git",
+-        "rev": "567495a62a62dc013888500526e82837d727fe01",
+-        "hash": "sha256-ltl3OTk/wZPSj3yYthNlKd3mBxef6l5uW6UYTwebNek="
++        "rev": "8a22b25ad7244abaf07e372cc6dc97e041d663a9",
++        "hash": "sha256-1vAGAF3idxgHGaqb5gT5k3KIGC2H3gqC3RTVU2ZRf4A="
+       },
+       "src/third_party/swiftshader": {
+         "url": "https://swiftshader.googlesource.com/SwiftShader.git",

@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.autoAddCudaCompatRunpath: badPlatforms broken
-Date: Wed, 07 May 2025 20:00:42 +0000
-Message-ID: <405031.r2823046043@nixpkgs.nixlore.dev>
-In-Reply-To: <405031@nixpkgs.nixlore.dev>
-References: <405031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 20:00:57 +0000
+Message-ID: <404973.rc2078389319@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078366756@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078366756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405031#pullrequestreview-2823046043
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078389319
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/cuda-modules/cuda-library-samples/generic.nix b/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
+> @@ -125,22 +121,36 @@ in
+> [...]
+> +            --replace-fail "''${CUSPARSELT_ROOT}/lib64/libcusparseLt.so" "${lib.getLib cusparselt}/lib/libcusparseLt.so" \
+> +            --replace-fail "''${CUSPARSELT_ROOT}/lib64/libcusparseLt_static.a" "${lib.getStatic cusparselt}/lib/libcusparseLt_static.a"
+> +        '';
+> +
+> +      installPhase =
+> +        prevAttrs.installPhase or ""
+> +        + ''
+> +          runHook preInstall
 
-Diff LGTM.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Switched to `postInstall` in the latest.

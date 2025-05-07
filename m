@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baudline: fix source url 404
-Date: Wed, 07 May 2025 22:04:55 +0000
-Message-ID: <404933.c2860504376@nixpkgs.nixlore.dev>
-In-Reply-To: <404933@nixpkgs.nixlore.dev>
-References: <404933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcp: 0.9.0 -> 0.9.1
+Date: Wed, 07 May 2025 22:05:05 +0000
+Message-ID: <404889.r2823309994@nixpkgs.nixlore.dev>
+In-Reply-To: <404889@nixpkgs.nixlore.dev>
+References: <404889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404933#issuecomment-2860504376
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404889#pullrequestreview-2823309994
+X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this is a separate issue.
+Approved.
 
-Probably. But we can't know for sure since the source hash has changed.
+Reviewed-by: dbreyfogle <dbreyfogle@users.noreply.github.com>

@@ -1,17 +1,28 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pybind11-protobuf: unbreak
-Date: Wed, 07 May 2025 18:14:48 +0000
-Message-ID: <404719.r2822775150@nixpkgs.nixlore.dev>
-In-Reply-To: <404719@nixpkgs.nixlore.dev>
-References: <404719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ammonite: 3.0.0-M1 -> 3.0.2
+Date: Wed, 07 May 2025 18:16:44 +0000
+Message-ID: <405000.c2859763294@nixpkgs.nixlore.dev>
+In-Reply-To: <405000@nixpkgs.nixlore.dev>
+References: <405000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404719#pullrequestreview-2822775150
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405000#issuecomment-2859763294
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: andersk <andersk@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405000`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ammonite (ammonite_3_3)
+- ammonite_2_12
+- ammonite_2_13

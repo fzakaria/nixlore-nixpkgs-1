@@ -1,27 +1,17 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jai: init at 0.2.010
-Date: Wed, 07 May 2025 19:08:40 +0000
-Message-ID: <403469.rc2078317750@nixpkgs.nixlore.dev>
-In-Reply-To: <403469.rc2074850153@nixpkgs.nixlore.dev>
-References: <403469@nixpkgs.nixlore.dev> <403469.rc2074850153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
+Date: Wed, 07 May 2025 19:55:26 +0000
+Message-ID: <403407.c2860073364@nixpkgs.nixlore.dev>
+In-Reply-To: <403407@nixpkgs.nixlore.dev>
+References: <403407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2078317750
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#issuecomment-2860073364
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      name = zipName;
-> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
-> +    };
-> +    nativeBuildInputs = [ unzip ];
-> +    buildCommand = "unzip $src -d $out";
-> +  };
-> +  meta = {
-> +    description = "General-purpose statically-typed imperative programming language";
+Thanks for the PR !
 
-@winterqt Alright, I've pushed 5c28ddb1e5db6e5be108e6e4751b0803a96ffe96 reverting back to the old `description`.
+Brogue license is AGPL, couldn't we host it on a forge (Github, Gitlab etc.) ? There's one hosted [here](https://github.com/tsadok/brogue) for example. It feels more robust than a Google Drive link.

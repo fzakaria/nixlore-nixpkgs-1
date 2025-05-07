@@ -1,10 +1,12 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: Add security.pam.fprintd.enable option
-Date: Wed, 07 May 2025 19:36:00 +0000
-Message-ID: <405034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: Add security.pam.fprintd.enable option
+Date: Wed, 07 May 2025 19:36:01 +0000
+Message-ID: <405034.patch.c5e05b628d92@nixpkgs.nixlore.dev>
+In-Reply-To: <405034@nixpkgs.nixlore.dev>
+References: <405034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405034/commits/c5e05b628d92f37ba435d6f17453973a19032efd
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,36 +26,41 @@ This change makes it possible to enable fingerprint auth on a per PAM service ba
   security.pam.services.sudo.fprintAuth = true;
 }
 ```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/pam.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405034
-base-commit: b03feee1ee30237b8bb12b306e3847b5e1331fe0
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index ad4e32e82561..31bc73c2572b 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -296,7 +296,7 @@ let
+         };
+ 
+         fprintAuth = lib.mkOption {
+-          default = config.services.fprintd.enable;
++          default = config.security.pam.fprintd.enable;
+           defaultText = lib.literalExpression "config.services.fprintd.enable";
+           type = lib.types.bool;
+           description = ''
+@@ -1784,6 +1784,20 @@ in
+       };
+     };
+ 
++    security.pam.fprintd = {
++      enable = lib.mkOption {
++        default = config.services.fprintd.enable;
++        defaultText = lib.literalExpression "config.security.fprintd.enable";
++        type = lib.types.bool;
++        description = ''
++          Enables fprintd PAM (`pam_fprintd`) module.
++
++          If set, fingerprint reader will be used (if exists and
++          your fingerprints are enrolled).
++        '';
++      };
++    };
++
+     security.pam.krb5 = {
+       enable = lib.mkOption {
+         default = config.security.krb5.enable;

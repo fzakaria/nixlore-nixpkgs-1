@@ -1,39 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trafficserver: 9.2.9 -> 9.2.10
-Date: Wed, 07 May 2025 20:49:00 +0000
-Message-ID: <405055.patch.94c1932aa3b0@nixpkgs.nixlore.dev>
-In-Reply-To: <405055@nixpkgs.nixlore.dev>
-References: <405055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 20:50:02 +0000
+Message-ID: <404973.rc2078473223@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078424774@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078424774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405055/commits/94c1932aa3b097e6ea2250a6a2b3c5c8c13035de
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078473223
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-53868.
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -127,30 +143,53 @@ let
+> [...]
+>          releasesModule = ../development/cuda-modules/tensorrt/releases.nix;
+>          shimsFn = ../development/cuda-modules/tensorrt/shims.nix;
+> -        fixupFn = ../development/cuda-modules/tensorrt/fixup.nix;
+>        })
+> -      (callPackage ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion; })
+> -      (callPackage ../development/cuda-modules/cuda-library-samples/extension.nix { })
+> +      (import ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion lib stdenv; })
+> +      (import ../development/cuda-modules/cuda-library-samples/extension.nix { inherit lib stdenv; })
 
-https://github.com/apache/trafficserver/blob/9.2.10/CHANGELOG-9.2.10
----
- pkgs/by-name/tr/trafficserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tr/trafficserver/package.nix b/pkgs/by-name/tr/trafficserver/package.nix
-index e19feba730f9..d484013d18e7 100644
---- a/pkgs/by-name/tr/trafficserver/package.nix
-+++ b/pkgs/by-name/tr/trafficserver/package.nix
-@@ -48,11 +48,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.2.9";
-+  version = "9.2.10";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    hash = "sha256-itz7LodhVdevidBb8wbInp/ghDgDEZ/KTI3Ksjbg47A=";
-+    hash = "sha256-SS/xug6YwjGKjlZzuH/oqolrtYG03BER/52fCgBj/dw=";
-   };
- 
-   # NOTE: The upstream README indicates that flex is needed for some features,
+But that doesn't necessarily mean there's a difference with `callPackage`

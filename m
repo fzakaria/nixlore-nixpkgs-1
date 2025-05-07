@@ -1,44 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wine64Packages.{unstable,staging}: 10.5 -> 10.7
-Date: Wed, 07 May 2025 06:45:55 +0000
-Message-ID: <402028.c2857305890@nixpkgs.nixlore.dev>
-In-Reply-To: <402028@nixpkgs.nixlore.dev>
-References: <402028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hylafaxplus: 7.0.10 -> 7.0.11
+Date: Wed, 07 May 2025 16:38:54 +0000
+Message-ID: <401960.c2859261643@nixpkgs.nixlore.dev>
+In-Reply-To: <401960@nixpkgs.nixlore.dev>
+References: <401960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402028#issuecomment-2857305890
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401960#issuecomment-2859261643
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 402028`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- pipelight
-- vinegar
-- vtfedit
-- wine-staging (winePackages.stagingFull)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
-- winePackages.staging
-- winePackages.unstable
-- winePackages.unstableFull
-- wineWow64Packages.staging
-- wineWow64Packages.stagingFull
-- wineWow64Packages.unstable
-- wineWow64Packages.unstableFull
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.unstable
-- wineWowPackages.unstableFull
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5456

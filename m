@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libslirp, darwin.linux-builder: fix DNS resolution using libslirp on MacOS
-Date: Wed, 07 May 2025 03:33:22 +0000
-Message-ID: <398952.c2856918994@nixpkgs.nixlore.dev>
+Date: Wed, 07 May 2025 04:29:30 +0000
+Message-ID: <398952.c2857003933@nixpkgs.nixlore.dev>
 In-Reply-To: <398952@nixpkgs.nixlore.dev>
 References: <398952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398952#issuecomment-2856918994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398952#issuecomment-2857003933
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,7 +26,7 @@ Command: `nixpkgs-review pr 398952`
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
-  :x: 7 packages failed to build:
+  :x: 6 packages failed to build:
 
 - python313Packages.guestfs
 - python313Packages.guestfs.dist
@@ -34,9 +34,8 @@ Command: `nixpkgs-review pr 398952`
 - qemu_xen.debug
 - qemu_xen.doc
 - qemu_xen.ga
-- tests.devShellTools.nixos
 
-  :white_check_mark: 88 packages built:
+  :white_check_mark: 89 packages built:
 
 - OVMFFull
 - OVMFFull.fd
@@ -116,6 +115,7 @@ Command: `nixpkgs-review pr 398952`
 - slirp4netns
 - solo5
 - solo5.debug
+- tests.devShellTools.nixos
 - tests.testers.lycheeLinkCheck.network
 - tests.testers.nixosTest-example
 - tests.testers.runNixOSTest-example
@@ -139,13 +139,12 @@ Command: `nixpkgs-review pr 398952`
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
-  :x: 3 packages failed to build:
+  :x: 2 packages failed to build:
 
 - python313Packages.guestfs
 - python313Packages.guestfs.dist
-- tests.devShellTools.nixos
 
-  :white_check_mark: 72 packages built:
+  :white_check_mark: 73 packages built:
 
 - OVMFFull
 - OVMFFull.fd
@@ -210,6 +209,7 @@ Command: `nixpkgs-review pr 398952`
 - quickemu
 - rkboot
 - slirp4netns
+- tests.devShellTools.nixos
 - tests.testers.lycheeLinkCheck.network
 - tests.testers.nixosTest-example
 - tests.testers.runNixOSTest-example
@@ -230,7 +230,7 @@ Command: `nixpkgs-review pr 398952`
 - perl540Packages.SysVirt
 - perl540Packages.SysVirt.devdoc
 
-  :x: 12 packages failed to build:
+  :x: 10 packages failed to build:
 
 - colima
 - diffoscope
@@ -241,11 +241,9 @@ Command: `nixpkgs-review pr 398952`
 - lima-bin
 - python312Packages.libvirt
 - python312Packages.libvirt.dist
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
 - virt-manager
 
-  :white_check_mark: 38 packages built:
+  :white_check_mark: 40 packages built:
 
 - OVMFFull
 - OVMFFull.fd
@@ -271,6 +269,8 @@ Command: `nixpkgs-review pr 398952`
 - prometheus-libvirt-exporter
 - python313Packages.cot
 - python313Packages.cot.dist
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
 - qemu
 - qemu.doc
 - qemu_full
@@ -300,17 +300,15 @@ Command: `nixpkgs-review pr 398952`
 - perl540Packages.SysVirt.devdoc
 - quickemu
 
-  :x: 7 packages failed to build:
+  :x: 5 packages failed to build:
 
 - fdroidserver
 - fdroidserver.dist
 - python312Packages.libvirt
 - python312Packages.libvirt.dist
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
 - virt-manager
 
-  :white_check_mark: 41 packages built:
+  :white_check_mark: 43 packages built:
 
 - _86Box
 - _86Box-with-roms
@@ -340,6 +338,8 @@ Command: `nixpkgs-review pr 398952`
 - prometheus-libvirt-exporter
 - python313Packages.cot
 - python313Packages.cot.dist
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
 - qemu
 - qemu.doc
 - qemu_full

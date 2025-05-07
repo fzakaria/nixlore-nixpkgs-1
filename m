@@ -1,38 +1,23 @@
-From: "caspervk" <caspervk@users.noreply.github.com>
+From: "FZDSLR" <FZDSLR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim-unwrapped: attribute 'maintainers' missing
-Date: Wed, 07 May 2025 00:34:22 +0000
-Message-ID: <402998.c2856679475@nixpkgs.nixlore.dev>
-In-Reply-To: <402998@nixpkgs.nixlore.dev>
-References: <402998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
+Date: Wed, 07 May 2025 00:50:19 +0000
+Message-ID: <402787.rc2076593597@nixpkgs.nixlore.dev>
+In-Reply-To: <402787.rc2076427982@nixpkgs.nixlore.dev>
+References: <402787@nixpkgs.nixlore.dev> <402787.rc2076427982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402998#issuecomment-2856679475
-X-GitHub-Login: caspervk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2076593597
+X-GitHub-Login: FZDSLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on @hallettj's comment, I have the following overlay to use the unstable neovim home-manager module and package (I want everything neovim unstable):
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      gst-plugins-good # contains rtpbin, required for VP9
+>      gst-plugins-bad # required for H264, MSDK
+>      gst-vaapi # required for VAAPI
+> -    webrtc-audio-processing
+> +    webrtc-audio-processing_0_3
 
-```nix
-{
-  home-manager,
-  home-manager-unstable,
-  nixpkgs-unstable,
-  ...
-}: {
-  home-manager.users.caspervk = {
-    disabledModules = ["${home-manager}/modules/programs/neovim.nix"];
-    imports = ["${home-manager-unstable}/modules/programs/neovim.nix"];
-  };
-  nixpkgs.overlays = [
-    (final: prev: {
-      neovim-unwrapped = nixpkgs-unstable.legacyPackages.${prev.system}.neovim-unwrapped;
-      neovimUtils = nixpkgs-unstable.legacyPackages.${prev.system}.neovimUtils;
-      vimPlugins = nixpkgs-unstable.legacyPackages.${prev.system}.vimPlugins;
-      wrapNeovimUnstable = nixpkgs-unstable.legacyPackages.${prev.system}.wrapNeovimUnstable;
-    })
-  ];
-}
-```
-It seems kinda brittle that I need to inspect the module to find out which packages it is using. Is there a way to (re)import the unstable module with nixpkgs-unstable as `pkgs` for all usages automatically?
+Thank you for your review. Dino in nixpkgs is now 0.4.5 so make this change may break the build. This change could be applied when we level up the dino package in nixpkgs to 0.5.0 or higher.

@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camilladsp: init at 3.0.1
-Date: Wed, 07 May 2025 12:20:53 +0000
-Message-ID: <403234.merged.1746620453@nixpkgs.nixlore.dev>
-In-Reply-To: <403234@nixpkgs.nixlore.dev>
-References: <403234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jai: init at 0.2.010
+Date: Wed, 07 May 2025 12:38:59 +0000
+Message-ID: <403469.rc2077531733@nixpkgs.nixlore.dev>
+In-Reply-To: <403469.rc2074850153@nixpkgs.nixlore.dev>
+References: <403469@nixpkgs.nixlore.dev> <403469.rc2074850153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403234
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2077531733
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31fd496624998cb9f0ae41014c03a27378fe9ec3.
+> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      name = zipName;
+> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
+> +    };
+> +    nativeBuildInputs = [ unzip ];
+> +    buildCommand = "unzip $src -d $out";
+> +  };
+> +  meta = {
+> +    description = "General-purpose statically-typed imperative programming language";
+
+So @winterqt should I leave the description, or revert it back, or write a third different version?

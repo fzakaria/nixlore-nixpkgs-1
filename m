@@ -1,27 +1,45 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SlothOfAnarchy" <SlothOfAnarchy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperblobs: init at 2.8.0
-Date: Wed, 07 May 2025 16:11:43 +0000
-Message-ID: <404422.c2859185427@nixpkgs.nixlore.dev>
-In-Reply-To: <404422@nixpkgs.nixlore.dev>
-References: <404422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librespot: Add mdns lib depencency
+Date: Wed, 07 May 2025 16:18:51 +0000
+Message-ID: <404241.c2859209009@nixpkgs.nixlore.dev>
+In-Reply-To: <404241@nixpkgs.nixlore.dev>
+References: <404241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404422#issuecomment-2859185427
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404241#issuecomment-2859209009
+X-GitHub-Login: SlothOfAnarchy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > How will users use it? If it's only accessible through API calls, it shouldn't be packaged.
-> 
-> Perhaps it would be more appropriate to package this [as a node package](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#adding-and-updating-javascript-packages-in-nixpkgs-javascript-adding-or-updating-packages) then, since it's a node library.
+> Seems sensible to me. Do you see librespot announcing itself now?
 
-I checked [the documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#javascript-packages-inside-nixpkgs-javascript-packages-nixpkgs), again, and apparently:
+@Mindavi yes, this fixed my setup
 
-> As a rule of thumb, the package set should **only provide end user software packages**, such as command-line utilities. Libraries should only be added to the package set if there is a non-npm package that requires it.
+@paulmiro 
 
-So I guess adding this to `nodePackages` isn't really viable.
+> This looks like a duplicate of #396637
 
-> I chose pkgs/by-name/h/hyperblobs following the current [nixpkgs packaging conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#category-hierarchy), which recommend placing new packages under pkgs/by-name/, including Node.js libraries
+You're right, this is a duplicate, I wasn't aware of this.
 
-I wanted to see if there was any better place for this, but I think the best place is indeed `pkgs/by-name`
+> Also, in my testing, both the build and the resulting binary work just fine without the `mdns` package. So I believe it isn't needed.
+
+The binary does run, but I wasn't able to get discovery working with the default settings. 
+
+My call: 
+```
+librespot -n 'Music Laptop'  \
+  --device-type stb  \
+  -b 320  \
+  --backend pulseaudio  \
+  --enable-volume-normalisation  \
+  --zeroconf-port 15353
+```
+
+results in this error with the application stopping and discovery not working
+```
+[2025-05-04T17:33:50Z INFO  librespot] librespot 0.6.0 VERGEN_IDEMPOTENT_OUTPUT (Built on 1980-01-01, Build ID: 315532800, Profile: release)
+[2025-05-04T17:33:50Z ERROR librespot] Credentials are required if discovery and oauth login are disabled.
+```
+
+This worked before upgrading from 24.05 (librespot `0.4.2` -> `0.6.0`)

@@ -1,37 +1,35 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/37] azure-cli-extensions.managednetworkfabric: 7.1.0 -> 8.0.0b3
-Date: Wed, 07 May 2025 06:46:04 +0000
-Message-ID: <404857.patch.5025b61553b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/37] azure-cli-extensions.aks-preview: 13.0.0b8 -> 14.0.0b7
+Date: Wed, 07 May 2025 06:46:05 +0000
+Message-ID: <404857.patch.f9af51a0230d@nixpkgs.nixlore.dev>
 In-Reply-To: <404857@nixpkgs.nixlore.dev>
 References: <404857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/5025b61553b940c6834075133ee1bd806d62bd6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857/commits/f9af51a0230d5230f829ed77b87ef652c5e14ab0
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-generated.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index c79ba591f647..0f75b390d190 100644
+index 0f75b390d190..0f18ae8bd80b 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -652,10 +652,10 @@
+@@ -50,9 +50,9 @@
    },
-   "managednetworkfabric": {
-     "pname": "managednetworkfabric",
--    "version": "7.1.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/managednetworkfabric-7.1.0-py3-none-any.whl",
--    "hash": "sha256-xnwHKrgF+uDN9zcvBizZEh2xan9CdN8Vb/oV5tp7y44=",
--    "description": "Support for managednetworkfabric commands based on 2024-02-15-preview API version"
-+    "version": "8.0.0b3",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/managednetworkfabric-8.0.0b3-py3-none-any.whl",
-+    "hash": "sha256-RoqlmB/Bl7S81w3IDL1MTooGkiabI14TxYFHaQ9Qi9U=",
-+    "description": "Support for managednetworkfabric commands based on 2024-06-15-preview API version"
+   "aks-preview": {
+     "pname": "aks-preview",
+-    "version": "13.0.0b8",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-13.0.0b8-py2.py3-none-any.whl",
+-    "hash": "sha256-vF9KIzydog62S8IsXReYUg/2WjJkCGmQTKc3cd7xYL0=",
++    "version": "14.0.0b7",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-14.0.0b7-py2.py3-none-any.whl",
++    "hash": "sha256-c3nxx7SMqE9Ng431jQ8c8zxojyT0g4Cddt3iy6npyF4=",
+     "description": "Provides a preview for upcoming AKS features"
    },
-   "managementpartner": {
-     "pname": "managementpartner",
+   "akshybrid": {

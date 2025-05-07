@@ -1,49 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchaudio: 2.6.0 -> 2.7.0
-Date: Wed, 07 May 2025 22:22:19 +0000
-Message-ID: <405078.patch.68b09368a095@nixpkgs.nixlore.dev>
-In-Reply-To: <405078@nixpkgs.nixlore.dev>
-References: <405078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] mcfm: 10.0.1 -> 10.3
+Date: Wed, 07 May 2025 22:27:45 +0000
+Message-ID: <405079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405078/commits/68b09368a095feac1bfa1ae1ce36fece4d3c30b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405079
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchaudio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-index cf815f685435..35fa0fdc1863 100644
---- a/pkgs/development/python-modules/torchaudio/default.nix
-+++ b/pkgs/development/python-modules/torchaudio/default.nix
-@@ -76,7 +76,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "torchaudio";
--  version = "2.6.0";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   stdenv = torch.stdenv;
-@@ -85,7 +85,7 @@ buildPythonPackage rec {
-     owner = "pytorch";
-     repo = "audio";
-     tag = "v${version}";
--    hash = "sha256-WNdDBB2nShbPPW7GU5cMij00u5PUdN+j5pm41yrKnCA=";
-+    hash = "sha256-/5XIVj0jLE7+A1LZxA3bFH3mdwNIcrV4XMOa4xznr/w=";
-   };
- 
-   patches = [
-@@ -156,7 +156,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "PyTorch audio library";
-     homepage = "https://pytorch.org/";
--    changelog = "https://github.com/pytorch/audio/releases/tag/v${version}";
-+    changelog = "https://github.com/pytorch/audio/releases/tag/${src.tag}";
-     license = lib.licenses.bsd2;
-     platforms =
-       lib.platforms.linux
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405079
+base-commit: 2ba0dcad2e10bd821f639b2de38db094a33a6399

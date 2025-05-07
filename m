@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongoc: 1.30.3 -> 2.1.0
-Date: Wed, 07 May 2025 18:11:07 +0000
-Message-ID: <405002.patch.b29d683f1f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <405002@nixpkgs.nixlore.dev>
-References: <405002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybind11-protobuf: unbreak
+Date: Wed, 07 May 2025 18:12:26 +0000
+Message-ID: <404719.c2859750986@nixpkgs.nixlore.dev>
+In-Reply-To: <404719@nixpkgs.nixlore.dev>
+References: <404719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405002/commits/b29d683f1f9b55862eb0b2b7a00fa27a38f81177
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404719#issuecomment-2859750986
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongoc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mongoc/package.nix b/pkgs/by-name/mo/mongoc/package.nix
-index 74c92b65168f..bf6ceefc0f74 100644
---- a/pkgs/by-name/mo/mongoc/package.nix
-+++ b/pkgs/by-name/mo/mongoc/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mongoc";
--  version = "1.30.3";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-c-driver";
-     tag = version;
--    hash = "sha256-3mzqsrbXfrtAAC5igIna5dAgU8FH23lkMS2IacVlCmI=";
-+    hash = "sha256-Tzrg1KJrdaNsOfXD1cOQnUJ9qai1EuQ4uDtsq5zEGy8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404719`
+
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pybind11-protobuf
+- python313Packages.pybind11-protobuf
+
+---
+
+Command: `nixpkgs-review pr 404719 --package or-tools`
+
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- or-tools
+- or-tools.python (or-tools.python.python)

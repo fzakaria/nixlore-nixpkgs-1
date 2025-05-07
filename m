@@ -1,33 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
-Date: Wed, 07 May 2025 20:32:26 +0000
-Message-ID: <404973.rc2078449105@nixpkgs.nixlore.dev>
-In-Reply-To: <404973.rc2078390336@nixpkgs.nixlore.dev>
-References: <404973@nixpkgs.nixlore.dev> <404973.rc2078390336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: add *bin files
+Date: Wed, 07 May 2025 20:33:01 +0000
+Message-ID: <405024.c2860260334@nixpkgs.nixlore.dev>
+In-Reply-To: <405024@nixpkgs.nixlore.dev>
+References: <405024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078449105
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024#issuecomment-2860260334
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/fixups/default.nix b/pkgs/development/cuda-modules/fixups/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +in
-> +foldlAttrs (
-> +  acc: fileName: fileType:
-> +  acc
-> +  // optionalAttrs (fileType == "directory") {
-> +    ${fileName} = mkFixups (./. + "/${fileName}");
-> +  }
-> +) { } (readDir ./.)
+> After merging they will be accessed from `${pkgs.zapret}/files/fake/` inside configuration.
 
-Ah, I completely missed that you're building a (well, flat) tree of Path's, not of results of `callPackage`. This bit is good then: I think it's `packagesFromDirectoryRecursive` and TVL's `readTree` that need to be (abandoned and) rewritten to separate the capture of the tree from the auto-calling.
-
-However, I'm still skeptical about reflecting the layout of the manifests: I'd just make this a single flat `pkgs/development/cuda-modules/overrides`. This would clearly suggest: if you want to modify the behaviour of `cudaPackages.${name}`, add/edit `overrides/${name}.nix`
-
-> These fixups need to be callPackage'd by the final CUDA package set scope.
-
-Is that a problem?
+I'm a bit confused by this part: where is the logic that does that? Are users expected to add it to the config themselves?

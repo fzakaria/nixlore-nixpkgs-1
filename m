@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcp: 0.9.0 -> 0.9.1
-Date: Wed, 07 May 2025 10:47:23 +0000
-Message-ID: <404889.patch.1a87d4612eea@nixpkgs.nixlore.dev>
-In-Reply-To: <404889@nixpkgs.nixlore.dev>
-References: <404889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.thinc: 9.1.1 -> 8.3.6, revert fixes python3Packages.spacy
+Date: Wed, 07 May 2025 10:48:46 +0000
+Message-ID: <404881.c2858092807@nixpkgs.nixlore.dev>
+In-Reply-To: <404881@nixpkgs.nixlore.dev>
+References: <404881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404889/commits/1a87d4612eeabe036fb35722419967b75e7a1d65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404881#issuecomment-2858092807
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks @natsukium for these precisions.
 
-diff --git a/pkgs/by-name/hc/hcp/package.nix b/pkgs/by-name/hc/hcp/package.nix
-index 063d95bf4899..5fd6b98162c2 100644
---- a/pkgs/by-name/hc/hcp/package.nix
-+++ b/pkgs/by-name/hc/hcp/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "hcp";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "hcp";
-     tag = "v${version}";
--    hash = "sha256-DyfrT4Z4pF7o6nBoacpEE0jT/dxRRm7nr3KsXJTwtOQ=";
-+    hash = "sha256-53UTxf83jc2tyWJe+BHSitwpQVc6Ecq0wsf8avGPJcM=";
-   };
- 
-   vendorHash = "sha256-Tq7Lu9rZCLpy7CiZQey5/y1hZPEvdSsy1BgEFWNVeAk=";
+I assumed that other packages depended on `thinc`, but apparently that is not the case.
+
+```shell
+grep -rl 'thinc' pkgs/
+pkgs/applications/editors/vim/plugins/generated.nix
+pkgs/applications/editors/vim/plugins/vim-plugin-names
+pkgs/development/python-modules/spacy/default.nix
+pkgs/development/python-modules/thinc/default.nix
+pkgs/top-level/python-packages.nix
+```
+
+I will therefore update this branch accordingly.

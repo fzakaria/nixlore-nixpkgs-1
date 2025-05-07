@@ -1,27 +1,61 @@
-From: "FZDSLR" <FZDSLR@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
-Date: Wed, 07 May 2025 11:15:43 +0000
-Message-ID: <402787.rc2077395875@nixpkgs.nixlore.dev>
-In-Reply-To: <402787.rc2076428803@nixpkgs.nixlore.dev>
-References: <402787@nixpkgs.nixlore.dev> <402787.rc2076428803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.doubleratchet: init at 1.1.0
+Date: Wed, 07 May 2025 13:40:16 +0000
+Message-ID: <402718.c2858656435@nixpkgs.nixlore.dev>
+In-Reply-To: <402718@nixpkgs.nixlore.dev>
+References: <402718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2077395875
-X-GitHub-Login: FZDSLR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402718#issuecomment-2858656435
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webrtc-audio-processing/package.nix b/pkgs/by-name/we/webrtc-audio-processing/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    pkgConfigModules = [ "webrtc-audio-processing-2" ];
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ fzdslr ];
-> +    platforms =
-> +      with lib.platforms;
-> +      lib.intersectLists
-> +        # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
-> +        (arm ++ aarch64 ++ mips ++ power ++ riscv ++ x86 ++ loongarch64)
+## `nixpkgs-review` result
 
-Got it. Changed meta.platform to platforms.all.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 402718`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14884585481
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.doubleratchet
+- python312Packages.doubleratchet.dist
+- python313Packages.doubleratchet
+- python313Packages.doubleratchet.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.doubleratchet
+- python312Packages.doubleratchet.dist
+- python313Packages.doubleratchet
+- python313Packages.doubleratchet.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.doubleratchet
+- python312Packages.doubleratchet.dist
+- python313Packages.doubleratchet
+- python313Packages.doubleratchet.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.doubleratchet
+- python312Packages.doubleratchet.dist
+- python313Packages.doubleratchet
+- python313Packages.doubleratchet.dist

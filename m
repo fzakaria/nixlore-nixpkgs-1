@@ -1,31 +1,32 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
-Date: Wed, 07 May 2025 23:35:02 +0000
-Message-ID: <404973.rc2078659254@nixpkgs.nixlore.dev>
-In-Reply-To: <404973.rc2078651406@nixpkgs.nixlore.dev>
-References: <404973@nixpkgs.nixlore.dev> <404973.rc2078651406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ascii-draw: 1.0.0 -> 1.1.0
+Date: Wed, 07 May 2025 23:35:52 +0000
+Message-ID: <404931.c2860761454@nixpkgs.nixlore.dev>
+In-Reply-To: <404931@nixpkgs.nixlore.dev>
+References: <404931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078659254
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404931#issuecomment-2860761454
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -20,13 +20,35 @@
-> [...]
-> +
-> +  # Extension-building functions
-> +  mkMultiplexExtension = import ../development/cuda-modules/generic-builders/multiplex.nix;
-> +  mkCudaExtension = import ../development/cuda-modules/cuda/extension.nix;
-> +  mkCudaSamplesExtension = import ../development/cuda-modules/cuda-samples/extension.nix;
-> +  mkCudaLibrarySamplesExtension = import ../development/cuda-modules/cuda-library-samples/extension.nix;
-> +  mkCuTensorExtension = import ../development/cuda-modules/cutensor/extension.nix;
-> +  mkCuSparseLtExtension = import ../development/cuda-modules/cusparselt/extension.nix;
-
-Per https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078465508, let-in floating only reduces the number of times `import` is called. Generally (I think), it also allows for prevent duplicate thunks, since as thunks are forced in the values in the top scope they stay in scope. In contrast, in the lower position, function applications (like those in `../development/cuda-modules/overrides/default.nix`) would need to be re-evaluated.
-
-EDIT:
-
-Will do, I'll change it to inline imports.
+```
+(ascii-draw:262559): Gtk-CRITICAL **: 19:35:37.141: Error building template class 'AsciiDrawWindow' for an instance of type 'AsciiDrawWindow': .:0:0 Invalid object type 'AdwInlineViewSwitcher'
+Traceback (most recent call last):
+  File "/nix/store/66r54zb1wzs4fz8ckp8i4bhrw0k67hm3-python3.12-pygobject-3.50.0/lib/python3.12/site-packages/gi/_gtktemplate.py", line 170, in <lambda>
+    lambda s: init_template(s, cls, base_init_template)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/66r54zb1wzs4fz8ckp8i4bhrw0k67hm3-python3.12-pygobject-3.50.0/lib/python3.12/site-packages/gi/_gtktemplate.py", line 193, in init_template
+    raise RuntimeError(
+RuntimeError: Handler 'char_pages_go_back' was declared with @Gtk.Template.Callback but was not present in template
+Traceback (most recent call last):
+  File "/nix/store/xpw9cygn359vbrad1fsmaz9mvb9wr1ly-ascii-draw-1.1.0/share/ascii-draw/ascii_draw/main.py", line 145, in do_activate
+    self.win = AsciiDrawWindow(application=self)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xpw9cygn359vbrad1fsmaz9mvb9wr1ly-ascii-draw-1.1.0/share/ascii-draw/ascii_draw/window.py", line 112, in __init__
+    text_direction = self.save_import_button.get_child().get_direction()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get_child'
+```

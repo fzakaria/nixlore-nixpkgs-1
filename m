@@ -1,15 +1,57 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stash: Fix regex in default value
-Date: Wed, 07 May 2025 10:45:35 +0000
-Message-ID: <403279.merged.1746614735@nixpkgs.nixlore.dev>
-In-Reply-To: <403279@nixpkgs.nixlore.dev>
-References: <403279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camilladsp: init at 3.0.1
+Date: Wed, 07 May 2025 12:17:07 +0000
+Message-ID: <403234.c2858366116@nixpkgs.nixlore.dev>
+In-Reply-To: <403234@nixpkgs.nixlore.dev>
+References: <403234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403279
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403234#issuecomment-2858366116
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1848a66d83f0fef69a952d86df9a1c8647462aa.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 403234`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14883005453
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-403234-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/w6i76ygdscfqwsdnw7g3dimasy12ngfb-camilladsp-3.0.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-403234-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/rhw6dzlw04k5ir0810i894qqldhc4i7f-camilladsp-3.0.1
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- camilladsp
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- camilladsp

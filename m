@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goverter: 1.7.0 -> 1.8.2
-Date: Wed, 07 May 2025 19:50:05 +0000
-Message-ID: <405038.patch.8c4407cb57d3@nixpkgs.nixlore.dev>
-In-Reply-To: <405038@nixpkgs.nixlore.dev>
-References: <405038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 19:52:05 +0000
+Message-ID: <404973.rc2078374984@nixpkgs.nixlore.dev>
+In-Reply-To: <404973@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405038/commits/8c4407cb57d3500fdc8e956d02b71c7b57567260
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078374984
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goverter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/fixups/cuda/cuda_nvcc.nix b/pkgs/development/cuda-modules/fixups/cuda/cuda_nvcc.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    '';
+> +
+> +  # NOTE(@connorbaker):
+> +  # Though it might seem odd or counter-intuitive to add the setup hook to `propagatedBuildInputs` instead of
+> +  # `propagatedNativeBuildInputs`, it is necessary! If you move the setup hook from `propagatedBuildInputs` to
+> +  # `propagatedNativeBuildInputs`, it stops being propagated to downstream packages during their build because
+> +  # setup hooks in `propagatedNativeBuildInputs` are not designed to affect the runtime or build environment of
+> +  # dependencies; they are only meant to affect the build environment of the package that directly includes them.
 
-diff --git a/pkgs/by-name/go/goverter/package.nix b/pkgs/by-name/go/goverter/package.nix
-index 073aed4a0813..c21915756642 100644
---- a/pkgs/by-name/go/goverter/package.nix
-+++ b/pkgs/by-name/go/goverter/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "goverter";
--  version = "1.7.0";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "jmattheis";
-     repo = "goverter";
-     tag = "v${version}";
--    hash = "sha256-VgwmnB6FP7hlUrZpKun38T4K2YSDl9yYuMjdzsEhCF4=";
-+    hash = "sha256-f+rTEbr4Cr5PjXZg+E2235opxbakoYkJqEGRtyWrngE=";
-   };
- 
--  vendorHash = "sha256-uQ1qKZLRwsgXKqSAERSqf+1cYKp6MTeVbfGs+qcdakE=";
-+  vendorHash = "sha256-YOtcidMhtQqw/KxY1R3L3XnrhayGQBvHkRdbvYyCQFM=";
- 
-   subPackages = [ "cmd/goverter" ];
- 
+I thought there used to be a different message here (talking about offsets), and I'm kind of confused by the new one. "only meant to affect the build environment of the package that directly includes them"?

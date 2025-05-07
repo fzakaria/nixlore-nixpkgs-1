@@ -1,34 +1,20 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal: don't reference unused umockdev
-Date: Wed, 07 May 2025 15:44:41 +0000
-Message-ID: <404956.patch.335f714104fd@nixpkgs.nixlore.dev>
-In-Reply-To: <404956@nixpkgs.nixlore.dev>
-References: <404956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
+Date: Wed, 07 May 2025 15:45:52 +0000
+Message-ID: <404906.r2822330965@nixpkgs.nixlore.dev>
+In-Reply-To: <404906@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404956/commits/335f714104fddaf61a8e839925e5805d01d150a6
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#pullrequestreview-2822330965
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The preCheck string always ends up in the derivation, even if doCheck
-is false.  To avoid an unnecessary umockdev reference, make it
-conditional on whether it will actually be used.
----
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 7d98544f4cb6..96cca8a71268 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -154,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs tests/run-test.sh
-   '';
- 
--  preCheck = ''
-+  preCheck = lib.optionalString finalAttrs.finalPackage.doCheck ''
-     # For test_trash_file
-     export HOME=$(mktemp -d)
- 
+Thank you for taking care of the update. Please don't remove this conditional:
+```
+lib.optionalString stdenv.hostPlatform.isLinux
+```

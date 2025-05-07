@@ -1,46 +1,53 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dbgate: improve update script
-Date: Wed, 07 May 2025 03:32:57 +0000
-Message-ID: <404825.patch.76fd618399b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dbgate: 6.3.3 -> 6.4.1
+Date: Wed, 07 May 2025 03:32:58 +0000
+Message-ID: <404825.patch.15ec1db4c13f@nixpkgs.nixlore.dev>
 In-Reply-To: <404825@nixpkgs.nixlore.dev>
 References: <404825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404825/commits/76fd618399b15963655e4395a6786614f5d95e60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404825/commits/15ec1db4c13f2d58ecd27740676080a2b017347e
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make the script runnable from any directory now, not only the root of nixpkgs
 ---
- pkgs/by-name/db/dbgate/update.sh | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/db/dbgate/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/db/dbgate/update.sh b/pkgs/by-name/db/dbgate/update.sh
-index a7acfa2c0e91..c0ef17152bb4 100755
---- a/pkgs/by-name/db/dbgate/update.sh
-+++ b/pkgs/by-name/db/dbgate/update.sh
-@@ -3,9 +3,11 @@
+diff --git a/pkgs/by-name/db/dbgate/package.nix b/pkgs/by-name/db/dbgate/package.nix
+index 3d7b6a485a81..1523bd239d74 100644
+--- a/pkgs/by-name/db/dbgate/package.nix
++++ b/pkgs/by-name/db/dbgate/package.nix
+@@ -8,25 +8,25 @@
  
- set -euo pipefail
- 
--currentVersion=$(nix-instantiate --eval -E "with import ./. {}; dbgate.version or (lib.getVersion dbgate)" | tr -d '"')
-+BASEDIR="$(dirname "$0")/../../../.."
-+
-+currentVersion=$(nix-instantiate --eval -E "with import $BASEDIR {}; dbgate.version or (lib.getVersion dbgate)" | tr -d '"')
- nix-update dbgate
--latestVersion=$(nix-instantiate --eval -E "with import ./. {}; dbgate.version or (lib.getVersion dbgate)" | tr -d '"')
-+latestVersion=$(nix-instantiate --eval -E "with import $BASEDIR {}; dbgate.version or (lib.getVersion dbgate)" | tr -d '"')
- 
- if [[ "$currentVersion" == "$latestVersion" ]]; then
-     echo "package is up-to-date: $currentVersion"
-@@ -17,6 +19,6 @@ for system in \
-     aarch64-linux \
-     x86_64-darwin \
-     aarch64-darwin; do
--    hash=$(nix hash convert --to sri --hash-algo sha256 $(nix-prefetch-url $(nix-instantiate --eval -E "with import ./. {}; dbgate.src.url" --system "$system" | tr -d '"')))
--    update-source-version dbgate $latestVersion $hash --system=$system --ignore-same-version
-+    hash=$(nix hash convert --to sri --hash-algo sha256 $(nix-prefetch-url $(nix-instantiate --eval -E "with import $BASEDIR {}; dbgate.src.url" --system "$system" | tr -d '"')))
-+    (cd $BASEDIR && update-source-version dbgate $latestVersion $hash --system=$system --ignore-same-version)
- done
+ let
+   pname = "dbgate";
+-  version = "6.3.3";
++  version = "6.4.1";
+   src =
+     fetchurl
+       {
+         aarch64-linux = {
+           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_arm64.AppImage";
+-          hash = "sha256-H4ACPBLmZ78JOCxgx/ZuP8yawh8XK9EN+CZh12uLf8g=";
++          hash = "sha256-GL/wJCr7VkfyoOusDXHdubOiaLgloxExqu3D41f5+4w=";
+         };
+         x86_64-linux = {
+           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_x86_64.AppImage";
+-          hash = "sha256-lsQ3/O2Jr4VQ7pusiUYgUPiXu5WHEzLiUf+vmKC0tEo=";
++          hash = "sha256-VWG3Xwm7PFgt+7BpJGG/Q6UtRx/F/RE31mMFGAJBV3A=";
+         };
+         x86_64-darwin = {
+           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-mac_x64.dmg";
+-          hash = "sha256-1mO/wlvV+zaB7gLJcl8WfD9SnHdio8eXXHboyYBsWzU=";
++          hash = "sha256-GFH63KdA3JWkGIac8OmyY5mktAWE8mpvh4yjWJcX+kE=";
+         };
+         aarch64-darwin = {
+           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-mac_universal.dmg";
+-          hash = "sha256-EFKjPJZ2sghPFNYO/A3Ow2GTFyuTcB85VAuQZFn6Q3U=";
++          hash = "sha256-fK+mGogr8mdBpg9tGK23zNDv7zr9DJWq8Yq+5ddduXY=";
+         };
+       }
+       .${stdenv.hostPlatform.system} or (throw "dbgate: ${stdenv.hostPlatform.system} is unsupported.");

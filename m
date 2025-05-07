@@ -1,118 +1,33 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dazl: refactor
-Date: Wed, 07 May 2025 20:07:09 +0000
-Message-ID: <405042.patch.dbb781fd59b5@nixpkgs.nixlore.dev>
-In-Reply-To: <405042@nixpkgs.nixlore.dev>
-References: <405042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 20:07:36 +0000
+Message-ID: <404973.rc2078401354@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078390336@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078390336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405042/commits/dbb781fd59b5e6dc4c374ef0eb68f97b2c000a31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078401354
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dazl/default.nix           | 59 +++++++++----------
- 1 file changed, 28 insertions(+), 31 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/fixups/default.nix b/pkgs/development/cuda-modules/fixups/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +in
+> +foldlAttrs (
+> +  acc: fileName: fileType:
+> +  acc
+> +  // optionalAttrs (fileType == "directory") {
+> +    ${fileName} = mkFixups (./. + "/${fileName}");
+> +  }
+> +) { } (readDir ./.)
 
-diff --git a/pkgs/development/python-modules/dazl/default.nix b/pkgs/development/python-modules/dazl/default.nix
-index 7eed8c62f1c6..9658de515077 100644
---- a/pkgs/development/python-modules/dazl/default.nix
-+++ b/pkgs/development/python-modules/dazl/default.nix
-@@ -1,26 +1,17 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--
-+  fetchFromGitHub,
-   poetry-core,
--
--  aiohttp,
-   googleapis-common-protos,
-   grpcio,
-   protobuf,
--  requests,
-   semver,
--  toposort,
--
--  #, async_exit_stack
--  #, dataclasses
--  google-auth,
--  oauthlib,
--  prometheus-client,
-   pygments,
-   pyopenssl,
-   typing-extensions,
-+  pytestCheckHook,
-+  pyyaml,
- }:
- 
- buildPythonPackage rec {
-@@ -28,40 +19,46 @@ buildPythonPackage rec {
-   version = "8.2.1";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-RwLjvVRAb7B1y0Hqd0lwYiqS8qrL8MhoH92RIMPWLqQ=";
-+  src = fetchFromGitHub {
-+    owner = "digital-asset";
-+    repo = "dazl-client";
-+    tag = "v${version}";
-+    hash = "sha256-JeAdg+OW3Zd275zIYDmfBaF7RWEb+sLQ7xFIl67L2R8=";
-   };
- 
-   pythonRelaxDeps = [
-     "grpcio"
-   ];
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
--    aiohttp
-+  dependencies = [
-     googleapis-common-protos
-     grpcio
-     protobuf
--    requests
-     semver
--    toposort
-+    typing-extensions
-+  ];
- 
--    # optional
-+  optional-dependencies = {
-+    pygments = [ pygments ];
-+    tls-testing = [ pyopenssl ];
-+  };
- 
--    #async-exit-stack
--    #dataclasses
--    google-auth
--    oauthlib
--    prometheus-client
--    pygments
--    pyopenssl
--    typing-extensions
-+  pythonImportsCheck = [ "dazl" ];
-+
-+  # daml: command not found
-+  doCheck = false;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "High-level Ledger API client for Daml ledgers";
--    license = licenses.asl20;
-+    license = lib.licenses.asl20;
-+    homepage = "https://github.com/digital-asset/dazl-client";
-+    changelog = "https://github.com/digital-asset/dazl-client/releases/tag/v${version}";
-   };
- }
+I had considered that, but I like the grouping a lot because tells us where a package comes from and it mirrors the structure of `manifests`: https://github.com/ConnorBaker/cuda-packages/tree/main/pkgs/development/cuda-modules/manifests.
+
+EDIT: More words.
+
+These fixups need to be `callPackage`'d by the final CUDA package set scope. What I've currently got in mind involves keeping `fixups` as an attribute set of attribute sets where the values are file paths: https://github.com/ConnorBaker/cuda-packages/blob/7731ebdf397c5ce123571abf2dc41ebac86237d3/pkgs/top-level/cuda-packages.nix#L17. Since it depends only on `lib`, we can benefit from the import cache.
+
+I guess I could use `packagesFromDirectoryRecursive` to handle the actual traversal, but we'd need to replace the `callPackage` argument with something like `lib.const` (so it takes the path and an empty attribute set and returns the path) and potentially change the `newScope` argument.

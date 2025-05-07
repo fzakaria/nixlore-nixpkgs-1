@@ -1,22 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
-Date: Wed, 07 May 2025 22:28:56 +0000
-Message-ID: <404973.rc2078579254@nixpkgs.nixlore.dev>
-In-Reply-To: <404973.patch.ab39a0fffaaa@nixpkgs.nixlore.dev>
-References: <404973@nixpkgs.nixlore.dev> <404973.patch.ab39a0fffaaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pysdl2: exclude failing tests
+Date: Wed, 07 May 2025 22:29:33 +0000
+Message-ID: <404988.r2823348271@nixpkgs.nixlore.dev>
+In-Reply-To: <404988@nixpkgs.nixlore.dev>
+References: <404988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078579254
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404988#pullrequestreview-2823348271
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+Approved.
 
-> ```
-> error: attribute 'cudnn_8_9' missing
-> cudnn = cu-fi.cudnn_8_9;
-> ```
+`nixpkgs-review` happy, macos 12 x86_64, nixos x86_64 & aarch64-linux
 
-Honestly, this should have been `cu-pre.cudnn.override ...`, or, in fact, `cudaPackages.override { ....(different metadata database) }`
+Reviewed-by: risicle <risicle@users.noreply.github.com>

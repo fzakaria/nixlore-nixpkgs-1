@@ -1,49 +1,46 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usbguard: use upstream patch for new protobuf API
-Date: Wed, 07 May 2025 10:58:17 +0000
-Message-ID: <404892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usbguard: use upstream patch for new protobuf API
+Date: Wed, 07 May 2025 10:58:18 +0000
+Message-ID: <404892.patch.ba960f89e575@nixpkgs.nixlore.dev>
+In-Reply-To: <404892@nixpkgs.nixlore.dev>
+References: <404892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404892/commits/ba960f89e57522be5b3dfe5e19a1dd200d78049b
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for https://github.com/NixOS/nixpkgs/issues/404704
-
-Since there is no upstream release yet, I use their patch to fix our build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/us/usbguard/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/404892
-base-commit: ebfa5f86be848414bf69562fae9cc19dd3153967
+diff --git a/pkgs/by-name/us/usbguard/package.nix b/pkgs/by-name/us/usbguard/package.nix
+index 9c2c6a2a495b..4122f28fded2 100644
+--- a/pkgs/by-name/us/usbguard/package.nix
++++ b/pkgs/by-name/us/usbguard/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   autoreconfHook,
+   installShellFiles,
+   nixosTests,
+@@ -33,6 +34,15 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # The patch is taken from upstream's main branch. Drop it for the next release.
++    (fetchpatch {
++      name = "Adapt-for-protobuf-30.0-API-changes-650.patch";
++      url = "https://github.com/USBGuard/usbguard/commit/52e32de1312ba72d92b2f501d3c0485b5d7a5169.patch";
++      hash = "sha256-Ywu35a/+gEfeI0korngXtzD0mXK2K1A6ayiGDiEBZg0=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     installShellFiles

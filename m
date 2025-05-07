@@ -1,24 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: allow commandLineArgs to be set
-Date: Wed, 07 May 2025 18:20:10 +0000
-Message-ID: <405004.rc2078236176@nixpkgs.nixlore.dev>
-In-Reply-To: <405004.rc2078235203@nixpkgs.nixlore.dev>
-References: <405004@nixpkgs.nixlore.dev> <405004.rc2078235203@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.system-fileio
+Date: Wed, 07 May 2025 18:21:35 +0000
+Message-ID: <404867.c2859776260@nixpkgs.nixlore.dev>
+In-Reply-To: <404867@nixpkgs.nixlore.dev>
+References: <404867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405004#discussion_r2078236176
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404867#issuecomment-2859776260
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -162,7 +163,8 @@ stdenvNoCC.mkDerivation {
->  
->        wrapProgram $out/bin/cursor \
->          --add-flags "--update=false" \
-> -        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=x11 --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update"
-> +        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=x11 --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update" \
-> +        --add-flags ${lib.escapeShellArg commandLineArgs}
+Looks like incorrect settings for the generation of test cases in their test suite maybe.
 
-okay, you suck.
+However, I'm not sure we should care and just mark this as broken, given that it has been deprecated by upstream.

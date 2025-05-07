@@ -1,67 +1,49 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] workflows/editorconfig.editorconfig-checker: 2.4.0 -> 3.2.0
-Date: Wed, 07 May 2025 17:00:20 +0000
-Message-ID: <404980.patch.a70d047c1592@nixpkgs.nixlore.dev>
-In-Reply-To: <404980@nixpkgs.nixlore.dev>
-References: <404980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.ply: 2.1.1+ -> 2.4.0
+Date: Wed, 07 May 2025 17:03:07 +0000
+Message-ID: <404981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404980/commits/a70d047c15924eb72388dd35b2826e34c3f69872
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404981
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a pinned nixpkgs revision for all our CI tools, but we're not
-making use of it for editorconfig-checker. Instead, it has it's own,
-unmaintained, pin.
+The package was not updated in a while. The new self-tests (`-T`) at least succeed with the update.
 
-Let's fix that. On the way, we're upgrading the tool to 3.2.1, which
-requires adjusting our .editorconfig file slightly to ignore
-auto-generated package-lock.json files.
+https://github.com/wkz/ply/blob/master/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .editorconfig                         |  5 +++--
- .github/workflows/editorconfig-v2.yml | 11 ++++++++---
- 2 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/.editorconfig b/.editorconfig
-index 9f0706d981a5..020db105c04a 100644
---- a/.editorconfig
-+++ b/.editorconfig
-@@ -48,9 +48,10 @@ indent_size = 4
- indent_size = 2
- indent_style = space
- 
--# Match package.json, which are generally pulled from upstream and accept them as they are
--[package.json]
-+# Match package.json and package-lock.json, which are generally pulled from upstream and accept them as they are
-+[package{,-lock}.json]
- indent_style = unset
-+insert_final_newline = unset
- 
- # Disable file types or individual files
- # some of these files may be auto-generated and/or require significant changes
-diff --git a/.github/workflows/editorconfig-v2.yml b/.github/workflows/editorconfig-v2.yml
-index c2428ce64e29..68d780f2190f 100644
---- a/.github/workflows/editorconfig-v2.yml
-+++ b/.github/workflows/editorconfig-v2.yml
-@@ -32,11 +32,16 @@ jobs:
-         with:
-           ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
- 
-+      - name: Get Nixpkgs revision for editorconfig-checker
-+        run: |
-+          # Pin to a commit from nixpkgs-unstable to avoid building from e.g. staging.
-+          # This should not be a URL, because it would allow PRs to run arbitrary code in CI!
-+          rev=$(jq -r .rev ci/pinned-nixpkgs.json)
-+          echo "url=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_ENV"
-+
-       - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
-         with:
--          # nixpkgs commit is pinned so that it doesn't break
--          # editorconfig-checker 2.4.0
--          nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/c473cc8714710179df205b153f4e9fa007107ff9.tar.gz
-+          nix_path: nixpkgs=${{ env.url }}
- 
-       - name: Checking EditorConfig
-         run: |
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404981
+base-commit: c65409508878d63185ee476dc35d43124e4304e2

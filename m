@@ -1,34 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knossosnet: 1.2.4 -> 1.3.1
-Date: Wed, 07 May 2025 21:31:13 +0000
-Message-ID: <404926.r2823259792@nixpkgs.nixlore.dev>
-In-Reply-To: <404926@nixpkgs.nixlore.dev>
-References: <404926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] gotosocial: 0.19.0 -> 0.19.1
+Date: Wed, 07 May 2025 21:31:34 +0000
+Message-ID: <404993.merged.1746653494@nixpkgs.nixlore.dev>
+In-Reply-To: <404993@nixpkgs.nixlore.dev>
+References: <404993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404926#pullrequestreview-2823259792
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404993
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the quick turnaround!
-
-Working great for me.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404926`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- knossosnet
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into release-24.11 as f6d38f904f8133791c5cefd2e850cba19c15e1ca.

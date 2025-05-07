@@ -1,12 +1,12 @@
 From: "Johannes Fleck" <jfleck@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.phidget22: init at 1.26.20260821
-Date: Wed, 07 May 2025 19:22:39 +0000
-Message-ID: <405028.patch.7f1c504836fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.wquantiles: init at 0.6
+Date: Wed, 07 May 2025 19:22:40 +0000
+Message-ID: <405028.patch.87f3a393e14c@nixpkgs.nixlore.dev>
 In-Reply-To: <405028@nixpkgs.nixlore.dev>
 References: <405028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405028/commits/7f1c504836fee80a02908957b884e98a8061f032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405028/commits/87f3a393e14c2938ba0429c24e2f1230cd44133a
 X-GitHub-Login: Bohreromir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../python-modules/phidget22/default.nix      | 37 +++++++++++++++++++
+ .../python-modules/wquantiles/default.nix     | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/phidget22/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wquantiles/default.nix
 
-diff --git a/pkgs/development/python-modules/phidget22/default.nix b/pkgs/development/python-modules/phidget22/default.nix
+diff --git a/pkgs/development/python-modules/wquantiles/default.nix b/pkgs/development/python-modules/wquantiles/default.nix
 new file mode 100644
-index 000000000000..dea2f49ee0a8
+index 000000000000..e81e77fa999d
 --- /dev/null
-+++ b/pkgs/development/python-modules/phidget22/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/wquantiles/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  libphidget22,
++  fetchFromGitHub,
++  poetry-core,
++  numpy,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "phidget22";
-+  version = "1.26.20260821";
++  pname = "wquantiles";
++  version = "0.6";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-UCBU5bFJ72/hjmqfnL9jaCAqA0b2ofnVg2SO0+tUWWU=";
++  src = fetchFromGitHub {
++    owner = "nudomarinero";
++    repo = "wquantiles";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bvDNm7VXDy2kkpiy6WJ+8j1r/JjDNCZ1MX6zRzj/cS8=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace Phidget22/_phidget_support.py \
-+      --replace-fail 'cdll.LoadLibrary("libphidget22.so.0")' \
-+                     'cdll.LoadLibrary("${lib.getLib libphidget22}/lib/libphidget22.so.0")'
-+  '';
++  build-system = [ poetry-core ];
 +
-+  build-system = [ setuptools ];
++  dependencies = [ numpy ];
 +
-+  pythonImportsCheck = [ "Phidget22" ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [
++    "weighted"
++    "wquantiles"
++  ];
 +
 +  meta = {
-+    description = "Python bindings to the native C library for Phidget devices";
-+    homepage = "https://www.phidgets.com/docs/Language_-_Python";
-+    changelog = "https://www.phidgets.com/?view=changelog";
-+    license = lib.licenses.bsd3;
++    description = "Weighted quantiles, including weighted median, based on numpy";
++    homepage = "https://github.com/nudomarinero/wquantiles";
++    changelog = "https://github.com/nudomarinero/wquantiles/blob/v${finalAttrs.version}/CHANGES.md";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bohreromir ];
-+    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc262b211880..4812e6522c41 100644
+index 4812e6522c41..91d5385cf3e0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13782,6 +13782,8 @@ self: super: with self; {
+@@ -23143,6 +23143,8 @@ self: super: with self; {
  
-   phe = callPackage ../development/python-modules/phe { };
+   world-bank-data = callPackage ../development/python-modules/world-bank-data { };
  
-+  phidget22 = callPackage ../development/python-modules/phidget22 { };
++  wquantiles = callPackage ../development/python-modules/wquantiles { };
 +
-   phik = callPackage ../development/python-modules/phik { };
+   wrapcco = callPackage ../development/python-modules/wrapcco { };
  
-   philipstv = callPackage ../development/python-modules/philipstv { };
+   wrapio = callPackage ../development/python-modules/wrapio { };

@@ -1,28 +1,19 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 3.0.0-M1 -> 3.0.2
-Date: Wed, 07 May 2025 18:16:44 +0000
-Message-ID: <405000.c2859763294@nixpkgs.nixlore.dev>
-In-Reply-To: <405000@nixpkgs.nixlore.dev>
-References: <405000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] await: fix dead homepage url
+Date: Wed, 07 May 2025 18:16:47 +0000
+Message-ID: <404975.r2822779893@nixpkgs.nixlore.dev>
+In-Reply-To: <404975@nixpkgs.nixlore.dev>
+References: <404975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405000#issuecomment-2859763294
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404975#pullrequestreview-2822779893
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 405000`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ammonite (ammonite_3_3)
-- ammonite_2_12
-- ammonite_2_13
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

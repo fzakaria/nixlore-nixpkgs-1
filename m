@@ -1,27 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysdl2: exclude failing tests
-Date: Wed, 07 May 2025 22:08:08 +0000
-Message-ID: <404988.rc2078560930@nixpkgs.nixlore.dev>
-In-Reply-To: <404988.rc2078556795@nixpkgs.nixlore.dev>
-References: <404988@nixpkgs.nixlore.dev> <404988.rc2078556795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 22:20:13 +0000
+Message-ID: <404973.rc2078572546@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078424774@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078424774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404988#discussion_r2078560930
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078572546
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
-> @@ -82,29 +82,9 @@ buildPythonPackage rec {
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -127,30 +143,53 @@ let
 > [...]
-> -    "test_from_text"
-> -
-> -    "test_SDL_Init"
-> -    "test_SDL_InitSubSystem"
-> -    "test_SDL_SetWindowIcon"
-> +    # TODO: Remove once sdl2-compat is updated to 2.32.56
-> +    "test_SDL_SetWindowDisplayMode"
-> +    "test_SDL_SetWindowFullscreen"
+>          releasesModule = ../development/cuda-modules/tensorrt/releases.nix;
+>          shimsFn = ../development/cuda-modules/tensorrt/shims.nix;
+> -        fixupFn = ../development/cuda-modules/tensorrt/fixup.nix;
+>        })
+> -      (callPackage ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion; })
+> -      (callPackage ../development/cuda-modules/cuda-library-samples/extension.nix { })
+> +      (import ../development/cuda-modules/cuda-samples/extension.nix { inherit cudaVersion lib stdenv; })
+> +      (import ../development/cuda-modules/cuda-library-samples/extension.nix { inherit lib stdenv; })
 
-Added
+Only that we can lift it up to the top, drop `callPackage`'s (small) overhead, and don't need to worry about them being `override`-able.

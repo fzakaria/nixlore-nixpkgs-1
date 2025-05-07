@@ -1,23 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: improve local peer authentication with default map
-Date: Wed, 07 May 2025 14:43:09 +0000
-Message-ID: <404315.rc2077803356@nixpkgs.nixlore.dev>
-In-Reply-To: <404315.patch.3d29b7d3a208@nixpkgs.nixlore.dev>
-References: <404315@nixpkgs.nixlore.dev> <404315.patch.3d29b7d3a208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.urwid-satext: init at 0.8.0-unstable-2023-04-08
+Date: Wed, 07 May 2025 15:12:44 +0000
+Message-ID: <404373.c2858994704@nixpkgs.nixlore.dev>
+In-Reply-To: <404373@nixpkgs.nixlore.dev>
+References: <404373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404315#discussion_r2077803356
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404373#issuecomment-2858994704
+X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -676,12 +683,19 @@ in
->        (mkBefore "# Generated file; do not edit!")
->        (mkAfter ''
->          # default value of services.postgresql.authentication
-> -        local all all              peer
-> +        local all all              peer map=nixos
-
-An alternative name for the default map would be `all`. This would make it easy to have others specify custom maps for their specific databases. The hydra module does this, for example: Their database is named `hydra` and their map `hydra-users` (it could be just `hydra`, too...).
+Thank you @eljamm, after effecting my corrections, i am trying to build the package again but it keeps giving me this error.
+what do i do at this point.
+![Screenshot (79)](https://github.com/user-attachments/assets/07e99640-8f59-4a02-b9d1-667ae8592138)

@@ -1,52 +1,24 @@
-From: "js6pak" <me@6pak.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vmware-host: avoid IFD
-Date: Wed, 07 May 2025 15:37:41 +0000
-Message-ID: <404954.patch.6fdd4c90e5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <404954@nixpkgs.nixlore.dev>
-References: <404954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerrit: 3.11.2 -> 3.11.3
+Date: Wed, 07 May 2025 15:42:58 +0000
+Message-ID: <404920.c2859100059@nixpkgs.nixlore.dev>
+In-Reply-To: <404920@nixpkgs.nixlore.dev>
+References: <404920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404954/commits/6fdd4c90e5cd0890889a217f30a934a7badf6852
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404920#issuecomment-2859100059
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/vmware-host.nix | 23 ++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/nixos/modules/virtualisation/vmware-host.nix b/nixos/modules/virtualisation/vmware-host.nix
-index cb7156b74047..eaabc2fea551 100644
---- a/nixos/modules/virtualisation/vmware-host.nix
-+++ b/nixos/modules/virtualisation/vmware-host.nix
-@@ -75,10 +75,25 @@ in
-     environment.systemPackages = [ cfg.package ] ++ cfg.extraPackages;
-     services.printing.drivers = [ cfg.package ];
- 
--    environment.etc."vmware/config".text = ''
--      ${builtins.readFile "${cfg.package}/etc/vmware/config"}
--      ${cfg.extraConfig}
--    '';
-+    environment.etc."vmware/config".source =
-+      let
-+        packageConfig = "${cfg.package}/etc/vmware/config";
-+      in
-+      if cfg.extraConfig == "" then
-+        packageConfig
-+      else
-+        pkgs.runCommandLocal "etc-vmware-config"
-+          {
-+            inherit packageConfig;
-+            inherit (cfg) extraConfig;
-+          }
-+          ''
-+            (
-+              cat "$packageConfig"
-+              printf "\n"
-+              echo "$extraConfig"
-+            ) >"$out"
-+          '';
- 
-     environment.etc."vmware/bootstrap".source = "${cfg.package}/etc/vmware/bootstrap";
-     environment.etc."vmware/icu".source = "${cfg.package}/etc/vmware/icu";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-404920-to-release-24.11 origin/release-24.11
+cd .worktree/backport-404920-to-release-24.11
+git switch --create backport-404920-to-release-24.11
+git cherry-pick -x ebfd190e9f8b5b3252adfd7526bf31030806c997
+```

@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] opencloud: init at 2.3.0
-Date: Wed, 07 May 2025 10:55:59 +0000
-Message-ID: <404891.patch.53507d63f6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] opencloud-web: init at 2.4.0
+Date: Wed, 07 May 2025 10:56:00 +0000
+Message-ID: <404891.patch.733af62ab358@nixpkgs.nixlore.dev>
 In-Reply-To: <404891@nixpkgs.nixlore.dev>
 References: <404891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891/commits/53507d63f6a8d9bacb08c3de5411b2c6a976ff5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404891/commits/733af62ab3580af9b8ba0ac950ddfda12e9ba111
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,129 +14,90 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/by-name/op/opencloud/package.nix | 116 ++++++++++++++++++++++++++
- 1 file changed, 116 insertions(+)
- create mode 100644 pkgs/by-name/op/opencloud/package.nix
+ pkgs/by-name/op/opencloud/package.nix |  2 +
+ pkgs/by-name/op/opencloud/web.nix     | 57 +++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/op/opencloud/web.nix
 
 diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-new file mode 100644
-index 000000000000..089e33c8ae7c
---- /dev/null
+index 089e33c8ae7c..3362c1459bf1 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
 +++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -0,0 +1,116 @@
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  callPackage,
+   buildGoModule,
+   fetchFromGitHub,
+   ncurses,
+@@ -94,6 +95,7 @@ buildGoModule rec {
+   excludedPackages = [ "tests/*" ];
+ 
+   passthru = {
++    web = callPackage ./web.nix { };
+     tests = { inherit (nixosTests) opencloud; };
+     updateScript = nix-update-script { };
+   };
+diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
+new file mode 100644
+index 000000000000..665ca2fd8586
+--- /dev/null
++++ b/pkgs/by-name/op/opencloud/web.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
-+  buildGoModule,
++  stdenvNoCC,
 +  fetchFromGitHub,
-+  ncurses,
-+  gettext,
-+  pigeon,
-+  go-mockery,
-+  protoc-go-inject-tag,
-+  libxcrypt,
-+  vips,
-+  pkg-config,
-+  nixosTests,
++  nodejs,
++  pnpm_10,
 +  nix-update-script,
-+  versionCheckHook,
 +}:
 +
-+let
-+  bingoBinsMakefile = builtins.concatStringsSep "\n" (
-+    lib.mapAttrsToList (n: v: "${n} := ${v}\n\\$(${n}):") {
-+      GO_XGETTEXT = "xgettext";
-+      MOCKERY = "mockery";
-+      PIGEON = "pigeon";
-+      PROTOC_GO_INJECT_TAG = "protoc-go-inject-tag";
-+    }
-+  );
-+in
-+buildGoModule rec {
-+  pname = "opencloud";
-+  version = "2.3.0";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "opencloud-web";
++  version = "2.4.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "opencloud-eu";
-+    repo = "opencloud";
-+    tag = "v${version}";
-+    hash = "sha256-IIasFyKF28ynYi8bAmx8LddF0OWB1/Hji6Ovp5pm9QE=";
++    repo = "web";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-64Dwkx5IEwlaIX1z6Roi6cSWB2ETBldQcNWxgWiUX18=";
 +  };
 +
-+  postPatch = ''
-+    echo "${bingoBinsMakefile}" >.bingo/Variables.mk
-+
-+    # tries to build web assets, done separately
-+    substituteInPlace services/idp/Makefile \
-+      --replace-fail 'node-generate-prod: assets' 'node-generate-prod:'
-+    # tries to download something web assets ..
-+    substituteInPlace services/web/Makefile \
-+      --replace-fail 'node-generate-prod: download-assets' 'node-generate-prod:'
-+
-+    # tries to build some random binaries off the internet and
-+    # no need to build protobuf bindings anyway, as they are in-repo already
-+    sed -i -e '/\$(BINGO) get/d' -e '/\$(BUF) generate/d' .make/protobuf.mk
-+  '';
-+
-+  vendorHash = null;
-+
-+  preConfigure = ''
-+    export HOME=$(mktemp -d)
-+    make generate
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X"
-+    "github.com/opencloud-eu/opencloud/pkg/version.String=nixos"
-+    "-X"
-+    "github.com/opencloud-eu/opencloud/pkg/version.Tag=${version}"
-+    "-X"
-+    "github.com/opencloud-eu/opencloud/pkg/version.Date=19700101"
-+  ];
-+
-+  tags = [ "enable_vips" ];
++  pnpmDeps = pnpm_10.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-UKgtthdRnI+iR4Qn07nabQOzWZFATjIfrQfwxhKJkx8=";
++  };
 +
 +  nativeBuildInputs = [
-+    ncurses
-+    gettext
-+    pigeon
-+    go-mockery
-+    protoc-go-inject-tag
-+    pkg-config
++    nodejs
++    pnpm_10.configHook
 +  ];
 +
-+  buildInputs = [
-+    libxcrypt
-+    vips
-+  ];
++  buildPhase = ''
++    runHook preBuild
++    pnpm build
++    runHook postBuild
++  '';
 +
-+  env = {
-+    # avoids 'make generate' calling `git`, otherwise no-op
-+    STRING = version;
-+    VERSION = version;
-+  };
++  installPhase = ''
++    runHook preInstall
++    mkdir $out
++    cp -r dist/* $out
++    runHook postInstall
++  '';
 +
-+  excludedPackages = [ "tests/*" ];
-+
-+  passthru = {
-+    tests = { inherit (nixosTests) opencloud; };
-+    updateScript = nix-update-script { };
-+  };
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = [ "version" ];
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "OpenCloud gives you a secure and private way to store, access, and share your files.";
-+    homepage = "https://github.com/opencloud-eu/opencloud";
-+    changelog = "https://github.com/opencloud-eu/opencloud/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
++    description = "Web UI for OpenCloud built with Vue.js and TypeScript";
++    homepage = "https://github.com/opencloud-eu/web";
++    changelog = "https://github.com/opencloud-eu/web/blob/${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [
 +      christoph-heiss
 +      k900
 +    ];
-+    mainProgram = "opencloud";
++    platforms = lib.platforms.all;
 +  };
-+}
++})

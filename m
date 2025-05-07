@@ -1,33 +1,26 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armagetronad: update trunk to fix protobuf compile
-Date: Wed, 07 May 2025 05:35:06 +0000
-Message-ID: <404838.patch.b60b3d16b790@nixpkgs.nixlore.dev>
-In-Reply-To: <404838@nixpkgs.nixlore.dev>
-References: <404838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermostLatest: 10.7.1 -> 10.8.0
+Date: Wed, 07 May 2025 05:37:41 +0000
+Message-ID: <404615.c2857117153@nixpkgs.nixlore.dev>
+In-Reply-To: <404615@nixpkgs.nixlore.dev>
+References: <404615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404838/commits/b60b3d16b790e605b4772fbc652996aa53e099e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404615#issuecomment-2857117153
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/armagetronad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/games/armagetronad/default.nix b/pkgs/games/armagetronad/default.nix
-index 84c3dc625f18..316efc0d8bab 100644
---- a/pkgs/games/armagetronad/default.nix
-+++ b/pkgs/games/armagetronad/default.nix
-@@ -70,8 +70,8 @@ let
-       # https://gitlab.com/armagetronad/armagetronad/-/commits/trunk/?ref_type=heads
-       ${unstableVersionMajor} =
-         let
--          rev = "1830e09888597b372fad192b0d246aefe555540c";
--          hash = "sha256-svVcg2AMk2GHmg1Szny10KCLZQ6Cly1RrSVNGmf7Fdg=";
-+          rev = "813b684ab0de8ee9737c9fc1f9b90ba0543dd418";
-+          hash = "sha256-01jWE9rSBJn+JS8p8LTFqIGquOY1avXsAZnfYfo5pPk=";
-         in
-         dedicatedServer: {
-           version = "${unstableVersionMajor}-${builtins.substring 0 8 rev}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mattermostLatest

@@ -1,15 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bingo: use finalAttrs
-Date: Wed, 07 May 2025 18:13:06 +0000
-Message-ID: <404925.merged.1746641586@nixpkgs.nixlore.dev>
-In-Reply-To: <404925@nixpkgs.nixlore.dev>
-References: <404925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] workflows/no-channel: fix typo
+Date: Wed, 07 May 2025 18:13:55 +0000
+Message-ID: <405003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404925
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c612142e8d578be08fa88e3d61b4f7c3b8d097df.
+Bot-based backport to `release-24.11`, triggered by a label in #405001.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405003
+base-commit: eda0233bd970bd7f1f402176f79bb9c77084b96f

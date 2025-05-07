@@ -1,17 +1,15 @@
-From: "MultiCoreNop" <MultiCoreNop@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS is heaven!
-Date: Wed, 07 May 2025 19:49:43 +0000
-Message-ID: <405030.c2860051042@nixpkgs.nixlore.dev>
-In-Reply-To: <405030@nixpkgs.nixlore.dev>
-References: <405030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.webdataset: disable tests that require network on Darwin
+Date: Wed, 07 May 2025 19:49:44 +0000
+Message-ID: <405015.r2823011354@nixpkgs.nixlore.dev>
+In-Reply-To: <405015@nixpkgs.nixlore.dev>
+References: <405015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405030#issuecomment-2860051042
-X-GitHub-Login: MultiCoreNop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405015#pullrequestreview-2823011354
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can just do `echo NixOS is ${self.rev or self.dirtyRev or "womp womp"}`
-
-But that would just print "womp womp" and not the hash.
+Can you try adding `__darwinAllowLocalNetworking = true` instead?

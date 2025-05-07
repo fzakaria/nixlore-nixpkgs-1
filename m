@@ -1,129 +1,92 @@
 From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] systemd: compile with BTF information
-Date: Wed, 07 May 2025 07:42:10 +0000
-Message-ID: <404864.patch.3fa95e4e9af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/systemd: enable {nsresourced,mountfsd}
+Date: Wed, 07 May 2025 07:42:11 +0000
+Message-ID: <404864.patch.2944a5b2ae12@nixpkgs.nixlore.dev>
 In-Reply-To: <404864@nixpkgs.nixlore.dev>
 References: <404864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864/commits/3fa95e4e9af45476ac10ae7ab380d78aab031d03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864/commits/2944a5b2ae12260b30b48a6b872530cace8bab5e
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the necessary BTF information for systemd's BPF programs. This relies on a purpose-built, minimal kernel, from which the `vmlinux.h` header file with the kernel-internal definitions is generated. Note that the systemd derivation is not depending on that specific kernel, it's just used for initial compilation. At runtime, the symbols are relocated using BPF CO-RE.
+This conditionally enables the nsresourced and mountfsd services, which are used to enable rootless systemd-nspawn containers.
 ---
- pkgs/os-specific/linux/systemd/default.nix    | 10 ++++
- .../os-specific/linux/systemd/vmlinux-btf.nix | 60 +++++++++++++++++++
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/os-specific/linux/systemd/vmlinux-btf.nix
+ nixos/modules/system/boot/systemd.nix      | 8 ++++++++
+ pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix            | 2 ++
+ 3 files changed, 17 insertions(+)
 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 26ee1c46caf4..a60dac8474eb 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -205,6 +205,14 @@ let
+     "dbus-org.freedesktop.portable1.service"
+     "systemd-portabled.service"
+   ]
++  ++ optionals cfg.package.withNsresourced [
++    "systemd-nsresourced.service"
++    "systemd-nsresourced.socket"
++  ]
++  ++ optionals cfg.package.withMountfsd [
++    "systemd-mountfsd.service"
++    "systemd-mountfsd.socket"
++  ]
+   ++ [
+     "systemd-exit.service"
+     "systemd-update-done.service"
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index a04930180b89..5d60e6ca7b92 100644
+index 5d60e6ca7b92..a55786ffa982 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -18,6 +18,7 @@
-   glibcLocales,
-   autoPatchelfHook,
-   fetchpatch,
-+  callPackage,
+@@ -165,6 +165,8 @@
+   withUserDb ? true,
+   withUtmp ? !stdenv.hostPlatform.isMusl,
+   withVmspawn ? true,
++  withNsresourced ? true,
++  withMountfsd ? true,
+   # kernel-install shouldn't usually be used on NixOS, but can be useful, e.g. for
+   # building disk images for non-NixOS systems. To save users from trying to use it
+   # on their live NixOS system, we disable it by default.
+@@ -196,6 +198,7 @@ assert withImportd -> (withGcrypt || withOpenSSL);
+ assert withUkify -> (withEfi && withBootloader);
+ assert withRepart -> withCryptsetup;
+ assert withBootloader -> withEfi;
++assert withNsresourced -> withLibBPF;
  
-   # glib is only used during tests (test-bus-gvariant, test-bus-marshal)
-   glib,
-@@ -87,6 +88,10 @@
-   bpftools,
-   libbpf,
- 
-+  # vmlinux.h file containing the kernel's BTF information,
-+  # used throughout systemd's BPF programs.
-+  vmlinux-btf ? callPackage ./vmlinux-btf.nix { },
-+
-   # Needed to produce a ukify that works for cross compiling UKIs.
-   targetPackages,
- 
-@@ -615,6 +620,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonBool "b_pie" true)
- 
-   ]
-+  ++ lib.optionals withLibBPF [
-+    (lib.mesonOption "vmlinux-h" "provided")
-+    (lib.mesonOption "vmlinux-h-path" "${vmlinux-btf}/vmlinux.h")
-+  ]
-   ++ lib.optionals (withShellCompletions == false) [
-     (lib.mesonOption "bashcompletiondir" "no")
-     (lib.mesonOption "zshcompletiondir" "no")
-@@ -936,6 +945,7 @@ stdenv.mkDerivation (finalAttrs: {
+ let
+   wantCurl = withRemote || withImportd;
+@@ -603,6 +606,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "hwdb" withHwdb)
+     (lib.mesonBool "timedated" withTimedated)
+     (lib.mesonBool "timesyncd" withTimesyncd)
++    (lib.mesonBool "nsresourced" withNsresourced)
++    (lib.mesonBool "mountfsd" withMountfsd)
+     (lib.mesonBool "userdb" withUserDb)
+     (lib.mesonBool "coredump" withCoredump)
+     (lib.mesonBool "firstboot" withFirstboot)
+@@ -941,6 +946,8 @@ stdenv.mkDerivation (finalAttrs: {
+       withPortabled
+       withSysupdate
+       withTimedated
++      withNsresourced
++      withMountfsd
+       withTpm2Tss
        withUtmp
        util-linux
-       kmod
-+      vmlinux-btf
-       ;
- 
-     kbd = kbd';
-diff --git a/pkgs/os-specific/linux/systemd/vmlinux-btf.nix b/pkgs/os-specific/linux/systemd/vmlinux-btf.nix
-new file mode 100644
-index 000000000000..4f5c2fdfe56e
---- /dev/null
-+++ b/pkgs/os-specific/linux/systemd/vmlinux-btf.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  linuxManualConfig,
-+  linuxConfig,
-+  mergeKernelConfigs,
-+  linuxHeaders,
-+  bpftools,
-+  runCommand,
-+  writeText,
-+}:
-+let
-+  # Create a minimal kernel config file, which is sufficient for the BTF
-+  # that systemd uses.
-+  configfile =
-+    let
-+      baseConfig = linuxConfig {
-+        inherit (linuxHeaders) src;
-+        makeTarget = "allnoconfig";
-+      };
-+      extraConfig = writeText "systemd-btf.config" ''
-+        CONFIG_BPF=y
-+        CONFIG_BPF_SYSCALL=y
-+        CONFIG_BPF_JIT=y
-+        CONFIG_BPF_JIT_ALWAYS_ON=y
-+        CONFIG_BPF_JIT_DEFAULT_ON=y
-+        CONFIG_CGROUPS=y
-+        CONFIG_CGROUP_BPF=y
-+        CONFIG_DEBUG_KERNEL=y
-+        CONFIG_DEBUG_INFO=y
-+        CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT=y
-+        CONFIG_DEBUG_INFO_BTF=y
-+      '';
-+    in
-+    mergeKernelConfigs {
-+      configs = [
-+        baseConfig
-+        extraConfig
-+      ];
-+      inherit (linuxHeaders) src;
-+    };
-+
-+  # The actual kernel ELF.
-+  vmlinux = linuxManualConfig {
-+    inherit (linuxHeaders) version src;
-+    inherit configfile;
-+  };
-+in
-+runCommand "systemd-btf"
-+  {
-+    inherit (linuxHeaders) version;
-+    nativeBuildInputs = [
-+      bpftools
-+    ];
-+    meta.description = "BTF for systemd";
-+    passthru.kernel = vmlinux;
-+  }
-+  ''
-+    mkdir -p $out
-+    bpftool btf dump file ${vmlinux.dev}/vmlinux format c > $out/vmlinux.h
-+  ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 954e4bac1117..6906eeba18fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10752,6 +10752,8 @@ with pkgs;
+     withVmspawn = false;
+     withQrencode = false;
+     withLibarchive = false;
++    withNsresourced = false;
++    withMountfsd = false;
+   };
+   systemdLibs = systemdMinimal.override {
+     pname = "systemd-minimal-libs";

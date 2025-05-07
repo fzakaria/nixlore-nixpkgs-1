@@ -1,15 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix update providers script and update aws terraform provider to prove it works
-Date: Wed, 07 May 2025 23:42:18 +0000
-Message-ID: <405081.c2860822003@nixpkgs.nixlore.dev>
-In-Reply-To: <405081@nixpkgs.nixlore.dev>
-References: <405081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-04-24 -> 0-unstable-2025-05-06
+Date: Wed, 07 May 2025 23:44:26 +0000
+Message-ID: <405067.r2823478843@nixpkgs.nixlore.dev>
+In-Reply-To: <405067@nixpkgs.nixlore.dev>
+References: <405067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405081#issuecomment-2860822003
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405067#pullrequestreview-2823478843
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do find it odd that there are unstable providers in nixpkgs. Do you maybe know what was the reason for proxmox to be bumped to unstable?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

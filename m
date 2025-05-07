@@ -1,38 +1,30 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] botan: 3.6.1 -> 3.8.1
-Date: Wed, 07 May 2025 11:47:49 +0000
-Message-ID: <404895.c2858279452@nixpkgs.nixlore.dev>
-In-Reply-To: <404895@nixpkgs.nixlore.dev>
-References: <404895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 11.6.0+security-01 -> 12.0.0
+Date: Wed, 07 May 2025 11:49:00 +0000
+Message-ID: <404897.rc2077449031@nixpkgs.nixlore.dev>
+In-Reply-To: <404897.patch.77a41a7dd8cf@nixpkgs.nixlore.dev>
+References: <404897@nixpkgs.nixlore.dev> <404897.patch.77a41a7dd8cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404895#issuecomment-2858279452
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404897#discussion_r2077449031
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+> @@ -164,4 +164,12 @@ buildGoModule rec {
+> [...]
+> -}
+> +}).overrideAttrs ({ goModules, ... }: {
+> +  goModules = goModules.overrideAttrs ({ nativeBuildInputs ? [], ... }: {
+> +    # We have to remove this setupHook, otherwise it also runs in the `goModules`
+> +    # derivation and fails because `offlineCache` is missing there.
+> +    nativeBuildInputs = let
+> +      yarnSetupHook = lib.getName yarn-berry_4.yarnBerryConfigHook;
+> +    in builtins.filter (x: lib.getName x != yarnSetupHook) nativeBuildInputs;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is needed because otherwise `goModules` also tries to run the yarn hook (see comment).
+Can we maybe extract the goModules part into a `fetchGoDeps`, similar to `fetchYarnBerryDeps` etc.?
 
-Command: `nixpkgs-review pr 404895`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- botan3
-- botan3.bin
-- botan3.dev
-- botan3.doc
-- botan3.man
-- corectrl
-- emiluaPlugins.botan
-- esdm
-- keepassxc
-- rehex
-- rnp
-- rnp.dev
-- rnp.lib
+cc @katexochen @flokl @yuyuyureka

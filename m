@@ -1,33 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.saoudrizwan.claude-dev: 3.13.3 -> 3.14.0
-Date: Wed, 07 May 2025 11:37:29 +0000
-Message-ID: <404896.patch.4436504c1c71@nixpkgs.nixlore.dev>
-In-Reply-To: <404896@nixpkgs.nixlore.dev>
-References: <404896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haproxy: add support for `aws-lc`
+Date: Wed, 07 May 2025 11:38:41 +0000
+Message-ID: <404877.rc2077432850@nixpkgs.nixlore.dev>
+In-Reply-To: <404877.rc2077201619@nixpkgs.nixlore.dev>
+References: <404877@nixpkgs.nixlore.dev> <404877.rc2077201619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404896/commits/4436504c1c711fb2cfc2a94c3610563c69ff4061
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404877#discussion_r2077432850
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/saoudrizwan.claude-dev/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
+> @@ -18,14 +19,20 @@
+>  }:
+>  
+>  assert lib.assertOneOf "sslLibrary" sslLibrary [
+> +  "aws-lc"
 
-diff --git a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-index 8b972e5241f7..de3df334e4ee 100644
---- a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-dev";
-     publisher = "saoudrizwan";
--    version = "3.13.3";
--    hash = "sha256-N7y0+WeP0zgWRBD2LqLR++dQty9wbaqA+vWQYsaGo2k=";
-+    version = "3.14.0";
-+    hash = "sha256-Eel+kU8WxCeKDaQvO8fVlmGiDBF0/bqiFrNWvmA0DbQ=";
-   };
- 
-   meta = {
+Excellent, thanks! My PRs get stuck quite often waiting for reviewers and HAProxy is quite dear to me, so two good reasons to get to it right away. :)

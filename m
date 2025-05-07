@@ -1,63 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_035/100]_gdm:_48.beta_=E2=86=92_48.0?=
-Date: Wed, 07 May 2025 06:53:22 +0000
-Message-ID: <404858.patch.eafaba2fc0ba@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_036/100]_mutter:_48.rc_=E2=86=92_48.0?=
+Date: Wed, 07 May 2025 06:53:23 +0000
+Message-ID: <404858.patch.29468fb89a18@nixpkgs.nixlore.dev>
 In-Reply-To: <404858@nixpkgs.nixlore.dev>
 References: <404858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404858/commits/eafaba2fc0ba329bf04827b46693f64f40d08b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404858/commits/29468fb89a18feacc12c60d45c6e9750de990977
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gdm/-/compare/48.beta...48.0
-
-https://github.com/GNOME/gdm/commit/8ecc5d6a49c37d67e6f1370bf80f6e10c0286558
-introduces polkit rules, install them in the GDM module.
+https://gitlab.gnome.org/GNOME/mutter/-/compare/48.rc...48.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- nixos/modules/services/x11/display-managers/gdm.nix | 5 ++++-
- pkgs/by-name/gd/gdm/package.nix                     | 4 ++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/mu/mutter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 3ee04d328c87..515ca0cd90b2 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -211,7 +211,10 @@ in
-       pkgs.gnome-session
-       pkgs.gnome-shell
-     ];
--    environment.systemPackages = [ pkgs.adwaita-icon-theme ];
-+    environment.systemPackages = [
-+      pkgs.adwaita-icon-theme
-+      pkgs.gdm # For polkit rules
-+    ];
- 
-     # We dont use the upstream gdm service
-     # it has to be disabled since the gdm package has it
-diff --git a/pkgs/by-name/gd/gdm/package.nix b/pkgs/by-name/gd/gdm/package.nix
-index 61dddd4aa1d5..99967c83fd4d 100644
---- a/pkgs/by-name/gd/gdm/package.nix
-+++ b/pkgs/by-name/gd/gdm/package.nix
-@@ -43,7 +43,7 @@ in
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 2d498a33d073..0fc1ee18a879 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -71,7 +71,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gdm";
--  version = "48.beta";
+   pname = "mutter";
+-  version = "48.rc";
 +  version = "48.0";
  
    outputs = [
      "out"
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gdm/${lib.versions.major finalAttrs.version}/gdm-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rNZygkDTQkz4uTR5qBr8si8Fw2EKI9gwlK/joCb5zm0=";
-+    hash = "sha256-G8Btr/CT7HteN+y0+S5do0dKGxugdu25FR7pZ9HDCt8=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-QzjYVCQmpwjYBCf1sZ8fhmg8BOxuL0NHmrsosRWrqG8=";
++    hash = "sha256-nKF3/VhRpAd/F/aoiMRUR7fRFjyYeVgFl6H9g39H5X0=";
    };
  
    mesonFlags = [

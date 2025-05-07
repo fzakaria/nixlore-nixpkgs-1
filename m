@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.falconpy: 1.4.9 -> 1.5.0
-Date: Wed, 07 May 2025 22:58:54 +0000
-Message-ID: <405087.patch.b86fb63ee1c9@nixpkgs.nixlore.dev>
-In-Reply-To: <405087@nixpkgs.nixlore.dev>
-References: <405087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python313Packages.django_5: 5.1.8 -> 5.1.9
+Date: Wed, 07 May 2025 22:59:13 +0000
+Message-ID: <405084.c2860638870@nixpkgs.nixlore.dev>
+In-Reply-To: <405084@nixpkgs.nixlore.dev>
+References: <405084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405087/commits/b86fb63ee1c9439e1acb35a0948089284c04cf11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405084#issuecomment-2860638870
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/falconpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/falconpy/default.nix b/pkgs/development/python-modules/falconpy/default.nix
-index c8db462d1b42..360376093b6c 100644
---- a/pkgs/development/python-modules/falconpy/default.nix
-+++ b/pkgs/development/python-modules/falconpy/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "falconpy";
--  version = "1.4.9";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CrowdStrike";
-     repo = "falconpy";
-     tag = "v${version}";
--    hash = "sha256-P+/AT42aHkWX+4upSh1pul0kf8rFbdHsQLezypa3XyA=";
-+    hash = "sha256-Yto32iXtO4po6sPHTautLLjDCRSLIS8K4YRFCbiF3m4=";
-   };
- 
-   build-system = [ hatchling ];
+Calm down, it has been five minutes. I'm doing my due dilligence. And then the CI hasn't even passed yet.

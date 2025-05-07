@@ -1,26 +1,19 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmw: disable asan and ubsan from subproject, add `gettext` for Darwin
-Date: Wed, 07 May 2025 14:32:10 +0000
-Message-ID: <404929.c2858823858@nixpkgs.nixlore.dev>
-In-Reply-To: <404929@nixpkgs.nixlore.dev>
-References: <404929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: Disable lcevcdecoder plugin
+Date: Wed, 07 May 2025 14:33:24 +0000
+Message-ID: <404716.r2822007858@nixpkgs.nixlore.dev>
+In-Reply-To: <404716@nixpkgs.nixlore.dev>
+References: <404716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404929#issuecomment-2858823858
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404716#pullrequestreview-2822007858
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks like a sane change to me
 
-Command: `nixpkgs-review pr 404929`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rmw
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

@@ -1,53 +1,72 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [24.11] python312Packages.django_4: 4.2.19 -> 4.2.21
-Date: Wed, 07 May 2025 22:53:09 +0000
-Message-ID: <405083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.django_{4,5}: backport patch fixing builds on bcachefs
+Date: Wed, 07 May 2025 22:53:10 +0000
+Message-ID: <405083.patch.c92fd8804708@nixpkgs.nixlore.dev>
+In-Reply-To: <405083@nixpkgs.nixlore.dev>
+References: <405083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405083/commits/c92fd880470861ab97eb0543daf3bd24efffec88
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-32873 (#405062) and CVE-2025-26699.
-
-https://www.djangoproject.com/weblog/2025/mar/06/security-releases
-https://www.djangoproject.com/weblog/2025/may/07/security-releases/
-
-https://docs.djangoproject.com/en/dev/releases/4.2.21/
-https://docs.djangoproject.com/en/dev/releases/4.2.20/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (on top of release-24.11)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b8c6b4d87bae81688e37fa85fca2a57cbadd93e5)
 ---
+ pkgs/development/python-modules/django/4.nix | 8 ++++++++
+ pkgs/development/python-modules/django/5.nix | 8 ++++++++
+ 2 files changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405083
-base-commit: bb0e93b6f1c90d15fb6f57850ea5a4216aaf81ae
+diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
+index cae815811b6d..6e6c58dc590e 100644
+--- a/pkgs/development/python-modules/django/4.nix
++++ b/pkgs/development/python-modules/django/4.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonAtLeast,
+   pythonOlder,
+   substituteAll,
+@@ -65,6 +66,13 @@ buildPythonPackage rec {
+       # make sure the tests don't remove packages from our pythonpath
+       # and disable failing tests
+       ./django_4_tests.patch
++
++      # fix filename length limit tests on bcachefs
++      # FIXME: remove if ever backported
++      (fetchpatch {
++        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
++        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
++      })
+     ]
+     ++ lib.optionals withGdal [
+       (substituteAll {
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index 7cc55507944a..72a87bc47dda 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonOlder,
+   substituteAll,
+ 
+@@ -65,6 +66,13 @@ buildPythonPackage rec {
+       ./django_5_tests_pythonpath.patch
+       # disable test that excpects timezone issues
+       ./django_5_disable_failing_tests.patch
++
++      # fix filename length limit tests on bcachefs
++      # FIXME: remove in 5.2
++      (fetchpatch {
++        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
++        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
++      })
+     ]
+     ++ lib.optionals withGdal [
+       (substituteAll {

@@ -1,17 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskellPackages.system-fileio
-Date: Wed, 07 May 2025 18:21:35 +0000
-Message-ID: <404867.c2859776260@nixpkgs.nixlore.dev>
-In-Reply-To: <404867@nixpkgs.nixlore.dev>
-References: <404867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ammonite: 3.0.0-M1 -> 3.0.2
+Date: Wed, 07 May 2025 18:22:05 +0000
+Message-ID: <405000.c2859777551@nixpkgs.nixlore.dev>
+In-Reply-To: <405000@nixpkgs.nixlore.dev>
+References: <405000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404867#issuecomment-2859776260
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405000#issuecomment-2859777551
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like incorrect settings for the generation of test cases in their test suite maybe.
+## `nixpkgs-review` result
 
-However, I'm not sure we should care and just mark this as broken, given that it has been deprecated by upstream.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405000`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- ammonite (ammonite_3_3)
+- ammonite_2_12
+- ammonite_2_13

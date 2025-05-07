@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: switch to tmpfiles
-Date: Wed, 07 May 2025 13:42:01 +0000
-Message-ID: <402646.rc2077668292@nixpkgs.nixlore.dev>
-In-Reply-To: <402646.patch.5fffaee9e9f2@nixpkgs.nixlore.dev>
-References: <402646@nixpkgs.nixlore.dev> <402646.patch.5fffaee9e9f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.doubleratchet: init at 1.1.0
+Date: Wed, 07 May 2025 13:43:51 +0000
+Message-ID: <402718.rc2077672107@nixpkgs.nixlore.dev>
+In-Reply-To: <402718.patch.eb434087ee8d@nixpkgs.nixlore.dev>
+References: <402718@nixpkgs.nixlore.dev> <402718.patch.eb434087ee8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402646#discussion_r2077668292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402718#discussion_r2077672107
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
-> @@ -94,18 +97,45 @@ in
+> diff --git a/pkgs/development/python-modules/doubleratchet/default.nix b/pkgs/development/python-modules/doubleratchet/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
->      systemd.services.oxidized = {
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
->  
->        preStart = ''
-> -        mkdir -p ${cfg.dataDir}/.config/oxidized
-> -        ln -f -s ${cfg.routerDB} ${cfg.dataDir}/.config/oxidized/router.db
->          ln -f -s ${cfg.configFile} ${cfg.dataDir}/.config/oxidized/config
+> +    cryptography
+> +    pydantic
+> +    typing-extensions
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
 
-Wer can also so those with tmpfiles
+Aside from this, everything looks good.
+
+```suggestion
+  nativeCheckInputs = [
+    pytestCheckHook
+    pytest-asyncio
+  ];
+```

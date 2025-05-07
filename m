@@ -1,37 +1,17 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pybind11-protobuf: unbreak
+Subject: Re: [PATCH 0/1] bingo: use finalAttrs
 Date: Wed, 07 May 2025 18:12:26 +0000
-Message-ID: <404719.c2859750986@nixpkgs.nixlore.dev>
-In-Reply-To: <404719@nixpkgs.nixlore.dev>
-References: <404719@nixpkgs.nixlore.dev>
+Message-ID: <404925.r2822768062@nixpkgs.nixlore.dev>
+In-Reply-To: <404925@nixpkgs.nixlore.dev>
+References: <404925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404719#issuecomment-2859750986
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404925#pullrequestreview-2822768062
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 404719`
-
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.pybind11-protobuf
-- python313Packages.pybind11-protobuf
-
----
-
-Command: `nixpkgs-review pr 404719 --package or-tools`
-
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- or-tools
-- or-tools.python (or-tools.python.python)
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

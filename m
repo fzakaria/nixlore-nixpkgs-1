@@ -1,139 +1,52 @@
-From: "patka" <patka@patka.dev>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agg: drop
-Date: Wed, 07 May 2025 15:52:09 +0000
-Message-ID: <404961.patch.ff8ac37fb43d@nixpkgs.nixlore.dev>
-In-Reply-To: <404961@nixpkgs.nixlore.dev>
-References: <404961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] linkding: init at 1.36.0
+Date: Wed, 07 May 2025 15:52:29 +0000
+Message-ID: <404962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404961/commits/ff8ac37fb43d9f049fa4fef39719baf6449824fb
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404962
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is gone and the build is still fine because of a cached source
----
- pkgs/development/libraries/agg/default.nix | 82 ----------------------
- pkgs/top-level/aliases.nix                 |  3 +-
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 2 insertions(+), 87 deletions(-)
- delete mode 100644 pkgs/development/libraries/agg/default.nix
+[NOT READY FOR REVIEW YET]
 
-diff --git a/pkgs/development/libraries/agg/default.nix b/pkgs/development/libraries/agg/default.nix
-deleted file mode 100644
-index d004915e04f1..000000000000
---- a/pkgs/development/libraries/agg/default.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  autoconf,
--  automake,
--  libtool,
--  pkg-config,
--  freetype,
--  SDL,
--  libX11,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "agg";
--  version = "2.5";
--  src = fetchurl {
--    url = "https://www.antigrain.com/${pname}-${version}.tar.gz";
--    sha256 = "07wii4i824vy9qsvjsgqxppgqmfdxq0xa87i5yk53fijriadq7mb";
--  };
--  nativeBuildInputs = [
--    pkg-config
--    autoconf
--    automake
--    libtool
--  ];
--  buildInputs =
--    [
--      freetype
--      SDL
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      libX11
--    ];
--
--  postPatch = ''
--    substituteInPlace include/agg_renderer_outline_aa.h \
--      --replace 'line_profile_aa& profile() {' 'const line_profile_aa& profile() {'
--  '';
--
--  # fix build with new automake, from Gentoo ebuild
--  preConfigure = ''
--    sed -i '/^AM_C_PROTOTYPES/d' configure.in
--    sh autogen.sh
--  '';
--
--  configureFlags =
--    [
--      (lib.enableFeature stdenv.hostPlatform.isLinux "platform")
--      (lib.enableFeature (!stdenv.hostPlatform.isDarwin) "sdltest")
--      "--enable-examples=no"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      "--x-includes=${lib.getDev libX11}/include"
--      "--x-libraries=${lib.getLib libX11}/lib"
--    ];
--
--  NIX_CFLAGS_COMPILE = [ "-fpermissive" ];
--
--  # libtool --tag=CXX --mode=link g++ -g -O2 libexamples.la ../src/platform/X11/libaggplatformX11.la ../src/libagg.la -o alpha_mask2 alpha_mask2.o
--  # libtool: error: cannot find the library 'libexamples.la'
--  enableParallelBuilding = false;
--
--  meta = {
--    description = "High quality rendering engine for C++";
--
--    longDescription = ''
--      Anti-Grain Geometry (AGG) is an Open Source, free of charge
--      graphic library, written in industrially standard C++.  The
--      terms and conditions of use AGG are described on The License
--      page.  AGG doesn't depend on any graphic API or technology.
--      Basically, you can think of AGG as of a rendering engine that
--      produces pixel images in memory from some vectorial data.  But
--      of course, AGG can do much more than that.
--    '';
--
--    license = lib.licenses.gpl2Plus;
--    homepage = "http://www.antigrain.com/";
--    platforms = lib.platforms.unix;
--    hydraPlatforms = lib.platforms.linux; # build hangs on both Darwin platforms, needs investigation
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ca3b4c3a7efe..f3a81fd6f760 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -261,7 +261,8 @@ mapAliases {
-   addOpenGLRunpath = throw "addOpenGLRunpath has been removed. Use addDriverRunpath instead."; # Converted to throw 2024-11-17
-   aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
-   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
--  agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
-+  agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10
-+  agg = "'agg' has been removed due to upstream being unavailable"; # Added 2025-05-07
-   ajour = throw "ajour has been removed, the project was archived upstream on 2024-09-17."; # Added 2025-03-12
-   akkoma-emoji = recurseIntoAttrs {
-     blobs_gg = lib.warnOnInstantiate "'akkoma-emoji.blobs_gg' has been renamed to 'blobs_gg'" blobs_gg; # Added 2025-03-14
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd8561acc5ee..c2ccf74a1e37 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7830,10 +7830,6 @@ with pkgs;
- 
-   acl = callPackage ../development/libraries/acl { };
- 
--  agg = callPackage ../development/libraries/agg {
--    stdenv = gccStdenv;
--  };
--
-   allegro = allegro4;
-   allegro4 = callPackage ../development/libraries/allegro { };
-   allegro5 = callPackage ../development/libraries/allegro/5.nix { };
+This is a follow up on #341963 .
+TODO:
+- update to 1.39
+- see if it makes sense to dynamically generate ENV vars vs redefine everything in nix
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/404962
+base-commit: 3ba59d654f669d58afa606fd842e620311fe088e

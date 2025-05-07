@@ -1,76 +1,24 @@
-From: "Tert0" <tert0byte@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcpelauncher-{client,ui-qt}: 1.2.0-qt6 -> 1.3.0-qt6
-Date: Wed, 07 May 2025 15:58:03 +0000
-Message-ID: <404963.patch.11f8d162a742@nixpkgs.nixlore.dev>
-In-Reply-To: <404963@nixpkgs.nixlore.dev>
-References: <404963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-vtsls: init at 2025-04-27
+Date: Wed, 07 May 2025 15:59:58 +0000
+Message-ID: <404942.rc2077987293@nixpkgs.nixlore.dev>
+In-Reply-To: <404942.patch.f810f8bfd431@nixpkgs.nixlore.dev>
+References: <404942@nixpkgs.nixlore.dev> <404942.patch.f810f8bfd431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404963/commits/11f8d162a742de88871d2c24e1fbb4c249f490db
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404942#discussion_r2077987293
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcpelauncher-client/package.nix |  4 ++--
- pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix  | 13 +------------
- 2 files changed, 3 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -120,6 +120,9 @@
+>    websocat,
+>    # luau-lsp-nvim dependencies
+>    luau-lsp,
+> +
 
-diff --git a/pkgs/by-name/mc/mcpelauncher-client/package.nix b/pkgs/by-name/mc/mcpelauncher-client/package.nix
-index 8f747a186c1c..c43a563a7e2f 100644
---- a/pkgs/by-name/mc/mcpelauncher-client/package.nix
-+++ b/pkgs/by-name/mc/mcpelauncher-client/package.nix
-@@ -25,7 +25,7 @@
- # Bionic libc part doesn't compile with GCC
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "mcpelauncher-client";
--  version = "1.2.0-qt6";
-+  version = "1.3.0-qt6";
- 
-   # NOTE: check mcpelauncher-ui-qt when updating
-   src = fetchFromGitHub {
-@@ -33,7 +33,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     repo = "mcpelauncher-manifest";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-SyIiBUZCGcV4NFD7IcQv8YdRkDGhkBeqE0qVsKp+44Y=";
-+    hash = "sha256-/I6hCnRSFHX30Gd0jErx5Uy/o8JCdYexsMRDKMUOWWI=";
-   };
- 
-   patches = [ ./dont_download_glfw_client.patch ];
-diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
-index d0c0241be79d..39ccb25196d6 100644
---- a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
-+++ b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   mcpelauncher-client,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   zlib,
-@@ -23,21 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "mcpelauncher-ui-manifest";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-333PwfBWhdfJSi1XrJNHidMYZrzSReb8s4VxBASFQ6Q=";
-+    hash = "sha256-OvzdXr2Q7PHonaQ+y3VeAODCCVWBwuSCgUW3GghA1Ys=";
-   };
- 
-   patches = [
-     ./dont_download_glfw_ui.patch
--    # Qt 6.9 no longer implicitly converts non-char types (such as booleans) to
--    # construct a QChar. This leads to a build failure with Qt 6.9. Upstream
--    # has merged a patch, but has not yet formalized it through a release, so
--    # we must fetch it manually. Remove this fetch on the next point release.
--    (fetchpatch {
--      url = "https://github.com/minecraft-linux/mcpelauncher-ui-qt/commit/0526b1fd6234d84f63b216bf0797463f41d2bea0.diff";
--      hash = "sha256-vL5iqbs50qVh4BKDxTOpCwFQWO2gLeqrVLfnpeB6Yp8=";
--      stripLen = 1;
--      extraPrefix = "mcpelauncher-ui-qt/";
--    })
-   ];
- 
-   nativeBuildInputs = [
+```suggestion
+```
+nit, to keep it consistent.

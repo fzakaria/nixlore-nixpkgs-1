@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
-Date: Wed, 07 May 2025 21:11:43 +0000
-Message-ID: <404938.c2860386269@nixpkgs.nixlore.dev>
-In-Reply-To: <404938@nixpkgs.nixlore.dev>
-References: <404938@nixpkgs.nixlore.dev>
+Subject: Re: ventoy*: Questionable upstream
+Date: Wed, 07 May 2025 21:12:31 +0000
+Message-ID: <404663.c2860392042@nixpkgs.nixlore.dev>
+In-Reply-To: <404663@nixpkgs.nixlore.dev>
+References: <404663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2860386269
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2860392042
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is seriously starting to get be a PITA, we got to get that merged as soon as possible atp.
+GRUB is also on the chopping block. The plan is to someday stop supporting it entirely, at least for EFI.

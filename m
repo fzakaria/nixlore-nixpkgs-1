@@ -1,19 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "alp409alp" <alp409alp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-03-27 -> 0-unstable-2025-05-07
-Date: Wed, 07 May 2025 04:55:30 +0000
-Message-ID: <403413.c2857046739@nixpkgs.nixlore.dev>
-In-Reply-To: <403413@nixpkgs.nixlore.dev>
-References: <403413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.1 -> 2.3.2
+Date: Wed, 07 May 2025 06:52:25 +0000
+Message-ID: <403467.c2857328189@nixpkgs.nixlore.dev>
+In-Reply-To: <403467@nixpkgs.nixlore.dev>
+References: <403467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403413#issuecomment-2857046739
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403467#issuecomment-2857328189
+X-GitHub-Login: alp409alp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we somehow promote in the package description a little better, that just adding this to `environment.packages` isn't suffice to make this work?
-There are three solutions to this:
-- add `fonts.fontDir.enable = true`
-- use the `programs.ladybird.enable = true;`
-- use this pipeline (e.g. when running from a nix-shell) `XDG_DATA_DIRS="$XDG_DATA_DIRS:""`fc-list | cut -d: -f1 | xargs dirname | sort | uniq | sed 's/fonts\/.*$//' | paste -sd:`" Ladybird`
+Great. Thanks for the information and your efforts!

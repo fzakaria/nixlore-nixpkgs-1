@@ -1,49 +1,42 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "fleaz" <mail@felixbreidenstein.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] r53-ddns: 1.1.0 -> 1.3.0
-Date: Wed, 07 May 2025 20:25:37 +0000
-Message-ID: <405048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] r53-ddns: 1.1.0 -> 1.3.0
+Date: Wed, 07 May 2025 20:25:38 +0000
+Message-ID: <405048.patch.cf4781291c75@nixpkgs.nixlore.dev>
+In-Reply-To: <405048@nixpkgs.nixlore.dev>
+References: <405048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405048/commits/cf4781291c75a6c0df6da51cef68969ae8101842
 X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped r53-ddns from 1.1 to 1.3 and updated the module accordingly to add an option for the new flag.
-
-New flag is not a breaking change, and tested both the module and the package on my server.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/r5/r53-ddns/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405048
-base-commit: 5da2cb42752803610c597f8eec20f91c52463a00
+diff --git a/pkgs/by-name/r5/r53-ddns/package.nix b/pkgs/by-name/r5/r53-ddns/package.nix
+index 548f5c062886..7689d1b02417 100644
+--- a/pkgs/by-name/r5/r53-ddns/package.nix
++++ b/pkgs/by-name/r5/r53-ddns/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "r53-ddns";
+-  version = "1.1.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fleaz";
+     repo = "r53-ddns";
+     rev = "v${version}";
+-    sha256 = "sha256-KJAPhSGaC3upWLfo2eeSD3Vit9Blmbol7s8y3f849N4=";
++    sha256 = "sha256-+vJrcRxckAISYjab6kVT2mpChra1D3NflOqNWCch15I=";
+   };
+ 
+-  vendorHash = "sha256-KkyMd94cejWkgg/RJudy1lm/M3lsEJXFGqVTzGIX3qM=";
++  vendorHash = "sha256-ImV/jxCYIWObN+jCSbXhuzR4TuRc/EgQ8SIV6x+wEpA=";
+ 
+   meta = with lib; {
+     license = licenses.mit;

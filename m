@@ -1,41 +1,55 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dbeaver-bin: improve update script
-Date: Wed, 07 May 2025 03:20:08 +0000
-Message-ID: <404824.patch.86415e18136b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dbeaver-bin: 25.0.2 -> 25.0.4
+Date: Wed, 07 May 2025 03:20:09 +0000
+Message-ID: <404824.patch.4c8b59b663d8@nixpkgs.nixlore.dev>
 In-Reply-To: <404824@nixpkgs.nixlore.dev>
 References: <404824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404824/commits/86415e18136b7757ab69545e72971632bff20613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404824/commits/4c8b59b663d8f0ebf9a736c0f93fd16d731f275d
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make the script runnable from any directory now, not only the root of nixpkgs
 ---
- pkgs/by-name/db/dbeaver-bin/update.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/db/dbeaver-bin/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/db/dbeaver-bin/update.sh b/pkgs/by-name/db/dbeaver-bin/update.sh
-index c89262bb3a29..cda09005e38e 100755
---- a/pkgs/by-name/db/dbeaver-bin/update.sh
-+++ b/pkgs/by-name/db/dbeaver-bin/update.sh
-@@ -1,8 +1,9 @@
- #!/usr/bin/env nix-shell
- #!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
-+BASEDIR="$(dirname "$0")/../../../.."
+diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+index d2c418761f1b..47bf4b6d868f 100644
+--- a/pkgs/by-name/db/dbeaver-bin/package.nix
++++ b/pkgs/by-name/db/dbeaver-bin/package.nix
+@@ -17,7 +17,7 @@
  
- latestVersion=$(curl "https://api.github.com/repos/dbeaver/dbeaver/tags" | jq -r '.[0].name')
--currentVersion=$(nix-instantiate --eval -E "with import ./. {}; dbeaver-bin.version" | tr -d '"')
-+currentVersion=$(nix-instantiate --eval -E "with import ${BASEDIR} {}; lib.getVersion dbeaver-bin" | tr -d '"')
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "dbeaver-bin";
+-  version = "25.0.2";
++  version = "25.0.4";
  
- echo "latest  version: $latestVersion"
- echo "current version: $currentVersion"
-@@ -22,5 +23,5 @@ do
-     prefetch=$(nix-prefetch-url "https://github.com/dbeaver/dbeaver/releases/download/$latestVersion/dbeaver-ce-$latestVersion-$2")
-     hash=$(nix-hash --type sha256 --to-sri $prefetch)
- 
--    update-source-version dbeaver-bin $latestVersion $hash --system=$1 --ignore-same-version
-+    (cd "$BASEDIR" && update-source-version dbeaver-bin $latestVersion $hash --system=$1 --ignore-same-version)
- done
+   src =
+     let
+@@ -30,10 +30,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         aarch64-darwin = "macos-aarch64.dmg";
+       };
+       hash = selectSystem {
+-        x86_64-linux = "sha256-UmTy4Flxz/zIh3cLxRi7EhNDf0Ojc7fuzCbRKIE/+CQ=";
+-        aarch64-linux = "sha256-I+V/2kfdxGx8zNkH98b2685IQPbVPSe9++qS4QEg0LU=";
+-        x86_64-darwin = "sha256-8Qf69OHXPiqdMs//f1jbKbyKoll+oX+P+l3mpdOvraI=";
+-        aarch64-darwin = "sha256-bGxn8y9hvJyqj1/i5tScufO5/ZjdlOlPChmeL+DWwoY=";
++        x86_64-linux = "sha256-ALtJIld7gT4pj+jGRkwMloq6B/ZBOMYZxws9N7xNNZg=";
++        aarch64-linux = "sha256-Ka+jEI6y1BRqV83yDvu1yDzJfpUIxKKD+zehVHcNQ/o=";
++        x86_64-darwin = "sha256-P8f0NlMjh/46RChQy8JIm71msqX023K2QaFEic2Br9M=";
++        aarch64-darwin = "sha256-a9H9M1j6iPcrVcfDxCZHeZj6e55QH3XochXaL2OStlI=";
+       };
+     in
+     fetchurl {
+@@ -63,7 +63,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   preInstall = ''
+     # most directories are for different architectures, only keep what we need
+     shopt -s extglob
+-    pushd ${lib.optionalString stdenvNoCC.hostPlatform.isDarwin "Contents/Eclipse/"}plugins/com.sun.jna_5.15.0.v20240915-2000/com/sun/jna/
++    pushd ${lib.optionalString stdenvNoCC.hostPlatform.isDarwin "Contents/Eclipse/"}plugins/com.sun.jna_*/com/sun/jna/
+     rm -r !(ptr|internal|linux-x86-64|linux-aarch64|darwin-x86-64|darwin-aarch64)/
+     popd
+   '';

@@ -1,96 +1,55 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windsurf: 1.7.2 -> 1.8.2
-Date: Wed, 07 May 2025 19:43:59 +0000
-Message-ID: <405036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windsurf: 1.7.2 -> 1.8.2
+Date: Wed, 07 May 2025 19:44:00 +0000
+Message-ID: <405036.patch.89fc31a0faa9@nixpkgs.nixlore.dev>
+In-Reply-To: <405036@nixpkgs.nixlore.dev>
+References: <405036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405036/commits/89fc31a0faa939b9c82aa8cdbf675199e649b958
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump
-
-## Changelog
-
-## 1.8.0
-
-* Teams: Windsurf Reviews
-  * Team admins can install a Github app for code review and PR title/description edits
-  * Available to Teams and Enterprise SAAS for 500 reviews/month
-* Teams: Conversation Sharing
-  * Team users can generate a shareable URL to a Cascade conversation
-  * Only fellow team members can access this URL
-  * Available to Teams and Enterprise SaaS
-* Teams: Knowledge
-  * Team admins can connect their Google account and curate relevant Google Docs
-  * Team members will be able to @mention these docs, and Cascade can retrieve them
-  * Available to Teams and Enterprise SaaS
-* Teams Deploys
-  * Teams users can connect their Netlify account via Windsurf settings
-  * Deploy apps through Cascade directly to your Netlify team for full control
-  * Supports team-specific settings like SSO, custom domains, and more through the Netlify dashboard
-  * Team admins can manage Deploy permissions and settings for their team.
-* Teams Analytics
-  * Teams users get a refreshed analytics dashboard for their team
-  * Includes new Cascade analytics such as messages sent, total tool calls, model usage, and more
-* Misc
-  * Upgrade to VS Code 1.99.1
-
-## 1.8.2
-
-* Custom Workflows
-  * You can create “workflows”, saved prompts that Cascade can follow
-  * Workflows can be invoked via slash command
-  * Cascade can help create and edit workflows
-  * Workflow files are saved in the workspace, under .windsurf/workflows
-* File-Based Rules
-  * You can create granular rules files that are always on, @mention-able, requested by Cascade, or attached to file globs
-  * Rules files are saved in the workspace, under .windsurf/rules
-* Simultaneous Cascades
-  * Allow Cascade to keep running when switching to another conversation
-  * Add support for switching between conversations via a dropdown menu or keyboard shortcuts
-* Cascade Plugins
-  * New panel in Cascade for managing MCP Servers
-  * Easier one-click uninstall and install
-  * Easier search
-* MCP now has MCP resources and multimodel responses
-  * More MCP Server options coming soon
-* Fixes
-  * Fixed tool call errors for users with disabled telemetry
-  * Fixed crashes around workspace conversation
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/windsurf/info.json | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405036
-base-commit: 1231fc5094ee2d06a9149478b0391ce71e9120b1
+diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
+index d9889276ff42..f8176221facc 100644
+--- a/pkgs/by-name/wi/windsurf/info.json
++++ b/pkgs/by-name/wi/windsurf/info.json
+@@ -1,20 +1,20 @@
+ {
+   "aarch64-darwin": {
+-    "version": "1.7.2",
+-    "vscodeVersion": "1.98.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/619323b3cdd4a88a75f3b5fa39dba02c3b9e14a9/Windsurf-darwin-arm64-1.7.2.zip",
+-    "sha256": "827998228b949d79bd98d79b9d801b194814df50ded3be01f12bd412a8528edb"
++    "version": "1.8.2",
++    "vscodeVersion": "1.99.1",
++    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/eccc45da0d0c40e57275e0cce7db644c7b1278d8/Windsurf-darwin-arm64-1.8.2.zip",
++    "sha256": "d1d353f6f78b570500546a1a1ee140d195df7497ce3eb946fb159afd0cc34a67"
+   },
+   "x86_64-darwin": {
+-    "version": "1.7.2",
+-    "vscodeVersion": "1.98.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/619323b3cdd4a88a75f3b5fa39dba02c3b9e14a9/Windsurf-darwin-x64-1.7.2.zip",
+-    "sha256": "1e85088af6888dd0c708e055b6dcc6eb702caf7f5690462462e5eca4304ad665"
++    "version": "1.8.2",
++    "vscodeVersion": "1.99.1",
++    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/eccc45da0d0c40e57275e0cce7db644c7b1278d8/Windsurf-darwin-x64-1.8.2.zip",
++    "sha256": "920ea85cdb98755eeadabf69fa2ed56baf24df7273aa28a1ad7b33f2d4acb862"
+   },
+   "x86_64-linux": {
+-    "version": "1.7.2",
+-    "vscodeVersion": "1.98.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/619323b3cdd4a88a75f3b5fa39dba02c3b9e14a9/Windsurf-linux-x64-1.7.2.tar.gz",
+-    "sha256": "8d08dbaa44e841f13ff2d76ed125a39547efba93d62e174db8f8bc3d50ef72d6"
++    "version": "1.8.2",
++    "vscodeVersion": "1.99.1",
++    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/eccc45da0d0c40e57275e0cce7db644c7b1278d8/Windsurf-linux-x64-1.8.2.tar.gz",
++    "sha256": "677793a06575428d95e1ad73a0063580f116c9467c100ca0b218b6a89262ba2b"
+   }
+ }

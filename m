@@ -1,17 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ventoy*: Questionable upstream
-Date: Wed, 07 May 2025 18:56:06 +0000
-Message-ID: <404663.c2859895676@nixpkgs.nixlore.dev>
-In-Reply-To: <404663@nixpkgs.nixlore.dev>
-References: <404663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.13.4 -> 0.13.5
+Date: Wed, 07 May 2025 18:56:09 +0000
+Message-ID: <405008.r2822894845@nixpkgs.nixlore.dev>
+In-Reply-To: <405008@nixpkgs.nixlore.dev>
+References: <405008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2859895676
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405008#pullrequestreview-2822894845
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, looked into it, looks like that the setup is [bad](https://raw.githubusercontent.com/ventoy/Ventoy/refs/heads/master/DOC/BuildVentoyFromSource.txt).
+Approved.
 
-Have we actually tried building from source or is this another vscode situation?
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

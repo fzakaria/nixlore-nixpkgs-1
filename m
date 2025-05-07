@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_032/100]_nautilus:_48.rc_=E2=86=92_48.0?=
-Date: Wed, 07 May 2025 06:53:19 +0000
-Message-ID: <404858.patch.d673be2d5e7c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_033/100]_gtksourceview5:_5.15.1_=E2=86=92_5.16.0?=
+Date: Wed, 07 May 2025 06:53:20 +0000
+Message-ID: <404858.patch.cd768cffbe20@nixpkgs.nixlore.dev>
 In-Reply-To: <404858@nixpkgs.nixlore.dev>
 References: <404858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404858/commits/d673be2d5e7c42351f4f518e756cb237c014c0f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404858/commits/cd768cffbe2094d48082f4d22a086aba770ff96d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/48.rc...48.0
+https://gitlab.gnome.org/GNOME/gtksourceview/-/compare/5.15.1...5.16.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/na/nautilus/package.nix | 4 ++--
+ pkgs/development/libraries/gtksourceview/5.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index 035ebbb212df..32849230868a 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -40,7 +40,7 @@
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+index 962b1e5dd903..433dca535864 100644
+--- a/pkgs/development/libraries/gtksourceview/5.x.nix
++++ b/pkgs/development/libraries/gtksourceview/5.x.nix
+@@ -25,7 +25,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
--  version = "48.rc";
-+  version = "48.0";
+   pname = "gtksourceview";
+-  version = "5.15.1";
++  version = "5.16.0";
  
    outputs = [
      "out"
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    hash = "sha256-gTGzf0brSqYarJl9bOih+svTYE0Xf2G9OxdiBDW6qZ4=";
-+    hash = "sha256-+eaky+HVu3rVmsRPDUOe3UsFB78H09kKLn5+bT9BbVc=";
+     url = "mirror://gnome/sources/gtksourceview/${lib.versions.majorMinor finalAttrs.version}/gtksourceview-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-OcDIIUjAiKemV2XE+4+fBFWQvwtGSTC6Msn3CbKl9A4=";
++    hash = "sha256-qzXUIBAvPosFXdO4ZC06SCCfiIGJ5iVND/tLan6MNWY=";
    };
  
    patches = [

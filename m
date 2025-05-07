@@ -1,51 +1,90 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergei Lukianov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asus-wmi-sensors: drop
-Date: Wed, 07 May 2025 23:03:24 +0000
-Message-ID: <405088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asus-wmi-sensors: drop
+Date: Wed, 07 May 2025 23:03:25 +0000
+Message-ID: <405088.patch.d7626b2f9579@nixpkgs.nixlore.dev>
+In-Reply-To: <405088@nixpkgs.nixlore.dev>
+References: <405088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405088/commits/d7626b2f9579680ff6c75cf0a3f5e5bfc2c8169c
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This driver has been integrated into the kernel mainline as of version 5.17: https://github.com/electrified/asus-wmi-sensors
+This driver has been integrated into the kernel mainline as of version
+5.17: https://github.com/electrified/asus-wmi-sensors
 
-https://hydra.nixos.org/build/296172908
+ZHF: https://hydra.nixos.org/build/296172908
 
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sergei Lukianov <me@slukjanov.name>
 ---
+ .../linux/asus-wmi-sensors/default.nix        | 45 -------------------
+ pkgs/top-level/linux-kernels.nix              |  2 -
+ 2 files changed, 47 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/asus-wmi-sensors/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405088
-base-commit: a79a9204cb37c245727f497fad7571b245b927b2
+diff --git a/pkgs/os-specific/linux/asus-wmi-sensors/default.nix b/pkgs/os-specific/linux/asus-wmi-sensors/default.nix
+deleted file mode 100644
+index c73086722de5..000000000000
+--- a/pkgs/os-specific/linux/asus-wmi-sensors/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  kernel,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  name = "asus-wmi-sensors-${version}-${kernel.version}";
+-  version = "unstable-2019-11-07";
+-
+-  # The original was deleted from github, but this seems to be an active fork
+-  src = fetchFromGitHub {
+-    owner = "electrified";
+-    repo = "asus-wmi-sensors";
+-    rev = "8daafd45d1b860cf5b17eee1c94d93feb04164a9";
+-    sha256 = "0kc0xlrsmf783ln5bqyj6qxzmrhdxdfdd2b9ygf2lbl2153i04vc";
+-  };
+-
+-  hardeningDisable = [ "pic" ];
+-
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
+-
+-  preConfigure = ''
+-    sed -i 's|depmod|#depmod|' Makefile
+-  '';
+-
+-  makeFlags = [
+-    "TARGET=${kernel.modDirVersion}"
+-    "KERNEL_MODULES=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+-    "MODDESTDIR=${placeholder "out"}/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Linux HWMON (lmsensors) sensors driver for various ASUS Ryzen and Threadripper motherboards";
+-    homepage = "https://github.com/electrified/asus-wmi-sensors";
+-    license = licenses.gpl2Only;
+-    platforms = [
+-      "x86_64-linux"
+-      "i686-linux"
+-    ];
+-    maintainers = with maintainers; [ Frostman ];
+-    broken = versionOlder kernel.version "4.12";
+-  };
+-}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 900ef2f76a26..cc788db89b96 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -461,8 +461,6 @@ in
+ 
+         asus-ec-sensors = callPackage ../os-specific/linux/asus-ec-sensors { };
+ 
+-        asus-wmi-sensors = callPackage ../os-specific/linux/asus-wmi-sensors { };
+-
+         ena = callPackage ../os-specific/linux/ena { };
+ 
+         lenovo-legion-module = callPackage ../os-specific/linux/lenovo-legion { };

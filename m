@@ -1,27 +1,17 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jai: init at 0.2.010
-Date: Wed, 07 May 2025 12:38:59 +0000
-Message-ID: <403469.rc2077531733@nixpkgs.nixlore.dev>
-In-Reply-To: <403469.rc2074850153@nixpkgs.nixlore.dev>
-References: <403469@nixpkgs.nixlore.dev> <403469.rc2074850153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-03-27 -> 0-unstable-2025-05-07
+Date: Wed, 07 May 2025 12:43:27 +0000
+Message-ID: <403413.c2858447539@nixpkgs.nixlore.dev>
+In-Reply-To: <403413@nixpkgs.nixlore.dev>
+References: <403413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403469#discussion_r2077531733
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403413#issuecomment-2858447539
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      name = zipName;
-> +      sha256 = "sha256-7S0DFvmiKEvmCT12ukwLu+SSitk4y6BuS6WWCImeOhc=";
-> +    };
-> +    nativeBuildInputs = [ unzip ];
-> +    buildCommand = "unzip $src -d $out";
-> +  };
-> +  meta = {
-> +    description = "General-purpose statically-typed imperative programming language";
+I also would like that, but it's off-topic here. Please open a separate issue.
 
-So @winterqt should I leave the description, or revert it back, or write a third different version?
+Also this is documented at https://nixos.org/manual/nixos/stable/#sec-declarative-package-mgmt

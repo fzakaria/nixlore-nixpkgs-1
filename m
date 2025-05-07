@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile-downloader: init at 0.1.0
-Date: Sat, 03 May 2025 09:24:05 +0000
-Message-ID: <400095.merged.1746264245@nixpkgs.nixlore.dev>
-In-Reply-To: <400095@nixpkgs.nixlore.dev>
-References: <400095@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: error on rtw89 wifi hardware
+Date: Wed, 07 May 2025 07:45:12 +0000
+Message-ID: <400067.c2857459794@nixpkgs.nixlore.dev>
+In-Reply-To: <400067@nixpkgs.nixlore.dev>
+References: <400067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400095
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400067#issuecomment-2857459794
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22b819dfcd0d2aeb77d5eaa0d607624aa8a03dbf.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/network-firmware-broken/63311/3

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "YvesStraten" <YvesStraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] Mesa 25.1, but only the world rebuildy bits
-Date: Wed, 07 May 2025 22:36:16 +0000
-Message-ID: <405023.merged.1746657376@nixpkgs.nixlore.dev>
-In-Reply-To: <405023@nixpkgs.nixlore.dev>
-References: <405023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] skimpdf: 1.7.3 -> 1.7.9
+Date: Wed, 07 May 2025 22:37:46 +0000
+Message-ID: <404955.r2823360886@nixpkgs.nixlore.dev>
+In-Reply-To: <404955@nixpkgs.nixlore.dev>
+References: <404955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405023
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404955#pullrequestreview-2823360886
+X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f171d9c09add34e2528eac1c750601fca06e0d69.
+Approved.
+
+Reviewed-by: YvesStraten <YvesStraten@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mopidy-argos: init at version 1.15.0
-Date: Sat, 03 May 2025 11:00:45 +0000
-Message-ID: <273471.merged.1746270045@nixpkgs.nixlore.dev>
-In-Reply-To: <273471@nixpkgs.nixlore.dev>
-References: <273471@nixpkgs.nixlore.dev>
+Subject: Re: Implicit attribute defaults/overrides inside package definition
+Date: Wed, 07 May 2025 15:12:08 +0000
+Message-ID: <273534.c2858992818@nixpkgs.nixlore.dev>
+In-Reply-To: <273534@nixpkgs.nixlore.dev>
+References: <273534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273471
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273534#issuecomment-2858992818
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 814ba5605f18cb359e0e4ff3128313a955aaab1a.
+While the solutions proposed here are more elegant, they also operate on a much longer time scale. In the meanwhile i invite you to consider https://github.com/NixOS/nixpkgs/issues/404946

@@ -1,17 +1,26 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: usbguard
-Date: Wed, 07 May 2025 11:00:35 +0000
-Message-ID: <404704.c2858125278@nixpkgs.nixlore.dev>
-In-Reply-To: <404704@nixpkgs.nixlore.dev>
-References: <404704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbeaver-bin: 25.0.2 -> 25.0.4, improve update script
+Date: Wed, 07 May 2025 11:02:52 +0000
+Message-ID: <404824.c2858130916@nixpkgs.nixlore.dev>
+In-Reply-To: <404824@nixpkgs.nixlore.dev>
+References: <404824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404704#issuecomment-2858125278
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404824#issuecomment-2858130916
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~PR created at https://github.com/NixOS/nixpkgs/pull/404892~~
+## `nixpkgs-review` result
 
-EDIT: PR closed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404824`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin

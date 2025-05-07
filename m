@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coryschwartz" <coryschwartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2025-04-23 -> 0-unstable-2025-05-05
-Date: Wed, 07 May 2025 06:17:25 +0000
-Message-ID: <404852.patch.ec307e3e4e43@nixpkgs.nixlore.dev>
-In-Reply-To: <404852@nixpkgs.nixlore.dev>
-References: <404852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] space2meta: init at 0.2.0
+Date: Wed, 07 May 2025 06:19:22 +0000
+Message-ID: <404752.rc2076873047@nixpkgs.nixlore.dev>
+In-Reply-To: <404752.rc2076571955@nixpkgs.nixlore.dev>
+References: <404752@nixpkgs.nixlore.dev> <404752.rc2076571955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404852/commits/ec307e3e4e43d454055f4344c6acb9ee3a327134
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404752#discussion_r2076873047
+X-GitHub-Login: coryschwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/interception-tools/space2meta.nix b/pkgs/tools/inputmethods/interception-tools/space2meta.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    hash = "sha256-MvpIe230I0TNzTO6ol1+DrpcFgqw0gF9Z22WMQLujb4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://gitlab.com/interception/linux/plugins/space2meta";
+> +    description = "Turn your space key into the meta key (a.k.a. win key, OS key, super key) when chorded to another key (on key release only).";
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index 3c96e4592374..18faafa763c6 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2025-04-23";
-+  version = "0-unstable-2025-05-05";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "9560df937090b640ed04aa270641a77b8d5f991c";
--    hash = "sha256-Zw6eIo9BTn6/4qd03Jca3Kp3KZwHJEwEoUcnuS3Z9NM=";
-+    rev = "4ecbb0e04e0a944145c86ec8bf3e4fc7ca3958a5";
-+    hash = "sha256-ssqSZnc8YnCB/62eN9KQzf+cm686/NFKcj4M2sd0XxM=";
-   };
- 
-   installPhase = ''
+Thanks, will change this tomorrow.
+
+Just so you know where I got this line, 
+I noticed the description in caps2esc came from their [readme](https://gitlab.com/interception/linux/plugins/caps2esc/-/blob/master/README.md?ref_type=heads#caps2esc)
+so I followed that convention [here](https://gitlab.com/interception/linux/plugins/space2meta/-/blob/master/README.md?ref_type=heads#space2meta)

@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dependabot-cli: 1.62.2 -> 1.63.0
-Date: Wed, 07 May 2025 20:32:07 +0000
-Message-ID: <405049.patch.cd410c3f416d@nixpkgs.nixlore.dev>
-In-Reply-To: <405049@nixpkgs.nixlore.dev>
-References: <405049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 20:32:26 +0000
+Message-ID: <404973.rc2078449105@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078390336@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078390336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405049/commits/cd410c3f416d9c3f8a0cb24ee468ae29e963ef58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078449105
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dependabot-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/fixups/default.nix b/pkgs/development/cuda-modules/fixups/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +in
+> +foldlAttrs (
+> +  acc: fileName: fileType:
+> +  acc
+> +  // optionalAttrs (fileType == "directory") {
+> +    ${fileName} = mkFixups (./. + "/${fileName}");
+> +  }
+> +) { } (readDir ./.)
 
-diff --git a/pkgs/by-name/de/dependabot-cli/package.nix b/pkgs/by-name/de/dependabot-cli/package.nix
-index d4c61789e782..8cd5f55696fb 100644
---- a/pkgs/by-name/de/dependabot-cli/package.nix
-+++ b/pkgs/by-name/de/dependabot-cli/package.nix
-@@ -11,7 +11,7 @@
- }:
- let
-   pname = "dependabot-cli";
--  version = "1.62.2";
-+  version = "1.63.0";
- 
-   # vv Also update this vv
-   tag = "nixpkgs-dependabot-cli-${version}";
-@@ -45,10 +45,10 @@ buildGoModule {
-     owner = "dependabot";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-LtmCh3RmfKP+9x5pJX7hWLR3EWaWWQ2Vn7Th9fUHsWY=";
-+    hash = "sha256-lk0AEFQYemr4wP7JXx5mPzzo2VzSJvygPP5vtUvPaxs=";
-   };
- 
--  vendorHash = "sha256-0Q2+UK8giWL4cYJwfZ8gAAAEIYSqjadnUWJghVeIPjQ=";
-+  vendorHash = "sha256-pnB1SkuEGm0KfkDfjnoff5fZRsAgD5w2H4UwsD3Jlbo=";
- 
-   ldflags = [
-     "-s"
+Ah, I completely missed that you're building a (well, flat) tree of Path's, not of results of `callPackage`. This bit is good then: I think it's `packagesFromDirectoryRecursive` and TVL's `readTree` that need to be (abandoned and) rewritten to separate the capture of the tree from the auto-calling.
+
+However, I'm still skeptical about reflecting the layout of the manifests: I'd just make this a single flat `pkgs/development/cuda-modules/overrides`. This would clearly suggest: if you want to modify the behaviour of `cudaPackages.${name}`, add/edit `overrides/${name}.nix`
+
+> These fixups need to be callPackage'd by the final CUDA package set scope.
+
+Is that a problem?

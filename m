@@ -1,32 +1,38 @@
 From: "Peter Pentchev" <roam@ringlet.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] typedload: use python.interpreter instead of constructing it on our own
-Date: Wed, 07 May 2025 19:46:48 +0000
-Message-ID: <405037.patch.58a48dd33e49@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] typedload: refactor the meta definition
+Date: Wed, 07 May 2025 19:46:49 +0000
+Message-ID: <405037.patch.c82059a33556@nixpkgs.nixlore.dev>
 In-Reply-To: <405037@nixpkgs.nixlore.dev>
 References: <405037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405037/commits/58a48dd33e4985be377fc979b5ce457c3561dca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405037/commits/c82059a33556767f0ca1cccb02253984bbc6f076
 X-GitHub-Login: ppentchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
 ---
- pkgs/development/python-modules/typedload/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/typedload/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/typedload/default.nix b/pkgs/development/python-modules/typedload/default.nix
-index 1faa0a4d44eb..b2d0f81059bd 100644
+index b2d0f81059bd..c9b967369520 100644
 --- a/pkgs/development/python-modules/typedload/default.nix
 +++ b/pkgs/development/python-modules/typedload/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+@@ -36,10 +36,11 @@ buildPythonPackage rec {
  
-   build-system = [ setuptools ];
+   pythonImportsCheck = [ "typedload" ];
  
--  preBuild = "python${python.pythonVersion} gensetup.py --pyproject.toml; rm -rf perftest;";
-+  preBuild = "${python.interpreter} gensetup.py --pyproject.toml; rm -rf perftest;";
- 
-   nativeCheckInputs = [
-     attrs
+-  meta = with lib; {
++  meta = {
+     homepage = "https://ltworf.github.io/typedload/";
++    changelog = "https://ltworf.codeberg.page/typedload/CHANGELOG.html";
+     description = "Load and dump json-like data into typed data structures";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ ppentchev ];
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ ppentchev ];
+   };
+ }

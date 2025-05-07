@@ -1,22 +1,79 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: add *bin files
-Date: Wed, 07 May 2025 20:16:40 +0000
-Message-ID: <405024.rc2078427352@nixpkgs.nixlore.dev>
-In-Reply-To: <405024.rc2078426259@nixpkgs.nixlore.dev>
-References: <405024@nixpkgs.nixlore.dev> <405024.rc2078426259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Wed, 07 May 2025 20:16:45 +0000
+Message-ID: <404973.rc2078427455@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.rc2078390336@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.rc2078390336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024#discussion_r2078427352
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2078427455
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
-> @@ -44,9 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      mkdir -p $out/usr/share/zapret/init.d/sysv
->      mkdir -p $out/usr/share/docs
-> +    mkdir -p $out/libexec
+> diff --git a/pkgs/development/cuda-modules/fixups/default.nix b/pkgs/development/cuda-modules/fixups/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +in
+> +foldlAttrs (
+> +  acc: fileName: fileType:
+> +  acc
+> +  // optionalAttrs (fileType == "directory") {
+> +    ${fileName} = mkFixups (./. + "/${fileName}");
+> +  }
+> +) { } (readDir ./.)
 
-mkay!
+They inherit the one from the generic manifest builder:
+
+```console
+nix eval --impure --json .#cudaPackages.cuda_nvcc.override.__functionArgs
+```
+
+```json
+{
+  "autoAddCudaCompatRunpath": false,
+  "autoAddDriverRunpath": false,
+  "autoPatchelfHook": false,
+  "backendStdenv": false,
+  "callPackage": false,
+  "cudaMajorMinorVersion": false,
+  "featureRelease": false,
+  "fetchurl": false,
+  "fixups": false,
+  "flags": false,
+  "lib": false,
+  "libPath": true,
+  "markForCudatoolkitRootHook": false,
+  "pname": false,
+  "redistName": false,
+  "redistribRelease": false,
+  "stdenv": false
+}
+```
+
+```console
+nix eval --impure --json .#cudaPackages.cudnn.override.__functionArgs
+```
+
+```json
+{
+  "autoAddCudaCompatRunpath": false,
+  "autoAddDriverRunpath": false,
+  "autoPatchelfHook": false,
+  "backendStdenv": false,
+  "callPackage": false,
+  "cudaMajorMinorVersion": false,
+  "featureRelease": false,
+  "fetchurl": false,
+  "fixups": false,
+  "flags": false,
+  "lib": false,
+  "libPath": true,
+  "markForCudatoolkitRootHook": false,
+  "pname": false,
+  "redistName": false,
+  "redistribRelease": false,
+  "stdenv": false
+}
+```

@@ -1,19 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] mcfm: 10.0.1 -> 10.3
-Date: Wed, 07 May 2025 22:27:45 +0000
-Message-ID: <405079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [24.11] activemq: 6.1.3 -> 6.1.6
+Date: Wed, 07 May 2025 22:34:45 +0000
+Message-ID: <405080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405079
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405080
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes CVE-2025-27533.
+
+Changes:
+https://activemq.apache.org/components/classic/download/classic-06-01-06
+https://activemq.apache.org/components/classic/download/classic-06-01-05
+https://activemq.apache.org/components/classic/download/classic-06-01-04
+
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -41,5 +48,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/405079
-base-commit: 2ba0dcad2e10bd821f639b2de38db094a33a6399
+GitHub: https://github.com/NixOS/nixpkgs/pull/405080
+base-commit: f6d38f904f8133791c5cefd2e850cba19c15e1ca

@@ -1,106 +1,78 @@
 From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mergeKernelConfigs: init
-Date: Wed, 07 May 2025 07:42:08 +0000
-Message-ID: <404864.patch.4850c580ab5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linuxManualConfig: add vmlinux to dev output
+Date: Wed, 07 May 2025 07:42:09 +0000
+Message-ID: <404864.patch.15243e2bfa2a@nixpkgs.nixlore.dev>
 In-Reply-To: <404864@nixpkgs.nixlore.dev>
 References: <404864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864/commits/4850c580ab5b785edc1cfe807912529a7996fde4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864/commits/15243e2bfa2a75745107828ee959aad6987456a9
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a generic builder for merging multiple kernel configurations.
----
- pkgs/top-level/all-packages.nix  |  7 ++++-
- pkgs/top-level/linux-kernels.nix | 44 +++++++++++++++++++++++++++-----
- 2 files changed, 43 insertions(+), 8 deletions(-)
+This adds the `vmlinux` ELF file to the `dev` output of the
+`linuxManualConfig` derivation unconditionally, making it easier to
+access the kernel ELF file without creating a modular kernel, which
+previously has been the requirement for the `dev` output.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 62f28949d719..954e4bac1117 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10480,7 +10480,12 @@ with pkgs;
+This previous decision was made because `$dev/vmlinux` was added in
+53a4582 and broke non-`isModular` builds because the `dev` output is
+conditional on `isModular`. 7ce1f0b wanted to fix this, and did so by
+(unnecessarily) making `$dev/vmlinux` also conditional, even though
+making the entire `dev` output uncoditional would also work.
+---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 1771d9880b29..1efc0518c1e8 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -183,14 +183,15 @@ lib.makeOverridable (
+         ];
  
-   linuxKernel = recurseIntoAttrs (callPackage ./linux-kernels.nix { });
- 
--  inherit (linuxKernel) buildLinux linuxConfig kernelPatches;
-+  inherit (linuxKernel)
-+    buildLinux
-+    linuxConfig
-+    mergeKernelConfigs
-+    kernelPatches
-+    ;
- 
-   linuxPackagesFor = linuxKernel.packagesFor;
- 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 92e7265ed62b..9a4693defaee 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -842,6 +842,19 @@ in
-       })
-     );
- 
-+  # Returns the per-version dependencies for building kernel configs
-+  configDepsFor =
-+    version:
-+    [ buildPackages.stdenv.cc ]
-+    ++ lib.optionals (lib.versionAtLeast version "4.16") [
-+      buildPackages.bison
-+      buildPackages.flex
-+    ]
-+    ++ lib.optionals (lib.versionAtLeast version "5.18") [
-+      # See https://cateee.net/lkddb/web-lkddb/PAHOLE_VERSION.html
-+      buildPackages.pahole
-+    ];
+       in
+-      (optionalAttrs isModular {
++      {
+         outputs = [
+           "out"
+           "dev"
++        ]
++        ++ optionals isModular [
+           "modules"
+         ];
+-      })
+-      // {
 +
-   # Derive one of the default .config files
-   linuxConfig =
-     {
-@@ -853,13 +866,7 @@ in
-     }:
-     stdenvNoCC.mkDerivation {
-       inherit name src;
--      depsBuildBuild = [
--        buildPackages.stdenv.cc
--      ]
--      ++ lib.optionals (lib.versionAtLeast version "4.16") [
--        buildPackages.bison
--        buildPackages.flex
--      ];
-+      depsBuildBuild = configDepsFor version;
-       patches = map (p: p.patch) kernelPatches; # Patches may include new configs.
-       postPatch = ''
-         patchShebangs scripts/
-@@ -876,5 +883,28 @@ in
-       '';
-     };
+         __structuredAttrs = true;
  
-+  # Merge multiple kernel configs
-+  mergeKernelConfigs =
-+    {
-+      src,
-+      configs,
-+
-+      name ? "merged.config",
-+      version ? (builtins.parseDrvName src.name).version,
-+    }:
-+    stdenvNoCC.mkDerivation {
-+      inherit name src;
-+      depsBuildBuild = configDepsFor version;
-+      postPatch = ''
-+        patchShebangs scripts/
-+      '';
-+      buildPhase = ''
-+        ./scripts/kconfig/merge_config.sh ${lib.concatStringsSep " " configs}
-+      '';
-+      installPhase = ''
-+        cp .config $out
-+      '';
-+    };
-+
-   buildLinux = callPackage ../os-specific/linux/kernel/generic.nix { };
- }
+         passthru = rec {
+@@ -445,10 +446,11 @@ lib.makeOverridable (
+         # which trips the broken symlink check. So, just skip it. We'll know if it explodes.
+         dontCheckForBrokenSymlinks = true;
+ 
+-        postInstall = optionalString isModular ''
++        postInstall = ''
+           mkdir -p $dev
+           cp vmlinux $dev/
+-
++        ''
++        + optionalString isModular ''
+           mkdir -p $dev/lib/modules/${modDirVersion}/build/scripts
+           cp -rL ../scripts/gdb/ $dev/lib/modules/${modDirVersion}/build/scripts
+ 
+@@ -478,10 +480,10 @@ lib.makeOverridable (
+           for f in arch/powerpc/lib/crtsavres.o arch/arm64/kernel/ftrace-mod.o; do
+             if [ -f "$buildRoot/$f" ]; then
+               cp $buildRoot/$f $dev/lib/modules/${modDirVersion}/build/$f
+-            fi
++             fi
+           done
+ 
+-          # !!! No documentation on how much of the source tree must be kept
++            # !!! No documentation on how much of the source tree must be kept
+           # If/when kernel builds fail due to missing files, you can add
+           # them here. Note that we may see packages requiring headers
+           # from drivers/ in the future; it adds 50M to keep all of its

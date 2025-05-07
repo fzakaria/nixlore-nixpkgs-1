@@ -1,19 +1,99 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.krohnkite: 0.9.9.0 -> 0.9.9.1
-Date: Wed, 07 May 2025 04:17:46 +0000
-Message-ID: <404820.r2820286353@nixpkgs.nixlore.dev>
-In-Reply-To: <404820@nixpkgs.nixlore.dev>
-References: <404820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.dbt-common: fix build; 1.22.0 -> 1.23.0-unstable-2025-04-21; enable tests
+Date: Wed, 07 May 2025 04:18:21 +0000
+Message-ID: <404807.c2856984309@nixpkgs.nixlore.dev>
+In-Reply-To: <404807@nixpkgs.nixlore.dev>
+References: <404807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404820#pullrequestreview-2820286353
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404807#issuecomment-2856984309
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested basic functionality, works fine. I'll hit my first bot merge in a few hours if nobody objects.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: dramforever <dramforever@users.noreply.github.com>
+Command: `nixpkgs-review pr 404807`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist

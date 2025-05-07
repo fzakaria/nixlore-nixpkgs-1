@@ -1,58 +1,76 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Tert0" <tert0byte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applyPatches: passthru common src attributes
+Subject: [PATCH 1/1] mcpelauncher-{client,ui-qt}: 1.2.0-qt6 -> 1.3.0-qt6
 Date: Wed, 07 May 2025 15:58:03 +0000
-Message-ID: <404702.c2859149034@nixpkgs.nixlore.dev>
-In-Reply-To: <404702@nixpkgs.nixlore.dev>
-References: <404702@nixpkgs.nixlore.dev>
+Message-ID: <404963.patch.11f8d162a742@nixpkgs.nixlore.dev>
+In-Reply-To: <404963@nixpkgs.nixlore.dev>
+References: <404963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404702#issuecomment-2859149034
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404963/commits/11f8d162a742de88871d2c24e1fbb4c249f490db
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pretty ugly but it works
+---
+ pkgs/by-name/mc/mcpelauncher-client/package.nix |  4 ++--
+ pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix  | 13 +------------
+ 2 files changed, 3 insertions(+), 14 deletions(-)
 
-We could simplify this by disallowing `meta` and `passthru` inputs to `applyPatches`, this would also make the `then` and `else` case match
-
-```patch
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 9079cff7bb1a..75a309c1ad95 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -1025,6 +1025,8 @@ rec {
-       postPatch ? "",
-       ...
-     }@args:
-+    assert lib.assertMsg (!args ? meta) "applyPatches will not merge 'meta', change it in 'src' instead";
-+    assert lib.assertMsg (!args ? passthru) "applyPatches will not merge 'passthru', change it in 'src' instead";
-     if patches == [ ] && prePatch == "" && postPatch == "" then
-       src # nothing to do, so use original src to avoid additional drv
-     else
-@@ -1052,19 +1054,17 @@ rec {
-           phases = "unpackPhase patchPhase installPhase";
-           installPhase = "cp -R ./ $out";
-         }
--        # Carry and merge information from the underlying `src` if present.
--        // (optionalAttrs (src ? meta || args ? meta) {
--          meta = src.meta or { } // args.meta or { };
-+        # Carry (and merge) information from the underlying `src` if present.
-+        // (optionalAttrs (src ? meta) {
-+          inherit (src) meta;
-         })
--        // (optionalAttrs (extraPassthru != { } || src ? passthru || args ? passthru) {
--          passthru = extraPassthru // src.passthru or { } // args.passthru or { };
-+        // (optionalAttrs (extraPassthru != { } || src ? passthru) {
-+          passthru = extraPassthru // src.passthru or { };
-         })
-         # Forward any additional arguments to the derviation
-         // (removeAttrs args [
-           "src"
-           "name"
--          "meta"
--          "passthru"
-           "patches"
-           "prePatch"
-           "postPatch"
-```
+diff --git a/pkgs/by-name/mc/mcpelauncher-client/package.nix b/pkgs/by-name/mc/mcpelauncher-client/package.nix
+index 8f747a186c1c..c43a563a7e2f 100644
+--- a/pkgs/by-name/mc/mcpelauncher-client/package.nix
++++ b/pkgs/by-name/mc/mcpelauncher-client/package.nix
+@@ -25,7 +25,7 @@
+ # Bionic libc part doesn't compile with GCC
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "mcpelauncher-client";
+-  version = "1.2.0-qt6";
++  version = "1.3.0-qt6";
+ 
+   # NOTE: check mcpelauncher-ui-qt when updating
+   src = fetchFromGitHub {
+@@ -33,7 +33,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+     repo = "mcpelauncher-manifest";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-SyIiBUZCGcV4NFD7IcQv8YdRkDGhkBeqE0qVsKp+44Y=";
++    hash = "sha256-/I6hCnRSFHX30Gd0jErx5Uy/o8JCdYexsMRDKMUOWWI=";
+   };
+ 
+   patches = [ ./dont_download_glfw_client.patch ];
+diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
+index d0c0241be79d..39ccb25196d6 100644
+--- a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
++++ b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   mcpelauncher-client,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   zlib,
+@@ -23,21 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "mcpelauncher-ui-manifest";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-333PwfBWhdfJSi1XrJNHidMYZrzSReb8s4VxBASFQ6Q=";
++    hash = "sha256-OvzdXr2Q7PHonaQ+y3VeAODCCVWBwuSCgUW3GghA1Ys=";
+   };
+ 
+   patches = [
+     ./dont_download_glfw_ui.patch
+-    # Qt 6.9 no longer implicitly converts non-char types (such as booleans) to
+-    # construct a QChar. This leads to a build failure with Qt 6.9. Upstream
+-    # has merged a patch, but has not yet formalized it through a release, so
+-    # we must fetch it manually. Remove this fetch on the next point release.
+-    (fetchpatch {
+-      url = "https://github.com/minecraft-linux/mcpelauncher-ui-qt/commit/0526b1fd6234d84f63b216bf0797463f41d2bea0.diff";
+-      hash = "sha256-vL5iqbs50qVh4BKDxTOpCwFQWO2gLeqrVLfnpeB6Yp8=";
+-      stripLen = 1;
+-      extraPrefix = "mcpelauncher-ui-qt/";
+-    })
+   ];
+ 
+   nativeBuildInputs = [

@@ -1,32 +1,27 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odin: patch shebang in build script
-Date: Wed, 07 May 2025 17:32:37 +0000
-Message-ID: <404992.patch.408ec71c038b@nixpkgs.nixlore.dev>
-In-Reply-To: <404992@nixpkgs.nixlore.dev>
-References: <404992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcld: init at 0.40.0
+Date: Wed, 07 May 2025 17:32:52 +0000
+Message-ID: <404991.rc2078139698@nixpkgs.nixlore.dev>
+In-Reply-To: <404991.patch.6212420849ef@nixpkgs.nixlore.dev>
+References: <404991@nixpkgs.nixlore.dev> <404991.patch.6212420849ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404992/commits/408ec71c038b35f989e507d0989a86421b5e62b8
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404991#discussion_r2078139698
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odin/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/tc/tcld/package.nix b/pkgs/by-name/tc/tcld/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  vendorHash = "sha256-GOko8nboj7eN4W84dqP3yLD6jK7GA0bANV0Tj+1GpgY=";
+> +  ldFlags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  # FIXME: Remove after https://github.com/temporalio/tcld/pull/447 lands.
+> +  patches = [ ./compgen.patch ];
 
-diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-index c30f50c52bda..6cb955599112 100644
---- a/pkgs/by-name/od/odin/package.nix
-+++ b/pkgs/by-name/od/odin/package.nix
-@@ -24,6 +24,9 @@ stdenv.mkDerivation {
-   patches = [
-     ./darwin-remove-impure-links.patch
-   ];
-+  postPatch = ''
-+    patchShebangs --build build_odin.sh
-+  '';
- 
-   LLVM_CONFIG = "${llvmPackages.llvm.dev}/bin/llvm-config";
- 
+maybe it doesn't make sense to patch this in, but not having tab completion is really annoying and it's a one-line change so hopefully upstream just lands it?

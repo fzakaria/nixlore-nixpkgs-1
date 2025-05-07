@@ -1,32 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/84] home-assistant: 2025.4.4 -> 2025.5.0
-Date: Wed, 07 May 2025 18:36:56 +0000
-Message-ID: <404653.c2859834833@nixpkgs.nixlore.dev>
-In-Reply-To: <404653@nixpkgs.nixlore.dev>
-References: <404653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: 13.20 -> 13.21, 14.17 -> 14.18, 15.12 -> 15.13, 16.8 -> 16.9, 17.4 -> 17.5
+Date: Wed, 07 May 2025 18:38:06 +0000
+Message-ID: <404572.c2859837848@nixpkgs.nixlore.dev>
+In-Reply-To: <404572@nixpkgs.nixlore.dev>
+References: <404572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653#issuecomment-2859834833
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404572#issuecomment-2859837848
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following packages can't be updated because they cause mass rebuilds:
-```
-┏━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┓
-┃ Package        ┃ Current ┃ Wanted ┃
-┡━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━┩
-│ aiobotocore    │ 2.19.0  │ 2.21.1 │
-│ aiodns         │ 3.2.0   │ 3.3.0  │
-│ beautifulsoup4 │ 4.12.3  │ 4.13.3 │
-│ boto3          │ 1.36.21 │ 1.37.1 │
-│ botocore       │ 1.36.21 │ 1.37.1 │
-│ pillow         │ 11.2.0  │ 11.2.1 │
-└────────────────┴─────────┴────────┘
-```
-
-* https://github.com/NixOS/nixpkgs/pull/396420
-* https://github.com/NixOS/nixpkgs/pull/404517
-* https://github.com/NixOS/nixpkgs/pull/404684
-* https://github.com/NixOS/nixpkgs/pull/405016
+Opened #405011 for the libpq part going through staging.

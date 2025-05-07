@@ -1,15 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-initrd: deprecate strip
-Date: Wed, 07 May 2025 17:29:49 +0000
-Message-ID: <404512.c2859473273@nixpkgs.nixlore.dev>
-In-Reply-To: <404512@nixpkgs.nixlore.dev>
-References: <404512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdl2-compat: minor improvements
+Date: Wed, 07 May 2025 17:35:18 +0000
+Message-ID: <404501.c2859509049@nixpkgs.nixlore.dev>
+In-Reply-To: <404501@nixpkgs.nixlore.dev>
+References: <404501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404512#issuecomment-2859473273
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404501#issuecomment-2859509049
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It worked on my system, should probably run whatever nixos tests there are for systemd initrd
+> Thanks, makes review much more manageable! Specifically, i am worried about `pkgsCross` now that you "simplified" the check logic.
+
+I checked cross compiling when making the change so it should work.

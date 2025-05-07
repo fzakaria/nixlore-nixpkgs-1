@@ -1,15 +1,15 @@
-From: "ConorHK" <ConorHK@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook_sgml_dtd: fix unreachable source
-Date: Wed, 07 May 2025 13:40:13 +0000
-Message-ID: <404879.c2858656309@nixpkgs.nixlore.dev>
-In-Reply-To: <404879@nixpkgs.nixlore.dev>
-References: <404879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 15.5.1 -> 15.5.2
+Date: Wed, 07 May 2025 13:40:20 +0000
+Message-ID: <404759.merged.1746625220@nixpkgs.nixlore.dev>
+In-Reply-To: <404759@nixpkgs.nixlore.dev>
+References: <404759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404879#issuecomment-2858656309
-X-GitHub-Login: ConorHK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404759
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/403122
+Merged into master as d65f75e6e85bf95bae0e0a0339d1f51e5fb403eb.

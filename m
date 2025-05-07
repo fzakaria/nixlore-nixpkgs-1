@@ -1,22 +1,22 @@
-From: "coryschwartz" <coryschwartz@users.noreply.github.com>
+From: "Halbaroth" <Halbaroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] space2meta: init at 0.2.0
-Date: Wed, 07 May 2025 06:13:48 +0000
-Message-ID: <404752.rc2076864124@nixpkgs.nixlore.dev>
-In-Reply-To: <404752.rc2076572427@nixpkgs.nixlore.dev>
-References: <404752@nixpkgs.nixlore.dev> <404752.rc2076572427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add `noNakedPointer` option to the ocaml package
+Date: Wed, 07 May 2025 06:16:14 +0000
+Message-ID: <404668.rc2076867987@nixpkgs.nixlore.dev>
+In-Reply-To: <404668.rc2076257453@nixpkgs.nixlore.dev>
+References: <404668@nixpkgs.nixlore.dev> <404668.rc2076257453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404752#discussion_r2076864124
-X-GitHub-Login: coryschwartz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404668#discussion_r2076867987
+X-GitHub-Login: Halbaroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2702,6 +2702,7 @@ with pkgs;
->      dual-function-keys =
->        callPackage ../tools/inputmethods/interception-tools/dual-function-keys.nix
->          { };
-> +    space2meta = callPackage ../tools/inputmethods/interception-tools/space2meta.nix { };
+> diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+> @@ -38,6 +39,7 @@ assert flambdaSupport -> lib.versionAtLeast version "4.03";
+>  assert spaceTimeSupport -> lib.versionAtLeast version "4.04" && lib.versionOlder version "4.12";
+>  assert unsafeStringSupport -> lib.versionAtLeast version "4.06" && lib.versionOlder version "5.0";
+>  assert framePointerSupport -> lib.versionAtLeast version "4.01";
+> +assert noNakedPointers -> lib.versionOlder version "5.0";
 
-Should I also move caps2esc and dual-function-keys in this PR as well? Those plugins are already in tree so I was following that convention, but they can all move.
+done :)

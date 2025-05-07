@@ -1,17 +1,17 @@
 From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Wed, 07 May 2025 13:29:28 +0000
-Message-ID: <404906.c2858620257@nixpkgs.nixlore.dev>
+Date: Wed, 07 May 2025 13:29:57 +0000
+Message-ID: <404906.c2858623287@nixpkgs.nixlore.dev>
 In-Reply-To: <404906@nixpkgs.nixlore.dev>
 References: <404906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#issuecomment-2858620257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#issuecomment-2858623287
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also wish for something like makeWrapper ... $out/bin/slack exists on darwin so something like nix run github:tobim/nixpkgs/pkgs/slack-updates#slack can run correctly.
+> I notice that the download link for 4.44.59 on x86_64-linux exists already: https://downloads.slack-edge.com/desktop-releases/linux/x64/4.44.59/slack-desktop-4.44.59-amd64.deb. Do you want to test it out? That way the versions don't diverge.
 
-Great idea, but I think this should be done in a separate PR.
+Thanks, I'll try that.

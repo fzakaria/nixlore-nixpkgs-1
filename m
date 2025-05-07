@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.28.2 -> 0.29.0
-Date: Wed, 07 May 2025 18:51:13 +0000
-Message-ID: <405006.r2822880373@nixpkgs.nixlore.dev>
-In-Reply-To: <405006@nixpkgs.nixlore.dev>
-References: <405006@nixpkgs.nixlore.dev>
+Subject: Re: ventoy*: Questionable upstream
+Date: Wed, 07 May 2025 18:51:22 +0000
+Message-ID: <404663.c2859883971@nixpkgs.nixlore.dev>
+In-Reply-To: <404663@nixpkgs.nixlore.dev>
+References: <404663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405006#pullrequestreview-2822880373
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-2859883971
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+![Image](https://github.com/user-attachments/assets/e6397c6e-eab6-4e27-b934-7666b2016733)
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+[Yeah, what's up with the ventoy package?](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ve/ventoy/package.nix#L197) Why aren't we compiling it?

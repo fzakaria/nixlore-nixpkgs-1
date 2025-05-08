@@ -1,47 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracexec: 0.11.0 -> 0.12.0
-Date: Thu, 08 May 2025 12:22:09 +0000
-Message-ID: <405216.patch.31879c52bd44@nixpkgs.nixlore.dev>
-In-Reply-To: <405216@nixpkgs.nixlore.dev>
-References: <405216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_dragonflydb_0.1.0_=E2=86=92_1.29.0?=
+Date: Thu, 08 May 2025 12:22:10 +0000
+Message-ID: <405217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405216/commits/31879c52bd444f694e0e65f18502c16ba482402c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405217
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tracexec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
-index 2ed7fd301090..77f12a8e20bc 100644
---- a/pkgs/by-name/tr/tracexec/package.nix
-+++ b/pkgs/by-name/tr/tracexec/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tracexec";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "kxxt";
-     repo = "tracexec";
-     tag = "v${version}";
--    hash = "sha256-d/GtP6PyIs5mqpMBl086XoQ0AqZmvI4+jidH7GHgyzk=";
-+    hash = "sha256-j1zgHDO5bmJAXi9KvkHqenm/QfM9DmD9yNqF6TxJ9sY=";
-   };
- 
-   # remove if updating to rust 1.85
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage rec {
-   env.RUSTC_BOOTSTRAP = 1;
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-OX3I2TjpRtDutbrnysFVFyWeFkISvWn5SLxMaUgBhes=";
-+  cargoHash = "sha256-XuuLuIeD/S60by/hg1fR+ML3PtIyX9JNrEvgGzI3UiM=";
- 
-   hardeningDisable = [ "zerocallusedregs" ];
- 
+- Unstable (25.05)
+
+### Package name
+
+dragonflydb
+
+### Upstream version
+
+1.29.0
+
+### Nixpkgs version
+
+0.1.0
+
+### Changelog
+
+https://github.com/dragonflydb/dragonfly/releases/tag/v1.29.0
+
+### Additional context
+
+maybe add nix-update-script
+
+### Notify maintainers
+
+@Yureien 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/405217

@@ -1,17 +1,21 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mastodon: add option elasticsearch.prefix
+Subject: [PATCH 0/1] deepin.deepin-system-monitor: 6.5.0 -> 6.5.4
 Date: Thu, 08 May 2025 09:47:26 +0000
-Message-ID: <405178@nixpkgs.nixlore.dev>
+Message-ID: <405179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405178
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405179
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add option elasticsearch.prefix.
-Useful if the Elasticsearch server is shared between multiple projects or different Mastodon servers.
+6.5.1 appears to fix a security issue reported by the openSUSE security team.
+https://security.opensuse.org/2025/05/07/deepin-desktop-removal.html#2024-09-02-deepin-system-monitor-added-d-bus-service-and-new-polkit-actions
+
+https://github.com/linuxdeepin/deepin-system-monitor/blob/6.5.4/debian/changelog
+
+Bumping past 6.5.4 requires to move to QT6 which is more work than I'm willing to do for this.
 
 ## Things done
 
@@ -22,7 +26,7 @@ Useful if the Elasticsearch server is shared between multiple projects or differ
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
+  - [ ] `sandbox = true`
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
@@ -34,7 +38,7 @@ Useful if the Elasticsearch server is shared between multiple projects or differ
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -44,5 +48,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/405178
-base-commit: c8feb1223db80d515675b232bc0bda08aff6a039
+GitHub: https://github.com/NixOS/nixpkgs/pull/405179
+base-commit: 752804c9a4248819cab124fb49739322c99c0f55

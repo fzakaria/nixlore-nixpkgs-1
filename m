@@ -1,17 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
-Date: Thu, 08 May 2025 11:34:36 +0000
-Message-ID: <405187.r2824836654@nixpkgs.nixlore.dev>
-In-Reply-To: <405187@nixpkgs.nixlore.dev>
-References: <405187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option elasticsearch.prefix
+Date: Thu, 08 May 2025 11:37:03 +0000
+Message-ID: <405178.rc2079545665@nixpkgs.nixlore.dev>
+In-Reply-To: <405178.rc2079444719@nixpkgs.nixlore.dev>
+References: <405178@nixpkgs.nixlore.dev> <405178.rc2079444719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#pullrequestreview-2824836654
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405178#discussion_r2079545665
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -670,6 +673,16 @@ in
+>            default = 9200;
+>          };
+>  
+> +        prefix = lib.mkOption {
+> +          description = ''
+> +            If provided, adds a prefix to indexes in Elasticsearch. This allows use the same
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Thanks, fixed!

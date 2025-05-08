@@ -1,15 +1,19 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fritzing: 1.0.4 -> 1.0.5
-Date: Thu, 08 May 2025 17:53:45 +0000
-Message-ID: <404723.c2863834564@nixpkgs.nixlore.dev>
-In-Reply-To: <404723@nixpkgs.nixlore.dev>
-References: <404723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
+Date: Thu, 08 May 2025 17:59:51 +0000
+Message-ID: <404906.r2825942563@nixpkgs.nixlore.dev>
+In-Reply-To: <404906@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404723#issuecomment-2863834564
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#pullrequestreview-2825942563
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you test if ngspice works correctly? I have experienced cases where it doesn't for some reason.
+Approved.
+
+Thanks
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

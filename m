@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattiascockburn" <mattiascockburn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xk6: 0.19.1 -> 0.19.2
-Date: Thu, 08 May 2025 09:12:59 +0000
-Message-ID: <405172.patch.b2eefd2e29f4@nixpkgs.nixlore.dev>
-In-Reply-To: <405172@nixpkgs.nixlore.dev>
-References: <405172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: 0.41.0 -> 0.54.0
+Date: Thu, 08 May 2025 09:14:17 +0000
+Message-ID: <405077.rc2079252427@nixpkgs.nixlore.dev>
+In-Reply-To: <405077.rc2078647107@nixpkgs.nixlore.dev>
+References: <405077@nixpkgs.nixlore.dev> <405077.rc2078647107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405172/commits/b2eefd2e29f49f0822daec3d228ebc0673506787
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405077#discussion_r2079252427
+X-GitHub-Login: mattiascockburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xk/xk6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
+> @@ -53,7 +53,7 @@ buildGoModule rec {
+>    meta = with lib; {
+>      description = "DevSecOps for Air Gap & Limited-Connection Systems. https://zarf.dev";
+>      mainProgram = "zarf";
+> -    homepage = "https://github.com/defenseunicorns/zarf.git";
+> +    homepage = "https://github.com/zarf-dev/zarf.git";
 
-diff --git a/pkgs/by-name/xk/xk6/package.nix b/pkgs/by-name/xk/xk6/package.nix
-index af3bba580adf..95969856fa4d 100644
---- a/pkgs/by-name/xk/xk6/package.nix
-+++ b/pkgs/by-name/xk/xk6/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "xk6";
--  version = "0.19.1";
-+  version = "0.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "xk6";
-     tag = "v${version}";
--    hash = "sha256-LlHInRfKhYhRPfRZTQ9qycnJU8e20NYeEphKBvdcU54=";
-+    hash = "sha256-yDPF53hmKvUZB9tu6s20jSDfXKyahkpJ8t6lmz6WzvQ=";
-   };
- 
-   vendorHash = null;
+Thank you for the hint. I adapted the attribute accordingly.

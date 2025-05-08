@@ -1,48 +1,47 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: 1.19.7 -> 1.19.8, adopt orphan, CVE-2025-29482
-Date: Thu, 08 May 2025 14:12:32 +0000
-Message-ID: <405259.patch.1b540b086de7@nixpkgs.nixlore.dev>
-In-Reply-To: <405259@nixpkgs.nixlore.dev>
-References: <405259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gdm: Remove stray `with pkgs.gnome;`
+Date: Thu, 08 May 2025 14:14:18 +0000
+Message-ID: <405260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405259/commits/1b540b086de7c4c032fa9debf4604d99adc616d5
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405260
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libheif/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It was unused – `gdm` is part of the outer scope.
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index a5712ece2b82..0d5e976c27ff 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libheif";
--  version = "1.19.7";
-+  version = "1.19.8";
- 
-   outputs = [
-     "bin"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${version}";
--    hash = "sha256-FXq6AOq1tUM05++fkzowApbLnlgeS5ZJ+UmypHrF11g=";
-+    hash = "sha256-p+VkIJrX/aN2ohSiDmev+6fbS9Lc7Jh14YwW5vLIjJw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -81,6 +81,6 @@ stdenv.mkDerivation rec {
-     description = "ISO/IEC 23008-12:2017 HEIF image file format decoder and encoder";
-     license = lib.licenses.lgpl3Plus;
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ kuflierl ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405260
+base-commit: b22909a5fe8490fa06451718cf3224eea506dac8

@@ -1,27 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Pacakges.fenics-dolfinx: init at 0.9.0.post1
-Date: Thu, 08 May 2025 00:06:28 +0000
-Message-ID: <404613.rc2078683592@nixpkgs.nixlore.dev>
-In-Reply-To: <404613.patch.2bbc507c013b@nixpkgs.nixlore.dev>
-References: <404613@nixpkgs.nixlore.dev> <404613.patch.2bbc507c013b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2025-01 -> dev-2025-04
+Date: Thu, 08 May 2025 00:12:16 +0000
+Message-ID: <404919.r2823512358@nixpkgs.nixlore.dev>
+In-Reply-To: <404919@nixpkgs.nixlore.dev>
+References: <404919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404613#discussion_r2078683592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404919#pullrequestreview-2823512358
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
-> @@ -0,0 +1,206 @@
-> [...]
-> +    src = fetchFromGitHub {
-> +      owner = "fenics";
-> +      repo = "dolfinx";
-> +      tag = "v${finalAttrs.version}";
-> +      hash = "sha256-4IIx7vUZeDwOGVdyC2PBvfhVjrmGZeVQKAwgDYScbY0=";
-> +    };
-> +
-> +    preConfigure = "cd cpp";
+Approved.
 
-Always use multi line strings.
+The upstream diff is too big to review, but tested running https://github.com/odin-lang/Odin/blob/master/examples/demo/demo.odin
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

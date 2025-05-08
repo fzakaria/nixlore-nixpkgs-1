@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 0.2.101 -> 0.2.105
-Date: Thu, 08 May 2025 17:38:35 +0000
-Message-ID: <404997.r2825893848@nixpkgs.nixlore.dev>
-In-Reply-To: <404997@nixpkgs.nixlore.dev>
-References: <404997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fritzing: 1.0.4 -> 1.0.5
+Date: Thu, 08 May 2025 17:48:20 +0000
+Message-ID: <404723.c2863821613@nixpkgs.nixlore.dev>
+In-Reply-To: <404723@nixpkgs.nixlore.dev>
+References: <404723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404997#pullrequestreview-2825893848
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404723#issuecomment-2863821613
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Updated the parts as well

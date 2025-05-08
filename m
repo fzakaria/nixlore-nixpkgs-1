@@ -1,65 +1,42 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.langchain-tests: 0.3.17 -> 0.3.19
-Date: Thu, 08 May 2025 23:21:23 +0000
-Message-ID: <405408.patch.8996d874aeb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.langchain-text-splitters: 0.3.7 -> 0.3.8
+Date: Thu, 08 May 2025 23:21:24 +0000
+Message-ID: <405408.patch.ab653420c592@nixpkgs.nixlore.dev>
 In-Reply-To: <405408@nixpkgs.nixlore.dev>
 References: <405408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405408/commits/8996d874aeb562c1daa4d1a7d74301b4a92103e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405408/commits/ab653420c5921cf11d85d70eb12e9832ba64f808
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also replaced passthru.updateScript with the correct expression.
+changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-text-splitters%3D%3D0.3.8
 
-changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-tests%3D%3D0.3.19
-
-diff: https://github.com/langchain-ai/langchain/compare/langchain-tests%3D%3D0.3.17...langchain-tests%3D%3D0.3.19
+diff: https://github.com/langchain-ai/langchain/compare/langchain-text-splitters%3D%3D0.3.7...langchain-text-splitters%3D%3D0.3.8
 ---
- .../python-modules/langchain-tests/default.nix     | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../python-modules/langchain-text-splitters/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-index 77ef7dcac9f3..51b591b4e83b 100644
---- a/pkgs/development/python-modules/langchain-tests/default.nix
-+++ b/pkgs/development/python-modules/langchain-tests/default.nix
-@@ -19,18 +19,21 @@
-   pytest-asyncio,
-   pytest-socket,
-   pytestCheckHook,
-+
-+  # passthru
-+  nix-update-script,
- }:
+diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+index e15c3e6e30a1..78936ef99755 100644
+--- a/pkgs/development/python-modules/langchain-text-splitters/default.nix
++++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-tests";
--  version = "0.3.17";
-+  version = "0.3.19";
+   pname = "langchain-text-splitters";
+-  version = "0.3.7";
++  version = "0.3.8";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-tests==${version}";
--    hash = "sha256-jhdCpZsRvCxDIfaZpdqAdx+rxJTU6QHDgNKc4w7XmR8=";
-+    hash = "sha256-DSTngWRFseJ6kSAY7Lxxkh77QFr0jhHxG3mH89QmdxA=";
+     tag = "langchain-text-splitters==${version}";
+-    hash = "sha256-tIX1nxmXU3xhJuM2Q3Tm4fbCoJwI0A8+G1aSyLcoNo0=";
++    hash = "sha256-Ia3ZZ94uLZUVr1/w4HLPZLM6u8leA4OJtAwUf7eSAE0=";
    };
  
-   sourceRoot = "${src.name}/libs/standard-tests";
-@@ -61,8 +64,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  passthru = {
--    inherit (langchain-core) updateScript;
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "langchain-tests==([0-9.]+)"
-+    ];
-   };
- 
-   meta = {
+   sourceRoot = "${src.name}/libs/text-splitters";

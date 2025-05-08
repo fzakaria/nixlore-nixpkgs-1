@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.14.0 -> 22.15.0
-Date: Wed, 07 May 2025 10:32:25 +0000
-Message-ID: <401052.c2858047650@nixpkgs.nixlore.dev>
-In-Reply-To: <401052@nixpkgs.nixlore.dev>
-References: <401052@nixpkgs.nixlore.dev>
+Subject: Re: nixos/healthchecks: migration fails due to pydantic schema
+Date: Thu, 08 May 2025 09:43:13 +0000
+Message-ID: <401010.c2862425940@nixpkgs.nixlore.dev>
+In-Reply-To: <401010@nixpkgs.nixlore.dev>
+References: <401010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401052#issuecomment-2858047650
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401010#issuecomment-2862425940
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Hello! Thanks for reporting and sorry for the delay. 
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-401052-to-release-24.11 origin/release-24.11
-cd .worktree/backport-401052-to-release-24.11
-git switch --create backport-401052-to-release-24.11
-git cherry-pick -x 9407b1dfd1e39bf8229ead302593ab2c9fa08941
-```
+To fix this, we seemingly would need to upgrade pydantic-core to at least v2.33.1 (v2.33.0 on current master). I just asked the nixpkgs-python room if that's still feasible in terms of rebuilds for the upcoming release and opened a draft PR to see what that mean in terms of rebuilds first, before checking breakage.

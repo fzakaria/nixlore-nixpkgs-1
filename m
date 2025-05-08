@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brogue: fix build, update upstream url
-Date: Thu, 08 May 2025 07:21:57 +0000
-Message-ID: <403407.c2862041815@nixpkgs.nixlore.dev>
-In-Reply-To: <403407@nixpkgs.nixlore.dev>
-References: <403407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libepoxy: propagate buildInputs
+Date: Thu, 08 May 2025 09:05:16 +0000
+Message-ID: <403479.merged.1746695116@nixpkgs.nixlore.dev>
+In-Reply-To: <403479@nixpkgs.nixlore.dev>
+References: <403479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403407#issuecomment-2862041815
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403479
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't worry about it, it happens :)
+Merged into staging-next as b941a67de97310ee486aefb1541e7779f6142b8c.

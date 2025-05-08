@@ -1,27 +1,15 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gramps: add macOS app bundle
-Date: Thu, 08 May 2025 13:49:36 +0000
-Message-ID: <404866.rc2079761499@nixpkgs.nixlore.dev>
-In-Reply-To: <404866.rc2079731525@nixpkgs.nixlore.dev>
-References: <404866@nixpkgs.nixlore.dev> <404866.rc2079731525@nixpkgs.nixlore.dev>
+Date: Thu, 08 May 2025 13:52:13 +0000
+Message-ID: <404866.merged.1746712333@nixpkgs.nixlore.dev>
+In-Reply-To: <404866@nixpkgs.nixlore.dev>
+References: <404866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404866#discussion_r2079761499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404866
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gramps/package.nix b/pkgs/by-name/gr/gramps/package.nix
-> @@ -52,13 +54,18 @@ buildPythonApplication rec {
-> [...]
-> +    [
-> +      glibcLocales
-> +      python3Packages.unittestCheckHook
-> +      python3Packages.jsonschema
-> +      python3Packages.mock
-> +      python3Packages.lxml
-> +    ]
-> +    # TODO: use JHBuild to build the Gramps' bundle
-
-In any case, this is not in the scope of *this* PR.
+Merged into master as 2551c501cff6caaf562fd8d539e6651e81bfa742.

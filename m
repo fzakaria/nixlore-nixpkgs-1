@@ -1,47 +1,99 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmars: Fix FTBFS due to ncurses change
-Date: Thu, 08 May 2025 21:40:03 +0000
-Message-ID: <405380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmars: Fix FTBFS due to ncurses change
+Date: Thu, 08 May 2025 21:40:04 +0000
+Message-ID: <405380.patch.fe359e9681d6@nixpkgs.nixlore.dev>
+In-Reply-To: <405380@nixpkgs.nixlore.dev>
+References: <405380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405380/commits/fe359e9681d67beea84189d881efd86970ef7cb1
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`WINDOW` struct was turned opaque in recent versions, meaning that direct access to struct members is no longer supported. Add patch to replace direct access with calls to getter functions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+WINDOW struct was turned opaque in recent versions, meaning that direct access to struct members is no longer supported.
+Add patch to replace direct access with calls to getter functions.
 ---
+ .../0003-fix-ncurses-opaque-WINDOW.patch      | 57 +++++++++++++++++++
+ pkgs/by-name/pm/pmars/package.nix             |  3 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/pm/pmars/0003-fix-ncurses-opaque-WINDOW.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405380
-base-commit: 15aee9e4f3626bd6692d658fce86f8fe85b0d312
+diff --git a/pkgs/by-name/pm/pmars/0003-fix-ncurses-opaque-WINDOW.patch b/pkgs/by-name/pm/pmars/0003-fix-ncurses-opaque-WINDOW.patch
+new file mode 100644
+index 000000000000..04933f9718eb
+--- /dev/null
++++ b/pkgs/by-name/pm/pmars/0003-fix-ncurses-opaque-WINDOW.patch
+@@ -0,0 +1,57 @@
++diff '--color=auto' -ruN a/src/curdisp.c b/src/curdisp.c
++--- a/src/curdisp.c	2025-05-08 23:23:48.070346219 +0200
+++++ b/src/curdisp.c	2025-05-08 23:29:33.851400436 +0200
++@@ -28,12 +28,6 @@
++ #include "sim.h"
++ #endif
++ 
++-/* For window structure in BSD 4.4/Curses 8.x library */
++-#ifdef BSD44
++-#define _curx curx
++-#define _cury cury
++-#endif
++-
++ typedef struct win_st {
++   WINDOW *win;
++   int     page;
++@@ -428,18 +422,18 @@
++           str--;
++           maxchar++;
++           leaveok(curwin, TRUE);
++-          if (ox = curwin->_curx) {
+++          if (ox = getcurx(curwin)) {
++ #if 0
++ #ifdef ATTRIBUTE
++-            mvwaddch(curwin, curwin->_cury, --ox, ' ' | attr);
+++            mvwaddch(curwin, getcury(curwin), --ox, ' ' | attr);
++ #else
++-            mvwaddch(curwin, curwin->_cury, --ox, ' ');
+++            mvwaddch(curwin, getcury(curwin), --ox, ' ');
++ #endif
++ #endif                                /* 0 */
++-            mvwaddch(curwin, curwin->_cury, --ox, ' ');
++-            wmove(curwin, curwin->_cury, ox);
+++            mvwaddch(curwin, getcury(curwin), --ox, ' ');
+++            wmove(curwin, getcury(curwin), ox);
++           } else {
++-            oy = curwin->_cury - 1;
+++            oy = getcury(curwin) - 1;
++ #if 0
++ #ifdef ATTRIBUTE
++             mvwaddch(curwin, oy, COLS - 1, ' ' | attr);
++@@ -470,12 +464,12 @@
++           if (ox--)
++ #if 0
++ #ifdef ATTRIBUTE
++-            mvwaddch(curwin, curwin->_cury, ox, ' ' | attr);
+++            mvwaddch(curwin, getcury(curwin), ox, ' ' | attr);
++ #else
++-            mvwaddch(curwin, curwin->_cury, ox, ' ');
+++            mvwaddch(curwin, getcury(curwin), ox, ' ');
++ #endif
++ #endif                                /* 0 */
++-          mvwaddch(curwin, curwin->_cury, ox, ' ');
+++          mvwaddch(curwin, getcury(curwin), ox, ' ');
++           else
++ #if 0
++ #ifdef ATTRIBUTE
+diff --git a/pkgs/by-name/pm/pmars/package.nix b/pkgs/by-name/pm/pmars/package.nix
+index 69042eeb3b42..f5f52eba5fd4 100644
+--- a/pkgs/by-name/pm/pmars/package.nix
++++ b/pkgs/by-name/pm/pmars/package.nix
+@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # call to undeclared function 'sighandler' & undefined sighandler on Darwin
+     ./0002-fix-sighandler.patch
++
++    # ncurses' WINDOW struct was turned opaque for outside code, use functions for accessing values instead
++    ./0003-fix-ncurses-opaque-WINDOW.patch
+   ];
+ 
+   postPatch = ''

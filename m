@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "drkeljoy" <drkeljoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio: 25.02 -> 25.04
-Date: Thu, 08 May 2025 12:01:13 +0000
-Message-ID: <400677.merged.1746705673@nixpkgs.nixlore.dev>
-In-Reply-To: <400677@nixpkgs.nixlore.dev>
-References: <400677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex-htpc: init at 1.71.1
+Date: Thu, 08 May 2025 15:12:11 +0000
+Message-ID: <400661.c2863415658@nixpkgs.nixlore.dev>
+In-Reply-To: <400661@nixpkgs.nixlore.dev>
+References: <400661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400677
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400661#issuecomment-2863415658
+X-GitHub-Login: drkeljoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6724b0bfcb7a890c63b4954f341b45c544feb9bd.
++1
+ive been waiting on this for a while @detroyejr thanks for this pr

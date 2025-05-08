@@ -1,19 +1,15 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarf-fortress-packages: DF 51.10 -> DF 51.11; DT 42.1.12 -> DT 42.1.13
-Date: Thu, 08 May 2025 19:13:12 +0000
-Message-ID: <404283.r2826132323@nixpkgs.nixlore.dev>
-In-Reply-To: <404283@nixpkgs.nixlore.dev>
-References: <404283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] multiqc: 1.26 -> 1.28
+Date: Thu, 08 May 2025 19:30:28 +0000
+Message-ID: <404381.c2864073670@nixpkgs.nixlore.dev>
+In-Reply-To: <404381@nixpkgs.nixlore.dev>
+References: <404381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404283#pullrequestreview-2826132323
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404381#issuecomment-2864073670
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds fine on my machine
-
-Reviewed-by: Jaculabilis <Jaculabilis@users.noreply.github.com>
+Can you resolve the conflicts from updating to latest master and squah them ? I don’t have the permissions to do them.

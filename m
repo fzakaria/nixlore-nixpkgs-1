@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuse-overlayfs: 1.14 -> 1.15
-Date: Thu, 08 May 2025 14:25:01 +0000
-Message-ID: <405266.patch.5e40f866dce4@nixpkgs.nixlore.dev>
-In-Reply-To: <405266@nixpkgs.nixlore.dev>
-References: <405266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-initrd-ng: fix file permissions
+Date: Thu, 08 May 2025 14:25:54 +0000
+Message-ID: <405190.c2863264430@nixpkgs.nixlore.dev>
+In-Reply-To: <405190@nixpkgs.nixlore.dev>
+References: <405190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405266/commits/5e40f866dce459a73e0e8251139f9982863902b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405190#issuecomment-2863264430
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fuse-overlayfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kuflierl The writability of files in initrd is fairly inconsequential. Stage 1 is considered trusted code, which is why initrd has to be verified in Secure Boot setups and basically everything runs as root anyway, so there's no untrusted code to gain privileges here. During exitrd, it can be more of a problem, but we've already mitigated against this by adding `mode=0700` to the tmpfs that it exists in.
 
-diff --git a/pkgs/by-name/fu/fuse-overlayfs/package.nix b/pkgs/by-name/fu/fuse-overlayfs/package.nix
-index 4e85092dbd79..1906c7633f99 100644
---- a/pkgs/by-name/fu/fuse-overlayfs/package.nix
-+++ b/pkgs/by-name/fu/fuse-overlayfs/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fuse-overlayfs";
--  version = "1.14";
-+  version = "1.15";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "fuse-overlayfs";
-     rev = "v${version}";
--    hash = "sha256-A70AxYPKph/5zRNFRDWrwl8Csc8Vf1gmOLJ39ixJgL0=";
-+    hash = "sha256-awVDq87lxMtpTADhy8k95N/4yuGH+2Fn94j3JZzkuUY=";
-   };
- 
-   nativeBuildInputs = [
+Regardless, thanks @r-vdp for catching this. Let's skip the staging process that I would normally prefer for things that change all nixos tests to get this into unstable and 24.11 as fast as possible.

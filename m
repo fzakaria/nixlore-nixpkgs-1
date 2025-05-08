@@ -1,29 +1,29 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rustPlatform.importCargoLock:_prevent_failure_l?= =?utf-8?q?inking_to_crates_that_=E2=80=A6?=
-Date: Thu, 08 May 2025 08:04:04 +0000
-Message-ID: <405158.rc2079132585@nixpkgs.nixlore.dev>
-In-Reply-To: <405158.patch.f00717a685f4@nixpkgs.nixlore.dev>
-References: <405158@nixpkgs.nixlore.dev> <405158.patch.f00717a685f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11]: ci/eval/compare: support optional byName argument
+Date: Thu, 08 May 2025 08:09:26 +0000
+Message-ID: <405159.rc2079141167@nixpkgs.nixlore.dev>
+In-Reply-To: <405159.patch.fe49b3cf3b69@nixpkgs.nixlore.dev>
+References: <405159@nixpkgs.nixlore.dev> <405159.patch.fe49b3cf3b69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405158#discussion_r2079132585
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405159#discussion_r2079141167
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-> @@ -304,16 +304,24 @@ let
+> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+> @@ -41,15 +45,25 @@ let
 > [...]
-> +              # above).
-> +              outCrate=$out/$(basename "$crate" | cut -c 34-)
-> +              if [ -e $outCrate ]; then
-> +                echo "Warning: $out/$(basename "$crate" | cut -c 34-) already exists, not overwriting it"
-> +                continue
-> +              fi
-> +              # Link the crate directory, removing the output path hash from the destination.
-> +              ln -s "$crate" $outCrate
+>    relevantFilenames =
+>      drv:
+>      (lib.lists.unique (
+>        builtins.map (pos: lib.strings.removePrefix (toString ../..) pos.file) (
+>          builtins.filter (x: x != null) [
+> -          (builtins.unsafeGetAttrPos "maintainers" (drv.meta or { }))
+> +          ((drv.meta or { }).maintainersPosition or null)
+> +          ((drv.meta or { }).teamsPosition or null)
 
-```suggestion
-              ln -s "$crate" "$outCrate"
-```
+These depend on check-meta.nix (in stdenv).
+
+Edit: Since we're not backporting the teams stuff (I don't think) you can leave it as just the unsafeGetAttrPos.

@@ -1,40 +1,63 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "Knuschberkeks" <Knuschberkeks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limine: 9.2.3 -> 9.3.0
-Date: Thu, 08 May 2025 07:40:29 +0000
-Message-ID: <405151.patch.843af2317a36@nixpkgs.nixlore.dev>
-In-Reply-To: <405151@nixpkgs.nixlore.dev>
-References: <405151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_synology-drive-client_3.5.1-16101_=E2=86=92_3.5?= =?utf-8?q?.2-16111?=
+Date: Thu, 08 May 2025 07:44:16 +0000
+Message-ID: <405152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405151/commits/843af2317a36c1aca5313ac35df81a370c878bf0
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405152
+X-GitHub-Login: Knuschberkeks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 8816782d76d2..93f2a1a45b16 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -42,14 +42,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "9.2.3";
-+  version = "9.3.0";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/limine-bootloader/limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-KcA1zXynt5nqnQq32Y3/5TXUYbOx6LubJJ1+KT7Fo2Q=";
-+    hash = "sha256-9rbkmPFt3BLehnkYAoktfO4AHq1C0wzGPJZm67KxbQs=";
-   };
- 
-   enableParallelBuilding = true;
+- Stable (24.11)
+
+### Package name
+
+synology-drive-client
+
+### Upstream version
+
+3.5.2-16111
+
+### Nixpkgs version
+
+3.5.1-16101
+
+### Changelog
+
+https://www.synology.com/en-global/releaseNote/SynologyDriveClient
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jcouyang 
+@MoritzBoehme
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/405152

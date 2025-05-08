@@ -1,47 +1,62 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] GNOME 48 followup
-Date: Thu, 08 May 2025 12:44:17 +0000
-Message-ID: <405225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/gnome: Update default fonts
+Date: Thu, 08 May 2025 12:44:18 +0000
+Message-ID: <405225.patch.c469f0118ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <405225@nixpkgs.nixlore.dev>
+References: <405225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405225/commits/c469f0118dddec0d168ee8fd03c30818275d96af
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to https://github.com/NixOS/nixpkgs/pull/386514
+GNOME 48 switched to new Inter and Iosevka based Adwaita fonts:
+https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/commit/067cb4b155b67db6f358a666d4bdced7059c6e00
+https://blogs.gnome.org/monster/introducing-adwaita-fonts/
 
-## Things done
+The default fonts were last changed to Cantarell and Source Code Pro in GNOME 3.32:
+https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/commit/965062de47f5171727c1e4f7f0aac2ad40e3484a
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Source Sans was added alongside them in c99a666aac8f613095a9ef582419d67bd17c3f99
+but it does not seem to be needed nowadays.
+The only relevant package mentioning it according is GNOME Recipes:
+https://codesearch.debian.net/search?q=Source+Sans+-pkg%3Atexlive+-pkg%3Aopenjdk+-pkg%3Abootswatch+-pkg%3Aqt%28%5Cd-%29%3Fwebengine+-pkg%3Afirefox+-pkg%3Ar-cran+-pkg%3Ataskflow+-pkg%3Afonts-adobe-sourcesans+-path%3Asvg%24+-path%3A%2Fdoc%2F+-path%3A%2Fdocs%2F&literal=1
 
+DejaVu fonts are meant as a generic fallback but they are already pulled in by `fonts.enableDefaultPackages` option.
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md     | 1 +
+ nixos/modules/services/x11/desktop-managers/gnome.nix | 7 ++-----
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405225
-base-commit: e3f655d284cdb714f732c6d1e9a963fd96123df8
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index ac8f2a051036..23fb52ecaa5a 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -30,6 +30,7 @@
+   - `gnome-shell-extensions` extension collection (which included GNOME Classic extensions, Apps Menu, and User Themes, among others) are no longer installed by default. You can install them again with [](#opt-services.xserver.desktopManager.gnome.sessionPath).
+   - Option [](#opt-services.gnome.core-developer-tools.enable) now also installs `sysprof` and `d-spy`.
+   - Option `services.gnome.core-utilities.enable` has been renamed to [](#opt-services.gnome.core-apps.enable).
++  - `cantarell-fonts`, `source-code-pro` and `source-sans` fonts are no longer installed by default. They have been replaced by `adwaita-fonts`.
+ 
+   Refer to the [GNOME release notes](https://release.gnome.org/48/) for more details.
+ 
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index 6fe467425fc1..1341b9f5ae1a 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -378,11 +378,8 @@ in
+ 
+       services.orca.enable = notExcluded pkgs.orca;
+ 
+-      fonts.packages = with pkgs; [
+-        cantarell-fonts
+-        dejavu_fonts
+-        source-code-pro # Default monospace font in 3.32
+-        source-sans
++      fonts.packages = [
++        pkgs.adwaita-fonts
+       ];
+ 
+       # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-48/elements/core/meta-gnome-core-shell.bst

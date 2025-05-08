@@ -1,72 +1,76 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.langchain-ollama: 0.3.1 -> 0.3.2
-Date: Thu, 08 May 2025 23:21:26 +0000
-Message-ID: <405408.patch.a91784d608a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.langchain-huggingface: 0.1.2 -> 0.2.0
+Date: Thu, 08 May 2025 23:21:27 +0000
+Message-ID: <405408.patch.cbb91e846ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <405408@nixpkgs.nixlore.dev>
 References: <405408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405408/commits/a91784d608a752fc6e7c89b97e86a3844a27da09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405408/commits/cbb91e846ca6d015541e0dcd1c6a09dba4fa085b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-ollama%3D%3D0.3.2
+changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-huggingface%3D%3D0.2.0
 
-diff: https://github.com/langchain-ai/langchain/compare/langchain-ollama%3D%3D0.3.1...langchain-ollama%3D%3D0.3.2
+diff: https://github.com/langchain-ai/langchain/compare/langchain-huggingface%3D%3D0.1.2...langchain-huggingface%3D%3D0.2.0
 ---
- .../python-modules/langchain-ollama/default.nix          | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../langchain-huggingface/default.nix              | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-ollama/default.nix b/pkgs/development/python-modules/langchain-ollama/default.nix
-index cc88f4308649..954c1b3fb711 100644
---- a/pkgs/development/python-modules/langchain-ollama/default.nix
-+++ b/pkgs/development/python-modules/langchain-ollama/default.nix
-@@ -5,7 +5,6 @@
+diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
+index 2cf86baccf0f..d9ef22aee8fb 100644
+--- a/pkgs/development/python-modules/langchain-huggingface/default.nix
++++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
+@@ -2,10 +2,9 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  nix-update-script,
  
    # build-system
-   pdm-backend,
 -  poetry-core,
++  pdm-backend,
  
    # dependencies
-   langchain-core,
-@@ -17,26 +16,26 @@
-   pytest-asyncio,
+   huggingface-hub,
+@@ -27,23 +26,26 @@
+   responses,
    syrupy,
- 
+   toml,
++
 +  # passthru
-   nix-update-script,
++  nix-update-script,
  }:
  
  buildPythonPackage rec {
-   pname = "langchain-ollama";
--  version = "0.3.1";
-+  version = "0.3.2";
+   pname = "langchain-huggingface";
+-  version = "0.1.2";
++  version = "0.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-ollama==${version}";
--    hash = "sha256-nKLz9eCGaonECmr3Uby3j4ul5jQZaqUH3PD20z/JKek=";
-+    hash = "sha256-GRaWwUR26yZqjtO5f5p8abj/4KSrQE2uGAECGjeDxPY=";
+     tag = "langchain-huggingface==${version}";
+-    hash = "sha256-ACR+JzKcnYXROGOQe6DlZeqcYd40KlesgXSUOybOT20=";
++    hash = "sha256-TqxssbqqjJV+/ynM2wo3C1aCV6wy0DsvdEuiTvVqNa8=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/ollama";
+   sourceRoot = "${src.name}/libs/partners/huggingface";
  
-   build-system = [
-     pdm-backend
--    poetry-core
-   ];
+-  build-system = [ poetry-core ];
++  build-system = [ pdm-backend ];
  
    pythonRelaxDeps = [
-@@ -64,7 +63,7 @@ buildPythonPackage rec {
+     # Each component release requests the exact latest core.
+@@ -81,7 +83,7 @@ buildPythonPackage rec {
    passthru.updateScript = nix-update-script {
      extraArgs = [
        "--version-regex"
--      "langchain-ollama==(.*)"
-+      "langchain-ollama==([0-9.]+)"
+-      "^langchain-huggingface==([0-9.]+)$"
++      "langchain-huggingface==([0-9.]+)"
      ];
    };
  

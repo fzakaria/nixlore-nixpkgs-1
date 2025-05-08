@@ -1,15 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.firebase-messaging: unbreak
-Date: Thu, 08 May 2025 10:54:21 +0000
-Message-ID: <405025.c2862619325@nixpkgs.nixlore.dev>
-In-Reply-To: <405025@nixpkgs.nixlore.dev>
-References: <405025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gysmo: init at 0.2.0
+Date: Thu, 08 May 2025 11:03:22 +0000
+Message-ID: <404903.c2862644604@nixpkgs.nixlore.dev>
+In-Reply-To: <404903@nixpkgs.nixlore.dev>
+References: <404903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405025#issuecomment-2862619325
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404903#issuecomment-2862644604
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ideally we wouldn't propagate protobuf5, and the fact that nitrokey already does it (https://github.com/NixOS/nixpkgs/pull/346706) strikes me as an oversight. Not sure if we should look for an other solution or just be a bit more pragmatic here. It does seem however that firebase-messaging will propagate the protobuf5 package into home-assistant via ring-doorbell
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404903`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gysmo
+
+---
+
+I don't have any further questions, just need to make GitHub Actions happy.

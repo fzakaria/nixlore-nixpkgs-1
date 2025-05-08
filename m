@@ -1,19 +1,33 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2025.1 -> 2025.1.2
-Date: Thu, 08 May 2025 16:18:46 +0000
-Message-ID: <405101.r2825698457@nixpkgs.nixlore.dev>
-In-Reply-To: <405101@nixpkgs.nixlore.dev>
-References: <405101@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_rustPlatform.importCargoLock:_prevent_failure_l?= =?utf-8?q?inking_to_crates_that_=E2=80=A6?=
+Date: Thu, 08 May 2025 16:18:58 +0000
+Message-ID: <405158.rc2080051554@nixpkgs.nixlore.dev>
+In-Reply-To: <405158.rc2079143155@nixpkgs.nixlore.dev>
+References: <405158@nixpkgs.nixlore.dev> <405158.rc2079143155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405101#pullrequestreview-2825698457
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405158#discussion_r2080051554
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -304,16 +304,24 @@ let
+> [...]
+>                fi
+> +              # In monorepos, it's possible to have multiple crates with the
+> +              # same name, pointing at potentially different versions. As such,
+> +              # link the only top definition, but collect config from all (done
+> +              # above).
+> +              outCrate=$out/$(basename "$crate" | cut -c 34-)
+> +              if [ -e $outCrate ]; then
+> +                echo "Warning: $outCrate already exists, not overwriting it"
 
-verified idea-ultimate build on macOS
+HB:
 
-Reviewed-by: aoli-al <aoli-al@users.noreply.github.com>
+```suggestion
+                echo "note: $outCrate already exists, using first reference"
+```
+
+It could happen silently too

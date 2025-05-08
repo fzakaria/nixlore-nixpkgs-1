@@ -1,26 +1,15 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brickstore: 2024.5.2 -> 2024.12.3
-Date: Thu, 08 May 2025 16:43:22 +0000
-Message-ID: <405293.c2863675782@nixpkgs.nixlore.dev>
-In-Reply-To: <405293@nixpkgs.nixlore.dev>
-References: <405293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: optional zfs support
+Date: Thu, 08 May 2025 16:47:48 +0000
+Message-ID: <405236.merged.1746722868@nixpkgs.nixlore.dev>
+In-Reply-To: <405236@nixpkgs.nixlore.dev>
+References: <405236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405293#issuecomment-2863675782
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405236
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405293`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brickstore
+Merged into master as b924f045bbf4f3133eb0828d814e80dd5fabbbed.

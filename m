@@ -1,51 +1,64 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netcat-gnu: use final attrs and no "with"
-Date: Thu, 08 May 2025 05:37:54 +0000
-Message-ID: <405127.patch.62e0d0135fb9@nixpkgs.nixlore.dev>
-In-Reply-To: <405127@nixpkgs.nixlore.dev>
-References: <405127@nixpkgs.nixlore.dev>
+Subject: Package request: loro
+Date: Thu, 08 May 2025 05:40:30 +0000
+Message-ID: <405128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405127/commits/62e0d0135fb965aed9f44b08b4b08ed0d72217ab
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405128
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netcat-gnu/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ne/netcat-gnu/package.nix b/pkgs/by-name/ne/netcat-gnu/package.nix
-index f072cf5d2133..00fdcbe54461 100644
---- a/pkgs/by-name/ne/netcat-gnu/package.nix
-+++ b/pkgs/by-name/ne/netcat-gnu/package.nix
-@@ -4,21 +4,21 @@
-   fetchurl,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "netcat-gnu";
-   version = "0.7.1";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/netcat/netcat-${version}.tar.bz2";
--    sha256 = "1frjcdkhkpzk0f84hx6hmw5l0ynpmji8vcbaxg8h5k2svyxz0nmm";
-+    url = "mirror://sourceforge/netcat/netcat-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256:1frjcdkhkpzk0f84hx6hmw5l0ynpmji8vcbaxg8h5k2svyxz0nmm";
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Utility which reads and writes data across network connections";
-     homepage = "https://netcat.sourceforge.net/";
-     mainProgram = "netcat";
--    license = licenses.gpl2Plus;
--    platforms = platforms.unix;
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ RossComputerGuy ];
-   };
--}
-+})
+- Unstable (25.05)
+
+### Package name
+
+loro
+
+### Upstream version
+
+0.15.4
+
+### Nixpkgs version
+
+-
+
+### Changelog
+
+https://github.com/loro-dev/loro/releases/tag/loro-crdt@1.5.4
+
+### Additional context
+
+[loro](https://github.com/loro-dev/loro) is a rust based CRDT with bindings in multiple languages. https://github.com/loro-dev/loro 🦀 
+
+Aside: Pretty easy to use; Pretty snappy; and a happy ycell replacement.
+
+---
+
+I don't mind packaging this myself, just filing an issue to track it, and so that other people can track it as well.
+
+I am mainly interested in Loro's python bindings (https://github.com/loro-dev/loro-py), that I will also package.
+Required for an upcoming change in marimo (of which I am a maintainer)
+
+### Notify maintainers
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/405128

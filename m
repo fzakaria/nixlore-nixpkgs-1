@@ -1,15 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refine: 0.5.7 -> 0.5.8
-Date: Thu, 08 May 2025 15:19:35 +0000
-Message-ID: <402579.c2863436130@nixpkgs.nixlore.dev>
-In-Reply-To: <402579@nixpkgs.nixlore.dev>
-References: <402579@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-tap:_3.3_=E2=86=92_3.5?=
+Date: Thu, 08 May 2025 15:46:09 +0000
+Message-ID: <402722.rc2079991028@nixpkgs.nixlore.dev>
+In-Reply-To: <402722.rc2072612003@nixpkgs.nixlore.dev>
+References: <402722@nixpkgs.nixlore.dev> <402722.rc2072612003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402579#issuecomment-2863436130
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402722#discussion_r2079991028
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+> diff --git a/pkgs/development/python-modules/pytest-tap/default.nix b/pkgs/development/python-modules/pytest-tap/default.nix
+> @@ -10,29 +11,26 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "R0RSdKTyJYGq+x0+ut4pJEywTGNgGp/ps36ZaH5dyY4=";
+> +    hash = "sha256-IuVtH1hrynbFDmz7IZ6vef9bAwl8L1eqR9WYQVL6CCA=";
+>    };
+>  
+> +  build-system = [ hatchling ];
+> +
+>    buildInputs = [ pytest ];
+
+> Try importing `tap` instead
+
+That works indeed:
+```
+$> nix-shell -p 'python3.withPackages (ps: [ps.tappy])' --run python3
+Python 3.12.9 (main, Feb  4 2025, 14:38:38) [GCC 14.2.1 20250322] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import tap
+>>> exit()
+
+$>
+```
+:memo: Note to self: Remember that PyPI packages and contained Python packages (as in, dotted module names) aren't always the same.

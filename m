@@ -1,33 +1,44 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fixing `.override` interface stability
-Date: Thu, 08 May 2025 07:50:17 +0000
-Message-ID: <404946.c2862105900@nixpkgs.nixlore.dev>
+Date: Thu, 08 May 2025 08:02:23 +0000
+Message-ID: <404946.c2862137188@nixpkgs.nixlore.dev>
 In-Reply-To: <404946@nixpkgs.nixlore.dev>
 References: <404946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404946#issuecomment-2862105900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404946#issuecomment-2862137188
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you clarify your last example?
-> [...]
-> When would using `python3Packages.callPackage` like that be actually desirable? 
-> [...]
+> I think it would be cool if Option 3 can also generate multiple different "variants" of the same package, which is a pattern that I see often in cases where there's a lot of overlap between packages [snip]
+> 
+> For [#367614](https://github.com/NixOS/nixpkgs/pull/367614) and [#318772](https://github.com/NixOS/nixpkgs/pull/318772) in particular, I currently had to add an additional entry under `by-name` and all it does is to override `qtPackages` with `libsForQt5`. [snip]
 
-This is a proposed migration for a pretty common pattern, which can be observed with
+By-name by design disallows defining attribute names by any other means than using the directory structure. Option 3 _would_ let you migrate `pkgs/by-name/da/darkly-qt5/package.nix` to `pkgs/by-name/da/darkly-qt5/override.nix` and `pkgs/by-name/kl/klassy-qt5/package.nix` to `pkgs/by-name/kl/klassy-qt5/override.nix`, which avoids clobbering the `.override` interface of the original packages.
 
-* [`rg python3Packages.callPackage pkgs/top-level/all-packages.nix`](https://gist.github.com/pbsds/620bf802b5e0befccf2445a5a0943294)
-* [`rg python3Packages.buildPythonApplication pkgs/by-name/`](https://gist.github.com/pbsds/30cf0eae4dacedfff5ba67a1ed4b2fce)
+RFC140 considered anything requiring `recurseIntoAttrs` a future problem, but a possible extension may be supporting a `packages.nix` which would be evaluated with `callPackages` instead of `callPackage`, allowing you to migrate to using nested attribute sets, i.e. `darkly.{qt5,kde}` and `klassy.{qt5,kde}`. Until something like `packages.nix` is implemented and available however, `override.nix` would let you call `callPackages` yourself directly.
 
-User facing _applications_ may go in `pkgs` instead of `python3Package`, since they will never be `import`'ed by other python modules. Libraries on the other hand must go in `python3Packages` to be made available for every interpreter. 
+EDIT: this may look like:
 
-This saves compute, not having to build every user-facing python application twice
+```nix
+# pkgs/by-name/da/darkly/override.nix
+{ lib, callPackages }:
+package:
+lib.recurseIntoAttrs (callPackages ./packages.nix {});
 
-EDIT:
+# pkgs/by-name/da/darkly/packages.nix
+{
+ callPackage,
+ libsForQt5,
+ kdePackages,
+}:
+{
+  qt5 = callPackage ./common.nix { qtPackages = libsForQt5; };
+  kde = callPackage ./common.nix { qtPackages = kdePackages; };
+}
 
-> When would using `python3Packages.callPackage` like that be actually desirable? 
-
-Rather than `by-name/fo/foo/package.nix` importing `python3Packages` as an argument, it would import separate names from `python3Packages` like `requests` and `typer`, which then becomes a part of the `.override` interface.
+# pkgs/by-name/da/darkly/common.nix
+{ ... }: stdenv.mkDerivation { ... }
+```

@@ -1,17 +1,18 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grub: failed to get blkid info
-Date: Thu, 08 May 2025 07:00:57 +0000
-Message-ID: <404907.c2861994097@nixpkgs.nixlore.dev>
-In-Reply-To: <404907@nixpkgs.nixlore.dev>
-References: <404907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/84] home-assistant: 2025.4.4 -> 2025.5.0
+Date: Thu, 08 May 2025 07:04:45 +0000
+Message-ID: <404653.c2862002425@nixpkgs.nixlore.dev>
+In-Reply-To: <404653@nixpkgs.nixlore.dev>
+References: <404653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404907#issuecomment-2861994097
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653#issuecomment-2862002425
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Try `dd if=/dev/zero of=zerofill bs=128k` (and then delete it to recover space). The ZFS nvlists in question are both toward the start and end of the partition, wiping them out should make disko work again.
+> The point integration wants to import tempora, but doesn't depend on it.
 
-I used this command to completely fill the partition, and remove it. But it didn't work.
+I also noticed that and commented on https://github.com/home-assistant/core/commit/9c869fa701d181a1bc27101c2c5623d7d5d246d4#r156567016.
+I hate that they lock all PRs automatically.

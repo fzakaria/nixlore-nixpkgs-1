@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracexec: 0.11.0 -> 0.12.0
-Date: Thu, 08 May 2025 16:28:50 +0000
-Message-ID: <405216.merged.1746721730@nixpkgs.nixlore.dev>
-In-Reply-To: <405216@nixpkgs.nixlore.dev>
-References: <405216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: Enable RTKit by default
+Date: Thu, 08 May 2025 16:29:04 +0000
+Message-ID: <405257.merged.1746721744@nixpkgs.nixlore.dev>
+In-Reply-To: <405257@nixpkgs.nixlore.dev>
+References: <405257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405216
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405257
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec5f08871e3d33e393c881ccd8d96a63ed5bf7c3.
+Merged into master as 5a60a1a922146e7d245ddf0232fecf0444161382.

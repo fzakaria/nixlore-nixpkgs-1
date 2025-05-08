@@ -1,39 +1,47 @@
-From: "Hugo Herter" <git@hugoherter.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.unsloth: 2025.4.1 -> 2025.4.7
-Date: Thu, 08 May 2025 14:38:01 +0000
-Message-ID: <405271.patch.2dd2802aa32d@nixpkgs.nixlore.dev>
-In-Reply-To: <405271@nixpkgs.nixlore.dev>
-References: <405271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.flask-security: 5.6.1 -> 5.6.2
+Date: Thu, 08 May 2025 14:41:11 +0000
+Message-ID: <405272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405271/commits/2dd2802aa32d83e597835fb78aa656967eac81ab
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405272
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unsloth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/pallets-eco/flask-security/releases/tag/5.6.2
 
-diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
-index 797dc6e51ac3..f048e4874ed4 100644
---- a/pkgs/development/python-modules/unsloth/default.nix
-+++ b/pkgs/development/python-modules/unsloth/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "unsloth";
--  version = "2025.4.1";
-+  version = "2025.4.7";
-   pyproject = true;
- 
-   # Tags on the GitHub repo don't match
-   src = fetchPypi {
-     pname = "unsloth";
-     inherit version;
--    hash = "sha256-9LtDGfdWH7R3U/xi+aK3V4zA+vs83S6Cp0F2NQKvSdY=";
-+    hash = "sha256-R5Z5s3E0hq8NdLN27u/mS70saz5265MtYlsQ4ddq0wY=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405272
+base-commit: 8b3baa1402c77b7e960bcacc347a0c7c694f6872

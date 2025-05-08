@@ -1,113 +1,47 @@
-From: "Matthew Toohey" <contact@mtoohey.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fan2go: 0.9.0 -> 0.10.0
-Date: Thu, 08 May 2025 15:24:55 +0000
-Message-ID: <405283.patch.c88e955e0235@nixpkgs.nixlore.dev>
-In-Reply-To: <405283@nixpkgs.nixlore.dev>
-References: <405283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314: 3.14.0a7 -> 3.14.0b1
+Date: Thu, 08 May 2025 15:25:33 +0000
+Message-ID: <405284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405283/commits/c88e955e02353faf082aae2d7b235e93aabe9836
-X-GitHub-Login: mtoohey31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405284
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fan2go/lazy-binding.patch | 18 +++++++++++
- pkgs/by-name/fa/fan2go/package.nix        | 38 +++++++++++++++++++----
- 2 files changed, 50 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/fa/fan2go/lazy-binding.patch
+https://docs.python.org/3.14/whatsnew/changelog.html#python-3-14-0-beta-1
 
-diff --git a/pkgs/by-name/fa/fan2go/lazy-binding.patch b/pkgs/by-name/fa/fan2go/lazy-binding.patch
-new file mode 100644
-index 000000000000..fc5d07fd2e1d
---- /dev/null
-+++ b/pkgs/by-name/fa/fan2go/lazy-binding.patch
-@@ -0,0 +1,18 @@
-+diff --git a/Makefile b/Makefile
-+index c92df71..724911a 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -10,11 +10,12 @@ DATE       ?= $(shell date -u -d @${SOURCE_DATE_EPOCH} +"%Y-%m-%dT%H:%M:%SZ")
-+ VERSION    ?= 0.10.0
-+ 
-+ test:   ## Run all tests
-+-	@go clean --testcache && go test -v ./...
-++	@go clean --testcache && go test -ldflags -extldflags=-Wl,-z,lazy -v ./...
-+ 
-+ build:  ## Builds the CLI
-+ 	@go build ${GO_FLAGS} \
-+ 	-ldflags "-w -s \
-++	-extldflags=-Wl,-z,lazy \
-+ 	-X ${NAME}/cmd/global.Version=${VERSION} \
-+ 	-X ${PACKAGE}/cmd/global.Version=${VERSION} \
-+ 	-X ${NAME}/cmd/global.Commit=${GIT_REV} \
-diff --git a/pkgs/by-name/fa/fan2go/package.nix b/pkgs/by-name/fa/fan2go/package.nix
-index ff54086d9a5c..08c9ab25b497 100644
---- a/pkgs/by-name/fa/fan2go/package.nix
-+++ b/pkgs/by-name/fa/fan2go/package.nix
-@@ -1,25 +1,33 @@
- {
--  buildGo123Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   lib,
-   lm_sensors,
- }:
- 
--buildGo123Module rec {
-+buildGoModule rec {
-   pname = "fan2go";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "markusressel";
-     repo = "fan2go";
--    rev = version;
--    hash = "sha256-eSHeHBzDvzsDAck0zexwR8drasisvlQNTeowv92E2uc=";
-+    tag = version;
-+    hash = "sha256-mLypuOGjYrXFf3BGCDggEDk1+PVx2CgsxAjZQ7uiSW0=";
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd $out
-+      git rev-parse --short HEAD > $out/GIT_REV
-+      find $out -name .git -print0 | xargs -0 rm -rf
-+    '';
-   };
- 
--  vendorHash = "sha256-ad0e/cxbcU/KfPDOdD46KdCcvns83dgGDAyLLQiGyiA=";
-+  vendorHash = "sha256-IJJTolpOtstVov8MNel6EOJqv1oCkTOTiPyW42ElQjc=";
- 
-   buildInputs = [ lm_sensors ];
- 
-+  patches = [ ./lazy-binding.patch ];
-+
-   postConfigure = ''
-     substituteInPlace vendor/github.com/md14454/gosensors/gosensors.go \
-       --replace-fail '"/etc/sensors3.conf"' '"${lib.getLib lm_sensors}/etc/sensors3.conf"'
-@@ -30,6 +38,24 @@ buildGo123Module rec {
-     rm internal/fans/cmd_test.go
-   '';
- 
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    make build GIT_REV="$(cat GIT_REV)"
-+
-+    dir="$GOPATH/bin"
-+    mkdir -p "$dir"
-+    cp bin/fan2go "$dir"
-+
-+    runHook postBuild
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    make test
-+    runHook postCheck
-+  '';
-+
-   meta = with lib; {
-     description = "Simple daemon providing dynamic fan speed control based on temperature sensors";
-     mainProgram = "fan2go";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405284
+base-commit: 2ba0dcad2e10bd821f639b2de38db094a33a6399

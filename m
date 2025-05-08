@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.model-checker: 0.9.19 -> 0.9.20
-Date: Thu, 08 May 2025 20:26:47 +0000
-Message-ID: <405352.patch.76743fc7a6a0@nixpkgs.nixlore.dev>
-In-Reply-To: <405352@nixpkgs.nixlore.dev>
-References: <405352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: don't prefer hashed mirrors by default
+Date: Thu, 08 May 2025 20:27:44 +0000
+Message-ID: <405149.c2864232928@nixpkgs.nixlore.dev>
+In-Reply-To: <405149@nixpkgs.nixlore.dev>
+References: <405149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405352/commits/76743fc7a6a03f98dca512c85b765725b77ef087
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405149#issuecomment-2864232928
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/model-checker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/model-checker/default.nix b/pkgs/development/python-modules/model-checker/default.nix
-index 42766f8771f2..63e48787ae25 100644
---- a/pkgs/development/python-modules/model-checker/default.nix
-+++ b/pkgs/development/python-modules/model-checker/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "model-checker";
--  version = "0.9.19";
-+  version = "0.9.20";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "model_checker";
-     inherit version;
--    hash = "sha256-OzK2TqEXujCdpOyS2qo5L8PAv8cfLLbiItD+OkzlyyI=";
-+    hash = "sha256-n5wLf5iZ+pMXpXAy1K+SVC1fszCi0lr9LsqqEn8KU0w=";
-   };
- 
-   # z3 does not provide a dist-info, so python-runtime-deps-check will fail
+Objections to backporting? TBH I wouldn’t consider this a breaking change, as it’ll still fetch from t.n.o if it can’t reach the specified host (and if anything was relying on this behavior by putting a bogus/incorrect URL in, that’s a bug).

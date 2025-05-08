@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.175 -> 0.0.176
-Date: Thu, 08 May 2025 00:51:02 +0000
-Message-ID: <404995.c2860970812@nixpkgs.nixlore.dev>
-In-Reply-To: <404995@nixpkgs.nixlore.dev>
-References: <404995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] artisan: build from source
+Date: Thu, 08 May 2025 01:03:25 +0000
+Message-ID: <405028.rc2078729522@nixpkgs.nixlore.dev>
+In-Reply-To: <405028.patch.83b4fe40dc65@nixpkgs.nixlore.dev>
+References: <405028@nixpkgs.nixlore.dev> <405028.patch.83b4fe40dc65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404995#issuecomment-2860970812
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405028#discussion_r2078729522
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/ar/artisan/package.nix b/pkgs/by-name/ar/artisan/package.nix
+> @@ -1,28 +1,136 @@
+>  {
+>    lib,
+> -  appimageTools,
+> -  fetchurl,
+> -  nix-update-script,
+
+I think this line needs to be kept.

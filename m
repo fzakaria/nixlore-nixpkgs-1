@@ -1,46 +1,29 @@
-From: "Hugo Herter" <git@hugoherter.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cut-cross-entropy: remove restriction on Python 3.13
-Date: Thu, 08 May 2025 16:15:47 +0000
-Message-ID: <405291.patch.66587197d6a7@nixpkgs.nixlore.dev>
-In-Reply-To: <405291@nixpkgs.nixlore.dev>
-References: <405291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnetFixupHook: fix runtimeDeps on darwin
+Date: Thu, 08 May 2025 16:17:52 +0000
+Message-ID: <405280.c2863612321@nixpkgs.nixlore.dev>
+In-Reply-To: <405280@nixpkgs.nixlore.dev>
+References: <405280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405291/commits/66587197d6a798c33f4e8998d34d7dacbd368f06
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405280#issuecomment-2863612321
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.13 support requires PyTorch 2.6, which
-has been merged into master after this package
-has been merged, in https://github.com/NixOS/nixpkgs/pull/377785.
+> That feels quite hacky though.
 
-This restriction is no longer required.
----
- .../development/python-modules/cut-cross-entropy/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+I sort of feel the opposite, like we shouldn't need portable shell scripts when we know what platform we're targeting.  To me it's like if we used `$OSTYPE` in a phase hook instead of doing `lib.optionalString stdenv.isDarwin "blah"`.
 
-diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-index df404e9c508a..5b20239c56e1 100644
---- a/pkgs/development/python-modules/cut-cross-entropy/default.nix
-+++ b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-@@ -18,7 +18,6 @@
-   huggingface-hub,
-   pandas,
-   pytestCheckHook,
--  pythonAtLeast,
-   tqdm,
-   transformers,
- }:
-@@ -37,10 +36,6 @@ buildPythonPackage {
-     hash = "sha256-BVPon+T7chkpozX/IZU3KZMw1zRzlYVvF/22JWKjT2Y=";
-   };
- 
--  # Python 3.13 support requires PyTorch 2.6, which is not merged into master yet
--  # https://github.com/NixOS/nixpkgs/pull/377785
--  disabled = pythonAtLeast "3.13";
--
-   build-system = [
-     setuptools
-     setuptools-scm
+There aren't a tonne of examples, but there are some places that do (e.g.):
+
+```
+    wrapProgram $out/bin/${pname} \
+      --set JAVA_HOME "${jre}" \
+      --suffix ${
+        if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH"
+      } : ${lib.makeLibraryPath buildInputs}
+```
+
+Once you have the branch in the shell script, any change to either side of the branch will require a full rebuild for both platforms.

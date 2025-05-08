@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dissent: 0.0.32 -> 0.0.34
-Date: Thu, 08 May 2025 10:49:02 +0000
-Message-ID: <405199.patch.c4108b62034a@nixpkgs.nixlore.dev>
-In-Reply-To: <405199@nixpkgs.nixlore.dev>
-References: <405199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
+Date: Thu, 08 May 2025 10:50:23 +0000
+Message-ID: <405187.rc2079479289@nixpkgs.nixlore.dev>
+In-Reply-To: <405187.rc2079467565@nixpkgs.nixlore.dev>
+References: <405187@nixpkgs.nixlore.dev> <405187.rc2079467565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405199/commits/c4108b62034a3f94601f490a510aa742f637c315
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#discussion_r2079479289
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dissent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -30,12 +30,23 @@ Before adding a new package, please consider the following questions:
+> [...]
+>  
+>  If any of these questions' answer is no, then you should probably not add the package.
+>  
+> +Special care has to be taken with security-critical software components.
+> +* Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is not fit for nixpkgs
+> +* Any package depending on a known-vulnerable library should be considered carefully.
+> +* Web engines like chromium and gecko receive frequent updates. Any package which does not keep up-to-date web engines should be considered vulnerable.
+> +* (Web-)Services working on untrusted input should have a maintained and responsible upstream.
 
-diff --git a/pkgs/by-name/di/dissent/package.nix b/pkgs/by-name/di/dissent/package.nix
-index fc5297d95afa..4a5f5f7f07a2 100644
---- a/pkgs/by-name/di/dissent/package.nix
-+++ b/pkgs/by-name/di/dissent/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "dissent";
--  version = "0.0.32";
-+  version = "0.0.34";
- 
-   src = fetchFromGitHub {
-     owner = "diamondburned";
-     repo = "dissent";
-     tag = "v${version}";
--    hash = "sha256-6ZUJp4pW+rbV+2TJ9H69kThc5zzDFG5KjGRHVwFS76Q=";
-+    hash = "sha256-65UsXSxcEQhQM3N4wUoEehJmF9pJPcGCG7fF/DWe+zU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -56,7 +56,7 @@ buildGoModule rec {
-     install -D -m 444 -t $out/share/dbus-1/services nix/so.libdb.dissent.service
-   '';
- 
--  vendorHash = "sha256-cA+rD7mbTYE+LqdLFFV8Li65wL2B5cUFwxWsMwNMRQg=";
-+  vendorHash = "sha256-unb/x7bzWWkr2zKioOarY2VdrGBiJq/mORsWifuulqQ=";
- 
-   meta = {
-     description = "Third-party Discord client designed for a smooth, native experience (formerly gtkcord4)";
+Yeah, I switched to «e.g.» myself a minute later. I do think that any network data needs a justification of trustworthiness, so an «e.g.» is a good thing unless we have a wide-ish category which is just as bad. I mean, rich enough implementations PDF & DOC(X) & XLS(X) & video containers probably _are_ as bad, but there are few examples who even try.

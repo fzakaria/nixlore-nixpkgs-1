@@ -1,38 +1,42 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] beets-unstable: 2.2.0-unstable-2025-03-12 -> 2.3.0
-Date: Thu, 08 May 2025 07:50:42 +0000
-Message-ID: <405156.patch.b2f01568422a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] beetsPackages.alternatives: 0.13.2 -> 0.13.3
+Date: Thu, 08 May 2025 07:50:43 +0000
+Message-ID: <405156.patch.b66fc213adad@nixpkgs.nixlore.dev>
 In-Reply-To: <405156@nixpkgs.nixlore.dev>
 References: <405156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405156/commits/b2f01568422aaacd1582923421d43550c79c5211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405156/commits/b66fc213adad6b7e250b95a148c1d93599183791
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/beets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/geigerzaehler/beets-alternatives/compare/refs/tags/v0.13.2...refs/tags/v0.13.3
 
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 75e57999059f..247c3a4a13eb 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -44,12 +44,12 @@ lib.makeExtensible (
+Changelog: https://github.com/geigerzaehler/beets-alternatives/blob/v0.13.3/CHANGELOG.md
+---
+ pkgs/tools/audio/beets/plugins/alternatives.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/beets/plugins/alternatives.nix b/pkgs/tools/audio/beets/plugins/alternatives.nix
+index 27b7011c3109..15599ce56c7a 100644
+--- a/pkgs/tools/audio/beets/plugins/alternatives.nix
++++ b/pkgs/tools/audio/beets/plugins/alternatives.nix
+@@ -8,14 +8,14 @@
  
-     beets-unstable = callPackage ./common.nix {
-       inherit python3Packages;
--      version = "2.2.0-unstable-2025-03-12";
-+      version = "2.3.0";
-       src = fetchFromGitHub {
-         owner = "beetbox";
-         repo = "beets";
--        rev = "670a3bcd17a46883c71cf07dd313fcd0dff4be9d";
--        hash = "sha256-hSY7FhpPL4poOY1/gqk7oLNgQ7KA/MJqx50xOLIP0QA=";
-+        rev = "250b0da900c095a09bedc1a0717381010c01a3c6";
-+        hash = "sha256-mH3m2O+q5Ys9DJD3ulmhViyf/VPEpHevjmNerVe327s=";
-       };
-     };
+ python3Packages.buildPythonApplication rec {
+   pname = "beets-alternatives";
+-  version = "0.13.2";
++  version = "0.13.3";
+   pyproject = true;
  
+   src = fetchFromGitHub {
+     repo = "beets-alternatives";
+     owner = "geigerzaehler";
+     tag = "v${version}";
+-    hash = "sha256-OoQsP+QVIOnSA4oy1a8JJ3VeCUS+GR8sPPOysvmRMqI=";
++    hash = "sha256-j56AzbpZFACXy5KqafE8PCC+zM6pXrxr/rWy9UjZPQg=";
+   };
+ 
+   nativeBuildInputs = [

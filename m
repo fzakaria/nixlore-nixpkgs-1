@@ -1,27 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] gnome48Extensions: init
-Date: Thu, 08 May 2025 17:34:07 +0000
-Message-ID: <403591.rc2080163166@nixpkgs.nixlore.dev>
-In-Reply-To: <403591.patch.cbf5af8d7fa4@nixpkgs.nixlore.dev>
-References: <403591@nixpkgs.nixlore.dev> <403591.patch.cbf5af8d7fa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.semver: init at 0.11.4
+Date: Thu, 08 May 2025 19:13:13 +0000
+Message-ID: <404014.r2826132388@nixpkgs.nixlore.dev>
+In-Reply-To: <404014@nixpkgs.nixlore.dev>
+References: <404014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403591#discussion_r2080163166
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404014#pullrequestreview-2826132388
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/README.md b/pkgs/desktops/gnome/extensions/README.md
-> @@ -1,26 +1,31 @@
-> [...]
-> +2. Update `all-packages.nix` accordingly. (grep for `gnomeExtensions`)
-> +3. Update `supported_versions` in `update-extensions.py`.
-> +4. Follow the [For everyday updates](#for-everyday-updates) section.
-> +
-> +#### For GNOME updates,
-> +
-> +1. Follow the [To package the extensions for new GNOME version](#to-package-the-extensions-for-new-gnome-version) section if required.
-> +2. Update `major_versions` variable in `./update-extensions.py`.
+Approved.
 
-This is now versions_to_merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404014`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushellPlugins.semver
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

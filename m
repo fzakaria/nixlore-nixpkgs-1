@@ -1,15 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: init at 0.0.1-alpha.5
-Date: Thu, 08 May 2025 18:54:40 +0000
-Message-ID: <405281.reopened.1746730480@nixpkgs.nixlore.dev>
-In-Reply-To: <405281@nixpkgs.nixlore.dev>
-References: <405281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: 3.4 -> 4.2
+Date: Thu, 08 May 2025 18:56:00 +0000
+Message-ID: <405103.r2826096768@nixpkgs.nixlore.dev>
+In-Reply-To: <405103@nixpkgs.nixlore.dev>
+References: <405103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405281
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405103#pullrequestreview-2826096768
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: linuxissuper <linuxissuper@users.noreply.github.com>

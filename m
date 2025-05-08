@@ -1,15 +1,37 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.6.6 -> 0.6.7
-Date: Thu, 08 May 2025 17:35:46 +0000
-Message-ID: <405302.merged.1746725746@nixpkgs.nixlore.dev>
-In-Reply-To: <405302@nixpkgs.nixlore.dev>
-References: <405302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brickstore: 2024.5.2 -> 2024.12.3
+Date: Thu, 08 May 2025 17:41:04 +0000
+Message-ID: <405293.r2825899865@nixpkgs.nixlore.dev>
+In-Reply-To: <405293@nixpkgs.nixlore.dev>
+References: <405293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405302
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405293#pullrequestreview-2825899865
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abffec4b6110af3c6c1bedd833140a28b74be34.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405293`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brickstore
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brickstore
+
+Reviewed-by: bryanhonof <bryanhonof@users.noreply.github.com>

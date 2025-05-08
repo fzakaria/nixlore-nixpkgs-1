@@ -1,27 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
-Date: Thu, 08 May 2025 11:03:48 +0000
-Message-ID: <405187.rc2079499476@nixpkgs.nixlore.dev>
-In-Reply-To: <405187.rc2079467565@nixpkgs.nixlore.dev>
-References: <405187@nixpkgs.nixlore.dev> <405187.rc2079467565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ray: 2.45.0 -> 2.46.0
+Date: Thu, 08 May 2025 11:05:08 +0000
+Message-ID: <405093.r2824767507@nixpkgs.nixlore.dev>
+In-Reply-To: <405093@nixpkgs.nixlore.dev>
+References: <405093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#discussion_r2079499476
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405093#pullrequestreview-2824767507
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -30,12 +30,23 @@ Before adding a new package, please consider the following questions:
-> [...]
->  
->  If any of these questions' answer is no, then you should probably not add the package.
->  
-> +Special care has to be taken with security-critical software components.
-> +* Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is not fit for nixpkgs
-> +* Any package depending on a known-vulnerable library should be considered carefully.
-> +* Web engines like chromium and gecko receive frequent updates. Any package which does not keep up-to-date web engines should be considered vulnerable.
-> +* (Web-)Services working on untrusted input should have a maintained and responsible upstream.
+Approved.
 
-We already have `For example:` at the end of the line. Imo it makes more sense to just add a bullet point for archive unpackers (a common source of untrusted input) to have a non-network example and call it a day
+LGTM
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>

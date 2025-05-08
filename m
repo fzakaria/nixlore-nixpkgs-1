@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma,prisma-engines: 6.6.0 -> 6.7.0
-Date: Thu, 08 May 2025 09:29:46 +0000
-Message-ID: <403801.merged.1746696586@nixpkgs.nixlore.dev>
-In-Reply-To: <403801@nixpkgs.nixlore.dev>
-References: <403801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: fix darwin build, use openvdb 12; openvdb_11: drop
+Date: Thu, 08 May 2025 09:41:14 +0000
+Message-ID: <403854.c2862420663@nixpkgs.nixlore.dev>
+In-Reply-To: <403854@nixpkgs.nixlore.dev>
+References: <403854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403801
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403854#issuecomment-2862420663
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f12271a929ca851fb93549f21e5ade6ba3bd3b8.
+@amarshall Hi! May I kindly request your attention again, as there have been no other reviews in the past 5 days?

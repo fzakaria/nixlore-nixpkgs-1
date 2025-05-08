@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charge-lnd: 0.2.13 -> 0.3.0
-Date: Thu, 08 May 2025 06:36:15 +0000
-Message-ID: <405138.patch.79b07e293543@nixpkgs.nixlore.dev>
-In-Reply-To: <405138@nixpkgs.nixlore.dev>
-References: <405138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kid3: enable build flag WITH_MP4V2
+Date: Thu, 08 May 2025 06:39:33 +0000
+Message-ID: <405139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405138/commits/79b07e29354359f599b17ef646afff70ee9b537e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405139
+X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/charge-lnd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Support for editing m4b chapters was added to kid3 with v3.9.2, but this feature requires the Mp4v2Metadata plugin, which is only built when WITH_MP4V2=ON is added to the build flags.
+https://invent.kde.org/multimedia/kid3/-/releases/v3.9.2
+https://docs.kde.org/trunk5/en/kid3/kid3/commands.html#mp4-chapters
+https://github.com/KDE/kid3/blob/master/INSTALL
 
-diff --git a/pkgs/by-name/ch/charge-lnd/package.nix b/pkgs/by-name/ch/charge-lnd/package.nix
-index 2defe92c7aa0..ba1b058ad1ba 100644
---- a/pkgs/by-name/ch/charge-lnd/package.nix
-+++ b/pkgs/by-name/ch/charge-lnd/package.nix
-@@ -7,13 +7,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "charge-lnd";
--  version = "0.2.13";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "accumulator";
-     repo = "charge-lnd";
-     tag = "v${version}";
--    hash = "sha256-mNU8bhiZqvYbNUU8vJNk9WbpAVrCTi9Fy3hlIpb06ac=";
-+    hash = "sha256-a/zIEA2oF1+BoZXk4YDWx69eVFSnANUE/F+ARI/VsXU=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405139
+base-commit: 16762245d811fdd74b417cc922223dc8eb741e8b

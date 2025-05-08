@@ -1,17 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter329: Unable to build apk
-Date: Wed, 07 May 2025 13:33:16 +0000
-Message-ID: <395096.c2858635974@nixpkgs.nixlore.dev>
-In-Reply-To: <395096@nixpkgs.nixlore.dev>
-References: <395096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.curl-cffi: 0.7.4 -> 0.10.0
+Date: Thu, 08 May 2025 12:49:17 +0000
+Message-ID: <395466.c2862940099@nixpkgs.nixlore.dev>
+In-Reply-To: <395466@nixpkgs.nixlore.dev>
+References: <395466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395096#issuecomment-2858635974
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395466#issuecomment-2862940099
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, thank you.
-Here is my commit if it can help someone.
-https://github.com/onyx-lyon1/onyx/commit/0e499df9916320d7b306e2ff8f6c10ccbf44d690
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2364

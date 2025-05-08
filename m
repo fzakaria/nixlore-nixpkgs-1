@@ -1,17 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
-Date: Thu, 08 May 2025 15:49:07 +0000
-Message-ID: <404973.rc2079996502@nixpkgs.nixlore.dev>
-In-Reply-To: <404973.rc2079986173@nixpkgs.nixlore.dev>
-References: <404973@nixpkgs.nixlore.dev> <404973.rc2079986173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
+Date: Thu, 08 May 2025 15:56:25 +0000
+Message-ID: <404938.c2863554233@nixpkgs.nixlore.dev>
+In-Reply-To: <404938@nixpkgs.nixlore.dev>
+References: <404938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2079996502
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2863554233
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+> Also:
+> 
+> this patch should fix the duplication issue without my fix PR:
 
-It is partially a result of https://github.com/NixOS/nixpkgs/pull/404686 in the sense that now we add elements of `packages/` to the package set unconditionally (which is more consistent than filtering imo). I'ma just mark it unsupported
+Nevermind, doesn't work...

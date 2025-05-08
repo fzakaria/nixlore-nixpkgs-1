@@ -1,21 +1,34 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "ilsubyeega" <ilsubyeega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.image: 2.16.0 -> 2.16.1
-Date: Thu, 08 May 2025 03:21:50 +0000
-Message-ID: <404026.r2823700220@nixpkgs.nixlore.dev>
-In-Reply-To: <404026@nixpkgs.nixlore.dev>
-References: <404026@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Dev Edition: Fails to set WM_CLASS correctly
+Date: Thu, 08 May 2025 04:03:31 +0000
+Message-ID: <404018.c2861682062@nixpkgs.nixlore.dev>
+In-Reply-To: <404018@nixpkgs.nixlore.dev>
+References: <404018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404026#pullrequestreview-2823700220
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404018#issuecomment-2861682062
+X-GitHub-Login: ilsubyeega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On `firefox-devedition-bin` @ `master` branch, `MOZ_APP_REMOTINGNAME="firefox-developer-edition" firefox-developer-edition` works for me. 
 
-Passes all built-in unit tests with Octave 9.4.0. 3 tests fail due to "Insufficient GL support on my system."
+Just in case, While `firefox-devedition` creates a `firefox-devedition` binary, `firefox-devedition-bin` creates a `firefox-developer-edition` binary.
 
-Same story on Octave 10.1.0.
+```bash
+[sob@t14:/tmp/f]$ nix build nixpkgs#firefox-devedition --out-link firefox-devedition -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz
+[sob@t14:/tmp/f]$ nix build nixpkgs#firefox-devedition-bin --out-link firefox-devedition-bin -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz
 
-Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
+[sob@t14:/tmp/f]$ cat firefox-devedition/lib/firefox/application.ini | grep RemotingName
+RemotingName=firefox-dev
+
+[sob@t14:/tmp/f]$ cat firefox-devedition-bin/lib/firefox-bin-138.0b9/application.ini | grep RemotingName
+RemotingName=firefox-dev
+
+[sob@t14:/tmp/f]$ ls firefox-devedition/bin
+firefox-devedition
+
+[sob@t14:/tmp/f]$ ls firefox-devedition-bin/bin
+firefox-developer-edition
+```

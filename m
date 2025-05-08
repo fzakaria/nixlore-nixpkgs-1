@@ -1,29 +1,26 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kexec-tools: Set meta.mainProgram to kexec
-Date: Thu, 08 May 2025 20:52:51 +0000
-Message-ID: <405362.patch.1eb817538f92@nixpkgs.nixlore.dev>
-In-Reply-To: <405362@nixpkgs.nixlore.dev>
-References: <405362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-staging: 0.82.1 -> 0.82.2
+Date: Thu, 08 May 2025 20:52:57 +0000
+Message-ID: <405292.rc2080450934@nixpkgs.nixlore.dev>
+In-Reply-To: <405292.patch.8060c454233e@nixpkgs.nixlore.dev>
+References: <405292@nixpkgs.nixlore.dev> <405292.patch.8060c454233e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405362/commits/1eb817538f92fa843229fc027c114dd22ecd2a7f
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405292#discussion_r2080450934
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/kexec-tools/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -31,14 +31,14 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "dosbox-staging";
+> -  version = "0.82.1";
+> +  version = "0.82.2";
+>    shortRev = "13441a2";
 
-diff --git a/pkgs/by-name/ke/kexec-tools/package.nix b/pkgs/by-name/ke/kexec-tools/package.nix
-index f546ac0e3747..480503252afc 100644
---- a/pkgs/by-name/ke/kexec-tools/package.nix
-+++ b/pkgs/by-name/ke/kexec-tools/package.nix
-@@ -62,5 +62,6 @@ stdenv.mkDerivation rec {
-       "sparc64-linux"
-     ];
-     license = licenses.gpl2Only;
-+    mainProgram = "kexec";
-   };
- }
+```suggestion
+  shortRev = "050f688";
+```

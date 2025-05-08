@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 0.2.101 -> 0.2.105
-Date: Thu, 08 May 2025 20:32:28 +0000
-Message-ID: <404997.merged.1746736348@nixpkgs.nixlore.dev>
-In-Reply-To: <404997@nixpkgs.nixlore.dev>
-References: <404997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: 10.1.11 -> 10.2.0
+Date: Thu, 08 May 2025 20:33:08 +0000
+Message-ID: <404984.r2826300900@nixpkgs.nixlore.dev>
+In-Reply-To: <404984@nixpkgs.nixlore.dev>
+References: <404984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404984#pullrequestreview-2826300900
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9213e25c042cde875ae8bbb60f76c310df198b6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

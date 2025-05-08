@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autobrr: 1.61.0 -> 1.62.0
-Date: Thu, 08 May 2025 02:57:59 +0000
-Message-ID: <405045.c2861466930@nixpkgs.nixlore.dev>
-In-Reply-To: <405045@nixpkgs.nixlore.dev>
-References: <405045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.io: 2.6.4 -> 2.7.0
+Date: Thu, 08 May 2025 03:03:36 +0000
+Message-ID: <404899.r2823683042@nixpkgs.nixlore.dev>
+In-Reply-To: <404899@nixpkgs.nixlore.dev>
+References: <404899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405045#issuecomment-2861466930
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404899#pullrequestreview-2823683042
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Passes all built-in unit tests with Octave 10.1.0.
+
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>

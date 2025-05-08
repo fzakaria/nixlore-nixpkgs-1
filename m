@@ -1,22 +1,29 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripe-atlas-tools: fix build
-Date: Thu, 08 May 2025 09:35:23 +0000
-Message-ID: <404607.rc2079318845@nixpkgs.nixlore.dev>
-In-Reply-To: <404607.rc2075269539@nixpkgs.nixlore.dev>
-References: <404607@nixpkgs.nixlore.dev> <404607.rc2075269539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freewheeling: fix build
+Date: Thu, 08 May 2025 09:42:46 +0000
+Message-ID: <404620.rc2079331009@nixpkgs.nixlore.dev>
+In-Reply-To: <404620.rc2078510108@nixpkgs.nixlore.dev>
+References: <404620@nixpkgs.nixlore.dev> <404620.rc2078510108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404607#discussion_r2079318845
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404620#discussion_r2079331009
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ripe-atlas-tools/package.nix b/pkgs/by-name/ri/ripe-atlas-tools/package.nix
-> @@ -59,6 +59,8 @@ python3.pkgs.buildPythonApplication rec {
+> diff --git a/pkgs/by-name/fr/freewheeling/package.nix b/pkgs/by-name/fr/freewheeling/package.nix
+> @@ -54,20 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    libX11
+> +    nettle
 >    ];
->  
->    disabledTests = [
-> +    # Disable this test because on Python >= 3.12 it fails due to argparse changes https://github.com/python/cpython/pull/124578
+> -  env.NIX_CFLAGS_COMPILE = toString (
+> -    makeSDLFlags [
+> -      SDL
+> -      SDL_ttf
+> -      SDL_gfx
 
-Documented in https://github.com/RIPE-NCC/ripe-atlas-tools/pull/248.
+> These dependencies still exist, but are now being located by `pkg-config`. Afaict, only gnutls was actually unused.
+
+Correct. `gnutls` was swapped against `nettle` upstream, which still was working since `nettle` is a dependency of `gnutls`.

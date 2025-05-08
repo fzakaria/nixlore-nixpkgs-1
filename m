@@ -1,21 +1,18 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/i18n: non UTF-8 locales are broken
-Date: Thu, 08 May 2025 09:11:48 +0000
-Message-ID: <404758.c2862330912@nixpkgs.nixlore.dev>
-In-Reply-To: <404758@nixpkgs.nixlore.dev>
-References: <404758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
+Date: Thu, 08 May 2025 09:13:10 +0000
+Message-ID: <404906.r2824386193@nixpkgs.nixlore.dev>
+In-Reply-To: <404906@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404758#issuecomment-2862330912
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#pullrequestreview-2824386193
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But for now, you could still use supportedLocales
-
-That's what I was doing, I tried switching because nix was yelling at me for it and promptly ran into this issue.
-
-The "magic" that's trying to "fix" locale names should really be deleted entirely, and the sooner it happens, the better.
-
-As it is it only makes things confusing since the error message already gives you the full list of *exact* spellings of valid locales and now copying even an UTF-8 variant directly from that list ends up being wrong (it gets turned into e.g. `en_US.UTF-8/UTF-8/UTF-8`). The main difference is that it's *possible* to specify UTF-8 locales by stripping out the `/UTF-8`, but not locales with other encodings.
+True, good catch. Let's please use separate commits for the different changes:
+1. slack: 4.42.120 -> 4.44.59
+2. slack: remove redundant conditional, replace -> replace-fail
+3. slack: autoformat

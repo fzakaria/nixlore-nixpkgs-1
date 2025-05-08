@@ -1,19 +1,27 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "elsirion" <elsirion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/stunnel: No way to specify SNI configurations for servers
-Date: Tue, 06 May 2025 16:02:48 +0000
-Message-ID: <397835.c2855132277@nixpkgs.nixlore.dev>
-In-Reply-To: <397835@nixpkgs.nixlore.dev>
-References: <397835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: 0.5.1 -> 0.7.1
+Date: Thu, 08 May 2025 08:50:11 +0000
+Message-ID: <397967.rc2079211036@nixpkgs.nixlore.dev>
+In-Reply-To: <397967.patch.c0f52c28cd35@nixpkgs.nixlore.dev>
+References: <397967@nixpkgs.nixlore.dev> <397967.patch.c0f52c28cd35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397835#issuecomment-2855132277
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397967#discussion_r2079211036
+X-GitHub-Login: elsirion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I found a workaround; explicitly setting `accept` to `null` in the service entry will do the Right Thing for SNI.
+> diff --git a/nixos/modules/services/networking/fedimintd.nix b/nixos/modules/services/networking/fedimintd.nix
+> @@ -49,49 +49,83 @@ let
+> [...]
+> +          };
+> +        };
+> +        ui = {
+> +          openFirewall = mkOption {
+> +            type = types.bool;
+> +            default = false;
+> +            description = "Opens TCP port in firewall for built-in UI";
+> +          };
 
-Do you want to create a PR to fix this? I think either documenting this behavior or making `accept` optional / default-null is probably fine too?
-
-FWIW, I have not used this module in ages and would gladly give up maintainership.
+I wonder if that's a useful option given that the proper way to expose  the UI is via the `nginx` option and not by directly opening the port to an unencrypted web service.

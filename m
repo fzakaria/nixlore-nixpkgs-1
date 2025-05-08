@@ -1,15 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Wed, 07 May 2025 14:56:02 +0000
-Message-ID: <367248.c2858925790@nixpkgs.nixlore.dev>
-In-Reply-To: <367248@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp2il: init at 2022.1.0-pre-release.19
+Date: Thu, 08 May 2025 14:56:00 +0000
+Message-ID: <367555.c2863351488@nixpkgs.nixlore.dev>
+In-Reply-To: <367555@nixpkgs.nixlore.dev>
+References: <367555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2858925790
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367555#issuecomment-2863351488
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @JulienMalka !
+> This package failed to build on my `aarch64-darwin` machine
+
+Fixed the build on darwin, but it can still crash at runtime when you try to do something that needs capstone, because `buildDotnetModule`'s `runtimeDeps` doesn't work there.

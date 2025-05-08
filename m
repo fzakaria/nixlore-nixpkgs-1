@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: 2.1.2 -> 2.1.3
-Date: Thu, 08 May 2025 16:59:49 +0000
-Message-ID: <404614.merged.1746723589@nixpkgs.nixlore.dev>
-In-Reply-To: <404614@nixpkgs.nixlore.dev>
-References: <404614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armagetronad: update trunk to fix protobuf compile (ZHF fix)
+Date: Thu, 08 May 2025 17:15:07 +0000
+Message-ID: <404838.merged.1746724507@nixpkgs.nixlore.dev>
+In-Reply-To: <404838@nixpkgs.nixlore.dev>
+References: <404838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404614
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404838
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8721485540f865ee6874d29f67ebab01fb47e608.
+Merged into master as c7ea289e5fd8766835ac9285508ad4b1ef95f872.

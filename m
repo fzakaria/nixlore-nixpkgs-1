@@ -1,73 +1,28 @@
-From: "PhiliPdB" <phlpdbrn@gmail.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awacs: unbreak, modernize
-Date: Thu, 08 May 2025 17:57:57 +0000
-Message-ID: <405314.patch.7940544efbe4@nixpkgs.nixlore.dev>
-In-Reply-To: <405314@nixpkgs.nixlore.dev>
-References: <405314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: init module
+Date: Thu, 08 May 2025 17:59:07 +0000
+Message-ID: <405306.c2863846253@nixpkgs.nixlore.dev>
+In-Reply-To: <405306@nixpkgs.nixlore.dev>
+References: <405306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405314/commits/7940544efbe442aeca01a408166d5284681a9d43
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405306#issuecomment-2863846253
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unbreak by adding pytestCheckHook
----
- .../python-modules/awacs/default.nix          | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+# When PR will be ready for review/merge
 
-diff --git a/pkgs/development/python-modules/awacs/default.nix b/pkgs/development/python-modules/awacs/default.nix
-index c669c94f3056..e19d947907f0 100644
---- a/pkgs/development/python-modules/awacs/default.nix
-+++ b/pkgs/development/python-modules/awacs/default.nix
-@@ -3,35 +3,37 @@
-   buildPythonPackage,
-   fetchPypi,
-   pythonOlder,
--  python,
--  typing-extensions,
-+  setuptools,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "awacs";
-   version = "2.5.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-mdU88KH1bxsJROG70tS2FYvRSrlHlBK9GKxR4gg1OFw=";
-   };
- 
--  propagatedBuildInputs = lib.lists.optionals (pythonOlder "3.8") [ typing-extensions ];
--
--  checkPhase = ''
--    ${python.interpreter} -m unittest discover
--  '';
-+  build-system = [
-+    setuptools
-+  ];
- 
-   pythonImportsCheck = [ "awacs" ];
- 
--  meta = with lib; {
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-     description = "AWS Access Policy Language creation library";
-     homepage = "https://github.com/cloudtools/awacs";
-     changelog = "https://github.com/cloudtools/awacs/blob/${version}/CHANGELOG.md";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ jlesquembre ];
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ jlesquembre ];
-   };
- }
+- [X] Add base NixOS module options: enable/disable, ability to specify a package and xremap settings
+- [X] Add a basic test that checks xremap behavior with no features enabled
+- [ ] Add option to specify the features of xremap (i.e. ability to select one and only one of `[gnome kde wlroots hyprland x11]`
+- [ ] For features that cannot be run as a system-wide service (at least KDE, based on experiments -- also gnome and wlroots. Maybe hyprland.): either design a user-mode service similar to [user-service.nix](https://github.com/xremap/nix-flake/blob/master/modules/user-service.nix) or tell the user how to create the service and raise a warning. Or find some other mechanism.
+- [ ] `x11`: revisit the upstream recommendation to add `xhost +SI:localuser:root`; check for similar entries in nixpkgs codebase
+- [ ] Implement options to pass command line flags to the service (`extraArgs`)
+- [ ] Review issues in the [flake repo](https://github.com/xremap/nix-flake/issues) to make sure I didn't miss anything
+- [ ] Add configuration example
+
+# Stretch goals
+- [ ] Additional systemd hardening
+- [ ] Tests for as many options permutations as feasible

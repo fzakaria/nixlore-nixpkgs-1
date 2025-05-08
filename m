@@ -1,76 +1,67 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.coredis: switch to pypa builder
-Date: Thu, 08 May 2025 17:20:41 +0000
-Message-ID: <405304.patch.5aa2d4383e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.coredis: refactor
+Date: Thu, 08 May 2025 17:20:42 +0000
+Message-ID: <405304.patch.381624849761@nixpkgs.nixlore.dev>
 In-Reply-To: <405304@nixpkgs.nixlore.dev>
 References: <405304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405304/commits/5aa2d4383e50dd633fe0fcd1376092bd7e7a3e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405304/commits/381624849761a493851d28cbd72f208c82be5efb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coredis/default.nix        | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/coredis/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/coredis/default.nix b/pkgs/development/python-modules/coredis/default.nix
-index 46a27313612d..5753cb7327d8 100644
+index 5753cb7327d8..5f4f4c6c24ae 100644
 --- a/pkgs/development/python-modules/coredis/default.nix
 +++ b/pkgs/development/python-modules/coredis/default.nix
-@@ -2,21 +2,25 @@
-   lib,
-   async-timeout,
-   buildPythonPackage,
-+  setuptools,
-+  versioneer,
-   deprecated,
-   fetchFromGitHub,
-+  packaging,
-   pympler,
+@@ -11,7 +11,6 @@
    pytest-asyncio,
    pytest-lazy-fixtures,
    pytestCheckHook,
-   pythonOlder,
+-  pythonOlder,
    redis,
-+  typing-extensions,
+   typing-extensions,
    wrapt,
- }:
- 
- buildPythonPackage rec {
-   pname = "coredis";
+@@ -22,11 +21,9 @@ buildPythonPackage rec {
    version = "4.22.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -28,14 +32,25 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "alisaifee";
+-    repo = pname;
++    repo = "coredis";
+     tag = version;
+     hash = "sha256-EMiZkKUcVbinWtYimNSQ715PH7pCrXpNKqseLFCu/48=";
    };
- 
-   postPatch = ''
-+    sed -i '/mypy==/d' pyproject.toml
-+    sed -i '/packaging/d' pyproject.toml
-+    sed -i '/pympler/d' pyproject.toml
-+    sed -i '/types_deprecated/d' pyproject.toml
+@@ -37,7 +34,7 @@ buildPythonPackage rec {
+     sed -i '/pympler/d' pyproject.toml
+     sed -i '/types_deprecated/d' pyproject.toml
      substituteInPlace pytest.ini \
-       --replace "-K" ""
+-      --replace "-K" ""
++      --replace-fail "-K" ""
    '';
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
-+
-+  dependencies = [
-     async-timeout
-     deprecated
-+    packaging
-     pympler
-+    typing-extensions
-     wrapt
+   build-system = [
+@@ -71,11 +68,11 @@ buildPythonPackage rec {
+     "tests/test_utils.py"
    ];
  
+-  meta = with lib; {
++  meta = {
+     description = "Async redis client with support for redis server, cluster & sentinel";
+     homepage = "https://github.com/alisaifee/coredis";
+     changelog = "https://github.com/alisaifee/coredis/blob/${src.tag}/HISTORY.rst";
+-    license = licenses.mit;
+-    teams = [ teams.wdz ];
++    license = lib.licenses.mit;
++    teams = [ lib.teams.wdz ];
+   };
+ }

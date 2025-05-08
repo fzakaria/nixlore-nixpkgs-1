@@ -1,15 +1,26 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.50.4 -> 0.50.5
-Date: Thu, 08 May 2025 16:42:37 +0000
-Message-ID: <405278.merged.1746722557@nixpkgs.nixlore.dev>
-In-Reply-To: <405278@nixpkgs.nixlore.dev>
-References: <405278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brickstore: 2024.5.2 -> 2024.12.3
+Date: Thu, 08 May 2025 16:43:22 +0000
+Message-ID: <405293.c2863675782@nixpkgs.nixlore.dev>
+In-Reply-To: <405293@nixpkgs.nixlore.dev>
+References: <405293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405278
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405293#issuecomment-2863675782
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f2136368a87e0e99b08f01863b6c9c266fcab69.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405293`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brickstore

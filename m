@@ -1,69 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgresql: remove recoveryConfig option
-Date: Thu, 08 May 2025 10:15:31 +0000
-Message-ID: <405186.patch.7d0363742c49@nixpkgs.nixlore.dev>
-In-Reply-To: <405186@nixpkgs.nixlore.dev>
-References: <405186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/README: Document security expectations for new packages
+Date: Thu, 08 May 2025 10:16:50 +0000
+Message-ID: <405187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405186/commits/7d0363742c496b33c202895c54cee5f46b23d9a0
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since v12, PostgreSQL doesn't support recovery.conf anymore and fails to
-start up when this option is set:
+Motivation: Many package additions add unmaintained or otherwise problematic packages. Many additions for browser forks, questionable encryption libraries or 10+ years unmaintained software exist. These are frequently closed, but the expectations are not actually visibly documented.
 
-  FATAL:  using recovery command file "recovery.conf" is not supported
+## Things done
 
-This is documented at:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://www.postgresql.org/docs/current/recovery-config.html
 ---
- .../modules/services/databases/postgresql.nix  | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 99f36d85a943..abcb704b887a 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -90,6 +90,12 @@ in
-       "extraConfig"
-     ] "Use services.postgresql.settings instead.")
- 
-+    (mkRemovedOptionModule [
-+      "services"
-+      "postgresql"
-+      "recoveryConfig"
-+    ] "PostgreSQL v12+ doesn't support recovery.conf.")
-+
-     (mkRenamedOptionModule
-       [ "services" "postgresql" "logLinePrefix" ]
-       [ "services" "postgresql" "settings" "log_line_prefix" ]
-@@ -588,14 +594,6 @@ in
-         '';
-       };
- 
--      recoveryConfig = mkOption {
--        type = types.nullOr types.lines;
--        default = null;
--        description = ''
--          Contents of the {file}`recovery.conf` file.
--        '';
--      };
--
-       superUser = mkOption {
-         type = types.str;
-         default = "postgres";
-@@ -741,10 +739,6 @@ in
-         fi
- 
-         ln -sfn "${configFile}/postgresql.conf" "${cfg.dataDir}/postgresql.conf"
--        ${optionalString (cfg.recoveryConfig != null) ''
--          ln -sfn "${pkgs.writeText "recovery.conf" cfg.recoveryConfig}" \
--            "${cfg.dataDir}/recovery.conf"
--        ''}
-       '';
- 
-       # Wait for PostgreSQL to be ready to accept connections.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405187
+base-commit: dfb8bf17cffee5625f0afcd04b4b4ff43066793a

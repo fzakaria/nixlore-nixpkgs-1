@@ -1,21 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rustPlatform.importCargoLock:_prevent_failure_l?= =?utf-8?q?inking_to_crates_that_=E2=80=A6?=
-Date: Thu, 08 May 2025 08:12:08 +0000
-Message-ID: <405158.r2824194243@nixpkgs.nixlore.dev>
-In-Reply-To: <405158@nixpkgs.nixlore.dev>
-References: <405158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11]: ci/eval/compare: support optional byName argument
+Date: Thu, 08 May 2025 08:12:37 +0000
+Message-ID: <405159.rc2079146193@nixpkgs.nixlore.dev>
+In-Reply-To: <405159.rc2079141167@nixpkgs.nixlore.dev>
+References: <405159@nixpkgs.nixlore.dev> <405159.rc2079141167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405158#pullrequestreview-2824194243
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405159#discussion_r2079146193
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+> @@ -41,15 +45,25 @@ let
+> [...]
+>    relevantFilenames =
+>      drv:
+>      (lib.lists.unique (
+>        builtins.map (pos: lib.strings.removePrefix (toString ../..) pos.file) (
+>          builtins.filter (x: x != null) [
+> -          (builtins.unsafeGetAttrPos "maintainers" (drv.meta or { }))
+> +          ((drv.meta or { }).maintainersPosition or null)
+> +          ((drv.meta or { }).teamsPosition or null)
 
-In general this looks good!
-
-Would it be possible for you to add a test for this behavior? See `pkgs/build-support/rust/test/import-cargo-lock`.
-
-Also, please rebase to staging (but we can also do that pre-merge, to make it easier for you to hack on it).
+Ah right. I was blinded by all the `or`, assuming it would at least not break. But it would not find the position of the maintainers attr anymore.

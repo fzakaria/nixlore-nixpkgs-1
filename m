@@ -1,32 +1,61 @@
-From: "wanderer" <martin@becze.org>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipfs-cluster service: regenerate config on change
-Date: Thu, 08 May 2025 12:31:56 +0000
-Message-ID: <405223.patch.23c867072d5f@nixpkgs.nixlore.dev>
-In-Reply-To: <405223@nixpkgs.nixlore.dev>
-References: <405223@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_amdvlk_2025.Q1.3_=E2=86=92_2025.Q2.1?=
+Date: Thu, 08 May 2025 12:41:23 +0000
+Message-ID: <405224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405223/commits/23c867072d5f9f0571f41c95382f68589d52f0e3
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405224
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added -f option to force overwriting the config when generating it. With out this future change to the service module will not end up in the config, since it wont be written
----
- nixos/modules/services/network-filesystems/ipfs-cluster.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-index 4e7db74930cb..933133743eed 100644
---- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-+++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -88,7 +88,7 @@ in
- 
-       serviceConfig = {
-         ExecStart = [
--          "${lib.getExe' pkgs.ipfs-cluster "ipfs-cluster-service"} init --consensus ${cfg.consensus} ${initFlags}"
-+          "${lib.getExe' pkgs.ipfs-cluster "ipfs-cluster-service"} init --consensus ${cfg.consensus} ${initFlags} -f"
-         ];
-         Type = "oneshot";
-         RemainAfterExit = true;
+- Unstable (25.05)
+
+### Package name
+
+amdvlk
+
+### Upstream version
+
+2025.Q2.1
+
+### Nixpkgs version
+
+2025.Q1.3
+
+### Changelog
+
+https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2025.Q2.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@Flakebi 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/405224

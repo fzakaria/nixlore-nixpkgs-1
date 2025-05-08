@@ -1,49 +1,43 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mastodon: add option elasticsearch.prefix
+Subject: [PATCH 1/1] deepin.deepin-system-monitor: 6.5.0 -> 6.5.4
 Date: Thu, 08 May 2025 09:47:27 +0000
-Message-ID: <405178.patch.8b470479ced2@nixpkgs.nixlore.dev>
-In-Reply-To: <405178@nixpkgs.nixlore.dev>
-References: <405178@nixpkgs.nixlore.dev>
+Message-ID: <405179.patch.80fb4ff98b93@nixpkgs.nixlore.dev>
+In-Reply-To: <405179@nixpkgs.nixlore.dev>
+References: <405179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405178/commits/8b470479ced27565947cd209ec38640e4467f7b1
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405179/commits/80fb4ff98b93a46d6ac7f72cc3f53bf7165176f4
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mastodon.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+6.5.1 appears to fix a security issue reported by the
+openSUSE security team.
+https://security.opensuse.org/2025/05/07/deepin-desktop-removal.html#2024-09-02-deepin-system-monitor-added-d-bus-service-and-new-polkit-actions
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 80352fc4c920..da6a09a00101 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -55,6 +55,9 @@ let
-     // lib.optionalAttrs cfg.smtp.authenticate { SMTP_LOGIN = cfg.smtp.user; }
-     // lib.optionalAttrs (cfg.elasticsearch.host != null) { ES_HOST = cfg.elasticsearch.host; }
-     // lib.optionalAttrs (cfg.elasticsearch.host != null) { ES_PORT = toString cfg.elasticsearch.port; }
-+    // lib.optionalAttrs (cfg.elasticsearch.host != null && cfg.elasticsearch.prefix != null) {
-+      ES_PREFIX = cfg.elasticsearch.prefix;
-+    }
-     // lib.optionalAttrs (cfg.elasticsearch.host != null) { ES_PRESET = cfg.elasticsearch.preset; }
-     // lib.optionalAttrs (cfg.elasticsearch.user != null) { ES_USER = cfg.elasticsearch.user; }
-     // cfg.extraConfig;
-@@ -670,6 +673,16 @@ in
-           default = 9200;
-         };
+https://github.com/linuxdeepin/deepin-system-monitor/blob/6.5.4/debian/changelog
+---
+ pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix b/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
+index 1b89d3f46d6f..08ef482ed783 100644
+--- a/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
++++ b/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
+@@ -24,13 +24,13 @@
  
-+        prefix = lib.mkOption {
-+          description = ''
-+            If provided, adds a prefix to indexes in Elasticsearch. This allows to use the same
-+            Elasticsearch cluster between different projects or Mastodon servers.
-+          '';
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          example = "mastodon";
-+        };
-+
-         preset = lib.mkOption {
-           description = ''
-             It controls the ElasticSearch indices configuration (number of shards and replica).
+ stdenv.mkDerivation rec {
+   pname = "deepin-system-monitor";
+-  version = "6.5.0";
++  version = "6.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-UOF0/RBceuRX6AtI1p5qqHhbRDAhA7i0+seOrkAFFgI=";
++    hash = "sha256-xLlWQaoKC+/jgDD9sBikh5Z1QqDuCFcMulo0vqxJM7k=";
+   };
+ 
+   postPatch = ''

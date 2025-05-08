@@ -1,39 +1,47 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrsync: unstable-2022-05-08 -> unstable-2025-01-27
-Date: Thu, 08 May 2025 06:24:00 +0000
-Message-ID: <405134.patch.b05c5664a077@nixpkgs.nixlore.dev>
-In-Reply-To: <405134@nixpkgs.nixlore.dev>
-References: <405134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.167.0 -> 3.168.0
+Date: Thu, 08 May 2025 06:25:23 +0000
+Message-ID: <405135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405134/commits/b05c5664a0771b368386bfab5aeb9ffb01368fb5
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405135
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openrsync/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+http://github.com/pulumi/pulumi/compare/v3.167.0...v3.168.0
 
-diff --git a/pkgs/by-name/op/openrsync/package.nix b/pkgs/by-name/op/openrsync/package.nix
-index 639ffeec28ab..bd7df3bcd42b 100644
---- a/pkgs/by-name/op/openrsync/package.nix
-+++ b/pkgs/by-name/op/openrsync/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation {
-   pname = "openrsync";
--  version = "unstable-2022-05-08";
-+  version = "unstable-2025-01-27";
- 
-   src = fetchFromGitHub {
-     owner = "kristapsdz";
-     repo = "openrsync";
--    rev = "f50d0f8204ea18306a0c29c6ae850292ea826995";
--    hash = "sha256-4tygoCQGIM0wqLfdWp55/oOPhD3lPUuTd9/LXQAASXU=";
-+    rev = "a257c0f495af2b5ee6b41efc6724850a445f87ed";
-+    hash = "sha256-pc1lo8d5FY8/1K2qUWzSlrSnA7jnRg4FQRyHqC8I38k=";
-   };
- 
-   # Uses oconfigure
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405135
+base-commit: 16762245d811fdd74b417cc922223dc8eb741e8b

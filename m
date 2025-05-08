@@ -1,113 +1,74 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: init at 0.0.1-alpha.5
-Date: Thu, 08 May 2025 15:15:34 +0000
-Message-ID: <405281.patch.73c6a4b92a8a@nixpkgs.nixlore.dev>
-In-Reply-To: <405281@nixpkgs.nixlore.dev>
-References: <405281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet: expose update.sh under generate-dotnet-sdk
+Date: Thu, 08 May 2025 15:17:29 +0000
+Message-ID: <405282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405281/commits/73c6a4b92a8a75d6ccd04aaed6921507a8e29d7d
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405282
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/ty/package.nix | 88 ++++++++++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
- create mode 100644 pkgs/by-name/ty/ty/package.nix
+Problem in short:
+- when I try to combine unwrapped (e.g. `dotnetCorePackages.sdk_8_0-bin.unwrapped`) dotnet sdks they don't have `nix-support` folder and `combinePackages` crashes because we try to copy non-existing folder
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-new file mode 100644
-index 000000000000..80338e0caf61
---- /dev/null
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  installShellFiles,
-+
-+  buildPackages,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ty";
-+  version = "0.0.1-alpha.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "astral-sh";
-+    repo = "ty";
-+    tag = finalAttrs.version;
-+    fetchSubmodules = true;
-+    hash = "sha256-F3q6IpS7dk0jISG+aREKpPxwWHO5UdSfslOnclYa0R8=";
-+  };
-+
-+  # For Darwin platforms, remove the integration test for file notifications,
-+  # as these tests fail in its sandboxes.
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    rm ${finalAttrs.cargoRoot}/crates/ty/tests/file_watching.rs
-+  '';
-+
-+  cargoRoot = "ruff";
-+  buildAndTestSubdir = finalAttrs.cargoRoot;
-+
-+  cargoBuildFlags = [ "--package=ty" ];
-+
-+  cargoHash = "sha256-NXhO+xYHCz269jxEuiB8yMgaX21Z8wAySVl9XOc7W60=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  # `ty`'s tests use `insta-cmd`, which depends on the structure of the `target/` directory,
-+  # and also fails to find the environment variable `$CARGO_BIN_EXE_ty`, which leads to tests failing.
-+  # Instead, we specify the path ourselves and forgo the lookup.
-+  # As the patches occur solely in test code, they have no effect on the packaged `ty` binary itself.
-+  #
-+  # `stdenv.hostPlatform.rust.cargoShortTarget` is taken from `cargoSetupHook`'s `installPhase`,
-+  # which constructs a path as below to reference the built binary.
-+  preCheck = ''
-+    export CARGO_BIN_EXE_ty="$PWD"/target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/ty
-+  '';
-+
-+  # All the packages referenced in `crates/ty/README.md`, plus `crates/ty` itself.
-+  cargoTestFlags = [
-+    "--package=ty" # CLI tests; file-watching tests only on Linux platforms
-+    "--package=ty_python_semantic" # core type checking tests
-+    "--package=ty_test" # test framework tests
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
-+    let
-+      emulator = stdenv.hostPlatform.emulator buildPackages;
-+    in
-+    ''
-+      installShellCompletion --cmd ty \
-+        --bash <(${emulator} $out/bin/ty generate-shell-completion bash) \
-+        --fish <(${emulator} $out/bin/ty generate-shell-completion fish) \
-+        --zsh <(${emulator} $out/bin/ty generate-shell-completion zsh)
-+    ''
-+  );
-+
-+  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
-+  };
-+
-+  meta = {
-+    description = "Extremely fast Python type checker and language server, written in Rust";
-+    homepage = "https://github.com/astral-sh/ty";
-+    changelog = "https://github.com/astral-sh/ty/blob/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    mainProgram = "ty";
-+    maintainers = [ lib.maintainers.bengsparks ];
-+  };
-+})
+Solution:
+- check if nix-support exists before copying
+
+Longer explanation:
+I maintain my own repo of dotnet SDKs for nixos. Mainly because updates on nixpkgs are too slow and sometimes I just need version X.Y.Z as soon as it's released.
+I create my packages using something like this:
+```nix
+  makeDotnetSdk =
+    orig: version: url:
+    orig.overrideAttrs (oldAttrs: {
+      inherit version;
+      src = fetchurl url;
+    });
+
+makeDotnetSdk dotnetCorePackages.sdk_8_0-bin.unwrapped "9.0.203" {
+    url = "https://dotnetcli.azureedge.net/dotnet/Sdk/9.0.203/dotnet-sdk-9.0.203-osx-x64.tar.gz";
+    sha256 = "0nh6zgp85ch54cl7hqxhqzg9awgaz55yxsdzffxgab57vqyvl7qn";
+  };
+```
+SDKs created that way work fine for me, but they don't contain `nix-support` folder. As said above, when using combinePackages on those (or just on plain `dotnetCorePackages.sdk_8_0-bin.unwrapped`), I cannot combine them due to script crashing when trying to copy nix-support.
+
+This PR solves this issue
+
+EDIT:
+The aim of this PR changed after the discussion below. Now it's about exposing the internal `update.sh` script to be able to generate input files for `buildDotnetSdk` outside of nixpkgs since `buildDotnetSdk` is already exposed but (according to my knowledge) there's no "exposed" way to actually generate input files to this function.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405282
+base-commit: b5565725598820191b992a470dbb107da5d48bcf

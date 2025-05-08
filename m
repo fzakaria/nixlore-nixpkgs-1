@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.curl-cffi: 0.7.4 -> 0.10.0
-Date: Thu, 08 May 2025 12:49:17 +0000
-Message-ID: <395466.c2862940099@nixpkgs.nixlore.dev>
-In-Reply-To: <395466@nixpkgs.nixlore.dev>
-References: <395466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glance: allow specifying secret settings
+Date: Thu, 08 May 2025 13:56:46 +0000
+Message-ID: <395551.c2863170271@nixpkgs.nixlore.dev>
+In-Reply-To: <395551@nixpkgs.nixlore.dev>
+References: <395551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395466#issuecomment-2862940099
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395551#issuecomment-2863170271
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2364
+We've been using this for a while without issues, I think this is good to merge @drupol

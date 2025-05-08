@@ -1,16 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "HPsaucii" <HPsaucii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: fix syntax error causing patches to not be applied
-Date: Thu, 08 May 2025 16:14:26 +0000
-Message-ID: <404700.c2863603945@nixpkgs.nixlore.dev>
-In-Reply-To: <404700@nixpkgs.nixlore.dev>
-References: <404700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
+Date: Thu, 08 May 2025 16:16:06 +0000
+Message-ID: <404938.c2863607963@nixpkgs.nixlore.dev>
+In-Reply-To: <404938@nixpkgs.nixlore.dev>
+References: <404938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404700#issuecomment-2863603945
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2863607963
+X-GitHub-Login: HPsaucii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This depends on which channel advances first, see also https://status.nixos.org/
-If you need this fix on unstable, you could either use `nixos-unstable-small` (which might be missing some package caches), or just wait another day.
+> > (the way the new rustPlatform does dependencies breaks the current solution to the webrtc-sys dependency)
+> 
+> FYI: in theory, you just have to swap out `$cargoDepsCopy/webrtc-sys-*` to `$cargoDepsCopy/*/webrtc-sys-*` when using my PR.
+
+yup, figured that one out on my own, as seen in the flake i linked above

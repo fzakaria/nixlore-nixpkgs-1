@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: config.allowNonSource
-Date: Thu, 08 May 2025 10:45:32 +0000
-Message-ID: <405184.c2862598600@nixpkgs.nixlore.dev>
-In-Reply-To: <405184@nixpkgs.nixlore.dev>
-References: <405184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11]: ci/eval/compare: support optional byName argument
+Date: Thu, 08 May 2025 10:45:40 +0000
+Message-ID: <405159.merged.1746701140@nixpkgs.nixlore.dev>
+In-Reply-To: <405159@nixpkgs.nixlore.dev>
+References: <405159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405184#issuecomment-2862598600
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405159
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI I don't maintain anything in nixpkgs, and [my last attempt](https://github.com/NixOS/nixpkgs/pull/330753) was a [failure](https://github.com/NixOS/nixpkgs/pull/330753#issuecomment-2269456839). Perhaps someone can learn from my mistakes? (Especially ensuring to add tests for various combinations of settings.)
+Merged into release-24.11 as 7bdca10c03e5ac2a911b2685389d4775486ef3b7.

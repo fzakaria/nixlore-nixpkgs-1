@@ -1,69 +1,44 @@
-From: "Halbaroth" <Halbaroth@users.noreply.github.com>
+From: "Pierre Villemot" <pierre.villemot@ocamlpro.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Install dllcamlzip.so into the stublibs directory
-Date: Thu, 08 May 2025 22:54:16 +0000
-Message-ID: <405401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Install dllcamlzip.so into the stublibs directory
+Date: Thu, 08 May 2025 22:54:17 +0000
+Message-ID: <405401.patch.e8026be12b2d@nixpkgs.nixlore.dev>
+In-Reply-To: <405401@nixpkgs.nixlore.dev>
+References: <405401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405401/commits/e8026be12b2dca476dd5b54cb6012c64334a32f0
 X-GitHub-Login: Halbaroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-camlzip installs `dllcamlzip.so` in `site-lib/zip` but dune expects to find it in `site-lib/stublibs`. It causes `dune utop` to crash: 
-```
-File "_none_", line 1:
-Error: I/O error: dllcamlzip.so: No such file or directory
-```
-
-MRE:
-- `flake.nix`:
-```nix 
-{
-  description = "mre";
-
-  inputs = {
-    # nixpkgs.url = "github:Halbaroth/nixpkgs/camlzip-stublibs";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs = { self, nixpkgs, flake-utils, ... }@inputs:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        ocamlPackages = pkgs.ocamlPackages;
-      in
-      {
-        devShells.default = pkgs.mkShell {
-          packages = with ocamlPackages; [
-            findlib
-            ocaml 
-            dune_3 
-            camlzip
-            utop
-          ];
-      };
-  });
-}
-```  
-- `dune-project`
-```
-(lang dune 3.0)
-```
-- `dune`
-```dune 
-(library
- (name mre)
- (libraries camlzip))
-```
-The commands to reproduce the issue:
-``` 
-nix develop 
-dune utop
-```
-After switching nixpkgs sources in the flake, it works as expected :)
-
+camlzip installs this file in `site-lib/zip` but dune expects to find it
+in `site-lib/stublibs`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/405401
-base-commit: e1cc741037171cea7fd0a1f0e22517ebe5f24517
+ pkgs/development/ocaml-modules/camlzip/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/camlzip/default.nix b/pkgs/development/ocaml-modules/camlzip/default.nix
+index e36453d216fe..5c7158673043 100644
+--- a/pkgs/development/ocaml-modules/camlzip/default.nix
++++ b/pkgs/development/ocaml-modules/camlzip/default.nix
+@@ -63,8 +63,6 @@ stdenv.mkDerivation {
+ 
+   inherit (param) patches;
+ 
+-  createFindlibDestdir = true;
+-
+   postPatch =
+     param.postPatchInit
+     + ''
+@@ -78,6 +76,10 @@ stdenv.mkDerivation {
+     "allopt"
+   ];
+ 
++  preInstall = ''
++    mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
++  '';
++
+   postInstall = ''
+     ln -s $out/lib/ocaml/${ocaml.version}/site-lib/{,caml}zip
+   '';

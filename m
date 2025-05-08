@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq: crashes on launch on aarch64-darwin
-Date: Thu, 08 May 2025 11:07:10 +0000
-Message-ID: <404821.c2862652928@nixpkgs.nixlore.dev>
-In-Reply-To: <404821@nixpkgs.nixlore.dev>
-References: <404821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 2.0.8 -> 2.0.9
+Date: Thu, 08 May 2025 11:08:00 +0000
+Message-ID: <405007.merged.1746702480@nixpkgs.nixlore.dev>
+In-Reply-To: <405007@nixpkgs.nixlore.dev>
+References: <405007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404821#issuecomment-2862652928
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405007
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, maybe it's codesigning related.
-Could you try adding `darwin.autoSignDarwinBinariesHook` to the `nativeBuildInputs` of the logseq package?
+Merged into master as 1833d44778355902ae15bc3e05c5620a74c873ef.

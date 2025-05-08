@@ -1,18 +1,14 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.msgraph-sdk: 1.28.0 -> 1.29.0
-Date: Thu, 08 May 2025 20:26:34 +0000
-Message-ID: <405351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.model-checker: 0.9.19 -> 0.9.20
+Date: Thu, 08 May 2025 20:26:46 +0000
+Message-ID: <405352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405352
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/refs/tags/v1.28.0...refs/tags/v1.29.0
-
-Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.29.0/CHANGELOG.md
 
 ## Things done
 
@@ -45,5 +41,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/405351
-base-commit: 431eb3a50eed049f932109b3aa008e2d3fbaa796
+GitHub: https://github.com/NixOS/nixpkgs/pull/405352
+base-commit: 8c0e1df4532c0bcc5a943a52bdd6809cadc27e7f

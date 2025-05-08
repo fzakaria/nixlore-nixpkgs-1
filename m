@@ -1,17 +1,26 @@
-From: "knightpp" <knightpp@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: split xess derivation into a separate package
-Date: Thu, 08 May 2025 09:58:44 +0000
-Message-ID: <404923.r2824567551@nixpkgs.nixlore.dev>
-In-Reply-To: <404923@nixpkgs.nixlore.dev>
-References: <404923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: refactor
+Date: Thu, 08 May 2025 10:10:58 +0000
+Message-ID: <404945.c2862505913@nixpkgs.nixlore.dev>
+In-Reply-To: <404945@nixpkgs.nixlore.dev>
+References: <404945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404923#pullrequestreview-2824567551
-X-GitHub-Login: knightpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404945#issuecomment-2862505913
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: knightpp <knightpp@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404945`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gildas

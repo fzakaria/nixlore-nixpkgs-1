@@ -1,30 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Netbird not using the wireguard kernel module
-Date: Sun, 04 May 2025 20:10:33 +0000
-Message-ID: <303960.c2849396620@nixpkgs.nixlore.dev>
-In-Reply-To: <303960@nixpkgs.nixlore.dev>
-References: <303960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS Integration tests: Re-enable for macOS
+Date: Thu, 08 May 2025 20:09:15 +0000
+Message-ID: <303597.c2864151691@nixpkgs.nixlore.dev>
+In-Reply-To: <303597@nixpkgs.nixlore.dev>
+References: <303597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303960#issuecomment-2849396620
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303597#issuecomment-2864151691
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work here.  With:
-```nix
-  services = {
-   netbird = {
-      ui.enable = true;
-      clients.default = {
-        name = "netbird";
-        port = 51820;
-      };
-    };
-  };
-```
-I get:
-```
-Interface type: Kernel
-```
+> I don't know... so more or less revert like this? #393977
+
+This seems to break all nixpkgs integration tests on nix-darwin: https://github.com/NixOS/nixpkgs/commit/72155225aa62c6ac9bc67a1253079f140045511f#commitcomment-156643558

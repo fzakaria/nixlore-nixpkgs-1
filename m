@@ -1,91 +1,127 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hatch-autorun: init at 1.1.0
-Date: Thu, 08 May 2025 10:17:15 +0000
-Message-ID: <405188.patch.e4f2d59409f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.auto-lazy-imports: init at 0.4.2
+Date: Thu, 08 May 2025 10:17:16 +0000
+Message-ID: <405188.patch.bbe729f9d55a@nixpkgs.nixlore.dev>
 In-Reply-To: <405188@nixpkgs.nixlore.dev>
 References: <405188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405188/commits/e4f2d59409f8df55ec826b733c75e2caf6f2a9e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405188/commits/bbe729f9d55af82e9cf3018b47eccb70f1b89c61
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hatch-autorun/default.nix  | 52 +++++++++++++++++++
+ .../auto-lazy-imports/default.nix             | 88 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/hatch-autorun/default.nix
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/python-modules/auto-lazy-imports/default.nix
 
-diff --git a/pkgs/development/python-modules/hatch-autorun/default.nix b/pkgs/development/python-modules/hatch-autorun/default.nix
+diff --git a/pkgs/development/python-modules/auto-lazy-imports/default.nix b/pkgs/development/python-modules/auto-lazy-imports/default.nix
 new file mode 100644
-index 000000000000..434853b00a2f
+index 000000000000..4ff6cf8b3fa5
 --- /dev/null
-+++ b/pkgs/development/python-modules/hatch-autorun/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/auto-lazy-imports/default.nix
+@@ -0,0 +1,88 @@
 +{
 +  lib,
++  python,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatch-vcs,
 +  hatchling,
++  hatch-autorun,
 +  pytestCheckHook,
-+  build,
++  runCommand,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hatch-autorun";
-+  version = "1.1.0";
++  pname = "auto-lazy-imports"; # matches pypi
++  version = "0.4.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ofek";
-+    repo = "hatch-autorun";
++    owner = "hmiladhia";
++    repo = "lazyimports";
 +    tag = "v${version}";
-+    hash = "sha256-79k3KolvmjGf8ubCQMhtOH5+OeqQrmz2Q6r0ZG98424=";
++    hash = "sha256-DPk/fupBuYmm7Xy5+qFkqeRoglflECuX8A0C2ncARhI=";
 +  };
 +
 +  build-system = [
-+    hatch-vcs
 +    hatchling
-+  ];
-+
-+  dependencies = [
-+    hatchling
++    hatch-autorun
 +  ];
 +
 +  pythonImportsCheck = [
-+    "hatch_autorun"
++    "lazyimports"
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    build
 +  ];
 +
-+  disabledTestPaths = [
-+    # requires network via invoking pip
-+    "tests/test_build.py"
-+  ];
++  preInstallCheck = ''
++    if [[ -f "$out/${python.sitePackages}"/hatch_autorun_auto_lazy_imports.pth ]]; then
++      echo >&2 "Found hatch_autorun_auto_lazy_imports.pth in site-packages"
++    else
++      echo >&2 "ERROR: no hatch_autorun_auto_lazy_imports.pth file found in site-packages, please re-check derivation assumptions"
++      false
++    fi
++  '';
++
++  preCheck = ''
++    # Makes python load the .pth file in site-packages
++    export NIX_PYTHONPATH="$out/${python.sitePackages}''${NIX_PYTHONPATH:+:"$NIX_PYTHONPATH"}"
++  '';
++
++  # check if NIX_PYTHONPATH is properly set in downstream environments
++  passthru.tests = {
++    check-autorun-pyenv =
++      runCommand "${pname}-check-autorun-pyenv"
++        {
++          nativeBuildInputs = [
++            (python.withPackages (ps: [
++              ps.auto-lazy-imports
++              ps.pytest
++            ]))
++          ];
++        }
++        ''
++          pytest ${src}/tests && touch $out
++        '';
++
++    # TODO: this requires user to set NIX_PYTHONPATH
++    # check-autorun-env =
++    #   runCommand "${pname}-check-autorun-env"
++    #     {
++    #       nativeBuildInputs = [
++    #         python
++    #         python.pkgs.auto-lazy-imports
++    #         python.pkgs.pytest
++    #       ];
++    #     }
++    #     ''
++    #       pytest ${src}/tests && touch $out
++    #     '';
++  };
 +
 +  meta = {
-+    description = "Hatch build hook plugin to inject code that will automatically run";
-+    homepage = "https://github.com/ofek/hatch-autorun";
++    description = "Enable lazy imports using native python syntax";
++    homepage = "https://github.com/hmiladhia/lazyimports";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pbsds ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c0eb34fc8f6f..892b5f26f0b4 100644
+index 892b5f26f0b4..e8092e9301a1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6186,6 +6186,8 @@ self: super: with self; {
+@@ -1114,6 +1114,8 @@ self: super: with self; {
  
-   hatasmota = callPackage ../development/python-modules/hatasmota { };
+   authres = callPackage ../development/python-modules/authres { };
  
-+  hatch-autorun = callPackage ../development/python-modules/hatch-autorun { };
++  auto-lazy-imports = callPackage ../development/python-modules/auto-lazy-imports { };
 +
-   hatch-babel = callPackage ../development/python-modules/hatch-babel { };
+   autobahn = callPackage ../development/python-modules/autobahn { };
  
-   hatch-fancy-pypi-readme = callPackage ../development/python-modules/hatch-fancy-pypi-readme { };
+   autocommand = callPackage ../development/python-modules/autocommand { };

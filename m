@@ -1,12 +1,12 @@
 From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gildas: refactor
-Date: Thu, 08 May 2025 10:10:58 +0000
-Message-ID: <404945.c2862505913@nixpkgs.nixlore.dev>
+Date: Thu, 08 May 2025 10:11:00 +0000
+Message-ID: <404945.c2862506001@nixpkgs.nixlore.dev>
 In-Reply-To: <404945@nixpkgs.nixlore.dev>
 References: <404945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404945#issuecomment-2862505913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404945#issuecomment-2862506001
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 404945`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 

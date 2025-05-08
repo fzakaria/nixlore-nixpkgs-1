@@ -1,19 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 19.0.1 -> 20.0.0
-Date: Thu, 08 May 2025 01:41:22 +0000
-Message-ID: <404894.r2823605391@nixpkgs.nixlore.dev>
-In-Reply-To: <404894@nixpkgs.nixlore.dev>
-References: <404894@nixpkgs.nixlore.dev>
+Subject: Re: Package request: umpv script for mpv
+Date: Thu, 08 May 2025 01:50:36 +0000
+Message-ID: <404827.c2861189099@nixpkgs.nixlore.dev>
+In-Reply-To: <404827@nixpkgs.nixlore.dev>
+References: <404827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404894#pullrequestreview-2823605391
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404827#issuecomment-2861189099
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@kuflierl I just tried it and you're absolutely right! That would be good info to add to the wiki - I just registered my account.
 
-LGTM
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Is there a nixy way of changing `append` to `replace` on line 81 of the umpv script, like [this post](https://github.com/mpv-player/mpv/issues/4954#issuecomment-438044943) mentions?

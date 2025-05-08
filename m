@@ -1,30 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.11]: ci/eval/compare: support optional byName argument
-Date: Thu, 08 May 2025 08:00:51 +0000
-Message-ID: <405159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ci/eval/compare: add meta.teams
+Date: Thu, 08 May 2025 08:00:52 +0000
+Message-ID: <405159.patch.70e8e20efeeb@nixpkgs.nixlore.dev>
+In-Reply-To: <405159@nixpkgs.nixlore.dev>
+References: <405159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405159/commits/70e8e20efeeb56d3717fe9f9abda2a7e4b0e698c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports parts of #394797 and #402991 - purely for the cause of "we want no diff in workflows/ and ci/ to make backporting *other* changes easier".
-
-My understanding is that those changes won't do much on stable, because there are no script using the argument, but they should also not do harm. Agreed, @winterqt?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a71ef34c0905a4d73e011865e6aba3332419f985)
 ---
+ ci/eval/compare/maintainers.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405159
-base-commit: 97f265593a4888d1f4df1d924cf82dceb9fe561a
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index 69748a629cff..148387d4b3a2 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -41,7 +41,18 @@ let
+   ) validPackageAttributes;
+ 
+   attrsWithMaintainers = builtins.map (
+-    pkg: pkg // { maintainers = (pkg.package.meta or { }).maintainers or [ ]; }
++    pkg:
++    let
++      meta = pkg.package.meta or { };
++    in
++    pkg
++    // {
++      # TODO: Refactor this so we can ping entire teams instead of the individual members.
++      # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
++      maintainers =
++        meta.maintainers or [ ]
++        ++ lib.flatten (map (team: team.members or [ ]) (meta.teams or [ ]));
++    }
+   ) attrsWithPackages;
+ 
+   relevantFilenames =

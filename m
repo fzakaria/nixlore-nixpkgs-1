@@ -1,15 +1,17 @@
-From: "Frostlefog" <Frostlefog@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mcpelauncher-qt: Cant play multiplayer world and the audio is not working
-Date: Wed, 07 May 2025 19:59:28 +0000
-Message-ID: <380493.c2860117300@nixpkgs.nixlore.dev>
-In-Reply-To: <380493@nixpkgs.nixlore.dev>
-References: <380493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten: 3.1.73 -> 4.0.8
+Date: Thu, 08 May 2025 14:37:35 +0000
+Message-ID: <380263.c2863297897@nixpkgs.nixlore.dev>
+In-Reply-To: <380263@nixpkgs.nixlore.dev>
+References: <380263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380493#issuecomment-2860117300
-X-GitHub-Login: Frostlefog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380263#issuecomment-2863297897
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this bug persist for me even in the new [1.3.0](https://github.com/NixOS/nixpkgs/pull/404963)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/emscripten-doesnt-see-node-modules/64001/4

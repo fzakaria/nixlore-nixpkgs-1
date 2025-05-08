@@ -1,17 +1,30 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnetFixupHook: fix runtimeDeps on darwin
-Date: Thu, 08 May 2025 16:03:54 +0000
-Message-ID: <405280.c2863574637@nixpkgs.nixlore.dev>
-In-Reply-To: <405280@nixpkgs.nixlore.dev>
-References: <405280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: init at 0.0.1-alpha.5
+Date: Thu, 08 May 2025 16:04:47 +0000
+Message-ID: <405281.rc2080028565@nixpkgs.nixlore.dev>
+In-Reply-To: <405281.patch.73c6a4b92a8a@nixpkgs.nixlore.dev>
+References: <405281@nixpkgs.nixlore.dev> <405281.patch.73c6a4b92a8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405280#issuecomment-2863574637
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405281#discussion_r2080028565
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think we could do this with a template replacement in nix, in order to avoid rebuilds on linux?
+> diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  #
+> +  # `stdenv.hostPlatform.rust.cargoShortTarget` is taken from `cargoSetupHook`'s `installPhase`,
+> +  # which constructs a path as below to reference the built binary.
+> +  preCheck = ''
+> +    export CARGO_BIN_EXE_ty="$PWD"/target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/ty
+> +  '';
+> +
+> +  doCheck = true;
 
-That feels quite hacky though. I have no personal investment in this and would be fine with waiting for the next mass update round.
+```suggestion
+```
+
+https://github.com/NixOS/nixpkgs/blob/80594614adcb1730d536fa2009524b679997f375/pkgs/build-support/rust/build-rust-package/default.nix#L161

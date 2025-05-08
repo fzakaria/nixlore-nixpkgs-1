@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grub: failed to get blkid info
-Date: Thu, 08 May 2025 05:20:25 +0000
-Message-ID: <404907.c2861806848@nixpkgs.nixlore.dev>
-In-Reply-To: <404907@nixpkgs.nixlore.dev>
-References: <404907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 11.6.0+security-01 -> 12.0.0
+Date: Thu, 08 May 2025 05:31:16 +0000
+Message-ID: <404897.rc2078914720@nixpkgs.nixlore.dev>
+In-Reply-To: <404897.rc2078587162@nixpkgs.nixlore.dev>
+References: <404897@nixpkgs.nixlore.dev> <404897.rc2078587162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404907#issuecomment-2861806848
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404897#discussion_r2078914720
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this may be the offending commit: https://github.com/util-linux/util-linux/commit/41bc866143af5b1b65959bed299012478dfc8ada
+> diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+> @@ -164,4 +164,24 @@ buildGoModule rec {
+> [...]
+> +            let
+> +              yarnSetupHook = lib.getName yarn-berry_4.yarnBerryConfigHook;
+> +            in
+> +            builtins.filter (x: lib.getName x != yarnSetupHook) nativeBuildInputs;
+> +        }
+> +      );
+> +    }
+> +  )
+
+Updated and added you as co-author. Thanks!

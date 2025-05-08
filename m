@@ -1,15 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hyprland: 0.48.1 -> 0.49.0
-Date: Thu, 08 May 2025 21:24:23 +0000
-Message-ID: <405365.c2864353330@nixpkgs.nixlore.dev>
-In-Reply-To: <405365@nixpkgs.nixlore.dev>
-References: <405365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.11.3 -> 1.12.2
+Date: Thu, 08 May 2025 21:24:38 +0000
+Message-ID: <405334.r2826405069@nixpkgs.nixlore.dev>
+In-Reply-To: <405334@nixpkgs.nixlore.dev>
+References: <405334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405365#issuecomment-2864353330
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405334#pullrequestreview-2826405069
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does NOT build fine. Requires https://nixpk.gs/pr-tracker.html?pr=397497.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

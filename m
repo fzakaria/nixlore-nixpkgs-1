@@ -1,19 +1,19 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnetFixupHook: fix runtimeDeps on darwin
-Date: Thu, 08 May 2025 18:53:49 +0000
-Message-ID: <405280.c2863989389@nixpkgs.nixlore.dev>
-In-Reply-To: <405280@nixpkgs.nixlore.dev>
-References: <405280@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: seg faults when going into settings
+Date: Thu, 08 May 2025 18:54:20 +0000
+Message-ID: <405320.c2863990741@nixpkgs.nixlore.dev>
+In-Reply-To: <405320@nixpkgs.nixlore.dev>
+References: <405320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405280#issuecomment-2863989389
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405320#issuecomment-2863990741
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we shouldn't need portable shell scripts when we know what platform we're targeting.
+I think `qtwayland` should provide a QPA platform. What is the output of `nix derivation show github:nixos/nixpkgs/nixos-unstable#telegram-desktop.unwrapped | grep qtwayland`?
 
-Okay, I can agree with that.
+Currently building an update to `telegram-desktop`, so that might also do it.
 
-Is 307439775f3d1cf95e6da63ee1f511073d5405ce what you meant? I don't see how it helps with rebuilds though.
+Edit: forgot to mention it, but I cannot reproduce this.

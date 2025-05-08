@@ -1,49 +1,17 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-ttf: 3.2.0 -> 3.2.2
-Date: Thu, 08 May 2025 14:30:01 +0000
-Message-ID: <405253.c2863275751@nixpkgs.nixlore.dev>
-In-Reply-To: <405253@nixpkgs.nixlore.dev>
-References: <405253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 5186 -> 5311
+Date: Thu, 08 May 2025 14:30:47 +0000
+Message-ID: <405249.r2825347554@nixpkgs.nixlore.dev>
+In-Reply-To: <405249@nixpkgs.nixlore.dev>
+References: <405249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405253#issuecomment-2863275751
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405249#pullrequestreview-2825347554
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 405253`
-
-Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/14908855552
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sdl3-ttf
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sdl3-ttf
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sdl3-ttf
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sdl3-ttf
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

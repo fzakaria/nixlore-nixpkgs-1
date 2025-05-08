@@ -1,41 +1,47 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "wanderer" <wanderer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgadmin: 9.2 -> 9.3
-Date: Thu, 08 May 2025 12:29:58 +0000
-Message-ID: <405221.patch.3771ff7579b0@nixpkgs.nixlore.dev>
-In-Reply-To: <405221@nixpkgs.nixlore.dev>
-References: <405221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipfs-cluster service: regenerate config on change
+Date: Thu, 08 May 2025 12:30:55 +0000
+Message-ID: <405222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405221/commits/3771ff7579b0ef8ab921453f5ea5b01906c78975
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405222
+X-GitHub-Login: wanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/tools/admin/pgadmin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added -f option to force overwriting the config when generating it. With out this future change to the service module will not end up in the config, since it wont be written
 
-diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-index 3fcdba49e721..8f1af271341d 100644
---- a/pkgs/tools/admin/pgadmin/default.nix
-+++ b/pkgs/tools/admin/pgadmin/default.nix
-@@ -20,14 +20,14 @@
- 
- let
-   pname = "pgadmin";
--  version = "9.2";
--  yarnHash = "sha256-I7Eua6MkZR7l4Ks1Cyz0AAXLuayuzZHuk+xtn8Zu8UI=";
-+  version = "9.3";
-+  yarnHash = "sha256-75FwwQ67j0aTHGvD4YwAaR8CWV4u4KsuMghidbkgVsw=";
- 
-   src = fetchFromGitHub {
-     owner = "pgadmin-org";
-     repo = "pgadmin4";
-     rev = "REL-${lib.versions.major version}_${lib.versions.minor version}";
--    hash = "sha256-2Hl9YpXXlfkD0KOEV0dD0Ib1QlwyY3tXm56sDyvafKE=";
-+    hash = "sha256-4uupF1dw6OE/briAI5PWiQ7h6RPx1sUqf8PB8cJsNSU=";
-   };
- 
-   # keep the scope, as it is used throughout the derivation and tests
+## Things done
+
+- Built on platform(s)
+  - [ X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405222
+base-commit: 3730d8a308f94996a9ba7c7138ede69c1b9ac4ae

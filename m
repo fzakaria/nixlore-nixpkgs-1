@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarf-fortress-packages: DF 51.10 -> DF 51.11; DT 42.1.12 -> DT 42.1.13
-Date: Thu, 08 May 2025 19:35:32 +0000
-Message-ID: <404283.merged.1746732932@nixpkgs.nixlore.dev>
-In-Reply-To: <404283@nixpkgs.nixlore.dev>
-References: <404283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corectrl: 1.4.3 -> 1.5.1
+Date: Thu, 08 May 2025 19:55:25 +0000
+Message-ID: <404436.r2826224864@nixpkgs.nixlore.dev>
+In-Reply-To: <404436@nixpkgs.nixlore.dev>
+References: <404436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404283
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404436#pullrequestreview-2826224864
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f28e451609be672c3005bc685c6b7da00311499.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

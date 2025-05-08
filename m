@@ -1,175 +1,176 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.modules: init `mkAliasDefinitionsWith`; simplify `doRename`
-Date: Thu, 08 May 2025 18:20:16 +0000
-Message-ID: <405317.patch.389cac823a9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib.modules.mkAliasDefinitionsWith: add `keepLocation` option
+Date: Thu, 08 May 2025 18:20:17 +0000
+Message-ID: <405317.patch.4cd99ba51d6d@nixpkgs.nixlore.dev>
 In-Reply-To: <405317@nixpkgs.nixlore.dev>
 References: <405317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405317/commits/389cac823a9d5d36cb6e4fb64211452d25e99da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405317/commits/4cd99ba51d6d8036a34681c2d16c6926c52723f3
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Combine the impl of `mkAliasDefinitions` and `mkAliasAndWrapDefinitions`
-into a new function `mkAliasDefinitionsWith`.
+Preserves the original file location of the transferred definitions.
 
-This simplifies the `withPriority` condition in `doRename`.
+Preserve definition locations by default in `doRename`.
 
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+Maintain the existing behaviour in:
+`mkAliasDefinitions`, `mkAliasAndWrapDefinitions`, & `mkAliasAndWrapDefsWithPriority`
 ---
- lib/default.nix |   1 +
- lib/modules.nix | 104 +++++++++++++++++++++++++++++++++++++++++++-----
- 2 files changed, 94 insertions(+), 11 deletions(-)
+ lib/modules.nix                           | 22 +++++++++++--
+ lib/tests/modules.sh                      |  6 ++++
+ lib/tests/modules/alias-with-location.nix | 39 +++++++++++++++++++++++
+ 3 files changed, 65 insertions(+), 2 deletions(-)
+ create mode 100644 lib/tests/modules/alias-with-location.nix
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 751738a98965..a7e3656c17c2 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -500,6 +500,7 @@ let
-         mkBefore
-         mkAfter
-         mkAliasDefinitions
-+        mkAliasDefinitionsWith
-         mkAliasAndWrapDefinitions
-         fixMergeModules
-         mkRemovedOptionModule
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 2820aa921bf2..e33f54422b51 100644
+index e33f54422b51..438ce07f5c58 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1645,20 +1645,103 @@ let
-   # as a definition, as the new definition will not keep the mkOverride /
-   # mkDefault properties of the previous option.
+@@ -1647,6 +1647,8 @@ let
    #
--  mkAliasDefinitions = mkAliasAndWrapDefinitions id;
--  mkAliasAndWrapDefinitions = wrap: option: mkIf option.isDefined (wrap (mkMerge option.definitions));
-+  mkAliasDefinitions = mkAliasDefinitionsWith {
-+    keepPriority = false;
-+  };
-+
-+  mkAliasAndWrapDefinitions =
-+    wrap:
-+    mkAliasDefinitionsWith {
-+      inherit wrap;
-+      keepPriority = false;
-+    };
+   mkAliasDefinitions = mkAliasDefinitionsWith {
+     keepPriority = false;
++    # Set `keepLocation = false` to preserve existing behaviour. TODO: Should it be true?
++    keepLocation = false;
+   };
  
-   # Similar to mkAliasAndWrapDefinitions but copies over the priority from the
-   # option as well.
-   #
-   # If a priority is not set, it assumes a priority of defaultOverridePriority.
-   mkAliasAndWrapDefsWithPriority =
--    wrap: option:
-+    wrap:
-+    mkAliasDefinitionsWith {
-+      inherit wrap;
-+    };
-+
-+  /**
-+    A function which copies all definitions from one option to another.
-+    This is useful for renaming options, and also for including properties from another module system, including sub-modules.
-+
-+    Naturally, definitions are only copied if the option is defined.
-+    Supplying a non-option value is silently ignored, which allows using options which may not exist in the `options` set.
-+
-+    :::{.note}
-+
-+    This is different from taking the value of the option and using it as a definition, as the new definition will not keep the `mkOverride` / `mkDefault` properties of the previous option.
-+
-+    If the option you are copying does not have nested properties, or you need to perform some transformation to the value, you may prefer `mkDerivedConfig`, which preserves the option's _overall_ override priority.
-+
-+    :::
-+
-+    :::{.caution}
-+
-+    Copying definitions to an option with a different `type` may result in the unexpected merge semantics.
-+
-+    The original option's `type` is completely ignored when the target option merges its definitions.
-+
-+    :::
-+
-+    # Inputs
-+
-+    `config` (AttrSet)
-+
-+    : `wrap` (Any -> Any)
-+
-+      : A function to wrap the final `mkMerge` definition
-+        (e.g. `setAttrByPath [ "foo" "bar" ]`) (default `lib.id`)
-+
-+        The argument is a `mkMerge` result, but should normally be treated as a black box.
-+
-+      `keepPriority` (Bool)
-+
-+      : Whether to wrap definition with the option's overall priority (`true` by default)
-+
-+    `option` (Option or Any)
-+
-+    : The option from which to copy definitions, if defined.
-+      Non-option values are silently ignored.
-+
-+    # Type
-+
-+    ```
-+    mkAliasDefinitionsWith :: { wrap :: Function, keepPriority :: Bool } -> Option -> AttrSet
-+    ```
-+
-+    # Example
-+
-+    ```nix
-+    { options, ... }:
-+    {
-+      # Use the `. or` operator when an option may not be present.
-+      # (e.g. not in `imports` or the `modules` in `evalModules`/`submodule`)
-+      # https://nix.dev/manual/nix/stable/language/operators#attribute-selection
-+      config.foo.enable = mkAliasDefinitionsWith { } (options.bar.enable or { });
-+
-+      # Otherwise, for example, 'barbaz' must be declared in the current module set.
-+      config.foobar.paths = mkAliasDefinitionsWith { } options.barbaz.paths;
-+    }
-+    ```
-+  */
-+  mkAliasDefinitionsWith =
-+    {
-+      wrap ? id,
-+      keepPriority ? true,
-+    }:
-+    option:
-     let
-       prio = option.highestPrio or defaultOverridePriority;
--      defsWithPrio = map (mkOverride prio) option.definitions;
-+      wrapPrio = if keepPriority then mkOverride prio else id;
-+      defs = map wrapPrio option.definitions;
-     in
--    mkIf option.isDefined (wrap (mkMerge defsWithPrio));
-+    mkIf option.isDefined (wrap (mkMerge defs));
- 
-   mkAliasIfDef =
-     lib.warn "Usage of 'mkAliasIfDef' has been deprecated. Use 'mkIf option.isDefined' instead."
-@@ -2074,12 +2157,10 @@ let
-             optional (warn && fromOpt.isDefined)
-               "The option `${showOption from}' defined in ${showFiles fromOpt.files} has been renamed to `${showOption to}'.";
-         })
--        (
--          if withPriority then
--            mkAliasAndWrapDefsWithPriority (setAttrByPath to) fromOpt
--          else
--            mkAliasAndWrapDefinitions (setAttrByPath to) fromOpt
--        )
-+        (mkAliasDefinitionsWith {
-+          keepPriority = withPriority;
-+          wrap = setAttrByPath to;
-+        } fromOpt)
-       ]);
+   mkAliasAndWrapDefinitions =
+@@ -1654,6 +1656,8 @@ let
+     mkAliasDefinitionsWith {
+       inherit wrap;
+       keepPriority = false;
++      # Set `keepLocation = false` to preserve existing behaviour. TODO: Should it be true?
++      keepLocation = false;
      };
  
-@@ -2334,6 +2415,7 @@ private
-     mkAliasAndWrapDefinitions
-     mkAliasAndWrapDefsWithPriority
-     mkAliasDefinitions
-+    mkAliasDefinitionsWith
-     mkAliasIfDef
-     mkAliasOptionModule
-     mkAliasOptionModuleMD
+   # Similar to mkAliasAndWrapDefinitions but copies over the priority from the
+@@ -1664,6 +1668,8 @@ let
+     wrap:
+     mkAliasDefinitionsWith {
+       inherit wrap;
++      # Set `keepLocation = false` to preserve existing behaviour. TODO: Should it be true?
++      keepLocation = false;
+     };
+ 
+   /**
+@@ -1704,6 +1710,10 @@ let
+ 
+       : Whether to wrap definition with the option's overall priority (`true` by default)
+ 
++      `keepLocation` (Bool)
++
++      : Whether to preserve definitions original file location (`true` by default)
++
+     `option` (Option or Any)
+ 
+     : The option from which to copy definitions, if defined.
+@@ -1712,7 +1722,7 @@ let
+     # Type
+ 
+     ```
+-    mkAliasDefinitionsWith :: { wrap :: Function, keepPriority :: Bool } -> Option -> AttrSet
++    mkAliasDefinitionsWith :: { wrap :: Function, keepPriority :: Bool, keepLocation :: Bool } -> Option -> AttrSet
+     ```
+ 
+     # Example
+@@ -1734,12 +1744,17 @@ let
+     {
+       wrap ? id,
+       keepPriority ? true,
++      keepLocation ? true,
+     }:
+     option:
+     let
+       prio = option.highestPrio or defaultOverridePriority;
+       wrapPrio = if keepPriority then mkOverride prio else id;
+-      defs = map wrapPrio option.definitions;
++      defs =
++        if keepLocation then
++          map (def: mkDefinition (def // { value = wrapPrio def.value; })) option.definitionsWithLocations
++        else
++          map wrapPrio option.definitions;
+     in
+     mkIf option.isDefined (wrap (mkMerge defs));
+ 
+@@ -2089,6 +2104,8 @@ let
+       use,
+       # Legacy option, enabled by default: whether to preserve the priority of definitions in `old`.
+       withPriority ? true,
++      # Legacy option, enabled by default: whether to preserve the location of definitions in `old`.
++      keepLocation ? true,
+       # A boolean that defines the `mkIf` condition for `to`.
+       # If the condition evaluates to `true`, and the `to` path points into an
+       # `attrsOf (submodule ...)`, then `doRename` would cause an empty module to
+@@ -2158,6 +2175,7 @@ let
+               "The option `${showOption from}' defined in ${showFiles fromOpt.files} has been renamed to `${showOption to}'.";
+         })
+         (mkAliasDefinitionsWith {
++          inherit keepLocation;
+           keepPriority = withPriority;
+           wrap = setAttrByPath to;
+         } fromOpt)
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 4eb86ddd4962..7de570492214 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -412,6 +412,12 @@ checkConfigOutput '^true$' config.enable ./alias-with-priority.nix
+ checkConfigOutput '^true$' config.enableAlias ./alias-with-priority.nix
+ checkConfigOutput '^false$' config.enable ./alias-with-priority-can-override.nix
+ checkConfigOutput '^false$' config.enableAlias ./alias-with-priority-can-override.nix
++checkConfigOutput '^"main-defs"$' options.lines.definitionsWithLocations.0.file ./alias-with-location.nix
++checkConfigOutput '^"alias-defs"$' options.lines.definitionsWithLocations.1.file ./alias-with-location.nix
++checkConfigOutput '^"alias-defs"$' options.linesAlias.definitionsWithLocations.0.file ./alias-with-location.nix
++checkConfigOutput '^"hello"$' options.lines.definitions.0 ./alias-with-location.nix
++checkConfigOutput '^"world"$' options.lines.definitions.1 ./alias-with-location.nix
++checkConfigOutput '^"world"$' options.linesAlias.definitions.0 ./alias-with-location.nix
+ 
+ # Check mkPackageOption
+ checkConfigOutput '^"hello"$' config.package.pname ./declare-mkPackageOption.nix
+diff --git a/lib/tests/modules/alias-with-location.nix b/lib/tests/modules/alias-with-location.nix
+new file mode 100644
+index 000000000000..c18e400afed7
+--- /dev/null
++++ b/lib/tests/modules/alias-with-location.nix
+@@ -0,0 +1,39 @@
++# This is a test to show that mkAliasOptionModule sets the location correctly
++# for aliased definitions.
++
++{ lib, ... }:
++
++let
++  inherit (lib)
++    mkAliasOptionModule
++    mkOption
++    setDefaultModuleLocation
++    types
++    ;
++in
++
++{
++  # A simple option that can merge multiple str definitions
++  options.lines = mkOption {
++    type = types.lines;
++    default = "";
++    description = ''
++      Some descriptive text
++    '';
++  };
++
++  imports = [
++    # Create an alias for the "lines" option.
++    (mkAliasOptionModule [ "linesAlias" ] [ "lines" ])
++
++    # Define the aliased option.
++    (setDefaultModuleLocation "alias-defs" {
++      linesAlias = "world";
++    })
++
++    # Define the normal (non-aliased) option.
++    (setDefaultModuleLocation "main-defs" {
++      lines = "hello";
++    })
++  ];
++}

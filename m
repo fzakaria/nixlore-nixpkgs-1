@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "HPsaucii" <HPsaucii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.firebase-messaging: unbreak
-Date: Thu, 08 May 2025 16:39:32 +0000
-Message-ID: <405025.c2863666744@nixpkgs.nixlore.dev>
-In-Reply-To: <405025@nixpkgs.nixlore.dev>
-References: <405025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
+Date: Thu, 08 May 2025 16:57:04 +0000
+Message-ID: <404938.c2863708371@nixpkgs.nixlore.dev>
+In-Reply-To: <404938@nixpkgs.nixlore.dev>
+References: <404938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405025#issuecomment-2863666744
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2863708371
+X-GitHub-Login: HPsaucii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ideally we wouldn't propagate protobuf5, and the fact that nitrokey already does it (#346706) strikes me as an oversight.
-
-I agree.
-@panicgh Can we please find a different solution?
+fair enough, either way, this probably isn't getting merged. Im just working on the version bump to v0.185.13, a binary package (done), and exposed FHS packages, and then i'll push to my flake again

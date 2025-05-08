@@ -1,22 +1,15 @@
-From: "dcasier" <dcasier@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nixos/pdns-recursor: generate configuration in YAML
-Date: Thu, 08 May 2025 16:49:38 +0000
-Message-ID: <377801.c2863691306@nixpkgs.nixlore.dev>
-In-Reply-To: <377801@nixpkgs.nixlore.dev>
-References: <377801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: harden service
+Date: Thu, 08 May 2025 19:28:08 +0000
+Message-ID: <377886.merged.1746732488@nixpkgs.nixlore.dev>
+In-Reply-To: <377886@nixpkgs.nixlore.dev>
+References: <377886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377801#issuecomment-2863691306
-X-GitHub-Login: dcasier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377886
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > What added value do you see in returning the old options?
-> 
-> They are the most common settings: I think it's useful to have short-named aliases in the top-level (`dns.port` → `settings.incoming.port`), besides we don't cause unnecessary breaking changes.
-> 
-> Ironically supporting them requires less code that deprecating them (all those `mkRenamedOptionModule`).
-
-There's a radical change in version 5.
-Is it reasonable to violate the original product documentation?
+Merged into master as fae4917f2f72fa00cf0c4e34d2507c5b96a2f6bb.

@@ -1,59 +1,51 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/README: Document security expectations for new packages
-Date: Thu, 08 May 2025 10:16:51 +0000
-Message-ID: <405187.patch.6cd1df5e5979@nixpkgs.nixlore.dev>
-In-Reply-To: <405187@nixpkgs.nixlore.dev>
-References: <405187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.auto-lazy-imports: init at 0.4.2
+Date: Thu, 08 May 2025 10:17:14 +0000
+Message-ID: <405188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187/commits/6cd1df5e597925abd10f44da69b08cec65d0e153
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405188
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: Many package additions add unmaintained or otherwise problematic packages.
-Many additions for browser forks, questionable encryption libraries or 10+ years unmaintained software exist.
-These are frequently closed, but the expectations are not actually visibly documented.
----
- pkgs/README.md | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+- **python3Packages.hatch-autorun: init at 1.1.0**
+- **python3Packages.auto-lazy-imports: init at 0.4.2**
 
-diff --git a/pkgs/README.md b/pkgs/README.md
-index e6a05c19f834..090e478cc256 100644
---- a/pkgs/README.md
-+++ b/pkgs/README.md
-@@ -30,12 +30,32 @@ Before adding a new package, please consider the following questions:
- 
- * Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
- * Does the project have a clear license statement? Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution. In case of doubt, ask upstream.
--* How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
-+* How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
-+* Is the software actively maintained upstream? Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
- * Are you willing to maintain the package? You should care enough about the package to be willing to keep it up and running for at least one complete Nixpkgs' release life-cycle.
-   * In case you are not able to maintain the package you wrote, you can seek someone to fill that role, effectively adopting the package.
- 
- If any of these questions' answer is no, then you should probably not add the package.
- 
-+Special care has to be taken with security-critical software components. Because entries in the Nix store are inert and do nothing by themselves, packages should be considered by their intended use, e.g. when used together with a NixOS module.
-+
-+* Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is unlikely to be fit for nixpkgs.
-+* Any package depending on a known-vulnerable library should be considered carefully.
-+* Packages typically used with untrusted data should have a maintained and responsible upstream. For example:
-+  * Any package which does not follow upstream security policies should be considered vulnerable. In particular, packages that vendor or fork web engines like Blink, Gecko or Webkit need to keep up with the frequent updates of those projects.
-+  * Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one active committer among the maintainers. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
-+  * Services which typically work on web traffic are working on untrusted input.
-+  * Data (such as archives or rich documents) commonly shared over untrusted channels (e.g. email) is untrusted.
-+* Applications in the Unix authentication stack such as PAM/D-Bus modules or SUID binaries should be considered carefully, and should have a maintained and responsible upstream.
-+* Encryption libraries should have a maintained and responsible upstream.
-+* Security-critical components that are part of larger packages should be unvendored (=use the nixpkgs package as dependency, instead of vendored and pinned sources).
-+* A "responsible upstream" includes various aspects, such as:
-+  * channels to disclose security concerns
-+  * being responsive to security concerns, providing fixes or workarounds
-+  * transparent public disclosure of security issues when they are found or fixed
-+  * These aspects are sometimes hard to verify, in which case an upstream that is not known to be irresponsible should be considered as responsible.
-+* Source-available software should be built from source where possible. Binary blobs risk supply chain attacks and vendored outdated libraries.
-+
- This section describes a general framework of understanding and exceptions might apply.
- 
- Luckily it's pretty easy to maintain your own package set with Nix, which can then be added to the [Nix User Repository](https://github.com/nix-community/nur) project.
+I got halfway in implementing this library myself when i stumbled upon the quite new https://github.com/hmiladhia/lazyimports.
+Also packages https://github.com/ofek/hatch-autorun.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405188
+base-commit: 6f2136368a87e0e99b08f01863b6c9c266fcab69

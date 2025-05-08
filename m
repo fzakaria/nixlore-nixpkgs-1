@@ -1,12 +1,12 @@
 From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-tap:_3.3_=E2=86=92_3.5?=
-Date: Thu, 08 May 2025 15:46:09 +0000
-Message-ID: <402722.rc2079991028@nixpkgs.nixlore.dev>
+Date: Thu, 08 May 2025 15:47:42 +0000
+Message-ID: <402722.rc2079993502@nixpkgs.nixlore.dev>
 In-Reply-To: <402722.rc2072612003@nixpkgs.nixlore.dev>
 References: <402722@nixpkgs.nixlore.dev> <402722.rc2072612003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402722#discussion_r2079991028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402722#discussion_r2079993502
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,16 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 >    buildInputs = [ pytest ];
 
-> Try importing `tap` instead
+As the error is something else:
+> `ModuleNotFoundError: No module named 'pytest_tap'`
 
-That works indeed:
-```
-$> nix-shell -p 'python3.withPackages (ps: [ps.tappy])' --run python3
-Python 3.12.9 (main, Feb  4 2025, 14:38:38) [GCC 14.2.1 20250322] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import tap
->>> exit()
-
-$>
-```
-:memo: Note to self: Remember that PyPI packages and contained Python packages (as in, dotted module names) aren't always the same.
+(i.e. it fails when trying to import the Python package that should be built by this derivation here) I'll resolve this thread.

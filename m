@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtree: 1.11.5 -> 1.11.6
-Date: Thu, 08 May 2025 18:15:10 +0000
-Message-ID: <405316.patch.cb2b26119202@nixpkgs.nixlore.dev>
-In-Reply-To: <405316@nixpkgs.nixlore.dev>
-References: <405316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.parfive: 2.1.0 -> 2.2.0
+Date: Thu, 08 May 2025 18:16:43 +0000
+Message-ID: <405176.c2863886587@nixpkgs.nixlore.dev>
+In-Reply-To: <405176@nixpkgs.nixlore.dev>
+References: <405176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405316/commits/cb2b26119202348b1ef676a61347c9a51dd914af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405176#issuecomment-2863886587
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
-index d02df3608dd0..85522b3ebb2c 100644
---- a/pkgs/by-name/gt/gtree/package.nix
-+++ b/pkgs/by-name/gt/gtree/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "gtree";
--  version = "1.11.5";
-+  version = "1.11.6";
- 
-   src = fetchFromGitHub {
-     owner = "ddddddO";
-     repo = "gtree";
-     rev = "v${version}";
--    hash = "sha256-AEzquSbDFy5vXyIjRvVxMp6ArDiPqy0XfPiPVPisobw=";
-+    hash = "sha256-wXMIcDgdAnmmZVUHmNivh8MQ/mxxJ5+OZsdJlr4yjYk=";
-   };
- 
--  vendorHash = "sha256-N+w8UreFq/SYjZgFh6QNcC/YsCDze/v2jvD0D19dDUs=";
-+  vendorHash = "sha256-1yDa3jfqVmijjm+VWdssJWy0aMfMjSfCXzv6P4GyZvg=";
- 
-   subPackages = [
-     "cmd/gtree"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405176`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.parfive
+- python312Packages.parfive.dist
+- python313Packages.parfive
+- python313Packages.parfive.dist

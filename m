@@ -1,17 +1,24 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
-Date: Thu, 08 May 2025 15:31:36 +0000
-Message-ID: <405187.c2863470700@nixpkgs.nixlore.dev>
-In-Reply-To: <405187@nixpkgs.nixlore.dev>
-References: <405187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: expose update.sh under generate-dotnet-sdk
+Date: Thu, 08 May 2025 15:36:50 +0000
+Message-ID: <405282.c2863486441@nixpkgs.nixlore.dev>
+In-Reply-To: <405282@nixpkgs.nixlore.dev>
+References: <405282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#issuecomment-2863470700
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405282#issuecomment-2863486441
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I've noticed recently while doing the package drop work is that (non forge hosted) upstreams regularly have a questionable/flaky history if you browse through the web archive. Maybe that's a useful metric that can be used to decide whether to decide on the "trustworthiness"?
+You should be able to do this:
+```
+    let mkWrapper = callPackage <nixpkgs/pkgs/development/compilers/dotnet/wrapper.nix> {};
+    in mkWrapper "sdk" dotnetCorePackages.sdk_8_0-bin.unwrapped
+```
+I'm not against exposing the wrapper in the package attrset.  Another option might be to make the wrapper function overridable.
 
-Or perhaps this will make the list too long and a reason for people to not read it, for marginal benefit. Just a thought, ignore as desired :)
+Also as GGG-KILLER mentioned, you might want to look at dotnet/update.sh.  You can do `update.sh -o dotnet.nix [runtime version]` for a whole runtime with multiple SDKs, or `update.sh -o dotnet.nix --sdk [sdk version]` for a single SDK.
+
+None of this is well documented for use outside of nixpkgs, but we can improve that if you find it useful.

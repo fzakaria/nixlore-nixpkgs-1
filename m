@@ -1,41 +1,49 @@
-From: "Morgan Jones" <me@numin.it>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci/eval: use correct maintainer and team positions
-Date: Thu, 08 May 2025 08:00:54 +0000
-Message-ID: <405159.patch.fe49b3cf3b69@nixpkgs.nixlore.dev>
-In-Reply-To: <405159@nixpkgs.nixlore.dev>
-References: <405159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.loro: init at 1.5.4
+Date: Thu, 08 May 2025 08:02:39 +0000
+Message-ID: <405160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405159/commits/fe49b3cf3b6947c64e1c32b34b96fef7d4eaa31c
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405160
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to pass through the maintainers and teams positions from the
-original meta so pings work correctly, since check-meta clobbers the
-original attribute positions in them.
+## Things done
 
-Tested with `maintainers/scripts/get-maintainer-pings-between.sh` on a
-handful of major packages maintained by both individuals and teams.
+Packaged loro-py https://github.com/loro-dev/loro-py , which is the python bindings for loro https://github.com/loro-dev/loro
 
-(cherry picked from commit 92bd743239823dc7c80572539528398f722a9278)
+fixes #405128
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- ci/eval/compare/maintainers.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 8fb43be4d8e7..b8a45e217155 100644
---- a/ci/eval/compare/maintainers.nix
-+++ b/ci/eval/compare/maintainers.nix
-@@ -53,9 +53,7 @@ let
-     // {
-       # TODO: Refactor this so we can ping entire teams instead of the individual members.
-       # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
--      maintainers =
--        meta.maintainers or [ ]
--        ++ lib.flatten (map (team: team.members or [ ]) (meta.teams or [ ]));
-+      maintainers = meta.maintainers or [ ];
-     }
-   ) attrsWithPackages;
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405160
+base-commit: 5d8f4beac0368104ae04a55b6be6a5b6d7d6974f

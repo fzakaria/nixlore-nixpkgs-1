@@ -1,47 +1,68 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] hyprland: 0.48.1 -> 0.49.0
-Date: Thu, 08 May 2025 20:59:21 +0000
-Message-ID: <405365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] hyprland: 0.48.1 -> 0.49.0
+Date: Thu, 08 May 2025 20:59:22 +0000
+Message-ID: <405365.patch.1d3372babb7d@nixpkgs.nixlore.dev>
+In-Reply-To: <405365@nixpkgs.nixlore.dev>
+References: <405365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405365/commits/1d3372babb7d8ea2d4adc59df0ec589aa7055eac
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[CHANGELOG](https://github.com/hyprwm/Hyprland/releases/tag/v0.49.0)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
+ pkgs/by-name/hy/hyprland/package.nix |  8 ++------
+ 2 files changed, 7 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405365
-base-commit: 70729d674c096bb65e8254ec7b50bc5daef3879f
+diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
+index ad4f188f971b..bb4eebd26add 100644
+--- a/pkgs/by-name/hy/hyprland/info.json
++++ b/pkgs/by-name/hy/hyprland/info.json
+@@ -1,7 +1,7 @@
+ {
+-  "branch": "v0.48.1-b",
+-  "commit_hash": "29e2e59fdbab8ed2cc23a20e3c6043d5decb5cdc",
+-  "commit_message": "version: bump to v0.48.1",
+-  "date": "2025-03-28",
+-  "tag": "v0.48.1"
++  "branch": "main",
++  "commit_hash": "9958d297641b5c84dcff93f9039d80a5ad37ab00",
++  "commit_message": "version: bump to 0.49.0",
++  "date": "2025-05-08",
++  "tag": "v0.49.0"
+ }
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+index 9b84b0beb8d0..4ad3601c78f8 100644
+--- a/pkgs/by-name/hy/hyprland/package.nix
++++ b/pkgs/by-name/hy/hyprland/package.nix
+@@ -86,14 +86,14 @@ assert assertMsg (!hidpiXWayland)
+ 
+ customStdenv.mkDerivation (finalAttrs: {
+   pname = "hyprland" + optionalString debug "-debug";
+-  version = "0.48.1";
++  version = "0.49.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprland";
+     fetchSubmodules = true;
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-skuJFly6LSFfyAVy2ByNolkEwIijsTu2TxzQ9ugWarI=";
++    hash = "sha256-3RVRQr+2WKBflZSsoLym9RwyqHWPk/J5WRtuJ0hgA+g=";
+   };
+ 
+   postPatch = ''
+@@ -102,10 +102,6 @@ customStdenv.mkDerivation (finalAttrs: {
+ 
+     # Remove extra @PREFIX@ to fix pkg-config paths
+     sed -i "s#@PREFIX@/##g" hyprland.pc.in
+-
+-    substituteInPlace protocols/meson.build --replace-fail \
+-      "wayland_scanner = dependency('wayland-scanner')" \
+-      "wayland_scanner = dependency('wayland-scanner', native: true)"
+   '';
+ 
+   # variables used by generateVersion.sh script, and shown in `hyprctl version`

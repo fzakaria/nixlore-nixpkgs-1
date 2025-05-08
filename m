@@ -1,43 +1,45 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL_compat: set rpath during installation; add tests
-Date: Thu, 08 May 2025 18:21:44 +0000
-Message-ID: <405305.c2863897017@nixpkgs.nixlore.dev>
-In-Reply-To: <405305@nixpkgs.nixlore.dev>
-References: <405305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ombi: Migrate to by-name
+Date: Thu, 08 May 2025 18:22:28 +0000
+Message-ID: <405318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405305#issuecomment-2863897017
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405318
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm running `nixpkgs-review-gha` but it may timeout if it causes too many rebuilds
+## Things done
 
-Darwin runners fail during check phase with the error below. I can disable `checkPhase` for darwin as a workaround.
-```
-SDL_compat> Running phase: checkPhase
-SDL_compat> 2025-05-08 17:48:22.864 testver[13927:50580] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'Critical error: required built-in appearance SystemAppearance not found'
-SDL_compat> *** First throw call stack:
-SDL_compat> (
-SDL_compat>     0   CoreFoundation                      0x00007ff80b8b60aa __exceptionPreprocess + 242
-SDL_compat>     1   libobjc.A.dylib                     0x00007ff80b3db0b7 objc_exception_throw + 48
-SDL_compat>     2   CoreFoundation                      0x00007ff80b8b5f10 +[NSException raise:format:] + 214
-SDL_compat>     3   libdispatch.dylib                   0x00007ff80b5c2033 _dispatch_client_callout + 8
-SDL_compat>     4   libdispatch.dylib                   0x00007ff80b5c3267 _dispatch_once_callout + 20
-SDL_compat>     5   AppKit                              0x00007ff80e8c9d7d +[NSAppearance _aquaAppearance] + 52
-SDL_compat>     6   AppKit                              0x00007ff80e8a67cc +[NSAppearance appearanceNamed:] + 21
-SDL_compat>     7   AppKit                              0x00007ff80e8a60e6 -[NSSystemAppearanceProxy init] + 130
-SDL_compat>     8   AppKit                              0x00007ff80e8a605b __38+[NSSystemAppearanceProxy systemProxy]_block_invoke + 16
-SDL_compat>     9   libdispatch.dylib                   0x00007ff80b5c2033 _dispatch_client_callout + 8
-SDL_compat>     10  libdispatch.dylib                   0x00007ff80b5c3267 _dispatch_once_callout + 20
-SDL_compat>     11  AppKit                              0x00007ff80e8a6049 +[NSSystemAppearanceProxy systemProxy] + 42
-SDL_compat>     12  AppKit                              0x00007ff80e8a5ff5 -[NSApplication(NSApplicationAppearance_Internal) _registerForAppearanceNotifications] + 34
-SDL_compat>     13  AppKit                              0x00007ff80e8a3be7 -[NSApplication init] + 571
-SDL_compat>     14  AppKit                              0x00007ff80e8a378e +[NSApplication sharedApplication] + 120
-SDL_compat>     15  testver                             0x000000010037bc2e main + 302
-SDL_compat>     16  dyld                                0x00007ff80b408418 start + 1896
-SDL_compat> )
-SDL_compat> libc++abi: terminating due to uncaught exception of type NSException
-SDL_compat> /nix/store/q5v8ifvm6mymx6nzmhrwm5a5awxammc3-stdenv-darwin/setup: line 1771: 13927 Abort trap: 6           ./testver
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405318
+base-commit: 2cd2decd3aebe7bff63c51b978c27a8e91bbab3d

@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-maintenance-mode: 0.21.1 -> 0.22.0
-Date: Thu, 08 May 2025 07:36:39 +0000
-Message-ID: <405150.patch.1ebc00c755b1@nixpkgs.nixlore.dev>
-In-Reply-To: <405150@nixpkgs.nixlore.dev>
-References: <405150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limine: 9.2.3 -> 9.3.0
+Date: Thu, 08 May 2025 07:40:28 +0000
+Message-ID: <405151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405150/commits/1ebc00c755b1a2f5db66cea945d517242947e339
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405151
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-maintenance-mode/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+simple upgrade, works on my x64 laptop.
 
-diff --git a/pkgs/development/python-modules/django-maintenance-mode/default.nix b/pkgs/development/python-modules/django-maintenance-mode/default.nix
-index 18e461e82f7a..4cc67e257efa 100644
---- a/pkgs/development/python-modules/django-maintenance-mode/default.nix
-+++ b/pkgs/development/python-modules/django-maintenance-mode/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-maintenance-mode";
--  version = "0.21.1";
-+  version = "0.22.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "fabiocaccamo";
-     repo = "django-maintenance-mode";
-     tag = version;
--    hash = "sha256-rZo0yru+y5TkdULBQDMGAVb494PSLtbnNX/7cuphKNk=";
-+    hash = "sha256-Gd6Bmir0bHsD7Xaq1N9S8bSMGQWbVCBIA8Cftzu6QB0=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Shows a 503 error page when maintenance-mode is on";
-     homepage = "https://github.com/fabiocaccamo/django-maintenance-mode";
--    changelog = "https://github.com/fabiocaccamo/django-maintenance-mode/releases/tag/${version}";
-+    changelog = "https://github.com/fabiocaccamo/django-maintenance-mode/releases/tag/${src.tag}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ mrmebelman ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+    - ```
+      /nix/store/fbizmrgjm6xhs8k7874gza0mj5499a50-vm-test-run-checksum
+      /nix/store/jw83mbsvx126nw1j15q4nmg8p18rs0yl-vm-test-run-uefi
+      ```
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405151
+base-commit: da51ddbce47ac3210d20a12f02bfa39ab81f591d

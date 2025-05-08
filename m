@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.peewee: 3.17.9 -> 3.18.1
-Date: Thu, 08 May 2025 08:25:37 +0000
-Message-ID: <405163.patch.0b673fb88d81@nixpkgs.nixlore.dev>
-In-Reply-To: <405163@nixpkgs.nixlore.dev>
-References: <405163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11]: ci/eval/compare: support optional byName argument
+Date: Thu, 08 May 2025 08:26:53 +0000
+Message-ID: <405159.rc2079168548@nixpkgs.nixlore.dev>
+In-Reply-To: <405159.rc2079149256@nixpkgs.nixlore.dev>
+References: <405159@nixpkgs.nixlore.dev> <405159.rc2079149256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405163/commits/0b673fb88d81208998a5f2bf0abc5fc33ba89218
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405159#discussion_r2079168548
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peewee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+> @@ -41,7 +45,16 @@ let
+> [...]
+> +      meta = pkg.package.meta or { };
+> +    in
+> +    pkg
+> +    // {
+> +      # TODO: Refactor this so we can ping entire teams instead of the individual members.
+> +      # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
+> +      maintainers = meta.maintainers or [ ];
+> +    }
 
-diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
-index 2c1b007618b8..6fb0ef09d5f7 100644
---- a/pkgs/development/python-modules/peewee/default.nix
-+++ b/pkgs/development/python-modules/peewee/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "peewee";
--  version = "3.17.9";
-+  version = "3.18.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "coleifer";
-     repo = "peewee";
-     tag = version;
--    hash = "sha256-NpGTwiHI0nL/nCAqHT4v58sI0QRiFSyPFVyGOVJ0Fnk=";
-+    hash = "sha256-7MLDhMiW9LaedPMQ2QqSqos4SegzUmTX1joyV18MkEg=";
-   };
- 
-   build-system = [ setuptools ];
+Yeah, I think @RossComputerGuy added that comment initially so I kept it. But, yeah, the end result is pretty much just formatting after all the changes.

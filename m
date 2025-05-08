@@ -1,26 +1,19 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: 0.14.18 -> 0.14.19
-Date: Thu, 08 May 2025 02:33:06 +0000
-Message-ID: <402724.c2861384083@nixpkgs.nixlore.dev>
-In-Reply-To: <402724@nixpkgs.nixlore.dev>
-References: <402724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta: wrap maintainers attribute to include team members
+Date: Thu, 08 May 2025 08:03:18 +0000
+Message-ID: <402991.c2862139353@nixpkgs.nixlore.dev>
+In-Reply-To: <402991@nixpkgs.nixlore.dev>
+References: <402991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402724#issuecomment-2861384083
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402991#issuecomment-2862139353
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> We also didn't backport this; it was another mishap caused by changing files in the `ci/` directory.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The idea for the automated backport label whenever you touch `ci/` (except OWNERS) is, that we don't want a diff between stable and unstable for the workflows/ and ci/ folders. This will allow us to easily backport other changes related to CI whenever they come up, without hitting conflicts.
 
-Command: `nixpkgs-review pr 402724`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gitbutler
+Thus, I opened #405159 to do just that.

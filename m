@@ -1,50 +1,47 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.6.6 -> 0.6.7
-Date: Thu, 08 May 2025 17:18:51 +0000
-Message-ID: <405302.patch.da9c86d5d289@nixpkgs.nixlore.dev>
-In-Reply-To: <405302@nixpkgs.nixlore.dev>
-References: <405302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] beets: 2.2.0 -> 2.3.0
+Date: Thu, 08 May 2025 17:19:53 +0000
+Message-ID: <405156.c2863759688@nixpkgs.nixlore.dev>
+In-Reply-To: <405156@nixpkgs.nixlore.dev>
+References: <405156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405302/commits/da9c86d5d28976824fca7bdd62e6e8a63bdc9f00
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405156#issuecomment-2863759688
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/refs/tags/v0.6.6...refs/tags/v0.6.7
+## `nixpkgs-review` result
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.6.7/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405156`
+
 ---
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 0e8366319670..6b980a19db67 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -8,13 +8,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-6gM4Ke63lFzxji7+hfuzMYN3MK4wkI6+iMH/qYM92oE=";
-+    hash = "sha256-4V0WhiVhjxYtbwDt+83AfkjJtQFew2P6i1sLtRL13lg=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -30,7 +30,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-T1cVyq2xnpF8yTcLdVPj4pyASVRFpEdIoWRh3hQaPv4=";
-+    npmDepsHash = "sha256-kOqfYAMkpiT2d79fpH1ON5FQAuV1i3/PL9waQq/YR58=";
- 
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
+  :x: 2 packages failed to build:
+
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+
+  :white_check_mark: 17 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.audible
+- beetsPackages.audible.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+- supergee

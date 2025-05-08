@@ -1,84 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upbound-main: 0.39.0-0.rc.0.375.gfed05a63 -> 0.39.0-2.ga3f932ee
-Date: Thu, 08 May 2025 20:09:07 +0000
-Message-ID: <405349.patch.dd28852e333a@nixpkgs.nixlore.dev>
-In-Reply-To: <405349@nixpkgs.nixlore.dev>
-References: <405349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.cyclopts: 3.14.2 -> 3.15.0
+Date: Thu, 08 May 2025 20:13:09 +0000
+Message-ID: <405350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405349/commits/dd28852e333a472afb776b980de292707cde98f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405350
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upbound/sources-main.json | 34 +++++++++++------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.15.0
 
-diff --git a/pkgs/by-name/up/upbound/sources-main.json b/pkgs/by-name/up/upbound/sources-main.json
-index b98695abea8a..dddfff2f0aec 100644
---- a/pkgs/by-name/up/upbound/sources-main.json
-+++ b/pkgs/by-name/up/upbound/sources-main.json
-@@ -8,38 +8,38 @@
-   "fetchurlAttrSet": {
-     "docker-credential-up": {
-       "aarch64-darwin": {
--        "hash": "sha256-xvRrhG3+uAwR1hfc5Ltf98CTdY6gYVA9YRA1BnLOgXw=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/docker-credential-up/darwin_arm64.tar.gz"
-+        "hash": "sha256-scjFm6OyvOaEmzx9LYSJnITnEVrrFHgoZ8qeg7GfRd0=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/docker-credential-up/darwin_arm64.tar.gz"
-       },
-       "aarch64-linux": {
--        "hash": "sha256-rtzPdlbmgWdE6PihMMmRyz8x/AFklBqgPBO2Bm7o/GA=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/docker-credential-up/linux_arm64.tar.gz"
-+        "hash": "sha256-bW/sIAu+EaMxR6zOALzflAxwmu5Nk8ImqTNycutC+U0=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/docker-credential-up/linux_arm64.tar.gz"
-       },
-       "x86_64-darwin": {
--        "hash": "sha256-QMyaGIZwPGUGlID7HMe7zh2Ium3d8P1vXRFDkaQgXIQ=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/docker-credential-up/darwin_amd64.tar.gz"
-+        "hash": "sha256-VYsNobkQ8zelE/3AvQTAabYHIg52kEYg+NjlW7ZLz0w=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/docker-credential-up/darwin_amd64.tar.gz"
-       },
-       "x86_64-linux": {
--        "hash": "sha256-/Cq70JhxYp+q9/p3jw93O9rYrmYQi4p0CAf3Q22FARk=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/docker-credential-up/linux_amd64.tar.gz"
-+        "hash": "sha256-yOpisFEAgBIZ9i6HVAuN7rUKBWRv42OQcvup53VuGt4=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/docker-credential-up/linux_amd64.tar.gz"
-       }
-     },
-     "up": {
-       "aarch64-darwin": {
--        "hash": "sha256-P+p0lZzlOx08xoh3faMt0dh00e+VX7JeXrj98T1jWkk=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/up/darwin_arm64.tar.gz"
-+        "hash": "sha256-PzJEB0UqCRb4yhX+bJuu+iXTaHuxNqaQGi4AxhEpNnU=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/up/darwin_arm64.tar.gz"
-       },
-       "aarch64-linux": {
--        "hash": "sha256-Wa1esP+v0sL62T91LUld+xMxv/5O89rnivY7c1aXqvU=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/up/linux_arm64.tar.gz"
-+        "hash": "sha256-40MgC+dbvJv3DpouwG5C0On2MgjygPC6WuwRfpzT1z0=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/up/linux_arm64.tar.gz"
-       },
-       "x86_64-darwin": {
--        "hash": "sha256-ZZX6hgy4XV6FDuXdmeRKlyMvSYk+3/T020wgCaX9mkw=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/up/darwin_amd64.tar.gz"
-+        "hash": "sha256-uKxb9+0tT8KvzhRwc6x/x6ZSL7XEQhNfazT2FHo2Eq8=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/up/darwin_amd64.tar.gz"
-       },
-       "x86_64-linux": {
--        "hash": "sha256-lBqnKwjBfLImptezjqdD2iamx2D5lgBmPTLeeI77hdA=",
--        "url": "https://cli.upbound.io/main/v0.39.0-0.rc.0.375.gfed05a63/bundle/up/linux_amd64.tar.gz"
-+        "hash": "sha256-+8O01YHLFGjB3fipX7JbANVeB1spkO/9SeGluYzlkrU=",
-+        "url": "https://cli.upbound.io/main/v0.39.0-2.ga3f932ee/bundle/up/linux_amd64.tar.gz"
-       }
-     }
-   },
-@@ -49,5 +49,5 @@
-     "x86_64-darwin",
-     "x86_64-linux"
-   ],
--  "version": "0.39.0-0.rc.0.375.gfed05a63"
-+  "version": "0.39.0-2.ga3f932ee"
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405350
+base-commit: 3bcad8df94b009e6172fb5ffff765b0fd99b1b4f

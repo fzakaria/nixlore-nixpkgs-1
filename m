@@ -1,61 +1,47 @@
-From: "ojsef39" <me@jhofer.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renovate: 39.264.0 -> 40.14.4
-Date: Thu, 08 May 2025 22:44:09 +0000
-Message-ID: <405395.patch.12d609947aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <405395@nixpkgs.nixlore.dev>
-References: <405395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.openapi3: relax and upgrade pydantic
+Date: Thu, 08 May 2025 22:44:45 +0000
+Message-ID: <405396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405395/commits/12d609947aa41443ecf4d869caafe5950e251038
-X-GitHub-Login: ojsef39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405396
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- pkgs/by-name/re/renovate/package.nix              | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+now it no longer propagates pydantic_1
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index d0385c47644c..dd51f79eee0a 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -18,6 +18,8 @@
- 
- - The `services.polipo` module has been removed as `polipo` is unmaintained and archived upstream.
- 
-+- `renovate` was updated to v40. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/40.0.0) for breaking changes.
-+
- ## Other Notable Changes {#sec-release-25.11-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index e84299018587..841fb24a3123 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
--  version = "39.264.0";
-+  version = "40.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "renovatebot";
-     repo = "renovate";
-     tag = finalAttrs.version;
--    hash = "sha256-ACeZ0RAIplcaRKyoEXFCwA/zu96CaLxTwjV0ok3TQ8w=";
-+    hash = "sha256-qL1pXlY9rBoZ5o4ZdiDAEv2zmLN42q9kma5/5yOlOno=";
-   };
- 
-   postPatch = ''
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-2F4vcdu2f0yh+hvs1WWM6MsWv2mmUUhzFVWN3BQvfNk=";
-+    hash = "sha256-Uj+w9jzbWKLoJgRS5GVGY5QZAwIKsH/MoIu6OailgAw=";
-   };
- 
-   env.COREPACK_ENABLE_STRICT = 0;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405396
+base-commit: cf62b39840dee1ff69de1cfc3561dbcc32d87f8d

@@ -1,15 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrypted: init at 0.139.0
-Date: Thu, 08 May 2025 15:34:29 +0000
-Message-ID: <404971.c2863479481@nixpkgs.nixlore.dev>
-In-Reply-To: <404971@nixpkgs.nixlore.dev>
-References: <404971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: name and consolidate use of fixups pattern
+Date: Thu, 08 May 2025 15:43:13 +0000
+Message-ID: <404973.rc2079986173@nixpkgs.nixlore.dev>
+In-Reply-To: <404973.patch.ab39a0fffaaa@nixpkgs.nixlore.dev>
+References: <404973@nixpkgs.nixlore.dev> <404973.patch.ab39a0fffaaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404971#issuecomment-2863479481
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404973#discussion_r2079986173
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In theory, the python dependencies will get taken care of by upstream: https://github.com/bjia56/portable-python/pull/125 that gets merged, python 3.9 can be automatically pulled by Scrypted and such a python should work on NixOS too. No need to vendor an old Python in a NixOS module here.
+> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+
+```
+❯ nix eval -f . --argstr system 'aarch64-linux' --arg 'config' '{ allowUnfree = true; cudaSupport = true; }' cudaPackages_11_0.cudnn-frontend.outPath
+...
+       error: attribute 'cuda_cccl' missing
+       at /home/someone/Sources/nixpkgses/cuda/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix:21:5:
+           20|   inherit (cudaPackages)
+           21|     cuda_cccl
+```

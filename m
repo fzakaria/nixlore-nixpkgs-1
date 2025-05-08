@@ -1,17 +1,17 @@
-From: "HPsaucii" <HPsaucii@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
-Date: Thu, 08 May 2025 09:56:05 +0000
-Message-ID: <404938.c2862463249@nixpkgs.nixlore.dev>
-In-Reply-To: <404938@nixpkgs.nixlore.dev>
-References: <404938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: split xess derivation into a separate package
+Date: Thu, 08 May 2025 09:58:44 +0000
+Message-ID: <404923.r2824567551@nixpkgs.nixlore.dev>
+In-Reply-To: <404923@nixpkgs.nixlore.dev>
+References: <404923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2862463249
-X-GitHub-Login: HPsaucii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404923#pullrequestreview-2824567551
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like that hasn't fixed it :(
+Approved.
 
-Yeah, im currently working on a flake that uses the patched rustPlatform, but i'm having issues with dependency patching (the way the new rustPlatform does dependencies breaks the current solution to the webrtc-sys dependency)
+Reviewed-by: knightpp <knightpp@users.noreply.github.com>

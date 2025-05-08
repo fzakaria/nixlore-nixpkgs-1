@@ -1,42 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Fethbita" <Fethbita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages_12_9: init at 12.9.1
-Date: Thu, 08 May 2025 16:06:10 +0000
-Message-ID: <405286.rc2080031290@nixpkgs.nixlore.dev>
-In-Reply-To: <405286.patch.d697bfcf7b20@nixpkgs.nixlore.dev>
-References: <405286@nixpkgs.nixlore.dev> <405286.patch.d697bfcf7b20@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_asciidoctor-with-extensions_=E2=86=92_ascii?= =?utf-8?q?doctor-with-extensions?=
+Date: Thu, 08 May 2025 16:07:25 +0000
+Message-ID: <405193.c2863585088@nixpkgs.nixlore.dev>
+In-Reply-To: <405193@nixpkgs.nixlore.dev>
+References: <405193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405286#discussion_r2080031290
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405193#issuecomment-2863585088
+X-GitHub-Login: Fethbita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-> @@ -292,15 +295,24 @@ backendStdenv.mkDerivation rec {
-> [...]
->      + lib.optionalString (lib.versionAtLeast version "12.6") ''
->        find $out -name '*python3.8*' -delete
->      ''
-> +    # Python 3.9 is not in nixpkgs anymore, delete Python 3.9 cuda-gdb support
-> +    # to avoid autopatchelf failing to find libpython3.9.so.
-> +    + lib.optionalString (lib.versionAtLeast version "12.9") ''
-> +      find $out -name '*python3.9*' -delete
-> +    ''
-
-I think this is the correct way how to do it.
-
-If python3.9 is not available anymore, then it surely affects older CUDA versions too.
-
-See also related commit bc27118dc756edc5e2633f7a787878ae98b6b4cb which is already in master - I wonder why that commit uses `versionAtLeast 12.5` while cudatoolkit uses `versionAtLeast 12.6`
-
-Let's also add python312 on line 159 
-
-```suggestion
-    # Python 3.8 and 3.9 are not in nixpkgs anymore, delete Python 3.{8,9} cuda-gdb support
-    # to avoid autopatchelf failing to find libpython3.{8,9}.so.
-    + lib.optionalString (lib.versionAtLeast version "12.6") ''
-      find $out -name '*python3.8*' -delete
-      find $out -name '*python3.9*' -delete
-    ''
-```
+Oh, that's completely my bad that I missed the Gemfile. I was only looking at the .nix file. Thank you for pointing it out to me.

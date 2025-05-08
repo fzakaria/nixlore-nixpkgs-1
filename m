@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] questdb: 8.2.3 -> 8.3.1
-Date: Thu, 08 May 2025 21:12:31 +0000
-Message-ID: <399289.r2826377843@nixpkgs.nixlore.dev>
+Date: Thu, 08 May 2025 21:12:39 +0000
+Message-ID: <399289.merged.1746738759@nixpkgs.nixlore.dev>
 In-Reply-To: <399289@nixpkgs.nixlore.dev>
 References: <399289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399289#pullrequestreview-2826377843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399289
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b6c8d06a39bcb078a1851f8da40168c53580f10b.

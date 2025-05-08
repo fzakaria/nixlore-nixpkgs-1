@@ -1,47 +1,51 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netcat-gnu: use final attrs and no "with"
-Date: Thu, 08 May 2025 05:37:53 +0000
-Message-ID: <405127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netcat-gnu: use final attrs and no "with"
+Date: Thu, 08 May 2025 05:37:54 +0000
+Message-ID: <405127.patch.62e0d0135fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <405127@nixpkgs.nixlore.dev>
+References: <405127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405127/commits/62e0d0135fb965aed9f44b08b4b08ed0d72217ab
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Modernizes netcat-gnu by replacing `rec` with `finalAttrs` and drop `with lib`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/netcat-gnu/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405127
-base-commit: b168f962871ec38d8ef3f45ed0e40ca253f2bbac
+diff --git a/pkgs/by-name/ne/netcat-gnu/package.nix b/pkgs/by-name/ne/netcat-gnu/package.nix
+index f072cf5d2133..00fdcbe54461 100644
+--- a/pkgs/by-name/ne/netcat-gnu/package.nix
++++ b/pkgs/by-name/ne/netcat-gnu/package.nix
+@@ -4,21 +4,21 @@
+   fetchurl,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "netcat-gnu";
+   version = "0.7.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/netcat/netcat-${version}.tar.bz2";
+-    sha256 = "1frjcdkhkpzk0f84hx6hmw5l0ynpmji8vcbaxg8h5k2svyxz0nmm";
++    url = "mirror://sourceforge/netcat/netcat-${finalAttrs.version}.tar.bz2";
++    hash = "sha256:1frjcdkhkpzk0f84hx6hmw5l0ynpmji8vcbaxg8h5k2svyxz0nmm";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Utility which reads and writes data across network connections";
+     homepage = "https://netcat.sourceforge.net/";
+     mainProgram = "netcat";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ RossComputerGuy ];
+   };
+-}
++})

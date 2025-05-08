@@ -1,13 +1,13 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherlock-launcher: 0.1.10 -> 0.1.11
-Date: Thu, 08 May 2025 13:22:28 +0000
-Message-ID: <404872.c2863051923@nixpkgs.nixlore.dev>
-In-Reply-To: <404872@nixpkgs.nixlore.dev>
-References: <404872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: refactor
+Date: Thu, 08 May 2025 13:25:44 +0000
+Message-ID: <404945.c2863061613@nixpkgs.nixlore.dev>
+In-Reply-To: <404945@nixpkgs.nixlore.dev>
+References: <404945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404872#issuecomment-2863051923
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404945#issuecomment-2863061613
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 404872`
+Command: `nixpkgs-review pr 404945`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- sherlock-launcher
+- gildas

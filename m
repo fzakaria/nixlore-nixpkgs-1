@@ -1,40 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hrdl-github" <hrdl-github@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 24.11.4.1 -> 24.11.5.1
-Date: Thu, 08 May 2025 12:56:35 +0000
-Message-ID: <405232.patch.a1ab5083b2d8@nixpkgs.nixlore.dev>
-In-Reply-To: <405232@nixpkgs.nixlore.dev>
-References: <405232@nixpkgs.nixlore.dev>
+Subject: nixos/stalwart-mail: systemd service conflicts with postfix
+Date: Thu, 08 May 2025 12:59:15 +0000
+Message-ID: <405233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405232/commits/a1ab5083b2d88eb8e35461d5ceda2ab909e66321
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405233
+X-GitHub-Login: hrdl-github
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slurm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-index dc11b8962e49..ee53bf310446 100644
---- a/pkgs/by-name/sl/slurm/package.nix
-+++ b/pkgs/by-name/sl/slurm/package.nix
-@@ -41,7 +41,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "24.11.4.1";
-+  version = "24.11.5.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings [ "." ] [ "-" ] version}";
--    hash = "sha256-qfTkvORa03LxbLXWfUoTw1bV17w7geA9QA3i+fWSCqE=";
-+    hash = "sha256-0c8b+quLeWpCyuCOcp/B8Yd0dxr90UtSV/tgeTi7tbk=";
-   };
- 
-   outputs = [
+- Stable (24.11)
+
+### Describe the bug
+
+336232debdc9 packaged the upstream systemd service file, which declares a conflict with other services, including `postfix`: https://github.com/stalwartlabs/mail-server/blob/f19d25e8a56fbf5bfe631953d07950969a1fba2f/resources/systemd/stalwart-mail.service
+
+When activating a new configuration this usually results in `stalwart-mail` being started and e.g. `postfix` being stopped without clear indication as to why.
+
+### Steps to reproduce
+
+1. Configure both `postfix` and a `stalwart-mail` without enabling `smtp` or `submission` for the latter.
+2. Activate the resulting configuration
+
+### Expected behaviour
+
+Don't conflict on systemd-level
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.89, NixOS, 24.11 (Vicuna), 24.11.717738.1d3aeb5a193b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - channels(root): `"nixos-24.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+@happysalada @onny @pacien 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/405233

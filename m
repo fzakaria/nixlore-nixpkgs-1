@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
-Date: Thu, 08 May 2025 11:07:54 +0000
-Message-ID: <405187.rc2079504668@nixpkgs.nixlore.dev>
-In-Reply-To: <405187.rc2079467565@nixpkgs.nixlore.dev>
-References: <405187@nixpkgs.nixlore.dev> <405187.rc2079467565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: remove double patching
+Date: Thu, 08 May 2025 11:13:06 +0000
+Message-ID: <405201.merged.1746702786@nixpkgs.nixlore.dev>
+In-Reply-To: <405201@nixpkgs.nixlore.dev>
+References: <405201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#discussion_r2079504668
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405201
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -30,12 +30,23 @@ Before adding a new package, please consider the following questions:
-> [...]
->  
->  If any of these questions' answer is no, then you should probably not add the package.
->  
-> +Special care has to be taken with security-critical software components.
-> +* Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is not fit for nixpkgs
-> +* Any package depending on a known-vulnerable library should be considered carefully.
-> +* Web engines like chromium and gecko receive frequent updates. Any package which does not keep up-to-date web engines should be considered vulnerable.
-> +* (Web-)Services working on untrusted input should have a maintained and responsible upstream.
-
-I just think that non-browser network clients are sometimes horrible in their own way.
+Merged into master as 43c94e6f8cafb0d67de0d003a7f0cdbc7b2e3ae2.

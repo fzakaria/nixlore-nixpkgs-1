@@ -1,30 +1,22 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "FZDSLR" <FZDSLR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-tap:_3.3_=E2=86=92_3.5?=
-Date: Thu, 08 May 2025 15:47:42 +0000
-Message-ID: <402722.rc2079993502@nixpkgs.nixlore.dev>
-In-Reply-To: <402722.rc2072612003@nixpkgs.nixlore.dev>
-References: <402722@nixpkgs.nixlore.dev> <402722.rc2072612003@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
+Date: Thu, 08 May 2025 15:51:31 +0000
+Message-ID: <402787.rc2080000445@nixpkgs.nixlore.dev>
+In-Reply-To: <402787.rc2079912955@nixpkgs.nixlore.dev>
+References: <402787@nixpkgs.nixlore.dev> <402787.rc2079912955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402722#discussion_r2079993502
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2080000445
+X-GitHub-Login: FZDSLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-tap/default.nix b/pkgs/development/python-modules/pytest-tap/default.nix
-> @@ -10,29 +11,26 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "R0RSdKTyJYGq+x0+ut4pJEywTGNgGp/ps36ZaH5dyY4=";
-> +    hash = "sha256-IuVtH1hrynbFDmz7IZ6vef9bAwl8L1eqR9WYQVL6CCA=";
->    };
->  
-> +  build-system = [ hatchling ];
-> +
->    buildInputs = [ pytest ];
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -72,7 +72,7 @@
+>  let
+>    webrtc-audio-processings = lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
+>      webrtc-audio-processing_1
+> -    webrtc-audio-processing
 
-As the error is something else:
-> `ModuleNotFoundError: No module named 'pytest_tap'`
-
-(i.e. it fails when trying to import the Python package that should be built by this derivation here) I'll resolve this thread.
+Yes. We can just add v2 to the available list or force pipewire to use v2.

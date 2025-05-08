@@ -1,56 +1,45 @@
-From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mumble: Switch to upstream build system: ninja
-Date: Thu, 08 May 2025 21:54:40 +0000
-Message-ID: <405384.patch.3e15b6c8d762@nixpkgs.nixlore.dev>
-In-Reply-To: <405384@nixpkgs.nixlore.dev>
-References: <405384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble: switch to unity build for 70% compilation speed improvement
+Date: Thu, 08 May 2025 21:56:48 +0000
+Message-ID: <405385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405384/commits/3e15b6c8d762ee6ae2980040a48c0d8401b18181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405385
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ninja is a bit faster at building the software than make. My
-measurements put it at about 20% faster.
+## Things done
 
-# make
-❯ nx hyperfine 'nix build .#mumble --rebuild' --warmup 1
---ignore-failure
-Benchmark 1: nix build .#mumble --rebuild
-  Time (mean ± σ):     73.287 s ±  2.462 s    [User: 0.679 s, System:
-3.338 s]
-  Range (min … max):   69.478 s … 77.686 s    10 runs
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-# ninja
-❯ nx hyperfine 'nix build .#mumble --rebuild' --warmup 1
---ignore-failure
-Benchmark 1: nix build .#mumble --rebuild
-  Time (mean ± σ):     60.481 s ±  2.828 s    [User: 0.089 s, System:
-1.173 s]
-  Range (min … max):   57.687 s … 66.910 s    10 runs
 ---
- pkgs/applications/networking/mumble/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index fda05185adff..0bd762a05632 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   qt5,
-   cmake,
-+  ninja,
-   avahi,
-   boost,
-   libopus,
-@@ -51,6 +52,7 @@ let
- 
-         nativeBuildInputs = [
-           cmake
-+          ninja
-           pkg-config
-           python3
-           qt5.wrapQtAppsHook
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405385
+base-commit: bf8fe59e5830c2afc6961f11ac941660d6f3fa80

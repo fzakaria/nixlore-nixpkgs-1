@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tail-tray: 0.2.21 -> 0.2.22
-Date: Thu, 08 May 2025 14:49:22 +0000
-Message-ID: <405140.rc2079874175@nixpkgs.nixlore.dev>
-In-Reply-To: <405140.patch.9677ba266616@nixpkgs.nixlore.dev>
-References: <405140@nixpkgs.nixlore.dev> <405140.patch.9677ba266616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: 9.2 -> 9.3
+Date: Thu, 08 May 2025 14:49:24 +0000
+Message-ID: <405221.c2863332917@nixpkgs.nixlore.dev>
+In-Reply-To: <405221@nixpkgs.nixlore.dev>
+References: <405221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405140#discussion_r2079874175
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405221#issuecomment-2863332917
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
-> @@ -3,32 +3,41 @@
-> [...]
->      davfs2
-> +    extra-cmake-modules
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DKNOTIFICATIONS_ENABLED=ON"
-> +    "-DDAVFS_ENABLED=ON"
-> +    "-DCMAKE_BUILD_TYPE=\"Release\""
+## `nixpkgs-review` result
 
-```suggestion
-```
-the cmake hook already sets this by default
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405221`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist

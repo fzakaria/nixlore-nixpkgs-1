@@ -1,17 +1,23 @@
-From: "songpola" <songpola@users.noreply.github.com>
+From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: podman-remote
-Date: Wed, 30 Apr 2025 08:17:30 +0000
-Message-ID: <335021.c2841185984@nixpkgs.nixlore.dev>
-In-Reply-To: <335021@nixpkgs.nixlore.dev>
-References: <335021@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SwarmUI
+Date: Thu, 08 May 2025 14:17:34 +0000
+Message-ID: <334872.c2863239521@nixpkgs.nixlore.dev>
+In-Reply-To: <334872@nixpkgs.nixlore.dev>
+References: <334872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335021#issuecomment-2841185984
-X-GitHub-Login: songpola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334872#issuecomment-2863239521
+X-GitHub-Login: AsbjornOlling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`podman-remote` will use remote by default.
-Else we need to use `podman --remote` every times for normal `podman`.
-It would be very convenient for WSL users to have `podman-remote` as an option.
+For what it's worth, I started to build swarmui with nix:
+
+https://gitlab.com/AsbjornOlling/swarmui-flake
+
+I stopped again just now, when I realized that swarmui does a lot of dirty installation of its own at runtime.
+
+Apparently it depends on comfyui to do the actual image generation. On first boot, swarmui will try to install comfyui with a provided shell script. See: https://github.com/mcmonkeyprojects/SwarmUI/blob/0.9.6-Beta/src/Core/Installation.cs#L185
+
+I think the first step in building swarmui for nix is actually building comfyui for nix.

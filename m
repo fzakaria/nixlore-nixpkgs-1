@@ -1,33 +1,55 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rustPlatform.importCargoLock:_prevent_failure_l?= =?utf-8?q?inking_to_crates_that_=E2=80=A6?=
-Date: Thu, 08 May 2025 16:18:58 +0000
-Message-ID: <405158.rc2080051554@nixpkgs.nixlore.dev>
-In-Reply-To: <405158.rc2079143155@nixpkgs.nixlore.dev>
-References: <405158@nixpkgs.nixlore.dev> <405158.rc2079143155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testers.shellcheck: specify script source path
+Date: Thu, 08 May 2025 16:21:51 +0000
+Message-ID: <405192.r2825705741@nixpkgs.nixlore.dev>
+In-Reply-To: <405192@nixpkgs.nixlore.dev>
+References: <405192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405158#discussion_r2080051554
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405192#pullrequestreview-2825705741
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-> @@ -304,16 +304,24 @@ let
-> [...]
->                fi
-> +              # In monorepos, it's possible to have multiple crates with the
-> +              # same name, pointing at potentially different versions. As such,
-> +              # link the only top definition, but collect config from all (done
-> +              # above).
-> +              outCrate=$out/$(basename "$crate" | cut -c 34-)
-> +              if [ -e $outCrate ]; then
-> +                echo "Warning: $outCrate already exists, not overwriting it"
+Approved.
 
-HB:
+## `nixpkgs-review` result
 
-```suggestion
-                echo "note: $outCrate already exists, using first reference"
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It could happen silently too
+Command: `nixpkgs-review pr 405192`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tests.testers.shellcheck.example-dir
+- tests.testers.shellcheck.example-file
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tests.testers.shellcheck.example-dir
+- tests.testers.shellcheck.example-file
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tests.testers.shellcheck.example-dir
+- tests.testers.shellcheck.example-file
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tests.testers.shellcheck.example-dir
+- tests.testers.shellcheck.example-file
+
+Reviewed-by: bryanhonof <bryanhonof@users.noreply.github.com>

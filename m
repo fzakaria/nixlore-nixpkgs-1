@@ -1,13 +1,13 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awacs: unbreak, modernize
-Date: Thu, 08 May 2025 18:06:03 +0000
-Message-ID: <405314.c2863864170@nixpkgs.nixlore.dev>
-In-Reply-To: <405314@nixpkgs.nixlore.dev>
-References: <405314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki: use nanopb from nixpkgs
+Date: Thu, 08 May 2025 18:06:46 +0000
+Message-ID: <405311.c2863865712@nixpkgs.nixlore.dev>
+In-Reply-To: <405311@nixpkgs.nixlore.dev>
+References: <405311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405314#issuecomment-2863864170
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405311#issuecomment-2863865712
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 405314`
+Command: `nixpkgs-review pr 405311`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.awacs
-- python312Packages.awacs.dist
-- python312Packages.troposphere
-- python312Packages.troposphere.dist
-- python313Packages.awacs
-- python313Packages.awacs.dist
-- python313Packages.troposphere
-- python313Packages.troposphere.dist
+- chiaki

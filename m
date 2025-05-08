@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss_4: 4.1.4 -> 4.1.5
-Date: Thu, 08 May 2025 10:05:14 +0000
-Message-ID: <405095.c2862489353@nixpkgs.nixlore.dev>
-In-Reply-To: <405095@nixpkgs.nixlore.dev>
-References: <405095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pr-tracker: 1.6.0 -> 1.7.0
+Date: Thu, 08 May 2025 10:05:34 +0000
+Message-ID: <405180.r2824595695@nixpkgs.nixlore.dev>
+In-Reply-To: <405180@nixpkgs.nixlore.dev>
+References: <405180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405095#issuecomment-2862489353
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405180#pullrequestreview-2824595695
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Diff LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

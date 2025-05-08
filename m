@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] botan: 3.6.1 -> 3.8.1
-Date: Thu, 08 May 2025 08:11:55 +0000
-Message-ID: <404895.merged.1746691915@nixpkgs.nixlore.dev>
-In-Reply-To: <404895@nixpkgs.nixlore.dev>
-References: <404895@nixpkgs.nixlore.dev>
+Subject: Re: nixos/grub: failed to get blkid info
+Date: Thu, 08 May 2025 08:15:58 +0000
+Message-ID: <404907.c2862175793@nixpkgs.nixlore.dev>
+In-Reply-To: <404907@nixpkgs.nixlore.dev>
+References: <404907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404895
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404907#issuecomment-2862175793
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef295ba913857afd750646f72d3ba9e78922ff9.
+I will try it when I have enough time.

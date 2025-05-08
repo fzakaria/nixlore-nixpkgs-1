@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tail-tray: 0.2.21 -> 0.2.22
-Date: Thu, 08 May 2025 14:49:57 +0000
-Message-ID: <405140.rc2079875280@nixpkgs.nixlore.dev>
-In-Reply-To: <405140.patch.9677ba266616@nixpkgs.nixlore.dev>
-References: <405140@nixpkgs.nixlore.dev> <405140.patch.9677ba266616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.modules.importApply:_Fix_doc_typo;_`=5Fkey`?= =?utf-8?q?_=E2=86=92_`key`?=
+Date: Thu, 08 May 2025 14:55:47 +0000
+Message-ID: <405274.c2863350922@nixpkgs.nixlore.dev>
+In-Reply-To: <405274@nixpkgs.nixlore.dev>
+References: <405274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405140#discussion_r2079875280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405274#issuecomment-2863350922
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
-> @@ -3,32 +3,41 @@
-> [...]
-> -    sha256 = "sha256-zdmU4GdEVOT8wUgOxJAGsLQEb35O/RUjc8HcYpwIkiM=";
-> +    sha256 = "sha256-1tYuZBJFIGwub3wJR/Ms1Dybhn3KMzKYrpgzZEXwqWU=";
->    };
->  
->    nativeBuildInputs = with kdePackages; [
->      wrapQtAppsHook
->      qttools
-> +    knotifyconfig
+For some reason the nixos & nixpkgs manual builds are failing to even find the PR branch:
 
-Shouldn't knotifyconfig go to buildInputs?
+> Error: fatal: couldn't find remote ref refs/pull/405274/merge
+
+https://github.com/NixOS/nixpkgs/actions/runs/14909396039/job/41879675884?pr=405274#step:2:55
+
+Guessing this is an issue with GitHub itself, rather than the CI or this PR.

@@ -1,29 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] artisan: build from source
-Date: Thu, 08 May 2025 03:55:05 +0000
-Message-ID: <405028.rc2078839605@nixpkgs.nixlore.dev>
-In-Reply-To: <405028.patch.7f1c504836fe@nixpkgs.nixlore.dev>
-References: <405028@nixpkgs.nixlore.dev> <405028.patch.7f1c504836fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 11.6.0+security-01 -> 12.0.0
+Date: Thu, 08 May 2025 04:52:45 +0000
+Message-ID: <404897.rc2078881322@nixpkgs.nixlore.dev>
+In-Reply-To: <404897.rc2078587162@nixpkgs.nixlore.dev>
+References: <404897@nixpkgs.nixlore.dev> <404897.rc2078587162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405028#discussion_r2078839605
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404897#discussion_r2078881322
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/phidget22/default.nix b/pkgs/development/python-modules/phidget22/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+> @@ -164,4 +164,24 @@ buildGoModule rec {
 > [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "Phidget22" ];
-> +
-> +  meta = {
-> +    homepage = "https://www.phidgets.com/docs/Language_-_Python";
-> +    changelog = "https://phidgets.com/?view=changelog";
-> +    description = "Phidget22 is the official Python library for working with Phidgets in Python applications. It provides lightweight bindings to the native phidget22 library.";
+> +            let
+> +              yarnSetupHook = lib.getName yarn-berry_4.yarnBerryConfigHook;
+> +            in
+> +            builtins.filter (x: lib.getName x != yarnSetupHook) nativeBuildInputs;
+> +        }
+> +      );
+> +    }
+> +  )
 
-Ending `.` seems to conflict with this guide https://github.com/NixOS/nixpkgs/blob/0d91072511f0c5f012904211dfb75793b88523a1/pkgs/README.md?plain=1#L406C1-L413C33
-
-I interpreted this as `Lightweight bindings to the native C library for Phidget devices`, but please feel free to rephrase if there's a more accurate description - just sharing my take.
+Ohh, I actually read through `buildGoModule`, but I totally missed this. That's a wayyy better solution than the shit I wrote. Will update later today, thanks!

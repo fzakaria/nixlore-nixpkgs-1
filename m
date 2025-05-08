@@ -1,15 +1,24 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-tap:_3.3_=E2=86=92_3.5?=
-Date: Thu, 08 May 2025 16:43:21 +0000
-Message-ID: <402722.c2863675770@nixpkgs.nixlore.dev>
-In-Reply-To: <402722@nixpkgs.nixlore.dev>
-References: <402722@nixpkgs.nixlore.dev>
+Subject: Re: frigate: 0.15.1 doesn't work with Frigate+
+Date: Thu, 08 May 2025 17:20:44 +0000
+Message-ID: <402813.c2863761370@nixpkgs.nixlore.dev>
+In-Reply-To: <402813@nixpkgs.nixlore.dev>
+References: <402813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402722#issuecomment-2863675770
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402813#issuecomment-2863761370
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eh, should probably ping the maintainer @Cynerd.
+We clear the whole `/var/cache/frigate` directory on startup since 2b56a916ca59813eb73fd12ba42d8c335f21b4ef.
+
+This is a result from the discussion here: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1853221485
+
+I'll have to look into the frigate code to understand the lifetime of the cache directory entries.
+
+In the meantime you can try
+
+```nix
+systemd.services.frigate.serviceConfig.CacheDirectory = [ "frigate/model_cache" ];

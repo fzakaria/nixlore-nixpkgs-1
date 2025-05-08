@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] mcfm: 10.0.1 -> 10.3
-Date: Thu, 08 May 2025 15:57:58 +0000
-Message-ID: <405079.closed.1746719878@nixpkgs.nixlore.dev>
+Date: Thu, 08 May 2025 15:58:05 +0000
+Message-ID: <405079.reopened.1746719885@nixpkgs.nixlore.dev>
 In-Reply-To: <405079@nixpkgs.nixlore.dev>
 References: <405079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,15 @@
-From: "XenGi" <XenGi@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Release_schedule?=
-Date: Tue, 06 May 2025 10:49:51 +0000
-Message-ID: <390768.c2854121571@nixpkgs.nixlore.dev>
-In-Reply-To: <390768@nixpkgs.nixlore.dev>
-References: <390768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/evremap: get rid of unecessary bash
+Date: Thu, 08 May 2025 16:04:53 +0000
+Message-ID: <390855.merged.1746720293@nixpkgs.nixlore.dev>
+In-Reply-To: <390855@nixpkgs.nixlore.dev>
+References: <390855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390768#issuecomment-2854121571
-X-GitHub-Login: XenGi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390855
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kinda invokes confusion. I'm just used to UTC as the standard. But I guess for semi precise dates AoE works fine too. Wouldn't use it over UTC for anything specific with a date and time though.
+Merged into master as 4324b1e793e032c2f24abe55c8e2e09af5bdee2f.

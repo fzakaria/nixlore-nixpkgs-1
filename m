@@ -1,45 +1,48 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumble: switch to unity build for 70% compilation speed improvement
-Date: Thu, 08 May 2025 21:56:48 +0000
-Message-ID: <405385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble: Add build option CMAKE_UNITY_BUILD for compilation speed
+Date: Thu, 08 May 2025 21:56:49 +0000
+Message-ID: <405385.patch.471c0b53d2da@nixpkgs.nixlore.dev>
+In-Reply-To: <405385@nixpkgs.nixlore.dev>
+References: <405385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405385/commits/471c0b53d2da13b8bf1b66e69155069561afa156
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+This provides a significant speed boost to the compilation. Almost 70%
+improvement in my experiments.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+# plain build
+❯ nx hyperfine 'nix build .#mumble --rebuild' --warmup 1
+--ignore-failure
+Benchmark 1: nix build .#mumble --rebuild
+  Time (mean ± σ):     73.287 s ±  2.462 s    [User: 0.679 s, System:
+3.338 s]
+  Range (min … max):   69.478 s … 77.686 s    10 runs
 
+# unity build
+❯ nx hyperfine 'nix build .#mumble --rebuild' --warmup 1
+--ignore-failure
+Benchmark 1: nix build .#mumble --rebuild
+  Time (mean ± σ):     42.713 s ±  1.435 s    [User: 0.089 s, System:
+1.216 s]
+  Range (min … max):   39.891 s … 44.800 s    10 runs
 ---
+ pkgs/applications/networking/mumble/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405385
-base-commit: bf8fe59e5830c2afc6961f11ac941660d6f3fa80
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index fda05185adff..f97d0f44bf77 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -72,6 +72,7 @@ let
+           "-D g15=OFF"
+           "-D CMAKE_CXX_STANDARD=17" # protobuf >22 requires C++ 17
+           "-D BUILD_NUMBER=${lib.versions.patch source.version}"
++          "-D CMAKE_UNITY_BUILD=ON" # Upstream uses this in their build pipeline to speed up builds
+           "-D bundled-gsl=OFF"
+           "-D bundled-json=OFF"
+         ]

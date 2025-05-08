@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] zoom-us: use `buildFHSEnv`, update, `xdg-desktop-portal`, minor improvements
-Date: Tue, 06 May 2025 21:51:49 +0000
-Message-ID: <397036.c2856174120@nixpkgs.nixlore.dev>
-In-Reply-To: <397036@nixpkgs.nixlore.dev>
-References: <397036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: fix cross compilation, enable strictDeps
+Date: Thu, 08 May 2025 20:24:22 +0000
+Message-ID: <396996.c2864218021@nixpkgs.nixlore.dev>
+In-Reply-To: <396996@nixpkgs.nixlore.dev>
+References: <396996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397036#issuecomment-2856174120
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396996#issuecomment-2864218021
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged https://github.com/NixOS/nixpkgs/pull/403993 which restores Darwin support to the derivation and the updater. Thanks to both @booxter and @Yarny0.
+Could we please backport this to nixos-24.11 ?
+
+The workaround for the time being:
+```
+programs.nano.enable = false;
+```

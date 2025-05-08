@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] garnet: 1.0.63 -> 1.0.64
-Date: Thu, 08 May 2025 19:36:28 +0000
-Message-ID: <405339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.0.63 -> 1.0.64
+Date: Thu, 08 May 2025 19:36:29 +0000
+Message-ID: <405162.c2864086041@nixpkgs.nixlore.dev>
+In-Reply-To: <405162@nixpkgs.nixlore.dev>
+References: <405162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405162#issuecomment-2864086041
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #405162.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405339
-base-commit: 93ae7d58ca11e599588f5c9808385e40ccfd9ada
+Successfully created backport PR for `release-24.11`:
+- #405339

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.designliquido.designliquido-vscode: init 0.12.24
-Date: Fri, 09 May 2025 06:58:37 +0000
-Message-ID: <398864.c2865368236@nixpkgs.nixlore.dev>
-In-Reply-To: <398864@nixpkgs.nixlore.dev>
-References: <398864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kexec-tools: 2.0.29 -> 2.0.31
+Date: Fri, 09 May 2025 07:17:20 +0000
+Message-ID: <398743.c2865419900@nixpkgs.nixlore.dev>
+In-Reply-To: <398743@nixpkgs.nixlore.dev>
+References: <398743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398864#issuecomment-2865368236
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743#issuecomment-2865419900
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting me know.
+@ofborg build kexec-tools

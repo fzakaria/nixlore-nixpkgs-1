@@ -1,25 +1,19 @@
-From: "sudoforge" <sudoforge@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/iwd: move General.UseDefaultInterface to DriverQuirks.DefaultInterface
-Date: Fri, 09 May 2025 04:36:47 +0000
-Message-ID: <397001.rc2080916977@nixpkgs.nixlore.dev>
-In-Reply-To: <397001.rc2080914647@nixpkgs.nixlore.dev>
-References: <397001@nixpkgs.nixlore.dev> <397001.rc2080914647@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 05:00:53 +0000
+Message-ID: <397001.r2827026911@nixpkgs.nixlore.dev>
+In-Reply-To: <397001@nixpkgs.nixlore.dev>
+References: <397001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397001#discussion_r2080916977
-X-GitHub-Login: sudoforge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397001#pullrequestreview-2827026911
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-> @@ -61,6 +61,12 @@ in
->            Only one wireless daemon is allowed at the time: networking.wireless.enable and networking.wireless.iwd.enable are mutually exclusive.
->          '';
->        }
-> +      {
-> +        assertion = !(cfg.settings ? General && cfg.settings.General ? UseDefaultInterface);
-> +        message = ''
-> +          UseDefaultInterface has moved. Use settings.DriverQuirks.UseDefaultInterface instead.
+Approved.
 
-addressed in 8aa7a0765328b318b8d1d23cf5a6934ce60b54f4
+Since the maintainer hasn’t been seen for at least a year, I think it’s alright to merge this. Thanks!
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>

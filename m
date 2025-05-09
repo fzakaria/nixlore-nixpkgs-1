@@ -1,234 +1,45 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_compat: fix build on Darwin
-Date: Fri, 09 May 2025 05:20:18 +0000
-Message-ID: <405464.c2865151579@nixpkgs.nixlore.dev>
-In-Reply-To: <405464@nixpkgs.nixlore.dev>
-References: <405464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.junit:_2.0.2_=E2=86=92_2.3.0?=
+Date: Fri, 09 May 2025 05:27:00 +0000
+Message-ID: <405481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405464#issuecomment-2865151579
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405481
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 405464`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14921525938
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 14 packages marked as broken and skipped:
-
-- SDL_stretch
-- barrage
-- blender
-- freedroid
-- guile-sdl
-- hheretic
-- hhexen
-- hivelytracker
-- onscripter-en
-- powermanga
-- pterm
-- sfxr
-- tecnoballz
-- tinyemu
-
-  :x: 44 packages failed to build:
-
-- SDL_mixer
-- SDL_mixer.dev
-- btanks
-- dosbox
-- dwarf-fortress (dwarf-fortress-packages.dwarf-fortress, dwarf-fortress-packages.dwarf-fortress_0_47_05)
-- dwarf-fortress-packages.dwarf-fortress-original
-- dwarf-fortress-packages.dwarf-fortress_0_44_12
-- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
-- egoboo
-- frozen-bubble
-- frozen-bubble.devdoc
-- gmu
-- gnuradio
-- gnuradioMinimal
-- gnuradioPackages.lora_sdr
-- gnuradioPackages.lora_sdr.dev
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- gqrx (gqrx-portaudio)
-- gqrx-gr-audio
-- grafx2
-- grafx2.man
-- hyperrogue
-- jimtcl
-- keen4
-- mp3blaster
-- np2kai
-- odamex
-- open-watcom-v2
-- open-watcom-v2-unwrapped
-- openocd
-- openocd-rp2040
-- perl538Packages.SDL
-- perl538Packages.SDL.devdoc
-- perl540Packages.SDL
-- perl540Packages.SDL.devdoc
-- rott
-- rott-shareware
-- smpeg
-- smpeg.dev
-- tinygo
-- trunk-recorder
-- unscii
-- unscii.extra
-
-  :white_check_mark: 40 packages built:
-
-- SDL (SDL_compat)
-- SDL_Pango
-- SDL_gfx
-- SDL_image
-- SDL_image.dev
-- SDL_net
-- SDL_sound
-- SDL_ttf
-- asap
-- asap.dev
-- ballerburg
-- cgterm
-- cheesecutter
-- chickenPackages_5.chickenEggs.sdl-base
-- curseofwar-sdl
-- dgen-sdl
-- goattracker
-- goattracker-stereo
-- haskellPackages.SDL
-- haskellPackages.SDL-gfx
-- haskellPackages.SDL-gfx.data
-- haskellPackages.SDL-gfx.doc
-- haskellPackages.SDL-image
-- haskellPackages.SDL-image.data
-- haskellPackages.SDL-image.doc
-- haskellPackages.SDL-ttf
-- haskellPackages.SDL-ttf.data
-- haskellPackages.SDL-ttf.doc
-- haskellPackages.SDL.data
-- haskellPackages.SDL.doc
-- haskellPackages.elerea-sdl
-- haskellPackages.elerea-sdl.doc
-- katawa-shoujo
-- mjpegtoolsFull
-- mjpegtoolsFull.lib
-- perl538Packages.AlienSDL
-- perl538Packages.AlienSDL.devdoc
-- perl540Packages.AlienSDL
-- perl540Packages.AlienSDL.devdoc
-- qodem
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin`
 
-  :fast_forward: 14 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- SDL_stretch
-- barrage
-- blender
-- freedroid
-- guile-sdl
-- hheretic
-- hhexen
-- hivelytracker
-- onscripter-en
-- powermanga
-- pterm
-- sfxr
-- tecnoballz
-- tinyemu
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 29 packages failed to build:
-
-- btanks
-- dosbox
-- egoboo
-- frozen-bubble
-- frozen-bubble.devdoc
-- gmu
-- gnuradio
-- gnuradioMinimal
-- gnuradioPackages.lora_sdr
-- gnuradioPackages.lora_sdr.dev
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- gqrx (gqrx-portaudio)
-- gqrx-gr-audio
-- grafx2
-- grafx2.man
-- jimtcl
-- keen4
-- mp3blaster
-- open-watcom-v2
-- open-watcom-v2-unwrapped
-- openocd
-- openocd-rp2040
-- perl538Packages.SDL
-- perl538Packages.SDL.devdoc
-- perl540Packages.SDL
-- perl540Packages.SDL.devdoc
-- tinygo
-- trunk-recorder
-
-  :white_check_mark: 48 packages built:
-
-- SDL (SDL_compat)
-- SDL_Pango
-- SDL_gfx
-- SDL_image
-- SDL_image.dev
-- SDL_mixer
-- SDL_mixer.dev
-- SDL_net
-- SDL_sound
-- SDL_ttf
-- asap
-- asap.dev
-- ballerburg
-- cgterm
-- chickenPackages_5.chickenEggs.sdl-base
-- curseofwar-sdl
-- dgen-sdl
-- goattracker
-- goattracker-stereo
-- haskellPackages.SDL
-- haskellPackages.SDL-gfx
-- haskellPackages.SDL-gfx.data
-- haskellPackages.SDL-gfx.doc
-- haskellPackages.SDL-image
-- haskellPackages.SDL-image.data
-- haskellPackages.SDL-image.doc
-- haskellPackages.SDL-ttf
-- haskellPackages.SDL-ttf.data
-- haskellPackages.SDL-ttf.doc
-- haskellPackages.SDL.data
-- haskellPackages.SDL.doc
-- haskellPackages.elerea-sdl
-- haskellPackages.elerea-sdl.doc
-- hyperrogue
-- mjpegtoolsFull
-- mjpegtoolsFull.lib
-- odamex
-- perl538Packages.AlienSDL
-- perl538Packages.AlienSDL.devdoc
-- perl540Packages.AlienSDL
-- perl540Packages.AlienSDL.devdoc
-- qodem
-- rott
-- rott-shareware
-- smpeg
-- smpeg.dev
-- unscii
-- unscii.extra
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405481
+base-commit: eda65471b811941b14e54c4768911f09412389e9

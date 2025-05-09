@@ -1,27 +1,25 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] creduce: move to by-name; 2.10.0 - > 2.10.0-unstable-2024-06-01
-Date: Fri, 09 May 2025 15:21:36 +0000
-Message-ID: <405598.rc2081920754@nixpkgs.nixlore.dev>
-In-Reply-To: <405598.patch.3a18d86937ea@nixpkgs.nixlore.dev>
-References: <405598@nixpkgs.nixlore.dev> <405598.patch.3a18d86937ea@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: php84
+Date: Fri, 09 May 2025 15:22:27 +0000
+Message-ID: <405580.c2866973152@nixpkgs.nixlore.dev>
+In-Reply-To: <405580@nixpkgs.nixlore.dev>
+References: <405580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405598#discussion_r2081920754
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405580#issuecomment-2866973152
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/creduce/package.nix b/pkgs/by-name/cr/creduce/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +      C-Reduce is a tool that takes a large C or C++ program that has a
-> +      property of interest (such as triggering a compiler bug) and
-> +      automatically produces a much smaller C/C++ program that has the same
-> +      property.  It is intended for use by people who discover and report
-> +      bugs in compilers and other tools that process C/C++ code.
-> +    '';
-> +    mainProgram = "creduce";
-> +    maintainers = [ ];
+> Hydra breaks when I try to search for php84
 
-Can you add yourself? Especially since there's a patch being maintained.
+Just as a general suggestion: the Hydra search is horrible. And it stresses the DB pretty badly. And from experience I can tell you that the search is pretty bad at giving you actual results.
+
+I'd suggest to check the latest jobset evaluation of https://hydra.nixos.org/jobset/nixpkgs/trunk (you can search for job names with the search bar at the top in the jobset eval view).
+
+Anyways...
+
+I'm afraid I can't reproduce it (i.e. ext-fileinfo failing on tests) on three different machines. Anyone else maybe?
+
+Does this fail reproducibly for you?

@@ -1,136 +1,75 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_046/100]_loupe:_47.4_=E2=86=92_48.rc?=
-Date: Fri, 09 May 2025 02:51:49 +0000
-Message-ID: <405453.patch.6fa1cabb73c7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_047/100]_glycin-loaders:_1.1.6_=E2=86=92_1.2.rc?=
+Date: Fri, 09 May 2025 02:51:50 +0000
+Message-ID: <405453.patch.7600e0f2dd9f@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/6fa1cabb73c751528783bf511d4c474c047bb69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/7600e0f2dd9fc9caf4d39527294f40634c8273dd
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/loupe/-/compare/47.4...48.rc
-
-- cargo dependencies no longer vendored in the dist tarball https://gitlab.gnome.org/GNOME/loupe/-/commit/b54e85a5a64596c004afdf71610f1c5595303a86
+https://gitlab.gnome.org/GNOME/glycin/-/compare/1.1.6...1.2.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/lo/loupe/package.nix | 64 ++++++++++++++++++++++---------
- 1 file changed, 45 insertions(+), 19 deletions(-)
+ pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch | 8 ++++----
+ pkgs/by-name/gl/glycin-loaders/package.nix            | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
-index 373eb637020e..772acc467410 100644
---- a/pkgs/by-name/lo/loupe/package.nix
-+++ b/pkgs/by-name/lo/loupe/package.nix
-@@ -8,8 +8,6 @@
-   meson,
-   ninja,
-   pkg-config,
--  jq,
--  moreutils,
-   rustc,
-   wrapGAppsHook4,
-   gtk4,
-@@ -19,21 +17,25 @@
-   libseccomp,
-   glycin-loaders,
-   gnome,
-+  common-updater-scripts,
-+  _experimental-update-script-combinators,
-+  rustPlatform,
- }:
+diff --git a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+index f05edf96a72a..27b4b1401588 100644
+--- a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
++++ b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+@@ -1,17 +1,17 @@
+ diff --git a/vendor/glycin/src/sandbox.rs b/vendor/glycin/src/sandbox.rs
+-index 7d00b36..aa70dc7 100644
++index 08db832..4f44b21 100644
+ --- a/vendor/glycin/src/sandbox.rs
+ +++ b/vendor/glycin/src/sandbox.rs
+-@@ -165,7 +165,7 @@ impl Sandbox {
++@@ -202,7 +202,7 @@ impl Sandbox {
+  
+-                 args.push(self.command);
++                 args.push(self.exec());
+  
+ -                ("bwrap".into(), args, Some(seccomp_memfd))
+ +                ("@bwrap@".into(), args, Some(seccomp_memfd))
+              }
+              SandboxMechanism::FlatpakSpawn => {
+                  let memory_limit = Self::memory_limit();
+-@@ -233,8 +233,8 @@ impl Sandbox {
++@@ -299,8 +299,8 @@ impl Sandbox {
+                  "/",
+                  // Make /usr available as read only
+                  "--ro-bind",
+diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
+index 709c452b709f..f69cfaef6b6c 100644
+--- a/pkgs/by-name/gl/glycin-loaders/package.nix
++++ b/pkgs/by-name/gl/glycin-loaders/package.nix
+@@ -24,11 +24,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "loupe";
--  version = "47.4";
-+  version = "48.rc";
+   pname = "glycin-loaders";
+-  version = "1.1.6";
++  version = "1.2.rc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
--    hash = "sha256-jckmgpqcM4gAyPQytaNHJG5ty9mtLdGiTEmOr90+ias=";
-+    hash = "sha256-vNRw832vFsejBCrSJ+m1DtNp8j69sMgYJQS6AbCxfEA=";
+     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-2EzFaBTyKEEArTQ5pDCDe7IfD5jUbg0rWGifLBlwjwQ=";
++    hash = "sha256-n9kqQEdMIJzUA75GBL1cT42jah6mXnuG0D3KPx7bxhE=";
    };
  
--  patches = [
--    # Fix paths in glycin library
--    glycin-loaders.passthru.glycinPathsPatch
--  ];
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src;
-+    name = "loupe-deps-${finalAttrs.version}";
-+    hash = "sha256-aR20tWdrjz2aI86amHj1aRjOEf5hVfIq1xS6QP/vOIs=";
-+  };
- 
-   nativeBuildInputs = [
-     cargo
-@@ -42,9 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
--    jq
--    moreutils
-     rustc
-+    rustPlatform.cargoSetupHook
-     wrapGAppsHook4
-   ];
- 
-@@ -56,13 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
-     libseccomp
-   ];
- 
--  postPatch = ''
--    # Replace hash of file we patch in vendored glycin.
--    jq \
--      --arg hash "$(sha256sum vendor/glycin/src/sandbox.rs | cut -d' ' -f 1)" \
--      '.files."src/sandbox.rs" = $hash' \
--      vendor/glycin/.cargo-checksum.json \
--      | sponge vendor/glycin/.cargo-checksum.json
-+  preConfigure = ''
-+    # Dirty approach to add patches after cargoSetupPostUnpackHook
-+    # We should eventually use a cargo vendor patch hook instead
-+    pushd ../$(stripHash $cargoDeps)/glycin-2.*
-+      patch -p3 < ${glycin-loaders.passthru.glycinPathsPatch}
-+    popd
-   '';
- 
-   preFixup = ''
-@@ -73,8 +73,34 @@ stdenv.mkDerivation (finalAttrs: {
-     )
-   '';
- 
--  passthru.updateScript = gnome.updateScript {
--    packageName = "loupe";
-+  passthru = {
-+    updateScript =
-+      let
-+        updateSource = gnome.updateScript {
-+          packageName = "loupe";
-+        };
-+
-+        updateLockfile = {
-+          command = [
-+            "sh"
-+            "-c"
-+            ''
-+              PATH=${
-+                lib.makeBinPath [
-+                  common-updater-scripts
-+                ]
-+              }
-+              update-source-version loupe --ignore-same-version --source-key=cargoDeps.vendorStaging > /dev/null
-+            ''
-+          ];
-+          # Experimental feature: do not copy!
-+          supportedFeatures = [ "silent" ];
-+        };
-+      in
-+      _experimental-update-script-combinators.sequence [
-+        updateSource
-+        updateLockfile
-+      ];
-   };
+   patches = [
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    meta = with lib; {
+     description = "Glycin loaders for several formats";
+-    homepage = "https://gitlab.gnome.org/sophie-h/glycin";
++    homepage = "https://gitlab.gnome.org/GNOME/glycin";
+     teams = [ teams.gnome ];
+     license = with licenses; [
+       mpl20 # or

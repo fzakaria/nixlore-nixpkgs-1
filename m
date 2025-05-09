@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-builder: Add missing dependency packaging
-Date: Thu, 08 May 2025 19:23:15 +0000
-Message-ID: <396745.merged.1746732195@nixpkgs.nixlore.dev>
-In-Reply-To: <396745@nixpkgs.nixlore.dev>
-References: <396745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgv: init at 0.0.1
+Date: Fri, 09 May 2025 16:37:28 +0000
+Message-ID: <396728.rc2082067056@nixpkgs.nixlore.dev>
+In-Reply-To: <396728.patch.d7c789aa1836@nixpkgs.nixlore.dev>
+References: <396728@nixpkgs.nixlore.dev> <396728.patch.d7c789aa1836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396728#discussion_r2082067056
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d685c4a458e6dc3420aeea87d3dd2512f55684b.
+> diff --git a/pkgs/by-name/tg/tgv/package.nix b/pkgs/by-name/tg/tgv/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pkg-config,
+> +  openssl,
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "tgv";
+> +  version = "0.0.1";
+
+https://github.com/zeqianli/tgv/releases/tag/v0.0.4 is out :)

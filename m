@@ -1,15 +1,15 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] splice.nix: inherit from lib
-Date: Mon, 05 May 2025 19:04:30 +0000
-Message-ID: <341067.c2852056979@nixpkgs.nixlore.dev>
-In-Reply-To: <341067@nixpkgs.nixlore.dev>
-References: <341067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
+Date: Fri, 09 May 2025 21:12:37 +0000
+Message-ID: <341468.closed.1746825157@nixpkgs.nixlore.dev>
+In-Reply-To: <341468@nixpkgs.nixlore.dev>
+References: <341468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067#issuecomment-2852056979
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin Can we see what this looks like now that python cross has been improved?
+Closed without merging.

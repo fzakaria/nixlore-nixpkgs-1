@@ -1,23 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylit: init at 0.8.0
-Date: Fri, 09 May 2025 21:25:21 +0000
-Message-ID: <404882.c2867906591@nixpkgs.nixlore.dev>
-In-Reply-To: <404882@nixpkgs.nixlore.dev>
-References: <404882@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.pkgsCross.i686-embedded.buildPackages.binutils: fails to build
+Date: Fri, 09 May 2025 21:55:49 +0000
+Message-ID: <404741.c2867951241@nixpkgs.nixlore.dev>
+In-Reply-To: <404741@nixpkgs.nixlore.dev>
+References: <404741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404882#issuecomment-2867906591
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404741#issuecomment-2867951241
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hash mismatch on darwin: 
+I think it's the `newlib` build failure as a dependency, not `binutils`:
 
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/dr7ag67aprm84x3fmgkw8zq0wzpnsgnr-source.drv':
-         specified: sha256-kXiWRRccv3ZI0v6efJRLYJ2Swx60W3QUtM1AEF6IMpo=
-            got:    sha256-hIMG9L5Db5g1nxvTBuib+VBT7c/OjB4L8Umadut8eXs=
+$ nix build --no-link -f. pkgsCross.i686-embedded.stdenv.cc.libc -L
+...
+newlib-i686-elf> ../.././libgloss/i386/cygmon-gmon.c: In function 'monstartup':
+newlib-i686-elf> ../.././libgloss/i386/cygmon-gmon.c:109:21: error: implicit declaration of function 'sbrk' [-Wimplicit-function-declaration]
+newlib-i686-elf>   109 |   buffer = (char *) sbrk (monsize);
+newlib-i686-elf>       |                     ^~~~
+newlib-i686-elf> ../.././libgloss/i386/cygmon-gmon.c:112:7: error: implicit declaration of function 'write'; did you mean 'fwrite'? [-Wimplicit-function-declaration]
+newlib-i686-elf>   112 |       write (2, MSG , sizeof(MSG));
+newlib-i686-elf>       |       ^~~~~
+newlib-i686-elf>       |       fwrite
+newlib-i686-elf> ../.././libgloss/i386/cygmon-gmon.c:113:7: error: 'return' with no value, in function returning non-void [-Wreturn-mismatch]
+newlib-i686-elf>   113 |       return;
+newlib-i686-elf>       |       ^~~~~~
+...
 ```
-
-otherwise LGTM.

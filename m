@@ -1,39 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_gnome-remote-desktop:_48.rc_=E2=86=92_48.0?=
-Date: Fri, 09 May 2025 02:52:41 +0000
-Message-ID: <405453.patch.17adb2130b59@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_099/100]_gnome-shell:_48.rc_=E2=86=92_48.0?=
+Date: Fri, 09 May 2025 02:52:42 +0000
+Message-ID: <405453.patch.4a291238e285@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/17adb2130b591e1f8d69102073eaa26e22fca1ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/4a291238e285e0f175c5c11f3cd22b8b899228e5
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/compare/48.rc...48.0
+https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/48.rc...48.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-remote-desktop/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-shell/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-remote-desktop/package.nix b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-index bf9406e79fcf..d151b095d368 100644
---- a/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-+++ b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-remote-desktop";
+diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
+index 676d2a3e3eef..bbcd7dd2228a 100644
+--- a/pkgs/by-name/gn/gnome-shell/package.nix
++++ b/pkgs/by-name/gn/gnome-shell/package.nix
+@@ -69,7 +69,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-shell";
 -  version = "48.rc";
 +  version = "48.0";
  
+   outputs = [
+     "out"
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-remote-desktop/${lib.versions.major version}/gnome-remote-desktop-${version}.tar.xz";
--    hash = "sha256-R/DZ7FjlfVc3eus+ndh9iLWmVZSKAiXjVFcP9Mylkio=";
-+    hash = "sha256-A4xC5I/h2JCEm+xdVnVmwVK9bX9GPq3uxZsero+7MqA=";
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-3Vscc9RggZymg6quDK8fEmu9VfYavIctRMim/NW1m8c=";
++    hash = "sha256-NqrC7c3HWIqq22WM1Gh98mKze6C2ZxAty++/8MIjK8M=";
    };
  
-   nativeBuildInputs = [
+   patches = [

@@ -1,17 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: add withSystemd option
-Date: Fri, 09 May 2025 14:49:08 +0000
-Message-ID: <405583.r2828640141@nixpkgs.nixlore.dev>
-In-Reply-To: <405583@nixpkgs.nixlore.dev>
-References: <405583@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/qbittorrent
+Date: Fri, 09 May 2025 14:52:00 +0000
+Message-ID: <405606.c2866852780@nixpkgs.nixlore.dev>
+In-Reply-To: <405606@nixpkgs.nixlore.dev>
+References: <405606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405583#pullrequestreview-2828640141
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405606#issuecomment-2866852780
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I am waiting for a rationale to be provided.
+A PR is in the works and very close to being finished: https://github.com/NixOS/nixpkgs/pull/287923. There's hope it will be merged soon™

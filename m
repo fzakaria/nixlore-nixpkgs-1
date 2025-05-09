@@ -1,61 +1,50 @@
-From: "Kristian Krsnik" <git@krsnik.at>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.skidl: added missing dependency
-Date: Fri, 09 May 2025 20:16:23 +0000
-Message-ID: <405705.patch.bed359953eef@nixpkgs.nixlore.dev>
-In-Reply-To: <405705@nixpkgs.nixlore.dev>
-References: <405705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hifile: 0.9.9.25 -> 0.9.10.3, fix updater script version parsing logic
+Date: Fri, 09 May 2025 20:20:33 +0000
+Message-ID: <405706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405705/commits/bed359953eeff420f673a8408a2eff323b116272
-X-GitHub-Login: Krsnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405706
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, updated the metadata.
----
- pkgs/development/python-modules/skidl/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+- Updated hifile to 0.9.10.3 (https://www.hifile.app/changelog)
+- Changed how the update script checks for version numbers (updates): instead of it taking the topmost .AppImage file from the download page, it now takes the one with the largest version number.
+- This fixes the recent issue of the update script missing the newer updates, as hifile was bumped to version 0.9.10.x.
+- I tested the updated script and updated the package using it, works fine
 
-diff --git a/pkgs/development/python-modules/skidl/default.nix b/pkgs/development/python-modules/skidl/default.nix
-index f7d4a032550b..a13f71228795 100644
---- a/pkgs/development/python-modules/skidl/default.nix
-+++ b/pkgs/development/python-modules/skidl/default.nix
-@@ -6,15 +6,15 @@
-   kinparse,
-   pyspice,
-   graphviz,
-+  sexpdata,
- }:
--
- buildPythonPackage rec {
-   pname = "skidl";
-   version = "2.0.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
--    owner = "xesscorp";
-+    owner = "devbisme";
-     repo = "skidl";
-     tag = version;
-     sha256 = "sha256-EzKtXdQFB6kjaIuCYAsyFPlwmkefb5RJcnpFYCVHHb8=";
-@@ -25,6 +25,7 @@ buildPythonPackage rec {
-     kinparse
-     pyspice
-     graphviz
-+    sexpdata
-   ];
- 
-   # Checks require availability of the kicad symbol libraries.
-@@ -32,9 +33,9 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "skidl" ];
- 
-   meta = with lib; {
--    description = "Module that extends Python with the ability to design electronic circuits";
-+    description = "SKiDL is a module that extends Python with the ability to design electronic circuits";
-     mainProgram = "netlist_to_skidl";
--    homepage = "https://xess.com/skidl/docs/_site/";
-+    homepage = "https://devbisme.github.io/skidl/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ matthuszagh ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405706
+base-commit: 7109c07f8cb1413cc0a45b256b49ecb18b7df18d

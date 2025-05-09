@@ -1,26 +1,29 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.17.1 -> 1.18.0
-Date: Fri, 09 May 2025 23:25:02 +0000
-Message-ID: <405666.c2868079435@nixpkgs.nixlore.dev>
-In-Reply-To: <405666@nixpkgs.nixlore.dev>
-References: <405666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgdboop: init at 1.3.1
+Date: Fri, 09 May 2025 23:26:43 +0000
+Message-ID: <405710.rc2082622722@nixpkgs.nixlore.dev>
+In-Reply-To: <405710.patch.bcecded9ec6f@nixpkgs.nixlore.dev>
+References: <405710@nixpkgs.nixlore.dev> <405710.patch.bcecded9ec6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405666#issuecomment-2868079435
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405710#discussion_r2082622722
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sg/sgdboop/package.nix b/pkgs/by-name/sg/sgdboop/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    curl
+> +    gtk3
+> +  ];
+> +
+> +  meta = {
+> +    description = "A program used for applying custom artwork to Steam, using SteamGridDB";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm fine with changing this, but this description is taken from the "about" section at https://github.com/SteamGridDB/SGDBoop/
 
-Command: `nixpkgs-review pr 405666`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- anubis
+Do we want the description to deviate?

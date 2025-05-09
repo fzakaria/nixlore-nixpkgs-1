@@ -1,49 +1,48 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] anytype: 0.46.4 -> 0.46.5
-Date: Fri, 09 May 2025 20:12:49 +0000
-Message-ID: <405704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] anytype-heart: 0.40.19 -> 0.40.21
+Date: Fri, 09 May 2025 20:12:50 +0000
+Message-ID: <405704.patch.f353f4fd02aa@nixpkgs.nixlore.dev>
+In-Reply-To: <405704@nixpkgs.nixlore.dev>
+References: <405704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405704/commits/f353f4fd02aa3dc49fc17ae33e5e769a1d397737
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates Anytype to 0.46.5, a bug fix release for the middleware, which also fixes the build issue #405673 reported also in https://github.com/NixOS/nixpkgs/pull/399709. Changelog: [anytype-heart](https://github.com/anyproto/anytype-heart/compare/v0.40.18...v0.40.21).
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/anytype-heart/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405704
-base-commit: 276fd2b5be5dcbcb3283a3ca357c77b89a0ddd9c
+diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
+index 787c9dc93826..e3f4bde83b1c 100644
+--- a/pkgs/by-name/an/anytype-heart/package.nix
++++ b/pkgs/by-name/an/anytype-heart/package.nix
+@@ -11,12 +11,14 @@
+ 
+ let
+   pname = "anytype-heart";
+-  version = "0.40.19";
++  # Use only versions specified in anytype-ts middleware.version file:
++  #  https://github.com/anyproto/anytype-ts/blob/v<anytype-ts-version>/middleware.version
++  version = "0.40.21";
+   src = fetchFromGitHub {
+     owner = "anyproto";
+     repo = "anytype-heart";
+     tag = "v${version}";
+-    hash = "sha256-BUQZmZ7jKWdbBcWtx7rbbeEJbo5FncYHmp/5FVd0vdI=";
++    hash = "sha256-53LSaETzxwhKkI9is6N6G1+f5Cnf7KStvHA9qeaWUNo=";
+   };
+ 
+   arch =
+@@ -34,7 +36,7 @@ in
+ buildGoModule {
+   inherit pname version src;
+ 
+-  vendorHash = "sha256-xsxgeoS1wIi0/LNGmZZyWKWzhkMJUnCEslXcIz+Dw8U=";
++  vendorHash = "sha256-WsYRkAIYDkKWkQpq843dD7Rqc993eHSgee2IX6PomcU=";
+ 
+   subPackages = [ "cmd/grpcserver" ];
+   tags = [

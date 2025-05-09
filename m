@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepsecrets: modernize, enable tests
-Date: Fri, 09 May 2025 12:54:55 +0000
-Message-ID: <405398.c2866441300@nixpkgs.nixlore.dev>
-In-Reply-To: <405398@nixpkgs.nixlore.dev>
-References: <405398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-controller-tools: 0.17.3 -> 0.18.0
+Date: Fri, 09 May 2025 12:56:43 +0000
+Message-ID: <405250.merged.1746795403@nixpkgs.nixlore.dev>
+In-Reply-To: <405250@nixpkgs.nixlore.dev>
+References: <405250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405398#issuecomment-2866441300
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405250
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405398`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- deepsecrets
-- deepsecrets.dist
+Merged into master as 3bcad8df94b009e6172fb5ffff765b0fd99b1b4f.

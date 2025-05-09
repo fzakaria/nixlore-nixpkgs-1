@@ -1,15 +1,19 @@
-From: "ngn999" <ngn999@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: frida-tools: hanging on ios devices
-Date: Fri, 09 May 2025 14:56:20 +0000
-Message-ID: <405535.c2866873847@nixpkgs.nixlore.dev>
-In-Reply-To: <405535@nixpkgs.nixlore.dev>
-References: <405535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 0.12.3 -> 0.12.6
+Date: Fri, 09 May 2025 14:56:44 +0000
+Message-ID: <405530.r2828668913@nixpkgs.nixlore.dev>
+In-Reply-To: <405530@nixpkgs.nixlore.dev>
+References: <405530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405535#issuecomment-2866873847
-X-GitHub-Login: ngn999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405530#pullrequestreview-2828668913
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version(1.6.7.11), `frida-ps -U`, works on macOS and iOS. Does its functionality or output differ depending on the operating system?
+Approved.
+
+LGTM
+
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

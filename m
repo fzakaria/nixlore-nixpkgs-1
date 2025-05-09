@@ -1,15 +1,15 @@
-From: "paholg" <paholg@users.noreply.github.com>
+From: "dwinkler1" <dwinkler1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Vanta Agent
-Date: Tue, 29 Apr 2025 03:49:53 +0000
-Message-ID: <327619.c2837371891@nixpkgs.nixlore.dev>
-In-Reply-To: <327619@nixpkgs.nixlore.dev>
-References: <327619@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_clickhouse_v24.3.2.23_=E2=86=92_v25.x?=
+Date: Fri, 09 May 2025 07:20:45 +0000
+Message-ID: <327700.c2865429189@nixpkgs.nixlore.dev>
+In-Reply-To: <327700@nixpkgs.nixlore.dev>
+References: <327700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327619#issuecomment-2837371891
-X-GitHub-Login: paholg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327700#issuecomment-2865429189
+X-GitHub-Login: dwinkler1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tscolari For the record, I did get vanta running at one point using #338387, but Vanta flagged my machine. Something to keep in mind!
+25.3 is now the latest LTS https://github.com/ClickHouse/ClickHouse/blob/master/CHANGELOG.md#253

@@ -1,15 +1,24 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: 3.0.6 -> 3.0.7
-Date: Fri, 09 May 2025 15:13:20 +0000
-Message-ID: <405324.c2866942868@nixpkgs.nixlore.dev>
-In-Reply-To: <405324@nixpkgs.nixlore.dev>
-References: <405324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: allow assigning other vsock number ranges
+Date: Fri, 09 May 2025 15:18:05 +0000
+Message-ID: <405508.c2866961564@nixpkgs.nixlore.dev>
+In-Reply-To: <405508@nixpkgs.nixlore.dev>
+References: <405508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405324#issuecomment-2866942868
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405508#issuecomment-2866961564
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-community/nix-direnv#573 released 3.0.7 this morning. We should either mutate this PR to get the new version rather than hotfixing or close and open a new one. No preference from me on which course of action is taken.
+> what do you think about setting an env variable that might be picked up by the test driver like it already does with network numbers?
+
+Which numbers are you referring to? I thought the node indexes are derived from the order in the attribute-set (i.e. alphabetical ordering)? Am I missing something?
+
+> this way we wouldnt implicitly encode the local index after the offset based on the order in the machines list...
+
+I think it would be a little tedious to specify a vsock number for each machine, wouldn't it?
+Or am I misunderstanding your idea?
+
+My way of thinking is: this is a rather uncommon thing (though I got reminded that there's one case where this will be important - hence the PR), so let's provide a simple escape hatch here and do something with no additional configuration in the default case (i.e. if you're the only user, do `sshBackdoor.enable` and start debugging).

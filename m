@@ -1,25 +1,47 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Krsnik" <Krsnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: php84
-Date: Fri, 09 May 2025 15:22:27 +0000
-Message-ID: <405580.c2866973152@nixpkgs.nixlore.dev>
-In-Reply-To: <405580@nixpkgs.nixlore.dev>
-References: <405580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ssort: disable for >=3.13
+Date: Fri, 09 May 2025 15:25:05 +0000
+Message-ID: <405620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405580#issuecomment-2866973152
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405620
+X-GitHub-Login: Krsnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hydra breaks when I try to search for php84
+ssort sorts python source code and because python3.13 has introduced new builtin functions it cannot reliably do that.
 
-Just as a general suggestion: the Hydra search is horrible. And it stresses the DB pretty badly. And from experience I can tell you that the search is pretty bad at giving you actual results.
+## Things done
 
-I'd suggest to check the latest jobset evaluation of https://hydra.nixos.org/jobset/nixpkgs/trunk (you can search for job names with the search bar at the top in the jobset eval view).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Anyways...
+---
 
-I'm afraid I can't reproduce it (i.e. ext-fileinfo failing on tests) on three different machines. Anyone else maybe?
+Add a :+1: [reaction] to [pull requests you find important].
 
-Does this fail reproducibly for you?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405620
+base-commit: 34fe7674c57ec514470ac55f07e4e73d33c788eb

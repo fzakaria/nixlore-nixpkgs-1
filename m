@@ -1,39 +1,46 @@
-From: "Lucie" <135951230+lweqx@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.HoTT: 8.20 -> 9.0
-Date: Fri, 09 May 2025 15:19:00 +0000
-Message-ID: <405615.patch.166324de122c@nixpkgs.nixlore.dev>
-In-Reply-To: <405615@nixpkgs.nixlore.dev>
-References: <405615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams-for-linux: 2.0.11 -> 2.0.12
+Date: Fri, 09 May 2025 15:19:22 +0000
+Message-ID: <405616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405615/commits/166324de122cc358d223cb1cf491c86b8d4739bd
-X-GitHub-Login: lweqx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405616
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/HoTT/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Things done
+https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v2.0.12
 
-diff --git a/pkgs/development/coq-modules/HoTT/default.nix b/pkgs/development/coq-modules/HoTT/default.nix
-index cfb90d806a8f..ab866d467fcf 100644
---- a/pkgs/development/coq-modules/HoTT/default.nix
-+++ b/pkgs/development/coq-modules/HoTT/default.nix
-@@ -14,7 +14,7 @@ mkCoqDerivation {
-     with lib.versions;
-     lib.switch coq.coq-version [
-       {
--        case = range "8.14" "8.20";
-+        case = range "8.14" "9.0";
-         out = coq.coq-version;
-       }
-     ] null;
-@@ -26,6 +26,7 @@ mkCoqDerivation {
-   release."8.18".sha256 = "sha256-URoUoQOsG0432wg9i6pTRomWQZ+ewutq2+V29TBrVzc=";
-   release."8.19".sha256 = "sha256-igG3mhR6uPXV+SCtPH9PBw/eAtTFFry6HPT5ypWj3tQ=";
-   release."8.20".sha256 = "sha256-XHAvomi0of11j4x5gpTgD5Mw53eF1FpnCyBvdbV3g6I=";
-+  release."9.0".sha256 = "sha256-etdLH1qDyDc+ZM7K/65iib0MRlLhsnVmzWBCULUDD50=";
- 
-   # versions of HoTT for Coq 8.17 and onwards will use dune
-   # opam-name = if lib.versions.isLe "8.17" coq.coq-version then "coq-hott" else null;
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405616
+base-commit: e932b41991bd1a836eb8c663f1c63bf81c6abfc2

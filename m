@@ -1,15 +1,17 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gruvbox-community: 2025-04-21 -> 2025-05-08
-Date: Fri, 09 May 2025 18:25:45 +0000
-Message-ID: <405667.closed.1746815145@nixpkgs.nixlore.dev>
-In-Reply-To: <405667@nixpkgs.nixlore.dev>
-References: <405667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: 1.17.1 -> 1.18.0
+Date: Fri, 09 May 2025 18:28:11 +0000
+Message-ID: <405666.r2829361151@nixpkgs.nixlore.dev>
+In-Reply-To: <405666@nixpkgs.nixlore.dev>
+References: <405666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405667
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405666#pullrequestreview-2829361151
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: knightpp <knightpp@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: use named CUDA versions and CUDA version utilities
-Date: Fri, 09 May 2025 21:08:18 +0000
-Message-ID: <405664.r2829670404@nixpkgs.nixlore.dev>
-In-Reply-To: <405664@nixpkgs.nixlore.dev>
-References: <405664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: follow systemd /run propagation
+Date: Fri, 09 May 2025 21:08:27 +0000
+Message-ID: <405687.c2867881909@nixpkgs.nixlore.dev>
+In-Reply-To: <405687@nixpkgs.nixlore.dev>
+References: <405687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405664#pullrequestreview-2829670404
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405687#issuecomment-2867881909
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> github:petm5/nixlet/fix-run-premount#checks.x86_64-linux.integration
 
-I went through the diff and was not able to spot anything wrong. Approved!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Mind adding this test to the PR?

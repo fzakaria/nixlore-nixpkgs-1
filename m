@@ -1,15 +1,16 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.inputstreamer-adaptive: 21.5.9 -> 21.5.13
-Date: Fri, 09 May 2025 09:14:57 +0000
-Message-ID: <405471.c2865797616@nixpkgs.nixlore.dev>
-In-Reply-To: <405471@nixpkgs.nixlore.dev>
-References: <405471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: fix validation message for agent token requirement
+Date: Fri, 09 May 2025 09:16:29 +0000
+Message-ID: <405511.c2865801067@nixpkgs.nixlore.dev>
+In-Reply-To: <405511@nixpkgs.nixlore.dev>
+References: <405511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405471#issuecomment-2865797616
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405511#issuecomment-2865801067
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested on a `master` branch with kodi and error with Widevine is fixed
+@SumitKumar-17 merge not permitted (#305350): 
+nixos/modules/services/cluster/rke2/default.nix is not in pkgs/by-name/

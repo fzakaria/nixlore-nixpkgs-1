@@ -1,15 +1,15 @@
 From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kexec-tools: 2.0.29 -> 2.0.31
-Date: Fri, 09 May 2025 07:17:20 +0000
-Message-ID: <398743.c2865419900@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 07:17:55 +0000
+Message-ID: <398743.c2865421104@nixpkgs.nixlore.dev>
 In-Reply-To: <398743@nixpkgs.nixlore.dev>
 References: <398743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743#issuecomment-2865419900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743#issuecomment-2865421104
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build kexec-tools
+@ofborg test kexec

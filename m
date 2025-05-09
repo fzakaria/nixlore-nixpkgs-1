@@ -1,10 +1,12 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick_light: disable libraqm
-Date: Fri, 09 May 2025 09:35:17 +0000
-Message-ID: <405517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick_light: disable libraqm
+Date: Fri, 09 May 2025 09:35:18 +0000
+Message-ID: <405517.patch.4c08b2553f47@nixpkgs.nixlore.dev>
+In-Reply-To: <405517@nixpkgs.nixlore.dev>
+References: <405517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405517/commits/4c08b2553f47b8c77af1d09a6fbb25c31974cd1c
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 libraqm was enabled for imagemagick in commit
 cf62b39840dee1ff69de1cfc3561dbcc32d87f8d
-(relevant PR: https://github.com/NixOS/nixpkgs/pull/398867)
 
 as libraqm depends on freetype, which is disabled
 in imagemagick_light, we also need to disable
 libraqm
-
-This should also unbreak a number of NixOS tests (https://hydra.nixos.org/eval/1815156#tabs-now-fail)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/ImageMagick/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                    | 1 +
+ 2 files changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405517
-base-commit: 09e24d201f135a1f1751e8c9682ed2ba4564c696
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 4ff22259218b..1e6f6195c234 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -61,6 +61,7 @@
+ }:
+ 
+ assert libXtSupport -> libX11Support;
++assert libraqmSupport -> freetypeSupport;
+ 
+ let
+   arch =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 025d17357654..647509cd3390 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12955,6 +12955,7 @@ with pkgs;
+       libXtSupport = false;
+       fontconfigSupport = false;
+       freetypeSupport = false;
++      libraqmSupport = false;
+       libjpegSupport = false;
+       djvulibreSupport = false;
+       lcms2Support = false;

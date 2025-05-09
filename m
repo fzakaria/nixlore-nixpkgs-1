@@ -1,33 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_5_15: 5.15.181 -> 5.15.182
-Date: Fri, 09 May 2025 08:45:13 +0000
-Message-ID: <405510.patch.424f541fd18b@nixpkgs.nixlore.dev>
-In-Reply-To: <405510@nixpkgs.nixlore.dev>
-References: <405510@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.modules.importApply:_Fix_doc_typo;_`=5Fkey`?= =?utf-8?q?_=E2=86=92_`key`?=
+Date: Fri, 09 May 2025 08:46:58 +0000
+Message-ID: <405274.r2827538340@nixpkgs.nixlore.dev>
+In-Reply-To: <405274@nixpkgs.nixlore.dev>
+References: <405274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405510/commits/424f541fd18b374d2791b639edad851160aaf5c4
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405274#pullrequestreview-2827538340
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 1080d072a1ee..de02f05797e3 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -8,8 +8,8 @@
-         "hash": "sha256:04br4ln81skk4lgrgxqhpn2qjvkifi4bm360rfw9zfj9j2xsa6g3"
-     },
-     "5.15": {
--        "version": "5.15.181",
--        "hash": "sha256:0f6sc0wyd1gdx2kvbvp5sx6il780fdmjr4j0bcci1s7skrnl6iik"
-+        "version": "5.15.182",
-+        "hash": "sha256:07m3yrkqpmh4cmsmhz8i6da0h7xlprc7r4hb0xcy812s659zmaxn"
-     },
-     "5.10": {
-         "version": "5.10.237",
+Reviewed-by: roberth <roberth@users.noreply.github.com>

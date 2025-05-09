@@ -1,52 +1,58 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ruff: 0.11.8 -> 0.11.9
-Date: Fri, 09 May 2025 17:42:19 +0000
-Message-ID: <405660.patch.10e51bd2ebcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ruff: only build `ruff`, don't run tests from `ty`-related packages
+Date: Fri, 09 May 2025 17:42:20 +0000
+Message-ID: <405660.patch.ed8167e39910@nixpkgs.nixlore.dev>
 In-Reply-To: <405660@nixpkgs.nixlore.dev>
 References: <405660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660/commits/10e51bd2ebcc51c20a8ab6173facd89b0e289360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660/commits/ed8167e39910d3b23a7853da8fcf5ad2652e0c59
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Ordinarily we would run all the tests, but there is significant overlap with the (upcoming) `ty` package in nixpkgs, which `ruff` shares a monorepo with.
+As such, we leave running `ty` tests to the `ty` package, and concentrate on everything else.
 ---
- pkgs/by-name/ru/ruff/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ru/ruff/package.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 7fd7da08b991..0ded0fb247c5 100644
+index 0ded0fb247c5..bba4f9dc3c30 100644
 --- a/pkgs/by-name/ru/ruff/package.nix
 +++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,17 +16,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.11.8";
-+  version = "0.11.9";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-HVZADn9xpwywubEbaMJgOs3yCXa4pNWnnrfSICF2+DE=";
-+    hash = "sha256-TJHBaru0L2pMdZ9omtJ+OqGP764fSwoP54xndWVV6ls=";
+@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-TJHBaru0L2pMdZ9omtJ+OqGP764fSwoP54xndWVV6ls=";
    };
  
++  cargoBuildFlags = [ "--package=ruff" ];
++
    useFetchCargoVendor = true;
--  cargoHash = "sha256-TB7ARPTwYTNqbrcfwl9RCYmAw+y0uudaBp1YyDg52/w=";
-+  cargoHash = "sha256-/xIQ8JJI2WfX3rxLZQCwsN2ylURqi+SjkBvnn0Hdij0=";
+   cargoHash = "sha256-/xIQ8JJI2WfX3rxLZQCwsN2ylURqi+SjkBvnn0Hdij0=";
  
-   nativeBuildInputs = [ installShellFiles ];
+@@ -54,12 +56,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # This causes errors like "error: linker `cc` not found" on static builds
+   doCheck = !stdenv.hostPlatform.isStatic;
  
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # used by ruff currently and can thus be safely skipped.
-   cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-  # Failing on darwin for an unclear reason, but probably due to sandbox.
+-  # According to the maintainers, those tests are from an experimental crate that isn't actually
+-  # used by ruff currently and can thus be safely skipped.
+-  cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++  # Exclude tests from `ty`-related crates, run everything else.
++  # Ordinarily we would run all the tests, but there is significant overlap with the `ty` package in nixpkgs,
++  # which ruff shares a monorepo with.
++  # As such, we leave running `ty` tests to the `ty` package, and concentrate on everything else.
++  cargoTestFlags = [
      "--workspace"
--    "--exclude=red_knot"
-+    "--exclude=ty"
+     "--exclude=ty"
++    "--exclude=ty_ide"
++    "--exclude=ty_project"
++    "--exclude=ty_python_semantic"
++    "--exclude=ty_server"
++    "--exclude=ty_test"
++    "--exclude=ty_vendored"
++    "--exclude=ty_wasm"
    ];
  
    nativeInstallCheckInputs = [

@@ -1,22 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] particle-cli: init at 3.35.8
-Date: Fri, 09 May 2025 17:29:04 +0000
-Message-ID: <404510.rc2082148838@nixpkgs.nixlore.dev>
-In-Reply-To: <404510.patch.08e23f26b1ab@nixpkgs.nixlore.dev>
-References: <404510@nixpkgs.nixlore.dev> <404510.patch.08e23f26b1ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] scalar: init at 0.1.188
+Date: Fri, 09 May 2025 18:21:28 +0000
+Message-ID: <404242.c2867542115@nixpkgs.nixlore.dev>
+In-Reply-To: <404242@nixpkgs.nixlore.dev>
+References: <404242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404510#discussion_r2082148838
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242#issuecomment-2867542115
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11348,6 +11348,17 @@
->      githubId = 10786794;
->      name = "Markus Hihn";
->    };
-> +  jess = {
+![image](https://github.com/user-attachments/assets/ccd2c1e6-3d0d-4b82-a51c-3f5bdb0d025d)
 
-Please add yourself to maintainers list in a separate commit.
+Is it my computer, or does it spawn with devTools opened?

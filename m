@@ -1,54 +1,43 @@
-From: "Emery Hemingway" <emery@slow.janky.email>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libei: add withSystemd option
-Date: Fri, 09 May 2025 13:28:23 +0000
-Message-ID: <405579.patch.42e93a8ac800@nixpkgs.nixlore.dev>
-In-Reply-To: <405579@nixpkgs.nixlore.dev>
-References: <405579@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nmap: check package version
+Date: Fri, 09 May 2025 13:28:24 +0000
+Message-ID: <405578.patch.b429d3dbfea0@nixpkgs.nixlore.dev>
+In-Reply-To: <405578@nixpkgs.nixlore.dev>
+References: <405578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405579/commits/42e93a8ac8004bbcfd281c9a3d2ff1deb7c37dd4
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405578/commits/b429d3dbfea0973ad6b310bd1e69270272217b06
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream acknowledges the Basu alternative.
 ---
- pkgs/by-name/li/libei/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/nm/nmap/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/li/libei/package.nix b/pkgs/by-name/li/libei/package.nix
-index 9dc3f0df4f30..454d0b91dfb3 100644
---- a/pkgs/by-name/li/libei/package.nix
-+++ b/pkgs/by-name/li/libei/package.nix
-@@ -11,6 +11,8 @@
-   protobuf,
-   protobufc,
-   systemd,
-+  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+  basu,
-   buildPackages,
- }:
- let
-@@ -38,8 +40,9 @@ stdenv.mkDerivation rec {
-     libxkbcommon
-     protobuf
-     protobufc
--    systemd
-+    (if withSystemd then systemd else basu)
-   ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -56,6 +59,10 @@ stdenv.mkDerivation rec {
-     ))
-   ];
+diff --git a/pkgs/by-name/nm/nmap/package.nix b/pkgs/by-name/nm/nmap/package.nix
+index 2cdee798d5cc..fc929197ebe9 100644
+--- a/pkgs/by-name/nm/nmap/package.nix
++++ b/pkgs/by-name/nm/nmap/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  versionCheckHook,
+   libpcap,
+   pkg-config,
+   openssl,
+@@ -63,6 +64,12 @@ stdenv.mkDerivation rec {
  
-+  passthru = {
-+    features = { inherit withSystemd; };
-+  };
+   doCheck = false; # fails 3 tests, probably needs the net
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "-V";
++  doInstallCheck = true;
 +
-   postPatch = ''
-     ln -s "${munit}" ./subprojects/munit
-     patchShebangs ./proto/ei-scanner
+   meta = {
+     description = "Free and open source utility for network discovery and security auditing";
+     homepage = "http://www.nmap.org";

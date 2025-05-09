@@ -1,17 +1,58 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove python = python3
-Date: Fri, 09 May 2025 14:11:31 +0000
-Message-ID: <405470.rc2081775927@nixpkgs.nixlore.dev>
-In-Reply-To: <405470.patch.03432cd21822@nixpkgs.nixlore.dev>
-References: <405470@nixpkgs.nixlore.dev> <405470.patch.03432cd21822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hyprland: 0.48.1 -> 0.49.0
+Date: Fri, 09 May 2025 14:23:27 +0000
+Message-ID: <405365.c2866753792@nixpkgs.nixlore.dev>
+In-Reply-To: <405365@nixpkgs.nixlore.dev>
+References: <405365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405470#discussion_r2081775927
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405365#issuecomment-2866753792
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sigrok/default.nix b/pkgs/development/python-modules/sigrok/default.nix
+## `nixpkgs-review` result
 
-nack
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405365`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- hyprlandPlugins.hycov
+- hyprlandPlugins.hyprfocus
+
+  :x: 12 packages failed to build:
+
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+
+  :white_check_mark: 13 packages built:
+
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- nwg-panel
+- nwg-panel.dist
+- waybar
+- xdg-desktop-portal-hyprland
+- zoom-us

@@ -1,15 +1,15 @@
-From: "SumitKumar-17" <SumitKumar-17@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librepcb: 1.2.0 -> 1.3.0
-Date: Fri, 09 May 2025 11:44:15 +0000
-Message-ID: <405546.closed.1746791055@nixpkgs.nixlore.dev>
-In-Reply-To: <405546@nixpkgs.nixlore.dev>
-References: <405546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tail-tray: 0.2.21 -> 0.2.22
+Date: Fri, 09 May 2025 11:44:28 +0000
+Message-ID: <405532.merged.1746791068@nixpkgs.nixlore.dev>
+In-Reply-To: <405532@nixpkgs.nixlore.dev>
+References: <405532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405546
-X-GitHub-Login: SumitKumar-17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405532
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-24.11 as 2fc835088087c91dd99eadc14bf96eba5e65a419.

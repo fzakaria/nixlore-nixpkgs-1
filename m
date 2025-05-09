@@ -1,15 +1,17 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "tobiasbaehr" <tobiasbaehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Extend rust `import-cargo-lock` tests to include `[workspace.lints]`
-Date: Wed, 30 Apr 2025 07:43:59 +0000
-Message-ID: <344158.closed.1745999039@nixpkgs.nixlore.dev>
-In-Reply-To: <344158@nixpkgs.nixlore.dev>
-References: <344158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddev: match upstream usage of git tag in ldflags version constants
+Date: Fri, 09 May 2025 10:57:43 +0000
+Message-ID: <344503.c2866117130@nixpkgs.nixlore.dev>
+In-Reply-To: <344503@nixpkgs.nixlore.dev>
+References: <344503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344158
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344503#issuecomment-2866117130
+X-GitHub-Login: tobiasbaehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@montchr 
+
+Once again. Rebase please. :D

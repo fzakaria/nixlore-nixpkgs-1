@@ -1,47 +1,15 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darling-dmg: fix compilation
-Date: Fri, 09 May 2025 08:14:49 +0000
-Message-ID: <405507.patch.f1652b76702a@nixpkgs.nixlore.dev>
-In-Reply-To: <405507@nixpkgs.nixlore.dev>
-References: <405507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
+Date: Fri, 09 May 2025 08:16:00 +0000
+Message-ID: <405187.c2865596122@nixpkgs.nixlore.dev>
+In-Reply-To: <405187@nixpkgs.nixlore.dev>
+References: <405187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405507/commits/f1652b76702ad79246c01272d4f51fe76142369b
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#issuecomment-2865596122
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/darlinghq/darling-dmg/pull/105 and https://github.com/darlinghq/darling-dmg/issues/104.
----
- pkgs/by-name/da/darling-dmg/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/da/darling-dmg/package.nix b/pkgs/by-name/da/darling-dmg/package.nix
-index 9f4f436275c6..e33350d939a4 100644
---- a/pkgs/by-name/da/darling-dmg/package.nix
-+++ b/pkgs/by-name/da/darling-dmg/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   cmake,
-   fuse,
-   zlib,
-@@ -25,6 +26,15 @@ stdenv.mkDerivation {
-     hash = "sha256-QM75GuFHl2gRlRw1BmTexUE1d9YNnhG0qmTqmE9kMX4=";
-   };
- 
-+  patches = [
-+    # Fix compilation
-+    (fetchpatch2 {
-+      name = "cmake-cxx-standard-17.patch";
-+      url = "https://github.com/darlinghq/darling-dmg/pull/105/commits/b7c620f76a5f76748b3d14dd2a58e77f8b6ed0c0.patch";
-+      hash = "sha256-i1lisEiwYm4IxgKmBYnjscvW6ObT7XGLVbjW2i5yXV4=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
-     fuse
+Huh, ofborg exploded... But i didn't actually write any nix code, i believe i didn't break it.

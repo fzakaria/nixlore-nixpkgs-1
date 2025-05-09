@@ -1,31 +1,44 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] arrow-cpp: ignore one more test
-Date: Fri, 09 May 2025 11:15:15 +0000
-Message-ID: <405543.patch.4a80f62ecbe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] arrow-cpp: update for protobuf 30
+Date: Fri, 09 May 2025 11:15:16 +0000
+Message-ID: <405543.patch.62fb31ee74eb@nixpkgs.nixlore.dev>
 In-Reply-To: <405543@nixpkgs.nixlore.dev>
 References: <405543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405543/commits/4a80f62ecbe36ca1de4265d187e85556f479710c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405543/commits/62fb31ee74ebc169f83dfe6a73bcf3f2cb820cd8
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix:
+arrow-cpp> /nix/store/wcv8n2k53w8sbffpf716gxj6mjb5jf26-binutils-2.44/bin/ld: release/libarrow.so.1900.1.0: undefined reference to `google::protobuf::internal::fixed_address_empty_string'
+arrow-cpp> collect2: error: ld returned 1 exit status
 ---
- pkgs/by-name/ar/arrow-cpp/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ar/arrow-cpp/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index 44c23d06329c..eef9bf284287 100644
+index eef9bf284287..3ab226007d48 100644
 --- a/pkgs/by-name/ar/arrow-cpp/package.nix
 +++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -281,6 +281,8 @@ stdenv.mkDerivation (finalAttrs: {
-         # requires networking
-         "arrow-gcsfs-test"
-         "arrow-flight-integration-test"
-+        # File already exists in database: orc_proto.proto
-+        "arrow-orc-adapter-test"
-       ];
-     in
-     ''
+@@ -36,7 +36,7 @@
+   openssl,
+   perl,
+   pkg-config,
+-  protobuf_29,
++  protobuf,
+   python3,
+   rapidjson,
+   re2,
+@@ -61,9 +61,6 @@
+ }:
+ 
+ let
+-  # https://github.com/apache/arrow/issues/45807
+-  protobuf = protobuf_29;
+-
+   arrow-testing = fetchFromGitHub {
+     name = "arrow-testing";
+     owner = "apache";

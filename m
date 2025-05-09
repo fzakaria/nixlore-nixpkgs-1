@@ -1,28 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darling-dmg: fix compilation
-Date: Fri, 09 May 2025 20:38:05 +0000
-Message-ID: <405507.rc2082459988@nixpkgs.nixlore.dev>
-In-Reply-To: <405507.patch.f1652b76702a@nixpkgs.nixlore.dev>
-References: <405507@nixpkgs.nixlore.dev> <405507.patch.f1652b76702a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns: 4.9.4 -> 4.9.5
+Date: Fri, 09 May 2025 20:45:16 +0000
+Message-ID: <405107.r2829610945@nixpkgs.nixlore.dev>
+In-Reply-To: <405107@nixpkgs.nixlore.dev>
+References: <405107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405507#discussion_r2082459988
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405107#pullrequestreview-2829610945
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/darling-dmg/package.nix b/pkgs/by-name/da/darling-dmg/package.nix
-> @@ -25,6 +26,14 @@ stdenv.mkDerivation {
->      hash = "sha256-QM75GuFHl2gRlRw1BmTexUE1d9YNnhG0qmTqmE9kMX4=";
->    };
->  
-> +  patches = [
-> +    # Fix compilation
-> +    (fetchpatch2 {
-> +      url = "https://github.com/darlinghq/darling-dmg/pull/105/commits/b7c620f76a5f76748b3d14dd2a58e77f8b6ed0c0.patch";
+Approved.
 
-```suggestion
-      name = "cmake-cxx-standard-17.patch";
-      url = "https://github.com/darlinghq/darling-dmg/pull/105/commits/b7c620f76a5f76748b3d14dd2a58e77f8b6ed0c0.patch";
-```
+https://doc.powerdns.com/authoritative/changelog/4.9.html#change-4.9.5
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

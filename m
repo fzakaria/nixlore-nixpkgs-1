@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openterface-qt: 0.3.9 -> 0.3.12
-Date: Fri, 09 May 2025 13:27:28 +0000
-Message-ID: <405577.patch.9cb2d266fbc0@nixpkgs.nixlore.dev>
-In-Reply-To: <405577@nixpkgs.nixlore.dev>
-References: <405577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1373 -> 3.0.1375
+Date: Fri, 09 May 2025 13:28:21 +0000
+Message-ID: <405561.c2866551017@nixpkgs.nixlore.dev>
+In-Reply-To: <405561@nixpkgs.nixlore.dev>
+References: <405561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405577/commits/9cb2d266fbc044da9c0b23a34c02d77f05e0776e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405561#issuecomment-2866551017
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openterface-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openterface-qt/package.nix b/pkgs/by-name/op/openterface-qt/package.nix
-index c353ebce0c3d..543c192aa972 100644
---- a/pkgs/by-name/op/openterface-qt/package.nix
-+++ b/pkgs/by-name/op/openterface-qt/package.nix
-@@ -22,12 +22,12 @@ let
- in
- stdenv.mkDerivation (final: {
-   pname = "openterface-qt";
--  version = "0.3.9";
-+  version = "0.3.12";
-   src = fetchFromGitHub {
-     owner = "TechxArtisanStudio";
-     repo = "Openterface_QT";
-     rev = "${final.version}";
--    hash = "sha256-hJxouOB4J0E0tm2Vr0OcqSMi4CDpjckPPMd/dWDsu4k=";
-+    hash = "sha256-VB2DTfm6X5xY+bGQBq9VXe6boJJTDxBkPEdLvPbd71g=";
-   };
-   nativeBuildInputs = [
-     copyDesktopItems
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405561`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

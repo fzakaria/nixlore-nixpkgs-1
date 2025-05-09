@@ -1,16 +1,17 @@
-From: "msbence" <msbence@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gftp: workaround incompatible pointer types
-Date: Fri, 09 May 2025 18:33:07 +0000
-Message-ID: <405643.c2867574672@nixpkgs.nixlore.dev>
-In-Reply-To: <405643@nixpkgs.nixlore.dev>
-References: <405643@nixpkgs.nixlore.dev>
+Subject: Re: anytype: building errors because of repo's changes
+Date: Fri, 09 May 2025 18:33:11 +0000
+Message-ID: <405673.c2867574800@nixpkgs.nixlore.dev>
+In-Reply-To: <405673@nixpkgs.nixlore.dev>
+References: <405673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405643#issuecomment-2867574672
-X-GitHub-Login: msbence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405673#issuecomment-2867574800
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @phaer for taking a look at this PR! Yes, I saw the proposed patch, but I decided not to go that route as the cause of the failing build is not related to nix, but actually an upstream issue. The ideal solution would be to fix upstream, but for the time being I thought adding this flag is a non-invasive workaround.
-(I am also happy to incorporate the patch at nix-level if you think that is a better course of action.)
+The upstream removed the tag release from one of the dependencies for an unknown reason from its GitHub repository.
+
+But a new bug fix has been released, so we will just update to that.

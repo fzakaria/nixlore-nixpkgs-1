@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: move postStart into separate unit
-Date: Fri, 09 May 2025 12:39:34 +0000
-Message-ID: <403645.rc2081586800@nixpkgs.nixlore.dev>
-In-Reply-To: <403645.rc2081570909@nixpkgs.nixlore.dev>
-References: <403645@nixpkgs.nixlore.dev> <403645.rc2081570909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 13.40 -> 13.42
+Date: Fri, 09 May 2025 12:59:53 +0000
+Message-ID: <403748.r2828213344@nixpkgs.nixlore.dev>
+In-Reply-To: <403748@nixpkgs.nixlore.dev>
+References: <403748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#discussion_r2081586800
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403748#pullrequestreview-2828213344
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -862,11 +830,66 @@ in
-> [...]
-> +      path = [ cfg.finalPackage ];
-> +      environment.PGPORT = builtins.toString cfg.settings.port;
-> +
-> +      # Wait for PostgreSQL to be ready to accept connections.
-> +      script =
-> +        ''
-> +          while ! psql -d postgres -c "" 2> /dev/null; do
-> +              if ! kill -0 "$MAINPID"; then exit 1; fi
+Approved.
 
-So this just checks whether the `postgres` process is still running. This can now be done across services with `if ! ${pkgs.systemd}/bin/systemctl is-active --quiet postgresql.service; then exit 1; fi`.
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

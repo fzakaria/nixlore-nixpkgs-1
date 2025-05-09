@@ -1,39 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_050/100]_snapshot:_47.1_=E2=86=92_48.0.1?=
-Date: Fri, 09 May 2025 02:51:53 +0000
-Message-ID: <405453.patch.639feac1d5fc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_051/100]_gtksourceview5:_5.14.2_=E2=86=92_5.15.1?=
+Date: Fri, 09 May 2025 02:51:54 +0000
+Message-ID: <405453.patch.1e82e84d5622@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/639feac1d5fcc61826542f39158077ff3f39ea89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/1e82e84d56229e56aecb3c4008fb7d4d3aeb6884
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/snapshot/-/compare/47.1...48.0.1
+https://gitlab.gnome.org/GNOME/gtksourceview/-/compare/5.14.2...5.15.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/sn/snapshot/package.nix | 4 ++--
+ pkgs/development/libraries/gtksourceview/5.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snapshot/package.nix b/pkgs/by-name/sn/snapshot/package.nix
-index 430f048b18ce..0bd79455bc32 100644
---- a/pkgs/by-name/sn/snapshot/package.nix
-+++ b/pkgs/by-name/sn/snapshot/package.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+index 8633f7f709c1..962b1e5dd903 100644
+--- a/pkgs/development/libraries/gtksourceview/5.x.nix
++++ b/pkgs/development/libraries/gtksourceview/5.x.nix
+@@ -25,7 +25,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "snapshot";
--  version = "47.1";
-+  version = "48.0.1";
+   pname = "gtksourceview";
+-  version = "5.14.2";
++  version = "5.15.1";
+ 
+   outputs = [
+     "out"
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/snapshot/${lib.versions.major finalAttrs.version}/snapshot-${finalAttrs.version}.tar.xz";
--    hash = "sha256-5LFiZ5ryTH6W7m4itH1f8NqW4KD2FtE66xIHxgn4lIM=";
-+    hash = "sha256-OTF2hZogt9I138MDAxuiDGhkQRBpiNyRHdkbe21m4f0=";
+     url = "mirror://gnome/sources/gtksourceview/${lib.versions.majorMinor finalAttrs.version}/gtksourceview-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gm04emgHX4rv1OdSz0hxd8SmgjsU/4pDSYaFiurvYmQ=";
++    hash = "sha256-OcDIIUjAiKemV2XE+4+fBFWQvwtGSTC6Msn3CbKl9A4=";
    };
  
    patches = [

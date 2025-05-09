@@ -1,53 +1,44 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama-rocm: fix evaluation error when rocmPackages are built for a specific arch
-Date: Fri, 09 May 2025 03:15:57 +0000
-Message-ID: <405457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama-rocm: fix evaluation error when clr.localGpuTargets is set
+Date: Fri, 09 May 2025 03:15:58 +0000
+Message-ID: <405457.patch.ac5c65a71ae8@nixpkgs.nixlore.dev>
+In-Reply-To: <405457@nixpkgs.nixlore.dev>
+References: <405457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405457/commits/ac5c65a71ae89a214e2f6cb16af98b856ac2d246
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #405415 `error: expected a Boolean but found a list: [ "gfx908" "gfx90a" "gfx1030" ]`
-
-Can be tested with the ollama-rocm package from a nixpkgs with an overlay that uses a specific arch for rocm eg:
-```nix
-(final: prev: {
-  rocmPackages_6 = prev.rocmPackages_6.gfx1030;
-})
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ol/ollama/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405457
-base-commit: f7ff8c60f4b8e411fe192f90bed4abd0bf2f4ee5
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 4142c4ef3fa2..131bade17ab1 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -14,7 +14,7 @@
+   clblast,
+   libdrm,
+   rocmPackages,
+-  rocmGpuTargets ? rocmPackages.clr.gpuTargets or [ ],
++  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or (rocmPackages.clr.gpuTargets or [ ]),
+   cudaPackages,
+   cudaArches ? cudaPackages.cudaFlags.realArches or [ ],
+   autoAddDriverRunpath,
+@@ -137,12 +137,6 @@ goBuild (finalAttrs: {
+       CFLAGS = "-Wno-c++17-extensions -I${rocmPath}/include";
+       CXXFLAGS = "-Wno-c++17-extensions -I${rocmPath}/include";
+     }
+-    // lib.optionalAttrs (enableRocm && (rocmPackages.clr.localGpuTargets or false)) {
+-
+-      # If rocm CLR is set to build for an exact set of targets reuse that target list,
+-      # otherwise let ollama use its builtin defaults
+-      HIP_ARCHS = lib.concatStringsSep ";" rocmPackages.clr.localGpuTargets;
+-    }
+     // lib.optionalAttrs enableCuda { CUDA_PATH = cudaPath; };
+ 
+   nativeBuildInputs =

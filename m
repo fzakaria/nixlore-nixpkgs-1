@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.azurerm: 4.27.0 -> 4.28.0
-Date: Fri, 09 May 2025 20:37:23 +0000
-Message-ID: <405672.merged.1746823043@nixpkgs.nixlore.dev>
-In-Reply-To: <405672@nixpkgs.nixlore.dev>
-References: <405672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.rsync: 0-unstable-2025-04-12 -> 0-unstable-2025-04-24
+Date: Fri, 09 May 2025 20:38:36 +0000
+Message-ID: <405662.r2829599896@nixpkgs.nixlore.dev>
+In-Reply-To: <405662@nixpkgs.nixlore.dev>
+References: <405662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405662#pullrequestreview-2829599896
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 776dfdea3e58d83c84628abef1ec8512c6e87440.
+Changes requested.
+
+rev is not updated.

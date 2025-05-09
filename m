@@ -1,27 +1,26 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-discord: init mautrix-discord module
-Date: Fri, 09 May 2025 14:03:55 +0000
-Message-ID: <404871.rc2081763035@nixpkgs.nixlore.dev>
-In-Reply-To: <404871.rc2081717073@nixpkgs.nixlore.dev>
-References: <404871@nixpkgs.nixlore.dev> <404871.rc2081717073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: improve update script
+Date: Fri, 09 May 2025 14:16:59 +0000
+Message-ID: <404828.c2866724424@nixpkgs.nixlore.dev>
+In-Reply-To: <404828@nixpkgs.nixlore.dev>
+References: <404828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404871#discussion_r2081763035
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404828#issuecomment-2866724424
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mautrix-discord.nix b/nixos/modules/services/matrix/mautrix-discord.nix
-> @@ -0,0 +1,324 @@
-> [...]
-> +        ${pkgs.yq}/bin/yq -s '.[0].appservice.as_token = .[1].as_token
-> +          | .[0].appservice.hs_token = .[1].hs_token
-> +          | .[0]' \
-> +          '${settingsFile}' '${registrationFile}' > '${settingsFile}.tmp'
-> +        mv '${settingsFile}.tmp' '${settingsFile}'
-> +
-> +        umask $old_umask
-> +      '';
+## `nixpkgs-review` result
 
-Do you mind if I adapt your implementation then?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404828`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hoppscotch

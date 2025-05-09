@@ -1,39 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_020/100]_gnome-shell-extensions:_47.4_=E2=86=92_48.beta?=
-Date: Fri, 09 May 2025 02:51:23 +0000
-Message-ID: <405453.patch.fadde5a90522@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_021/100]_evince:_46.3.1_=E2=86=92_48.rc?=
+Date: Fri, 09 May 2025 02:51:24 +0000
+Message-ID: <405453.patch.a98f93da2b11@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/fadde5a9052290c658cdab900bb88cd57bbab0f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/a98f93da2b11316e6104479f6cd473deb21ffe4f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/47.4...48.beta
+https://gitlab.gnome.org/GNOME/evince/-/compare/46.3.1...48.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-shell-extensions/package.nix | 4 ++--
+ pkgs/by-name/ev/evince/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-shell-extensions/package.nix b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
-index d5f0f7aa07e2..75f805119865 100644
---- a/pkgs/by-name/gn/gnome-shell-extensions/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/by-name/ev/evince/package.nix b/pkgs/by-name/ev/evince/package.nix
+index 62ce6370df69..d211d060ef7b 100644
+--- a/pkgs/by-name/ev/evince/package.nix
++++ b/pkgs/by-name/ev/evince/package.nix
+@@ -42,7 +42,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell-extensions";
--  version = "47.4";
-+  version = "48.beta";
+   pname = "evince";
+-  version = "46.3.1";
++  version = "48.rc";
+ 
+   outputs = [
+     "out"
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
--    hash = "sha256-VDN57FsNBCAO5iofa6JAcWoJ11rQrd3bIFvjjOgpP1g=";
-+    hash = "sha256-XMVlp5VA4vs7qwQXCOy+8oyDMZ3lQ4j12r6dfDV4jGI=";
+     url = "mirror://gnome/sources/evince/${lib.versions.major finalAttrs.version}/evince-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-lFwgpvI4ObDVMycpFxRY6QaA2oJk6Zxvn0HCGcfu7nw=";
++    hash = "sha256-obPvuB1KbIK4Rz7yKnzZmE31Ht7Hy0gqtVqqorFvOyU=";
    };
  
-   patches = [
+   depsBuildBuild = [

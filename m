@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-api-proxy: 1.0.16 -> 1.0.20
-Date: Fri, 09 May 2025 14:25:32 +0000
-Message-ID: <405166.c2866759484@nixpkgs.nixlore.dev>
-In-Reply-To: <405166@nixpkgs.nixlore.dev>
-References: <405166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm: init at 1.6.2, make 1.6.2 default
+Date: Fri, 09 May 2025 14:25:33 +0000
+Message-ID: <405335.r2828557417@nixpkgs.nixlore.dev>
+In-Reply-To: <405335@nixpkgs.nixlore.dev>
+References: <405335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405166#issuecomment-2866759484
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405335#pullrequestreview-2828557417
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"/usr/lib/dde-api-proxy/dbus-proxy/dde-api-dbus-proxy-v1" in `misc/systemd/system/dde-api-dbus-proxy-v1.service` and `misc/systemd/user/dde-api-dbus-proxy-v1.service`, should replace to "$out/lib/dde-api-proxy/dbus-proxy/dde-api-dbus-proxy-v1"
+Approved.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

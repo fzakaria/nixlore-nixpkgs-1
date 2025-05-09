@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] galene-*: init
-Date: Fri, 09 May 2025 12:18:00 +0000
-Message-ID: <402267.rc2081549294@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 12:29:58 +0000
+Message-ID: <402267.rc2081571188@nixpkgs.nixlore.dev>
 In-Reply-To: <402267.rc2077073459@nixpkgs.nixlore.dev>
 References: <402267@nixpkgs.nixlore.dev> <402267.rc2077073459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402267#discussion_r2081549294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402267#discussion_r2081571188
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            )
 > +            machine.wait_for_console_text("Setting remote session description")
 
-(`galene-stream` will be moved as well)
+https://github.com/NixOS/nixpkgs/pull/405556

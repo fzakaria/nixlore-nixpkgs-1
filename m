@@ -1,12 +1,12 @@
 From: "Tibso" <thibaut.dls28@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.minecraft-resource-pack: init at 1.4.6
-Date: Fri, 09 May 2025 11:43:09 +0000
-Message-ID: <405548.patch.304be97199ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] amulet-map-editor: init at 0.10.44
+Date: Fri, 09 May 2025 11:43:10 +0000
+Message-ID: <405548.patch.8f4580d2c8dd@nixpkgs.nixlore.dev>
 In-Reply-To: <405548@nixpkgs.nixlore.dev>
 References: <405548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405548/commits/304be97199ea00120a776be34e09292a6e49193d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405548/commits/8f4580d2c8dd7cfa872893d31fda36cd7935c543
 X-GitHub-Login: Tibso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Leah Amelia Chen <hi@pluie.me>
 ---
- .../minecraft-resource-pack/default.nix       | 86 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/development/python-modules/minecraft-resource-pack/default.nix
+ pkgs/by-name/am/amulet-map-editor/package.nix | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/am/amulet-map-editor/package.nix
 
-diff --git a/pkgs/development/python-modules/minecraft-resource-pack/default.nix b/pkgs/development/python-modules/minecraft-resource-pack/default.nix
+diff --git a/pkgs/by-name/am/amulet-map-editor/package.nix b/pkgs/by-name/am/amulet-map-editor/package.nix
 new file mode 100644
-index 000000000000..f6be6fa84ea3
+index 000000000000..f348d1aea55a
 --- /dev/null
-+++ b/pkgs/development/python-modules/minecraft-resource-pack/default.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/by-name/am/amulet-map-editor/package.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  fetchFromGitHub,
-+  buildPythonPackage,
-+  pythonOlder,
++  python3,
 +  nix-update-script,
-+
-+  # build-system
-+  setuptools,
-+  wheel,
-+  versioneer,
-+
-+  # dependencies
-+  pillow,
-+  numpy_1,
-+  amulet-nbt,
-+  platformdirs,
-+  black,
-+  mypy,
-+  pre-commit,
-+  sphinx,
-+  sphinx-autodoc-typehints,
-+  sphinx-rtd-theme,
++  writableTmpDirAsHomeHook,
 +}:
 +let
-+  version = "1.4.6";
++  version = "0.10.44";
 +in
-+buildPythonPackage {
-+  pname = "minecraft-resource-pack";
++python3.pkgs.buildPythonApplication {
++  pname = "amulet-map-editor";
 +  inherit version;
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "gentlegiantJGC";
-+    repo = "Minecraft-Model-Reader";
++    owner = "Amulet-Team";
++    repo = "Amulet-Map-Editor";
 +    tag = version;
-+    hash = "sha256-i+c5QSvGQeB5APBzN5JJ6uFohR2volX4D9qkuRQeig4=";
++    hash = "sha256-+6u7Ou+zyDkuyHZXH5J/pX3ygKJx2AsXJK+KmaIMSh0=";
 +  };
 +
-+  disabled = pythonOlder "3.9";
-+
-+  build-system = [
++  build-system = with python3.pkgs; [
 +    setuptools
 +    wheel
++    cython
 +    versioneer
++    numpy_1
 +  ];
 +
-+  dependencies = [
++  dependencies = with python3.pkgs; [
 +    pillow
-+    numpy_1
++    # need wxpython to use "numpy_1" instead of latest version
++    (wxpython.overridePythonAttrs (_: {
++      propagatedBuildInputs = [
++        numpy_1
++        pillow
++        six
++      ];
++    }))
++    pyopengl
++    pymctranslate
++    minecraft-resource-pack
++    amulet-core
 +    amulet-nbt
 +    platformdirs
 +  ];
 +
-+  optional-dependencies = {
++  optional-dependencies = with python3.pkgs; {
 +    dev = [
 +      black
-+      mypy
 +      pre-commit
 +    ];
 +    docs = [
@@ -95,32 +87,19 @@ index 000000000000..f6be6fa84ea3
 +  # "requirements.py" is asking for older versions
 +  pythonRelaxDeps = [ "platformdirs" ];
 +
-+  pythonImportsCheck = [ "minecraft_model_reader" ];
-+
-+  # Tests are broken
-+  doCheck = false;
++  pythonImportsCheck = [ "amulet_map_editor" ];
++  nativeCheckInputs = [
++    python3.pkgs.pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Load block models from resource packs";
-+    homepage = "https://github.com/gentlegiantJGC/Minecraft-Model-Reader";
-+    changelog = "https://github.com/gentlegiantJGC/Minecraft-Model-Reader/releases/tag/${version}";
-+    # polyform license: https://github.com/gentlegiantJGC/Minecraft-Model-Reader/blob/master/LICENSE
++    description = "Minecraft world editor and converter that supports all versions since Java 1.12 and Bedrock 1.7";
++    homepage = "https://github.com/Amulet-Team/Amulet-Map-Editor";
++    changelog = "https://github.com/Amulet-Team/Amulet-Map-Editor/releases/tag/${version}";
 +    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ tibso ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc865dea8ba7..88363fab16eb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8699,6 +8699,8 @@ self: super: with self; {
- 
-   mindsdb-evaluator = callPackage ../development/python-modules/mindsdb-evaluator { };
- 
-+  minecraft-resource-pack = callPackage ../development/python-modules/minecraft-resource-pack { };
-+
-   minexr = callPackage ../development/python-modules/minexr { };
- 
-   miniaudio = callPackage ../development/python-modules/miniaudio {

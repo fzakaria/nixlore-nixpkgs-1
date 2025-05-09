@@ -1,32 +1,34 @@
 From: "Jonas Sander" <29028262+Jonas-Sander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] Revert "Add Changelog"
-Date: Fri, 09 May 2025 15:00:21 +0000
-Message-ID: <405610.patch.009e4ef1668a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Add Changelog entry.
+Date: Fri, 09 May 2025 15:00:22 +0000
+Message-ID: <405610.patch.04bd224c8856@nixpkgs.nixlore.dev>
 In-Reply-To: <405610@nixpkgs.nixlore.dev>
 References: <405610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405610/commits/009e4ef1668a19a1ef9caff6791767caf115f32b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405610/commits/04bd224c885626f24b39250db1443923cd7c52c3
 X-GitHub-Login: Jonas-Sander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5d1fa6db603889c77f3c27fc9664fc8ea2033797.
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 9fc61c5a4c52..453e0ed450bd 100644
+index 453e0ed450bd..be828296097f 100644
 --- a/nixos/doc/manual/release-notes/rl-2505.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -279,7 +279,7 @@
-   As the `service.locate.localuser` option only applied when using findutil's `locate`, it has also been removed.
+@@ -562,8 +562,9 @@
  
- - `services.paperless` now installs `paperless-manage` as a normal system package instead of creating a symlink in `/var/lib/paperless`.
--  It is now exposed as a read-only option via `services.paperless.manage`. `paperless-manage` now also changes to the appropriate user when being executed.
-+  `paperless-manage` now also changes to the appropriate user when being executed.
+ - There is a new set of NixOS test tools for testing virtual Wi-Fi networks in many different topologies. See the {option}`services.vwifi` module, {option}`services.kismet` NixOS test, and [manual](https://nixos.org/manual/nixpkgs/unstable/#sec-nixos-test-wifi) for documentation and examples.
  
- - The `gotenberg` package has been updated to 8.16.0, which brings breaking changes to the configuration from version 8.13.0. See the [upstream release notes](https://github.com/gotenberg/gotenberg/releases/tag/v8.13.0)
-   for that release to get all the details. The `services.gotenberg` module has been updated appropriately to ensure your configuration is valid with this new release.
+-- The paperless module now has an option for regular automatic export of
+-  documents data using the integrated document exporter.
++- The paperless module now has an option for regular automatic export of documents data using the integrated document exporter.
++
++- Exposed the `paperless-manage` script package via the `services.paperless.manage` read-only option.
+ 
+ - New options for the declarative configuration of the user space part of ALSA have been introduced under [hardware.alsa](options.html#opt-hardware.alsa.enable), including setting the default capture and playback device, defining sound card aliases and volume controls.
+   Note: these are intended for users not running a sound server like PulseAudio or PipeWire, but having ALSA as their only sound system.

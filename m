@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hyprland: 0.48.1 -> 0.49.0
-Date: Fri, 09 May 2025 04:17:57 +0000
-Message-ID: <405365.c2865051248@nixpkgs.nixlore.dev>
-In-Reply-To: <405365@nixpkgs.nixlore.dev>
-References: <405365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubergrunt: 0.17.2 -> 0.17.3
+Date: Fri, 09 May 2025 04:18:00 +0000
+Message-ID: <405440.merged.1746764280@nixpkgs.nixlore.dev>
+In-Reply-To: <405440@nixpkgs.nixlore.dev>
+References: <405440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405365#issuecomment-2865051248
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405440
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/390768 according to this DE DM changes are still allowed so I suppose its fine.
-
-@fufexan please change the branch to staging next if you want to merge it there.
+Merged into master as b7fc586351467bcde02f40c3e38c5fb19c5f103c.

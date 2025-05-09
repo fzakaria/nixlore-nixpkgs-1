@@ -1,31 +1,17 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nbxplorer: rev -> tag
-Date: Fri, 09 May 2025 11:49:14 +0000
-Message-ID: <405550.patch.8d9b9ec539a8@nixpkgs.nixlore.dev>
-In-Reply-To: <405550@nixpkgs.nixlore.dev>
-References: <405550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: 18.5.0 -> 18.6.1
+Date: Fri, 09 May 2025 11:51:30 +0000
+Message-ID: <405277.c2866255239@nixpkgs.nixlore.dev>
+In-Reply-To: <405277@nixpkgs.nixlore.dev>
+References: <405277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405550/commits/8d9b9ec539a8f238b76d1a2230210e57545c5428
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405277#issuecomment-2866255239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nbxplorer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> How would you do that? They're not in the github release notes. There's the `CHANGELOG.md` file in the repo, but that's not been updated yet for 18.6.0 or 18.6.1 (which just came out by the way).
 
-diff --git a/pkgs/by-name/nb/nbxplorer/package.nix b/pkgs/by-name/nb/nbxplorer/package.nix
-index 250fef9b4788..d2ee363c3205 100644
---- a/pkgs/by-name/nb/nbxplorer/package.nix
-+++ b/pkgs/by-name/nb/nbxplorer/package.nix
-@@ -12,7 +12,7 @@ buildDotnetModule rec {
-   src = fetchFromGitHub {
-     owner = "dgarage";
-     repo = "NBXplorer";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-RTkKyckdAv6+wJSlDlR+Q8fw0aZEbi4AwB+OPHI7TR4=";
-   };
- 
+Yeah, that one. They will probably update it soon.

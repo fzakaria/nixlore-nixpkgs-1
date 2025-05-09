@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_019/100]_evolution:_3.54.3_=E2=86=92_3.55.3?=
-Date: Fri, 09 May 2025 02:51:22 +0000
-Message-ID: <405453.patch.64e3aab77d53@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_020/100]_gnome-shell-extensions:_47.4_=E2=86=92_48.beta?=
+Date: Fri, 09 May 2025 02:51:23 +0000
+Message-ID: <405453.patch.fadde5a90522@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/64e3aab77d53a59197273461e9a4b8dd58f690bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/fadde5a9052290c658cdab900bb88cd57bbab0f6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution/-/compare/3.54.3...3.55.3
+https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/47.4...48.beta
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
+ pkgs/by-name/gn/gnome-shell-extensions/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-index 49936ab712a7..b60e1eb8afd8 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-@@ -46,11 +46,11 @@
+diff --git a/pkgs/by-name/gn/gnome-shell-extensions/package.nix b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
+index d5f0f7aa07e2..75f805119865 100644
+--- a/pkgs/by-name/gn/gnome-shell-extensions/package.nix
++++ b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
+@@ -15,11 +15,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "evolution";
--  version = "3.54.3";
-+  version = "3.55.3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-shell-extensions";
+-  version = "47.4";
++  version = "48.beta";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-dGz4HvXDJa8X9Tsvq0bWcmDzsT2gFNiZTUrZ6Ea4Ves=";
-+    hash = "sha256-d42YZQ0tZfDZ8QDdpS5cr5p07H2RqwBRAeEjWWrj9iY=";
+     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-VDN57FsNBCAO5iofa6JAcWoJ11rQrd3bIFvjjOgpP1g=";
++    hash = "sha256-XMVlp5VA4vs7qwQXCOy+8oyDMZ3lQ4j12r6dfDV4jGI=";
    };
  
-   nativeBuildInputs = [
+   patches = [

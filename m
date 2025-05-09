@@ -1,90 +1,43 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mirrorbits: 0.5.1 -> 0.6
-Date: Fri, 09 May 2025 00:40:42 +0000
-Message-ID: <405424.patch.73c3db4c42de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mirrorbits: set and check package version
+Date: Fri, 09 May 2025 00:40:43 +0000
+Message-ID: <405424.patch.1a5ed277c24f@nixpkgs.nixlore.dev>
 In-Reply-To: <405424@nixpkgs.nixlore.dev>
 References: <405424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405424/commits/73c3db4c42ded923761ac0f6f79e2f45f2821f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405424/commits/1a5ed277c24f1e8859096eb033685cf867ffa497
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/etix/mirrorbits/compare/v0.5.1...v0.6
 ---
- pkgs/by-name/mi/mirrorbits/package.nix | 32 +++++++++++---------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ pkgs/by-name/mi/mirrorbits/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/mi/mirrorbits/package.nix b/pkgs/by-name/mi/mirrorbits/package.nix
-index a5d8bc041b7f..a542f022655f 100644
+index a542f022655f..384ee2c1ca51 100644
 --- a/pkgs/by-name/mi/mirrorbits/package.nix
 +++ b/pkgs/by-name/mi/mirrorbits/package.nix
-@@ -2,34 +2,30 @@
+@@ -1,5 +1,6 @@
+ {
    lib,
++  versionCheckHook,
    buildGoModule,
    fetchFromGitHub,
--  fetchpatch,
    pkg-config,
-   zlib,
-   geoip,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "mirrorbits";
--  version = "0.5.1";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "etix";
-     repo = "mirrorbits";
--    rev = "v${version}";
--    hash = "sha256-Ta3+Y3P74cvx09Z4rB5ObgBZtfF4grVgyeZ57yFPlGM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-99eOfVSlGIEzNm+0gI/y0+UPd+dnZiGzaHlkqUNtO1U=";
-   };
- 
--  vendorHash = null;
-+  postPatch = ''
-+    rm -rf vendor
-+  '';
- 
--  patches = [
--    # Add Go Modules support
--    (fetchpatch {
--      url = "https://github.com/etix/mirrorbits/commit/955a8b2e1aacea1cae06396a64afbb531ceb36d4.patch";
--      hash = "sha256-KJgj3ynnjjiXG5qsUmzBiMjGEwfvM/9Ap+ZgUdhclik=";
--    })
--  ];
-+  vendorHash = "sha256-cdD9RvOtgN/SHtgrtrucnUI+nnO/FabUyPRdvgoL44o=";
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [
-     zlib
-     geoip
-@@ -42,8 +38,8 @@ buildGoModule rec {
+@@ -36,8 +37,13 @@ buildGoModule (finalAttrs: {
+   ldflags = [
+     "-s"
      "-w"
++    "-X github.com/etix/mirrorbits/core.VERSION=${finalAttrs.version}"
    ];
  
--  meta = with lib; {
--    description = "geographical download redirector for distributing files efficiently across a set of mirrors";
-+  meta = {
-+    description = "Geographical download redirector for distributing files efficiently across a set of mirrors";
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++
+   meta = {
+     description = "Geographical download redirector for distributing files efficiently across a set of mirrors";
      homepage = "https://github.com/etix/mirrorbits";
-     longDescription = ''
-       Mirrorbits is a geographical download redirector written in Go for
-@@ -53,8 +49,8 @@ buildGoModule rec {
-       the distribution of large-scale Open-Source projects with a lot
-       of traffic.
-     '';
--    license = licenses.mit;
--    maintainers = with maintainers; [ fpletz ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fpletz ];
-     mainProgram = "mirrorbits";
-   };
--}
-+})

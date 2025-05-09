@@ -1,45 +1,49 @@
-From: "Rasmus Rendal" <rasmus@rend.al>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] canto-curses: Fix build failure using patch from arch
-Date: Fri, 09 May 2025 16:28:31 +0000
-Message-ID: <405639.patch.53f83c2166e6@nixpkgs.nixlore.dev>
-In-Reply-To: <405639@nixpkgs.nixlore.dev>
-References: <405639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pygame-ce: unbreak on darwin again
+Date: Fri, 09 May 2025 16:29:37 +0000
+Message-ID: <405640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405639/commits/53f83c2166e6582dd575a0b34ac921410d991f25
-X-GitHub-Login: RasmusRendal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405640
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/canto-curses/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Originally fixed in 66ebd9e90e5982f1e09572d96577b8b1101749a8 from #401206, but it seems to have been lost in c8c30c91d58754804d3388650128c42ada90ee2f.
 
-diff --git a/pkgs/by-name/ca/canto-curses/package.nix b/pkgs/by-name/ca/canto-curses/package.nix
-index 78be4ecaeb2d..69e02fac6472 100644
---- a/pkgs/by-name/ca/canto-curses/package.nix
-+++ b/pkgs/by-name/ca/canto-curses/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchurl,
-   python3Packages,
-   readline,
-   ncurses,
-@@ -18,6 +19,14 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "1vzb9n1j4gxigzll6654ln79lzbrrm6yy0lyazd9kldyl349b8sr";
-   };
- 
-+  # Fixes the issue found here https://github.com/themoken/canto-curses/issues/59
-+  patches = [
-+    (fetchurl {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/canto-curses/-/raw/6daa56bc5baebb2444c368a8208666ef484a6fc0/fix-build.patch";
-+      hash = "sha256-2TMNmwjUAGyenSDqxfI+U2hNeDZaj2CivfTfpX7CKgY=";
-+    })
-+  ];
-+
-   buildInputs = [
-     readline
-     ncurses
+ZHF: #403336
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405640
+base-commit: 34fe7674c57ec514470ac55f07e4e73d33c788eb

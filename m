@@ -1,143 +1,49 @@
-From: "Saterfield990" <traysaterfield@outlook.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] creduce: 2.10.0 -> 2.10.0-unstable-2024-06-01
-Date: Fri, 09 May 2025 14:16:31 +0000
-Message-ID: <405598.patch.3a18d86937ea@nixpkgs.nixlore.dev>
-In-Reply-To: <405598@nixpkgs.nixlore.dev>
-References: <405598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Fix running NixOS tests on darwin
+Date: Fri, 09 May 2025 14:19:55 +0000
+Message-ID: <405599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405598/commits/3a18d86937ea137a350936e143c185eca25bdab2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405599
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/creduce/package.nix | 74 ++++++++++++++---------------
- 1 file changed, 37 insertions(+), 37 deletions(-)
+- Fixes https://github.com/NixOS/nixpkgs/pull/303597#issuecomment-2864151691
 
-diff --git a/pkgs/by-name/cr/creduce/package.nix b/pkgs/by-name/cr/creduce/package.nix
-index a893a0acb8a1..bfdd02569e93 100644
---- a/pkgs/by-name/cr/creduce/package.nix
-+++ b/pkgs/by-name/cr/creduce/package.nix
-@@ -1,62 +1,56 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   fetchpatch,
-   cmake,
--  makeWrapper,
-+  makeBinaryWrapper,
-   llvm,
-   libclang,
-   flex,
-   zlib,
-   perlPackages,
-   util-linux,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "creduce";
--  version = "2.10.0";
-+  version = "2.10.0-unstable-2024-06-01";
- 
--  src = fetchurl {
--    url = "https://embed.cs.utah.edu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "2xwPEjln8k1iCwQM69UwAb89zwPkAPeFVqL/LhH+oGM=";
-+  src = fetchFromGitHub {
-+    owner = "csmith-project";
-+    repo = "creduce";
-+    rev = "31e855e290970cba0286e5032971509c0e7c0a80";
-+    hash = "sha256-RbxFqZegsCxnUaIIA5OfTzx1wflCPeF+enQt90VwMgA=";
-   };
- 
-+  #LLVM 19 support
-   patches = [
--    # Port to LLVM 15
-     (fetchpatch {
--      url = "https://github.com/csmith-project/creduce/commit/e507cca4ccb32585c5692d49b8d907c1051c826c.patch";
--      hash = "sha256-jO5E85AvHcjlErbUhzuQDXwQkhQsXklcTMQfWBd09OU=";
--    })
--    (fetchpatch {
--      url = "https://github.com/csmith-project/creduce/commit/8d56bee3e1d2577fc8afd2ecc03b1323d6873404.patch";
--      hash = "sha256-dRaBaJAYkvMyxKvfriOcg4D+4i6+6orZ85zws1AFx/s=";
--    })
--    # Port to LLVM 16
--    (fetchpatch {
--      url = "https://github.com/csmith-project/creduce/commit/8ab9a69caf13ce24172737e8bfd09de51a1ecb6a.patch";
--      hash = "sha256-gPNXxYHnsyUvXmC0CGtsulH2Fu/EMnDE4GdOYc0UbiQ=";
-+      url = "https://patch-diff.githubusercontent.com/raw/csmith-project/creduce/pull/285.patch";
-+      hash = "sha256-uEkPOeRyrojjH+BCSr/jkOkJazg9zZU/BLn+RTIzHjs=";
-     })
-   ];
- 
--  postPatch =
--    ''
--      substituteInPlace CMakeLists.txt \
--        --replace "-std=c++11" "-std=c++17"
--    ''
--    # On Linux, c-reduce's preferred way to reason about
--    # the cpu architecture/topology is to use 'lscpu',
--    # so let's make sure it knows where to find it:
--    + lib.optionalString stdenv.hostPlatform.isLinux ''
--      substituteInPlace creduce/creduce_utils.pm --replace \
--        lscpu ${util-linux}/bin/lscpu
--    '';
-+  postUnpack = ''
-+    substituteInPlace source/CMakeLists.txt --replace-fail "2.11.0" "${finalAttrs.version}"
-+  '';
-+
-+  # On Linux, c-reduce's preferred way to reason about
-+  # the cpu architecture/topology is to use 'lscpu',
-+  # so let's make sure it knows where to find it:
-+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    substituteInPlace creduce/creduce_utils.pm --replace-fail "lscpu" "${lib.getExe' util-linux "lscpu"}"
-+  '';
- 
-   nativeBuildInputs = [
-     cmake
--    makeWrapper
-+    makeBinaryWrapper
-     llvm.dev
-   ];
-+
-   buildInputs =
-     [
-       # Ensure stdenv's CC is on PATH before clang-unwrapped
-@@ -80,12 +74,17 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/creduce --prefix PERL5LIB : "$PERL5LIB"
-   '';
- 
--  meta = with lib; {
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-     description = "C program reducer";
--    mainProgram = "creduce";
-     homepage = "https://embed.cs.utah.edu/creduce";
-     # Officially, the license is: https://github.com/csmith-project/creduce/blob/master/COPYING
--    license = licenses.ncsa;
-+    license = lib.licenses.ncsa;
-     longDescription = ''
-       C-Reduce is a tool that takes a large C or C++ program that has a
-       property of interest (such as triggering a compiler bug) and
-@@ -93,7 +92,8 @@ stdenv.mkDerivation rec {
-       property.  It is intended for use by people who discover and report
-       bugs in compilers and other tools that process C/C++ code.
-     '';
-+    mainProgram = "creduce";
-     maintainers = [ ];
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+- :bulb:  Review with[ whitespace changes hidden](https://github.com/NixOS/nixpkgs/pull/405599/files?w=1)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405599
+base-commit: ac463a76e4480acbed47ddfaeaebb64de7c24e53

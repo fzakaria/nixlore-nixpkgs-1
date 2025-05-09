@@ -1,34 +1,15 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] asciinema_3: add myself as maintainer
-Date: Fri, 09 May 2025 03:51:21 +0000
-Message-ID: <405467.patch.9858731a2033@nixpkgs.nixlore.dev>
-In-Reply-To: <405467@nixpkgs.nixlore.dev>
-References: <405467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: don't prefer hashed mirrors by default
+Date: Fri, 09 May 2025 03:51:26 +0000
+Message-ID: <405149.merged.1746762686@nixpkgs.nixlore.dev>
+In-Reply-To: <405149@nixpkgs.nixlore.dev>
+References: <405149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405467/commits/9858731a2033e97dbb2d2d48d36745f83595f033
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405149
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asciinema_3/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/as/asciinema_3/package.nix b/pkgs/by-name/as/asciinema_3/package.nix
-index 5bea69b85368..6b9b4de833ad 100644
---- a/pkgs/by-name/as/asciinema_3/package.nix
-+++ b/pkgs/by-name/as/asciinema_3/package.nix
-@@ -56,7 +56,10 @@ let
-       '';
-       license = with lib.licenses; [ gpl3Plus ];
-       mainProgram = "asciinema";
--      maintainers = with lib.maintainers; [ jiriks74 ];
-+      maintainers = with lib.maintainers; [
-+        jiriks74
-+        llakala
-+      ];
-     };
-   };
- in
+Merged into master as 19452031ea7333974022beda3866f288d1afeaf1.

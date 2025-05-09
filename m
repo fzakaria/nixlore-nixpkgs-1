@@ -1,53 +1,90 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] darling: drop
-Date: Fri, 09 May 2025 23:36:38 +0000
-Message-ID: <405727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.darling: drop
+Date: Fri, 09 May 2025 23:36:39 +0000
+Message-ID: <405727.patch.7eaa783b2b66@nixpkgs.nixlore.dev>
+In-Reply-To: <405727@nixpkgs.nixlore.dev>
+References: <405727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405727/commits/7eaa783b2b66a56df951bd23363a684535c28130
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`darling` vendored Python2 in its repository, and optionally made use of Python2 to compile Python2 bytecode.
-Dropping the package was agreed with the maintainer @zhaofengli, so I'm CC'ing for their review; if the package alias entry should be changed, let me know 😄.
-```console
-$ nom-build -A darling
-error: 'darling' has been removed due to vendoring Python2
-```
-Does this warrant a release notes entry? If yes, which release notes do I edit?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  1 -
+ nixos/tests/darling.nix   | 52 ---------------------------------------
+ 2 files changed, 53 deletions(-)
+ delete mode 100644 nixos/tests/darling.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405727
-base-commit: b872109bd3fb3bd4d822ba12392d6812294250fa
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f0e816446511..05e356f591ae 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -373,7 +373,6 @@ in
+   croc = handleTest ./croc.nix { };
+   cross-seed = runTest ./cross-seed.nix;
+   cyrus-imap = runTest ./cyrus-imap.nix;
+-  darling = handleTest ./darling.nix { };
+   darling-dmg = runTest ./darling-dmg.nix;
+   dae = handleTest ./dae.nix { };
+   davis = runTest ./davis.nix;
+diff --git a/nixos/tests/darling.nix b/nixos/tests/darling.nix
+deleted file mode 100644
+index 8514aac918ed..000000000000
+--- a/nixos/tests/darling.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-
+-  let
+-    # Well, we _can_ cross-compile from Linux :)
+-    hello =
+-      pkgs.runCommand "hello"
+-        {
+-          sdk = "${pkgs.darling.sdk}/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk";
+-          nativeBuildInputs = with pkgs.llvmPackages_14; [
+-            clang-unwrapped
+-            lld
+-          ];
+-          src = pkgs.writeText "hello.c" ''
+-            #include <stdio.h>
+-            int main() {
+-              printf("Hello, Darling!\n");
+-              return 0;
+-            }
+-          '';
+-        }
+-        ''
+-          clang \
+-            -target x86_64-apple-darwin \
+-            -fuse-ld=lld \
+-            -nostdinc -nostdlib \
+-            -mmacosx-version-min=10.15 \
+-            --sysroot $sdk \
+-            -isystem $sdk/usr/include \
+-            -L $sdk/usr/lib -lSystem \
+-            $src -o $out
+-        '';
+-  in
+-  {
+-    name = "darling";
+-
+-    meta.maintainers = with lib.maintainers; [ zhaofengli ];
+-
+-    nodes.machine = {
+-      programs.darling.enable = true;
+-    };
+-
+-    testScript = ''
+-      start_all()
+-
+-      # Darling holds stdout until the server is shutdown
+-      machine.succeed("darling ${hello} >hello.out")
+-      machine.succeed("grep Hello hello.out")
+-      machine.succeed("darling shutdown")
+-    '';
+-  }
+-)

@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvlens: 0.11.0 -> 0.12.0
-Date: Fri, 09 May 2025 11:41:37 +0000
-Message-ID: <404550.merged.1746790897@nixpkgs.nixlore.dev>
-In-Reply-To: <404550@nixpkgs.nixlore.dev>
-References: <404550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: init at 2.3.0
+Date: Fri, 09 May 2025 12:56:09 +0000
+Message-ID: <404423.r2828203763@nixpkgs.nixlore.dev>
+In-Reply-To: <404423@nixpkgs.nixlore.dev>
+References: <404423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404550
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404423#pullrequestreview-2828203763
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1336f32ddce5032d4948b898dc06655ebef721e.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

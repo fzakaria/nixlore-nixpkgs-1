@@ -1,62 +1,126 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Revert "nixos/lib/testing: avoid generating darwin VM tests"
-Date: Fri, 09 May 2025 14:19:56 +0000
-Message-ID: <405599.patch.18e2327aa788@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/testing: Add meta.hydraPlatforms
+Date: Fri, 09 May 2025 14:19:57 +0000
+Message-ID: <405599.patch.51d915e451bf@nixpkgs.nixlore.dev>
 In-Reply-To: <405599@nixpkgs.nixlore.dev>
 References: <405599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405599/commits/18e2327aa788d7885d65769ec5b566fdbe434f73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405599/commits/51d915e451bf889b4d16a1502fa3f6b653f71959
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 72155225aa62c6ac9bc67a1253079f140045511f.
 ---
- nixos/lib/testing/default.nix | 16 +++++++---------
- nixos/lib/testing/meta.nix    |  4 +---
- 2 files changed, 8 insertions(+), 12 deletions(-)
+ nixos/doc/manual/redirects.json |  3 ++
+ nixos/lib/testing/meta.nix      | 75 +++++++++++++++++++--------------
+ 2 files changed, 46 insertions(+), 32 deletions(-)
 
-diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
-index 7d511619e32d..7fdd454c22b8 100644
---- a/nixos/lib/testing/default.nix
-+++ b/nixos/lib/testing/default.nix
-@@ -9,15 +9,13 @@ let
-     };
-   runTest =
-     module:
--    # Infra issue: virtualization on darwin doesn't seem to work yet.
--    lib.addMetaAttrs { hydraPlatforms = lib.platforms.linux; }
--      (evalTest (
--        { config, ... }:
--        {
--          imports = [ module ];
--          result = config.test;
--        }
--      )).config.result;
-+    (evalTest (
-+      { config, ... }:
-+      {
-+        imports = [ module ];
-+        result = config.test;
-+      }
-+    )).config.result;
- 
-   testModules = [
-     ./call-test.nix
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 2c9b0242e9e8..b828c0d2913d 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1865,6 +1865,9 @@
+   "test-opt-meta.platforms": [
+     "index.html#test-opt-meta.platforms"
+   ],
++  "test-opt-meta.hydraPlatforms": [
++    "index.html#test-opt-meta.hydraPlatforms"
++  ],
+   "test-opt-meta.timeout": [
+     "index.html#test-opt-meta.timeout"
+   ],
 diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
-index 6c6cfc49f141..0a4c89ed4b06 100644
+index 0a4c89ed4b06..d5c6de3e1e5c 100644
 --- a/nixos/lib/testing/meta.nix
 +++ b/nixos/lib/testing/meta.nix
-@@ -36,9 +36,7 @@ in
+@@ -1,6 +1,6 @@
+ { lib, ... }:
+ let
+-  inherit (lib) types mkOption;
++  inherit (lib) types mkOption literalExpression;
+ in
+ {
+   options = {
+@@ -11,38 +11,49 @@ in
+         Not all [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are supported, but more can be added as desired.
+       '';
+       apply = lib.filterAttrs (k: v: v != null);
+-      type = types.submodule {
+-        options = {
+-          maintainers = lib.mkOption {
+-            type = types.listOf types.raw;
+-            default = [ ];
+-            description = ''
+-              The [list of maintainers](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers) for this test.
+-            '';
++      type = types.submodule (
++        { config, ... }:
++        {
++          options = {
++            maintainers = lib.mkOption {
++              type = types.listOf types.raw;
++              default = [ ];
++              description = ''
++                The [list of maintainers](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers) for this test.
++              '';
++            };
++            timeout = lib.mkOption {
++              type = types.nullOr types.int;
++              default = 3600; # 1 hour
++              description = ''
++                The [{option}`test`](#test-opt-test)'s [`meta.timeout`](https://nixos.org/manual/nixpkgs/stable/#var-meta-timeout) in seconds.
++              '';
++            };
++            broken = lib.mkOption {
++              type = types.bool;
++              default = false;
++              description = ''
++                Sets the [`meta.broken`](https://nixos.org/manual/nixpkgs/stable/#var-meta-broken) attribute on the [{option}`test`](#test-opt-test) derivation.
++              '';
++            };
++            platforms = lib.mkOption {
++              type = types.listOf types.raw;
++              default = lib.platforms.linux ++ lib.platforms.darwin;
++              description = ''
++                Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
++              '';
++            };
++            hydraPlatforms = lib.mkOption {
++              type = types.listOf types.raw;
++              default = config.platforms;
++              defaultText = literalExpression "meta.platforms";
++              description = ''
++                Sets the [`meta.hydraPlatforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-hydraPlatforms) attribute on the [{option}`test`](#test-opt-test) derivation.
++              '';
++            };
            };
-           platforms = lib.mkOption {
-             type = types.listOf types.raw;
--            # darwin could be added, but it would add VM tests that don't work on Hydra.nixos.org (so far)
--            # see https://github.com/NixOS/nixpkgs/pull/303597#issuecomment-2128782362
--            default = lib.platforms.linux;
-+            default = lib.platforms.linux ++ lib.platforms.darwin;
-             description = ''
-               Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
-             '';
+-          timeout = lib.mkOption {
+-            type = types.nullOr types.int;
+-            default = 3600; # 1 hour
+-            description = ''
+-              The [{option}`test`](#test-opt-test)'s [`meta.timeout`](https://nixos.org/manual/nixpkgs/stable/#var-meta-timeout) in seconds.
+-            '';
+-          };
+-          broken = lib.mkOption {
+-            type = types.bool;
+-            default = false;
+-            description = ''
+-              Sets the [`meta.broken`](https://nixos.org/manual/nixpkgs/stable/#var-meta-broken) attribute on the [{option}`test`](#test-opt-test) derivation.
+-            '';
+-          };
+-          platforms = lib.mkOption {
+-            type = types.listOf types.raw;
+-            default = lib.platforms.linux ++ lib.platforms.darwin;
+-            description = ''
+-              Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
+-            '';
+-          };
+-        };
+-      };
++        }
++      );
+       default = { };
+     };
+   };

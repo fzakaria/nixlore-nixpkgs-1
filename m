@@ -1,45 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <emery@slow.janky.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinysparql: add withSystemd option
-Date: Fri, 09 May 2025 13:25:46 +0000
-Message-ID: <405575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinysparql: add withSystemd option
+Date: Fri, 09 May 2025 13:25:47 +0000
+Message-ID: <405575.patch.ecdda978d401@nixpkgs.nixlore.dev>
+In-Reply-To: <405575@nixpkgs.nixlore.dev>
+References: <405575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405575/commits/ecdda978d401d9657c0f7766e63f1b1a7c78b256
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ti/tinysparql/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405575
-base-commit: 8c0e1df4532c0bcc5a943a52bdd6809cadc27e7f
+diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
+index e6e7e08c54b8..6dd3302be5e2 100644
+--- a/pkgs/by-name/ti/tinysparql/package.nix
++++ b/pkgs/by-name/ti/tinysparql/package.nix
+@@ -29,6 +29,7 @@
+   json-glib,
+   avahi,
+   systemd,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   dbus,
+   man-db,
+   writeText,
+@@ -92,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+       libstemmer
+       dbus
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
++    ++ lib.optionals withSystemd [
+       systemd
+     ];
+ 
+@@ -119,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
+         "--cross-file=${crossFile}"
+       ]
+     )
+-    ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
++    ++ lib.optionals (!withSystemd) [
+       "-Dsystemd_user_services=false"
+     ];
+ 
+@@ -182,6 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
++    features = { inherit withSystemd; };
+     updateScript = gnome.updateScript { packageName = finalAttrs.pname; };
+     tests.pkg-config = testers.hasPkgConfigModules {
+       package = finalAttrs.finalPackage;

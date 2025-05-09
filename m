@@ -1,25 +1,17 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {opentabletdriver,libinput}: Install quirks
-Date: Fri, 09 May 2025 16:59:32 +0000
-Message-ID: <405409.rc2082113508@nixpkgs.nixlore.dev>
-In-Reply-To: <405409.rc2080791849@nixpkgs.nixlore.dev>
-References: <405409@nixpkgs.nixlore.dev> <405409.rc2080791849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mirrorbits: 0.5.1 -> 0.6
+Date: Fri, 09 May 2025 17:05:58 +0000
+Message-ID: <405424.r2829097941@nixpkgs.nixlore.dev>
+In-Reply-To: <405424@nixpkgs.nixlore.dev>
+References: <405424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405409#discussion_r2082113508
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405424#pullrequestreview-2829097941
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
-> @@ -435,7 +435,10 @@ in
->  
->      services.xserver.modules = [ pkgs.xorg.xf86inputlibinput ];
->  
-> -    environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
-> +    environment.systemPackages = [
-> +      pkgs.xorg.xf86inputlibinput
-> +      pkgs.libinput.out
+Approved.
 
-@jtojnar Is there any action I can take here to get this merged?
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

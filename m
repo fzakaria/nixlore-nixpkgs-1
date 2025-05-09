@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-tracker: 1.6.0 -> 1.7.0
-Date: Fri, 09 May 2025 12:52:17 +0000
-Message-ID: <405180.merged.1746795137@nixpkgs.nixlore.dev>
-In-Reply-To: <405180@nixpkgs.nixlore.dev>
-References: <405180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npins: 0.3.0 -> 0.3.1
+Date: Fri, 09 May 2025 12:52:31 +0000
+Message-ID: <405325.merged.1746795151@nixpkgs.nixlore.dev>
+In-Reply-To: <405325@nixpkgs.nixlore.dev>
+References: <405325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405180
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405325
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1de0196a082e2cc75f95817c3f18779e8c450231.
+Merged into master as 4353470a8216b6b11442775e10c01d5d2bddb296.

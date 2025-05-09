@@ -1,36 +1,53 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2025.1 -> 2025.1.2
-Date: Fri, 09 May 2025 09:20:13 +0000
-Message-ID: <405101.c2865814433@nixpkgs.nixlore.dev>
-In-Reply-To: <405101@nixpkgs.nixlore.dev>
-References: <405101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperbeam: 3.0.2 -> 3.1.0
+Date: Fri, 09 May 2025 09:20:14 +0000
+Message-ID: <405076.r2827652398@nixpkgs.nixlore.dev>
+In-Reply-To: <405076@nixpkgs.nixlore.dev>
+References: <405076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405101#issuecomment-2865814433
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405076#pullrequestreview-2827652398
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 405101`
+Command: `nixpkgs-review pr 405076`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14925186009
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 1 package built:
 
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.idea-community-bin
-- jetbrains.idea-ultimate
-- jetbrains.phpstorm
-- jetbrains.pycharm-community-bin
-- jetbrains.pycharm-professional
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
+- hyperbeam
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyperbeam
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hyperbeam
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hyperbeam
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

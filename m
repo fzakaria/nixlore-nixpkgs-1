@@ -1,19 +1,24 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2025.1 -> 2025.1.2
-Date: Fri, 09 May 2025 15:48:05 +0000
-Message-ID: <405101.r2828846153@nixpkgs.nixlore.dev>
-In-Reply-To: <405101@nixpkgs.nixlore.dev>
-References: <405101@nixpkgs.nixlore.dev>
+Subject: Re: nerd_fonts.symbols_only: Font is not installed
+Date: Fri, 09 May 2025 16:01:03 +0000
+Message-ID: <405476.c2867093739@nixpkgs.nixlore.dev>
+In-Reply-To: <405476@nixpkgs.nixlore.dev>
+References: <405476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405101#pullrequestreview-2828846153
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405476#issuecomment-2867093739
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+yet this worked perfectly before...
 
-LGTM, thanks! - Also checked with the new [tests](https://github.com/NixOS/nixpkgs/pull/403994).
+```nix
+    environment.systemPackages = with pkgs; [
+      (nerdfonts.override { fonts = [ "NerdFontsSymbolsOnly" ]; })
+      noto-fonts
+    ];
+```
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+Also noto fonts works perfectly. If one font works perfectly and the next one doesn't I would call that a bug.

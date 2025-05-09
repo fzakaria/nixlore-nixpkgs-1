@@ -1,117 +1,57 @@
 From: "Emery Hemingway" <emery@slow.janky.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] umockdev: possibly build against a mock udev
-Date: Fri, 09 May 2025 11:56:07 +0000
-Message-ID: <405551.patch.d882504d0acf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lvm2: build without udev when it is not from systemd
+Date: Fri, 09 May 2025 11:56:08 +0000
+Message-ID: <405551.patch.6e2e9d7d00ee@nixpkgs.nixlore.dev>
 In-Reply-To: <405551@nixpkgs.nixlore.dev>
 References: <405551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405551/commits/d882504d0acf41e94dda138d7bc17dd36bff36c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405551/commits/6e2e9d7d00ee620df99e4974914efa27e5a2d944
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/um/umockdev/package.nix | 49 ++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 18 deletions(-)
+ pkgs/os-specific/linux/lvm2/common.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/um/umockdev/package.nix b/pkgs/by-name/um/umockdev/package.nix
-index 2c56857f401c..db2cffc7f13a 100644
---- a/pkgs/by-name/um/umockdev/package.nix
-+++ b/pkgs/by-name/um/umockdev/package.nix
-@@ -15,11 +15,17 @@
-   python3,
+diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
+index 9da06cc09236..eacfb7fde9a8 100644
+--- a/pkgs/os-specific/linux/lvm2/common.nix
++++ b/pkgs/os-specific/linux/lvm2/common.nix
+@@ -11,7 +11,7 @@
    replaceVars,
-   systemdMinimal,
-+  udev,
-   usbutils,
-   vala,
-   which,
-+  withSystemd ? udev.passthru.features.withSystemd,
- }:
- 
-+let
-+  udev' = if withSystemd then systemdMinimal else udev;
-+in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "umockdev";
-   version = "0.19.1";
-@@ -36,18 +42,21 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-LOzg6ONmuJtAcL508zicn3+iGspW2KU1fpbjDNjU9CY=";
-   };
- 
--  patches = [
--    # Hardcode absolute paths to libraries so that consumers
--    # do not need to set LD_LIBRARY_PATH themselves.
--    ./hardcode-paths.patch
--
--    # Replace references to udevadm with an absolute paths, so programs using
--    # umockdev will just work without having to provide it in their test environment
--    # $PATH.
--    (replaceVars ./substitute-udevadm.patch {
--      udevadm = "${systemdMinimal}/bin/udevadm";
--    })
--  ];
-+  patches =
-+    [
-+      # Hardcode absolute paths to libraries so that consumers
-+      # do not need to set LD_LIBRARY_PATH themselves.
-+      ./hardcode-paths.patch
-+    ]
-+    ++ lib.optional withSystemd
-+      # Replace references to udevadm with an absolute paths, so programs using
-+      # umockdev will just work without having to provide it in their test environment
-+      # $PATH.
-+      (
-+        replaceVars ./substitute-udevadm.patch {
-+          udevadm = "${systemdMinimal}/bin/udevadm";
-+        }
-+      );
- 
-   nativeBuildInputs =
-     [
-@@ -65,11 +74,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     glib
--    systemdMinimal
-+    udev'
-     libpcap
-   ];
- 
--  checkInputs = lib.optionals finalAttrs.passthru.withGudev [
-+  checkInputs = lib.optionals finalAttrs.passthru.features.withGudev [
-     libgudev
-   ];
- 
-@@ -85,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dgtk_doc=true"
-   ];
- 
--  doCheck = true;
-+  doCheck = withSystemd;
- 
-   postPatch = ''
-     # Substitute the path to this derivation in the patch we apply.
-@@ -103,12 +112,16 @@ stdenv.mkDerivation (finalAttrs: {
+   enableCmdlib ? false,
+   enableDmeventd ? false,
+-  udevSupport ? !stdenv.hostPlatform.isStatic,
++  udevSupport ? (!stdenv.hostPlatform.isStatic && udev.passthru.features.withSystemd),
+   udev,
+   onlyLib ? stdenv.hostPlatform.isStatic,
+   # Otherwise we have a infinity recursion during static compilation
+@@ -181,14 +181,17 @@ stdenv.mkDerivation rec {
+     moveToOutput lib/libdevmapper.so $lib
    '';
  
-   passthru = {
--    # libgudev is needed for an optional test but it itself relies on umockdev for testing.
--    withGudev = false;
-+    features = {
-+      inherit withSystemd;
+-  passthru.tests = {
+-    installer = nixosTests.installer.lvm;
+-    lvm2 = recurseIntoAttrs nixosTests.lvm2;
+-
+-    # https://github.com/NixOS/nixpkgs/issues/369732
+-    lvm2-fhs-env = buildFHSEnv {
+-      name = "lvm2-fhs-env-test";
+-      targetPkgs = p: [ p.lvm2 ];
++  passthru = {
++    features = { inherit (udev.passthru.features) withSystemd; };
++    tests = {
++      installer = nixosTests.installer.lvm;
++      lvm2 = recurseIntoAttrs nixosTests.lvm2;
 +
-+      # libgudev is needed for an optional test but it itself relies on umockdev for testing.
-+      withGudev = false;
-+    };
++      # https://github.com/NixOS/nixpkgs/issues/369732
++      lvm2-fhs-env = buildFHSEnv {
++        name = "lvm2-fhs-env-test";
++        targetPkgs = p: [ p.lvm2 ];
++      };
+     };
+   };
  
-     tests = {
-       withGudev = finalAttrs.finalPackage.overrideAttrs (attrs: {
--        passthru = attrs.passthru // {
-+        passthru.features = attrs.passthru.features // {
-           withGudev = true;
-         };
-       });

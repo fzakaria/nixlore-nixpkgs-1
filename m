@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/iso-image: Consolidate ISOs Using Specialisations.
-Date: Wed, 07 May 2025 04:48:02 +0000
-Message-ID: <355893.c2857034545@nixpkgs.nixlore.dev>
-In-Reply-To: <355893@nixpkgs.nixlore.dev>
-References: <355893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] amulet-map-editor: init at 0.10.37
+Date: Fri, 09 May 2025 12:50:47 +0000
+Message-ID: <356035.rc2081604628@nixpkgs.nixlore.dev>
+In-Reply-To: <356035.patch.51915e62c3c6@nixpkgs.nixlore.dev>
+References: <356035@nixpkgs.nixlore.dev> <356035.patch.51915e62c3c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893#issuecomment-2857034545
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035#discussion_r2081604628
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/amulet-core/default.nix b/pkgs/development/python-modules/amulet-core/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "amulet" ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  preCheck = ''
+> +    # Required for tests that want to write to the home directory
+> +    export HOME=$(mktemp -d)
 
-https://discourse.nixos.org/t/a-few-annecdotal-nixos-install-ux-issues/63546/12
+Making use of `writableTmpDirAsHomeHook` instead of would be nicer.

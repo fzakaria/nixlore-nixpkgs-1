@@ -1,23 +1,65 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: improve local peer authentication with default map
-Date: Fri, 09 May 2025 09:07:54 +0000
-Message-ID: <404315.r2827613808@nixpkgs.nixlore.dev>
-In-Reply-To: <404315@nixpkgs.nixlore.dev>
-References: <404315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.x3dh: init at 1.1.0
+Date: Fri, 09 May 2025 09:27:10 +0000
+Message-ID: <404210.r2827671019@nixpkgs.nixlore.dev>
+In-Reply-To: <404210@nixpkgs.nixlore.dev>
+References: <404210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404315#pullrequestreview-2827613808
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404210#pullrequestreview-2827671019
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Admittedly, I kinda grew up with postgresql on NixOS, so I don't remember having actively touched this feature. Is there a reason we want this over the current state now that we're in agreement on #403645?
+Approved.
 
-Also, what's the benefit of embedding this into the module over letting modules write their own map as Hydra does it?
+## `nixpkgs-review` result
 
-Regarding
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> This is annoying, because it might lead to conflicts with user defined rules.
+Command: `nixpkgs-review pr 404210`
 
-I think what we do in there should we well-documented so people can spot conflicts like that. Additionally, it may be an option to do some RFC42-like stuff here?
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14925635760
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.x3dh
+- python312Packages.x3dh.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.x3dh
+- python312Packages.x3dh.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.x3dh
+- python312Packages.x3dh.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.x3dh
+- python312Packages.x3dh.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

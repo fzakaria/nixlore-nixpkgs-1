@@ -1,53 +1,21 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperblobs: init at 2.8.0
-Date: Fri, 09 May 2025 08:41:07 +0000
-Message-ID: <404422.r2827511628@nixpkgs.nixlore.dev>
-In-Reply-To: <404422@nixpkgs.nixlore.dev>
-References: <404422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] sourcehut.*: update
+Date: Fri, 09 May 2025 08:41:27 +0000
+Message-ID: <404203.c2865686886@nixpkgs.nixlore.dev>
+In-Reply-To: <404203@nixpkgs.nixlore.dev>
+References: <404203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404422#pullrequestreview-2827511628
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404203#issuecomment-2865686886
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm not familiar with `goModules` overrides, would using them be simpler than individual patches?
 
-## `nixpkgs-review` result
+I'm not really familiar with that either, but in this specific case it wouldn't really things simpler, TBH.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+But yes, I think every service would need that patch for completeness, unfortunately.
 
-Command: `nixpkgs-review pr 404422`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14924206142
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyperblobs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyperblobs
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hyperblobs
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hyperblobs
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+In any case, I can confirm that the current patches fix the above mentioned failure w.r.t Redis.

@@ -1,55 +1,48 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "ursi" <ursi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anubis: 1.17.1 -> 1.18.0
-Date: Fri, 09 May 2025 18:03:29 +0000
-Message-ID: <405666.patch.9f4d5af6082f@nixpkgs.nixlore.dev>
-In-Reply-To: <405666@nixpkgs.nixlore.dev>
-References: <405666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.gruvbox-community: 2025-04-21 -> 2025-05-08
+Date: Fri, 09 May 2025 18:04:46 +0000
+Message-ID: <405667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405666/commits/9f4d5af6082f7396e994bfb4729aa399f9246c84
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405667
+X-GitHub-Login: ursi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anubis/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This incorporates the fix for the status line in Neovim 0.11.
+https://github.com/gruvbox-community/gruvbox/pull/198
 
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index 06568312e16f..b8acffe0a7a3 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -12,20 +12,20 @@
- }:
- let
-   pname = "anubis";
--  version = "1.17.1";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "TecharoHQ";
-     repo = "anubis";
-     tag = "v${version}";
--    hash = "sha256-8b2rVVuxhsY0+5IZvzMm7ki3HGbJAnUUoAqpD1PuqZ4=";
-+    hash = "sha256-grtzkNxgShbldjm+lnANbKVhkUrbwseAT1NaBL85mHg=";
-   };
- 
-   anubisXess = buildNpmPackage {
-     inherit version src;
-     pname = "${pname}-xess";
- 
--    npmDepsHash = "sha256-jiLrqn0jenug2ff/mqhOIfc7f+CsQja5g2K9n+W1kVM=";
-+    npmDepsHash = "sha256-hTKTTBmfMGv6I+4YbWrOt6F+qD6ysVYi+DEC1konBFk=";
- 
-     buildPhase = ''
-       runHook preBuild
-@@ -44,7 +44,7 @@ in
- buildGoModule (finalAttrs: {
-   inherit pname version src;
- 
--  vendorHash = "sha256-v9GsTUzBYfjh6/ETBbFpN5dqMzMaOz8w39Xz1omaPJE=";
-+  vendorHash = "sha256-EOT/sdVINj9oO1jZHPYB3jQ+XApf9eCUKuMY0tV+vpg=";
- 
-   nativeBuildInputs = [
-     esbuild
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405667
+base-commit: a94100d091fcb8d687f95e4f74c901fb8fe7aeab

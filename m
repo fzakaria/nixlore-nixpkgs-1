@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tail-tray: 0.2.21 -> 0.2.22
-Date: Fri, 09 May 2025 10:35:45 +0000
-Message-ID: <405532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.21 -> 0.2.22
+Date: Fri, 09 May 2025 10:35:46 +0000
+Message-ID: <405140.c2866048760@nixpkgs.nixlore.dev>
+In-Reply-To: <405140@nixpkgs.nixlore.dev>
+References: <405140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405140#issuecomment-2866048760
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #405140.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405532
-base-commit: 71b33d466317d0e07557d666be6c888fb757e4ba
+Successfully created backport PR for `release-24.11`:
+- #405532

@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python312Packages.mypy-boto3-ec2: 1.38.11 -> 1.38.12
-Date: Fri, 09 May 2025 13:01:14 +0000
-Message-ID: <405565.patch.f3b84dbee52f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.mypy-boto3-glue: 1.38.0 -> 1.38.12
+Date: Fri, 09 May 2025 13:01:15 +0000
+Message-ID: <405565.patch.ed5a3c33943d@nixpkgs.nixlore.dev>
 In-Reply-To: <405565@nixpkgs.nixlore.dev>
 References: <405565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405565/commits/f3b84dbee52f212401513a027b4189e89ef11f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405565/commits/ed5a3c33943dcc8df079b8c77c748f3d57ec2c2c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 98aa91a963a1..cd86fee61d81 100644
+index cd86fee61d81..22b16df3f48b 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -446,8 +446,8 @@ rec {
-       "sha256-RQh46jrXqj4bXTRJ+tPR9sql7yUn7Ek9u4p0OU0A7b0=";
+@@ -574,8 +574,8 @@ rec {
+       "sha256-abALPaOoxM8dvwqd8j41mTT1Zmcn/sEVzlopSMc+fYM=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.38.11"
--      "sha256-ZNev1egHwJsXGa8HQBaxZUma2ZEnrFqT6xK+68dExgw=";
-+    buildMypyBoto3Package "ec2" "1.38.12"
-+      "sha256-NpOkYFCgUxUbk6SJXYWYN5/FMGs8aIzBVe/NhkLUoR0=";
+   mypy-boto3-glue =
+-    buildMypyBoto3Package "glue" "1.38.0"
+-      "sha256-J6eSeVhhaNmtSqxvQ7w3F5EfVpGsliKn73AQSGo361k=";
++    buildMypyBoto3Package "glue" "1.38.12"
++      "sha256-0McJ3i8jtqknfsA7sN9P7+IOMqbHSFMQScF9g0m8Wgk=";
  
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.38.0"
+   mypy-boto3-grafana =
+     buildMypyBoto3Package "grafana" "1.38.0"

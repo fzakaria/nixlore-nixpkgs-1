@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_099/100]_gnome-shell:_48.rc_=E2=86=92_48.0?=
-Date: Fri, 09 May 2025 02:52:42 +0000
-Message-ID: <405453.patch.4a291238e285@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_nautilus:_48.rc_=E2=86=92_48.0?=
+Date: Fri, 09 May 2025 02:52:43 +0000
+Message-ID: <405453.patch.d673be2d5e7c@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/4a291238e285e0f175c5c11f3cd22b8b899228e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/d673be2d5e7c42351f4f518e756cb237c014c0f5
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/48.rc...48.0
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/48.rc...48.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-shell/package.nix | 4 ++--
+ pkgs/by-name/na/nautilus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
-index 676d2a3e3eef..bbcd7dd2228a 100644
---- a/pkgs/by-name/gn/gnome-shell/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell/package.nix
-@@ -69,7 +69,7 @@ let
- in
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index 035ebbb212df..32849230868a 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -40,7 +40,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
+   pname = "nautilus";
 -  version = "48.rc";
 +  version = "48.0";
  
    outputs = [
      "out"
-@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
--    hash = "sha256-3Vscc9RggZymg6quDK8fEmu9VfYavIctRMim/NW1m8c=";
-+    hash = "sha256-NqrC7c3HWIqq22WM1Gh98mKze6C2ZxAty++/8MIjK8M=";
+     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-gTGzf0brSqYarJl9bOih+svTYE0Xf2G9OxdiBDW6qZ4=";
++    hash = "sha256-+eaky+HVu3rVmsRPDUOe3UsFB78H09kKLn5+bT9BbVc=";
    };
  
    patches = [

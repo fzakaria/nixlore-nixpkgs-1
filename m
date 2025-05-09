@@ -1,51 +1,49 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autotrace: 0.31.9 -> 0.31.10
-Date: Fri, 09 May 2025 16:25:51 +0000
-Message-ID: <405636.patch.bfc3565a296a@nixpkgs.nixlore.dev>
-In-Reply-To: <405636@nixpkgs.nixlore.dev>
-References: <405636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] the-way: pull source from github to be able to run unit tests
+Date: Fri, 09 May 2025 16:27:45 +0000
+Message-ID: <405637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405636/commits/bfc3565a296a56fa2e6cd0eff2cbc394960a0100
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405637
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/autotrace/autotrace/compare/0.31.9...0.31.10
-Changelog: https://github.com/autotrace/autotrace/releases/tag/0.31.10
----
- pkgs/by-name/au/autotrace/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+In the last successful build it was already running 0 tests and there was a warning saying `no tests to run -- this will become an error in the future` (https://hydra.nixos.org/build/280526310/nixlog/1/tail). This future seems to have come and the build is therefore failing now.
 
-diff --git a/pkgs/by-name/au/autotrace/package.nix b/pkgs/by-name/au/autotrace/package.nix
-index c6505c519f05..0db4a5c722cc 100644
---- a/pkgs/by-name/au/autotrace/package.nix
-+++ b/pkgs/by-name/au/autotrace/package.nix
-@@ -15,24 +15,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "autotrace";
--  version = "0.31.9";
-+  version = "0.31.10";
- 
-   src = fetchFromGitHub {
-     owner = "autotrace";
-     repo = "autotrace";
-     rev = version;
--    hash = "sha256-8qqB6oKmbz95dNLtdLvb69cEj/P7TzdoKEyJ8+4ITzs=";
-+    hash = "sha256-PbEK5+7jcYIwYmgxBIOpNyj2KJNPfqKBKb+wYwoLKSo=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # https://github.com/autotrace/autotrace/pull/105
--      name = "imagemagick7-support.patch";
--      url = "https://github.com/autotrace/autotrace/compare/170488e1871d50aad7a800b901e33ded7d31773a...c26a2a059926c595a00839c8d9961e9381206579.patch";
--      hash = "sha256-Q82LRF/BsJ/Ii2s+7yaYHs9agMKYVYIMnbwqz8P92s0=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoreconfHook
-     gettext
+By using the standard cargoCheckHook it still runs 0 tests but doesn't error because of it. It felt more correct to fix it this way rather than setting `doCheck = false;`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405637
+base-commit: e9a1d2a31be37cb76e4727f3a218def7b264d357

@@ -1,29 +1,19 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat: init at 0.2.8
-Date: Fri, 09 May 2025 15:44:42 +0000
-Message-ID: <402539.rc2081962715@nixpkgs.nixlore.dev>
-In-Reply-To: <402539.patch.1d2776003776@nixpkgs.nixlore.dev>
-References: <402539@nixpkgs.nixlore.dev> <402539.patch.1d2776003776@nixpkgs.nixlore.dev>
+Subject: Re: yt-dlp: impersonation with curl-cffi not working (again?)
+Date: Fri, 09 May 2025 19:21:54 +0000
+Message-ID: <402179.c2867675472@nixpkgs.nixlore.dev>
+In-Reply-To: <402179@nixpkgs.nixlore.dev>
+References: <402179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402539#discussion_r2081962715
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402179#issuecomment-2867675472
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcat/package.nix b/pkgs/by-name/mc/mcat/package.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    inherit (mcat-unwrapped) pname version meta;
-> +
-> +    nativeBuildInputs = [ makeWrapper ];
-> +  }
-> +  ''
-> +    mkdir -p $out/bin
-> +    makeWrapper ${lib.getExe mcat-unwrapped} $out/bin/mcat --prefix PATH : ${
-> +      lib.makeBinPath ((lib.optional useChromium chromium) ++ (lib.optional useFfmpeg ffmpeg))
+It appears that #395466 is not sufficient to fix this: yt-dlp will return the error: "Impersonating chrome133a is not supported"
 
-```suggestion
-      lib.makeBinPath ((lib.optional useChromium chromium) ++ (lib.optional useFfmpeg ffmpeg-headless))
-```
+This appears to be due to an outdated version of curl-impersonate-chrome, which does support the new impersonate targets requested by yt-dlp.
+ 
+@GGG-KILLER: Could you update curl-impersonate-chrome to fix this issue?

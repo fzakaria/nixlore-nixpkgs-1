@@ -1,17 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: move postStart into separate unit
-Date: Fri, 09 May 2025 10:02:16 +0000
-Message-ID: <403645.c2865944440@nixpkgs.nixlore.dev>
-In-Reply-To: <403645@nixpkgs.nixlore.dev>
-References: <403645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dwl: init module
+Date: Fri, 09 May 2025 10:03:29 +0000
+Message-ID: <403978.rc2081362767@nixpkgs.nixlore.dev>
+In-Reply-To: <403978.patch.be1545fc17a6@nixpkgs.nixlore.dev>
+References: <403978@nixpkgs.nixlore.dev> <403978.patch.be1545fc17a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#issuecomment-2865944440
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403978#discussion_r2081362767
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * put this into the release notes, preferably at a prominent place
+> diff --git a/nixos/modules/programs/wayland/dwl.nix b/nixos/modules/programs/wayland/dwl.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +        #!${pkgs.runtimeShell}
+> +        # Import environment variables
+> +        ${cfg.extraSessionCommands}
+> +        # Setup systemd user environment
+> +        systemctl --user import-environment DISPLAY WAYLAND_DISPLAY
+> +        systemctl --user start dwl-session.target
+> +        # Start dwl
+> +        exec ${cfg.package}/bin/dwl
 
-Given that this is a change that will potentially require downstream users to adjust, I'm wondering whether we should wait for branch-off or not. On the one side this reduces risk, because there is not much time to test it outside nixpkgs between now and the release. On the other side, this would mean that recovery would stay broken in many cases for the 25.05 cycle.
+Probably want to use
+```suggestion
+        exec ${lib.getExe' cfg.package "dwl"}
+```
+or maybe
+```suggestion
+        exec ${lib.getExe cfg.package}
+```
+?

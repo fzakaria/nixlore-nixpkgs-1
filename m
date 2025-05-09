@@ -1,133 +1,29 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostty-bin: init at 1.1.3
-Date: Fri, 09 May 2025 02:28:16 +0000
-Message-ID: <405449.patch.40c05a534a71@nixpkgs.nixlore.dev>
-In-Reply-To: <405449@nixpkgs.nixlore.dev>
-References: <405449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {opentabletdriver,libinput}: Install quirks
+Date: Fri, 09 May 2025 02:32:00 +0000
+Message-ID: <405409.rc2080791849@nixpkgs.nixlore.dev>
+In-Reply-To: <405409.patch.e8b59701e0ad@nixpkgs.nixlore.dev>
+References: <405409@nixpkgs.nixlore.dev> <405409.patch.e8b59701e0ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405449/commits/40c05a534a7123365ecc2c9e97ad107a07e332cc
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405409#discussion_r2080791849
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostty-bin/package.nix | 108 ++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
- create mode 100644 pkgs/by-name/gh/ghostty-bin/package.nix
+> diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
+> @@ -435,7 +435,10 @@ in
+>  
+>      services.xserver.modules = [ pkgs.xorg.xf86inputlibinput ];
+>  
+> -    environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
+> +    environment.systemPackages = [
+> +      pkgs.xorg.xf86inputlibinput
+> +      pkgs.libinput.out
 
-diff --git a/pkgs/by-name/gh/ghostty-bin/package.nix b/pkgs/by-name/gh/ghostty-bin/package.nix
-new file mode 100644
-index 000000000000..69716429c017
---- /dev/null
-+++ b/pkgs/by-name/gh/ghostty-bin/package.nix
-@@ -0,0 +1,108 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  _7zz,
-+  fetchurl,
-+  makeBinaryWrapper,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "ghostty-bin";
-+  version = "1.1.3";
-+
-+  src = fetchurl {
-+    url = "https://release.files.ghostty.org/${finalAttrs.version}/Ghostty.dmg";
-+    hash = "sha256-ZOUUGI9UlZjxZtbctvjfKfMz6VTigXKikB6piKFPJkc=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [
-+    _7zz
-+    makeBinaryWrapper
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/Applications
-+    mv Ghostty.app $out/Applications/
-+    makeWrapper $out/Applications/Ghostty.app/Contents/MacOS/ghostty $out/bin/ghostty
-+  '';
-+
-+  /**
-+     Ghostty really likes all of it's resources to be in the same directory, so link them back after we split them
-+
-+     - https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/os/resourcesdir.zig#L11-L52
-+     - https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/termio/Exec.zig#L745-L750
-+     - https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/termio/Exec.zig#L818-L834
-+
-+     terminfo and shell integration should also be installable on remote machines
-+
-+     ```nix
-+     { pkgs, ... }: {
-+       environment.systemPackages = [ pkgs.ghostty.terminfo ];
-+
-+       programs.bash = {
-+         interactiveShellInit = ''
-+           if [[ "$TERM" == "xterm-ghostty" ]]; then
-+             builtin source ${pkgs.ghostty.shell_integration}/bash/ghostty.bash
-+           fi
-+         '';
-+       };
-+     }
-+     ```
-+
-+     On linux we can move the original files and make symlinks to them
-+     but on darwin (when using the .app bundle) we need to copy the files
-+     in order to maintain signed integrity
-+  */
-+  resourceDir = "${placeholder "out"}/Applications/Ghostty.app/Contents/Resources";
-+  postFixup = ''
-+    mkdir -p $terminfo/share
-+    cp -r $resourceDir/terminfo $terminfo/share/terminfo
-+
-+    cp -r $resourceDir/ghostty/shell-integration $shell_integration
-+
-+    cp -r $resourceDir/vim/vimfiles $vim
-+  '';
-+
-+  # Usually the multiple-outputs hook would take care of this, but
-+  # our manpages are in the .app bundle
-+  preFixup = ''
-+    mkdir -p $man/share
-+    cp -r $resourceDir/man $man/share/man
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "man"
-+    "shell_integration"
-+    "terminfo"
-+    "vim"
-+  ];
-+
-+  meta = {
-+    description = "Fast, native, feature-rich terminal emulator pushing modern features";
-+    longDescription = ''
-+      Ghostty is a terminal emulator that differentiates itself by being
-+      fast, feature-rich, and native. While there are many excellent terminal
-+      emulators available, they all force you to choose between speed,
-+      features, or native UIs. Ghostty provides all three.
-+    '';
-+    homepage = "https://ghostty.org/";
-+    downloadPage = "https://ghostty.org/download";
-+    changelog = "https://ghostty.org/docs/install/release-notes/${
-+      builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version
-+    }";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Enzime ];
-+    mainProgram = "ghostty";
-+    outputsToInstall = [
-+      "out"
-+      "man"
-+      "shell_integration"
-+      "terminfo"
-+    ];
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
+This module is mostly xorg specific and I would rather get rid of it. See also https://github.com/NixOS/nixpkgs/pull/308777.
+
+I wonder how hard it would be to add support for more directories like libwacom has:
+
+https://github.com/linuxwacom/libwacom/blob/2ada3704ca588f39d34e0c06160ac1aa766ad092/libwacom/libwacom-database.c#L1338-L1345

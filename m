@@ -1,22 +1,15 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmlb: fix installedTest
-Date: Fri, 09 May 2025 15:46:38 +0000
-Message-ID: <405623.c2867058348@nixpkgs.nixlore.dev>
-In-Reply-To: <405623@nixpkgs.nixlore.dev>
-References: <405623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davis: pin to php83 because php84 broke imap
+Date: Fri, 09 May 2025 15:47:25 +0000
+Message-ID: <405607.c2867059929@nixpkgs.nixlore.dev>
+In-Reply-To: <405607@nixpkgs.nixlore.dev>
+References: <405607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405623#issuecomment-2867058348
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405607#issuecomment-2867059929
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405623`
-
----
-### `x86_64-linux`
+Good idea @patka-123 . I've updated both commits with a little comment and requested the maintainer of davis keep that issue open until the 8.4 is supported.

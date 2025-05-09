@@ -1,33 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add instructions to load development utilities
-Date: Fri, 09 May 2025 21:29:10 +0000
-Message-ID: <405658.rc2082523087@nixpkgs.nixlore.dev>
-In-Reply-To: <405658.patch.6d76a4ff8551@nixpkgs.nixlore.dev>
-References: <405658@nixpkgs.nixlore.dev> <405658.patch.6d76a4ff8551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuda-modules: fix and clean up multiplex builder package selection logic
+Date: Fri, 09 May 2025 21:29:50 +0000
+Message-ID: <405707.r2829712554@nixpkgs.nixlore.dev>
+In-Reply-To: <405707@nixpkgs.nixlore.dev>
+References: <405707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405658#discussion_r2082523087
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405707#pullrequestreview-2829712554
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -34,6 +34,45 @@ $ nix-build doc
-> [...]
-> +```
-> +/**/.envrc
-> +/**/.direnv
-> +```
-> +
-> +Now, everytime you enter the `/path/to/nixpkgs/doc`, the shell will be loaded for you automatically.
-> +
->  ### devmode
+Approved.
 
-Nesting that would neatly fit the topic of the shell environment
+Diff looks fine to me. Although I must admit that I am not familiar with this module, so consider it as an out-of-context sanity check.
 
-```suggestion
-#### `devmode`
-```
-
-We could slightly simplify the description to make it say what it enables you to do instead of explaining how it works (which could move to in-source documentation).
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kexec-tools: 2.0.29 -> 2.0.31
-Date: Fri, 09 May 2025 17:30:06 +0000
-Message-ID: <398743.c2867364125@nixpkgs.nixlore.dev>
-In-Reply-To: <398743@nixpkgs.nixlore.dev>
-References: <398743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: enable frame pointers by default.
+Date: Fri, 09 May 2025 18:11:08 +0000
+Message-ID: <399014.c2867521351@nixpkgs.nixlore.dev>
+In-Reply-To: <399014@nixpkgs.nixlore.dev>
+References: <399014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743#issuecomment-2867364125
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399014#issuecomment-2867521351
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank It seems someone retriggered the tests and they are passing now.
+@RossComputerGuy, If I'm reading https://github.com/NixOS/nixpkgs/issues/390768 correctly, this should be fine to merge now, no?

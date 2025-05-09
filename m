@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubergrunt: 0.17.2 -> 0.17.3
-Date: Fri, 09 May 2025 04:18:01 +0000
-Message-ID: <405440.c2865051314@nixpkgs.nixlore.dev>
-In-Reply-To: <405440@nixpkgs.nixlore.dev>
-References: <405440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlang: 0.6.1 -> 0.6.3
+Date: Fri, 09 May 2025 04:18:50 +0000
+Message-ID: <405375.r2826980631@nixpkgs.nixlore.dev>
+In-Reply-To: <405375@nixpkgs.nixlore.dev>
+References: <405375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405440#issuecomment-2865051314
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405375#pullrequestreview-2826980631
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

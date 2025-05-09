@@ -1,22 +1,42 @@
-From: "dsully" <dsully@users.noreply.github.com>
+From: "Dan Sully" <dsully@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Allow nix-output-monitor to be optional
-Date: Fri, 09 May 2025 16:32:03 +0000
-Message-ID: <405641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Allow nix-output-monitor to be optional
+Date: Fri, 09 May 2025 16:32:04 +0000
+Message-ID: <405641.patch.6fc9628a37a0@nixpkgs.nixlore.dev>
+In-Reply-To: <405641@nixpkgs.nixlore.dev>
+References: <405641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405641/commits/6fc9628a37a02fec38e7b3148d7418c40fecead8
 X-GitHub-Login: dsully
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow `nix-output-monitor` to be optional.
-
-This mirrors https://github.com/nix-community/nh/blob/master/package.nix
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/405641
-base-commit: dda3dcd3fe03e991015e9a74b22d35950f264a54
+ pkgs/by-name/nh/nh/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index 83a6d04ed5f9..50ea0da012ed 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -7,14 +7,14 @@
+   fetchFromGitHub,
+   nix-update-script,
+   nvd,
+-  nix-output-monitor,
++  # Make optional as nom is AGPL. This mirrors nix-community/nh/package.nix
++  use-nom ? true,
++  nix-output-monitor ? null,
+   buildPackages,
+ }:
++assert use-nom -> nix-output-monitor != null;
+ let
+-  runtimeDeps = [
+-    nvd
+-    nix-output-monitor
+-  ];
++  runtimeDeps = [ nvd ] ++ lib.optionals use-nom [ nix-output-monitor ];
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nh";

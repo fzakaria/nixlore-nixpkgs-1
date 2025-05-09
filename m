@@ -1,17 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
-Date: Fri, 09 May 2025 14:59:25 +0000
-Message-ID: <402787.rc2081868128@nixpkgs.nixlore.dev>
-In-Reply-To: <402787.rc2079921129@nixpkgs.nixlore.dev>
-References: <402787@nixpkgs.nixlore.dev> <402787.rc2079921129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pencil2d: init at 0.7.0
+Date: Fri, 09 May 2025 16:49:37 +0000
+Message-ID: <402895.r2829062814@nixpkgs.nixlore.dev>
+In-Reply-To: <402895@nixpkgs.nixlore.dev>
+References: <402895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2081868128
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402895#pullrequestreview-2829062814
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
+Changes requested.
 
-I can do that in https://github.com/NixOS/nixpkgs/pull/399234.
+Upstream seems to support Qt6: https://github.com/pencil2d/pencil/pull/1743, can you try to update this ?

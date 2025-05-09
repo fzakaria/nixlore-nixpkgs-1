@@ -1,27 +1,49 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mini-redis: init at 0.4.1
-Date: Fri, 09 May 2025 15:52:29 +0000
-Message-ID: <405626.rc2081974357@nixpkgs.nixlore.dev>
-In-Reply-To: <405626.patch.a53f3b5f7e81@nixpkgs.nixlore.dev>
-References: <405626@nixpkgs.nixlore.dev> <405626.patch.a53f3b5f7e81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hl-log-viewer: 0.30.3 -> 0.31.1
+Date: Fri, 09 May 2025 15:53:19 +0000
+Message-ID: <405621.c2867074226@nixpkgs.nixlore.dev>
+In-Reply-To: <405621@nixpkgs.nixlore.dev>
+References: <405621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405626#discussion_r2081974357
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405621#issuecomment-2867074226
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17671,6 +17671,12 @@
-> [...]
->      name = "nokazn";
->    };
-> +  nomaterials = {
-> +    email = "nomaterials@gmail.com";
-> +    github = "no-materials";
-> +    githubId = 16938952;
-> +    name = "nomaterials";
-> +  };
+## `nixpkgs-review` result
 
-Could you please separate this out to another commit?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 405621`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14932538031
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hl-log-viewer
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hl-log-viewer
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hl-log-viewer
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hl-log-viewer

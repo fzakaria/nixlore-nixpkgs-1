@@ -1,43 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_022/100]_libshumate:_1.3.2_=E2=86=92_1.4.rc?=
-Date: Fri, 09 May 2025 02:51:25 +0000
-Message-ID: <405453.patch.6b4e7d01692e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_023/100]_zenity:_4.0.5_=E2=86=92_4.1.90?=
+Date: Fri, 09 May 2025 02:51:26 +0000
+Message-ID: <405453.patch.615db442c52b@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/6b4e7d01692eec5900b0848e0e3be7a5b7c49143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/615db442c52b5ba40f25cae6c8845aa25d0d7eb9
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.3.2...1.4.rc
+https://gitlab.gnome.org/GNOME/zenity/-/compare/4.0.5...4.1.90
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/li/libshumate/package.nix | 4 ++--
+ pkgs/by-name/ze/zenity/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libshumate/package.nix b/pkgs/by-name/li/libshumate/package.nix
-index 7fd934fb9e5d..f4dfd52fb65b 100644
---- a/pkgs/by-name/li/libshumate/package.nix
-+++ b/pkgs/by-name/li/libshumate/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/ze/zenity/package.nix b/pkgs/by-name/ze/zenity/package.nix
+index ccd202395566..72ee2d493225 100644
+--- a/pkgs/by-name/ze/zenity/package.nix
++++ b/pkgs/by-name/ze/zenity/package.nix
+@@ -17,11 +17,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libshumate";
--  version = "1.3.2";
-+  version = "1.4.rc";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "zenity";
+-  version = "4.0.5";
++  version = "4.1.90";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libshumate/${lib.versions.majorMinor finalAttrs.version}/libshumate-${finalAttrs.version}.tar.xz";
--    hash = "sha256-+HYrvG4pbXi+H4Qi9W2kxAvI0Sr8cAKjJBcqkZju7Vw=";
-+    hash = "sha256-pXuX272lW8sHxvAZf/AGEoUYwrLIj77ovqUWisvJuu4=";
+     url = "mirror://gnome/sources/zenity/${lib.versions.majorMinor finalAttrs.version}/zenity-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ij/+d1G+1JenWCKezge+kRStTkagZquuTl8x1tpMDp4=";
++    hash = "sha256-vzZ5xiBf9I3OvR4d/zo6SmoLOlPhy8OwmKnsC2K9cjY=";
    };
  
-   depsBuildBuild = [
+   nativeBuildInputs = [

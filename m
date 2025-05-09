@@ -1,49 +1,32 @@
-From: "SumitKumar-17" <SumitKumar-17@users.noreply.github.com>
+From: "Sumit Kumar" <sumitkumar@kgpian.iitkgp.ac.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rke2: fix validation message for agent token requirement
-Date: Fri, 09 May 2025 08:50:38 +0000
-Message-ID: <405511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rke2: fix validation message for agent token requirement
+Date: Fri, 09 May 2025 08:50:39 +0000
+Message-ID: <405511.patch.541d11f58c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <405511@nixpkgs.nixlore.dev>
+References: <405511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405511/commits/541d11f58c6aa12390aa951d0961904428f1a454
 X-GitHub-Login: SumitKumar-17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The validation message for the RKE2 module incorrectly implied that `agentToken` or `agentTokenFile` must be set when `role = "agent"`. This is misleading, as these options are not required and may even be inappropriate for agent roles. The message has been updated to reflect the correct intent.
-
-This helps avoid confusion when configuring RKE2 agents in NixOS.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The message incorrectly stated that 'agentToken' or 'agentTokenFile' should be set when role is 'agent', which is misleading. Corrected it to state that these should NOT be set for the 'agent' role.
 ---
+ nixos/modules/services/cluster/rke2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405511
-base-commit: e1cc741037171cea7fd0a1f0e22517ebe5f24517
+diff --git a/nixos/modules/services/cluster/rke2/default.nix b/nixos/modules/services/cluster/rke2/default.nix
+index 1c7ef3af1c8a..6e0cfd9df3fe 100644
+--- a/nixos/modules/services/cluster/rke2/default.nix
++++ b/nixos/modules/services/cluster/rke2/default.nix
+@@ -228,7 +228,7 @@ in
+       }
+       {
+         assertion = cfg.role == "agent" -> !(cfg.agentTokenFile != null || cfg.agentToken != "");
+-        message = "agentToken or agentTokenFile should be set if role is 'agent'";
++        message = "agentToken or agentTokenFile should NOT be set if role is 'agent'";
+       }
+       {
+         assertion = cfg.role == "agent" -> !(cfg.disable != [ ]);

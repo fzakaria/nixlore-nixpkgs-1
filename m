@@ -1,27 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
-Date: Fri, 09 May 2025 14:56:39 +0000
-Message-ID: <402787.rc2081863571@nixpkgs.nixlore.dev>
-In-Reply-To: <402787.rc2076428803@nixpkgs.nixlore.dev>
-References: <402787@nixpkgs.nixlore.dev> <402787.rc2076428803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.49.1525 -> 2.50.1528
+Date: Fri, 09 May 2025 14:56:53 +0000
+Message-ID: <402667.r2828669346@nixpkgs.nixlore.dev>
+In-Reply-To: <402667@nixpkgs.nixlore.dev>
+References: <402667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2081863571
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402667#pullrequestreview-2828669346
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webrtc-audio-processing/package.nix b/pkgs/by-name/we/webrtc-audio-processing/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    pkgConfigModules = [ "webrtc-audio-processing-2" ];
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ fzdslr ];
-> +    platforms =
-> +      with lib.platforms;
-> +      lib.intersectLists
-> +        # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
-> +        (arm ++ aarch64 ++ mips ++ power ++ riscv ++ x86 ++ loongarch64)
+Approved.
 
-Setting it to all will cause `availableOn` checks to pass on unsupported platforms, breaking builds on those platforms.  We should absolutely not be setting platforms to all when we know better.
+Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>

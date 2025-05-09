@@ -1,101 +1,55 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_004/100]_gnome-mines:_40.1_=E2=86=92_48.alpha.2?=
-Date: Fri, 09 May 2025 02:51:07 +0000
-Message-ID: <405453.patch.f58bc7ca6252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_005/100]_gnome-sudoku:_47.1.1_=E2=86=92_48.rc?=
+Date: Fri, 09 May 2025 02:51:08 +0000
+Message-ID: <405453.patch.d7043c6432c1@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/f58bc7ca625275c132098a1a8d87d45f83d1d626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/d7043c6432c1e9419bd332f56df6d604cbe47a47
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-mines/-/compare/40.1...48.alpha.2
+https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/47.1.1...48.rc
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gn/gnome-mines/package.nix | 37 +++++++++++--------------
- 1 file changed, 16 insertions(+), 21 deletions(-)
+ pkgs/by-name/gn/gnome-sudoku/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-mines/package.nix b/pkgs/by-name/gn/gnome-mines/package.nix
-index 1a54b48e18c4..d87eefbf2d67 100644
---- a/pkgs/by-name/gn/gnome-mines/package.nix
-+++ b/pkgs/by-name/gn/gnome-mines/package.nix
-@@ -7,26 +7,25 @@
-   vala,
-   pkg-config,
-   gnome,
--  adwaita-icon-theme,
--  gtk3,
--  wrapGAppsHook3,
-+  gtk4,
-+  libadwaita,
-+  wrapGAppsHook4,
-   librsvg,
+diff --git a/pkgs/by-name/gn/gnome-sudoku/package.nix b/pkgs/by-name/gn/gnome-sudoku/package.nix
+index 83252077c176..227924e269aa 100644
+--- a/pkgs/by-name/gn/gnome-sudoku/package.nix
++++ b/pkgs/by-name/gn/gnome-sudoku/package.nix
+@@ -10,6 +10,7 @@
    gettext,
-   itstool,
--  python3,
-   libxml2,
--  libgnome-games-support,
-+  libgnome-games-support_2_0,
+   gtk4,
+   gnome,
++  blueprint-compiler,
+   wrapGAppsHook4,
+   libadwaita,
    libgee,
-   desktop-file-utils,
- }:
+@@ -22,11 +23,11 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-mines";
--  version = "40.1";
-+  version = "48.alpha.2";
+ stdenv.mkDerivation rec {
+   pname = "gnome-sudoku";
+-  version = "47.1.1";
++  version = "48.rc";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-mines/${lib.versions.major version}/gnome-mines-${version}.tar.xz";
--    hash = "sha256-NQLps/ccs7LnEcDmAZGH/rzCvKh349RW3KtwD3vjEnI=";
-+    url = "mirror://gnome/sources/gnome-mines/${lib.versions.major finalAttrs.version}/gnome-mines-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-ABxs04IprPiNN3irQI/9sRkRoWk7cfV0WcFsbFsK1UM=";
+     url = "mirror://gnome/sources/gnome-sudoku/${lib.versions.major version}/gnome-sudoku-${version}.tar.xz";
+-    hash = "sha256-RyW0KDZGaysqzF5RZrU9jrEczd4lh9tofK+MjUc+uIk=";
++    hash = "sha256-QaA0Pipdm9Jc5rYfeJId8MqajjLi9VXgbxwBk8C1Ga8=";
    };
  
    nativeBuildInputs = [
-@@ -36,27 +35,23 @@ stdenv.mkDerivation rec {
-     pkg-config
-     gettext
+@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
      itstool
--    python3
      libxml2
--    wrapGAppsHook3
-+    wrapGAppsHook4
      desktop-file-utils
++    blueprint-compiler
+     wrapGAppsHook4
    ];
  
-   buildInputs = [
--    gtk3
-+    gtk4
-+    libadwaita
-+    libgnome-games-support_2_0
-     librsvg
--    adwaita-icon-theme
--    libgnome-games-support
-     libgee
-   ];
- 
--  postPatch = ''
--    chmod +x build-aux/meson_post_install.py
--    patchShebangs build-aux/meson_post_install.py
--  '';
--
-   passthru = {
--    updateScript = gnome.updateScript { packageName = "gnome-mines"; };
-+    updateScript = gnome.updateScript {
-+      packageName = "gnome-mines";
-+    };
-   };
- 
-   meta = with lib; {
-@@ -67,4 +62,4 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     platforms = platforms.unix;
-   };
--}
-+})

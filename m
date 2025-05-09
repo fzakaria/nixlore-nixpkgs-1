@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: add lto support
-Date: Thu, 08 May 2025 22:34:21 +0000
-Message-ID: <399656.c2864578239@nixpkgs.nixlore.dev>
-In-Reply-To: <399656@nixpkgs.nixlore.dev>
-References: <399656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clapgrep: 1.3.1 -> 25.04
+Date: Fri, 09 May 2025 06:37:57 +0000
+Message-ID: <399898.merged.1746772677@nixpkgs.nixlore.dev>
+In-Reply-To: <399898@nixpkgs.nixlore.dev>
+References: <399898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399656#issuecomment-2864578239
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399898
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/anyone-was-successful-with-setting-up-lto-pgo-with-gcc/63905/4
+Merged into master as b7f347a36dbad1518237194f985cd9a90cb63838.

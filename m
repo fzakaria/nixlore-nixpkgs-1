@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-menu: 0.1.7 -> 0.1.8
-Date: Fri, 09 May 2025 09:10:37 +0000
-Message-ID: <405514.patch.40cd870caf98@nixpkgs.nixlore.dev>
-In-Reply-To: <405514@nixpkgs.nixlore.dev>
-References: <405514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 1.115.1 -> 1.115.2
+Date: Fri, 09 May 2025 09:12:15 +0000
+Message-ID: <405290.c2865790634@nixpkgs.nixlore.dev>
+In-Reply-To: <405290@nixpkgs.nixlore.dev>
+References: <405290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405514/commits/40cd870caf98dcb2cff71bea72f416fb52577327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405290#issuecomment-2865790634
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwg-menu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/nw/nwg-menu/package.nix b/pkgs/by-name/nw/nwg-menu/package.nix
-index 1499989b0451..7942430a26db 100644
---- a/pkgs/by-name/nw/nwg-menu/package.nix
-+++ b/pkgs/by-name/nw/nwg-menu/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule rec {
-   pname = "nwg-menu";
--  version = "0.1.7";
-+  version = "0.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-menu";
-     rev = "v${version}";
--    sha256 = "sha256-pWdLSoTeRgr5FPdBWMTVdsnijuwu8fLuNkyIRZ+JEe8=";
-+    sha256 = "sha256-Ce8hxFVCj/No2Sb6avQ9ogMPTJXDcWxa3GFfsczq1+E=";
-   };
- 
--  vendorHash = "sha256-iR+ytThRwmCvFEMcpSELPRwiramN5jPXAjaJtda4pOw=";
-+  vendorHash = "sha256-53lRO4Ct20jYJY7JRElx9MWzb+TEm8KIIJZF3OfL1kQ=";
- 
-   doCheck = false;
- 
+```
+<h1>Access has been restricted</h1>
+<p>You have triggered a rate limit.<br><br>
+   Please wait a few minutes before you try again;<br>
+   in some cases this may take up to an hour.
+</p>
+```

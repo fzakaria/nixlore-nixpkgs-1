@@ -1,47 +1,65 @@
-From: "Krsnik" <Krsnik@users.noreply.github.com>
+From: "Kristian Krsnik" <git@krsnik.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] balatro: 1.0.1n -> 1.0.1o
-Date: Fri, 09 May 2025 16:04:53 +0000
-Message-ID: <405630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] balatro: 1.0.1n -> 1.0.1o
+Date: Fri, 09 May 2025 16:04:54 +0000
+Message-ID: <405630.patch.c0c0c0f4fa03@nixpkgs.nixlore.dev>
+In-Reply-To: <405630@nixpkgs.nixlore.dev>
+References: <405630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405630/commits/c0c0c0f4fa03ea368f2a05bebb253410766eaaf0
 X-GitHub-Login: Krsnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Additionally made the source file overridable.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/balatro/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405630
-base-commit: 34fe7674c57ec514470ac55f07e4e73d33c788eb
+diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+index 181cd305411b..526ca9ee051f 100644
+--- a/pkgs/by-name/ba/balatro/package.nix
++++ b/pkgs/by-name/ba/balatro/package.nix
+@@ -11,18 +11,17 @@
+   withMods ? true,
+   withLinuxPatch ? true,
+ }:
+-let
+-  version = "1.0.1n";
+-  balatroExe = requireFile {
+-    name = "Balatro-${version}.exe";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "balatro";
++  version = "1.0.1o";
++
++  src = requireFile {
++    name = "Balatro-${finalAttrs.version}.exe";
+     url = "https://store.steampowered.com/app/2379780/Balatro/";
+     # Use `nix hash file --sri --type sha256` to get the correct hash
+-    hash = "sha256-mJ5pL+Qj3+ldOLFcQc64dM0edTeQSePIYpp5EuwxKXo=";
++    hash = "sha256-DXX+FkrM8zEnNNSzesmHiN0V8Ljk+buLf5DE5Z3pP0c=";
+   };
+-in
+-stdenv.mkDerivation {
+-  pname = "balatro";
+-  inherit version;
++
+   nativeBuildInputs = [
+     p7zip
+     copyDesktopItems
+@@ -43,7 +42,7 @@ stdenv.mkDerivation {
+   buildPhase = ''
+     runHook preBuild
+     tmpdir=$(mktemp -d)
+-    7z x ${balatroExe} -o$tmpdir -y
++    7z x ${finalAttrs.src} -o$tmpdir -y
+     ${if withLinuxPatch then "patch $tmpdir/globals.lua -i ${./globals.patch}" else ""}
+     patchedExe=$(mktemp -u).zip
+     7z a $patchedExe $tmpdir/*
+@@ -76,4 +75,4 @@ stdenv.mkDerivation {
+     platforms = love.meta.platforms;
+     mainProgram = "balatro";
+   };
+-}
++})

@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cuda-modules: fix and clean up multiplex builder package selection logic
-Date: Fri, 09 May 2025 22:31:52 +0000
-Message-ID: <405707.c2867991112@nixpkgs.nixlore.dev>
-In-Reply-To: <405707@nixpkgs.nixlore.dev>
-References: <405707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/editorconfig: drop and move to treefmt
+Date: Fri, 09 May 2025 22:32:02 +0000
+Message-ID: <405684.r2829799460@nixpkgs.nixlore.dev>
+In-Reply-To: <405684@nixpkgs.nixlore.dev>
+References: <405684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405707#issuecomment-2867991112
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405684#pullrequestreview-2829799460
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging since this allows building PyTorch.
+Approved.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>

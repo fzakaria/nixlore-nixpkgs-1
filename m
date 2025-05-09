@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.timerly: init at 2025-04-16
-Date: Fri, 09 May 2025 20:08:36 +0000
-Message-ID: <405693.merged.1746821316@nixpkgs.nixlore.dev>
-In-Reply-To: <405693@nixpkgs.nixlore.dev>
-References: <405693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-ls: 0.4.2 -> 0.4.3
+Date: Fri, 09 May 2025 20:10:23 +0000
+Message-ID: <405677.c2867779294@nixpkgs.nixlore.dev>
+In-Reply-To: <405677@nixpkgs.nixlore.dev>
+References: <405677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405693
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405677#issuecomment-2867779294
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f2ae12f08cb529033cdc3a1a30b43dc36c6660f.
+@NixOS/nixpkgs-merge-bot merge

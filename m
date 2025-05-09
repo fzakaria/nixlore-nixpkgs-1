@@ -1,48 +1,39 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.inputstreamer-adaptive: 21.5.9 -> 21.5.13
-Date: Fri, 09 May 2025 04:19:09 +0000
-Message-ID: <405471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPackages.inputstreamer-adaptive: 21.5.9 -> 21.5.13
+Date: Fri, 09 May 2025 04:19:10 +0000
+Message-ID: <405471.patch.dc7830ca5482@nixpkgs.nixlore.dev>
+In-Reply-To: <405471@nixpkgs.nixlore.dev>
+References: <405471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405471/commits/dc7830ca54820bce4b7684ada2fb7cfa16e46ba8
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes crash on kodi
-
-see https://github.com/xbmc/inputstream.adaptive/releases/tag/21.5.13-Omega and https://github.com/xbmc/inputstream.adaptive/issues/1846 and https://github.com/xbmc/inputstream.adaptive/issues/1847
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ .../video/kodi/addons/inputstream-adaptive/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405471
-base-commit: 8a05ea506120078c7b738c920f0a08c0292f29a8
+diff --git a/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix b/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix
+index 09f2b4e67ef1..0be4e6e98eb5 100644
+--- a/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix
++++ b/pkgs/applications/video/kodi/addons/inputstream-adaptive/default.nix
+@@ -23,13 +23,13 @@ in
+ buildKodiBinaryAddon rec {
+   pname = "inputstream-adaptive";
+   namespace = "inputstream.adaptive";
+-  version = "21.5.9";
++  version = "21.5.13";
+ 
+   src = fetchFromGitHub {
+     owner = "xbmc";
+     repo = "inputstream.adaptive";
+     tag = "${version}-${rel}";
+-    hash = "sha256-OArvp/MgJGsRs3Z59JfgOkfwyhQ3ArC1yf37z7Y7khg=";
++    hash = "sha256-XcRg0FtoN7SXRVEBWM9gIlLOMGT3x64s9WD12UJdblw=";
+   };
+ 
+   extraCMakeFlags = [

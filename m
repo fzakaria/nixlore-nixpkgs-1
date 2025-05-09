@@ -1,19 +1,36 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: frida-tools: hanging on ios devices
-Date: Fri, 09 May 2025 14:59:06 +0000
-Message-ID: <405535.c2866883758@nixpkgs.nixlore.dev>
-In-Reply-To: <405535@nixpkgs.nixlore.dev>
-References: <405535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.1 -> 2025.1.2
+Date: Fri, 09 May 2025 15:01:01 +0000
+Message-ID: <405101.c2866888589@nixpkgs.nixlore.dev>
+In-Reply-To: <405101@nixpkgs.nixlore.dev>
+References: <405101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405535#issuecomment-2866883758
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405101#issuecomment-2866888589
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should specify in here, that it's `16.7.11` that doesn't work correctly for me. It outputs _NOTHING_, it just hangs. Also, ensure that the phone is plugged in _BEFORE_ you run the command. I'm able to run the command if the phone is disconnected, then I run `frida-ps -U`, wait for `Waiting for USB [...]`, then plug it in.
+## `nixpkgs-review` result
 
-I have no clue what's causing this, if it's just my PC, and no way to debug it, as it doesn't seem to be any debug logs/verbose available for frida, yay.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-EDIT: I'll be able to test suggestions Tuesday next week :)
+Command: `nixpkgs-review pr 405101`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm

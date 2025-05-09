@@ -1,40 +1,48 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Clarify that fetchPypi is not preferred for python
-Date: Fri, 09 May 2025 21:00:09 +0000
-Message-ID: <405714.patch.9d2e92d78be5@nixpkgs.nixlore.dev>
-In-Reply-To: <405714@nixpkgs.nixlore.dev>
-References: <405714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add home-assistant custom component rct-power
+Date: Fri, 09 May 2025 21:00:11 +0000
+Message-ID: <405715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405714/commits/9d2e92d78be59ba328459444856f2376ad35b682
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405715
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
----
- doc/languages-frameworks/python.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index c80cdc9ad148..af951cc3e805 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -2117,6 +2117,7 @@ because we can only provide security support for non-vendored dependencies.
- 
- We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new python packages within nixpkgs,
- as it already prefetches the source, parses dependencies for common formats and prefills most things in `meta`.
-+When using the tool, pull from the original source repository instead of PyPI, if possible.
- 
- See also [contributing section](#contributing).
- 
-@@ -2190,6 +2191,8 @@ The following rules are desired to be respected:
-   that characters should be converted to lowercase and `.` and `_` should be
-   replaced by a single `-` (foo-bar-baz instead of Foo__Bar.baz).
-   If necessary, `pname` has to be given a different value within `fetchPypi`.
-+* It's generally preferable to fetch `src` directly from the repo and not from
-+  PyPI. Use `fetchPypi` when there's a clear technical reason to do so.
- * Packages from sources such as GitHub and GitLab that do not exist on PyPI
-   should not use a name that is already used on PyPI. When possible, they should
-   use the package repository name prefixed with the owner (e.g. organization) name
+This PR inits the home-assistant custom component rct-power to monitor/interact with rct power inverter and power storage devices.
+It also adds the rctclient python3 module that is a dependency of the rct-power home-assistant integration.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405715
+base-commit: b8a8279718f238b086caa3b6c6c8c5441ba8e929

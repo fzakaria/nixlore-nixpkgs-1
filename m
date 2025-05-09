@@ -1,291 +1,47 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qmmp: move to pkgs/by-name
-Date: Fri, 09 May 2025 15:19:37 +0000
-Message-ID: <405617.patch.d3c39128dc98@nixpkgs.nixlore.dev>
-In-Reply-To: <405617@nixpkgs.nixlore.dev>
-References: <405617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amnezia-vpn: add support for Amnezia Premium official servers
+Date: Fri, 09 May 2025 15:19:38 +0000
+Message-ID: <405618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405617/commits/d3c39128dc984e276a03dc805515f55791e2db91
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405618
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do the necessary adaptation to be compatible with pkgs/by-name, by
-taking top-level qt6 as input instead of the individual qt modules
-(qtbase, ...), which were previously explicitly taken from qt6Packages.
+by adding the necessary environment variable copied from https://github.com/amnezia-vpn/amnezia-client-lite/blob/f45d6b242c1ac635208a72914e8df76ccb3aa44c/macos-signed-build.sh#L14-L19
 
-No rebuild.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/audio/qmmp/default.nix | 121 -----------------------
- pkgs/by-name/qm/qmmp/package.nix         | 118 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |   2 -
- 3 files changed, 118 insertions(+), 123 deletions(-)
- delete mode 100644 pkgs/applications/audio/qmmp/default.nix
- create mode 100644 pkgs/by-name/qm/qmmp/package.nix
 
-diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
-deleted file mode 100644
-index 609ed4837a8d..000000000000
---- a/pkgs/applications/audio/qmmp/default.nix
-+++ /dev/null
-@@ -1,121 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  cmake,
--  pkg-config,
--  qtbase,
--  qttools,
--  qtmultimedia,
--  wrapQtAppsHook,
--  # transports
--  curl,
--  libmms,
--  # input plugins
--  libmad,
--  taglib,
--  libvorbis,
--  libogg,
--  flac,
--  libmpcdec,
--  libmodplug,
--  libsndfile,
--  libcdio,
--  cdparanoia,
--  libcddb,
--  faad2,
--  ffmpeg,
--  wildmidi,
--  libbs2b,
--  game-music-emu,
--  libarchive,
--  opusfile,
--  soxr,
--  wavpack,
--  libxmp,
--  libsidplayfp,
--  # output plugins
--  alsa-lib,
--  libpulseaudio,
--  pipewire,
--  libjack2,
--  # effect plugins
--  libsamplerate,
--}:
--
--# Additional plugins that can be added:
--#  ProjectM visualization plugin
--
--# To make MIDI work we must tell Qmmp what instrument configuration to use (and
--# this can unfortunately not be set at configure time):
--# Go to settings (ctrl-p), navigate to the WildMidi plugin and click on
--# Preferences. In the instrument configuration field, type the path to
--# /nix/store/*wildmidi*/etc/wildmidi.cfg (or your own custom cfg file).
--
--# Qmmp installs working .desktop file(s) all by itself, so we don't need to
--# handle that.
--
--stdenv.mkDerivation rec {
--  pname = "qmmp";
--  version = "2.2.5";
--
--  src = fetchurl {
--    url = "https://qmmp.ylsoftware.com/files/qmmp/2.2/${pname}-${version}.tar.bz2";
--    hash = "sha256-WCEfMnrDhau8fXXmpdjdZLzbXMDxEZMp8pJ9FjEJfhg=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    # basic requirements
--    qtbase
--    qttools
--    qtmultimedia
--    # transports
--    curl
--    libmms
--    # input plugins
--    libmad
--    taglib
--    libvorbis
--    libogg
--    flac
--    libmpcdec
--    libmodplug
--    libsndfile
--    libcdio
--    cdparanoia
--    libcddb
--    faad2
--    ffmpeg
--    wildmidi
--    libbs2b
--    game-music-emu
--    libarchive
--    opusfile
--    soxr
--    wavpack
--    libxmp
--    libsidplayfp
--    # output plugins
--    alsa-lib
--    libpulseaudio
--    pipewire
--    libjack2
--    # effect plugins
--    libsamplerate
--  ];
--
--  meta = with lib; {
--    description = "Qt-based audio player that looks like Winamp";
--    mainProgram = "qmmp";
--    homepage = "https://qmmp.ylsoftware.com/";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.bjornfor ];
--  };
--}
-diff --git a/pkgs/by-name/qm/qmmp/package.nix b/pkgs/by-name/qm/qmmp/package.nix
-new file mode 100644
-index 000000000000..afe7406a6a97
---- /dev/null
-+++ b/pkgs/by-name/qm/qmmp/package.nix
-@@ -0,0 +1,118 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  cmake,
-+  pkg-config,
-+  qt6,
-+  # transports
-+  curl,
-+  libmms,
-+  # input plugins
-+  libmad,
-+  taglib,
-+  libvorbis,
-+  libogg,
-+  flac,
-+  libmpcdec,
-+  libmodplug,
-+  libsndfile,
-+  libcdio,
-+  cdparanoia,
-+  libcddb,
-+  faad2,
-+  ffmpeg,
-+  wildmidi,
-+  libbs2b,
-+  game-music-emu,
-+  libarchive,
-+  opusfile,
-+  soxr,
-+  wavpack,
-+  libxmp,
-+  libsidplayfp,
-+  # output plugins
-+  alsa-lib,
-+  libpulseaudio,
-+  pipewire,
-+  libjack2,
-+  # effect plugins
-+  libsamplerate,
-+}:
-+
-+# Additional plugins that can be added:
-+#  ProjectM visualization plugin
-+
-+# To make MIDI work we must tell Qmmp what instrument configuration to use (and
-+# this can unfortunately not be set at configure time):
-+# Go to settings (ctrl-p), navigate to the WildMidi plugin and click on
-+# Preferences. In the instrument configuration field, type the path to
-+# /nix/store/*wildmidi*/etc/wildmidi.cfg (or your own custom cfg file).
-+
-+# Qmmp installs working .desktop file(s) all by itself, so we don't need to
-+# handle that.
-+
-+stdenv.mkDerivation rec {
-+  pname = "qmmp";
-+  version = "2.2.5";
-+
-+  src = fetchurl {
-+    url = "https://qmmp.ylsoftware.com/files/qmmp/2.2/${pname}-${version}.tar.bz2";
-+    hash = "sha256-WCEfMnrDhau8fXXmpdjdZLzbXMDxEZMp8pJ9FjEJfhg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    # basic requirements
-+    qt6.qtbase
-+    qt6.qttools
-+    qt6.qtmultimedia
-+    # transports
-+    curl
-+    libmms
-+    # input plugins
-+    libmad
-+    taglib
-+    libvorbis
-+    libogg
-+    flac
-+    libmpcdec
-+    libmodplug
-+    libsndfile
-+    libcdio
-+    cdparanoia
-+    libcddb
-+    faad2
-+    ffmpeg
-+    wildmidi
-+    libbs2b
-+    game-music-emu
-+    libarchive
-+    opusfile
-+    soxr
-+    wavpack
-+    libxmp
-+    libsidplayfp
-+    # output plugins
-+    alsa-lib
-+    libpulseaudio
-+    pipewire
-+    libjack2
-+    # effect plugins
-+    libsamplerate
-+  ];
-+
-+  meta = with lib; {
-+    description = "Qt-based audio player that looks like Winamp";
-+    mainProgram = "qmmp";
-+    homepage = "https://qmmp.ylsoftware.com/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.bjornfor ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73cf4369dcba..20784cb476f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13818,8 +13818,6 @@ with pkgs;
- 
-   qmidinet = libsForQt5.callPackage ../applications/audio/qmidinet { };
- 
--  qmmp = qt6Packages.callPackage ../applications/audio/qmmp { };
--
-   qnotero = libsForQt5.callPackage ../applications/office/qnotero { };
- 
-   qpwgraph = qt6Packages.callPackage ../applications/audio/qpwgraph { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405618
+base-commit: 30506f343448c7761b5cec1024843424623a5bae

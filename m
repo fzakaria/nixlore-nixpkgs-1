@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dje4321" <dje4321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpt-box: init at 1.0.385
-Date: Fri, 09 May 2025 06:33:42 +0000
-Message-ID: <404886.merged.1746772422@nixpkgs.nixlore.dev>
-In-Reply-To: <404886@nixpkgs.nixlore.dev>
-References: <404886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.93 -> 0.0.94
+Date: Fri, 09 May 2025 07:34:51 +0000
+Message-ID: <404781.c2865474946@nixpkgs.nixlore.dev>
+In-Reply-To: <404781@nixpkgs.nixlore.dev>
+References: <404781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404886
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404781#issuecomment-2865474946
+X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 995c96a97af6bc1d55909fedc4d12b855c4a2935.
+Discord is currently broken on NixOS until this gets merged in and backported :(
+
+Refuses to start until it gets updated to 0.0.94

@@ -1,37 +1,52 @@
-From: "MadMaurice" <madmaurice@zom.bi>
+From: "mastermach50" <mastermach50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.mod_perl2: 2.012 -> 2.013
-Date: Fri, 09 May 2025 14:39:00 +0000
-Message-ID: <405605.patch.31eed9f5e6ef@nixpkgs.nixlore.dev>
-In-Reply-To: <405605@nixpkgs.nixlore.dev>
-References: <405605@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/qbittorrent
+Date: Fri, 09 May 2025 14:40:28 +0000
+Message-ID: <405606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405605/commits/31eed9f5e6ef513f11eccbf40678a16ddc5565a6
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405606
+X-GitHub-Login: mastermach50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes build
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b1543f44f992..d0b49254e8ec 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -22396,10 +22396,10 @@ with self;
- 
-   mod_perl2 = buildPerlPackage {
-     pname = "mod_perl";
--    version = "2.0.12";
-+    version = "2.0.13";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHAY/mod_perl-2.0.12.tar.gz";
--      hash = "sha256-9bghtZsP3JZw5G7Q/PMtiRHyUSYYmotowWUvkiHu4mk=";
-+      url = "mirror://cpan/authors/id/S/SH/SHAY/mod_perl-2.0.13.tar.gz";
-+      hash = "sha256-reO+McRHuESIaf7N/KziWNbVh7jGx3PF8ic19w2C1to=";
-     };
- 
-     makeMakerFlags = [ "MP_AP_DESTDIR=$out" ];
+- Unstable (25.05)
+
+### Describe the proposed module
+
+A module to run qbittorrent as a system service and access it via the web gui. There does exist a qbittorrent with no X server (qbittorrent-nox).
+
+I found this module made by @pceiley from 2 years ago that can be used as a base
+https://github.com/pceiley/nix-config/blob/3854c687d951ee3fe48be46ff15e8e094dd8e89f/hosts/common/modules/qbittorrent.nix
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Anton-Latukha
+@kashw2 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/405606

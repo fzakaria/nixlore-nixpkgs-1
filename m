@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
-Date: Fri, 09 May 2025 10:49:06 +0000
-Message-ID: <404938.c2866090509@nixpkgs.nixlore.dev>
-In-Reply-To: <404938@nixpkgs.nixlore.dev>
-References: <404938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 7.36 -> 7.38
+Date: Fri, 09 May 2025 10:50:45 +0000
+Message-ID: <404928.merged.1746787845@nixpkgs.nixlore.dev>
+In-Reply-To: <404928@nixpkgs.nixlore.dev>
+References: <404928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2866090509
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404928
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> v0.185.13 is out.
-
-Yes, it was already mentioned in https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2863521935
+Merged into master as 476571ef2f12a8b070ed68454661ebab799c1ac3.

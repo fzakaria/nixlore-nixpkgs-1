@@ -1,49 +1,50 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pygame-ce: unbreak on darwin again
-Date: Fri, 09 May 2025 16:29:37 +0000
-Message-ID: <405640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pygame-ce: unbreak on darwin again
+Date: Fri, 09 May 2025 16:29:38 +0000
+Message-ID: <405640.patch.2b0fd6cfc3dc@nixpkgs.nixlore.dev>
+In-Reply-To: <405640@nixpkgs.nixlore.dev>
+References: <405640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405640/commits/2b0fd6cfc3dc081d8be43dfa3e6db10db0a3c3f6
 X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally fixed in 66ebd9e90e5982f1e09572d96577b8b1101749a8 from #401206, but it seems to have been lost in c8c30c91d58754804d3388650128c42ada90ee2f.
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Originally fixed in 66ebd9e90e5982f1e09572d96577b8b1101749a8, but it
+seems to have been lost in c8c30c91d58754804d3388650128c42ada90ee2f.
 ---
+ .../development/python-modules/pygame-ce/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405640
-base-commit: 34fe7674c57ec514470ac55f07e4e73d33c788eb
+diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
+index 5af23c4c2491..eb1f645fa346 100644
+--- a/pkgs/development/python-modules/pygame-ce/default.nix
++++ b/pkgs/development/python-modules/pygame-ce/default.nix
+@@ -19,9 +19,9 @@
+   libX11,
+   portmidi,
+   SDL2_classic,
+-  SDL2_image,
+-  SDL2_mixer,
+-  SDL2_ttf,
++  SDL2_classic_image,
++  SDL2_classic_mixer_2_0,
++  SDL2_classic_ttf,
+   numpy,
+ 
+   pygame-gui,
+@@ -99,9 +99,9 @@ buildPythonPackage rec {
+     libpng
+     portmidi
+     SDL2_classic
+-    (SDL2_image.override { enableSTB = false; })
+-    SDL2_mixer
+-    SDL2_ttf
++    (SDL2_classic_image.override { enableSTB = false; })
++    SDL2_classic_mixer_2_0
++    SDL2_classic_ttf
+   ];
+ 
+   nativeCheckInputs = [

@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jolheiser" <jolheiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gate: 0.42.0 -> 0.47.0
-Date: Thu, 01 May 2025 18:11:16 +0000
-Message-ID: <381041.merged.1746123076@nixpkgs.nixlore.dev>
-In-Reply-To: <381041@nixpkgs.nixlore.dev>
-References: <381041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/beszel: init
+Date: Fri, 09 May 2025 18:05:30 +0000
+Message-ID: <380731.r2829301485@nixpkgs.nixlore.dev>
+In-Reply-To: <380731@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381041
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#pullrequestreview-2829301485
+X-GitHub-Login: jolheiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51192189efda60b3c5be38b87ba330de7e4dd099.
+Approved.
+
+I've put this on a handful of machines in my setup as well with no issues fwiw :+1:
+
+Reviewed-by: jolheiser <jolheiser@users.noreply.github.com>

@@ -1,55 +1,52 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ruff: 0.11.8 -> 0.11.9, exclude ty crate tests
-Date: Fri, 09 May 2025 17:42:18 +0000
-Message-ID: <405660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ruff: 0.11.8 -> 0.11.9
+Date: Fri, 09 May 2025 17:42:19 +0000
+Message-ID: <405660.patch.10e51bd2ebcc@nixpkgs.nixlore.dev>
+In-Reply-To: <405660@nixpkgs.nixlore.dev>
+References: <405660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660/commits/10e51bd2ebcc51c20a8ab6173facd89b0e289360
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.11.9
-Diff: https://github.com/astral-sh/ruff/compare/0.11.8...0.11.9
-
-In addition to updating ruff, the "experimental" crate is now renamed `ty`, and the tests now compile on Darwin.
-A release is likely upcoming on the 16th May.
-Considering that `ty` will likely find its place into nixpkgs soon (see #405281), perhaps we should take this chance to add a change into this PR that only compiles `ruff` during the build phase, and tests all crates with a `ruff` prefix during the check phase. The `ty` packages could take over testing the `ty` crates.
-
-@GaetanLepage @figsoda any opinions on this? I've enabled building and testing the entire `ruff` monorepo at this moment (Basically the spiritual successor of #390409).
-Note that the `ty` repo uses a submodule to reference the `ruff` monorepo, so the `ruff` releases are not in sync with it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ru/ruff/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405660
-base-commit: 53a79ee500752b1f11b08f0675efb5833ed2d13e
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 7fd7da08b991..0ded0fb247c5 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,17 +16,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.11.8";
++  version = "0.11.9";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-HVZADn9xpwywubEbaMJgOs3yCXa4pNWnnrfSICF2+DE=";
++    hash = "sha256-TJHBaru0L2pMdZ9omtJ+OqGP764fSwoP54xndWVV6ls=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-TB7ARPTwYTNqbrcfwl9RCYmAw+y0uudaBp1YyDg52/w=";
++  cargoHash = "sha256-/xIQ8JJI2WfX3rxLZQCwsN2ylURqi+SjkBvnn0Hdij0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # used by ruff currently and can thus be safely skipped.
+   cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+     "--workspace"
+-    "--exclude=red_knot"
++    "--exclude=ty"
+   ];
+ 
+   nativeInstallCheckInputs = [

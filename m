@@ -1,10 +1,12 @@
-From: "SumitKumar-17" <SumitKumar-17@users.noreply.github.com>
+From: "SumitKumar-17" <sumitkumar@kgpian.iitkgp.ac.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librepcb: 1.2.0 -> 1.3.0
-Date: Fri, 09 May 2025 11:19:53 +0000
-Message-ID: <405546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librepcb: 1.2.0 -> 1.3.0
+Date: Fri, 09 May 2025 11:19:54 +0000
+Message-ID: <405546.patch.c972e144d231@nixpkgs.nixlore.dev>
+In-Reply-To: <405546@nixpkgs.nixlore.dev>
+References: <405546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405546/commits/c972e144d2315c39bd2416711e861966af219090
 X-GitHub-Login: SumitKumar-17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,36 +21,28 @@ Update LibrePCB to the latest version with improvements including:
 
 Resolves #404910
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+formatting
 ---
+ pkgs/applications/science/electronics/librepcb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405546
-base-commit: d1336f32ddce5032d4948b898dc06655ebef721e
+diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
+index ef645d36b079..0cac2ae5653f 100644
+--- a/pkgs/applications/science/electronics/librepcb/default.nix
++++ b/pkgs/applications/science/electronics/librepcb/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "librepcb";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    hash = "sha256-/Hw7ZTv2CbDcKuyI27wC46IxCcTnrXDS/Mf7csUTc7w=";
++    hash = "sha256-DUC07FcXujrrkxcMqbpZbpw9emJZfXfU606J1JEKJKg=";
+     fetchSubmodules = true;
+   };
+ 

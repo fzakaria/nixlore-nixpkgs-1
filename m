@@ -1,99 +1,234 @@
-From: "Moraxyc" <i@qaq.li>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-netlib: pin Boost to 1.86; LLVM to 18 on Darwin
-Date: Fri, 09 May 2025 05:18:17 +0000
-Message-ID: <405480.patch.b8661fc4cb26@nixpkgs.nixlore.dev>
-In-Reply-To: <405480@nixpkgs.nixlore.dev>
-References: <405480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_compat: fix build on Darwin
+Date: Fri, 09 May 2025 05:20:18 +0000
+Message-ID: <405464.c2865151579@nixpkgs.nixlore.dev>
+In-Reply-To: <405464@nixpkgs.nixlore.dev>
+References: <405464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405480/commits/b8661fc4cb266618ea49f143f945e078476db6e1
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405464#issuecomment-2865151579
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-Compatibility-with-boost-1.83.patch  | 33 +++++++++++++++++++
- pkgs/by-name/cp/cpp-netlib/package.nix        | 18 +++++++---
- 2 files changed, 47 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/cp/cpp-netlib/0001-Compatibility-with-boost-1.83.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cp/cpp-netlib/0001-Compatibility-with-boost-1.83.patch b/pkgs/by-name/cp/cpp-netlib/0001-Compatibility-with-boost-1.83.patch
-new file mode 100644
-index 000000000000..2c860aaba4f7
---- /dev/null
-+++ b/pkgs/by-name/cp/cpp-netlib/0001-Compatibility-with-boost-1.83.patch
-@@ -0,0 +1,33 @@
-+From 8be99f5972826c25378bccb9fbd7291623c7b2a7 Mon Sep 17 00:00:00 2001
-+From: Moraxyc <i@qaq.li>
-+Date: Fri, 9 May 2025 13:39:17 +0800
-+Subject: [PATCH] Compatibility with boost 1.83
-+
-+---
-+ boost/network/protocol/http/server/impl/parsers.ipp | 3 ++-
-+ 1 file changed, 2 insertions(+), 1 deletion(-)
-+
-+diff --git a/boost/network/protocol/http/server/impl/parsers.ipp b/boost/network/protocol/http/server/impl/parsers.ipp
-+index c31e60e..3272c2f 100755
-+--- a/boost/network/protocol/http/server/impl/parsers.ipp
-++++ b/boost/network/protocol/http/server/impl/parsers.ipp
-+@@ -13,6 +13,7 @@
-+ #include <tuple>
-+ #include <boost/fusion/include/std_tuple.hpp>
-+ #include <boost/network/protocol/http/message/header.hpp>
-++#include <boost/regex/pending/unicode_iterator.hpp>
-+ 
-+ #ifdef BOOST_NETWORK_NO_LIB
-+ #ifndef BOOST_NETWORK_INLINE
-+@@ -32,7 +33,7 @@ typedef std::basic_string<uint32_t> u32_string;
-+ template <>  // <typename Attrib, typename T, typename Enable>
-+ struct assign_to_container_from_value<std::string, u32_string, void> {
-+   static void call(u32_string const& val, std::string& attr) {
-+-    u32_to_u8_iterator<u32_string::const_iterator> begin = val.begin(),
-++    boost::u32_to_u8_iterator<u32_string::const_iterator> begin = val.begin(),
-+                                                    end = val.end();
-+     for (; begin != end; ++begin) attr += *begin;
-+   }
-+-- 
-+2.48.1
-+
-diff --git a/pkgs/by-name/cp/cpp-netlib/package.nix b/pkgs/by-name/cp/cpp-netlib/package.nix
-index decceeb7a845..466884fbbd33 100644
---- a/pkgs/by-name/cp/cpp-netlib/package.nix
-+++ b/pkgs/by-name/cp/cpp-netlib/package.nix
-@@ -3,11 +3,15 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
--  boost181,
-+  boost186,
-   openssl,
-+  llvmPackages_18,
- }:
--
--stdenv.mkDerivation rec {
-+let
-+  # std::char_traits has been removed
-+  stdenvForCppNetlib = if stdenv.hostPlatform.isDarwin then llvmPackages_18.stdenv else stdenv;
-+in
-+stdenvForCppNetlib.mkDerivation rec {
-   pname = "cpp-netlib";
-   version = "0.13.0-final";
- 
-@@ -19,9 +23,15 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # 'u32_to_u8_iterator' was not declared
-+    ./0001-Compatibility-with-boost-1.83.patch
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
--    boost181
-+    # io_service.hpp has been removed in boost 1.87+
-+    boost186
-     openssl
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 405464`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14921525938
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 14 packages marked as broken and skipped:
+
+- SDL_stretch
+- barrage
+- blender
+- freedroid
+- guile-sdl
+- hheretic
+- hhexen
+- hivelytracker
+- onscripter-en
+- powermanga
+- pterm
+- sfxr
+- tecnoballz
+- tinyemu
+
+  :x: 44 packages failed to build:
+
+- SDL_mixer
+- SDL_mixer.dev
+- btanks
+- dosbox
+- dwarf-fortress (dwarf-fortress-packages.dwarf-fortress, dwarf-fortress-packages.dwarf-fortress_0_47_05)
+- dwarf-fortress-packages.dwarf-fortress-original
+- dwarf-fortress-packages.dwarf-fortress_0_44_12
+- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
+- egoboo
+- frozen-bubble
+- frozen-bubble.devdoc
+- gmu
+- gnuradio
+- gnuradioMinimal
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.lora_sdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gqrx (gqrx-portaudio)
+- gqrx-gr-audio
+- grafx2
+- grafx2.man
+- hyperrogue
+- jimtcl
+- keen4
+- mp3blaster
+- np2kai
+- odamex
+- open-watcom-v2
+- open-watcom-v2-unwrapped
+- openocd
+- openocd-rp2040
+- perl538Packages.SDL
+- perl538Packages.SDL.devdoc
+- perl540Packages.SDL
+- perl540Packages.SDL.devdoc
+- rott
+- rott-shareware
+- smpeg
+- smpeg.dev
+- tinygo
+- trunk-recorder
+- unscii
+- unscii.extra
+
+  :white_check_mark: 40 packages built:
+
+- SDL (SDL_compat)
+- SDL_Pango
+- SDL_gfx
+- SDL_image
+- SDL_image.dev
+- SDL_net
+- SDL_sound
+- SDL_ttf
+- asap
+- asap.dev
+- ballerburg
+- cgterm
+- cheesecutter
+- chickenPackages_5.chickenEggs.sdl-base
+- curseofwar-sdl
+- dgen-sdl
+- goattracker
+- goattracker-stereo
+- haskellPackages.SDL
+- haskellPackages.SDL-gfx
+- haskellPackages.SDL-gfx.data
+- haskellPackages.SDL-gfx.doc
+- haskellPackages.SDL-image
+- haskellPackages.SDL-image.data
+- haskellPackages.SDL-image.doc
+- haskellPackages.SDL-ttf
+- haskellPackages.SDL-ttf.data
+- haskellPackages.SDL-ttf.doc
+- haskellPackages.SDL.data
+- haskellPackages.SDL.doc
+- haskellPackages.elerea-sdl
+- haskellPackages.elerea-sdl.doc
+- katawa-shoujo
+- mjpegtoolsFull
+- mjpegtoolsFull.lib
+- perl538Packages.AlienSDL
+- perl538Packages.AlienSDL.devdoc
+- perl540Packages.AlienSDL
+- perl540Packages.AlienSDL.devdoc
+- qodem
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 14 packages marked as broken and skipped:
+
+- SDL_stretch
+- barrage
+- blender
+- freedroid
+- guile-sdl
+- hheretic
+- hhexen
+- hivelytracker
+- onscripter-en
+- powermanga
+- pterm
+- sfxr
+- tecnoballz
+- tinyemu
+
+  :x: 29 packages failed to build:
+
+- btanks
+- dosbox
+- egoboo
+- frozen-bubble
+- frozen-bubble.devdoc
+- gmu
+- gnuradio
+- gnuradioMinimal
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.lora_sdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gqrx (gqrx-portaudio)
+- gqrx-gr-audio
+- grafx2
+- grafx2.man
+- jimtcl
+- keen4
+- mp3blaster
+- open-watcom-v2
+- open-watcom-v2-unwrapped
+- openocd
+- openocd-rp2040
+- perl538Packages.SDL
+- perl538Packages.SDL.devdoc
+- perl540Packages.SDL
+- perl540Packages.SDL.devdoc
+- tinygo
+- trunk-recorder
+
+  :white_check_mark: 48 packages built:
+
+- SDL (SDL_compat)
+- SDL_Pango
+- SDL_gfx
+- SDL_image
+- SDL_image.dev
+- SDL_mixer
+- SDL_mixer.dev
+- SDL_net
+- SDL_sound
+- SDL_ttf
+- asap
+- asap.dev
+- ballerburg
+- cgterm
+- chickenPackages_5.chickenEggs.sdl-base
+- curseofwar-sdl
+- dgen-sdl
+- goattracker
+- goattracker-stereo
+- haskellPackages.SDL
+- haskellPackages.SDL-gfx
+- haskellPackages.SDL-gfx.data
+- haskellPackages.SDL-gfx.doc
+- haskellPackages.SDL-image
+- haskellPackages.SDL-image.data
+- haskellPackages.SDL-image.doc
+- haskellPackages.SDL-ttf
+- haskellPackages.SDL-ttf.data
+- haskellPackages.SDL-ttf.doc
+- haskellPackages.SDL.data
+- haskellPackages.SDL.doc
+- haskellPackages.elerea-sdl
+- haskellPackages.elerea-sdl.doc
+- hyperrogue
+- mjpegtoolsFull
+- mjpegtoolsFull.lib
+- odamex
+- perl538Packages.AlienSDL
+- perl538Packages.AlienSDL.devdoc
+- perl540Packages.AlienSDL
+- perl540Packages.AlienSDL.devdoc
+- qodem
+- rott
+- rott-shareware
+- smpeg
+- smpeg.dev
+- unscii
+- unscii.extra

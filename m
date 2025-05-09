@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 3.14.2 -> 3.15.0
-Date: Fri, 09 May 2025 13:05:30 +0000
-Message-ID: <405350.reopened.1746795930@nixpkgs.nixlore.dev>
-In-Reply-To: <405350@nixpkgs.nixlore.dev>
-References: <405350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python313Packages.msgraph-sdk: 1.28.0 -> 1.29.0
+Date: Fri, 09 May 2025 13:10:47 +0000
+Message-ID: <405351.closed.1746796247@nixpkgs.nixlore.dev>
+In-Reply-To: <405351@nixpkgs.nixlore.dev>
+References: <405351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405351
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

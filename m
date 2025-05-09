@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove python = python3
-Date: Fri, 09 May 2025 15:25:33 +0000
-Message-ID: <405470.rc2081928246@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 15:31:25 +0000
+Message-ID: <405470.rc2081940365@nixpkgs.nixlore.dev>
 In-Reply-To: <405470.rc2081774684@nixpkgs.nixlore.dev>
 References: <405470@nixpkgs.nixlore.dev> <405470.rc2081774684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405470#discussion_r2081928246
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405470#discussion_r2081940365
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
 
-so what are you suggesting I do? Close this pr? Remove the `.override { python3 = python; }`?
+only replace the stuff in `all-packages.nix`, but not `python-packages.nix`

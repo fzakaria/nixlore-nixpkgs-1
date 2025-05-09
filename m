@@ -1,29 +1,26 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_17: 17.4.5 -> 17.4.8; teleport_16: 16.5.3 -> 16.5.8
-Date: Thu, 08 May 2025 20:03:08 +0000
-Message-ID: <401973.c2864139869@nixpkgs.nixlore.dev>
-In-Reply-To: <401973@nixpkgs.nixlore.dev>
-References: <401973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosMinimal: init - nixos with minimal modules
+Date: Fri, 09 May 2025 09:41:12 +0000
+Message-ID: <401751.c2865881958@nixpkgs.nixlore.dev>
+In-Reply-To: <401751@nixpkgs.nixlore.dev>
+References: <401751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401973#issuecomment-2864139869
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401751#issuecomment-2865881958
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The idea of this PR is to have a base operating system which can be used for different approaches. For example a more minimal nixos as in server-optimized-nixos or as a base platform for modular services.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Currently all nixos modules are automatically imported and we cannot change the default nixosSystem entry point to change that behavior without breaking it for all users. So our approach is to add a new entrypoint which can be used to build a bootable system. For now the list is big and arbitrary but with the changes made here, there is code and infrastructure so people can start asynchronously working on splitting up these modules. For example the pam module, which is uses a lot of other modules, instead of just declaring options and the users would use those options in return.
 
-Command: `nixpkgs-review pr 401973`
+A next step would be, to track dependencies between modules with imports inside the modules, so we can show those dependencies explicitly. Hunting down these dependencies would also be easier with the new entrypoint.
 
----
-### `aarch64-darwin`
+All in all it's an iterative approach toward a modular services, but the goal here is to reuse as much of the current services we have already in nixos. This is the first minimal change, since minimal changes are easier to review :)
 
-  :white_check_mark: 4 packages built:
-
-- teleport (teleport_17)
-- teleport.client (teleport_17.client)
-- teleport_16
-- teleport_16.client
+next steps would be something like:
+- explicitly declare inter module dependencies with explicit imports
+- add tests that all modules actually declare all their required imports
+- refactor some modules to be more minimal and reduce the dependency list

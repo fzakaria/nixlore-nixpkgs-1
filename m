@@ -1,77 +1,47 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multimarkdown: 6.6.0 -> 6.7.0
-Date: Fri, 09 May 2025 03:28:07 +0000
-Message-ID: <405461.patch.ce8c8feab9ae@nixpkgs.nixlore.dev>
-In-Reply-To: <405461@nixpkgs.nixlore.dev>
-References: <405461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multipath-tools: 0.9.8 -> 0.11.1
+Date: Fri, 09 May 2025 03:33:29 +0000
+Message-ID: <405462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405461/commits/ce8c8feab9aeef8c086f262e2b00e60152a3e602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405462
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fletcher/MultiMarkdown-6/compare/6.6.0...6.7.0
----
- pkgs/by-name/mu/multimarkdown/package.nix | 25 ++++++++---------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+Diff: https://github.com/opensvc/multipath-tools/compare/refs/tags/0.9.8...refs/tags/0.11.1
 
-diff --git a/pkgs/by-name/mu/multimarkdown/package.nix b/pkgs/by-name/mu/multimarkdown/package.nix
-index 20b53464d92c..b69eb9fc27d1 100644
---- a/pkgs/by-name/mu/multimarkdown/package.nix
-+++ b/pkgs/by-name/mu/multimarkdown/package.nix
-@@ -7,35 +7,28 @@
-   pkg-config,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "multimarkdown";
--  version = "6.6.0";
-+  version = "6.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "fletcher";
-     repo = "MultiMarkdown-6";
--    rev = version;
--    hash = "sha256-emJbY0wucoc/GdjlILoeqjwuwuPpTjXTqZN0gUKOyLg=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-b6yCn0NFpONI7WwfjDOc0d2nCKMIiUXi+rsnytiNc0Q=";
-   };
- 
-   postPatch = ''
-     patchShebangs tools/enumsToPerl.pl
-   '';
- 
--  postInstall = ''
--    # Move files from $out/ to sub directories to prevent conflicts
--    # with other packages:
--    mkdir -p $out/share/doc/multimarkdown/
--    mv $out/LICENSE.txt $out/README.txt $out/share/doc/multimarkdown/
--  '';
--
-   nativeBuildInputs = [
-     cmake
-     perl
-     pkg-config
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://fletcher.github.io/MultiMarkdown-6/introduction.html";
-     description = "Derivative of Markdown that adds new syntax features";
-     longDescription = ''
-@@ -59,8 +52,8 @@ stdenv.mkDerivation rec {
-       - glossary entries (LaTeX only)
-       - document metadata (e.g. title, author, date, etc.)
-     '';
--    license = with licenses; [ mit ];
--    platforms = platforms.all;
--    maintainers = with maintainers; [ ];
-+    license = with lib.licenses; [ mit ];
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405462
+base-commit: ffb1838cf66ce8113a027a87e64a603bbf48a136

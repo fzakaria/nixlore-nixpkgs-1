@@ -1,19 +1,25 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.stable.lix: 2.91 -> 2.92
-Date: Fri, 09 May 2025 22:18:13 +0000
-Message-ID: <405718.r2829786799@nixpkgs.nixlore.dev>
-In-Reply-To: <405718@nixpkgs.nixlore.dev>
-References: <405718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add home-assistant custom component rct-power
+Date: Fri, 09 May 2025 22:19:36 +0000
+Message-ID: <405715.rc2082568240@nixpkgs.nixlore.dev>
+In-Reply-To: <405715.patch.ad8ef7cf1a69@nixpkgs.nixlore.dev>
+References: <405715@nixpkgs.nixlore.dev> <405715.patch.ad8ef7cf1a69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405718#pullrequestreview-2829786799
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405715#discussion_r2082568240
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/rctclient/default.nix b/pkgs/development/python-modules/rctclient/default.nix
+> @@ -0,0 +1,59 @@
+> +{
+> +  lib,
+> +  #  aiohttp,
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  #pytest-aiohttp,
+> +  #pytestCheckHook,
 
-https://github.com/NixOS/nixpkgs/pull/396200 is not quite in `master` yet, but soon!
-
-https://nixpk.gs/pr-tracker.html?pr=396200
+No commented out code. Please get the tests to run or add a comment why they don't work.

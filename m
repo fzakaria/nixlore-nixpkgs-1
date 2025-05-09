@@ -1,70 +1,63 @@
 From: "Martin Schwaighofer" <3856390+mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.tuf: update to get sigstore working
-Date: Fri, 09 May 2025 18:38:56 +0000
-Message-ID: <405679.patch.f84332310829@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.sigstore: fix this by bumping the version
+Date: Fri, 09 May 2025 18:38:57 +0000
+Message-ID: <405679.patch.a71bffa6868c@nixpkgs.nixlore.dev>
 In-Reply-To: <405679@nixpkgs.nixlore.dev>
 References: <405679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405679/commits/f84332310829a23e4c5ef3567b932e2643f12fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405679/commits/a71bffa6868cabf4626e209d4d4a1c29dec7e43d
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tuf/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../python-modules/sigstore-protobuf-specs/default.nix        | 4 ++--
+ pkgs/development/python-modules/sigstore/default.nix          | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tuf/default.nix b/pkgs/development/python-modules/tuf/default.nix
-index 2e36e0b3b56e..a20a1f10e0cf 100644
---- a/pkgs/development/python-modules/tuf/default.nix
-+++ b/pkgs/development/python-modules/tuf/default.nix
-@@ -2,17 +2,19 @@
-   lib,
-   buildPythonPackage,
-   ed25519,
-+  freezegun,
-   fetchFromGitHub,
-   hatchling,
-   pytestCheckHook,
-   pythonOlder,
-+  flit-core,
-   requests,
-   securesystemslib,
- }:
+diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+index 32dc3059947f..29b10ba1e85a 100644
+--- a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
++++ b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "tuf";
--  version = "5.1.0";
-+  version = "6.0.0";
+   pname = "sigstore-protobuf-specs";
+-  version = "0.4.0";
++  version = "0.3.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -21,10 +23,13 @@ buildPythonPackage rec {
-     owner = "theupdateframework";
-     repo = "python-tuf";
-     tag = "v${version}";
--    hash = "sha256-Qv9SH4ObC7bgPLd2Wu5XynBddlW6pycwLwaKhZ+l61k=";
-+    hash = "sha256-CPbZOpUYi7MWKLMj7kwTsmEkxLCf4wU7IOCcbzMkPlU=";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "sigstore_protobuf_specs";
+     inherit version;
+-    hash = "sha256-XrWiz2xAvGDrRwPqMcDfm0EKkhU70i3eWj8bT2bvCpA=";
++    hash = "sha256-yuBBtAUCYAuKYz9DwldpXQIiqU76HlEQp+x62njDnZk=";
    };
  
--  build-system = [ hatchling ];
-+  build-system = [
-+    flit-core
-+    hatchling
-+  ];
+   nativeBuildInputs = [ flit-core ];
+diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
+index 2bcc833a541a..8825a90af7d0 100644
+--- a/pkgs/development/python-modules/sigstore/default.nix
++++ b/pkgs/development/python-modules/sigstore/default.nix
+@@ -28,7 +28,7 @@
  
-   dependencies =
-     [
-@@ -34,6 +39,10 @@ buildPythonPackage rec {
-     ++ securesystemslib.optional-dependencies.pynacl
-     ++ securesystemslib.optional-dependencies.crypto;
+ buildPythonPackage rec {
+   pname = "sigstore-python";
+-  version = "3.6.1";
++  version = "3.6.2";
+   pyproject = true;
  
-+  checkInputs = [
-+    freezegun
-+  ];
-+
-   nativeCheckInputs = [
-     ed25519
-     pytestCheckHook
+   disabled = pythonOlder "3.8";
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     owner = "sigstore";
+     repo = "sigstore-python";
+     tag = "v${version}";
+-    hash = "sha256-BdVX2LWCsMx9r0bDTJjMdrvy4Hqn6hrw9wAcub0nRMk=";
++    hash = "sha256-fghieYu5TDYwJCwesXbqRiuYCaTTDZhmHWvCwSbIO6w=";
+   };
+ 
+   pythonRelaxDeps = [

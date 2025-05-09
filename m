@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-cli: 0.0.33 -> 0.0.34
-Date: Fri, 09 May 2025 15:20:38 +0000
-Message-ID: <404586.c2866968398@nixpkgs.nixlore.dev>
-In-Reply-To: <404586@nixpkgs.nixlore.dev>
-References: <404586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_compat: mark broken on darwin
+Date: Fri, 09 May 2025 15:35:03 +0000
+Message-ID: <404948.c2867016611@nixpkgs.nixlore.dev>
+In-Reply-To: <404948@nixpkgs.nixlore.dev>
+References: <404948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404586#issuecomment-2866968398
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404948#issuecomment-2867016611
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Thank you — sorry for missing.

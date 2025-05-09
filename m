@@ -1,10 +1,12 @@
-From: "SEIAROTg" <SEIAROTg@users.noreply.github.com>
+From: "SEIAROTg" <seiarotg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goshs: fix auto updating
-Date: Fri, 09 May 2025 02:36:52 +0000
-Message-ID: <405451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goshs: fix auto updating
+Date: Fri, 09 May 2025 02:36:53 +0000
+Message-ID: <405451.patch.5d29f2439c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <405451@nixpkgs.nixlore.dev>
+References: <405451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405451/commits/5d29f2439c9db2ce26ea96b16ae9d24a62925fd5
 X-GitHub-Login: SEIAROTg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 `gitUpdater` is known not to work well with `vendorHash` [1]. `nixpkgs-update` backed off here as a update script was specified [2], [3], which worked locally once `passthru.updateScript` was removed.
 
-We should see automated PRs from @r-ryantm after this.
-
 [1]: https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts
 [2]: https://github.com/nix-community/nixpkgs-update/blob/ebb24cc0d648daaf5af784b368fe7d456bd69ec7/src/Rewrite.hs#L166-L189
 [3]: https://nixpkgs-update-logs.nix-community.org/goshs/2025-05-04.log
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/goshs/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405451
-base-commit: 62cab5dbe8acde347fa5e32f67ea6e3613590b1b
+diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
+index 4e22ec4e92d2..fe05dc857dcf 100644
+--- a/pkgs/by-name/go/goshs/package.nix
++++ b/pkgs/by-name/go/goshs/package.nix
+@@ -1,7 +1,6 @@
+ {
+   buildGoModule,
+   fetchFromGitHub,
+-  gitUpdater,
+   stdenv,
+   versionCheckHook,
+   lib,
+@@ -33,8 +32,6 @@ buildGoModule (finalAttrs: {
+     "-skip=^TestGetIPv4Addr$"
+   ];
+ 
+-  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+-
+   meta = {
+     description = "Simple, yet feature-rich web server written in Go";
+     homepage = "https://goshs.de";

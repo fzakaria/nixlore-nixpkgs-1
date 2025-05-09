@@ -1,15 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomrunner: 1.9.0 -> 1.9.1
-Date: Fri, 09 May 2025 16:50:24 +0000
-Message-ID: <405438.c2867282717@nixpkgs.nixlore.dev>
-In-Reply-To: <405438@nixpkgs.nixlore.dev>
-References: <405438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {opentabletdriver,libinput}: Install quirks
+Date: Fri, 09 May 2025 16:59:32 +0000
+Message-ID: <405409.rc2082113508@nixpkgs.nixlore.dev>
+In-Reply-To: <405409.rc2080791849@nixpkgs.nixlore.dev>
+References: <405409@nixpkgs.nixlore.dev> <405409.rc2080791849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405438#issuecomment-2867282717
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405409#discussion_r2082113508
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
+> @@ -435,7 +435,10 @@ in
+>  
+>      services.xserver.modules = [ pkgs.xorg.xf86inputlibinput ];
+>  
+> -    environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
+> +    environment.systemPackages = [
+> +      pkgs.xorg.xf86inputlibinput
+> +      pkgs.libinput.out
+
+@jtojnar Is there any action I can take here to get this merged?

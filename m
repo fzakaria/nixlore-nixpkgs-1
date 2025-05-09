@@ -1,34 +1,25 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kanidm: notify -> notify-reload
-Date: Fri, 09 May 2025 23:28:12 +0000
-Message-ID: <405726.patch.a65e97ea7f49@nixpkgs.nixlore.dev>
-In-Reply-To: <405726@nixpkgs.nixlore.dev>
-References: <405726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: 1.17.1 -> 1.18.0
+Date: Fri, 09 May 2025 23:29:28 +0000
+Message-ID: <405666.rc2082627081@nixpkgs.nixlore.dev>
+In-Reply-To: <405666.patch.9f4d5af6082f@nixpkgs.nixlore.dev>
+References: <405666@nixpkgs.nixlore.dev> <405666.patch.9f4d5af6082f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405726/commits/a65e97ea7f49d76999b17c197beeebb222b7bb7c
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405666#discussion_r2082627081
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds systemd service reloading via the `notify-reload` service type.
----
- nixos/modules/services/security/kanidm.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+> @@ -44,7 +44,7 @@ in
+>  buildGoModule (finalAttrs: {
+>    inherit pname version src;
+>  
+> -  vendorHash = "sha256-v9GsTUzBYfjh6/ETBbFpN5dqMzMaOz8w39Xz1omaPJE=";
+> +  vendorHash = "sha256-hTKTTBmfMGv6I+4YbWrOt6F+qD6ysVYi+DEC1konBFk=";
 
-diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-index 67b219595458..7dadc103f84a 100644
---- a/nixos/modules/services/security/kanidm.nix
-+++ b/nixos/modules/services/security/kanidm.nix
-@@ -83,7 +83,9 @@ let
-   defaultServiceConfig = {
-     # Setting the type to notify enables additional healthchecks, ensuring units
-     # after and requiring kanidm-* wait for it to complete startup
--    Type = "notify";
-+    Type =
-+      # notify-reload adds service reloading support.
-+      if lib.versionAtLeast (lib.getVersion cfg.package) "1.6.0" then "notify-reload" else "notify";
-     BindReadOnlyPaths = [
-       "/nix/store"
-       # For healthcheck notifications
+```suggestion
+  vendorHash = "sha256-EOT/sdVINj9oO1jZHPYB3jQ+XApf9eCUKuMY0tV+vpg=";
+```

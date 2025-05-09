@@ -1,29 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mini-redis: init at 0.4.1
-Date: Fri, 09 May 2025 15:56:45 +0000
-Message-ID: <405626.rc2081980720@nixpkgs.nixlore.dev>
-In-Reply-To: <405626.patch.9a15303309de@nixpkgs.nixlore.dev>
-References: <405626@nixpkgs.nixlore.dev> <405626.patch.9a15303309de@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 15:58:00 +0000
+Message-ID: <405626.r2828856555@nixpkgs.nixlore.dev>
+In-Reply-To: <405626@nixpkgs.nixlore.dev>
+References: <405626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405626#discussion_r2081980720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405626#pullrequestreview-2828856555
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mini-redis/package.nix b/pkgs/by-name/mi/mini-redis/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
+Changes requested.
 
-```suggestion
-  meta = {
-```
+Looks good. Adding a smoke-test, a couple nits at the same time, and moving the maintainer-list update to another commit. Overall looks good though.

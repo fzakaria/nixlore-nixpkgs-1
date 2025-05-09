@@ -1,27 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awacs: unbreak, modernize
-Date: Fri, 09 May 2025 16:21:49 +0000
-Message-ID: <405314.rc2082025182@nixpkgs.nixlore.dev>
-In-Reply-To: <405314.patch.7940544efbe4@nixpkgs.nixlore.dev>
-References: <405314@nixpkgs.nixlore.dev> <405314.patch.7940544efbe4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove python = python3
+Date: Fri, 09 May 2025 16:22:06 +0000
+Message-ID: <405470.rc2082025510@nixpkgs.nixlore.dev>
+In-Reply-To: <405470.patch.03432cd21822@nixpkgs.nixlore.dev>
+References: <405470@nixpkgs.nixlore.dev> <405470.patch.03432cd21822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405314#discussion_r2082025182
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405470#discussion_r2082025510
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awacs/default.nix b/pkgs/development/python-modules/awacs/default.nix
-> @@ -3,30 +3,32 @@
-> [...]
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10309,7 +10310,7 @@ self: super: with self; {
+>    openapi3 = callPackage ../development/python-modules/openapi3 { };
 >  
->    pythonImportsCheck = [ "awacs" ];
->  
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
->    meta = with lib; {
+>    openbabel-bindings = callPackage ../development/python-modules/openbabel-bindings {
+> -    openbabel = callPackage ../development/libraries/openbabel { inherit (self) python; };
+> +    openbabel = pkgs.openbabel.override { python3 = self.python; };
 
-removing this with lib would be good while your modernizing
+```suggestion
+    openbabel = pkgs.openbabel.override { python3 = python; };
+```
+
+The `self` here should be redundant.

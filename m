@@ -1,59 +1,90 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] pdftoipe: 7.2.24.1 -> 7.2.29.1
-Date: Fri, 09 May 2025 16:40:55 +0000
-Message-ID: <405646.patch.59c5d6afbd03@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] python312Packages.python-poppler: patch to fix build with latest Poppler
+Date: Fri, 09 May 2025 16:40:56 +0000
+Message-ID: <405646.patch.8898e0eb6db6@nixpkgs.nixlore.dev>
 In-Reply-To: <405646@nixpkgs.nixlore.dev>
 References: <405646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405646/commits/59c5d6afbd038f697ae593f51675994ab0d50755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405646/commits/8898e0eb6db64bbe1fc8da048c6b55db1d009d76
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build with latest Poppler.
 ---
- pkgs/by-name/pd/pdftoipe/package.nix | 22 ++--------------------
- 1 file changed, 2 insertions(+), 20 deletions(-)
+ .../python-modules/python-poppler/default.nix |  5 ++-
+ .../python-poppler/poppler-25.patch           | 39 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-poppler/poppler-25.patch
 
-diff --git a/pkgs/by-name/pd/pdftoipe/package.nix b/pkgs/by-name/pd/pdftoipe/package.nix
-index 70e3fc58f3d9..3f4219e83d20 100644
---- a/pkgs/by-name/pd/pdftoipe/package.nix
-+++ b/pkgs/by-name/pd/pdftoipe/package.nix
-@@ -9,33 +9,15 @@
+diff --git a/pkgs/development/python-modules/python-poppler/default.nix b/pkgs/development/python-modules/python-poppler/default.nix
+index d817dccfae79..d505bf39af50 100644
+--- a/pkgs/development/python-modules/python-poppler/default.nix
++++ b/pkgs/development/python-modules/python-poppler/default.nix
+@@ -4,10 +4,8 @@
+   fetchPypi,
+   pythonOlder,
+   pytestCheckHook,
+-  setuptools,
+   meson-python,
+   ninja,
+-  meson,
+   poppler,
+   pkg-config,
+   pybind11,
+@@ -29,6 +27,9 @@ buildPythonPackage rec {
+   patches = [
+     # Prevent Meson from downloading pybind11, use system version instead
+     ./use_system_pybind11.patch
++    # Fix build with Poppler 25.01+
++    # See: https://github.com/cbrunet/python-poppler/pull/92
++    ./poppler-25.patch
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "pdftoipe";
--  version = "7.2.24.1";
-+  version = "7.2.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "otfried";
-     repo = "ipe-tools";
-     rev = "v${version}";
--    hash = "sha256-jlrjrjzZQo79CKMySayhCm1dqLh89wOQuXrXa2aqc0k=";
-+    hash = "sha256-6FI0ZLRrDmNFAKyht7hB94MsCy+TasD6Mb/rx6sdCdg=";
-   };
- 
--  patches = [
--    # Fix build with poppler > 22.03.0
--    # https://github.com/otfried/ipe-tools/pull/48
--    (fetchpatch {
--      url = "https://github.com/otfried/ipe-tools/commit/14335180432152ad094300d0afd00d8e390469b2.patch";
--      hash = "sha256-V3FmwG3bR6io/smxjasFJ5K0/u8RSFfdUX41ClGXhFc=";
--      stripLen = 1;
--      name = "poppler_fix_build_48.patch";
--    })
--    # https://github.com/otfried/ipe-tools/pull/55
--    (fetchpatch {
--      url = "https://github.com/otfried/ipe-tools/commit/65586fcd9cc39e482ae5a9abdb6f4932d9bb88c4.patch";
--      hash = "sha256-qr1AQyWHz1e2a65m05xSHFnP6oSP6qSmMVekNk2flRc=";
--      stripLen = 1;
--      name = "poppler_fix_build_55.patch";
--    })
--  ];
--
-   sourceRoot = "${src.name}/pdftoipe";
- 
-   nativeBuildInputs = [ pkg-config ];
+   build-system = [ meson-python ];
+diff --git a/pkgs/development/python-modules/python-poppler/poppler-25.patch b/pkgs/development/python-modules/python-poppler/poppler-25.patch
+new file mode 100644
+index 000000000000..218dc60883f8
+--- /dev/null
++++ b/pkgs/development/python-modules/python-poppler/poppler-25.patch
+@@ -0,0 +1,39 @@
++diff --git a/src/cpp/image.cpp b/src/cpp/image.cpp
++index 725359b..91131f4 100644
++--- a/src/cpp/image.cpp
+++++ b/src/cpp/image.cpp
++@@ -102,7 +102,11 @@ PYBIND11_MODULE(image, m)
++         .def(py::init<int, int, image::format_enum>(), py::arg("iwidth"), py::arg("iheight"), py::arg("iformat"))
++         .def("bytes_per_row", &image::bytes_per_row)
++         // .def("const_data", &image::const_data)
+++#if HAS_VERSION(25, 1)
+++        .def("copy", &image::copy)
+++#else
++         .def("copy", &image::copy, py::arg("rect") = rect())
+++#endif
++         .def("data", &data)
++         .def("set_data", &set_data)
++         .def("format", &image::format)
++diff --git a/src/poppler/image.py b/src/poppler/image.py
++index a8c27e2..0a6834c 100644
++--- a/src/poppler/image.py
+++++ b/src/poppler/image.py
++@@ -16,7 +16,6 @@
++ # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
++ 
++ from poppler.cpp import image
++-from poppler.rectangle import Rectangle
++ 
++ 
++ class Image:
++@@ -47,8 +46,8 @@ def bytes_per_row(self):
++     def const_data(self):
++         return self._image.data()
++ 
++-    def copy(self, rect=None):
++-        image = self._image.copy(rect or Rectangle()._rect)
+++    def copy(self):
+++        image = self._image.copy()
++         return Image.from_object(image)
++ 
++     @property

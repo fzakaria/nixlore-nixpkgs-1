@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_093/100]_glycin-loaders:_1.2.rc_=E2=86=92_1.2.0?=
-Date: Fri, 09 May 2025 02:52:36 +0000
-Message-ID: <405453.patch.ec01f9109706@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_094/100]_gnome-clocks:_48.beta_=E2=86=92_48.0?=
+Date: Fri, 09 May 2025 02:52:37 +0000
+Message-ID: <405453.patch.9b0119d276b2@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/ec01f910970609c7d1c9f24953352e9d071736fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/9b0119d276b29c4bfcb5515cbfab889b6d7ab4d5
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/1.2.rc...1.2.0
+https://gitlab.gnome.org/GNOME/gnome-clocks/-/compare/48.beta...48.0
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gl/glycin-loaders/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-clocks/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-index f69cfaef6b6c..dff2d750a8e9 100644
---- a/pkgs/by-name/gl/glycin-loaders/package.nix
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/by-name/gn/gnome-clocks/package.nix b/pkgs/by-name/gn/gnome-clocks/package.nix
+index a7755897af9f..f27bdc255fbd 100644
+--- a/pkgs/by-name/gn/gnome-clocks/package.nix
++++ b/pkgs/by-name/gn/gnome-clocks/package.nix
+@@ -26,11 +26,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glycin-loaders";
--  version = "1.2.rc";
-+  version = "1.2.0";
+   pname = "gnome-clocks";
+-  version = "48.beta";
++  version = "48.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-n9kqQEdMIJzUA75GBL1cT42jah6mXnuG0D3KPx7bxhE=";
-+    hash = "sha256-FqtKSDmGOe9wHHw+J6LTEHWzDg3K8/FlLJB7GI9CkNA=";
+     url = "mirror://gnome/sources/gnome-clocks/${lib.versions.major finalAttrs.version}/gnome-clocks-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-D4+4bBDxcjdMVpqTrshlv2DO5R6f5HuLOzhVrODiIr4=";
++    hash = "sha256-YW7h+3UwCx8muXZiGelUdRNgyg+g9JExG8+DvzgIfGI=";
    };
  
-   patches = [
+   nativeBuildInputs = [

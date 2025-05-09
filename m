@@ -1,19 +1,19 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: frigate: 0.15.1 doesn't work with Frigate+
-Date: Thu, 08 May 2025 21:50:22 +0000
-Message-ID: <402813.c2864421805@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 00:02:36 +0000
+Message-ID: <402813.c2864725053@nixpkgs.nixlore.dev>
 In-Reply-To: <402813@nixpkgs.nixlore.dev>
 References: <402813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402813#issuecomment-2864421805
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402813#issuecomment-2864725053
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clearing the cache dir on startup even came a month earlier in d594ccbfd3b63e485b6cc32088ad8b8ee898e7e1
+Reported upstream in https://github.com/blakeblackshear/frigate/discussions/18129.
 
-But that's the same behavior like their official Docker container, that's why I implemented it back then.
+They promptly committed a workaround in https://github.com/blakeblackshear/frigate/pull/18117/commits/290da87075af179a4f077ca3a6df6feee4644caa
 
-I just invested in a year of Frigate+ and will take a look :D
+Will commit an update to the NixOS module shortly.

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ttrei" <ttrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nexia: 2.8.0 -> 2.10.0
-Date: Fri, 09 May 2025 20:35:44 +0000
-Message-ID: <405627.merged.1746822944@nixpkgs.nixlore.dev>
-In-Reply-To: <405627@nixpkgs.nixlore.dev>
-References: <405627@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vimPlugins.avante-nvim_0.0.23_=E2=86=92_lat?= =?utf-8?q?est_revision?=
+Date: Fri, 09 May 2025 20:36:53 +0000
+Message-ID: <405588.c2867823797@nixpkgs.nixlore.dev>
+In-Reply-To: <405588@nixpkgs.nixlore.dev>
+References: <405588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405627
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405588#issuecomment-2867823797
+X-GitHub-Login: ttrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7c7c9d09ee9473ad197d4759e12da2d796b26fa.
+You should add `extraArgs = [ "--version=branch" ];` to the update script to avoid reverting back to the tagged release.
+E.g.:
+https://github.com/NixOS/nixpkgs/blob/9cc7df71a71b700fd3515bdc7c28dae2b53be860/pkgs/applications/editors/vim/plugins/non-generated/nvim-spectre/default.nix#L48

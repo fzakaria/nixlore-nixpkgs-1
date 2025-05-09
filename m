@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-blueprint: 0.10.8 -> 0.10.9
-Date: Fri, 09 May 2025 07:09:47 +0000
-Message-ID: <405495.patch.1cee16ec8fc2@nixpkgs.nixlore.dev>
-In-Reply-To: <405495@nixpkgs.nixlore.dev>
-References: <405495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openclonk: drop non-mandatory dependency libXrandr
+Date: Fri, 09 May 2025 07:17:09 +0000
+Message-ID: <405496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405495/commits/1cee16ec8fc2e53d9c7e1c95810ded28ca03782d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405496
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-blueprint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The underlying missing libX11 dependency was solved by #403479.
 
-diff --git a/pkgs/by-name/go/go-blueprint/package.nix b/pkgs/by-name/go/go-blueprint/package.nix
-index 9b48a875ffbb..571919bd8aae 100644
---- a/pkgs/by-name/go/go-blueprint/package.nix
-+++ b/pkgs/by-name/go/go-blueprint/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "go-blueprint";
--  version = "0.10.8";
-+  version = "0.10.9";
- 
-   src = fetchFromGitHub {
-     owner = "Melkeydev";
-     repo = "go-blueprint";
-     rev = "v${version}";
--    hash = "sha256-oEp+qMWN2SIW9MBVbfk72Ogu9nbuR++YsTeRpbbQ2LY=";
-+    hash = "sha256-5xVmMHQE0Jl15ZZnmvJQDUsCBfMaE5hWUighUdfoN/g=";
-   };
- 
-   ldflags = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405496
+base-commit: d4772daf5fa349ab1125c910237593d2730e7f24

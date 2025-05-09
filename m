@@ -1,47 +1,90 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mirrorbits: 0.5.1 -> 0.6
-Date: Fri, 09 May 2025 00:40:41 +0000
-Message-ID: <405424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mirrorbits: 0.5.1 -> 0.6
+Date: Fri, 09 May 2025 00:40:42 +0000
+Message-ID: <405424.patch.73c3db4c42de@nixpkgs.nixlore.dev>
+In-Reply-To: <405424@nixpkgs.nixlore.dev>
+References: <405424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405424/commits/73c3db4c42ded923761ac0f6f79e2f45f2821f3c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/etix/mirrorbits/compare/v0.5.1...v0.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/mirrorbits/package.nix | 32 +++++++++++---------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405424
-base-commit: e8702b6cd2c48adac6944872781e556e87fcc1d7
+diff --git a/pkgs/by-name/mi/mirrorbits/package.nix b/pkgs/by-name/mi/mirrorbits/package.nix
+index a5d8bc041b7f..a542f022655f 100644
+--- a/pkgs/by-name/mi/mirrorbits/package.nix
++++ b/pkgs/by-name/mi/mirrorbits/package.nix
+@@ -2,34 +2,30 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  fetchpatch,
+   pkg-config,
+   zlib,
+   geoip,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "mirrorbits";
+-  version = "0.5.1";
++  version = "0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "etix";
+     repo = "mirrorbits";
+-    rev = "v${version}";
+-    hash = "sha256-Ta3+Y3P74cvx09Z4rB5ObgBZtfF4grVgyeZ57yFPlGM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-99eOfVSlGIEzNm+0gI/y0+UPd+dnZiGzaHlkqUNtO1U=";
+   };
+ 
+-  vendorHash = null;
++  postPatch = ''
++    rm -rf vendor
++  '';
+ 
+-  patches = [
+-    # Add Go Modules support
+-    (fetchpatch {
+-      url = "https://github.com/etix/mirrorbits/commit/955a8b2e1aacea1cae06396a64afbb531ceb36d4.patch";
+-      hash = "sha256-KJgj3ynnjjiXG5qsUmzBiMjGEwfvM/9Ap+ZgUdhclik=";
+-    })
+-  ];
++  vendorHash = "sha256-cdD9RvOtgN/SHtgrtrucnUI+nnO/FabUyPRdvgoL44o=";
+ 
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     zlib
+     geoip
+@@ -42,8 +38,8 @@ buildGoModule rec {
+     "-w"
+   ];
+ 
+-  meta = with lib; {
+-    description = "geographical download redirector for distributing files efficiently across a set of mirrors";
++  meta = {
++    description = "Geographical download redirector for distributing files efficiently across a set of mirrors";
+     homepage = "https://github.com/etix/mirrorbits";
+     longDescription = ''
+       Mirrorbits is a geographical download redirector written in Go for
+@@ -53,8 +49,8 @@ buildGoModule rec {
+       the distribution of large-scale Open-Source projects with a lot
+       of traffic.
+     '';
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fpletz ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fpletz ];
+     mainProgram = "mirrorbits";
+   };
+-}
++})

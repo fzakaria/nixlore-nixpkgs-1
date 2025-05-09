@@ -1,49 +1,19 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factoriolab: 3.13.3 -> 3.13.4
-Date: Fri, 09 May 2025 16:41:09 +0000
-Message-ID: <405545.c2867220163@nixpkgs.nixlore.dev>
-In-Reply-To: <405545@nixpkgs.nixlore.dev>
-References: <405545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/playwright-python: fix text to look for
+Date: Fri, 09 May 2025 16:41:19 +0000
+Message-ID: <405196.r2829030368@nixpkgs.nixlore.dev>
+In-Reply-To: <405196@nixpkgs.nixlore.dev>
+References: <405196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405545#issuecomment-2867220163
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405196#pullrequestreview-2829030368
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Tested and can confirm it fixes the test. Thanks!
 
-Command: `nixpkgs-review pr 405545`
-
-Logs: https://github.com/PatrickDaG/nixpkgs-review-gha/actions/runs/14933502760
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- factoriolab
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- factoriolab
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- factoriolab
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- factoriolab
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>

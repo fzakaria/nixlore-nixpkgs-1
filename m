@@ -1,34 +1,28 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
-Date: Fri, 09 May 2025 10:28:23 +0000
-Message-ID: <395656.rc2081400798@nixpkgs.nixlore.dev>
-In-Reply-To: <395656.rc2076861163@nixpkgs.nixlore.dev>
-References: <395656@nixpkgs.nixlore.dev> <395656.rc2076861163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yutto: 2.0.2 -> 2.0.3
+Date: Fri, 09 May 2025 10:39:12 +0000
+Message-ID: <395820.r2827856125@nixpkgs.nixlore.dev>
+In-Reply-To: <395820@nixpkgs.nixlore.dev>
+References: <395820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#discussion_r2081400798
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395820#pullrequestreview-2827856125
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +  postInstall = ''
-> +    rm $out/bin/betterctl
-> +    chmod +x $out/share/better-control/better_control.py
-> +    patchShebangs --build $out/bin
-> +    substituteInPlace $out/bin/better-control \
-> +      --replace-fail "python3" ""
-> +    substituteInPlace $out/bin/control \
-> +      --replace-fail "python3" ""
+Approved.
 
-This is the error I get when I remove the `substituteInPlace`
+### `x86_64-linux`
 
-```
-./result/bin/better-control
-  File "/nix/store/sy7jhji9hrph8ilcl22dhrkvwi1ifkw1-better-control-v6.11.4/share/better-control/better_control.py", line 1
-    ELF
-SyntaxError: source code cannot contain null bytes
-```
+  :white_check_mark: 6 packages built:
+
+- biliass (python312Packages.biliass)
+- biliass.dist (python312Packages.biliass.dist)
+- python313Packages.biliass
+- python313Packages.biliass.dist
+- yutto
+- yutto.dist
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

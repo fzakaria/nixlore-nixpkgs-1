@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/84] home-assistant: 2025.4.4 -> 2025.5.0
-Date: Fri, 09 May 2025 12:28:28 +0000
-Message-ID: <404653.merged.1746793708@nixpkgs.nixlore.dev>
-In-Reply-To: <404653@nixpkgs.nixlore.dev>
-References: <404653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmw: disable asan and ubsan from subproject, add `gettext` for Darwin
+Date: Fri, 09 May 2025 12:29:40 +0000
+Message-ID: <404929.c2866369169@nixpkgs.nixlore.dev>
+In-Reply-To: <404929@nixpkgs.nixlore.dev>
+References: <404929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404653
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404929#issuecomment-2866369169
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33949e56e5d67374ca143da77bcc8ab994c4a2e6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404929`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rmw

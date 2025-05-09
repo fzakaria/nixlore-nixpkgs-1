@@ -1,34 +1,133 @@
-From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.zram-generator: fix test
-Date: Fri, 09 May 2025 11:13:32 +0000
-Message-ID: <405542.patch.a40156de6b84@nixpkgs.nixlore.dev>
-In-Reply-To: <405542@nixpkgs.nixlore.dev>
-References: <405542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal: set SOURCE_DATE_EPOCH if the file exists
+Date: Fri, 09 May 2025 11:14:20 +0000
+Message-ID: <405533.c2866158514@nixpkgs.nixlore.dev>
+In-Reply-To: <405533@nixpkgs.nixlore.dev>
+References: <405533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405542/commits/a40156de6b84f43a59e7db437eca2216637cd4f1
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405533#issuecomment-2866158514
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/zram-generator.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/zram-generator.nix b/nixos/tests/zram-generator.nix
-index 46414efee4b3..5f6432a78857 100644
---- a/nixos/tests/zram-generator.nix
-+++ b/nixos/tests/zram-generator.nix
-@@ -38,9 +38,9 @@
-     machine.wait_for_unit("systemd-zram-setup@zram0.service")
-     machine.wait_for_unit("systemd-zram-setup@zram1.service")
-     zram = machine.succeed("zramctl --noheadings --raw")
--    swap = machine.succeed("swapon --show --noheadings")
-+    swap = machine.succeed("swapon --show --noheadings --raw")
-     for i in range(2):
-         assert f"/dev/zram{i} lz4 10M" in zram
--        assert f"/dev/zram{i} partition  10M" in swap
-+        assert f"/dev/zram{i} partition 10M" in swap
-   '';
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405533`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- ahk_x11
+- ameba
+- amqpcat
+- blahaj
+- collision
+- crystal (crystal_1_15)
+- crystal.bin (crystal_1_15.bin)
+- crystal.lib (crystal_1_15.lib)
+- crystal2nix
+- crystal_1_14
+- crystal_1_14.bin
+- crystal_1_14.lib
+- crystalline
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- rtfm
+- shards
+- thicket
+- tmuxPlugins.fingers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- ahk_x11
+- ameba
+- amqpcat
+- blahaj
+- collision
+- crystal (crystal_1_15)
+- crystal.bin (crystal_1_15.bin)
+- crystal.lib (crystal_1_15.lib)
+- crystal2nix
+- crystal_1_14
+- crystal_1_14.bin
+- crystal_1_14.lib
+- crystalline
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- rtfm
+- shards
+- thicket
+- tmuxPlugins.fingers
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 21 packages built:
+
+- ameba
+- amqpcat
+- blahaj
+- crystal (crystal_1_15)
+- crystal.bin (crystal_1_15.bin)
+- crystal.lib (crystal_1_15.lib)
+- crystal2nix
+- crystal_1_14
+- crystal_1_14.bin
+- crystal_1_14.lib
+- crystalline
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- shards
+- thicket
+- tmuxPlugins.fingers
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 21 packages built:
+
+- ameba
+- amqpcat
+- blahaj
+- crystal (crystal_1_15)
+- crystal.bin (crystal_1_15.bin)
+- crystal.lib (crystal_1_15.lib)
+- crystal2nix
+- crystal_1_14
+- crystal_1_14.bin
+- crystal_1_14.lib
+- crystalline
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- shards
+- thicket
+- tmuxPlugins.fingers

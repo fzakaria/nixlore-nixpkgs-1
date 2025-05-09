@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] holo-daemon: init at 0.7.0, holo-cli: init at 0.5.0
-Date: Fri, 09 May 2025 08:36:25 +0000
-Message-ID: <402789.rc2081207074@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 08:40:30 +0000
+Message-ID: <402789.rc2081214912@nixpkgs.nixlore.dev>
 In-Reply-To: <402789.rc2081147053@nixpkgs.nixlore.dev>
 References: <402789@nixpkgs.nixlore.dev> <402789.rc2081147053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402789#discussion_r2081207074
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402789#discussion_r2081214912
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.all;
 > +    badPlatforms = lib.platforms.darwin;
 
-> `badPlatforms` for `holo-daemon` kinda makes more sense?
-
-If `holo-daemon` builds only for Linux, we'd have to add all non-Linux platforms to `badPlatforms`, so it's easier to just set which platforms it does build for, instead. In this case, just Linux.
+ooh, ok
+check me, nixpkgs only build on linux and or darwin (macOS)?

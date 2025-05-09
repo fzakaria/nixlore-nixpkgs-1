@@ -1,8 +1,8 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] proxsuite: 0.6.7 -> 0.7.2, aligator: 0.12.0 -> 0.13.0, jrl-cmakemodules: 0-unstable-2025-01-29 -> 0-unstable-2025-05-21
-Date: Fri, 09 May 2025 08:51:39 +0000
-Message-ID: <403612.closed.1746780699@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 08:53:18 +0000
+Message-ID: <403612.reopened.1746780798@nixpkgs.nixlore.dev>
 In-Reply-To: <403612@nixpkgs.nixlore.dev>
 References: <403612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

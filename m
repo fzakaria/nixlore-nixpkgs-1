@@ -1,34 +1,31 @@
-From: "grosheth" <grosheth@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gysmo: init at 0.2.0
-Date: Fri, 09 May 2025 13:17:07 +0000
-Message-ID: <404903.c2866503144@nixpkgs.nixlore.dev>
-In-Reply-To: <404903@nixpkgs.nixlore.dev>
-References: <404903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-discord: init mautrix-discord module
+Date: Fri, 09 May 2025 13:37:25 +0000
+Message-ID: <404871.rc2081717073@nixpkgs.nixlore.dev>
+In-Reply-To: <404871.patch.136d3d5cb1ac@nixpkgs.nixlore.dev>
+References: <404871@nixpkgs.nixlore.dev> <404871.patch.136d3d5cb1ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404903#issuecomment-2866503144
-X-GitHub-Login: grosheth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404871#discussion_r2081717073
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried multiple time to nix fmt and it either formats it weird like this:
-```
-{ lib
-, fetchFromGitHub
-, buildGoModule
-,
-}:
-...
-```
-or exactly like I have now when in one line.
+> diff --git a/nixos/modules/services/matrix/mautrix-discord.nix b/nixos/modules/services/matrix/mautrix-discord.nix
+> @@ -0,0 +1,324 @@
+> [...]
+> +        ${pkgs.yq}/bin/yq -s '.[0].appservice.as_token = .[1].as_token
+> +          | .[0].appservice.hs_token = .[1].hs_token
+> +          | .[0]' \
+> +          '${settingsFile}' '${registrationFile}' > '${settingsFile}.tmp'
+> +        mv '${settingsFile}.tmp' '${settingsFile}'
+> +
+> +        umask $old_umask
+> +      '';
 
-I don't think the first result is actually correct, what i am doing wrong with nix fmt? @NixOS/nix-formatting
+So, the other option here is to do an envsubst like I'm trying to do in the meowlnir service: https://github.com/NixOS/nixpkgs/pull/389114/files#diff-f4f9ef04020c1a34e25e3c790873c1b5fa8cf6576cbcad5f1de2d6230be3ae59R210-R225
 
-I ran this
-```
-nix fmt ../work/nixpkgs/pkgs/by-name/gy/gysmo/package.nix
+The benefit is that it makes it easy to use the as_token for double-puppetting (https://docs.mau.fi/bridges/general/double-puppeting.html#automatically)
 
-../work/nixpkgs/pkgs/by-name/gy/gysmo/package.nix
-1 / 1 have been reformatted
-```
+(https://github.com/nevarro-space/infrastructure/blob/master/nixos/modules/services/matrix/mautrix-discord.nix is what I'm using for context)

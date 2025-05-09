@@ -1,47 +1,40 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ventoy*: mark unfree, mark insecure
-Date: Fri, 09 May 2025 11:24:19 +0000
-Message-ID: <405547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ventoy*: mark unfree, mark insecure
+Date: Fri, 09 May 2025 11:24:20 +0000
+Message-ID: <405547.patch.05ad39b57b0f@nixpkgs.nixlore.dev>
+In-Reply-To: <405547@nixpkgs.nixlore.dev>
+References: <405547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405547/commits/05ad39b57b0f548d15ba2c7d896a0e0f500b42ae
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #404663
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/ventoy/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405547
-base-commit: 6cfce1c42210efb931e7e19e1070adec0d1251e8
+diff --git a/pkgs/by-name/ve/ventoy/package.nix b/pkgs/by-name/ve/ventoy/package.nix
+index af5c8f3f95c6..e6e97b1cddde 100644
+--- a/pkgs/by-name/ve/ventoy/package.nix
++++ b/pkgs/by-name/ve/ventoy/package.nix
+@@ -213,7 +213,16 @@ stdenv.mkDerivation (finalAttrs: {
+       800+ image files are tested.  90%+ distros in DistroWatch supported.
+     '';
+     changelog = "https://www.ventoy.net/doc_news.html";
+-    license = lib.licenses.gpl3Plus;
++    knownVulnerabilities = [
++      ''
++        Ventoy uses binary blobs which can't be trusted to be free of malware or compliant to their licenses.
++        https://github.com/NixOS/nixpkgs/issues/404663
++        See the following Issues for context:
++        https://github.com/ventoy/Ventoy/issues/2795
++        https://github.com/ventoy/Ventoy/issues/3224
++      ''
++    ];
++    license = lib.licenses.unfree;
+     mainProgram = "ventoy";
+     maintainers = with lib.maintainers; [
+       johnrtitor

@@ -1,51 +1,45 @@
-From: "Emery Hemingway" <emery@slow.janky.email>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireplumber: add withSystemd option
-Date: Fri, 09 May 2025 14:09:21 +0000
-Message-ID: <405594.patch.64e7cfb3232d@nixpkgs.nixlore.dev>
-In-Reply-To: <405594@nixpkgs.nixlore.dev>
-References: <405594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.jsaddle-warp: fix installPhase
+Date: Fri, 09 May 2025 14:09:58 +0000
+Message-ID: <405595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405594/commits/64e7cfb3232d17f16a1bd5b51785a4e90594576e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405595
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/wireplumber.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-index d3f60a42cf7e..f57cf27297a9 100644
---- a/pkgs/development/libraries/pipewire/wireplumber.nix
-+++ b/pkgs/development/libraries/pipewire/wireplumber.nix
-@@ -16,6 +16,7 @@
-   # runtime deps
-   glib,
-   systemd,
-+  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
-   lua5_4,
-   pipewire,
-   # options
-@@ -68,17 +69,17 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     glib
--    systemd
-     lua5_4
-     pipewire
--  ];
-+  ] ++ lib.optional withSystemd systemd;
- 
-   mesonFlags = [
-     (lib.mesonBool "system-lua" true)
-     (lib.mesonEnable "elogind" false)
-     (lib.mesonEnable "doc" enableDocs)
-     (lib.mesonEnable "introspection" enableGI)
--    (lib.mesonBool "systemd-system-service" true)
-+    (lib.mesonEnable "systemd" withSystemd)
-+    (lib.mesonBool "systemd-system-service" withSystemd)
-     (lib.mesonOption "systemd-system-unit-dir" "${placeholder "out"}/lib/systemd/system")
-     (lib.mesonOption "sysconfdir" "/etc")
-   ];
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405595
+base-commit: 651cc87d72c2e7ce0b77149f446422a65dff6571

@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_gtk4:_4.17.5_=E2=86=92_4.17.6?=
-Date: Fri, 09 May 2025 02:52:17 +0000
-Message-ID: <405453.patch.f2a3cc1abeed@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_075/100]_gobject-introspection:_1.83.2_=E2=86=92_1.83.4?=
+Date: Fri, 09 May 2025 02:52:18 +0000
+Message-ID: <405453.patch.1fa3dc23f896@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/f2a3cc1abeeda8ceae7351a48047a5156652f2bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/1fa3dc23f89609b68483a268021e4075fbe739da
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/4.17.5...4.17.6
+https://gitlab.gnome.org/GNOME/gobject-introspection/-/compare/1.83.2...1.83.4
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gtk/4.x.nix | 4 ++--
+ pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index 918500730456..acb28d668626 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -68,7 +68,7 @@ in
- 
+diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+index f358a273fd4b..10a740fc321f 100644
+--- a/pkgs/development/libraries/gobject-introspection/default.nix
++++ b/pkgs/development/libraries/gobject-introspection/default.nix
+@@ -43,7 +43,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk4";
--  version = "4.17.5";
-+  version = "4.17.6";
+   pname = "gobject-introspection";
+-  version = "1.83.2";
++  version = "1.83.4";
  
-   outputs = [
-     "out"
-@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
+   # by pygobject3 (and maybe others), but it's only searched in $out
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor finalAttrs.version}/gtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-euurG2MEE1zXEQURqPzqPQe6EmHGGxAuT8lfDcv82k8=";
-+    hash = "sha256-366boSY/hK+oOklNsu0UxzksZ4QLZzC/om63n94eE6E=";
+     url = "mirror://gnome/sources/gobject-introspection/${lib.versions.majorMinor finalAttrs.version}/gobject-introspection-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-igRCUX1NeT5Exky+ydKE33HJTxnmQJp14hej2Cvajq4=";
++    hash = "sha256-hvAuaJ/03zYrLQ8KmswmKs5dw+cckHi9umkkZ0ghOFU=";
    };
  
-   depsBuildBuild = [
+   patches =

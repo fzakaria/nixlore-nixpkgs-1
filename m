@@ -1,58 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hyprland: 0.48.1 -> 0.49.0
-Date: Fri, 09 May 2025 14:23:27 +0000
-Message-ID: <405365.c2866753792@nixpkgs.nixlore.dev>
-In-Reply-To: <405365@nixpkgs.nixlore.dev>
-References: <405365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-api-proxy: 1.0.16 -> 1.0.20
+Date: Fri, 09 May 2025 14:25:32 +0000
+Message-ID: <405166.c2866759484@nixpkgs.nixlore.dev>
+In-Reply-To: <405166@nixpkgs.nixlore.dev>
+References: <405166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405365#issuecomment-2866753792
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405166#issuecomment-2866759484
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405365`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- hyprlandPlugins.hycov
-- hyprlandPlugins.hyprfocus
-
-  :x: 12 packages failed to build:
-
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-
-  :white_check_mark: 13 packages built:
-
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- waybar
-- xdg-desktop-portal-hyprland
-- zoom-us
+"/usr/lib/dde-api-proxy/dbus-proxy/dde-api-dbus-proxy-v1" in `misc/systemd/system/dde-api-dbus-proxy-v1.service` and `misc/systemd/user/dde-api-dbus-proxy-v1.service`, should replace to "$out/lib/dde-api-proxy/dbus-proxy/dde-api-dbus-proxy-v1"

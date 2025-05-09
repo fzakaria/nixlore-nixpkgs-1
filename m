@@ -1,137 +1,15 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ruff: 0.11.8 -> 0.11.9, exclude ty crate tests
-Date: Fri, 09 May 2025 18:51:08 +0000
-Message-ID: <405660.c2867610277@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 18:53:13 +0000
+Message-ID: <405660.c2867613697@nixpkgs.nixlore.dev>
 In-Reply-To: <405660@nixpkgs.nixlore.dev>
 References: <405660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660#issuecomment-2867610277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660#issuecomment-2867613697
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405660`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- private-gpt
-- private-gpt.dist
-- python312Packages.ifcopenshell
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.ifcopenshell
-
-  :x: 2 packages failed to build:
-
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-
-  :white_check_mark: 98 packages built:
-
-- aider-chat (python312Packages.aider-chat)
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist (python312Packages.aider-chat.dist)
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- litellm
-- litellm.dist
-- maigret
-- maigret.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- openapi-python-client
-- openapi-python-client.dist
-- oterm
-- oterm.dist
-- python312Packages.banks
-- python312Packages.banks.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- python312Packages.mcp
-- python312Packages.mcp.dist
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.mypy-boto3-builder
-- python312Packages.mypy-boto3-builder.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.pytest-ruff
-- python312Packages.pytest-ruff.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.reflex
-- python312Packages.reflex-chakra
-- python312Packages.reflex-chakra.dist
-- python312Packages.reflex.dist
-- python312Packages.ruff
-- python312Packages.ruff.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- python313Packages.banks
-- python313Packages.banks.dist
-- python313Packages.gradio
-- python313Packages.gradio.dist
-- python313Packages.litellm
-- python313Packages.litellm.dist
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.mcp
-- python313Packages.mcp.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.mypy-boto3-builder
-- python313Packages.mypy-boto3-builder.dist
-- python313Packages.pyhanko
-- python313Packages.pyhanko.dist
-- python313Packages.pytest-examples
-- python313Packages.pytest-examples.dist
-- python313Packages.pytest-ruff
-- python313Packages.pytest-ruff.dist
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-ruff.dist
-- python313Packages.reflex
-- python313Packages.reflex-chakra
-- python313Packages.reflex-chakra.dist
-- python313Packages.reflex.dist
-- python313Packages.ruff
-- python313Packages.ruff.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.xhtml2pdf
-- python313Packages.xhtml2pdf.dist
-- python313Packages.xsdata
-- python313Packages.xsdata.dist
-- ruff
-- vectorcode
-- vectorcode.dist
-- vscode-extensions.charliermarsh.ruff
-- vunnel
-- vunnel.dist
+The failure of `smolagents` on `aarch64-darwin` matches the same failure for `x86_64-darwin` [here](https://hydra.nixos.org/build/296857639), so it seems this update has no effect thereupon.

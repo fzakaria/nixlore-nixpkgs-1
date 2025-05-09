@@ -1,15 +1,17 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hello
-Date: Fri, 09 May 2025 10:10:41 +0000
-Message-ID: <405518.c2865977842@nixpkgs.nixlore.dev>
-In-Reply-To: <405518@nixpkgs.nixlore.dev>
-References: <405518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick_light: disable libraqm
+Date: Fri, 09 May 2025 10:11:29 +0000
+Message-ID: <405517.r2827793872@nixpkgs.nixlore.dev>
+In-Reply-To: <405517@nixpkgs.nixlore.dev>
+References: <405517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405518#issuecomment-2865977842
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405517#pullrequestreview-2827793872
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey there, this is an issue tracker, you are welcome to connect with other NixOS enjoyers in our community spaces! https://nixos.org/community
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

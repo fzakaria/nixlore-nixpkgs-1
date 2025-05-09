@@ -1,55 +1,47 @@
-From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
+From: "Krsnik" <Krsnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] anytype: 0.46.4 -> 0.46.5
-Date: Fri, 09 May 2025 20:12:51 +0000
-Message-ID: <405704.patch.9e58ed7ba759@nixpkgs.nixlore.dev>
-In-Reply-To: <405704@nixpkgs.nixlore.dev>
-References: <405704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.skidl: added missing dependency
+Date: Fri, 09 May 2025 20:16:22 +0000
+Message-ID: <405705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405704/commits/9e58ed7ba759d81c98f033b7f5eba21ca68f53b0
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405705
+X-GitHub-Login: Krsnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Additionally, updated the metadata.
 
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 2416d1851377..014f7cb9aaef 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -13,27 +13,27 @@
- 
- let
-   pname = "anytype";
--  version = "0.46.4";
-+  version = "0.46.5";
- 
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "anytype-ts";
-     tag = "v${version}";
--    hash = "sha256-JA8DHOPRLPoc8/GXkHfktVy3sZ5BpSFmgn71Xt15iLE=";
-+    hash = "sha256-gDlxyHxBLWVBLnaI6rFclfjwqkw9gneBEC7ssmWDKYU=";
-   };
-   description = "P2P note-taking tool";
- 
-   locales = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "l10n-anytype-ts";
--    rev = "07eed415b0eec409dcdfedf848936d41f190c7ec";
--    hash = "sha256-PgDZkL/tg7/uZhLLenRjkb5NB1hQjUJflaAce2TlDRE=";
-+    rev = "1d7ca0073bdd02d0145b8da3b1b956ca0652a108";
-+    hash = "sha256-aL79DOIFH3CocbcLW0SJ472mYPZJXrPJyRKy8zXiF4o=";
-   };
- in
- buildNpmPackage {
-   inherit pname version src;
- 
--  npmDepsHash = "sha256-4pMYKmQ7+f8BKztLF4Jfe89tuh+DiQNnS3ulL0i6Gw0=";
-+  npmDepsHash = "sha256-WEw3RCi7dWs2eMYxLH7DcmWBrN4T8T6beIyplcXgJAA=";
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405705
+base-commit: 3bb8fa02e657bf0d87727ccab12e30c2e11a057b

@@ -1,27 +1,75 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add overview information for redirects checks
-Date: Fri, 09 May 2025 21:42:48 +0000
-Message-ID: <405649.rc2082541616@nixpkgs.nixlore.dev>
-In-Reply-To: <405649.rc2082530793@nixpkgs.nixlore.dev>
-References: <405649@nixpkgs.nixlore.dev> <405649.rc2082530793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygame-ce: unbreak on darwin again
+Date: Fri, 09 May 2025 21:45:08 +0000
+Message-ID: <405640.c2867938618@nixpkgs.nixlore.dev>
+In-Reply-To: <405640@nixpkgs.nixlore.dev>
+References: <405640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405649#discussion_r2082541616
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405640#issuecomment-2867938618
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -42,7 +42,19 @@ It is a daemon, that:
-> [...]
-> +
-> +The checks are done directly by `nixos-render-docs`, by comparing with a collection of identifiers in `redirects.json` files. More information is provided in `nrd`'s [README](../pkgs/by-name/ni/nixos-render-docs/README.md).
-> +
-> +#### Managing identifiers inside redirects.json files
-> +
-> +In order to manipulate the `redirects.json`, the `redirects` utility is accessible from the shell provided in the source directory.
-> +
-> +While more documentation is provided, you can read its [source code](../pkgs/by-name/ni/nixos-render-docs-redirects/src).
+## `nixpkgs-review` result
 
-I guess we want to say something like "run `redirects` and follow the instructions"?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405640`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist

@@ -1,49 +1,55 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mt-st: 1.3 -> 1.8
-Date: Fri, 09 May 2025 07:51:31 +0000
-Message-ID: <405502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mt-st: 1.3 -> 1.8
+Date: Fri, 09 May 2025 07:51:32 +0000
+Message-ID: <405502.patch.680ad736264d@nixpkgs.nixlore.dev>
+In-Reply-To: <405502@nixpkgs.nixlore.dev>
+References: <405502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405502/commits/680ad736264d122858db43807eae39bdfdacbb22
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Version bump
-
-Release log: https://github.com/iustin/mt-st/releases/tag/v1.8
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
 ---
+ pkgs/by-name/mt/mt-st/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405502
-base-commit: 6a0960ad4b3d13bff34bd78e9fcefc4310507707
+diff --git a/pkgs/by-name/mt/mt-st/package.nix b/pkgs/by-name/mt/mt-st/package.nix
+index 532598a2e284..909bcd1afd51 100644
+--- a/pkgs/by-name/mt/mt-st/package.nix
++++ b/pkgs/by-name/mt/mt-st/package.nix
+@@ -1,21 +1,24 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mt-st";
+-  version = "1.3";
++  version = "1.8";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/iustin/mt-st/releases/download/mt-st-${version}/mt-st-${version}.tar.gz";
+-    sha256 = "b552775326a327cdcc076c431c5cbc4f4e235ac7c41aa931ad83f94cccb9f6de";
++  src = fetchFromGitHub {
++    owner = "iustin";
++    repo = "mt-st";
++    tag = "v${version}";
++    hash = "sha256-Sl+/v+ko3K4npY/M49H1YDxqOMy923qcAkTohi5Xg70=";
+   };
+ 
+   installFlags = [
+-    "PREFIX=$(out)"
+-    "EXEC_PREFIX=$(out)"
++    "PREFIX="
++    "DESTDIR=$(out)"
++    "COMPLETIONINSTALLDIR=$(out)/share/bash-completion/completions"
+   ];
+ 
+   meta = {

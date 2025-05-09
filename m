@@ -1,39 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_023/100]_zenity:_4.0.5_=E2=86=92_4.1.90?=
-Date: Fri, 09 May 2025 02:51:26 +0000
-Message-ID: <405453.patch.615db442c52b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_024/100]_nautilus:_47.2_=E2=86=92_48.beta?=
+Date: Fri, 09 May 2025 02:51:27 +0000
+Message-ID: <405453.patch.8799bf5dab17@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/615db442c52b5ba40f25cae6c8845aa25d0d7eb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/8799bf5dab17955e32f4dd0754b3b09f2c4a7b86
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/zenity/-/compare/4.0.5...4.1.90
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/47.2...48.beta
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/ze/zenity/package.nix | 4 ++--
+ pkgs/by-name/na/nautilus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenity/package.nix b/pkgs/by-name/ze/zenity/package.nix
-index ccd202395566..72ee2d493225 100644
---- a/pkgs/by-name/ze/zenity/package.nix
-+++ b/pkgs/by-name/ze/zenity/package.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index 47f1fb7cc6c7..0757d18d6eb9 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -40,7 +40,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "zenity";
--  version = "4.0.5";
-+  version = "4.1.90";
+   pname = "nautilus";
+-  version = "47.2";
++  version = "48.beta";
+ 
+   outputs = [
+     "out"
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/zenity/${lib.versions.majorMinor finalAttrs.version}/zenity-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ij/+d1G+1JenWCKezge+kRStTkagZquuTl8x1tpMDp4=";
-+    hash = "sha256-vzZ5xiBf9I3OvR4d/zo6SmoLOlPhy8OwmKnsC2K9cjY=";
+     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-fzIDR08uY3ShHGdU7zPzNg6vf1tehfXkd+igrg+nZNk=";
++    hash = "sha256-Tah3f3HmS8rpx0ry//MVJcl+YB8FJYapjVt4dziKeKY=";
    };
  
-   nativeBuildInputs = [
+   patches = [

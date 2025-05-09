@@ -1,10 +1,12 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <34819524+MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minecraft-server: update outdated links
-Date: Fri, 09 May 2025 12:11:15 +0000
-Message-ID: <405554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minecraft-server: update outdated links
+Date: Fri, 09 May 2025 12:11:16 +0000
+Message-ID: <405554.patch.e03123d50835@nixpkgs.nixlore.dev>
+In-Reply-To: <405554@nixpkgs.nixlore.dev>
+References: <405554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405554/commits/e03123d50835c287a761ee8c47dbbc0fdc2ecc49
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,55 @@ Content-Transfer-Encoding: 8bit
 The minecraft wiki moved to <https://minecraft.wiki>
 
 https://www.reddit.com/r/Minecraft/comments/16r3y8x/the_minecraft_wiki_has_moved_from_fandom_to/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/games/minecraft-server.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405554
-base-commit: 4823eef5f98fe19ec12fc00ff453a26bf3e4a4ef
+diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+index 55061eeccded..a4d82a6779bf 100644
+--- a/nixos/modules/services/games/minecraft-server.nix
++++ b/nixos/modules/services/games/minecraft-server.nix
+@@ -45,7 +45,7 @@ let
+ 
+   # To be able to open the firewall, we need to read out port values in the
+   # server properties, but fall back to the defaults when those don't exist.
+-  # These defaults are from https://minecraft.gamepedia.com/Server.properties#Java_Edition_3
++  # These defaults are from https://minecraft.wiki/w/Server.properties#Java_Edition
+   defaultServerPort = 25565;
+ 
+   serverPort = cfg.serverProperties.server-port or defaultServerPort;
+@@ -93,10 +93,8 @@ in
+         type = lib.types.bool;
+         default = false;
+         description = ''
+-          Whether you agree to
+-          [
+-          Mojangs EULA](https://account.mojang.com/documents/minecraft_eula). This option must be set to
+-          `true` to run Minecraft server.
++          Whether you agree to [Mojangs EULA](https://www.minecraft.net/eula).
++          This option must be set to `true` to run Minecraft server.
+         '';
+       };
+ 
+@@ -167,10 +165,10 @@ in
+           }
+         '';
+         description = ''
+-          Minecraft server properties for the server.properties file. Only has
++          Minecraft server properties forthe server.properties file. Only has
+           an effect when {option}`services.minecraft-server.declarative`
+           is set to `true`. See
+-          <https://minecraft.gamepedia.com/Server.properties#Java_Edition_3>
++          <https://minecraft.wiki/w/Server.properties#Java_Edition>
+           for documentation on these values.
+         '';
+       };
+@@ -182,7 +180,7 @@ in
+       jvmOpts = lib.mkOption {
+         type = lib.types.separatedString " ";
+         default = "-Xmx2048M -Xms2048M";
+-        # Example options from https://minecraft.gamepedia.com/Tutorials/Server_startup_script
++        # Example options from https://minecraft.wiki/w/Tutorial:Server_startup_script
+         example =
+           "-Xms4092M -Xmx4092M -XX:+UseG1GC -XX:+CMSIncrementalPacing "
+           + "-XX:+CMSClassUnloadingEnabled -XX:ParallelGCThreads=2 "

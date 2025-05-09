@@ -1,38 +1,47 @@
-From: "Martin Fischer" <martin@push-f.com>
+From: "avagordon01" <avagordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t4kcommon: add u8_mbtouc_unsafe workaround
-Date: Fri, 09 May 2025 16:18:03 +0000
-Message-ID: <405634.patch.8cd25658f68d@nixpkgs.nixlore.dev>
-In-Reply-To: <405634@nixpkgs.nixlore.dev>
-References: <405634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove old maintainer
+Date: Fri, 09 May 2025 16:18:58 +0000
+Message-ID: <405635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405634/commits/8cd25658f68dc874cf866429b8537c6c599b8ac8
-X-GitHub-Login: not-my-profile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405635
+X-GitHub-Login: avagordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building it was failing with:
+remove an old maintainer name / email address
 
-    /build/source/src/linebreak/linebreak.c: In function 'u8_possible_linebreaks':
-    /build/source/src/linebreak/linebreak.c:163:19: error: implicit declaration of function 'u8_mbtouc_unsafe' []
-      163 |       int count = u8_mbtouc_unsafe (&uc, s, s_end - s);
-          |                   ^~~~~~~~~~~~~~~~
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/t4/t4kcommon/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/t4/t4kcommon/package.nix b/pkgs/by-name/t4/t4kcommon/package.nix
-index d5e07eb4bbde..17ee971bc351 100644
---- a/pkgs/by-name/t4/t4kcommon/package.nix
-+++ b/pkgs/by-name/t4/t4kcommon/package.nix
-@@ -38,8 +38,7 @@ stdenv.mkDerivation rec {
-   # gcc-10. Otherwise build fails as:
-   #   ld: CMakeFiles/t4k_common.dir/t4k_throttle.c.o:(.bss+0x0): multiple definition of
-   #     `wrapped_lines'; CMakeFiles/t4k_common.dir/t4k_audio.c.o:(.bss+0x0): first defined here
--  # TODO: revisit https://github.com/tux4kids/t4kcommon/pull/10 when merged.
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
-+  env.NIX_CFLAGS_COMPILE = "-fcommon -DGNULIB_UNISTR_U8_MBTOUC_UNSAFE -Wno-incompatible-pointer-types";
- 
-   nativeBuildInputs = [
-     cmake
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405635
+base-commit: 34fe7674c57ec514470ac55f07e4e73d33c788eb

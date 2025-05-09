@@ -1,26 +1,19 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screego: 1.11.2 -> 1.12.0
-Date: Fri, 09 May 2025 14:57:28 +0000
-Message-ID: <405521.c2866878698@nixpkgs.nixlore.dev>
-In-Reply-To: <405521@nixpkgs.nixlore.dev>
-References: <405521@nixpkgs.nixlore.dev>
+Subject: Re: frida-tools: hanging on ios devices
+Date: Fri, 09 May 2025 14:59:06 +0000
+Message-ID: <405535.c2866883758@nixpkgs.nixlore.dev>
+In-Reply-To: <405535@nixpkgs.nixlore.dev>
+References: <405535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405521#issuecomment-2866878698
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405535#issuecomment-2866883758
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I should specify in here, that it's `16.7.11` that doesn't work correctly for me. It outputs _NOTHING_, it just hangs. Also, ensure that the phone is plugged in _BEFORE_ you run the command. I'm able to run the command if the phone is disconnected, then I run `frida-ps -U`, wait for `Waiting for USB [...]`, then plug it in.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I have no clue what's causing this, if it's just my PC, and no way to debug it, as it doesn't seem to be any debug logs/verbose available for frida, yay.
 
-Command: `nixpkgs-review pr 405521`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- screego
+EDIT: I'll be able to test suggestions Tuesday next week :)

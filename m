@@ -1,47 +1,98 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multipath-tools: 0.9.8 -> 0.11.1
-Date: Fri, 09 May 2025 03:33:29 +0000
-Message-ID: <405462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multipath-tools: 0.9.8 -> 0.11.1
+Date: Fri, 09 May 2025 03:33:30 +0000
+Message-ID: <405462.patch.be16ca643fd3@nixpkgs.nixlore.dev>
+In-Reply-To: <405462@nixpkgs.nixlore.dev>
+References: <405462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405462/commits/be16ca643fd3ef82388eb15cd7a26c9449f9a48d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/opensvc/multipath-tools/compare/refs/tags/0.9.8...refs/tags/0.11.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/multipath-tools/package.nix | 36 ++++++---------------
+ 1 file changed, 10 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405462
-base-commit: ffb1838cf66ce8113a027a87e64a603bbf48a136
+diff --git a/pkgs/by-name/mu/multipath-tools/package.nix b/pkgs/by-name/mu/multipath-tools/package.nix
+index d2855287fe30..8953a7c6913d 100644
+--- a/pkgs/by-name/mu/multipath-tools/package.nix
++++ b/pkgs/by-name/mu/multipath-tools/package.nix
+@@ -2,8 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+-  coreutils,
+ 
+   perl,
+   pkg-config,
+@@ -21,37 +19,22 @@
+   nixosTests,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "multipath-tools";
+-  version = "0.9.8";
++  version = "0.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "opensvc";
+     repo = "multipath-tools";
+-    tag = version;
+-    sha256 = "sha256-4cby19BjgnmWf7klK1sBgtZnyvo7q3L1uyVPlVoS+uk=";
++    tag = finalAttrs.version;
++    hash = "sha256-H5DY15On3mFwUHQhmC9s2thm0TUUIZbXM/Ot2FPL41Y=";
+   };
+ 
+-  patches = [
+-    # Backport build fix for musl libc 1.2.5
+-    (fetchpatch {
+-      url = "https://github.com/openSUSE/multipath-tools/commit/e5004de8296cd596aeeac0a61b901e98cf7a69d2.patch";
+-      hash = "sha256-3Qt8zfrWi9aOdqMObZQaNAaXDmjhvSYrXK7qycC9L1Q=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace create-config.mk \
+-      --replace-fail /bin/echo ${coreutils}/bin/echo
+-
+-    substituteInPlace multipathd/multipathd.service.in \
+-      --replace-fail /sbin/multipathd "$out/bin/multipathd"
+-  '';
+-
+   nativeBuildInputs = [
+     perl
+     pkg-config
+   ];
++
+   buildInputs = [
+     json_c
+     libaio
+@@ -62,6 +45,7 @@ stdenv.mkDerivation rec {
+     systemd
+     util-linuxMinimal # for libmount
+   ];
++
+   strictDeps = true;
+ 
+   makeFlags = [
+@@ -83,10 +67,10 @@ stdenv.mkDerivation rec {
+ 
+   passthru.tests = { inherit (nixosTests) iscsi-multipath-root; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tools for the Linux multipathing storage driver";
+     homepage = "http://christophe.varoqui.free.fr/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
+   };
+-}
++})

@@ -1,17 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
-Date: Fri, 09 May 2025 06:56:47 +0000
-Message-ID: <402787.rc2081052325@nixpkgs.nixlore.dev>
-In-Reply-To: <402787.rc2079921129@nixpkgs.nixlore.dev>
-References: <402787@nixpkgs.nixlore.dev> <402787.rc2079921129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsmartcontrol: 1.1.4 -> 2.0.2
+Date: Fri, 09 May 2025 07:25:04 +0000
+Message-ID: <402821.r2827287651@nixpkgs.nixlore.dev>
+In-Reply-To: <402821@nixpkgs.nixlore.dev>
+References: <402821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2081052325
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402821#pullrequestreview-2827287651
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
+Approved.
 
-https://review.jami.net/c/jami-daemon/+/30037 looks like it might work?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

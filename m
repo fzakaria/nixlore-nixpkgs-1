@@ -1,22 +1,21 @@
-From: "aarnphm" <aarnphm@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vimPlugins.avante-nvim_0.0.23_=E2=86=92_lat?= =?utf-8?q?est_revision?=
-Date: Fri, 09 May 2025 21:54:41 +0000
-Message-ID: <405588.c2867949997@nixpkgs.nixlore.dev>
-In-Reply-To: <405588@nixpkgs.nixlore.dev>
-References: <405588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/udev: verify udev rules using udevadm"
+Date: Fri, 09 May 2025 21:57:48 +0000
+Message-ID: <405717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405588#issuecomment-2867949997
-X-GitHub-Login: aarnphm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405717
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My 2c: We should provide the software as it's intended to be used by upstream. Otherwise better not provide it at all
+Reverts NixOS/nixpkgs#404323
 
-I agree
+Broke installer tests: https://hydra.nixos.org/eval/1815170
 
-> Regarding the number of PRs against avante-nvim - it will be one PR per regular vim plugin update, right?
-> Looking at nixpkgs history, there's on average 5 days between the updates. That seems ok for a fast-moving package.
+Reverting for now.
 
-Yeah i think if it is a weekly run then it should be good then
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405717
+base-commit: 551becc418b2ce0f4e95bee174371555f1a255d7

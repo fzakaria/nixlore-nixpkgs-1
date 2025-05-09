@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.modules: Expose the freeform results readonly via '_module.freeformConfig'
-Date: Fri, 09 May 2025 08:52:05 +0000
-Message-ID: <390952.c2865721861@nixpkgs.nixlore.dev>
-In-Reply-To: <390952@nixpkgs.nixlore.dev>
-References: <390952@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: exactaudiocopy
+Date: Fri, 09 May 2025 10:03:13 +0000
+Message-ID: <390665.c2865947024@nixpkgs.nixlore.dev>
+In-Reply-To: <390665@nixpkgs.nixlore.dev>
+References: <390665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390952#issuecomment-2865721861
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390665#issuecomment-2865947024
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but let's not risk interrupting work on the release, so merge this after branch-off.
-If that goes well, I'd support a backport when it's been on nixos-unstable for about a month.
+fixed by: #404860

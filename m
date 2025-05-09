@@ -1,27 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/postgresql: move postStart into separate unit
-Date: Fri, 09 May 2025 09:59:47 +0000
-Message-ID: <403645.rc2081356411@nixpkgs.nixlore.dev>
-In-Reply-To: <403645.rc2081242796@nixpkgs.nixlore.dev>
-References: <403645@nixpkgs.nixlore.dev> <403645.rc2081242796@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 10:02:16 +0000
+Message-ID: <403645.c2865944440@nixpkgs.nixlore.dev>
+In-Reply-To: <403645@nixpkgs.nixlore.dev>
+References: <403645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#discussion_r2081356411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403645#issuecomment-2865944440
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -862,11 +830,66 @@ in
-> [...]
-> +
-> +      path = [ cfg.finalPackage ];
-> +      environment.PGPORT = builtins.toString cfg.settings.port;
-> +
-> +      # Wait for PostgreSQL to be ready to accept connections.
-> +      script =
-> +        ''
-> +          while ! psql -d postgres -c "" 2> /dev/null; do
+> * put this into the release notes, preferably at a prominent place
 
-No, not, yet. This is just the split without the fix for #346886. I'd work on that afterwards.
+Given that this is a change that will potentially require downstream users to adjust, I'm wondering whether we should wait for branch-off or not. On the one side this reduces risk, because there is not much time to test it outside nixpkgs between now and the release. On the other side, this would mean that recovery would stay broken in many cases for the 25.05 cycle.

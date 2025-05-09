@@ -1,32 +1,32 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] erlang_26: 26.2.5.11 -> 26.2.5.12
-Date: Fri, 09 May 2025 14:30:17 +0000
-Message-ID: <405602.patch.1fbc3bdd81b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] erlang_27: 27.3.3 -> 27.3.4
+Date: Fri, 09 May 2025 14:30:18 +0000
+Message-ID: <405602.patch.805afb90cc87@nixpkgs.nixlore.dev>
 In-Reply-To: <405602@nixpkgs.nixlore.dev>
 References: <405602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405602/commits/1fbc3bdd81b0f746c30d02e1450d9e3a23ae8f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405602/commits/805afb90cc87bfa482cb60bc1ffe987637045389
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/erlang/otp/releases/tag/OTP-26.2.5.12
+https://github.com/erlang/otp/releases/tag/OTP-27.3.4
 ---
- pkgs/development/interpreters/erlang/26.nix | 4 ++--
+ pkgs/development/interpreters/erlang/27.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/26.nix b/pkgs/development/interpreters/erlang/26.nix
-index 2c5f404ecb97..e8c1ea129030 100644
---- a/pkgs/development/interpreters/erlang/26.nix
-+++ b/pkgs/development/interpreters/erlang/26.nix
+diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
+index 975cd1d45485..c2fe8772b4df 100644
+--- a/pkgs/development/interpreters/erlang/27.nix
++++ b/pkgs/development/interpreters/erlang/27.nix
 @@ -1,6 +1,6 @@
  { mkDerivation }:
  
  mkDerivation {
--  version = "26.2.5.11";
--  sha256 = "sha256-tAoI2LyipYLDvXKbn9pZd5RBaePHuF/ymppV4//ejLQ=";
-+  version = "26.2.5.12";
-+  sha256 = "sha256-q7rG83ioR0/bnAEzJZx5S17pQ91nE8R5+odHPVXngAI=";
+-  version = "27.3.3";
+-  sha256 = "sha256-OTCCfVeJADxKlmgk8rRE3uzY8Y9qYwY/ubiopWG/0ao=";
++  version = "27.3.4";
++  sha256 = "sha256-RZiN17k5fSIQUYxOoAts5iy/obgoPM0RFB5YXAfkTSk=";
  }

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openclonk: drop non-mandatory dependency libXrandr
-Date: Fri, 09 May 2025 11:34:56 +0000
-Message-ID: <405496.merged.1746790496@nixpkgs.nixlore.dev>
-In-Reply-To: <405496@nixpkgs.nixlore.dev>
-References: <405496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ventoy*: mark unfree, mark insecure
+Date: Fri, 09 May 2025 11:38:35 +0000
+Message-ID: <405547.c2866223810@nixpkgs.nixlore.dev>
+In-Reply-To: <405547@nixpkgs.nixlore.dev>
+References: <405547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405496
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405547#issuecomment-2866223810
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4c4cc5d53a5e484e6116bb7c2c3098bd5df87680.
+CC @JohnRTitor

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 1.97.0 -> 1.98.0
-Date: Fri, 09 May 2025 20:09:41 +0000
-Message-ID: <405421.merged.1746821381@nixpkgs.nixlore.dev>
-In-Reply-To: <405421@nixpkgs.nixlore.dev>
-References: <405421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-look: 1.0.4 -> 1.0.5
+Date: Fri, 09 May 2025 20:09:57 +0000
+Message-ID: <405420.r2829553921@nixpkgs.nixlore.dev>
+In-Reply-To: <405420@nixpkgs.nixlore.dev>
+References: <405420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405420#pullrequestreview-2829553921
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fead5ae33d2e82caa933ddd1b338f6b752450c05.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

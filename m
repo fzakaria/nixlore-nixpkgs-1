@@ -1,17 +1,17 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vimPlugins.avante-nvim_0.0.23_=E2=86=92_lat?= =?utf-8?q?est_revision?=
-Date: Fri, 09 May 2025 20:36:53 +0000
-Message-ID: <405588.c2867823797@nixpkgs.nixlore.dev>
-In-Reply-To: <405588@nixpkgs.nixlore.dev>
-References: <405588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.azurerm: 4.27.0 -> 4.28.0
+Date: Fri, 09 May 2025 20:37:18 +0000
+Message-ID: <405672.r2829597364@nixpkgs.nixlore.dev>
+In-Reply-To: <405672@nixpkgs.nixlore.dev>
+References: <405672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405588#issuecomment-2867823797
-X-GitHub-Login: ttrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405672#pullrequestreview-2829597364
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should add `extraArgs = [ "--version=branch" ];` to the update script to avoid reverting back to the tagged release.
-E.g.:
-https://github.com/NixOS/nixpkgs/blob/9cc7df71a71b700fd3515bdc7c28dae2b53be860/pkgs/applications/editors/vim/plugins/non-generated/nvim-spectre/default.nix#L48
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

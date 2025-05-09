@@ -1,103 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_069/100]_gnome-shell:_48.beta_=E2=86=92_48.rc?=
-Date: Fri, 09 May 2025 02:52:12 +0000
-Message-ID: <405453.patch.162ece422725@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_070/100]_libgnome-games-support=5F2=5F0:_2.0.0_=E2=86=92?= =?utf-8?q?_2.0.1?=
+Date: Fri, 09 May 2025 02:52:13 +0000
+Message-ID: <405453.patch.608bd55e8f61@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/162ece422725a35c05bcd969d979ef10a985fede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/608bd55e8f6137b410300a17a6fa43722f2a6e8b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/48.beta...48.rc
+https://gitlab.gnome.org/GNOME/libgnome-games-support/-/compare/2.0.0...2.0.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-shell/fix-paths.patch | 18 +++++++++---------
- pkgs/by-name/gn/gnome-shell/package.nix     |  8 +++++---
- 2 files changed, 14 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/libgnome-games-support/2.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-shell/fix-paths.patch b/pkgs/by-name/gn/gnome-shell/fix-paths.patch
-index a87f5129152f..56e716148326 100644
---- a/pkgs/by-name/gn/gnome-shell/fix-paths.patch
-+++ b/pkgs/by-name/gn/gnome-shell/fix-paths.patch
-@@ -10,10 +10,10 @@ index de91167c5..1c9965678 100644
- +ExecStart=@gsettings@ set org.gnome.shell disable-user-extensions true
-  Restart=no
- diff --git a/js/ui/extensionDownloader.js b/js/ui/extensionDownloader.js
--index 197cc1c1c..dd74aa167 100644
-+index 53fd92846..89533cedc 100644
- --- a/js/ui/extensionDownloader.js
- +++ b/js/ui/extensionDownloader.js
--@@ -110,7 +110,7 @@ async function extractExtensionArchive(bytes, dir) {
-+@@ -124,7 +124,7 @@ async function extractExtensionArchive(bytes, dir) {
-      stream.close_async(GLib.PRIORITY_DEFAULT, null);
-  
-      const unzip = Gio.Subprocess.new(
-@@ -22,7 +22,7 @@ index 197cc1c1c..dd74aa167 100644
-          Gio.SubprocessFlags.NONE);
-      await unzip.wait_check_async(null);
-  
--@@ -132,7 +132,7 @@ async function extractExtensionArchive(bytes, dir) {
-+@@ -146,7 +146,7 @@ async function extractExtensionArchive(bytes, dir) {
-      }
-  
-      const compileSchema = Gio.Subprocess.new(
-@@ -32,15 +32,15 @@ index 197cc1c1c..dd74aa167 100644
-  
-      try {
- diff --git a/js/ui/status/keyboard.js b/js/ui/status/keyboard.js
--index fff4e73c2..92859b099 100644
-+index 1b43e1051..a31b0a304 100644
- --- a/js/ui/status/keyboard.js
- +++ b/js/ui/status/keyboard.js
--@@ -1092,6 +1092,6 @@ class InputSourceIndicator extends PanelMenu.Button {
--         if (xkbVariant.length > 0)
--             description = `${description}\t${xkbVariant}`;
-+@@ -1104,6 +1104,6 @@ class InputSourceIndicator extends PanelMenu.Button {
-+     _showLayout() {
-+         Main.overview.hide();
-  
---        Util.spawn(['tecla', description]);
--+        Util.spawn(['@tecla@', description]);
-+-        Util.spawn(['tecla']);
-++        Util.spawn(['@tecla@']);
-      }
-  });
- diff --git a/subprojects/extensions-tool/src/command-install.c b/subprojects/extensions-tool/src/command-install.c
-diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
-index f112a9709889..676d2a3e3eef 100644
---- a/pkgs/by-name/gn/gnome-shell/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell/package.nix
-@@ -69,7 +69,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
--  version = "48.beta";
-+  version = "48.rc";
+diff --git a/pkgs/development/libraries/libgnome-games-support/2.0.nix b/pkgs/development/libraries/libgnome-games-support/2.0.nix
+index 27f69a5bf1e1..e0fc4f0d6c62 100644
+--- a/pkgs/development/libraries/libgnome-games-support/2.0.nix
++++ b/pkgs/development/libraries/libgnome-games-support/2.0.nix
+@@ -17,11 +17,11 @@
  
-   outputs = [
-     "out"
-@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "libgnome-games-support";
+-  version = "2.0.0";
++  version = "2.0.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
--    hash = "sha256-4MK+4aFnTGIoR/NTyuWew2v7Ei0sEXg0r/EgRF18Wys=";
-+    hash = "sha256-3Vscc9RggZymg6quDK8fEmu9VfYavIctRMim/NW1m8c=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "U4Ifb+Mu3cue7zMk9kaqrIPMbT3gk339XyZkcNRT0qQ=";
++    sha256 = "AYbyXEiSyGx+rEOjB/wZ22lt9PGayn9U6DwiHfnZeQo=";
    };
  
-   patches = [
-@@ -183,7 +183,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    patchShebangs src/data-to-c.py
-+    patchShebangs \
-+      src/data-to-c.py \
-+      meson/generate-app-list.py
- 
-     # We can generate it ourselves.
-     rm -f man/gnome-shell.1
+   nativeBuildInputs = [

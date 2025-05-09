@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gftp: workaround incompatible pointer types
-Date: Fri, 09 May 2025 17:08:05 +0000
-Message-ID: <405643.c2867319698@nixpkgs.nixlore.dev>
-In-Reply-To: <405643@nixpkgs.nixlore.dev>
-References: <405643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nmap: 7.95 -> 7.96
+Date: Fri, 09 May 2025 17:08:37 +0000
+Message-ID: <405578.r2829103203@nixpkgs.nixlore.dev>
+In-Reply-To: <405578@nixpkgs.nixlore.dev>
+References: <405578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405643#issuecomment-2867319698
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405578#pullrequestreview-2829103203
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The linked upstream repo seems to propose a single-line patch, did you consider just using that? Would seem more targeted than the extra compiler flag?
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

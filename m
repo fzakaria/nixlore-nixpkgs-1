@@ -1,25 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.11.8 -> 0.11.9, exclude ty crate tests
-Date: Fri, 09 May 2025 21:32:24 +0000
-Message-ID: <405660.c2867915725@nixpkgs.nixlore.dev>
-In-Reply-To: <405660@nixpkgs.nixlore.dev>
-References: <405660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: add overview information for redirects checks
+Date: Fri, 09 May 2025 21:37:44 +0000
+Message-ID: <405649.rc2082530793@nixpkgs.nixlore.dev>
+In-Reply-To: <405649.patch.fbcd74372cee@nixpkgs.nixlore.dev>
+References: <405649@nixpkgs.nixlore.dev> <405649.patch.fbcd74372cee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660#issuecomment-2867915725
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405649#discussion_r2082530793
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage nice catch; indeed this is being tested with the sandbox off; I suppose the sandbox prevents file system notifications from reaching `ty`. Indeed, I had spotted a similar message in the passthru.tests of the [ty PR](https://github.com/NixOS/nixpkgs/pull/405281/checks?check_run_id=41943509905).
-> For this PR, it should suffice to selectively build the `ruff*` crates as proposed; I'll have a look at the ty PR separately; I imagine simply skipping [these tests](https://github.com/astral-sh/ruff/blob/7a48477c6797ae817c33994e5cddb7f8375118bb/crates/ty/tests/file_watching.rs) is the right decision.
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -42,7 +42,19 @@ It is a daemon, that:
+> [...]
+> +
+> +The checks are done directly by `nixos-render-docs`, by comparing with a collection of identifiers in `redirects.json` files. More information is provided in `nrd`'s [README](../pkgs/by-name/ni/nixos-render-docs/README.md).
+> +
+> +#### Managing identifiers inside redirects.json files
+> +
+> +In order to manipulate the `redirects.json`, the `redirects` utility is accessible from the shell provided in the source directory.
+> +
+> +While more documentation is provided, you can read its [source code](../pkgs/by-name/ni/nixos-render-docs-redirects/src).
 
-Sure, disable the tests that require escaping the sandbox.
-
-
-
-> On a side-note, I suppose this sort of business makes it reasonable for me to add myself to the `ruff` package's `meta.maintainers` list; would that be alright with you?
-
-Definitely, go for it :)
-(in a dedicated commit though)
+Provided where?

@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audio-recorder: 2.1.3 -> 3.3.4
-Date: Fri, 09 May 2025 07:25:53 +0000
-Message-ID: <399000.r2827290561@nixpkgs.nixlore.dev>
-In-Reply-To: <399000@nixpkgs.nixlore.dev>
-References: <399000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kexec-tools: 2.0.29 -> 2.0.31
+Date: Fri, 09 May 2025 07:51:31 +0000
+Message-ID: <398743.c2865522323@nixpkgs.nixlore.dev>
+In-Reply-To: <398743@nixpkgs.nixlore.dev>
+References: <398743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399000#pullrequestreview-2827290561
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743#issuecomment-2865522323
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Could you also add zstd to build inputs (see [horms/kexec-tools@60ce9bd](https://github.com/horms/kexec-tools/commit/60ce9bdf0e5cf37ee3db3586ffc8b17f8cbb5aa3))? This fixes the loading of vmlinuz.efi on a machine I have access to.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@wegank It still builds, but the tests don't seem to work anymore.

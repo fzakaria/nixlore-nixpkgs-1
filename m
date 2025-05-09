@@ -1,27 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "MESHtro" <MESHtro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Fri, 09 May 2025 14:46:48 +0000
-Message-ID: <392710.rc2081844408@nixpkgs.nixlore.dev>
-In-Reply-To: <392710.rc2081269261@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev> <392710.rc2081269261@nixpkgs.nixlore.dev>
+Subject: Re: Steam: failed to create vulkan instance (Nvidia)(x86_64)
+Date: Fri, 09 May 2025 15:33:52 +0000
+Message-ID: <393003.c2867014018@nixpkgs.nixlore.dev>
+In-Reply-To: <393003@nixpkgs.nixlore.dev>
+References: <393003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2081844408
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393003#issuecomment-2867014018
+X-GitHub-Login: MESHtro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +
-> +          CREATE INDEX ON items USING vchordrq (embedding vector_l2_ops) WITH (options = $$
-> +          residual_quantization = true
-> +          [build.internal]
-> +          lists = [4096]
-> +          spherical_centroids = false
-> +          $$);
-> +        '';
-
-Done, added some assertions, thanks! :)
+Same here. I tried different configurations but nothing seems to work...Kernel 6.12.26, driver 570.144

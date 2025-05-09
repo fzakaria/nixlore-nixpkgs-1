@@ -1,48 +1,94 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fromager: init at 0.46.1; elfdeps: init at 0.2.0
-Date: Fri, 09 May 2025 13:17:13 +0000
-Message-ID: <405570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elfdeps: init at 0.2.0
+Date: Fri, 09 May 2025 13:17:14 +0000
+Message-ID: <405570.patch.c1468c8f4261@nixpkgs.nixlore.dev>
+In-Reply-To: <405570@nixpkgs.nixlore.dev>
+References: <405570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405570/commits/c1468c8f426181940157580b7fcb955127330675
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **elfdeps: init at 0.2.0**
-- **fromager: init at 0.46.1**
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
+ pkgs/by-name/el/elfdeps/package.nix | 54 +++++++++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix  |  2 ++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/el/elfdeps/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405570
-base-commit: 0cc343a5bdf48c3ea66fe4c4383c643ac38f4311
+diff --git a/pkgs/by-name/el/elfdeps/package.nix b/pkgs/by-name/el/elfdeps/package.nix
+new file mode 100644
+index 000000000000..045faa19eb13
+--- /dev/null
++++ b/pkgs/by-name/el/elfdeps/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "elfdeps";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "python-wheel-build";
++    repo = "elfdeps";
++    tag = "v${version}";
++    hash = "sha256-5CrxVmtZcBYBMXw7o58CpFopYFgXD4W/S42aow1z1Xw=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [ python3Packages.pyelftools ];
++
++  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
++
++  pythonImportsCheck = [
++    "elfdeps"
++  ];
++
++  preCheck = ''
++    export PATH=$PATH:$out/bin
++  '';
++
++  # tests assume that sys.executable is an ELF object
++  doCheck = stdenv.hostPlatform.isElf;
++
++  disabledTests = [
++    # Attempts to zip sys.executable and fails with:
++    # ValueError: ZIP does not support timestamps before 1980
++    "test_main_zipfile"
++    "test_zipmember_python"
++  ];
++
++  meta = {
++    description = "Python implementation of RPM elfdeps";
++    homepage = "https://pypi.org/project/elfdeps/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ booxter ];
++    mainProgram = "elfdeps";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 102aae2788d1..c1daf6eeb249 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4404,6 +4404,8 @@ self: super: with self; {
+ 
+   elevenlabs = callPackage ../development/python-modules/elevenlabs { };
+ 
++  elfdeps = toPythonModule (pkgs.elfdeps.override { python3Packages = self; });
++
+   elgato = callPackage ../development/python-modules/elgato { };
+ 
+   eliot = callPackage ../development/python-modules/eliot { };

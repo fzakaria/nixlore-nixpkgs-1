@@ -1,29 +1,21 @@
-From: "Tibso" <Tibso@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] amulet-map-editor: init at 0.10.44
-Date: Fri, 09 May 2025 12:31:03 +0000
-Message-ID: <405548.rc2081573854@nixpkgs.nixlore.dev>
-In-Reply-To: <405548.rc2081503964@nixpkgs.nixlore.dev>
-References: <405548@nixpkgs.nixlore.dev> <405548.rc2081503964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: init at 0.0.1-alpha.5
+Date: Fri, 09 May 2025 12:37:36 +0000
+Message-ID: <405281.c2866388646@nixpkgs.nixlore.dev>
+In-Reply-To: <405281@nixpkgs.nixlore.dev>
+References: <405281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405548#discussion_r2081573854
-X-GitHub-Login: Tibso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405281#issuecomment-2866388646
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amulet-map-editor/default.nix b/pkgs/by-name/am/amulet-map-editor/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "amulet_map_editor";
-> +    hash = "sha256-3PSlIdsMWfmeGIBwktrR6pL+AbB5c/s3ZuBTMf05ST0=";
-> +  };
-> +
-> +  buildInputs = with python3.pkgs; [
-> +    setuptools
+> Can we backport package additions to stable (25.05)?
 
-Should these changes also be done for the `python-modules`?
+See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
 
-Also I noticed that for an application package, the filename should be `package.nix` and not `default.nix`, I will change that too.
+> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations. Here are some examples of backwards-compatible changes that are okay to backport:
+>
+>    ✔️ **New packages**, modules and functions

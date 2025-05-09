@@ -1,41 +1,35 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "DashieTM" <fabio.lenherr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fancontrol-gui: init at 0.8
-Date: Fri, 09 May 2025 14:13:58 +0000
-Message-ID: <405597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dashietm
+Date: Fri, 09 May 2025 14:13:59 +0000
+Message-ID: <405597.patch.03ea79a2b9ee@nixpkgs.nixlore.dev>
+In-Reply-To: <405597@nixpkgs.nixlore.dev>
+References: <405597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405597/commits/03ea79a2b9ee3f7474d0762df96d96ab1580a9cb
 X-GitHub-Login: DashieTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-packages an old but handy tool that allows setting fan curves with lm_sensors via a GUI: https://github.com/Maldela/fancontrol-gui
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - package relies on lm_sensors -> assumption: incompatible with darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://
-github.com/Mic92/nixpkgs-review#usage)
-  - nothing depends on this package
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405597
-base-commit: ec33278c3987254b9a209581e5fe8db541a1dc2d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4db5037b957c..e0ba16fef139 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5611,6 +5611,12 @@
+     githubId = 4971975;
+     name = "Janne Heß";
+   };
++  dashietm = {
++    email = "fabio.lenherr@gmail.com";
++    github = "DashieTM";
++    githubId = 72016555;
++    name = "Fabio Lenherr";
++  };
+   dasisdormax = {
+     email = "dasisdormax@mailbox.org";
+     github = "dasisdormax";

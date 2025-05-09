@@ -1,47 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <emery@slow.janky.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] udev: select by config.withSystemd
-Date: Fri, 09 May 2025 11:56:04 +0000
-Message-ID: <405551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] udev: select by config.withSystemd and add passthru.features
+Date: Fri, 09 May 2025 11:56:05 +0000
+Message-ID: <405551.patch.adc5397870be@nixpkgs.nixlore.dev>
+In-Reply-To: <405551@nixpkgs.nixlore.dev>
+References: <405551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405551/commits/adc5397870be08dadc0d7471a6b32fd831a8139a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes make it possible to build `libinput` without systemd.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add a passthru flag to systemd and libudev-zero to indicate to
+downstream packages if they are building with or without systemd.
 ---
+ pkgs/by-name/li/libudev-zero/package.nix   | 8 ++++++--
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix            | 6 +++++-
+ 3 files changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405551
-base-commit: 1a5f51a754a3bd31ca46304024e7b0d830f5f098
+diff --git a/pkgs/by-name/li/libudev-zero/package.nix b/pkgs/by-name/li/libudev-zero/package.nix
+index 104c80c498f9..61fa682a394e 100644
+--- a/pkgs/by-name/li/libudev-zero/package.nix
++++ b/pkgs/by-name/li/libudev-zero/package.nix
+@@ -27,8 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installTargets = lib.optionals stdenv.hostPlatform.isStatic "install-static";
+ 
+-  passthru.tests = {
+-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru = {
++    # Indicate that this is not the systemd udev.
++    features.withSystemd = false;
++    tests = {
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    };
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 825ffa4523a9..36f63f9531fa 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -898,6 +898,9 @@ stdenv.mkDerivation (finalAttrs: {
+       kbd
+       ;
+ 
++    # Indicate that this is not transitional package.
++    features.withSystemd = true;
++
+     # Many TPM2-related units are only installed if this trio of features are
+     # enabled. See https://github.com/systemd/systemd/blob/876ee10e0eb4bbb0920bdab7817a9f06cc34910f/units/meson.build#L521
+     withTpm2Units = withTpm2Tss && withBootloader && withOpenSSL;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5ba1e0e5305..ace908643a04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12076,7 +12076,11 @@ with pkgs;
+     withUkify = true;
+   };
+ 
+-  udev = if lib.meta.availableOn stdenv.hostPlatform systemdLibs then systemdLibs else libudev-zero;
++  udev =
++    if (lib.meta.availableOn stdenv.hostPlatform systemdLibs) && (config.withSystemd or true) then
++      systemdLibs
++    else
++      libudev-zero;
+ 
+   sysvtools = sysvinit.override {
+     withoutInitTools = true;

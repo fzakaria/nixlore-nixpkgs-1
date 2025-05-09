@@ -1,90 +1,65 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixosTests.darling: drop
-Date: Fri, 09 May 2025 23:36:39 +0000
-Message-ID: <405727.patch.7eaa783b2b66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/darling: drop
+Date: Fri, 09 May 2025 23:36:40 +0000
+Message-ID: <405727.patch.31bdcff5843e@nixpkgs.nixlore.dev>
 In-Reply-To: <405727@nixpkgs.nixlore.dev>
 References: <405727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405727/commits/7eaa783b2b66a56df951bd23363a684535c28130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405727/commits/31bdcff5843e30d33eb758334435298a571bd2af
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 -
- nixos/tests/darling.nix   | 52 ---------------------------------------
- 2 files changed, 53 deletions(-)
- delete mode 100644 nixos/tests/darling.nix
+ nixos/modules/module-list.nix      |  1 -
+ nixos/modules/programs/darling.nix | 27 ---------------------------
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 nixos/modules/programs/darling.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f0e816446511..05e356f591ae 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -373,7 +373,6 @@ in
-   croc = handleTest ./croc.nix { };
-   cross-seed = runTest ./cross-seed.nix;
-   cyrus-imap = runTest ./cyrus-imap.nix;
--  darling = handleTest ./darling.nix { };
-   darling-dmg = runTest ./darling-dmg.nix;
-   dae = handleTest ./dae.nix { };
-   davis = runTest ./davis.nix;
-diff --git a/nixos/tests/darling.nix b/nixos/tests/darling.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 073f8ebede1a..d2ac0102a1de 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -186,7 +186,6 @@
+   ./programs/corefreq.nix
+   ./programs/cpu-energy-meter.nix
+   ./programs/criu.nix
+-  ./programs/darling.nix
+   ./programs/dconf.nix
+   ./programs/digitalbitbox/default.nix
+   ./programs/direnv.nix
+diff --git a/nixos/modules/programs/darling.nix b/nixos/modules/programs/darling.nix
 deleted file mode 100644
-index 8514aac918ed..000000000000
---- a/nixos/tests/darling.nix
+index fc9a56e1165b..000000000000
+--- a/nixos/modules/programs/darling.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
--import ./make-test-python.nix (
--  { pkgs, lib, ... }:
+@@ -1,27 +0,0 @@
+-{
+-  config,
+-  lib,
+-  pkgs,
+-  ...
+-}:
 -
--  let
--    # Well, we _can_ cross-compile from Linux :)
--    hello =
--      pkgs.runCommand "hello"
--        {
--          sdk = "${pkgs.darling.sdk}/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk";
--          nativeBuildInputs = with pkgs.llvmPackages_14; [
--            clang-unwrapped
--            lld
--          ];
--          src = pkgs.writeText "hello.c" ''
--            #include <stdio.h>
--            int main() {
--              printf("Hello, Darling!\n");
--              return 0;
--            }
--          '';
--        }
--        ''
--          clang \
--            -target x86_64-apple-darwin \
--            -fuse-ld=lld \
--            -nostdinc -nostdlib \
--            -mmacosx-version-min=10.15 \
--            --sysroot $sdk \
--            -isystem $sdk/usr/include \
--            -L $sdk/usr/lib -lSystem \
--            $src -o $out
--        '';
--  in
--  {
--    name = "darling";
--
--    meta.maintainers = with lib.maintainers; [ zhaofengli ];
--
--    nodes.machine = {
--      programs.darling.enable = true;
+-let
+-  cfg = config.programs.darling;
+-in
+-{
+-  options = {
+-    programs.darling = {
+-      enable = lib.mkEnableOption "Darling, a Darwin/macOS compatibility layer for Linux";
+-      package = lib.mkPackageOption pkgs "darling" { };
 -    };
+-  };
 -
--    testScript = ''
--      start_all()
--
--      # Darling holds stdout until the server is shutdown
--      machine.succeed("darling ${hello} >hello.out")
--      machine.succeed("grep Hello hello.out")
--      machine.succeed("darling shutdown")
--    '';
--  }
--)
+-  config = lib.mkIf cfg.enable {
+-    security.wrappers.darling = {
+-      source = lib.getExe cfg.package;
+-      owner = "root";
+-      group = "root";
+-      setuid = true;
+-    };
+-  };
+-}

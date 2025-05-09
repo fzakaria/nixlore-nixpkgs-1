@@ -1,79 +1,46 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ms-sys: 2.6.0 -> 2.7.0
-Date: Fri, 09 May 2025 03:04:06 +0000
-Message-ID: <405455.patch.84124e008ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <405455@nixpkgs.nixlore.dev>
-References: <405455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] mt-st: 1.3 -> 1.8
+Date: Fri, 09 May 2025 03:13:32 +0000
+Message-ID: <405456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405455/commits/84124e008ccb71c55235f38f8849d86cc12c4db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405456
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manpages-without-build-timestamps.patch    | 12 ------------
- pkgs/by-name/ms/ms-sys/package.nix             | 18 ++++++++----------
- 2 files changed, 8 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/by-name/ms/ms-sys/manpages-without-build-timestamps.patch
 
-diff --git a/pkgs/by-name/ms/ms-sys/manpages-without-build-timestamps.patch b/pkgs/by-name/ms/ms-sys/manpages-without-build-timestamps.patch
-deleted file mode 100644
-index 7b031cb34f1a..000000000000
---- a/pkgs/by-name/ms/ms-sys/manpages-without-build-timestamps.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff -u ms-sys-2.6.0/Makefile ms-sys-2.6.0-fixed/Makefile
----- ms-sys-2.6.0/Makefile	2015-09-27 20:39:45.000000000 +0200
--+++ ms-sys-2.6.0-fixed/Makefile2020-01-06 16:43:55.181477511 +0100
--@@ -121,7 +121,7 @@
--
-- $(DESTDIR)$(MANDIR)/%: $(MAN)/$(dir $(*D))/$(*F)
-- 	install -D -m 644 $(MAN)/$(dir $(*D))$(*F) $@
---	gzip -f $@
--+	gzip -n -f $@
--
-- #$(DESTDIR)$(MANDIR)/%: $(MAN)/$(*F)
-- #	echo t: $<
-diff --git a/pkgs/by-name/ms/ms-sys/package.nix b/pkgs/by-name/ms/ms-sys/package.nix
-index 482f7602a40d..3efa81608c2d 100644
---- a/pkgs/by-name/ms/ms-sys/package.nix
-+++ b/pkgs/by-name/ms/ms-sys/package.nix
-@@ -5,16 +5,14 @@
-   gettext,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ms-sys";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/ms-sys/ms-sys-${version}.tar.gz";
--    sha256 = "06xqpm2s9cg8fj7a1822wmh3p4arii0sifssazg1gr6i7xg7kbjz";
-+    url = "mirror://sourceforge/ms-sys/ms-sys-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-a4Rs9BwX/nhGfLbNzqQapWvzwhHIKLfFaehJYszQ9RQ=";
-   };
--  # TODO: Remove with next release, see https://sourceforge.net/p/ms-sys/patches/8/
--  patches = [ ./manpages-without-build-timestamps.patch ];
- 
-   nativeBuildInputs = [ gettext ];
- 
-@@ -22,11 +20,11 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Program for writing Microsoft-compatible boot records";
-     homepage = "https://ms-sys.sourceforge.net/";
--    license = licenses.gpl2Plus;
--    platforms = with platforms; linux;
-+    license = lib.licenses.gpl2Plus;
-+    platforms = with lib.platforms; linux;
-     mainProgram = "ms-sys";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405456
+base-commit: 1be29aa33361239543a6b8db9f6731cfdd39e397

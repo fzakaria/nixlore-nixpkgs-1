@@ -1,72 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_061/100]_sysprof:_47.2_=E2=86=92_48.beta?=
-Date: Fri, 09 May 2025 02:52:04 +0000
-Message-ID: <405453.patch.ad0fc732f114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_062/100]_gupnp-tools:_0.12.1_=E2=86=92_0.12.2?=
+Date: Fri, 09 May 2025 02:52:05 +0000
+Message-ID: <405453.patch.ebcbcfcc58ec@nixpkgs.nixlore.dev>
 In-Reply-To: <405453@nixpkgs.nixlore.dev>
 References: <405453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/ad0fc732f1144bf92ee2d0b1a0d79bacc72e13ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405453/commits/ebcbcfcc58ec42b4794a624fe30ab9addab35baf
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/sysprof/-/compare/47.2...48.beta
+https://gitlab.gnome.org/GNOME/gupnp-tools/-/compare/gupnp-tools-0.12.1...gupnp-tools-0.12.2
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/tools/profiling/sysprof/capture.nix | 1 +
- pkgs/development/tools/profiling/sysprof/default.nix | 6 ++++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/gu/gupnp-tools/package.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/sysprof/capture.nix b/pkgs/development/tools/profiling/sysprof/capture.nix
-index 6dd050841b0b..cd2bd19fda39 100644
---- a/pkgs/development/tools/profiling/sysprof/capture.nix
-+++ b/pkgs/development/tools/profiling/sysprof/capture.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation {
-     "-Dtests=false"
-     "-Dexamples=false"
-     "-Dpolkit-agent=disabled" # only useful for sysprof-cli
-+    "-Ddebuginfod=disabled"
-   ];
+diff --git a/pkgs/by-name/gu/gupnp-tools/package.nix b/pkgs/by-name/gu/gupnp-tools/package.nix
+index 112cb1dde0a3..24e29a70b0fb 100644
+--- a/pkgs/by-name/gu/gupnp-tools/package.nix
++++ b/pkgs/by-name/gu/gupnp-tools/package.nix
+@@ -16,13 +16,13 @@
+   wrapGAppsHook3,
+ }:
  
-   meta = sysprof.meta // {
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index dcab3c49969f..a544e2c0aaa3 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   desktop-file-utils,
-   fetchurl,
-+  elfutils,
-   gettext,
-   glib,
-   gtk4,
-@@ -25,7 +26,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sysprof";
--  version = "47.2";
-+  version = "48.beta";
- 
-   outputs = [
-     "out"
-@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gupnp-tools";
+-  version = "0.12.1";
++  version = "0.12.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/sysprof/${lib.versions.major finalAttrs.version}/sysprof-${finalAttrs.version}.tar.xz";
--    hash = "sha256-5LXt6f2XjsPw1aDUTQQpptIBw2K/bLRScxkDGuRixU8=";
-+    hash = "sha256-0R19TtJRXXocY3B3Cw8dBTqTydfK2tVjejEC7kc/jd4=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "U8+TEj85fo+PC46eQ2TIanUCpTNPTAvi4FSoJEeL1bo=";
++    url = "mirror://gnome/sources/gupnp-tools/${lib.versions.majorMinor finalAttrs.version}/gupnp-tools-${finalAttrs.version}.tar.xz";
++    sha256 = "TJLy0aPUVOwfX7Be8IyjTfnHQ69kyLWWXDWITUbLAFw=";
    };
  
    nativeBuildInputs = [
-@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -42,13 +42,9 @@ stdenv.mkDerivation rec {
+     gtksourceview4
    ];
  
-   buildInputs = [
-+    elfutils
-     glib
-     gtk4
-     json-glib
+-  # new libxml2 version
+-  # TODO: can be dropped on next update
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ];
+-
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "gupnp-tools";
+       versionPolicy = "odd-unstable";
+     };
+   };
+@@ -60,4 +56,4 @@ stdenv.mkDerivation rec {
+     teams = [ teams.gnome ];
+     platforms = platforms.unix;
+   };
+-}
++})

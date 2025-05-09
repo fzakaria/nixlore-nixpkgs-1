@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 3.14.2 -> 3.15.0
-Date: Fri, 09 May 2025 14:39:19 +0000
-Message-ID: <405350.c2866809153@nixpkgs.nixlore.dev>
-In-Reply-To: <405350@nixpkgs.nixlore.dev>
-References: <405350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio{,-server}: 2024.12.1+563 -> 2025.05.0+496
+Date: Fri, 09 May 2025 14:47:02 +0000
+Message-ID: <405315.r2828633945@nixpkgs.nixlore.dev>
+In-Reply-To: <405315@nixpkgs.nixlore.dev>
+References: <405315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405350#issuecomment-2866809153
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405315#pullrequestreview-2828633945
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+tested the desktop version on x86-linux and aarch64-darwin, working flawlessly!
 
-Command: `nixpkgs-review pr 405350`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ark-pixel-font
-- python312Packages.cyclopts
-- python312Packages.cyclopts.dist
-- python313Packages.cyclopts
-- python313Packages.cyclopts.dist
+Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>

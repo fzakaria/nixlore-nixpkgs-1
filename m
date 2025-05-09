@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: MOMW Configurator
-Date: Mon, 28 Apr 2025 21:23:06 +0000
-Message-ID: <371739.c2836725851@nixpkgs.nixlore.dev>
-In-Reply-To: <371739@nixpkgs.nixlore.dev>
-References: <371739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.qtile: 0.29.0 -> 0.31.0 and python313Packages.qtile-extras: 0.29.0 -> 0.31.0
+Date: Fri, 09 May 2025 13:29:59 +0000
+Message-ID: <371737.c2866556405@nixpkgs.nixlore.dev>
+In-Reply-To: <371737@nixpkgs.nixlore.dev>
+References: <371737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371739#issuecomment-2836725851
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371737#issuecomment-2866556405
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also worth noting that there are several other tools that are required to be packaged alongside `momw-configurator` if you want a fully featured OpenMW Nix-compatible modding experience. We'd want the [MOMW Tools Pack](https://modding-openmw.gitlab.io/momw-tools-pack/). [PopeRigby's flake](https://codeberg.org/PopeRigby/openmw-nix) has some already done.
+It seems that upstream cannot adapt wlroots 0.18 in the short term. Can someone help test whether https://github.com/NixOS/nixpkgs/pull/405573 can solve the problem?

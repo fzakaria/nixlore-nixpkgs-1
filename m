@@ -1,27 +1,25 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add overview information for redirects checks
-Date: Fri, 09 May 2025 22:01:38 +0000
-Message-ID: <405649.rc2082555999@nixpkgs.nixlore.dev>
-In-Reply-To: <405649.rc2082555428@nixpkgs.nixlore.dev>
-References: <405649@nixpkgs.nixlore.dev> <405649.rc2082555428@nixpkgs.nixlore.dev>
+Date: Fri, 09 May 2025 22:02:10 +0000
+Message-ID: <405649.rc2082556328@nixpkgs.nixlore.dev>
+In-Reply-To: <405649.patch.fbcd74372cee@nixpkgs.nixlore.dev>
+References: <405649@nixpkgs.nixlore.dev> <405649.patch.fbcd74372cee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405649#discussion_r2082555999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405649#discussion_r2082556328
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -42,7 +42,19 @@ It is a daemon, that:
-> [...]
->  3. opens the manual in the default browser
+> diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+> @@ -19,9 +19,7 @@ The above instructions don't deal with the appendix of available `configuration.
 >  
-> -### Testing redirects
-> +### Redirects check
-> +
-> +In order to improve the reading experience of the manuals, since [PR 353513](https://github.com/NixOS/nixpkgs/pull/353513), documentation anchors are checked in CI so that they always redirect to a relevant section instead of failing. For example, if support for a package is dropped, resulting in its deletion from the package set, the anchor leading to its documentation should redirect to the release notes section where this case is explained.
-> +
-> +The checks are done directly by `nixos-render-docs`, by comparing with a collection of identifiers in `redirects.json` files. More information is provided in `nrd`'s [README](../pkgs/by-name/ni/nixos-render-docs/README.md).
+>  ## Testing redirects {#sec-contributing-redirects}
+>  
+> -Once you have a successful build, you can open the relevant HTML (path mentioned above) in a browser along with the anchor, and observe the redirection.
+> -
+> -Note that if you already loaded the page and *then* input the anchor, you will need to perform a reload. This is because browsers do not re-run client JS code when only the anchor has changed.
+> +Check further context and instructions in the [Nixpkgs manual docs README](../../../doc/README.md#redirects-check).
 
-We may also want to remind people to separate changes to Nixpkgs ("packages") and NixOS modules, and link to the respective files and instructions
+It's really just one or two sentences of overlap which IMO we should write out here, and then do a full example for nixos modules, and adding aliases and what not.

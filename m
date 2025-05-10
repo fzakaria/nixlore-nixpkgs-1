@@ -1,15 +1,19 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vimPlugins.avante-nvim_0.0.23_=E2=86=92_lat?= =?utf-8?q?est_revision?=
-Date: Sat, 10 May 2025 11:34:18 +0000
-Message-ID: <405588.c2868770968@nixpkgs.nixlore.dev>
-In-Reply-To: <405588@nixpkgs.nixlore.dev>
-References: <405588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-vet: init at 0.1.4
+Date: Sat, 10 May 2025 11:35:27 +0000
+Message-ID: <405853.r2830752390@nixpkgs.nixlore.dev>
+In-Reply-To: <405853@nixpkgs.nixlore.dev>
+References: <405853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405588#issuecomment-2868770968
-X-GitHub-Login: ttrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405853#pullrequestreview-2830752390
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dpomykala, one more thing - please use the `0.0.23-unstable-2025-05-09` format as that is what the update script will produce.
+Approved.
+
+Rest LGTM. I hope this will make the `nixpkgs-vet` invocation a little simpler than the existing `ci/nixpkgs-vet*` scripts.
+
+Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>

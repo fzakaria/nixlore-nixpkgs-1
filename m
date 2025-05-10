@@ -1,47 +1,129 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptask: drop
-Date: Sat, 10 May 2025 15:37:57 +0000
-Message-ID: <405923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptask: drop
+Date: Sat, 10 May 2025 15:37:58 +0000
+Message-ID: <405923.patch.80bfdb151694@nixpkgs.nixlore.dev>
+In-Reply-To: <405923@nixpkgs.nixlore.dev>
+References: <405923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405923/commits/80bfdb151694fd4f0852e588902393ae422c0941
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Upstream is dead](http://wpitchoune.net/ptask), but still builds because the source tarball is cached. The release is from 2017.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream is dead, but still builds because the source tarball is cached. The release is from 2017
 ---
+ pkgs/by-name/pt/ptask/json_c_is_error.patch | 13 ------
+ pkgs/by-name/pt/ptask/package.nix           | 50 ---------------------
+ pkgs/by-name/pt/ptask/tw-version.patch      | 11 -----
+ pkgs/top-level/aliases.nix                  |  1 +
+ 4 files changed, 1 insertion(+), 74 deletions(-)
+ delete mode 100644 pkgs/by-name/pt/ptask/json_c_is_error.patch
+ delete mode 100644 pkgs/by-name/pt/ptask/package.nix
+ delete mode 100644 pkgs/by-name/pt/ptask/tw-version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405923
-base-commit: 03edc07d093fdda153565a86231167eae75b7240
+diff --git a/pkgs/by-name/pt/ptask/json_c_is_error.patch b/pkgs/by-name/pt/ptask/json_c_is_error.patch
+deleted file mode 100644
+index 435c8b26e6f7..000000000000
+--- a/pkgs/by-name/pt/ptask/json_c_is_error.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/tw.c b/src/tw.c
+-index 602f7b3..ca601cd 100644
+---- a/src/tw.c
+-+++ b/src/tw.c
+-@@ -163,7 +163,7 @@ static struct json_object *task_exec_json(const char *opts)
+- 
+- 	free(cmd);
+- 
+--	if (o && is_error(o))
+-+	if (!o)
+- 		return NULL;
+- 
+- 	return o;
+diff --git a/pkgs/by-name/pt/ptask/package.nix b/pkgs/by-name/pt/ptask/package.nix
+deleted file mode 100644
+index 88fff269fc71..000000000000
+--- a/pkgs/by-name/pt/ptask/package.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  makeWrapper,
+-  gtk3,
+-  json_c,
+-  taskwarrior2,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ptask";
+-  version = "1.0.0";
+-
+-  src = fetchurl {
+-    url = "https://wpitchoune.net/ptask/files/ptask-${version}.tar.gz";
+-    sha256 = "13nirr7b29bv3w2zc8zxphhmc9ayhs61i11jl4819nabk7vy1kdq";
+-  };
+-
+-  buildInputs = [
+-    gtk3
+-    json_c
+-  ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    makeWrapper
+-  ];
+-
+-  patches = [
+-    ./tw-version.patch
+-    ./json_c_is_error.patch
+-  ];
+-
+-  preFixup = ''
+-    wrapProgram "$out/bin/ptask" \
+-      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+-      --prefix PATH : "${taskwarrior2}/bin"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://wpitchoune.net/ptask/";
+-    description = "GTK-based GUI for taskwarrior";
+-    mainProgram = "ptask";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.spacefrogg ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/pt/ptask/tw-version.patch b/pkgs/by-name/pt/ptask/tw-version.patch
+deleted file mode 100644
+index 995fffeda2f8..000000000000
+--- a/pkgs/by-name/pt/ptask/tw-version.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/src/tw.c	2017-02-21 22:56:19.289037608 +0100
+-+++ b/src/tw.c	2017-02-21 22:57:04.726814256 +0100
+-@@ -116,7 +116,7 @@
+- 	    || !strcmp(ver, "2.3.0")
+- 	    || !strcmp(ver, "2.4.0")
+- 	    || !strcmp(ver, "2.4.1")
+--	    || !strcmp(ver, "2.5.0"))
+-+	    || !strcmp(ver, "2.5.1"))
+- 		return 1;
+- 	else
+- 		return 0;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 08350e4c731c..d2b3b641ad1b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1546,6 +1546,7 @@ mapAliases {
+   proxmark3-rrg = proxmark3; # Added 2023-07-25
+   psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
+   psstop = throw "'psstop' has been removed because the upstream repo has been archived"; # Added 2025-05-10
++  ptask = throw "'ptask' has been removed because its upstream is unavailable"; # Added 2025-05-10
+   pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
+   pxlib = throw "pxlib has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28
+   pxview = throw "pxview has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28

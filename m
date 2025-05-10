@@ -1,19 +1,18 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "SumitKumar-17" <SumitKumar-17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sigstore,tuf: update to fix sigstore build
-Date: Sat, 10 May 2025 03:27:03 +0000
-Message-ID: <405679.r2830152367@nixpkgs.nixlore.dev>
-In-Reply-To: <405679@nixpkgs.nixlore.dev>
-References: <405679@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_kickoff_0.7.4_=E2=86=92_0.7.5?=
+Date: Sat, 10 May 2025 03:36:15 +0000
+Message-ID: <405766.c2868299780@nixpkgs.nixlore.dev>
+In-Reply-To: <405766@nixpkgs.nixlore.dev>
+References: <405766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405679#pullrequestreview-2830152367
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405766#issuecomment-2868299780
+X-GitHub-Login: SumitKumar-17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[kickoff package.nix line 18](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ki/kickoff/package.nix#L18)
 
-LGTM
 
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+It is already done.

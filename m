@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ferron: 1.2.0 -> 1.3.0
-Date: Sat, 10 May 2025 19:10:27 +0000
-Message-ID: <405942.r2831048986@nixpkgs.nixlore.dev>
+Date: Sat, 10 May 2025 19:10:39 +0000
+Message-ID: <405942.merged.1746904239@nixpkgs.nixlore.dev>
 In-Reply-To: <405942@nixpkgs.nixlore.dev>
 References: <405942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405942#pullrequestreview-2831048986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405942
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as d89fc19e405cb2d55ce7cc114356846a0ee5e956.

@@ -1,49 +1,22 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Krsnik" <Krsnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: use php 8.3
-Date: Sat, 10 May 2025 10:37:32 +0000
-Message-ID: <405855.c2868732850@nixpkgs.nixlore.dev>
-In-Reply-To: <405855@nixpkgs.nixlore.dev>
-References: <405855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ssort: disable for >=3.13
+Date: Sat, 10 May 2025 10:39:35 +0000
+Message-ID: <405620.c2868733607@nixpkgs.nixlore.dev>
+In-Reply-To: <405620@nixpkgs.nixlore.dev>
+References: <405620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405855#issuecomment-2868732850
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405620#issuecomment-2868733607
+X-GitHub-Login: Krsnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The problem is that the 2 pytest tests are failing for python 3.13 (also in their CI).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```
+FAILED tests/test_builtins.py::test_no_new_builtins - AssertionError: assert not {'PythonFinalizationError', '_IncompleteInputErr...
+FAILED tests/test_builtins.py::test_no_new_class_builtins - AssertionError: assert not {'__firstlineno__', '__static_attributes__'}
+```
 
-Command: `nixpkgs-review pr 405855`
-
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/14944441530
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n98-magerun2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n98-magerun2
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- n98-magerun2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- n98-magerun2
+Since **ssort** is a package which sorts source code by dependent code blocks, I assumed that correctness cannot be guaranteed when new python builtins are introduced, which seems to be the case.

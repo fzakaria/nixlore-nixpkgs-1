@@ -1,40 +1,46 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_26/59]_python312Packages.pynmeagps:_1.0.49_=E2=86=92_1.0?= =?utf-8?q?.50?=
-Date: Sat, 10 May 2025 08:37:08 +0000
-Message-ID: <405825.patch.7930c1ec502b@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/59] foundry: 1.0.0 -> 1.1.0
+Date: Sat, 10 May 2025 08:37:09 +0000
+Message-ID: <405825.patch.a2e79da76c39@nixpkgs.nixlore.dev>
 In-Reply-To: <405825@nixpkgs.nixlore.dev>
 References: <405825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/7930c1ec502b761a54ec7281c5080fc9e52215e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/a2e79da76c39c94b0cbadedd20ecd44b9ae90243
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynmeagps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/foundry-rs/foundry/releases/tag/v1.1.0
 
-diff --git a/pkgs/development/python-modules/pynmeagps/default.nix b/pkgs/development/python-modules/pynmeagps/default.nix
-index feb2c7c95879..4a2456811c4c 100644
---- a/pkgs/development/python-modules/pynmeagps/default.nix
-+++ b/pkgs/development/python-modules/pynmeagps/default.nix
-@@ -10,7 +10,7 @@
+Signed-off-by: misilelab <misileminecord@gmail.com>
+---
+ pkgs/by-name/fo/foundry/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
+index fd6d298e711a..8b8d331882fd 100644
+--- a/pkgs/by-name/fo/foundry/package.nix
++++ b/pkgs/by-name/fo/foundry/package.nix
+@@ -13,17 +13,17 @@
  
- buildPythonPackage rec {
-   pname = "pynmeagps";
--  version = "1.0.49";
-+  version = "1.0.50";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "foundry";
+-  version = "1.0.0";
++  version = "1.1.0";
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "semuconsulting";
-     repo = "pynmeagps";
+   src = fetchFromGitHub {
+     owner = "foundry-rs";
+     repo = "foundry";
      tag = "v${version}";
--    hash = "sha256-ePqXJ29x+IF/K+Dz7BiLOdiaMx43yVriY8RFBDVlCB0=";
-+    hash = "sha256-ApZoltkqbbBVqbVouLNJj80FlQhAJIf2qCiGLgwrZbk=";
+-    hash = "sha256-YTsneUj5OPw7EyKZMFLJJeAtZoD0je1DdmfMjVju4L8=";
++    hash = "sha256-bFr1mzp1evaCJsVj5H20ShoaGMJ1TPB/91Yd37ZGNsI=";
    };
  
-   build-system = [ setuptools ];
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-vVRFS7o0zV+ek9ho+URks6peOryMpFCE1sDzN9g7uH0=";
++  cargoHash = "sha256-v+7sykIVdrzBOkNVnpgUnCUG7SUf2UToq9P539UAOH4=";
+ 
+   nativeBuildInputs = [
+     pkg-config

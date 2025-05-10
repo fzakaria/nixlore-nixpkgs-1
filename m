@@ -1,13 +1,13 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tk-9_0: Fix missing symlink
-Date: Sat, 10 May 2025 21:55:05 +0000
-Message-ID: <405678.c2869171214@nixpkgs.nixlore.dev>
-In-Reply-To: <405678@nixpkgs.nixlore.dev>
-References: <405678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skorch: disable broken tests
+Date: Sat, 10 May 2025 22:05:02 +0000
+Message-ID: <405978.c2869174085@nixpkgs.nixlore.dev>
+In-Reply-To: <405978@nixpkgs.nixlore.dev>
+References: <405978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405678#issuecomment-2869171214
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978#issuecomment-2869174085
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 405678`
+Command: `nixpkgs-review pr 405978`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- tk-9_0
-- tk-9_0.dev
-- tk-9_0.man
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.skorch
+- python312Packages.skorch.dist

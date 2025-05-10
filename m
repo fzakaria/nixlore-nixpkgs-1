@@ -1,22 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terraria: Support running TShock instead
-Date: Sat, 10 May 2025 09:51:58 +0000
-Message-ID: <405322.r2830694512@nixpkgs.nixlore.dev>
-In-Reply-To: <405322@nixpkgs.nixlore.dev>
-References: <405322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkclean: 0.8.10 -> 0.9.0
+Date: Sat, 10 May 2025 10:30:12 +0000
+Message-ID: <405439.r2830714850@nixpkgs.nixlore.dev>
+In-Reply-To: <405439@nixpkgs.nixlore.dev>
+References: <405439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405322#pullrequestreview-2830694512
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405439#pullrequestreview-2830714850
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A question would be:
-How compatible is TShock with the vanilla server's command line flags?
-It seemed to work with `-world` and `-port`, but maybe TShock handles `-banlist` differently (just a guess)
+Approved.
 
----
+lgtm, builds on x86_64-linux and resulting binary seems to work (did a quick test).
 
-Also, I have [an old PR](https://github.com/NixOS/nixpkgs/pull/314621) which I haven't finished yet, which makes it so that instead of command line flags, a config file is used to configure the server.
-However, I'm aware that tshock has `tshock/config.json`, but I don't know how that would conflict with a vanilla config file.
+Update also fixes a [hydra failure](https://hydra.nixos.org/build/296364242) relevant for the current [ZHF](https://github.com/NixOS/nixpkgs/issues/403336)
+
+Reviewed-by: PhiliPdB <PhiliPdB@users.noreply.github.com>

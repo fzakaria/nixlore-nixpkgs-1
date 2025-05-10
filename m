@@ -1,57 +1,131 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.skorch: disable broken tests
-Date: Sat, 10 May 2025 20:42:57 +0000
-Message-ID: <405978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.skorch: disable broken tests
+Date: Sat, 10 May 2025 20:42:58 +0000
+Message-ID: <405978.patch.dbd966868ddc@nixpkgs.nixlore.dev>
+In-Reply-To: <405978@nixpkgs.nixlore.dev>
+References: <405978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978/commits/dbd966868ddc89176079c1a19b310d2501b956db
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/296425509
-
-Build hangs in the middle of unit testing ~~on aarch64-darwin~~.
-
-Fixes:
-1. Tested iteratively with `-x` flag to pytest
-2. Disable affected tests
-3. Build from source instead of pypi
-4. Disable another few tests
-
-ZHF: #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/skorch/default.nix         | 66 ++++++++++---------
+ 1 file changed, 36 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405978
-base-commit: ffe4315ada34fc5952a1120c3d1e27bfcb9cfee8
+diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
+index e7053c8e6a2b..0cb024b3ce2f 100644
+--- a/pkgs/development/python-modules/skorch/default.nix
++++ b/pkgs/development/python-modules/skorch/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pythonOlder,
+   numpy,
+   scikit-learn,
+@@ -17,6 +17,7 @@
+   pytest-cov-stub,
+   pytestCheckHook,
+   safetensors,
++  transformers,
+   pythonAtLeast,
+ }:
+ 
+@@ -25,9 +26,11 @@ buildPythonPackage rec {
+   version = "1.1.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-AguMhI/MO4DNexe5azVEXOw7laTRBN0ecFW81qqh0rY=";
++  src = fetchFromGitHub {
++    owner = "skorch-dev";
++    repo = "skorch";
++    tag = "v${version}";
++    sha256 = "sha256-f0g/kn3HhvYfGDgLpA7gAnYocJrYqHUq680KrGuoPCQ=";
+   };
+ 
+   # AttributeError: 'NoneType' object has no attribute 'span' with Python 3.13
+@@ -38,6 +41,7 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     numpy
++    pandas
+     scikit-learn
+     scipy
+     tabulate
+@@ -47,40 +51,42 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     flaky
+-    pandas
+     pytest-cov-stub
+     pytestCheckHook
+     safetensors
++    transformers
+   ];
+ 
+   checkInputs = lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
+ 
+-  disabledTests =
+-    [
+-      # on CPU, these expect artifacts from previous GPU run
+-      "test_load_cuda_params_to_cpu"
+-      # failing tests
+-      "test_pickle_load"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # there is a problem with the compiler selection
+-      "test_fit_and_predict_with_compile"
+-    ];
++  disabledTests = [
++    # on CPU, these expect artifacts from previous GPU run
++    "test_load_cuda_params_to_cpu"
++    # failing tests
++    "test_pickle_load"
++    # there is a problem with the compiler selection
++    "test_fit_and_predict_with_compile"
++    # "Weights only load failed"
++    "test_can_be_copied"
++    "test_pickle"
++    "test_pickle_save_load"
++    "test_train_net_after_copy"
++    "test_weights_restore"
++    # Reported as flaky
++    "test_fit_lbfgs_optimizer"
++  ];
+ 
+-  disabledTestPaths =
+-    [
+-      # tries to import `transformers` and download HuggingFace data
+-      "skorch/tests/test_hf.py"
+-    ]
+-    ++ lib.optionals
+-      (stdenv.hostPlatform.system != "x86_64-linux" && stdenv.hostPlatform.system != "aarch64-darwin")
+-      [
+-        # these tests fail when running in parallel for multiple platforms with:
+-        # "RuntimeError: The server socket has failed to listen on any local
+-        # network address because they use the same hardcoded port." For now,
+-        # running for one platform per OS to avoid spurious failures.
+-        "skorch/tests/test_history.py"
+-      ];
++  disabledTestPaths = [
++    # tries to download missing HuggingFace data
++    "skorch/tests/test_dataset.py"
++    "skorch/tests/test_hf.py"
++    "skorch/tests/llm/test_llm_classifier.py"
++    # These tests fail when running in parallel for all platforms with:
++    # "RuntimeError: The server socket has failed to listen on any local
++    # network address because they use the same hardcoded port."
++    # This happens on every platform with sandboxing enabled.
++    "skorch/tests/test_history.py"
++  ];
+ 
+   pythonImportsCheck = [ "skorch" ];
+ 

@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-initrd: deprecate strip
-Date: Sat, 10 May 2025 16:11:17 +0000
-Message-ID: <404512.merged.1746893477@nixpkgs.nixlore.dev>
-In-Reply-To: <404512@nixpkgs.nixlore.dev>
-References: <404512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pysmartdl: fix tests
+Date: Sat, 10 May 2025 17:37:15 +0000
+Message-ID: <404507.merged.1746898635@nixpkgs.nixlore.dev>
+In-Reply-To: <404507@nixpkgs.nixlore.dev>
+References: <404507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404512
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404507
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 180f5a25933b916d50ebb3b8180b73c82844f375.
+Merged into master as b654ff50d057513c8958cd29578db3e4035e1b82.

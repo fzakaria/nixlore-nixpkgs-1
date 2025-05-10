@@ -1,70 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-vet: init at 0.1.4
-Date: Sat, 10 May 2025 10:14:56 +0000
-Message-ID: <405853.patch.15f90afb41d9@nixpkgs.nixlore.dev>
-In-Reply-To: <405853@nixpkgs.nixlore.dev>
-References: <405853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shader-slang: 2025.6.1 -> 2025.8.1
+Date: Sat, 10 May 2025 10:16:12 +0000
+Message-ID: <405854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405853/commits/15f90afb41d90eec157eaffabe295563450a3795
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405854
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently run in CI, but not from nixpkgs. Instead it's pulled
-from the upstream repo. There is only a x86_64-linux release, though,
-which makes this approach inadequate for local usage on other systems.
+Changelogs:
 
-We already use a pinned nixpkgs revision in CI, so we should move to use
-that for nixpkgs-vet, too.
+- https://github.com/shader-slang/slang/releases/tag/v2025.8.1
+- https://github.com/shader-slang/slang/releases/tag/v2025.8
+- https://github.com/shader-slang/slang/releases/tag/v2025.7.1
+- https://github.com/shader-slang/slang/releases/tag/v2025.7
+- https://github.com/shader-slang/slang/releases/tag/v2025.6.4
+- https://github.com/shader-slang/slang/releases/tag/v2025.6.3
+- https://github.com/shader-slang/slang/releases/tag/v2025.6.2
 
-Shamelessly added philiptaron and willbush as the maintainers, because
-they have been actively maintaining the upstream package lately.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ni/nixpkgs-vet/package.nix | 36 +++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixpkgs-vet/package.nix
 
-diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-new file mode 100644
-index 000000000000..4a57d4f48c9e
---- /dev/null
-+++ b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nixpkgs-vet";
-+  version = "0.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "NixOS";
-+    repo = "nixpkgs-vet";
-+    tag = finalAttrs.version;
-+    hash = "sha256-J61eOTeDMHt9f1XmKVrEMAFUgwHGmMxDoSyY3v72QVY=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-H2JAIMJeVqp8xq75eLEBKiK2pBrgC7vgXXlqbrSUifE=";
-+
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool to vet (check) Nixpkgs, including its pkgs/by-name directory";
-+    homepage = "https://github.com/NixOS/nixpkgs-vet";
-+    license = lib.licenses.mit;
-+    mainProgram = "nixpkgs-vet";
-+    maintainers = with lib.maintainers; [
-+      philiptaron
-+      willbush
-+    ];
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405854
+base-commit: 14ba837dadd0a221cc56192673ec91f9fdf788f4

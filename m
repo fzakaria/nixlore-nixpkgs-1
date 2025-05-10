@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: 3.10.3 -> 3.11.0
-Date: Sat, 10 May 2025 19:44:44 +0000
-Message-ID: <405724.c2869128436@nixpkgs.nixlore.dev>
-In-Reply-To: <405724@nixpkgs.nixlore.dev>
-References: <405724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: sync pname to top-level package name
+Date: Sat, 10 May 2025 19:44:48 +0000
+Message-ID: <405891.c2869128454@nixpkgs.nixlore.dev>
+In-Reply-To: <405891@nixpkgs.nixlore.dev>
+References: <405891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405724#issuecomment-2869128436
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405891#issuecomment-2869128454
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GDAL is also updated as a part of https://github.com/NixOS/nixpkgs/pull/405646 . #405646 also contains all required fixes.
+Yeah, this won't change anything when you're using attribute paths, but I believe it will change the effect of `nix-env -i godot` or `nix-env -i godot4`.  I think it will also break `nix-env -u` if you've previously installed it with `nix-env -i godot4`, but I'm not 100% sure about that.  It's been a while since I've used `nix-env`.

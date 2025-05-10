@@ -1,64 +1,102 @@
-From: =?utf-8?q?Damian_Pomyka=C5=82a?= <168227269+dpomykala@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.avante-nvim: v0.0.23 -> 0.0.23-unstable-2025-05-09
-Date: Sat, 10 May 2025 12:08:14 +0000
-Message-ID: <405878.patch.a15e88b58b50@nixpkgs.nixlore.dev>
-In-Reply-To: <405878@nixpkgs.nixlore.dev>
-References: <405878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disko: 1.11.0 -> 1.12.0
+Date: Sat, 10 May 2025 12:09:03 +0000
+Message-ID: <405812.r2830762281@nixpkgs.nixlore.dev>
+In-Reply-To: <405812@nixpkgs.nixlore.dev>
+References: <405812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405878/commits/a15e88b58b50e1d72a66f377a115e92d74b20d89
-X-GitHub-Login: dpomykala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405812#pullrequestreview-2830762281
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the package is built based on version tags. This is not
-ideal, as the version tags in the avante.nvim repo refer to the Rust
-libs used by the plugin, not to the plugin itself. This results in an
-outdated version of the plugin.
+Build and runs fine. Seems to output a shell script that's at least syntactically correct. However (may be a known problem but still) some variables aren't used:
 
-This is changed now, so the latest revision from the main branch is
-tracked instead of version tags.
+ShellCheck on disko's output
+```ShellSession
+$ shellcheck $(./results/disko-x86_64-linux/bin/disko --dry-run -m disko --flake github:dtomvan/puntbestanden#boomer)
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 219:
+      format=vfat
+      ^----^ SC2034 (warning): format appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 221:
+      mountpoint=/boot
+      ^--------^ SC2034 (warning): mountpoint appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 241:
+  imageName=main
+  ^-------^ SC2034 (warning): imageName appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 242:
+  imageSize=2G
+  ^-------^ SC2034 (warning): imageSize appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 243:
+  name=main
+  ^--^ SC2034 (warning): name appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 248:
+    efiGptPartitionFirst=1
+    ^------------------^ SC2034 (warning): efiGptPartitionFirst appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 252:
+      device=/dev/nvme0n1p2
+      ^----^ SC2034 (warning): device appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 253:
+      discardPolicy=both
+      ^-----------^ SC2034 (warning): discardPolicy appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 254:
+      declare -a extraArgs=()
+                 ^-------^ SC2034 (warning): extraArgs appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 255:
+      declare -a mountOptions=(defaults)
+                 ^----------^ SC2034 (warning): mountOptions appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 256:
+      priority=''
+      ^------^ SC2034 (warning): priority appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 257:
+      randomEncryption=''
+      ^--------------^ SC2034 (warning): randomEncryption appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 258:
+      resumeDevice=1
+      ^----------^ SC2034 (warning): resumeDevice appears unused. Verify use (or export if used externally).
+
+
+In /nix/store/pqdskqapfppg864gzaz2ln1j767rw0zf-disko line 259:
+      type=swap
+      ^--^ SC2034 (warning): type appears unused. Verify use (or export if used externally).
+```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405812`
+
 ---
- .../vim/plugins/non-generated/avante-nvim/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-index d0eccec6bd57..671af8b357ac 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-@@ -12,12 +12,12 @@
-   pkgs,
- }:
- let
--  version = "0.0.23";
-+  version = "0.0.23-unstable-2025-05-09";
-   src = fetchFromGitHub {
-     owner = "yetone";
-     repo = "avante.nvim";
--    tag = "v${version}";
--    hash = "sha256-Ud4NkJH7hze5796KjVe5Nj9DzxwQkDQErCJDDiBzAIY=";
-+    rev = "8f96d4319df662c8069ce82307d03bb1da2d0554";
-+    hash = "sha256-7cPhnuSpZ1WKJtQiTFhI7y//vR1qPDc7EZeeyewfxxU=";
-   };
-   avante-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "avante-nvim-lib";
-@@ -73,6 +73,7 @@ vimUtils.buildVimPlugin {
- 
-   passthru = {
-     updateScript = nix-update-script {
-+      extraArgs = [ "--version=branch" ];
-       attrPath = "vimPlugins.avante-nvim.avante-nvim-lib";
-     };
- 
-@@ -84,6 +85,10 @@ vimUtils.buildVimPlugin {
-     # Requires setup with corresponding provider
-     "avante.providers.azure"
-     "avante.providers.copilot"
-+    "avante.providers.gemini"
-+    "avante.providers.ollama"
-+    "avante.providers.vertex"
-+    "avante.providers.vertex_claude"
-   ];
- 
-   meta = {
+  :white_check_mark: 1 package built:
+
+- disko

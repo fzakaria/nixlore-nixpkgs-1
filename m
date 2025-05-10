@@ -1,29 +1,23 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {opentabletdriver,libinput}: Install quirks
-Date: Fri, 09 May 2025 22:49:49 +0000
-Message-ID: <405409.rc2082585399@nixpkgs.nixlore.dev>
-In-Reply-To: <405409.rc2080791849@nixpkgs.nixlore.dev>
-References: <405409@nixpkgs.nixlore.dev> <405409.rc2080791849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-netlib: pin boost to 186, unbreak on darwin
+Date: Sat, 10 May 2025 00:30:20 +0000
+Message-ID: <405480.c2868145340@nixpkgs.nixlore.dev>
+In-Reply-To: <405480@nixpkgs.nixlore.dev>
+References: <405480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405409#discussion_r2082585399
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405480#issuecomment-2868145340
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
-> @@ -435,7 +435,10 @@ in
->  
->      services.xserver.modules = [ pkgs.xorg.xf86inputlibinput ];
->  
-> -    environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
-> +    environment.systemPackages = [
-> +      pkgs.xorg.xf86inputlibinput
-> +      pkgs.libinput.out
+> Assuming you've included patch in-repo because it needed alteration?
 
-> ```
-> environment.etc."libinput/30-vendor-opentabletdriver.quirks".source = "${pkgs.opentabletdriver}/share/libinput/30-vendor-opentabletdriver.quirks";
-> ```
+Yes, that’s correct. The upstream patch targets `libs/network/src/server_request_parsers_impl.cpp`, but in version 0.13.0-final, the relevant code is still in `boost/network/protocol/http/server/impl/parsers.ipp`. Therefore, I had to manually backport the patch.
 
-I believe the only quirk dir it checks without this patch is the one in its package dir inside the store (/nix/store/somehash-libinput-ver/share/libinput), the only quirk file it loads from /etc/libinput is a 'local-overrides.quirks' if it exists which I don't think would be appropriate to overwrite.
+https://github.com/cpp-netlib/cpp-netlib/blob/cpp-netlib-0.13.0-final/libs/network/src/server_request_parsers_impl.cpp#L10
+
+> (the preference is submitting it upstream and fetchpatch'ing it)
+
+Our patch is specific to version 0.13.0-final. As far as I know, this issue [has already been addressed in the upstream main branch](https://github.com/cpp-netlib/cpp-netlib/blob/552ce94bd91c055f11ba524adf0ca0712063d711/libs/network/src/server_request_parsers_impl.cpp#L15), so this is essentially a backport and doesn’t need to be submitted upstream.

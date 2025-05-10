@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
-Date: Sat, 10 May 2025 16:35:58 +0000
-Message-ID: <402112.rc2083235027@nixpkgs.nixlore.dev>
+Date: Sat, 10 May 2025 16:36:11 +0000
+Message-ID: <402112.rc2083235047@nixpkgs.nixlore.dev>
 In-Reply-To: <402112.patch.6a0b8a54a725@nixpkgs.nixlore.dev>
 References: <402112@nixpkgs.nixlore.dev> <402112.patch.6a0b8a54a725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#discussion_r2083235027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#discussion_r2083235047
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
 > @@ -0,0 +1,164 @@
 > [...]
+> +      vae = "${modelsPath}/vae";
+> +      vae_approx = "${modelsPath}/vae_approx";
+> +    };
+> +  };
 > +
 > +  modelPathsFile = writeTextFile {
 > +    name = "extra_model_paths.yaml";
 > +    text = (lib.generators.toYAML { } config-data);
-> +  };
-> +
-> +  pythonEnv = (
-> +    python312.withPackages (
 
-Do we really need to use 3.12 explicitly? Can't we use just 3?
+We don't need the ( ) here

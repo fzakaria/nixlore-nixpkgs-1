@@ -1,86 +1,33 @@
-From: "Zexin Yuan" <git@yzx9.xyz>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/59] python3Packages.sdflit: init at 0.2.6
-Date: Sat, 10 May 2025 08:36:51 +0000
-Message-ID: <405825.patch.71e5dc4dd96b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/59] nodejs_20: 20.19.0 -> 20.19.1
+Date: Sat, 10 May 2025 08:36:52 +0000
+Message-ID: <405825.patch.52101e631cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <405825@nixpkgs.nixlore.dev>
 References: <405825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/71e5dc4dd96b187579761063bece54d07d9c6411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/52101e631cbf9b51df24352fc7ebd71cb9555d8b
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sdflit/default.nix         | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/sdflit/default.nix
+ pkgs/development/web/nodejs/v20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sdflit/default.nix b/pkgs/development/python-modules/sdflit/default.nix
-new file mode 100644
-index 000000000000..fbb48e9bb131
---- /dev/null
-+++ b/pkgs/development/python-modules/sdflit/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  cargo,
-+  rustPlatform,
-+  rustc,
-+}:
-+
-+let
-+  version = "0.2.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "yzx9";
-+    repo = "sdflit";
-+    tag = "v${version}";
-+    hash = "sha256-Ze3J5Dp+TskhIiGP6kMK3AIHLnhVBuEaKJokccIr+SM=";
-+  };
-+in
-+buildPythonPackage {
-+  pname = "sdflit";
-+  inherit version src;
-+  pyproject = true;
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-CrMe5DuO9sQZZ50Hy+av4nF4gbOe296zSWJfJ8th7zs=";
-+  };
-+
-+  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sdflit"
-+  ];
-+
-+  meta = {
-+    description = "Fast and Robust Signed Distance Function Library";
-+    homepage = "https://github.com/yzx9/sdflit";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ yzx9 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 488efa43c9bf..da56c50d4fac 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15469,6 +15469,8 @@ self: super: with self; {
- 
-   sdds = callPackage ../development/python-modules/sdds { };
- 
-+  sdflit = callPackage ../development/python-modules/sdflit { };
-+
-   sdjson = callPackage ../development/python-modules/sdjson { };
- 
-   sdkmanager = callPackage ../development/python-modules/sdkmanager { };
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index 20cceb5b5d1c..a9ba7efe7ae5 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -18,8 +18,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "20.19.0";
+-  sha256 = "5ac2516fc905b6a0bc1a33e7302937eac664a820b887cc86bd48c035fba392d7";
++  version = "20.19.1";
++  sha256 = "5587b23e907d0c7af2ea8a8deb33ec50010453b46dbb3df5987c5678eee5ed51";
+   patches = [
+     ./configure-emulator.patch
+     ./configure-armv6-vfpv2.patch

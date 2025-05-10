@@ -1,30 +1,23 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/i18n: non UTF-8 locales are broken
-Date: Sat, 10 May 2025 02:07:59 +0000
-Message-ID: <404758.c2868223357@nixpkgs.nixlore.dev>
-In-Reply-To: <404758@nixpkgs.nixlore.dev>
-References: <404758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gysmo: init at 0.2.0
+Date: Sat, 10 May 2025 02:29:33 +0000
+Message-ID: <404903.c2868237394@nixpkgs.nixlore.dev>
+In-Reply-To: <404903@nixpkgs.nixlore.dev>
+References: <404903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404758#issuecomment-2868223357
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404903#issuecomment-2868237394
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  It shouldn't warn you unless your supportedLocales is missing some locales that you configured elsewhere.
+RFC-style formatting is now expected for `nixpkgs`, but you're currently using a different formatter. Please use [nixfmt](https://github.com/NixOS/nixfmt) instead.
 
-Aah, indeed, turns out my LC_TIME was missing.
+IIRC, you can run either of the following commands:
 
-The warning is very misleading though:
-
-```
-evaluation warning: `i18n.supportedLocales` is deprecated in favor of `i18n.extraLocales`,
-                    and it seems you are using `i18n.supportedLocales` and forgot to
-                    include some locales specified in `i18n.defaultLocale`,
-                    `i18n.extraLocales` or `i18n.extraLocaleSettings`.
-
-                    If you're trying to install additional locales not specified in
-                    `i18n.defaultLocale` or `i18n.extraLocaleSettings`, consider adding
-                    only those locales to `i18n.extraLocales`.
+```sh
+cd ../work/nixpkgs && nix fmt pkgs/by-name/gy/gysmo/package.nix
+# or
+nix run nixpkgs#nixfmt-rfc-style pkgs/by-name/gy/gysmo/package.nix
 ```

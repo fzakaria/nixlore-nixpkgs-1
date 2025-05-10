@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Neuro-NX" <Neuro-NX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exactaudiocopy: 1.6.0 -> 1.8.0 (and fix build issue
-Date: Sat, 10 May 2025 23:28:10 +0000
-Message-ID: <405903.merged.1746919690@nixpkgs.nixlore.dev>
-In-Reply-To: <405903@nixpkgs.nixlore.dev>
-References: <405903@nixpkgs.nixlore.dev>
+Subject: Re: xnviewmp: seg fault crash when playing a video
+Date: Sat, 10 May 2025 23:35:05 +0000
+Message-ID: <406005.c2869218502@nixpkgs.nixlore.dev>
+In-Reply-To: <406005@nixpkgs.nixlore.dev>
+References: <406005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405903
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406005#issuecomment-2869218502
+X-GitHub-Login: Neuro-NX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a084e6e0d6848a02172d631407a0661939d578c.
+I got it working! Just add it to `extraPkgs`.
+
+**Update:** Crash happens again, when trying to playback certain video extensions, '.wmv' and '.avi', but could be others too. It tried to look for `libvdpau`.
+
+Once again, it works if the package is added.
+
+```nix
+{
+  extraPkgs = pkgs: [
+    pkgs.qt5.qtbase
+    pkgs.libva
+    pkgs.libvdpau
+  ];
+}
+```

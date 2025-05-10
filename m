@@ -1,15 +1,17 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grub: failed to get blkid info
-Date: Sat, 10 May 2025 06:34:12 +0000
-Message-ID: <404907.c2868506915@nixpkgs.nixlore.dev>
-In-Reply-To: <404907@nixpkgs.nixlore.dev>
-References: <404907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 4.8.1 -> 4.8.2
+Date: Sat, 10 May 2025 06:34:42 +0000
+Message-ID: <404914.r2830427839@nixpkgs.nixlore.dev>
+In-Reply-To: <404914@nixpkgs.nixlore.dev>
+References: <404914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404907#issuecomment-2868506915
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404914#pullrequestreview-2830427839
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried fdisk and it looks normal. But I'm reinstalling the system now.
+Approved.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

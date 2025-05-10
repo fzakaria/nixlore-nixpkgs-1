@@ -1,15 +1,27 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: impersonation with curl-cffi not working (again?)
-Date: Fri, 09 May 2025 20:23:13 +0000
-Message-ID: <402179.c2867800094@nixpkgs.nixlore.dev>
-In-Reply-To: <402179@nixpkgs.nixlore.dev>
-References: <402179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat: init at 0.2.8
+Date: Sat, 10 May 2025 06:17:49 +0000
+Message-ID: <402539.rc2082920297@nixpkgs.nixlore.dev>
+In-Reply-To: <402539.patch.1d2776003776@nixpkgs.nixlore.dev>
+References: <402539@nixpkgs.nixlore.dev> <402539.patch.1d2776003776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402179#issuecomment-2867800094
-X-GitHub-Login: nmouha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402539#discussion_r2082920297
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GGG-KILLER: Thanks for the quick reply! I tried updating curl-impersonate-chrome myself, and I also realized that it wasn't so easy. Let's move this conversation over to #369972.
+> diff --git a/pkgs/by-name/mc/mcat/package.nix b/pkgs/by-name/mc/mcat/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  mcat-unwrapped,
+> +  useChromium ? false,
+> +  useFfmpeg ? false,
+> +}:
+> +
+> +runCommand mcat-unwrapped.name
+> +  {
+> +    inherit (mcat-unwrapped) pname version meta;
+
+name and pname should not extends from `mcat-unwrapped`, it should be defined as `mcat`

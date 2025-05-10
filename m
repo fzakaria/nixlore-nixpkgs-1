@@ -1,17 +1,19 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.openapi3: relax and upgrade pydantic
-Date: Sat, 10 May 2025 03:09:51 +0000
-Message-ID: <405396.r2830136296@nixpkgs.nixlore.dev>
-In-Reply-To: <405396@nixpkgs.nixlore.dev>
-References: <405396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antares: 0.7.29 -> 0.7.35
+Date: Sat, 10 May 2025 03:11:54 +0000
+Message-ID: <405372.r2830136971@nixpkgs.nixlore.dev>
+In-Reply-To: <405372@nixpkgs.nixlore.dev>
+References: <405372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405396#pullrequestreview-2830136296
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405372#pullrequestreview-2830136971
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+I think it is best to de-vendor this huge lock file patch.
+My suggestion would be to make a PR to antares for the same and
+use `https://github.com/antares-sql/antares/pull/<prno>.patch?full_index=1` and `fetchpatch2`

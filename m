@@ -1,18 +1,51 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vscode_1.99.3_=E2=86=92_1.100?=
-Date: Sat, 10 May 2025 12:07:01 +0000
-Message-ID: <405528.c2868781917@nixpkgs.nixlore.dev>
-In-Reply-To: <405528@nixpkgs.nixlore.dev>
-References: <405528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.9.1 -> 0.10.0
+Date: Sat, 10 May 2025 12:21:25 +0000
+Message-ID: <405366.c2868820126@nixpkgs.nixlore.dev>
+In-Reply-To: <405366@nixpkgs.nixlore.dev>
+References: <405366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405528#issuecomment-2868781917
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405366#issuecomment-2868820126
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess #392444 is relevant for this.
+## `nixpkgs-review` result
 
-However, for me the simple version+hash bump does seem to work. I don't see any verification errors. Specifically, `ms-toolsai.jupyter` loads for me. This is when I run the update script, build the new package, and then run `./result/bin/vscode`.
-I should note here that that would be how I normally use vscode, since I don't use the nixos (or home-manager) module.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405366`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.llm-ollama
+- python313Packages.llm-ollama
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.llm-ollama
+- python313Packages.llm-ollama
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.llm-ollama
+- python313Packages.llm-ollama
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.llm-ollama
+- python313Packages.llm-ollama

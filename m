@@ -1,30 +1,28 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "Krsnik" <Krsnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shader-slang: set meta.changelog
-Date: Sat, 10 May 2025 10:16:14 +0000
-Message-ID: <405854.patch.33beb3411b27@nixpkgs.nixlore.dev>
-In-Reply-To: <405854@nixpkgs.nixlore.dev>
-References: <405854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skidl: added missing dependency
+Date: Sat, 10 May 2025 10:18:08 +0000
+Message-ID: <405705.rc2083099139@nixpkgs.nixlore.dev>
+In-Reply-To: <405705.rc2083082135@nixpkgs.nixlore.dev>
+References: <405705@nixpkgs.nixlore.dev> <405705.rc2083082135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405854/commits/33beb3411b27fd25889b47e358931f4df5774b4a
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405705#discussion_r2083099139
+X-GitHub-Login: Krsnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shader-slang/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/skidl/default.nix b/pkgs/development/python-modules/skidl/default.nix
+> @@ -25,16 +25,17 @@ buildPythonPackage rec {
+> [...]
+>  
+>    # Checks require availability of the kicad symbol libraries.
+>    doCheck = false;
+>    pythonImportsCheck = [ "skidl" ];
+>  
+>    meta = with lib; {
+> -    description = "Module that extends Python with the ability to design electronic circuits";
+> +    description = "SKiDL is a module that extends Python with the ability to design electronic circuits.";
 
-diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-index c6d8832635aa..10272a197a00 100644
---- a/pkgs/by-name/sh/shader-slang/package.nix
-+++ b/pkgs/by-name/sh/shader-slang/package.nix
-@@ -144,6 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Shading language that makes it easier to build and maintain large shader codebases in a modular and extensible fashion";
-     homepage = "https://github.com/shader-slang/slang";
-+    changelog = "https://github.com/shader-slang/slang/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       asl20
-       llvm-exception
+Didn't know that.
+I have updated my commit accordingly!

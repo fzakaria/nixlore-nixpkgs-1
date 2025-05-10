@@ -1,60 +1,50 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hplip: stylix
-Date: Sat, 10 May 2025 03:55:05 +0000
-Message-ID: <405774.patch.ab1ea56b74e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hplip: 3.24.4 -> 3.25.2
+Date: Sat, 10 May 2025 03:55:06 +0000
+Message-ID: <405774.patch.34a65cfa85db@nixpkgs.nixlore.dev>
 In-Reply-To: <405774@nixpkgs.nixlore.dev>
 References: <405774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774/commits/ab1ea56b74e9c06c4c061d0c1090b0b1d12162f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774/commits/34a65cfa85dbc0f66e2fcdd3ae8633bd47d993c7
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hp/hplip/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/hp/hplip/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/hp/hplip/package.nix b/pkgs/by-name/hp/hplip/package.nix
-index 5b75315c16e7..8e11c58fa276 100644
+index 8e11c58fa276..12ace2d35cbc 100644
 --- a/pkgs/by-name/hp/hplip/package.nix
 +++ b/pkgs/by-name/hp/hplip/package.nix
-@@ -161,8 +161,8 @@ python3Packages.buildPythonApplication {
-   postPatch = ''
-     # https://github.com/NixOS/nixpkgs/issues/44230
-     substituteInPlace createPPD.sh \
--      --replace ppdc "${cups}/bin/ppdc" \
--      --replace "gzip -c" "gzip -cn"
-+      --replace-fail ppdc "${cups}/bin/ppdc" \
-+      --replace-fail "gzip -c" "gzip -cn"
+@@ -35,16 +35,16 @@
+ let
  
-     # HPLIP hardcodes absolute paths everywhere. Nuke from orbit.
-     find . -type f -exec sed -i \
-@@ -347,15 +347,15 @@ python3Packages.buildPythonApplication {
-     "lib/sane"
-   ];
+   pname = "hplip";
+-  version = "3.24.4";
++  version = "3.25.2";
  
--  meta = with lib; {
-+  meta = {
-     description = "Print, scan and fax HP drivers for Linux";
-     homepage = "https://developers.hp.com/hp-linux-imaging-and-printing";
-     downloadPage = "https://sourceforge.net/projects/hplip/files/hplip/";
-     license =
-       if withPlugin then
--        licenses.unfree
-+        lib.licenses.unfree
-       else
--        with licenses;
-+        with lib.licenses;
-         [
-           mit
-           bsd2
-@@ -368,6 +368,6 @@ python3Packages.buildPythonApplication {
-       "armv7l-linux"
-       "aarch64-linux"
-     ];
--    maintainers = with maintainers; [ ttuegel ];
-+    maintainers = with lib.maintainers; [ ttuegel ];
+   src = fetchurl {
+     url = "mirror://sourceforge/hplip/${pname}-${version}.tar.gz";
+-    hash = "sha256-XXZDgxiTpeKt351C1YGl2/5arwI2Johrh2LFZF2g8fs=";
++    hash = "sha256-6HL/KOslF3Balfbhg576HlCnejOq6JBSeN8r2CCRllM=";
    };
- }
+ 
+   plugin = fetchurl {
+     url = "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${pname}-${version}-plugin.run";
+-    hash = "sha256-Hzxr3SVmGoouGBU2VdbwbwKMHZwwjWnI7P13Z6LQxao=";
++    hash = "sha256-miz41WYehGVI27tZUjGlRIpctjcpzJPfjR9lLf0WelQ=";
+   };
+ 
+   hplipState = replaceVars ./hplip.state {
+@@ -223,6 +223,7 @@ python3Packages.buildPythonApplication {
+       "policykit_dir=${out}/share/polkit-1/actions"
+       "policykit_dbus_etcdir=${out}/etc/dbus-1/system.d"
+       "policykit_dbus_sharedir=${out}/share/dbus-1/system-services"
++      "PYTHONEXECDIR=${out}/lib/python${lib.versions.majorMinor python3Packages.python.version}/site-packages"
+       "hplip_confdir=${out}/etc/hp"
+       "hplip_statedir=${out}/var/lib/hp"
+     ];

@@ -2,14 +2,14 @@ From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] poppler: 24.02.0 -> 25.01.0
 Date: Sat, 10 May 2025 07:38:50 +0000
-Message-ID: <377536.c2868604938@nixpkgs.nixlore.dev>
+Message-ID: <377536.closed.1746862730@nixpkgs.nixlore.dev>
 In-Reply-To: <377536@nixpkgs.nixlore.dev>
 References: <377536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377536#issuecomment-2868604938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377536
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have ~everything working in https://github.com/NixOS/nixpkgs/pull/405646.
+Closed without merging.

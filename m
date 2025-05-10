@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-vet: init at 0.1.4
-Date: Sat, 10 May 2025 13:18:06 +0000
-Message-ID: <405853.rc2083143246@nixpkgs.nixlore.dev>
-In-Reply-To: <405853.rc2083119352@nixpkgs.nixlore.dev>
-References: <405853@nixpkgs.nixlore.dev> <405853.rc2083119352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: v0.0.23 -> 0.0.23-unstable-2025-05-09
+Date: Sat, 10 May 2025 13:22:43 +0000
+Message-ID: <405878.c2868847012@nixpkgs.nixlore.dev>
+In-Reply-To: <405878@nixpkgs.nixlore.dev>
+References: <405878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405853#discussion_r2083143246
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405878#issuecomment-2868847012
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  };
-> +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-H2JAIMJeVqp8xq75eLEBKiK2pBrgC7vgXXlqbrSUifE=";
-> +
-> +  nativeBuildInputs = [
-> +    versionCheckHook
-> +  ];
-
-And now that I tried it properly, I realize that `nixpkgs-vet` doesn't print its version anywhere, so that check won't work. Removed.
+Interesting, I’ve been waiting for them to bump versions… seems they don’t actually version properly then

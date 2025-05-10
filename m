@@ -1,21 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pencil2d: init at 0.7.0
-Date: Sat, 10 May 2025 09:31:50 +0000
-Message-ID: <402895.r2830664939@nixpkgs.nixlore.dev>
-In-Reply-To: <402895@nixpkgs.nixlore.dev>
-References: <402895@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_webrtc-audio-processing:_0.3_=E2=86=92_2.1?=
+Date: Sat, 10 May 2025 12:12:32 +0000
+Message-ID: <402787.rc2083127404@nixpkgs.nixlore.dev>
+In-Reply-To: <402787.rc2076428803@nixpkgs.nixlore.dev>
+References: <402787@nixpkgs.nixlore.dev> <402787.rc2076428803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402895#pullrequestreview-2830664939
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402787#discussion_r2083127404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/we/webrtc-audio-processing/package.nix b/pkgs/by-name/we/webrtc-audio-processing/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    pkgConfigModules = [ "webrtc-audio-processing-2" ];
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ fzdslr ];
+> +    platforms =
+> +      with lib.platforms;
+> +      lib.intersectLists
+> +        # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
+> +        (arm ++ aarch64 ++ mips ++ power ++ riscv ++ x86 ++ loongarch64)
 
-works for me:
-
-![image](https://github.com/user-attachments/assets/7f9157ba-55fe-4651-9b23-8bbd83b0bc44)
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Oh sorry, didn't think about that.

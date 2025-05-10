@@ -1,47 +1,109 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] labgrid: 24.0.2 -> 25.0
-Date: Sat, 10 May 2025 12:48:06 +0000
-Message-ID: <405884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.labgrid: 24.0.2 -> 25.0
+Date: Sat, 10 May 2025 12:48:07 +0000
+Message-ID: <405884.patch.b398c5a391fd@nixpkgs.nixlore.dev>
+In-Reply-To: <405884@nixpkgs.nixlore.dev>
+References: <405884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405884/commits/b398c5a391fd9a5438f9d5471098f760f4b10873
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/labgrid-project/labgrid/releases/tag/v25.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/labgrid/default.nix        | 33 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405884
-base-commit: f4ca7a6141413c8e3d923235893e8d4c5dedba9a
+diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
+index 1ae59e870c67..27c7f542572c 100644
+--- a/pkgs/development/python-modules/labgrid/default.nix
++++ b/pkgs/development/python-modules/labgrid/default.nix
+@@ -1,9 +1,12 @@
+ {
+   ansicolors,
+   attrs,
+-  autobahn,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
++  grpcio,
++  grpcio-tools,
++  grpcio-reflection,
+   jinja2,
+   lib,
+   mock,
+@@ -12,6 +15,7 @@
+   psutil,
+   pyserial,
+   pytestCheckHook,
++  pytest-benchmark,
+   pytest-dependency,
+   pytest-mock,
+   pyudev,
+@@ -25,16 +29,32 @@
+ 
+ buildPythonPackage rec {
+   pname = "labgrid";
+-  version = "24.0.2";
++  version = "25.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "labgrid-project";
+     repo = "labgrid";
+     tag = "v${version}";
+-    hash = "sha256-rW9peT4zoPzVR6Kl/E8G4qBig/x/lvxpCtvNtwIIL+U=";
++    hash = "sha256-Czq8Wx8ThKLcR8GjdlRND+Y1nY1PTl6wDkz9ml83DBk=";
+   };
+ 
++  # Remove after package bump
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/Emantor/labgrid/commit/4a66b43882811d50600e37aa39b24ec40398d184.patch";
++      sha256 = "sha256-eJMB1qFWiDzQXEB4dYOHYMQqCPHXEWCwWjNNY0yTC2s=";
++    })
++    (fetchpatch {
++      url = "https://github.com/Emantor/labgrid/commit/d9933b3ec444c35d98fd41685481ecae8ff28bf4.patch";
++      sha256 = "sha256-Zx5j+CD6Q89dLmTl5QSKI9M1IcZ97OCjEWtEbG+CKWE=";
++    })
++    (fetchpatch {
++      url = "https://github.com/Emantor/labgrid/commit/f0b672afe1e8976c257f0adff9bf6e7ee9760d6f.patch";
++      sha256 = "sha256-M7rg+W9SjWDdViWyWe3ERzbUowxzf09c4w1yG3jQGak=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -43,8 +63,10 @@ buildPythonPackage rec {
+   dependencies = [
+     ansicolors
+     attrs
+-    autobahn
+     jinja2
++    grpcio
++    grpcio-tools
++    grpcio-reflection
+     pexpect
+     pyserial
+     pyudev
+@@ -63,6 +85,7 @@ buildPythonPackage rec {
+     openssh
+     psutil
+     pytestCheckHook
++    pytest-benchmark
+     pytest-mock
+     pytest-dependency
+   ];
+@@ -72,6 +95,8 @@ buildPythonPackage rec {
+     "test_timing"
+   ];
+ 
++  pytestFlagsArray = [ "--benchmark-disable" ];
++
+   meta = with lib; {
+     description = "Embedded control & testing library";
+     homepage = "https://github.com/labgrid-project/labgrid";

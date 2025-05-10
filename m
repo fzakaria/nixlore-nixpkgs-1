@@ -1,12 +1,12 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: 10.1 -> 11
-Date: Sat, 10 May 2025 08:34:12 +0000
-Message-ID: <405659.c2868632630@nixpkgs.nixlore.dev>
-In-Reply-To: <405659@nixpkgs.nixlore.dev>
-References: <405659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darling: drop
+Date: Sat, 10 May 2025 08:35:01 +0000
+Message-ID: <405727.c2868632990@nixpkgs.nixlore.dev>
+In-Reply-To: <405727@nixpkgs.nixlore.dev>
+References: <405727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405659#issuecomment-2868632630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405727#issuecomment-2868632990
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 405659`
+Command: `nixpkgs-review pr 405727`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 2 packages blacklisted:
 
-- fractal
+- nixos-install-tools
+- tests.nixos-functions.nixos-test

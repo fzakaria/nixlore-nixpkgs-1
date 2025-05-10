@@ -1,15 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.setuptoolsBuildHook:_deprecate_?= =?utf-8?q?=F0=9F=91=8B?=
-Date: Sat, 10 May 2025 14:58:03 +0000
-Message-ID: <405745.c2868944780@nixpkgs.nixlore.dev>
-In-Reply-To: <405745@nixpkgs.nixlore.dev>
-References: <405745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher: fix build for GCC 14
+Date: Sat, 10 May 2025 14:58:49 +0000
+Message-ID: <405905.c2868945049@nixpkgs.nixlore.dev>
+In-Reply-To: <405905@nixpkgs.nixlore.dev>
+References: <405905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405745#issuecomment-2868944780
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405905#issuecomment-2868945049
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that there are many packages that no one touches. I think these cannot be detected by the current `nixpkgs-vet`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405905`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gopher

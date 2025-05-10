@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otpclient: 4.0.2 -> 4.1.1
-Date: Sat, 10 May 2025 14:52:14 +0000
-Message-ID: <405912.patch.3220bea642ef@nixpkgs.nixlore.dev>
-In-Reply-To: <405912@nixpkgs.nixlore.dev>
-References: <405912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: automatically import system certificates
+Date: Sat, 10 May 2025 14:53:15 +0000
+Message-ID: <405873.rc2083214337@nixpkgs.nixlore.dev>
+In-Reply-To: <405873.patch.720bde377b52@nixpkgs.nixlore.dev>
+References: <405873@nixpkgs.nixlore.dev> <405873.patch.720bde377b52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405912/commits/3220bea642efdf4ae402d25ac31ffbc580b63039
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405873#discussion_r2083214337
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/otpclient/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1205,6 +1205,8 @@ in
+>  
+>                ${lib.getExe occ} upgrade
+>  
+> +              ${lib.getExe occ} security:certificates:import /etc/ssl/certs/ca-certificates.crt
 
-diff --git a/pkgs/by-name/ot/otpclient/package.nix b/pkgs/by-name/ot/otpclient/package.nix
-index 0a09503a7d37..663366299cef 100644
---- a/pkgs/by-name/ot/otpclient/package.nix
-+++ b/pkgs/by-name/ot/otpclient/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "otpclient";
--  version = "4.0.2";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = "otpclient";
-     tag = "v${version}";
--    hash = "sha256-lSGXxwtys3V8dDTAW7l7+9VlF9tZQnWqNaV8neBvMRg=";
-+    hash = "sha256-yve6DMtMqPTkyI01lRvJy0rObEt9KMrekjPegjT5blk=";
-   };
- 
-   nativeBuildInputs = [
+Hmm, this only _adds_ stuff from the system-wide ca bundle, right?
+
+Is there a particular reason Nextcloud does this on its own? Is it an option to somehow make it use the global store only? Otherwise, the settings from `security.pki.caCertificateBlacklist` wouldn't be propagated to Nextcloud.
+
+Also, I think we need something like `restartTriggers = [ config.environment.etc."ssl/certs/ca-certificates.crt".source ]` in here to make sure changes to only the ca bundle actually trigger a change here.

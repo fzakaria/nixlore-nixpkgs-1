@@ -1,23 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: failed to create vulkan instance (Nvidia)(x86_64)
-Date: Sat, 10 May 2025 06:26:55 +0000
-Message-ID: <393003.c2868496157@nixpkgs.nixlore.dev>
-In-Reply-To: <393003@nixpkgs.nixlore.dev>
-References: <393003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
+Date: Sat, 10 May 2025 07:07:04 +0000
+Message-ID: <392804.c2868567261@nixpkgs.nixlore.dev>
+In-Reply-To: <392804@nixpkgs.nixlore.dev>
+References: <392804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393003#issuecomment-2868496157
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2868567261
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed this by adding this to my system config:
-```nix
-  hardware.graphics.extraPackages = with pkgs; [
-    vulkan-loader
-    vulkan-validation-layers
-    vulkan-extension-layer
-  ];
+> There are some more places in nixpkgs where adjustments are needed, for example tests among other things.
 
-```
+that's not a big issue, i'll do it after resolving conflicts!

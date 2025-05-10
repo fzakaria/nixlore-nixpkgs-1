@@ -1,117 +1,104 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] telegram-desktop: 5.13.1 -> 5.14.3
+Subject: [PATCH 1/1] ramalama: init at 0.11.3
 Date: Sat, 10 May 2025 16:57:31 +0000
-Message-ID: <405944.patch.78315dfc5437@nixpkgs.nixlore.dev>
-In-Reply-To: <405944@nixpkgs.nixlore.dev>
-References: <405944@nixpkgs.nixlore.dev>
+Message-ID: <405945.patch.bb1101507aae@nixpkgs.nixlore.dev>
+In-Reply-To: <405945@nixpkgs.nixlore.dev>
+References: <405945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405944/commits/78315dfc5437381bc1d492814eee622fcd50455d
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405945/commits/bb1101507aaefdd8eff56a361e92e492d308aa72
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/qt-6.9.patch    | 44 -------------------
- .../telegram/telegram-desktop/unwrapped.nix   | 14 ++----
- 2 files changed, 4 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/qt-6.9.patch
+Closes: #383398
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/qt-6.9.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/qt-6.9.patch
-deleted file mode 100644
-index c852a8ab833f..000000000000
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/qt-6.9.patch
-+++ /dev/null
-@@ -1,44 +0,0 @@
--diff --git a/Telegram/SourceFiles/media/view/media_view_pip.cpp b/Telegram/SourceFiles/media/view/media_view_pip.cpp
--index 4e1d7c136..7c8f95888 100644
----- a/Telegram/SourceFiles/media/view/media_view_pip.cpp
--+++ b/Telegram/SourceFiles/media/view/media_view_pip.cpp
--@@ -362,6 +362,10 @@ void PipPanel::init() {
-- 	) | rpl::filter(rpl::mappers::_1) | rpl::start_with_next([=] {
-- 		// Workaround Qt's forced transient parent.
-- 		Ui::Platform::ClearTransientParent(widget());
--+	}, rp()->lifetime());
--+
--+	rp()->shownValue(
--+	) | rpl::filter(rpl::mappers::_1) | rpl::start_with_next([=] {
-- 		Ui::Platform::SetWindowMargins(widget(), _padding);
-- 	}, rp()->lifetime());
-- 
--Submodule Telegram/lib_base contains modified content
--diff --git a/Telegram/lib_base/base/platform/linux/base_linux_xdp_utilities.cpp b/Telegram/lib_base/base/platform/linux/base_linux_xdp_utilities.cpp
--index 8aca67c..6b781fb 100644
----- a/Telegram/lib_base/base/platform/linux/base_linux_xdp_utilities.cpp
--+++ b/Telegram/lib_base/base/platform/linux/base_linux_xdp_utilities.cpp
--@@ -16,7 +16,11 @@
-- #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
-- #include <qpa/qplatformintegration.h>
-- #include <private/qguiapplication_p.h>
--+#if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
--+#include <private/qdesktopunixservices_p.h>
--+#else // Qt >= 6.9.0
-- #include <private/qgenericunixservices_p.h>
--+#endif // Qt < 6.9.0
-- #endif // Qt >= 6.5.0
-- 
-- #include <sstream>
--@@ -39,7 +43,10 @@ std::string ParentWindowID(QWindow *window) {
-- 	}
-- 
-- #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
---	if (const auto services = dynamic_cast<QGenericUnixServices*>(
--+#if QT_VERSION < QT_VERSION_CHECK(6, 9, 0)
--+	using QDesktopUnixServices = QGenericUnixServices;
--+#endif // Qt < 6.9.0
--+	if (const auto services = dynamic_cast<QDesktopUnixServices*>(
-- 			QGuiApplicationPrivate::platformIntegration()->services())) {
-- 		return services->portalWindowIdentifier(window).toStdString();
-- 	}
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index d983f3a748c3..4af7adf07264 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -8,6 +8,7 @@
-   ninja,
-   clang,
-   python3,
-+  tdlib,
-   tg_owt ? callPackage ./tg_owt.nix { inherit stdenv; },
-   qtbase,
-   qtimageformats,
-@@ -46,24 +47,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.13.1";
-+  version = "5.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-E9d5jWw4HeCO4sqDB0tXXgxM91kg1Gixi9B0xZQYe14=";
-+    hash = "sha256-nNYQpWbBK+E/LAbwTWpNUhs2+wb8iuMfqkxJKjaFmhg=";
-   };
- 
--  # Combined backport to fix Qt 6.9 issues:
--  # - https://github.com/telegramdesktop/tdesktop/commit/8b92ab25c776899c5432bf935447cac6f0b3ea2d
--  # - https://github.com/telegramdesktop/tdesktop/commit/c261c3367a11eeef69e6e346d339706dc4f00406
--  # FIXME: remove in next update
--  patches = [
--    ./qt-6.9.patch
--  ];
--
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioInputALSA.cpp \
-       --replace-fail '"libasound.so.2"' '"${lib.getLib alsa-lib}/lib/libasound.so.2"'
-@@ -104,6 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-       microsoft-gsl
-       boost
-       ada
-+      (tdlib.override { tde2eOnly = true; })
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       protobuf
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+---
+ pkgs/by-name/ra/ramalama/package.nix | 76 ++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/ra/ramalama/package.nix
+
+diff --git a/pkgs/by-name/ra/ramalama/package.nix b/pkgs/by-name/ra/ramalama/package.nix
+new file mode 100644
+index 000000000000..e064d7824700
+--- /dev/null
++++ b/pkgs/by-name/ra/ramalama/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  go-md2man,
++
++  podman,
++  withPodman ? true,
++
++  # passthru
++  ramalama,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "ramalama";
++  version = "0.11.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "containers";
++    repo = "ramalama";
++    tag = "v${version}";
++    hash = "sha256-dvNFSPPdMnxgwGK2rVSsyaYwvz0wHutqjLFhsCps80A=";
++  };
++
++  build-system = with python3.pkgs; [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    python3.pkgs.argcomplete
++  ];
++
++  nativeBuildInputs = [
++    go-md2man
++  ];
++
++  preBuild = ''
++    make docs
++  '';
++
++  postInstall = lib.optionalString withPodman ''
++    wrapProgram $out/bin/ramalama \
++      --prefix PATH : ${lib.makeBinPath [ podman ]}
++  '';
++
++  pythonImportsCheck = [
++    "ramalama"
++  ];
++
++  nativeCheckInputs = [
++    python3.pkgs.pytestCheckHook
++  ];
++
++  passthru = {
++    tests = {
++      withoutPodman = ramalama.override {
++        withPodman = false;
++      };
++    };
++  };
++
++  meta = {
++    description = "Serving AI models locally using familiar container workflows";
++    longDescription = ''
++      Ramalama is an open-source developer tool that simplifies the local
++      serving of AI models from any source and facilitates their use for
++      inference in production, all through the familiar language of containers
++    '';
++    homepage = "https://ramalama.ai/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ booxter ];
++    mainProgram = "ramalama";
++  };
++}

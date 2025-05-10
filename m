@@ -1,95 +1,47 @@
-From: =?utf-8?q?Christopher_Wr=C3=B3bel?= <wrobel1999@gmail.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pickledb: init at 1.3.2
-Date: Sat, 10 May 2025 15:36:24 +0000
-Message-ID: <405922.patch.7e7e8b034d89@nixpkgs.nixlore.dev>
-In-Reply-To: <405922@nixpkgs.nixlore.dev>
-References: <405922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ptask: drop
+Date: Sat, 10 May 2025 15:37:57 +0000
+Message-ID: <405923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405922/commits/7e7e8b034d892bba40ee3d4ea588e3f6d290b5a4
-X-GitHub-Login: Katzenbiber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405923
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pickledb/default.nix       | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/pickledb/default.nix
+[Upstream is dead](http://wpitchoune.net/ptask), but still builds because the source tarball is cached. The release is from 2017.
 
-diff --git a/pkgs/development/python-modules/pickledb/default.nix b/pkgs/development/python-modules/pickledb/default.nix
-new file mode 100644
-index 000000000000..1d01ae7396f2
---- /dev/null
-+++ b/pkgs/development/python-modules/pickledb/default.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  wheel,
-+  orjson,
-+  aiofiles,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pickledb";
-+  version = "1.3.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "patx";
-+    repo = "pickledb";
-+    rev = "v${version}";
-+    hash = "sha256-19jPKEJ02rRHUYlKs9M0CorDnOMPw2+BpeVQL4Ysj0U=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = [
-+    orjson
-+    aiofiles
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  enabledTestPaths = [
-+    "tests.py"
-+  ];
-+
-+  disabledTests = [
-+    "invalid_file_loading"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pickledb"
-+  ];
-+
-+  meta = {
-+    description = "PickleDB is an in memory key-value store using Python's orjson module for persistence";
-+    homepage = "https://github.com/patx/pickledb";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ katzenbiber ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index defb5f0b2679..cdff50b2f160 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11089,6 +11089,8 @@ self: super: with self; {
- 
-   pick = callPackage ../development/python-modules/pick { };
- 
-+  pickledb = callPackage ../development/python-modules/pickledb { };
-+
-   pickleshare = callPackage ../development/python-modules/pickleshare { };
- 
-   pickpack = callPackage ../development/python-modules/pickpack { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405923
+base-commit: 03edc07d093fdda153565a86231167eae75b7240

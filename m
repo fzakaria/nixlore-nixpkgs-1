@@ -1,47 +1,74 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psstop: drop
-Date: Sat, 10 May 2025 15:11:46 +0000
-Message-ID: <405915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psstop: drop
+Date: Sat, 10 May 2025 15:11:47 +0000
+Message-ID: <405915.patch.2b9c4e45cc93@nixpkgs.nixlore.dev>
+In-Reply-To: <405915@nixpkgs.nixlore.dev>
+References: <405915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405915/commits/2b9c4e45cc93861f9250efd0ae3e72706503c3a4
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has [archived the project](https://github.com/clearlinux/psstop) and the release is 8 years old. The functionality it provides can be easily gotten through other means.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream has archived the project and the release is 8 years old. The functionality it provides can be easily gotten through other means
 ---
+ pkgs/by-name/ps/psstop/package.nix | 35 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/ps/psstop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405915
-base-commit: 0427e4715203cc0e7bae32f1585c92214930d174
+diff --git a/pkgs/by-name/ps/psstop/package.nix b/pkgs/by-name/ps/psstop/package.nix
+deleted file mode 100644
+index 67968128d828..000000000000
+--- a/pkgs/by-name/ps/psstop/package.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  pkg-config,
+-  glib,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "psstop";
+-  version = "1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "clearlinux";
+-    repo = "psstop";
+-    rev = "v${version}";
+-    sha256 = "03ir3jjpzm7q8n1qc5jr99hqarr9r529w1zb6f7q4wak2vfj7w9h";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-  ];
+-
+-  buildInputs = [ glib ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/clearlinux/psstop";
+-    description = "Show processes' memory usage by looking into pss"; # upstream summary
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ dtzWill ];
+-    mainProgram = "psstop";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6c275304bfee..5f15e702810a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1543,6 +1543,7 @@ mapAliases {
+   ); # Added 2025-04-23
+   proxmark3-rrg = proxmark3; # Added 2023-07-25
+   psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
++  psstop = throw "'psstop' has been removed because the upstream repo has been archived"; # Added 2025-05-10
+   pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
+   pxlib = throw "pxlib has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28
+   pxview = throw "pxview has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28

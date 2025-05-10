@@ -1,57 +1,79 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/59] swtpm: fix swtpm_setup and swtpm_localca not finding own binaries
-Date: Sat, 10 May 2025 08:37:41 +0000
-Message-ID: <405825.patch.83d12d0bb7ac@nixpkgs.nixlore.dev>
-In-Reply-To: <405825@nixpkgs.nixlore.dev>
-References: <405825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oci: 2.142.0 -> 2.151.0
+Date: Sat, 10 May 2025 08:39:40 +0000
+Message-ID: <405777.c2868635802@nixpkgs.nixlore.dev>
+In-Reply-To: <405777@nixpkgs.nixlore.dev>
+References: <405777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/83d12d0bb7acf77ac8ee0af8540b9f05119ef469
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405777#issuecomment-2868635802
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround for https://github.com/stefanberger/swtpm/issues/795
+## `nixpkgs-review` result
 
-```
-arian@Mac nixpkgs % ./result/bin/swtpm_setup --tpm-state /tmp/lol
-Default TPM 'swtpm' could not be found and was not provided using --tpm.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405777`
+
 ---
- pkgs/by-name/sw/swtpm/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sw/swtpm/package.nix b/pkgs/by-name/sw/swtpm/package.nix
-index 1aecaf42d476..b29119ec82d9 100644
---- a/pkgs/by-name/sw/swtpm/package.nix
-+++ b/pkgs/by-name/sw/swtpm/package.nix
-@@ -16,6 +16,7 @@
-   socat,
-   gnutls,
-   perl,
-+  makeWrapper,
- 
-   # Tests
-   python3,
-@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-     perl # for pod2man
-     python3
-     autoreconfHook
-+    makeWrapper
-   ];
- 
-   nativeCheckInputs = [
-@@ -113,6 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
-         'LC_ALL=C.UTF-8 certtool'
-   '';
- 
-+  # Workaround for https://github.com/stefanberger/swtpm/issues/795
-+  postFixup = ''
-+    wrapProgram "$out/bin/swtpm_localca" --suffix PATH : "$out/bin"
-+    wrapProgram "$out/bin/swtpm_setup" --suffix PATH : "$out/bin"
-+  '';
-+
-   doCheck = true;
-   enableParallelBuilding = true;
- 
+  :white_check_mark: 9 packages built:
+
+- certbot-full
+- lexicon (python312Packages.dns-lexicon)
+- oci-cli
+- python312Packages.certbot-dns-ovh
+- python312Packages.oci
+- python312Packages.ocifs
+- python313Packages.dns-lexicon
+- python313Packages.oci
+- python313Packages.ocifs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- certbot-full
+- lexicon (python312Packages.dns-lexicon)
+- oci-cli
+- python312Packages.certbot-dns-ovh
+- python312Packages.oci
+- python312Packages.ocifs
+- python313Packages.dns-lexicon
+- python313Packages.oci
+- python313Packages.ocifs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- certbot-full
+- lexicon (python312Packages.dns-lexicon)
+- oci-cli
+- python312Packages.certbot-dns-ovh
+- python312Packages.oci
+- python312Packages.ocifs
+- python313Packages.dns-lexicon
+- python313Packages.oci
+- python313Packages.ocifs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- certbot-full
+- lexicon (python312Packages.dns-lexicon)
+- oci-cli
+- python312Packages.certbot-dns-ovh
+- python312Packages.oci
+- python312Packages.ocifs
+- python313Packages.dns-lexicon
+- python313Packages.oci
+- python313Packages.ocifs

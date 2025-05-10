@@ -1,47 +1,84 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgf1: drop
-Date: Sat, 10 May 2025 13:06:05 +0000
-Message-ID: <405888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgf1: drop
+Date: Sat, 10 May 2025 13:06:06 +0000
+Message-ID: <405888.patch.813ce4bcd00e@nixpkgs.nixlore.dev>
+In-Reply-To: <405888@nixpkgs.nixlore.dev>
+References: <405888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405888/commits/813ce4bcd00ee9760a254cc388d2e949a4c257de
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version of pgf was [released in 2007](https://github.com/pgf-tikz/pgf/releases/tag/version-1-18). We also have pgf (version 2, from 2010...) and pgf3 in nixpkgs. There's nothing that depends on it. Let it be free :)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This version of pgf was released in 2007. We also have pgf2 (from 2010...) and pgf3 in nixpkgs. There's nothing that depends on it. Let it be free :)
 ---
+ pkgs/by-name/pg/pgf1/package.nix | 38 --------------------------------
+ pkgs/top-level/aliases.nix       |  2 +-
+ 2 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/by-name/pg/pgf1/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405888
-base-commit: d81899c410db402b48c33f2a2582c9c262c2645c
+diff --git a/pkgs/by-name/pg/pgf1/package.nix b/pkgs/by-name/pg/pgf1/package.nix
+deleted file mode 100644
+index fb5e7a9a420f..000000000000
+--- a/pkgs/by-name/pg/pgf1/package.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  fetchFromGitHub,
+-}:
+-
+-stdenvNoCC.mkDerivation (finalAttrs: {
+-  pname = "pgf";
+-  version = "1.18";
+-
+-  src = fetchFromGitHub {
+-    owner = "pgf-tikz";
+-    repo = "pgf";
+-    tag = "version-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
+-    hash = "sha256-WZ/191iEDd5VK1bnV9JZx2BZfACUeAUhAqrlyx+ZvA4=";
+-  };
+-
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/texmf-nix
+-    cp -prd context doc generic latex plain $out/share/texmf-nix/
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/pgf-tikz/pgf";
+-    description = "Portable Graphic Format for TeX - version ${finalAttrs.version}";
+-    branch = lib.versions.major version;
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.unix;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6c275304bfee..af3bda2322ea 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1465,13 +1465,13 @@ mapAliases {
+   powerdns = pdns; # Added 2022-03-28
+   projectm = throw "Since version 4, 'projectm' has been split into 'libprojectm' (the library) and 'projectm-sdl-cpp' (the SDL2 frontend). ProjectM 3 has been moved to 'projectm_3'"; # Added 2024-11-10
+ 
+-  # postgresql plugins
+   cstore_fdw = postgresqlPackages.cstore_fdw;
+   pg_cron = postgresqlPackages.pg_cron;
+   pg_hll = postgresqlPackages.pg_hll;
+   pg_repack = postgresqlPackages.pg_repack;
+   pg_similarity = postgresqlPackages.pg_similarity;
+   pg_topn = postgresqlPackages.pg_topn;
++  pgf1 = throw "'pgf1' has been removed since it is unmaintained. Consider using 'pgf' instead"; # Added 2025-05-10
+   pgjwt = postgresqlPackages.pgjwt;
+   pgroonga = postgresqlPackages.pgroonga;
+   pgtap = postgresqlPackages.pgtap;

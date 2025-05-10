@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.21.1.9799 -> 5.24.1.10017
-Date: Sat, 10 May 2025 13:44:40 +0000
-Message-ID: <401274.c2868872043@nixpkgs.nixlore.dev>
-In-Reply-To: <401274@nixpkgs.nixlore.dev>
-References: <401274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jacktrip: 2.5.1 -> 2.6.0
+Date: Sat, 10 May 2025 23:46:19 +0000
+Message-ID: <401537.merged.1746920779@nixpkgs.nixlore.dev>
+In-Reply-To: <401537@nixpkgs.nixlore.dev>
+References: <401537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401274#issuecomment-2868872043
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401537
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2367
+Merged into master as 34c485834e4e424fde4135f56eb5037029c37a6c.

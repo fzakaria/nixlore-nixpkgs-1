@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: fix update script
-Date: Sat, 10 May 2025 16:26:14 +0000
-Message-ID: <403032.merged.1746894374@nixpkgs.nixlore.dev>
-In-Reply-To: <403032@nixpkgs.nixlore.dev>
-References: <403032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: build i18n files
+Date: Sat, 10 May 2025 23:05:45 +0000
+Message-ID: <402595.merged.1746918345@nixpkgs.nixlore.dev>
+In-Reply-To: <402595@nixpkgs.nixlore.dev>
+References: <402595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403032
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402595
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 039e8a79618e8444ebf760fd474406c402bf4fd1.
+Merged into master as c7d5108e0b2f06b7134a85d71abc24b71eb8604d.

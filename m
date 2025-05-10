@@ -1,46 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam26Packages.ex_doc: 0.37.3 -> 0.38.0
-Date: Sat, 10 May 2025 11:39:29 +0000
-Message-ID: <405872.patch.62dac8ab6ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <405872@nixpkgs.nixlore.dev>
-References: <405872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sigstore,tuf: update to fix sigstore build
+Date: Sat, 10 May 2025 11:40:33 +0000
+Message-ID: <405679.rc2083120749@nixpkgs.nixlore.dev>
+In-Reply-To: <405679.rc2083081154@nixpkgs.nixlore.dev>
+References: <405679@nixpkgs.nixlore.dev> <405679.rc2083081154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405872/commits/62dac8ab6ae3b4759c84780b2c884b04da0961e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405679#discussion_r2083120749
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/ex_doc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+> @@ -10,15 +10,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "sigstore-protobuf-specs";
+> -  version = "0.4.0";
+> +  version = "0.3.2";
 
-diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
-index 5313ef4b7d53..cd7b12a7549d 100644
---- a/pkgs/development/beam-modules/ex_doc/default.nix
-+++ b/pkgs/development/beam-modules/ex_doc/default.nix
-@@ -14,12 +14,12 @@
- 
- let
-   pname = "ex_doc";
--  version = "0.37.3";
-+  version = "0.38.0";
-   src = fetchFromGitHub {
-     owner = "elixir-lang";
-     repo = "${pname}";
-     rev = "v${version}";
--    hash = "sha256-2tam+3vYLC216Q78GIUI3fGnE5FJ/lECJAUQMSxz46w=";
-+    hash = "sha256-NyRvEN07PBk1ZCXLu/lu+d1SYO8fXyiUEcpFZ8cSEng=";
-   };
- in
- mixRelease {
-@@ -37,7 +37,7 @@ mixRelease {
-   mixFodDeps = fetchMixDeps {
-     pname = "mix-deps-${pname}";
-     inherit src version elixir;
--    hash = "sha256-s4b6wuBJPdN0FPn76zbLCHzqJNEZ6E4nOyB1whUM2VY=";
-+    hash = "sha256-TknrENa0Nb1Eobd4oTBl6TilPVEsw9+XjPdF3Ntq+DI=";
-   };
- 
-   passthru = {
+Yes, it breaks with this error, that's how it was broken on master as well:
+
+```
+error: builder for '/nix/store/2y3989r1rb136jx37y9l95r8s1yry418-python3.13-sigstore-protobuf-specs-0.4.0.drv' failed with exit code 1;
+       last 3 log lines:
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for sigstore_protobuf_specs-0.4.0-py3-none-any.whl
+       >   - betterproto==2.0.0b7 not satisfied by version 2.0.0b6
+       For full logs, run:
+         nix log /nix/store/2y3989r1rb136jx37y9l95r8s1yry418-python3.13-sigstore-protobuf-specs-0.4.0.drv
+error: 1 dependencies of derivation '/nix/store/qd7rs2944z3f49fbk7ffw568pdqa108g-python3.13-sigstore-python-3.6.2.drv' failed to build
+```
+But the actual fix is satisfying this:
+https://github.com/sigstore/sigstore-python/blob/v3.6.2/pyproject.toml#L41
+
+It broke exactly like this at least once before:
+https://github.com/NixOS/nixpkgs/pull/391693
+
+Which is why I thought it would be a good idea to not auto-update that package anymore:
+2d61a6f2a6df2c95550d27a203374f98362f2b6a

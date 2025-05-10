@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: wuimg
-Date: Sat, 10 May 2025 19:47:50 +0000
-Message-ID: <405934.c2869129429@nixpkgs.nixlore.dev>
-In-Reply-To: <405934@nixpkgs.nixlore.dev>
-References: <405934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] poppler: 24.02.0 -> 25.05.0
+Date: Sat, 10 May 2025 19:48:06 +0000
+Message-ID: <405646.c2869129522@nixpkgs.nixlore.dev>
+In-Reply-To: <405646@nixpkgs.nixlore.dev>
+References: <405646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405934#issuecomment-2869129429
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405646#issuecomment-2869129522
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please ignore the now-deleted comments. That's a spam bot that's been doing the rounds across Nixpkgs.
-
-Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+@K900 , if you are sure about https://github.com/NixOS/nixpkgs/pull/405646/commits/5b4357b5fef2cd289283ef6f8b3690146d709210 then this PR looks good from the perspective of geospatial package. Great thanks for all this work !

@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: 1.0.0 -> 1.1.0
-Date: Sat, 10 May 2025 07:35:07 +0000
-Message-ID: <405791.merged.1746862507@nixpkgs.nixlore.dev>
-In-Reply-To: <405791@nixpkgs.nixlore.dev>
-References: <405791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.45.1 -> 4.45.3
+Date: Sat, 10 May 2025 07:36:08 +0000
+Message-ID: <405772.merged.1746862568@nixpkgs.nixlore.dev>
+In-Reply-To: <405772@nixpkgs.nixlore.dev>
+References: <405772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405791
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405772
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0771b2cc58b25b57c24a002ba9759a47331bffd9.
+Merged into master as 18a33d71d01b571127ed3d76aecb073f61471dc8.

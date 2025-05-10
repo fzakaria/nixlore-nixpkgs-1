@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "scientiac" <scientiac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ibm: 1.77.1 -> 1.78.1
-Date: Sat, 10 May 2025 02:58:25 +0000
-Message-ID: <405765.patch.c6bf37aa955e@nixpkgs.nixlore.dev>
-In-Reply-To: <405765@nixpkgs.nixlore.dev>
-References: <405765@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_kickoff_0.7.4_=E2=86=92_0.7.5?=
+Date: Sat, 10 May 2025 02:59:54 +0000
+Message-ID: <405766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405765/commits/c6bf37aa955ee92c863516160cee2505b2550980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405766
+X-GitHub-Login: scientiac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7030c9b5a6a0..9e88eaaca53b 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -642,13 +642,13 @@
-     "vendorHash": null
-   },
-   "ibm": {
--    "hash": "sha256-3dOwxmWt2EqGkr/wL+qA1HNbloXlJcbvxI8NDnmA+rg=",
-+    "hash": "sha256-MMVZnGQ8MWczkbMC9VUoRcplmIk4TdiahZ/ZSYhbQlM=",
-     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
-     "owner": "IBM-Cloud",
-     "repo": "terraform-provider-ibm",
--    "rev": "v1.77.1",
-+    "rev": "v1.78.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-w6M4506BykzV1oLadsq3Tgck5Lvf5V3Y8v+pwhlu80c="
-+    "vendorHash": "sha256-8P5GnDXY8n/NhSY0Oo/7CP7U7pH7f0Z0GfiFnicCxdo="
-   },
-   "icinga2": {
-     "hash": "sha256-Y/Oq0aTzP+oSKPhHiHY9Leal4HJJm7TNDpcdqkUsCmk=",
+- Unstable (25.05)
+
+### Package name
+
+kickoff
+
+### Upstream version
+
+0.7.5
+
+### Nixpkgs version
+
+0.7.4
+
+### Changelog
+
+- option to hide hidden files  - update dependencies
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Pyxels 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/405766

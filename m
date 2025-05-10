@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ninja: refactor version,src
-Date: Sat, 10 May 2025 14:56:59 +0000
-Message-ID: <403085.r2830873630@nixpkgs.nixlore.dev>
+Date: Sat, 10 May 2025 15:08:12 +0000
+Message-ID: <403085.merged.1746889692@nixpkgs.nixlore.dev>
 In-Reply-To: <403085@nixpkgs.nixlore.dev>
 References: <403085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403085#pullrequestreview-2830873630
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403085
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Since this is not really changing much. (Won't cause rebuilds.)
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 8d758235e3cb5ad0993473f16cece174eaa78dc3.

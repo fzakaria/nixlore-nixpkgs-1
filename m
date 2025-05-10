@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
-Date: Fri, 09 May 2025 20:27:47 +0000
-Message-ID: <395656.r2829582528@nixpkgs.nixlore.dev>
-In-Reply-To: <395656@nixpkgs.nixlore.dev>
-References: <395656@nixpkgs.nixlore.dev>
+Date: Sat, 10 May 2025 01:10:41 +0000
+Message-ID: <395656.rc2082718326@nixpkgs.nixlore.dev>
+In-Reply-To: <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
+References: <395656@nixpkgs.nixlore.dev> <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#pullrequestreview-2829582528
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#discussion_r2082718326
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +      bluez
+> +      pipewire
+> +      brightnessctl
+> +      power-profiles-daemon
+> +      gammastep
+> +      pulseaudio
+> +      usbguard
+> +      upower
 
-LGTM. Tested locally on my system.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Non-python dependencies should be in `buildInputs`, also please set `build-system` explicitly.

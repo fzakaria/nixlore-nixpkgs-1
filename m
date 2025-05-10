@@ -1,15 +1,17 @@
-From: "MESHtro" <MESHtro@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: failed to create vulkan instance (Nvidia)(x86_64)
-Date: Sat, 10 May 2025 16:49:04 +0000
-Message-ID: <393003.c2869011742@nixpkgs.nixlore.dev>
-In-Reply-To: <393003@nixpkgs.nixlore.dev>
-References: <393003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
+Date: Sat, 10 May 2025 17:17:14 +0000
+Message-ID: <392804.c2869037063@nixpkgs.nixlore.dev>
+In-Reply-To: <392804@nixpkgs.nixlore.dev>
+References: <392804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393003#issuecomment-2869011742
-X-GitHub-Login: MESHtro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2869037063
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That (kinda sorta) makes sense. I thought that if I run home-manager as nix module it will be more integrated with the base system, so good to know. Started using NixOS like 2 weeks ago so still got a lot to learn
+> Also, could you please change the base onto staging-next branch, where the GNOME 48 update is. Or we can wait until #404858 is merged to master.
+
+i think we can wait until merge :D

@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosMinimal: init - nixos with minimal modules
-Date: Fri, 09 May 2025 13:36:42 +0000
-Message-ID: <401751.r2828375144@nixpkgs.nixlore.dev>
-In-Reply-To: <401751@nixpkgs.nixlore.dev>
-References: <401751@nixpkgs.nixlore.dev>
+Subject: Re: nixos/clash-verge: security warning
+Date: Sat, 10 May 2025 03:29:47 +0000
+Message-ID: <401988.c2868296490@nixpkgs.nixlore.dev>
+In-Reply-To: <401988@nixpkgs.nixlore.dev>
+References: <401988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401751#pullrequestreview-2828375144
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401988#issuecomment-2868296490
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This should be done with less new stuff by leveraging the existing minimal entrypoint.
-
-It'd be good to have a separation between the entrypoint and the module set (profile), so that we don't end up maintaining a ton of subtly distinct entrypoints. We already have too many.
+Fixed by nix-specific patch.

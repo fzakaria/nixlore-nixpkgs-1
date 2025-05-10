@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ctestCheckHook: init, {pdal,gifticlib,zynaddsubfx}: migrate to ctestCheckHook
-Date: Fri, 09 May 2025 14:47:10 +0000
-Message-ID: <379426.merged.1746802030@nixpkgs.nixlore.dev>
-In-Reply-To: <379426@nixpkgs.nixlore.dev>
-References: <379426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.devpi-ldap: init at 2.1.1-unstable 2023-11-28
+Date: Sat, 10 May 2025 04:25:18 +0000
+Message-ID: <379434.c2868337321@nixpkgs.nixlore.dev>
+In-Reply-To: <379434@nixpkgs.nixlore.dev>
+References: <379434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379434#issuecomment-2868337321
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99dd92d76f4b2a4f9fd09d9fdb3f7f1d7821ad21.
+does it work now on darwin? @con-f-use
+
+edit: also reminding to mark your pr draft if you don't want it reviewed before you think it ready

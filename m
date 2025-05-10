@@ -1,45 +1,50 @@
-From: "theinhumaneme" <theinhumaneme@users.noreply.github.com>
+From: "Kalyan Mudumby" <theinhumaneme@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] suwayomi-server : 1.1.1 -> 2.0.1727
-Date: Sat, 10 May 2025 22:56:33 +0000
-Message-ID: <406001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update suwayomi-server
+Date: Sat, 10 May 2025 22:56:34 +0000
+Message-ID: <406001.patch.a3ac17685a23@nixpkgs.nixlore.dev>
+In-Reply-To: <406001@nixpkgs.nixlore.dev>
+References: <406001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406001/commits/a3ac17685a23e8065e0c2a07bb2de44545935449
 X-GitHub-Login: theinhumaneme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/su/suwayomi-server/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406001
-base-commit: 0a5eb20112fad8897c849fc6e1026f2baf06b4b7
+diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
+index 31da4c3a1833..4b55e3472f7b 100644
+--- a/pkgs/by-name/su/suwayomi-server/package.nix
++++ b/pkgs/by-name/su/suwayomi-server/package.nix
+@@ -3,22 +3,21 @@
+   stdenvNoCC,
+   fetchurl,
+   makeWrapper,
+-  jdk17_headless,
++  jdk21_headless,
+   nixosTests,
+ }:
+ 
+ let
+-  jdk = jdk17_headless;
++  jdk = jdk21_headless;
+ in
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "suwayomi-server";
+-  version = "1.1.1";
+-  revision = 1535;
++  version = "2.0.1727";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${finalAttrs.version}/Suwayomi-Server-v${finalAttrs.version}-r${toString finalAttrs.revision}.jar";
+-    hash = "sha256-mPzREuH89RGhZLK+5aIPuq1gmNGc9MGG0wh4ZV5dLTg=";
++    url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${finalAttrs.version}/Suwayomi-Server-v${finalAttrs.version}.jar";
++    hash = "sha256-+nq9/uQ/3Xjyj8oKiXrTF34y7Ig/I95spRWjwPP7+Uw=";
+   };
+ 
+   nativeBuildInputs = [

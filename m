@@ -1,50 +1,52 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/59] python312Packages.fastremap: init at 1.15.1
-Date: Sat, 10 May 2025 08:36:49 +0000
-Message-ID: <405825.patch.f7f3d17a58f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/59] python312Packages.connected-components-3d: init at 3.22.0
+Date: Sat, 10 May 2025 08:36:50 +0000
+Message-ID: <405825.patch.c003c7dfcca5@nixpkgs.nixlore.dev>
 In-Reply-To: <405825@nixpkgs.nixlore.dev>
 References: <405825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/f7f3d17a58f84914c47e33f865b7ad2412668e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/c003c7dfcca56233263644800efaa277471a4e1a
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastremap/default.nix      | 52 +++++++++++++++++++
+ .../connected-components-3d/default.nix       | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastremap/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/connected-components-3d/default.nix
 
-diff --git a/pkgs/development/python-modules/fastremap/default.nix b/pkgs/development/python-modules/fastremap/default.nix
+diff --git a/pkgs/development/python-modules/connected-components-3d/default.nix b/pkgs/development/python-modules/connected-components-3d/default.nix
 new file mode 100644
-index 000000000000..0e2fd9cfbefd
+index 000000000000..07097becde00
 --- /dev/null
-+++ b/pkgs/development/python-modules/fastremap/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/connected-components-3d/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  setuptools,
 +  cython,
 +  numpy,
 +  pbr,
-+  setuptools,
++  fastremap,
 +  pytestCheckHook,
++  scipy,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fastremap";
-+  version = "1.15.1";
++  pname = "connected-components-3d";
++  version = "3.22.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "seung-lab";
-+    repo = "fastremap";
++    repo = "connected-components-3d";
 +    tag = version;
-+    hash = "sha256-naDagGD0VNRjoJ1+gkgLm3QbrnE9hD85ULz91xAfKa4=";
++    hash = "sha256-txgQY9k96hFKLrKVLE6ldPdNbSnKOk2FIMrHkRQXlPk=";
 +  };
 +
 +  build-system = [
@@ -54,38 +56,45 @@ index 000000000000..0e2fd9cfbefd
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    numpy
-+  ];
++  dependencies = [ numpy ];
 +
-+  env.PBR_VERSION = version;
++  optional-dependencies = {
++    stack = [
++      # crackle-codec # not in nixpkgs
++      fastremap
++    ];
++  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    scipy
++  ] ++ optional-dependencies.stack;
++
++  disabledTests = [
++    # requires optional dependency crackle-codec (not in nixpkgs)
++    "test_connected_components_stack"
 +  ];
 +
-+  pythonImportsCheck = [
-+    "fastremap"
-+  ];
++  pythonImportsCheck = [ "cc3d" ];
 +
 +  meta = {
-+    description = "Remap, mask, renumber, unique, and in-place transposition of 3D labeled images and point clouds";
-+    homepage = "https://github.com/seung-lab/fastremap";
-+    changelog = "https://github.com/seung-lab/fastremap/releases/tag/${version}";
-+    license = lib.licenses.lgpl3Only;
++    description = "Connected components on discrete and continuous multilabel 3D & 2D images";
++    homepage = "https://github.com/seung-lab/connected-components-3d";
++    changelog = "https://github.com/seung-lab/connected-components-3d/releases/tag/${version}";
++    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b82934d8f7d..cf3d72102610 100644
+index cf3d72102610..71408f79e270 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4768,6 +4768,8 @@ self: super: with self; {
+@@ -2763,6 +2763,8 @@ self: super: with self; {
  
-   fastprogress = callPackage ../development/python-modules/fastprogress { };
+   connect-box = callPackage ../development/python-modules/connect-box { };
  
-+  fastremap = callPackage ../development/python-modules/fastremap { };
++  connected-components-3d = callPackage ../development/python-modules/connected-components-3d { };
 +
-   fastrlock = callPackage ../development/python-modules/fastrlock { };
+   connection-pool = callPackage ../development/python-modules/connection-pool { };
  
-   fasttext = callPackage ../development/python-modules/fasttext { };
+   connexion = callPackage ../development/python-modules/connexion { };

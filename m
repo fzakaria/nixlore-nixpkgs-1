@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.openapi3: relax and upgrade pydantic
-Date: Sat, 10 May 2025 12:33:20 +0000
-Message-ID: <405396.merged.1746880400@nixpkgs.nixlore.dev>
-In-Reply-To: <405396@nixpkgs.nixlore.dev>
-References: <405396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-docs-theme: 2025.2 -> 2025.4.1
+Date: Sat, 10 May 2025 13:00:53 +0000
+Message-ID: <405391.merged.1746882053@nixpkgs.nixlore.dev>
+In-Reply-To: <405391@nixpkgs.nixlore.dev>
+References: <405391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405391
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d5257892ba020c5ec5c4e5663ad90ea0dd01c16.
+Merged into master as d81899c410db402b48c33f2a2582c9c262c2645c.

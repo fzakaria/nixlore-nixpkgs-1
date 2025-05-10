@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.13 -> 6.14
-Date: Sat, 10 May 2025 08:36:08 +0000
-Message-ID: <405823.merged.1746866168@nixpkgs.nixlore.dev>
-In-Reply-To: <405823@nixpkgs.nixlore.dev>
-References: <405823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darling: drop
+Date: Sat, 10 May 2025 08:36:22 +0000
+Message-ID: <405727.c2868633528@nixpkgs.nixlore.dev>
+In-Reply-To: <405727@nixpkgs.nixlore.dev>
+References: <405727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405823
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405727#issuecomment-2868633528
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8af9c3e41994a50060bc777d12eecf3d4d0198e1.
+Nothing to be built I guess

@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.smart-paste: init at 0-unstable-2025-04-27
-Date: Sat, 10 May 2025 15:47:31 +0000
-Message-ID: <405911.c2868981274@nixpkgs.nixlore.dev>
-In-Reply-To: <405911@nixpkgs.nixlore.dev>
-References: <405911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.0.11 -> 2.0.12
+Date: Sat, 10 May 2025 15:50:23 +0000
+Message-ID: <405616.c2868986164@nixpkgs.nixlore.dev>
+In-Reply-To: <405616@nixpkgs.nixlore.dev>
+References: <405616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405911#issuecomment-2868981274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405616#issuecomment-2868986164
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,32 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 405911`
+Command: `nixpkgs-review pr 405616`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- yaziPlugins.smart-paste
+- teams-for-linux
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- yaziPlugins.smart-paste
+- teams-for-linux
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- yaziPlugins.smart-paste
+- teams-for-linux
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- yaziPlugins.smart-paste
+- teams-for-linux

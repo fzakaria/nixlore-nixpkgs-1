@@ -1,29 +1,31 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add overview information for redirects checks
-Date: Sat, 10 May 2025 17:49:23 +0000
-Message-ID: <405649.rc2083256707@nixpkgs.nixlore.dev>
-In-Reply-To: <405649.rc2082555428@nixpkgs.nixlore.dev>
-References: <405649@nixpkgs.nixlore.dev> <405649.rc2082555428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: 3.24.4 -> 3.25.2
+Date: Sat, 10 May 2025 17:51:06 +0000
+Message-ID: <405774.r2831004429@nixpkgs.nixlore.dev>
+In-Reply-To: <405774@nixpkgs.nixlore.dev>
+References: <405774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405649#discussion_r2083256707
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774#pullrequestreview-2831004429
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -42,7 +42,19 @@ It is a daemon, that:
-> [...]
->  3. opens the manual in the default browser
->  
-> -### Testing redirects
-> +### Redirects check
-> +
-> +In order to improve the reading experience of the manuals, since [PR 353513](https://github.com/NixOS/nixpkgs/pull/353513), documentation anchors are checked in CI so that they always redirect to a relevant section instead of failing. For example, if support for a package is dropped, resulting in its deletion from the package set, the anchor leading to its documentation should redirect to the release notes section where this case is explained.
-> +
-> +The checks are done directly by `nixos-render-docs`, by comparing with a collection of identifiers in `redirects.json` files. More information is provided in `nrd`'s [README](../pkgs/by-name/ni/nixos-render-docs/README.md).
+Changes requested.
 
-The last part is becoming more about workflow with redirects, which I'm not too sure how much to put only in its README to link to it.
+#### Review per https://github.com/NixOS/nixpkgs/tree/dda3dcd3fe03e991015e9a74b22d35950f264a54/pkgs#package-updates
 
-I'll postpone working on these changes until I commit the redirects documentation to have a clearer picture here.
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [ ] executables tested on ARCHITECTURE
+- [ ] all depending packages build
+- [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [ ] patches that are remotely available are fetched rather than vendored
+
+More:
+
+- [x] Tested `hplipWithPlugin` on `x86_64-linux` with an HP LaserJet 1000 printer, after cherry-picking onto [recent nixos-unstable](https://github.com/NixOS/nixpkgs/tree/dda3dcd3fe03e991015e9a74b22d35950f264a54): Package builds fine, NixOS loads firmware into printer as soon as printer is connected via USB, prints beautiful test page.

@@ -1,86 +1,42 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.71 -> 0.72
-Date: Sat, 10 May 2025 11:15:19 +0000
-Message-ID: <405837.c2868750002@nixpkgs.nixlore.dev>
-In-Reply-To: <405837@nixpkgs.nixlore.dev>
-References: <405837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.atril: 1.28.1 -> 1.28.2
+Date: Sat, 10 May 2025 11:15:41 +0000
+Message-ID: <405866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405837#issuecomment-2868750002
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405866
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/mate-desktop/atril/compare/v1.28.1...v1.28.2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Upstream is [experiencing problems](https://github.com/mate-desktop/atril/pull/632#issuecomment-2828631500) releasing tarballs, so switch to fetchFromGitHub for now.
 
-Command: `nixpkgs-review pr 405837`
+## Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- arelle (python312Packages.arelle)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.prophet
-- python313Packages.holidays
-- python313Packages.prophet
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.prophet
-- python313Packages.prophet
-
-  :white_check_mark: 9 packages built:
-
-- arelle (python312Packages.arelle)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python313Packages.holidays
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- arelle (python312Packages.arelle)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.prophet
-- python313Packages.holidays
-- python313Packages.prophet
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- arelle (python312Packages.arelle)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.prophet
-- python313Packages.holidays
-- python313Packages.prophet
+GitHub: https://github.com/NixOS/nixpkgs/pull/405866
+base-commit: 84f66f987eea60b464215936072a1411fd60c40c

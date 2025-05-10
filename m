@@ -1,17 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "sandptel" <sandptel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activemq: 6.1.5 -> 6.1.6
-Date: Wed, 07 May 2025 22:01:41 +0000
-Message-ID: <388865.c2860492887@nixpkgs.nixlore.dev>
-In-Reply-To: <388865@nixpkgs.nixlore.dev>
-References: <388865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trawl: init at 0.2.5
+Date: Sat, 10 May 2025 14:22:14 +0000
+Message-ID: <388656.c2868906025@nixpkgs.nixlore.dev>
+In-Reply-To: <388656@nixpkgs.nixlore.dev>
+References: <388656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388865#issuecomment-2860492887
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388656#issuecomment-2868906025
+X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-27533
-
-Backport in #405080
+@Sigmanificient should I change something else?

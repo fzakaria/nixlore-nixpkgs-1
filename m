@@ -1,54 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harmony-music: 1.11.2 -> 1.12.0
-Date: Sat, 10 May 2025 06:34:25 +0000
-Message-ID: <405798.patch.afd8ea80b884@nixpkgs.nixlore.dev>
-In-Reply-To: <405798@nixpkgs.nixlore.dev>
-References: <405798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.github.copilot: 1.309.0 -> 1.317.0
+Date: Sat, 10 May 2025 06:44:24 +0000
+Message-ID: <405799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405798/commits/afd8ea80b8841e8f27569cfcda682cff954ebb2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405799
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harmony-music/package.nix       | 4 ++--
- pkgs/by-name/ha/harmony-music/pubspec.lock.json | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ha/harmony-music/package.nix b/pkgs/by-name/ha/harmony-music/package.nix
-index 6542d3ac9b03..4836e427afe9 100644
---- a/pkgs/by-name/ha/harmony-music/package.nix
-+++ b/pkgs/by-name/ha/harmony-music/package.nix
-@@ -17,13 +17,13 @@
- 
- flutter324.buildFlutterApplication rec {
-   pname = "harmony-music";
--  version = "1.11.2";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "anandnet";
-     repo = "Harmony-Music";
-     tag = "v${version}";
--    hash = "sha256-oLtdQWjBM2gRxBJzO++hoXeyvcALu6R4eA7nswQpuqw=";
-+    hash = "sha256-czXtJeMcwYD0iBmYNhicywTPSnsW1Y2Yl3T2YS3uuWo=";
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
-diff --git a/pkgs/by-name/ha/harmony-music/pubspec.lock.json b/pkgs/by-name/ha/harmony-music/pubspec.lock.json
-index 589f809250c6..c1cd95ca04e3 100644
---- a/pkgs/by-name/ha/harmony-music/pubspec.lock.json
-+++ b/pkgs/by-name/ha/harmony-music/pubspec.lock.json
-@@ -642,8 +642,8 @@
-       "dependency": "direct main",
-       "description": {
-         "path": ".",
--        "ref": "06de226da469f5c55dd780b215bcc45a0d6269fb",
--        "resolved-ref": "06de226da469f5c55dd780b215bcc45a0d6269fb",
-+        "ref": "3738e6bcc07e289ff9621cf2514f1906c99de9aa",
-+        "resolved-ref": "3738e6bcc07e289ff9621cf2514f1906c99de9aa",
-         "url": "https://github.com/anandnet/just_audio_media_kit.git"
-       },
-       "source": "git",
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405799
+base-commit: 42703202c90728279b1407d9192091057fd4e7da

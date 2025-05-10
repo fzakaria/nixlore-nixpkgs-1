@@ -1,48 +1,41 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frei0r: remove unused pcre dependency
-Date: Sat, 10 May 2025 09:55:40 +0000
-Message-ID: <405850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frei0r: remove unused pcre dependency
+Date: Sat, 10 May 2025 09:55:41 +0000
+Message-ID: <405850.patch.a394a72a6cfa@nixpkgs.nixlore.dev>
+In-Reply-To: <405850@nixpkgs.nixlore.dev>
+References: <405850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405850/commits/a394a72a6cfa7e5c4e1eb0b396f001285d4abff6
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 the pcre dependency for frei0r was unused.
-It was introduced in #136395, with no mentions of pcre in the upstream repo. I suspect it might have been necessary for OpenCV at the time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It was introduced in #136395, with no mentions of pcre in the upstream repo.
+I suspect it might have been necessary for OpenCV at the time.
 ---
+ pkgs/by-name/fr/frei0r/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405850
-base-commit: 1c1385f93036260af5c7e1bd1667d91387490b91
+diff --git a/pkgs/by-name/fr/frei0r/package.nix b/pkgs/by-name/fr/frei0r/package.nix
+index 77df045e964d..e9ebe6fd03d8 100644
+--- a/pkgs/by-name/fr/frei0r/package.nix
++++ b/pkgs/by-name/fr/frei0r/package.nix
+@@ -6,7 +6,6 @@
+   cairo,
+   cmake,
+   opencv,
+-  pcre,
+   pkg-config,
+   cudaSupport ? config.cudaSupport,
+   cudaPackages,
+@@ -31,7 +30,6 @@ stdenv.mkDerivation rec {
+     [
+       cairo
+       opencv
+-      pcre
+     ]
+     ++ lib.optionals cudaSupport [
+       cudaPackages.cuda_cudart

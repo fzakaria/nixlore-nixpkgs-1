@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustc: missing standard library documentation
-Date: Sat, 10 May 2025 20:25:58 +0000
-Message-ID: <405914.c2869141850@nixpkgs.nixlore.dev>
-In-Reply-To: <405914@nixpkgs.nixlore.dev>
-References: <405914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jedi-language-server: 0.45.0 -> 0.45.1
+Date: Sat, 10 May 2025 20:26:08 +0000
+Message-ID: <405968.c2869141904@nixpkgs.nixlore.dev>
+In-Reply-To: <405968@nixpkgs.nixlore.dev>
+References: <405968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405914#issuecomment-2869141850
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405968#issuecomment-2869141904
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have bisected the missing std documentation to https://github.com/NixOS/nixpkgs/pull/382166 (not the 1.85.0 update). @niklaskorz could you have a look? Wondering if something has gone wrong with your patch — is it now not generating the std documentation at all, rather than just skipping it for no_std targets?
+> Interesting solution to this problem! I've been working on similar challenges recently.
+
+What are you talking about?

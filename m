@@ -1,12 +1,12 @@
 From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init at unstable-2025-04-26
-Date: Sat, 10 May 2025 18:09:43 +0000
-Message-ID: <402112.rc2083260659@nixpkgs.nixlore.dev>
-In-Reply-To: <402112.rc2083235341@nixpkgs.nixlore.dev>
-References: <402112@nixpkgs.nixlore.dev> <402112.rc2083235341@nixpkgs.nixlore.dev>
+Date: Sat, 10 May 2025 18:14:15 +0000
+Message-ID: <402112.rc2083261458@nixpkgs.nixlore.dev>
+In-Reply-To: <402112.rc2083234454@nixpkgs.nixlore.dev>
+References: <402112@nixpkgs.nixlore.dev> <402112.rc2083234454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#discussion_r2083260659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402112#discussion_r2083261458
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
 > @@ -0,0 +1,164 @@
 > [...]
-> +  writeTextFile,
-> +  fetchFromGitHub,
-> +  stdenv,
-> +  symlinkJoin,
-> +  config,
-> +  modelsPath ? "/var/lib/comfyui/models",
-> +  inputPath ? "/var/lib/comfyui/input",
-> +  outputPath ? "/var/lib/comfyui/output",
+> +    mkdir -p $out/${tempPath}
+> +    echo "Setting up custom nodes"
+> +    ln -snf ${customNodesCollection} $out/custom_nodes
+> +    echo "Copying executable script"
+> +    cp ${executable}/bin/comfyui $out/bin/comfyui
+> +    substituteInPlace $out/bin/comfyui --replace "\$out" "$out"
+> +    echo "Patching python code..."
+> +    substituteInPlace $out/folder_paths.py --replace 'os.path.join(base_path, "temp")' '"${tempPath}"'
 
-So just `/var/lib/comfyui/` would be configurable and the directories would be hardcoded relative to that? That would be more rigid than comfyui allows us but I can change it if that's a Nix limitation
+Do we really want to do that for some reason? Seems less readable

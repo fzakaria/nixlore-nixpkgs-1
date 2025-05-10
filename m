@@ -1,40 +1,91 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/59] boringssl: run installPhase hooks
-Date: Sat, 10 May 2025 08:36:48 +0000
-Message-ID: <405825.patch.fc3ceeebc6f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/59] python312Packages.fastremap: init at 1.15.1
+Date: Sat, 10 May 2025 08:36:49 +0000
+Message-ID: <405825.patch.f7f3d17a58f8@nixpkgs.nixlore.dev>
 In-Reply-To: <405825@nixpkgs.nixlore.dev>
 References: <405825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/fc3ceeebc6f099b1d126878200b5b1f05345a0b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/f7f3d17a58f84914c47e33f865b7ad2412668e02
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boringssl/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/fastremap/default.nix      | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastremap/default.nix
 
-diff --git a/pkgs/by-name/bo/boringssl/package.nix b/pkgs/by-name/bo/boringssl/package.nix
-index 9c8ea8edad61..fa45b473b54a 100644
---- a/pkgs/by-name/bo/boringssl/package.nix
-+++ b/pkgs/by-name/bo/boringssl/package.nix
-@@ -55,6 +55,8 @@ buildGoModule {
-   ] ++ lib.optionals (stdenv.hostPlatform.isLinux) [ "-DCMAKE_OSX_ARCHITECTURES=" ];
- 
-   installPhase = ''
-+    runHook preInstall
+diff --git a/pkgs/development/python-modules/fastremap/default.nix b/pkgs/development/python-modules/fastremap/default.nix
+new file mode 100644
+index 000000000000..0e2fd9cfbefd
+--- /dev/null
++++ b/pkgs/development/python-modules/fastremap/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  cython,
++  numpy,
++  pbr,
++  setuptools,
++  pytestCheckHook,
++}:
 +
-     mkdir -p $bin/bin $dev $out/lib
- 
-     mv tool/bssl $bin/bin
-@@ -64,6 +66,8 @@ buildGoModule {
-     mv decrepit/libdecrepit.a $out/lib
- 
-     mv ../include $dev
++buildPythonPackage rec {
++  pname = "fastremap";
++  version = "1.15.1";
++  pyproject = true;
 +
-+    runHook postInstall
-   '';
++  src = fetchFromGitHub {
++    owner = "seung-lab";
++    repo = "fastremap";
++    tag = version;
++    hash = "sha256-naDagGD0VNRjoJ1+gkgLm3QbrnE9hD85ULz91xAfKa4=";
++  };
++
++  build-system = [
++    cython
++    numpy
++    pbr
++    setuptools
++  ];
++
++  dependencies = [
++    numpy
++  ];
++
++  env.PBR_VERSION = version;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "fastremap"
++  ];
++
++  meta = {
++    description = "Remap, mask, renumber, unique, and in-place transposition of 3D labeled images and point clouds";
++    homepage = "https://github.com/seung-lab/fastremap";
++    changelog = "https://github.com/seung-lab/fastremap/releases/tag/${version}";
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b82934d8f7d..cf3d72102610 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4768,6 +4768,8 @@ self: super: with self; {
  
-   outputs = [
+   fastprogress = callPackage ../development/python-modules/fastprogress { };
+ 
++  fastremap = callPackage ../development/python-modules/fastremap { };
++
+   fastrlock = callPackage ../development/python-modules/fastrlock { };
+ 
+   fasttext = callPackage ../development/python-modules/fasttext { };

@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unityhub: 3.12.0 -> 3.12.1
-Date: Sat, 10 May 2025 13:09:40 +0000
-Message-ID: <405889.patch.f6f7f970fb54@nixpkgs.nixlore.dev>
-In-Reply-To: <405889@nixpkgs.nixlore.dev>
-References: <405889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-vet: init at 0.1.4
+Date: Sat, 10 May 2025 13:14:30 +0000
+Message-ID: <405853.rc2083142727@nixpkgs.nixlore.dev>
+In-Reply-To: <405853.rc2083119352@nixpkgs.nixlore.dev>
+References: <405853@nixpkgs.nixlore.dev> <405853.rc2083119352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405889/commits/f6f7f970fb541e7e08445490318f645157d23f32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405853#discussion_r2083142727
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/unityhub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  };
+> +
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-H2JAIMJeVqp8xq75eLEBKiK2pBrgC7vgXXlqbrSUifE=";
+> +
+> +  nativeBuildInputs = [
+> +    versionCheckHook
+> +  ];
 
-diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
-index f2e2cdf34bbc..f9ab105fdd72 100644
---- a/pkgs/development/tools/unityhub/default.nix
-+++ b/pkgs/development/tools/unityhub/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unityhub";
--  version = "3.12.0";
-+  version = "3.12.1";
- 
-   src = fetchurl {
-     url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/unityhub-amd64-${version}.deb";
--    sha256 = "sha256-2shkZ+RuoOVWFU5uaBQ/oOrXcxTfcbhEVVIzYVvQ3k0=";
-+    sha256 = "sha256-Zpzl3H8cgVmPqpRAakL3m12OZ04Ddzpm+2krkuEkwrk=";
-   };
- 
-   nativeBuildInputs = [
+Ah, good to know. I copied that `doInstallCheck` line from nearby... and then removed it :D

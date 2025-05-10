@@ -1,17 +1,17 @@
-From: "cameronyule" <cameronyule@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.lldb: use debugserver on Darwin
-Date: Wed, 07 May 2025 16:17:59 +0000
-Message-ID: <374846.c2859204595@nixpkgs.nixlore.dev>
-In-Reply-To: <374846@nixpkgs.nixlore.dev>
-References: <374846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
+Date: Sat, 10 May 2025 13:10:08 +0000
+Message-ID: <375043.c2868841027@nixpkgs.nixlore.dev>
+In-Reply-To: <375043@nixpkgs.nixlore.dev>
+References: <375043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374846#issuecomment-2859204595
-X-GitHub-Login: cameronyule
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#issuecomment-2868841027
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer – I've now seen the prior discussions in #17406 and #18420.
+Thanks. Your analysis makes sense to me. We have an issue about the `[Install]` section: https://github.com/NixOS/nixpkgs/issues/81138
 
-Installing Xcode and obtaining the Apple-signed `debugserver` seems like the path of least resistance.
+I bumped it to .1 and tested with GNOME 48.

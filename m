@@ -1,47 +1,70 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msr-tools: drop
-Date: Sat, 10 May 2025 10:32:43 +0000
-Message-ID: <405858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msr-tools: drop
+Date: Sat, 10 May 2025 10:32:44 +0000
+Message-ID: <405858.patch.8568d89cac02@nixpkgs.nixlore.dev>
+In-Reply-To: <405858@nixpkgs.nixlore.dev>
+References: <405858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405858/commits/8568d89cac02f8f09b3d1a26fcb90131c2ce7b24
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream nor nixpkgs package hasn't seen any activity since 2017. The upstream source link is dead and it just builds because the source zip is cached. Intel itself archived the project in 2022, see https://github.com/intel/msr-tools.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The upstream nor nixpkgs package hasn't seen any activity since 2017. The upstream source link is dead and it just builds because the source tarball is cached. Intel itself archived the project in 2022, see https://github.com/intel/msr-tools
 ---
+ pkgs/by-name/ms/msr-tools/package.nix | 31 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/ms/msr-tools/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405858
-base-commit: 3bb8fa02e657bf0d87727ccab12e30c2e11a057b
+diff --git a/pkgs/by-name/ms/msr-tools/package.nix b/pkgs/by-name/ms/msr-tools/package.nix
+deleted file mode 100644
+index e725b36f3492..000000000000
+--- a/pkgs/by-name/ms/msr-tools/package.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  unzip,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "msr-tools";
+-  version = "1.3";
+-
+-  src = fetchurl {
+-    url = "https://01.org/sites/default/files/downloads/msr-tools/${pname}-${version}.zip";
+-    sha256 = "07hxmddg0l31kjfmaq84ni142lbbvgq6391r8bd79wpm819pnigr";
+-  };
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  preInstall = ''
+-    mkdir -p $out/bin
+-    substituteInPlace Makefile \
+-      --replace /usr/sbin $out/bin
+-  '';
+-
+-  meta = with lib; {
+-    description = "Tool to read/write from/to MSR CPU registers on Linux";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ peterhoeg ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6c275304bfee..5ec7868f6c19 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1219,6 +1219,7 @@ mapAliases {
+   mq-cli = throw "'mq-cli' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   mrkd = throw "'mrkd' has been removed as it is unmaintained since 2021"; # Added 2024-12-21
+   msp430NewlibCross = msp430Newlib; # Added 2024-09-06
++  msr-tools = throw "'msr-tools' has been removed because upstream is unavailable"; # Added 2025-05-10
+   mumps_par = lib.warnOnInstantiate "mumps_par has been renamed to mumps-mpi" mumps-mpi; # Added 2025-05-07
+   mupdf_1_17 = throw "'mupdf_1_17' has been removed due to being outdated and insecure. Consider using 'mupdf' instead."; # Added 2024-08-22
+   music-player = throw "'music-player' has been removed due to lack of maintenance upstream. Consider using 'fum' or 'termusic' instead."; # Added 2025-05-02

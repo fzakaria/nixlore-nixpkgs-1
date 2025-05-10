@@ -1,89 +1,47 @@
-From: "Artur Sannikov" <40318410+artur-sannikov@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infisicalsdk: init at 1.0.8
-Date: Sat, 10 May 2025 15:39:02 +0000
-Message-ID: <405924.patch.a9cc4571d9ad@nixpkgs.nixlore.dev>
-In-Reply-To: <405924@nixpkgs.nixlore.dev>
-References: <405924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.smart-paste: init at 0-unstable-2025-04-27
+Date: Sat, 10 May 2025 15:47:31 +0000
+Message-ID: <405911.c2868981274@nixpkgs.nixlore.dev>
+In-Reply-To: <405911@nixpkgs.nixlore.dev>
+References: <405911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405924/commits/a9cc4571d9adca46f61d968ce7165606956bc10c
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405911#issuecomment-2868981274
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
+## `nixpkgs-review` result
 
-Update pkgs/by-name/in/infisicalsdk/package.nix
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
+Command: `nixpkgs-review pr 405911`
 
-add recommendations from Issue
-
-fix maintainer typo
 ---
- maintainers/maintainer-list.nix          |  5 ++++
- pkgs/by-name/in/infisicalsdk/package.nix | 38 ++++++++++++++++++++++++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/in/infisicalsdk/package.nix
+### `x86_64-linux`
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7628b396dff5..ba8cb19643db 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2135,6 +2135,11 @@
-     githubId = 56650223;
-     name = "Artturi N";
-   };
-+  artur-sannikov = {
-+    name = "Artur Sannikov";
-+    github = "artur-sannikov";
-+    githubId = 40318410;
-+  };
-   arturcygan = {
-     email = "arczicygan@gmail.com";
-     github = "arcz";
-diff --git a/pkgs/by-name/in/infisicalsdk/package.nix b/pkgs/by-name/in/infisicalsdk/package.nix
-new file mode 100644
-index 000000000000..32fc680ee67f
---- /dev/null
-+++ b/pkgs/by-name/in/infisicalsdk/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonPackage rec {
-+  pname = "infisicalsdk";
-+  version = "1.0.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Infisical";
-+    repo = "python-sdk-official";
-+    tag = "v${version}";
-+    hash = "sha256-C8pHypKVPISDGGUlC2LXP4MPoae/ZS7Mb92yN7+VoPM=";
-+  };
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    python-dateutil
-+    aenum
-+    requests
-+    boto3
-+    botocore
-+  ];
-+
-+  doCheck = false;
-+  pythonImportsCheck = [ "infisical_sdk" ];
-+
-+  meta = {
-+    homepage = "https://github.com/Infisical/python-sdk-official";
-+    description = "Infisical Python SDK";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ artur-sannikov ];
-+  };
-+}
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.smart-paste
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.smart-paste
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.smart-paste
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.smart-paste

@@ -1,15 +1,26 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.setuptoolsBuildHook:_deprecate_?= =?utf-8?q?=F0=9F=91=8B?=
-Date: Sat, 10 May 2025 01:34:59 +0000
-Message-ID: <405745.c2868205842@nixpkgs.nixlore.dev>
-In-Reply-To: <405745@nixpkgs.nixlore.dev>
-References: <405745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azahar: 2120.3 -> 2121.1
+Date: Sat, 10 May 2025 01:37:08 +0000
+Message-ID: <405749.c2868207543@nixpkgs.nixlore.dev>
+In-Reply-To: <405749@nixpkgs.nixlore.dev>
+References: <405749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405745#issuecomment-2868205842
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405749#issuecomment-2868207543
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther Do you think it’s a wise idea to add a check to https://github.com/NixOS/nixpkgs/blob/f29478615df560f396c342ceb55083601c3f5ac5/ci/eval/default.nix#L118-L121 that allows certain kinds of warnings through? Or is there another way we should approach it?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405749`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azahar

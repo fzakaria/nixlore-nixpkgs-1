@@ -1,16 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmmp: 2.1.8 -> 2.2.5
-Date: Sat, 10 May 2025 07:14:33 +0000
-Message-ID: <405617.c2868570370@nixpkgs.nixlore.dev>
-In-Reply-To: <405617@nixpkgs.nixlore.dev>
-References: <405617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] nodejs_20: 20.19.0 -> 20.19.1
+Date: Sat, 10 May 2025 07:14:48 +0000
+Message-ID: <405810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405617#issuecomment-2868570370
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405810
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor merge not permitted (#305350): 
-pkgs/top-level/all-packages.nix is not in pkgs/by-name/
+Bot-based backport to `staging-24.11`, triggered by a label in #400828.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405810
+base-commit: feb1dd67150c3275532fa302c1b2386cc927b8f5

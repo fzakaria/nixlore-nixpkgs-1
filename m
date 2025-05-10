@@ -1,38 +1,15 @@
-From: "arexon" <arexonreal@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regolith: 1.5.1 -> 1.5.2
-Date: Sat, 10 May 2025 14:18:41 +0000
-Message-ID: <405901.patch.926222ad3d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <405901@nixpkgs.nixlore.dev>
-References: <405901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.craft-parts: 2.8.0 -> 2.10.0
+Date: Sat, 10 May 2025 14:19:26 +0000
+Message-ID: <405657.c2868904761@nixpkgs.nixlore.dev>
+In-Reply-To: <405657@nixpkgs.nixlore.dev>
+References: <405657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405901/commits/926222ad3d0a3452c51ac893de819a0c1b418e4d
-X-GitHub-Login: arexon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405657#issuecomment-2868904761
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regolith/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/regolith/package.nix b/pkgs/by-name/re/regolith/package.nix
-index c1ee41899751..b40fda40d753 100644
---- a/pkgs/by-name/re/regolith/package.nix
-+++ b/pkgs/by-name/re/regolith/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule rec {
-   pname = "regolith";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "Bedrock-OSS";
-     repo = "regolith";
-     tag = version;
--    hash = "sha256-gTEQ2hu581tD1I/3iLHzE/2nekAG49/M6V6QeqPhYsA=";
-+    hash = "sha256-ZAOQluoeE6c32ETtikBPoDppk1RpuSVjh9p42fT5W48=";
-   };
- 
-   # Requires network access.
+Closing this out, will address in #403264

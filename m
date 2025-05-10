@@ -1,31 +1,49 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins: resolve github repository redirects
-Date: Sat, 10 May 2025 18:20:53 +0000
-Message-ID: <405956.patch.d93c9fd70f39@nixpkgs.nixlore.dev>
-In-Reply-To: <405956@nixpkgs.nixlore.dev>
-References: <405956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Deja-Dup: Update and add restic Support
+Date: Sat, 10 May 2025 18:22:06 +0000
+Message-ID: <405957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405956/commits/d93c9fd70f397fefdf51d5fe2707b09175493ad6
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405957
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
+- Bump version to 48.2
+- Enable *optional* restic support as described in the [48.0 release notes](https://gitlab.gnome.org/World/deja-dup/-/releases/48.0).
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1cb7a70d32c5..45abf0b083d9 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -582,7 +582,7 @@ https://github.com/williamboman/mason-lspconfig.nvim/,HEAD,
- https://github.com/jay-babu/mason-null-ls.nvim/,HEAD,
- https://github.com/jay-babu/mason-nvim-dap.nvim/,HEAD,
- https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim/,HEAD,
--https://github.com/williamboman/mason.nvim/,HEAD,
-+https://github.com/mason-org/mason.nvim/,HEAD,
- https://github.com/vim-scripts/matchit.zip/,,
- https://github.com/marko-cerovac/material.nvim/,,
- https://github.com/kaicataldo/material.vim/,HEAD,
+The optional restic support has been tested by me (backup and restore) using an existing restic repository. The behavior is identical to the Flatpak release.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405957
+base-commit: 7ed13552a51b57aab87896737cbef2853aa684d7

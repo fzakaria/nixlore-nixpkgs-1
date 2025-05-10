@@ -1,47 +1,72 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noah: drop
-Date: Sat, 10 May 2025 12:39:09 +0000
-Message-ID: <405882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noah: drop
+Date: Sat, 10 May 2025 12:39:10 +0000
+Message-ID: <405882.patch.4719d31ebab7@nixpkgs.nixlore.dev>
+In-Reply-To: <405882@nixpkgs.nixlore.dev>
+References: <405882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405882/commits/4719d31ebab750951f891963216c44c0e1ce4ba0
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package [doesn't build](https://hydra.nixos.org/job/nixpkgs/trunk/noah.x86_64-darwin), hasn't had a release since 2017, [is archived](https://github.com/linux-noah/noah) by upstream and doesn't have a nixpkgs maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The package doesn't build, hasn't had a release since 2017, is archived by upstream and doesn't have a nixpkgs maintainer
 ---
+ pkgs/by-name/no/noah/package.nix | 33 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/no/noah/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405882
-base-commit: 0a1c14c0c43e2c6da39511c9701d6e540cb2f175
+diff --git a/pkgs/by-name/no/noah/package.nix b/pkgs/by-name/no/noah/package.nix
+deleted file mode 100644
+index fe149c20ac72..000000000000
+--- a/pkgs/by-name/no/noah/package.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "noah";
+-  version = "0.5.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "linux-noah";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0bivfsgb56kndz61lzjgdcnqlhjikqw89ma0h6f6radyvfzy0vis";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  meta = with lib; {
+-    description = "Bash on Ubuntu on macOS";
+-    homepage = "https://github.com/linux-noah/noah";
+-    license = [
+-      licenses.mit
+-      licenses.gpl2Only
+-    ];
+-    maintainers = [ ];
+-    platforms = platforms.darwin;
+-    # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6c275304bfee..931cd09977ee 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1312,6 +1312,7 @@ mapAliases {
+ 
+   nixosTest = testers.nixosTest; # Added 2022-05-05
+   nmap-unfree = throw "'nmap-unfree' has been renamed to/replaced by 'nmap'"; # Converted to throw 2024-10-17
++  noah = throw "'noah' has been removed because it was broken and its upstream archived"; # Added 2025-05-10
+   nodejs_18 = throw "Node.js 18.x has reached End-Of-Life and has been removed"; # Added 2025-04-23
+   nodejs-slim_18 = nodejs_18; # Added 2025-04-23
+   corepack_18 = nodejs_18; # Added 2025-04-23

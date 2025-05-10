@@ -1,52 +1,87 @@
-From: "Zaechus" <Zaechus@users.noreply.github.com>
+From: "Zaechus" <zaechus@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rbdoom-3-bfg: 1.5.1 -> 1.6.0
-Date: Sat, 10 May 2025 22:22:17 +0000
-Message-ID: <405993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rbdoom-3-bfg: 1.5.1 -> 1.6.0
+Date: Sat, 10 May 2025 22:22:18 +0000
+Message-ID: <405993.patch.2549b34e16e7@nixpkgs.nixlore.dev>
+In-Reply-To: <405993@nixpkgs.nixlore.dev>
+References: <405993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405993/commits/2549b34e16e76b694309775fbc2dde9469d2e887
 X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to [RBDOOM-3-BFG 1.6.0](https://github.com/RobertBeckebans/RBDOOM-3-BFG/releases/tag/v1.6.0).
-Removed obsolete HSLS patch.
-Removed obsolete dependencies and cmake flags.
-Added new dependencies ncurses and ispc.
-
-I briefly tested the new rendering modes and tested the game with a mission from RoE and Doom II No Rest for the Living. Everything worked and performance was good.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rb/rbdoom-3-bfg/package.nix | 24 ++++++------------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405993
-base-commit: 2f7500238f6e2eafa64fb121b3893c3d6597b3fd
+diff --git a/pkgs/by-name/rb/rbdoom-3-bfg/package.nix b/pkgs/by-name/rb/rbdoom-3-bfg/package.nix
+index 137be74c7a0d..7dbf12a24e54 100644
+--- a/pkgs/by-name/rb/rbdoom-3-bfg/package.nix
++++ b/pkgs/by-name/rb/rbdoom-3-bfg/package.nix
+@@ -2,12 +2,10 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   directx-shader-compiler,
+-  libGLU,
+-  libpng,
+-  libjpeg_turbo,
++  ispc,
++  ncurses,
+   openal,
+   rapidjson,
+   SDL2,
+@@ -18,22 +16,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rbdoom-3-bfg";
+-  version = "1.5.1";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RobertBeckebans";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-bjjeTdbQDWTibSrIWhCnr6F0Ef17efLgWGQAAwezjUw=";
++    hash = "sha256-9BZEFO+e5IG6hv9+QI9OJecQ84rLTWBDz4k0GU6SeDE=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = fetchpatch {
+-    name = "replace-HLSL-ternary-operators.patch";
+-    url = "https://github.com/RobertBeckebans/RBDOOM-3-BFG/commit/feffa4a4dd9a2a5f3c608f720cde41bea37797d3.patch";
+-    hash = "sha256-aR1eoWZL3+ps7P7yFXFvGsMFxpUSBDiyBsja/ISin4I=";
+-  };
+-
+   postPatch = ''
+     substituteInPlace neo/extern/nvrhi/tools/shaderCompiler/CMakeLists.txt \
+       --replace "AppleClang" "Clang"
+@@ -42,12 +34,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     cmake
+     directx-shader-compiler
++    ispc
+   ];
+ 
+   buildInputs = [
+-    libGLU
+-    libpng
+-    libjpeg_turbo
++    ncurses
+     openal
+     rapidjson
+     SDL2
+@@ -60,9 +51,6 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DFFMPEG=OFF"
+     "-DBINKDEC=ON"
+-    "-DUSE_SYSTEM_LIBGLEW=ON"
+-    "-DUSE_SYSTEM_LIBPNG=ON"
+-    "-DUSE_SYSTEM_LIBJPEG=ON"
+     "-DUSE_SYSTEM_RAPIDJSON=ON"
+     "-DUSE_SYSTEM_ZLIB=ON"
+   ];

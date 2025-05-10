@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snappy: revert "1.2.1 -> 1.2.2"
-Date: Sat, 10 May 2025 15:09:34 +0000
-Message-ID: <405879.c2868956570@nixpkgs.nixlore.dev>
-In-Reply-To: <405879@nixpkgs.nixlore.dev>
-References: <405879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade-assistant: 0.5.829 -> 0.5.1073
+Date: Sat, 10 May 2025 15:10:03 +0000
+Message-ID: <405619.merged.1746889803@nixpkgs.nixlore.dev>
+In-Reply-To: <405619@nixpkgs.nixlore.dev>
+References: <405619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405879#issuecomment-2868956570
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405619
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe I see what's wrong.  I looked at diffs of the `./result-dev/`, and in `snappy-1.2.2-dev/lib/cmake/Snappy/SnappyTargets.cmake` they added an `INTERFACE_SOURCES` line that assumes everything is in a single prefix (and in nixpkgs it is not).  So those include files are then searched in `.out` instead of `.dev` and not found...
-
-EDIT: that kind of thing might be worth fixing upstream.
+Merged into master as 0427e4715203cc0e7bae32f1585c92214930d174.

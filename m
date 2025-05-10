@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] cudaLib: init
-Date: Sat, 10 May 2025 01:33:32 +0000
-Message-ID: <405751.patch.5a9c25b48858@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] cudaPackages: rewrite backendStdenv as cudaStdenv
+Date: Sat, 10 May 2025 01:33:33 +0000
+Message-ID: <405751.patch.bcfcb87881f7@nixpkgs.nixlore.dev>
 In-Reply-To: <405751@nixpkgs.nixlore.dev>
 References: <405751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405751/commits/5a9c25b48858a4274325fbf23d75d7e1b735c493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405751/commits/bcfcb87881f7c94310f6df4801db97f181429aad
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,1639 +14,223 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/development/cuda-modules/lib/data.nix    | 690 ++++++++++++++
- pkgs/development/cuda-modules/lib/default.nix |  11 +
- pkgs/development/cuda-modules/lib/utils.nix   | 895 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 4 files changed, 1598 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/lib/data.nix
- create mode 100644 pkgs/development/cuda-modules/lib/default.nix
- create mode 100644 pkgs/development/cuda-modules/lib/utils.nix
+ pkgs/development/cuda-modules/aliases.nix     |   5 +
+ .../cuda-modules/packages/backendStdenv.nix   |  32 ----
+ .../cuda-modules/packages/cudaStdenv.nix      | 153 ++++++++++++++++++
+ 3 files changed, 158 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/cuda-modules/packages/backendStdenv.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cudaStdenv.nix
 
-diff --git a/pkgs/development/cuda-modules/lib/data.nix b/pkgs/development/cuda-modules/lib/data.nix
+diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
+index b2bbaf68a33c..2798de007947 100644
+--- a/pkgs/development/cuda-modules/aliases.nix
++++ b/pkgs/development/cuda-modules/aliases.nix
+@@ -9,6 +9,11 @@ in
+ builtins.mapAttrs mkRenamed {
+   # A comment to prevent empty { } from collapsing into a single line
+ 
++  backendStdenv = {
++    path = "cudaPackages.cudaStdenv";
++    package = final.cudaStdenv;
++  };
++
+   cudaVersion = {
+     path = "cudaPackages.cudaMajorMinorVersion";
+     package = final.cudaMajorMinorVersion;
+diff --git a/pkgs/development/cuda-modules/packages/backendStdenv.nix b/pkgs/development/cuda-modules/packages/backendStdenv.nix
+deleted file mode 100644
+index b3595835fe38..000000000000
+--- a/pkgs/development/cuda-modules/packages/backendStdenv.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# Exposed as cudaPackages.backendStdenv.
+-# This is what nvcc uses as a backend,
+-# and it has to be an officially supported one (e.g. gcc11 for cuda11).
+-#
+-# It, however, propagates current stdenv's libstdc++ to avoid "GLIBCXX_* not found errors"
+-# when linked with other C++ libraries.
+-# E.g. for cudaPackages_11_8 we use gcc11 with gcc12's libstdc++
+-# Cf. https://github.com/NixOS/nixpkgs/pull/218265 for context
+-{
+-  cudaMajorMinorVersion,
+-  lib,
+-  nvccCompatibilities,
+-  pkgs,
+-  stdenv,
+-  stdenvAdapters,
+-}:
+-
+-let
+-  gccMajorVersion = nvccCompatibilities.${cudaMajorMinorVersion}.gccMaxMajorVersion;
+-  cudaStdenv = stdenvAdapters.useLibsFrom stdenv pkgs."gcc${gccMajorVersion}Stdenv";
+-  passthruExtra = {
+-    # cudaPackages.backendStdenv.nixpkgsCompatibleLibstdcxx has been removed,
+-    # if you need it you're likely doing something wrong. There has been a
+-    # warning here for a month or so. Now we can no longer return any
+-    # meaningful value in its place and drop the attribute entirely.
+-  };
+-  assertCondition = true;
+-in
+-
+-# TODO: Consider testing whether we in fact use the newer libstdc++
+-
+-lib.extendDerivation assertCondition passthruExtra cudaStdenv
+diff --git a/pkgs/development/cuda-modules/packages/cudaStdenv.nix b/pkgs/development/cuda-modules/packages/cudaStdenv.nix
 new file mode 100644
-index 000000000000..d452256c5dcb
+index 000000000000..cd24aeac4997
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/lib/data.nix
-@@ -0,0 +1,690 @@
-+{ cudaLib, lib }:
++++ b/pkgs/development/cuda-modules/packages/cudaStdenv.nix
+@@ -0,0 +1,153 @@
 +{
-+  /**
-+    The path to the CUDA packages root directory, for use with `callPackage` to create new package sets.
++  config,
++  cudaLib,
++  cudaMajorMinorVersion,
++  lib,
++  pkgs,
++  stdenv,
++  stdenvAdapters,
++}:
++let
++  inherit (builtins) toJSON;
++  inherit (cudaLib.data) allSortedCudaCapabilities cudaCapabilityToInfo nvccCompatibilities;
++  inherit (cudaLib.utils)
++    cudaCapabilityIsDefault
++    cudaCapabilityIsSupported
++    evaluateAssertions
++    getRedistSystem
++    mkCudaPackagesVersionedName
++    ;
++  inherit (lib) addErrorContext;
++  inherit (lib.customisation) extendDerivation;
++  inherit (lib.lists) filter intersectLists subtractLists;
 +
-+    # Type
++  # NOTE: By virtue of processing a sorted list (allSortedCudaCapabilities), our groups will be sorted.
 +
-+    ```
-+    cudaPackagesPath :: Path
-+    ```
-+  */
-+  cudaPackagesPath = ./..;
++  architectureSpecificCudaCapabilities = filter (
++    cudaCapability: cudaCapabilityToInfo.${cudaCapability}.isArchitectureSpecific
++  ) allSortedCudaCapabilities;
 +
-+  /**
-+    A list of redistributable systems to use in creation of the `redistSystem` option type.
++  familySpecificCudaCapabilities = filter (
++    cudaCapability: cudaCapabilityToInfo.${cudaCapability}.isFamilySpecific
++  ) allSortedCudaCapabilities;
 +
-+    # Type
++  jetsonCudaCapabilities = filter (
++    cudaCapability: cudaCapabilityToInfo.${cudaCapability}.isJetson
++  ) allSortedCudaCapabilities;
 +
-+    ```
-+    redistSystems :: [String]
-+    ```
-+  */
-+  redistSystems = [
-+    "linux-aarch64"
-+    "linux-all" # Taken to mean all other linux systems
-+    "linux-sbsa"
-+    "linux-x86_64"
-+    "source" # Source-agnostic platform
-+  ];
++  passthruExtra = {
++    nvccHostCCMatchesStdenvCC = cudaStdenv.cc == stdenv.cc;
 +
-+  /**
-+    A list of redistributable names to use in creation of the `redistName` option type.
++    # The Nix system of the host platform.
++    hostNixSystem = stdenv.hostPlatform.system;
 +
-+    # Type
++    # The Nix system of the host platform for the CUDA redistributable.
++    hostRedistSystem = getRedistSystem passthruExtra.hasJetsonCudaCapability stdenv.hostPlatform.system;
 +
-+    ```
-+    redistNames :: [String]
-+    ```
-+  */
-+  redistNames = [
-+    "cublasmp"
-+    "cuda"
-+    "cudnn"
-+    "cudss"
-+    "cuquantum"
-+    "cusolvermp"
-+    "cusparselt"
-+    "cutensor"
-+    "nppplus"
-+    "nvcomp"
-+    # "nvidia-driver",  # NOTE: Some of the earlier manifests don't follow our scheme.
-+    "nvjpeg2000"
-+    "nvpl"
-+    "nvtiff"
-+    "tensorrt" # NOTE: not truly a redist; uses different naming convention
-+  ];
++    # Sets whether packages should be built with forward compatibility.
++    # TODO(@connorbaker): If the requested CUDA capabilities are not supported by the current CUDA version,
++    # should we throw an evaluation warning and build with forward compatibility?
++    cudaForwardCompat = config.cudaForwardCompat or true;
 +
-+  /**
-+    The prefix of the URL for redistributable files.
++    # CUDA capabilities which are supported by the current CUDA version.
++    supportedCudaCapabilities = filter (
++      cudaCapability:
++      cudaCapabilityIsSupported cudaMajorMinorVersion cudaCapabilityToInfo.${cudaCapability}
++    ) allSortedCudaCapabilities;
 +
-+    # Type
++    # Find the default set of capabilities for this CUDA version using the list of supported capabilities.
++    # Includes only baseline capabilities.
++    defaultCudaCapabilities = filter (
++      cudaCapability: cudaCapabilityIsDefault cudaMajorMinorVersion cudaCapabilityToInfo.${cudaCapability}
++    ) passthruExtra.supportedCudaCapabilities;
 +
-+    ```
-+    redistUrlPrefix :: String
-+    ```
-+  */
-+  redistUrlPrefix = "https://developer.download.nvidia.com/compute";
++    # The resolved requested or default CUDA capabilities.
++    cudaCapabilities =
++      if config.cudaCapabilities or [ ] != [ ] then
++        config.cudaCapabilities
++      else
++        passthruExtra.defaultCudaCapabilities;
 +
-+  /**
-+    Attribute set of supported CUDA capability mapped to information about that capability.
++    # Requested architecture-specific CUDA capabilities.
++    requestedArchitectureSpecificCudaCapabilities = intersectLists architectureSpecificCudaCapabilities passthruExtra.cudaCapabilities;
 +
-+    NOTE: For more on baseline, architecture-specific, and family-specific feature sets, see
-+    https://developer.nvidia.com/blog/nvidia-blackwell-and-nvidia-cuda-12-9-introduce-family-specific-architecture-features.
++    # Whether the requested CUDA capabilities include architecture-specific CUDA capabilities.
++    hasArchitectureSpecificCudaCapability =
++      passthruExtra.requestedArchitectureSpecificCudaCapabilities != [ ];
 +
-+    NOTE: For information on when support for a given architecture was added, see
-+    https://docs.nvidia.com/cuda/parallel-thread-execution/#release-notes
++    # Requested family-specific CUDA capabilities.
++    requestedFamilySpecificCudaCapabilities = intersectLists familySpecificCudaCapabilities passthruExtra.cudaCapabilities;
 +
-+    NOTE: For baseline feature sets, `dontDefaultAfterCudaMajorMinorVersion` is generally set to the CUDA release
-+    immediately prior to TensorRT removing support for that architecture.
++    # Whether the requested CUDA capabilities include family-specific CUDA capabilities.
++    hasFamilySpecificCudaCapability = passthruExtra.requestedFamilySpecificCudaCapabilities != [ ];
 +
-+    Many thanks to Arnon Shimoni for maintaining a list of these architectures and capabilities.
-+    Without your work, this would have been much more difficult.
-+    https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
++    # Requested Jetson CUDA capabilities.
++    requestedJetsonCudaCapabilities = intersectLists jetsonCudaCapabilities passthruExtra.cudaCapabilities;
 +
-+    # Type
++    # Whether the requested CUDA capabilities include Jetson CUDA capabilities.
++    hasJetsonCudaCapability = passthruExtra.requestedJetsonCudaCapabilities != [ ];
++  };
 +
-+    ```
-+    cudaCapabilityToInfo ::
-+      AttrSet
-+        CudaCapability
-+        { archName :: String
-+        , cudaCapability :: CudaCapability
-+        , isJetson :: Bool
-+        , isArchitectureSpecific :: Bool
-+        , isFamilySpecific :: Bool
-+        , minCudaMajorMinorVersion :: MajorMinorVersion
-+        , maxCudaMajorMinorVersion :: MajorMinorVersion
-+        , dontDefaultAfterCudaMajorMinorVersion :: Null | MajorMinorVersion
-+        }
-+    ```
++  assertions =
++    let
++      # Jetson devices cannot be targeted by the same binaries which target non-Jetson devices. While
++      # NVIDIA provides both `linux-aarch64` and `linux-sbsa` packages, which both target `aarch64`,
++      # they are built with different settings and cannot be mixed.
++      jetsonMesssagePrefix = "Jetson CUDA capabilities (${toJSON passthruExtra.requestedJetsonCudaCapabilities})";
 +
-+    `archName`
++      # Remove all known capabilities from the user's list to find unrecognized capabilities.
++      unrecognizedCudaCapabilities = subtractLists allSortedCudaCapabilities passthruExtra.cudaCapabilities;
 +
-+    : The name of the microarchitecture
-+
-+    `cudaCapability`
-+
-+    : The CUDA capability
-+
-+    `isJetson`
-+
-+    : Whether this capability is part of NVIDIA's line of Jetson embedded computers. This field is notable
-+      because it tells us what architecture to build for (as Jetson devices are aarch64).
-+      More on Jetson devices here: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/
-+      NOTE: These architectures are only built upon request.
-+
-+    `isArchitectureSpecific`
-+
-+    : Whether this capability is an architecture-specific feature set.
-+      NOTE: These architectures are only built upon request.
-+
-+    `isFamilySpecific`
-+
-+    : Whether this capability is a family-specific feature set.
-+      NOTE: These architectures are only built upon request.
-+
-+    `minCudaMajorMinorVersion`
-+
-+    : The minimum (inclusive) CUDA version that supports this capability.
-+
-+    `maxCudaMajorMinorVersion`
-+
-+    : The maximum (exclusive) CUDA version that supports this capability.
-+      `null` means there is no maximum.
-+
-+    `dontDefaultAfterCudaMajorMinorVersion`
-+
-+    : The CUDA version after which to exclude this capability from the list of default capabilities we build.
-+  */
-+  cudaCapabilityToInfo =
-+    lib.mapAttrs
-+      (
-+        cudaCapability:
-+        # Supplies default values.
-+        {
-+          archName,
-+          isJetson ? false,
-+          isArchitectureSpecific ? (lib.hasSuffix "a" cudaCapability),
-+          isFamilySpecific ? (lib.hasSuffix "f" cudaCapability),
-+          minCudaMajorMinorVersion,
-+          maxCudaMajorMinorVersion ? null,
-+          dontDefaultAfterCudaMajorMinorVersion ? null,
-+        }:
-+        {
-+          inherit
-+            archName
-+            cudaCapability
-+            isJetson
-+            isArchitectureSpecific
-+            isFamilySpecific
-+            minCudaMajorMinorVersion
-+            maxCudaMajorMinorVersion
-+            dontDefaultAfterCudaMajorMinorVersion
-+            ;
-+        }
-+      )
++      # Remove all supported capabilities from the user's list to find unsupported capabilities.
++      unsupportedCudaCapabilities = subtractLists passthruExtra.supportedCudaCapabilities passthruExtra.cudaCapabilities;
++    in
++    [
 +      {
-+        # Tesla K40
-+        "3.5" = {
-+          archName = "Kepler";
-+          minCudaMajorMinorVersion = "10.0";
-+          dontDefaultAfterCudaMajorMinorVersion = "11.0";
-+          maxCudaMajorMinorVersion = "11.8";
-+        };
-+
-+        # Tesla K80
-+        "3.7" = {
-+          archName = "Kepler";
-+          minCudaMajorMinorVersion = "10.0";
-+          dontDefaultAfterCudaMajorMinorVersion = "11.0";
-+          maxCudaMajorMinorVersion = "11.8";
-+        };
-+
-+        # Tesla/Quadro M series
-+        "5.0" = {
-+          archName = "Maxwell";
-+          minCudaMajorMinorVersion = "10.0";
-+          dontDefaultAfterCudaMajorMinorVersion = "11.0";
-+        };
-+
-+        # Quadro M6000 , GeForce 900, GTX-970, GTX-980, GTX Titan X
-+        "5.2" = {
-+          archName = "Maxwell";
-+          minCudaMajorMinorVersion = "10.0";
-+          dontDefaultAfterCudaMajorMinorVersion = "11.0";
-+        };
-+
-+        # Quadro GP100, Tesla P100, DGX-1 (Generic Pascal)
-+        "6.0" = {
-+          archName = "Pascal";
-+          minCudaMajorMinorVersion = "10.0";
-+          # Removed from TensorRT 10.0, which corresponds to CUDA 12.4 release.
-+          # https://docs.nvidia.com/deeplearning/tensorrt/archives/tensorrt-1001/support-matrix/index.html
-+          dontDefaultAfterCudaMajorMinorVersion = "12.3";
-+        };
-+
-+        # GTX 1080, GTX 1070, GTX 1060, GTX 1050, GTX 1030 (GP108), GT 1010 (GP108) Titan Xp, Tesla
-+        # P40, Tesla P4, Discrete GPU on the NVIDIA Drive PX2
-+        "6.1" = {
-+          archName = "Pascal";
-+          minCudaMajorMinorVersion = "10.0";
-+          # Removed from TensorRT 10.0, which corresponds to CUDA 12.4 release.
-+          # https://docs.nvidia.com/deeplearning/tensorrt/archives/tensorrt-1001/support-matrix/index.html
-+          dontDefaultAfterCudaMajorMinorVersion = "12.3";
-+        };
-+
-+        # DGX-1 with Volta, Tesla V100, GTX 1180 (GV104), Titan V, Quadro GV100
-+        "7.0" = {
-+          archName = "Volta";
-+          minCudaMajorMinorVersion = "10.0";
-+          # Removed from TensorRT 10.5, which corresponds to CUDA 12.6 release.
-+          # https://docs.nvidia.com/deeplearning/tensorrt/archives/tensorrt-1050/support-matrix/index.html
-+          dontDefaultAfterCudaMajorMinorVersion = "12.5";
-+        };
-+
-+        # Jetson AGX Xavier, Drive AGX Pegasus, Xavier NX
-+        "7.2" = {
-+          archName = "Volta";
-+          minCudaMajorMinorVersion = "10.0";
-+          # Note: without `cuda_compat`, maxCudaMajorMinorVersion is 11.8
-+          # https://docs.nvidia.com/cuda/cuda-for-tegra-appnote/index.html#deployment-considerations-for-cuda-upgrade-package
-+          maxCudaMajorMinorVersion = "12.2";
-+          isJetson = true;
-+        };
-+
-+        # GTX/RTX Turing – GTX 1660 Ti, RTX 2060, RTX 2070, RTX 2080, Titan RTX, Quadro RTX 4000,
-+        # Quadro RTX 5000, Quadro RTX 6000, Quadro RTX 8000, Quadro T1000/T2000, Tesla T4
-+        "7.5" = {
-+          archName = "Turing";
-+          minCudaMajorMinorVersion = "10.0";
-+        };
-+
-+        # NVIDIA A100 (the name “Tesla” has been dropped – GA100), NVIDIA DGX-A100
-+        "8.0" = {
-+          archName = "Ampere";
-+          minCudaMajorMinorVersion = "11.2";
-+        };
-+
-+        # Tesla GA10x cards, RTX Ampere – RTX 3080, GA102 – RTX 3090, RTX A2000, A3000, RTX A4000,
-+        # A5000, A6000, NVIDIA A40, GA106 – RTX 3060, GA104 – RTX 3070, GA107 – RTX 3050, RTX A10, RTX
-+        # A16, RTX A40, A2 Tensor Core GPU
-+        "8.6" = {
-+          archName = "Ampere";
-+          minCudaMajorMinorVersion = "11.2";
-+        };
-+
-+        # Jetson AGX Orin and Drive AGX Orin only
-+        "8.7" = {
-+          archName = "Ampere";
-+          minCudaMajorMinorVersion = "11.5";
-+          isJetson = true;
-+        };
-+
-+        # NVIDIA GeForce RTX 4090, RTX 4080, RTX 6000, Tesla L40
-+        "8.9" = {
-+          archName = "Ada";
-+          minCudaMajorMinorVersion = "11.8";
-+        };
-+
-+        # NVIDIA H100 (GH100)
-+        "9.0" = {
-+          archName = "Hopper";
-+          minCudaMajorMinorVersion = "11.8";
-+        };
-+
-+        "9.0a" = {
-+          archName = "Hopper";
-+          minCudaMajorMinorVersion = "12.0";
-+        };
-+
-+        # NVIDIA B100
-+        "10.0" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.7";
-+        };
-+
-+        "10.0a" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.7";
-+        };
-+
-+        "10.0f" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+
-+        # NVIDIA Jetson Thor Blackwell
-+        "10.1" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.7";
-+          isJetson = true;
-+        };
-+
-+        "10.1a" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.7";
-+          isJetson = true;
-+        };
-+
-+        "10.1f" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+          isJetson = true;
-+        };
-+
-+        # NVIDIA ???
-+        "10.3" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+
-+        "10.3a" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+
-+        "10.3f" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+
-+        # NVIDIA GeForce RTX 5090 (GB202) etc.
-+        "12.0" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.8";
-+        };
-+
-+        "12.0a" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.8";
-+        };
-+
-+        "12.0f" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+
-+        # NVIDIA ???
-+        "12.1" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+
-+        "12.1a" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+
-+        "12.1f" = {
-+          archName = "Blackwell";
-+          minCudaMajorMinorVersion = "12.9";
-+        };
-+      };
-+
-+  /**
-+    All CUDA capabilities, sorted by version.
-+
-+    NOTE: Since the capabilities are sorted by version and architecture/family-specific features are
-+    appended to the minor version component, the sorted list groups capabilities by baseline feature
-+    set.
-+
-+    # Type
-+
-+    ```
-+    allSortedCudaCapabilities :: [CudaCapability]
-+    ```
-+
-+    # Example
-+
-+    ```
-+    allSortedCudaCapabilities = [
-+      "5.0"
-+      "5.2"
-+      "6.0"
-+      "6.1"
-+      "7.0"
-+      "7.2"
-+      "7.5"
-+      "8.0"
-+      "8.6"
-+      "8.7"
-+      "8.9"
-+      "9.0"
-+      "9.0a"
-+      "10.0"
-+      "10.0a"
-+      "10.0f"
-+      "10.1"
-+      "10.1a"
-+      "10.1f"
-+      "10.3"
-+      "10.3a"
-+      "10.3f"
++        message = "Unrecognized CUDA capabilities: ${toJSON unrecognizedCudaCapabilities}";
++        assertion = unrecognizedCudaCapabilities == [ ];
++      }
++      {
++        message = "Unsupported CUDA capabilities: ${toJSON unsupportedCudaCapabilities}";
++        assertion = unsupportedCudaCapabilities == [ ];
++      }
++      {
++        message =
++          "${jetsonMesssagePrefix} require hostPlatform (currently ${passthruExtra.hostNixSystem}) "
++          + "to be aarch64-linux";
++        assertion = passthruExtra.hasJetsonCudaCapability -> passthruExtra.hostNixSystem == "aarch64-linux";
++      }
++      {
++        message =
++          let
++            # Find the capabilities which are not Jetson capabilities.
++            requestedNonJetsonCudaCapabilities = subtractLists (
++              passthruExtra.requestedJetsonCudaCapabilities
++              ++ passthruExtra.requestedArchitectureSpecificCudaCapabilities
++              ++ passthruExtra.requestedFamilySpecificCudaCapabilities
++            ) passthruExtra.cudaCapabilities;
++          in
++          "${jetsonMesssagePrefix} cannot be specified with non-Jetson capabilities "
++          + "(${toJSON requestedNonJetsonCudaCapabilities})";
++        assertion =
++          passthruExtra.hasJetsonCudaCapability
++          -> passthruExtra.requestedJetsonCudaCapabilities == passthruExtra.cudaCapabilities;
++      }
 +    ];
-+    ```
-+  */
-+  allSortedCudaCapabilities = lib.sort lib.versionOlder (
-+    lib.attrNames cudaLib.data.cudaCapabilityToInfo
++
++  assertCondition = addErrorContext "while evaluating ${mkCudaPackagesVersionedName cudaMajorMinorVersion}.cudaStdenv" (
++    evaluateAssertions assertions
 +  );
 +
-+  /**
-+    Mapping of CUDA micro-architecture name to capabilities belonging to that micro-architecture.
-+
-+    # Type
-+
-+    ```
-+    cudaArchNameToCapabilities :: AttrSet NonEmptyStr (NonEmptyListOf CudaCapability)
-+    ```
-+  */
-+  cudaArchNameToCapabilities = lib.groupBy (
-+    cudaCapability: cudaLib.data.cudaCapabilityToInfo.${cudaCapability}.archName
-+  ) cudaLib.data.allSortedCudaCapabilities;
-+
-+  /**
-+    Mapping of CUDA versions to NVCC compatibilities
-+
-+    Taken from
-+    https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+
-+      NVCC performs a version check on the host compiler's major version and so newer minor versions
-+      of the compilers listed below will be supported, but major versions falling outside the range
-+      will not be supported.
-+
-+    NOTE: These constraints don't apply to Jetson, which uses something else.
-+
-+    NOTE: NVIDIA can and will add support for newer compilers even during patch releases.
-+    E.g.: CUDA 12.2.1 maxxed out with support for Clang 15.0; 12.2.2 added support for Clang 16.0.
-+
-+    NOTE: Because all platforms NVIDIA supports use GCC and Clang, we omit the architectures here.
-+
-+    # Type
-+
-+    ```
-+    nvccCompatibilities ::
-+      AttrSet
-+        String
-+        { clang :: { maxMajorVersion :: String, minMajorVersion :: String }
-+        , gcc :: { maxMajorVersion :: String, minMajorVersion :: String }
-+        }
-+    ```
-+  */
-+  nvccCompatibilities = {
-+    # Our baseline
-+    # https://docs.nvidia.com/cuda/archive/11.0/cuda-toolkit-release-notes/index.html#cuda-compiler-new-features
-+    "11.0" = {
-+      clang = {
-+        maxMajorVersion = "9";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "9";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for Clang 10 and GCC 10
-+    # https://docs.nvidia.com/cuda/archive/11.1.1/cuda-toolkit-release-notes/index.html#cuda-compiler-new-features
-+    "11.1" = {
-+      clang = {
-+        maxMajorVersion = "10";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "10";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for Clang 11
-+    # https://docs.nvidia.com/cuda/archive/11.2.2/cuda-installation-guide-linux/index.html#system-requirements
-+    "11.2" = {
-+      clang = {
-+        maxMajorVersion = "11";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "10";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # No changes from 11.2 to 11.3
-+    "11.3" = {
-+      clang = {
-+        maxMajorVersion = "11";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "10";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for Clang 12 and GCC 11
-+    # https://docs.nvidia.com/cuda/archive/11.4.4/cuda-toolkit-release-notes/index.html#cuda-general-new-features
-+    # NOTE: There is a bug in the version of GLIBC that GCC 11 uses which causes it to fail to compile some CUDA
-+    # code. As such, we skip it for this release, and do the bump in 11.6 (skipping 11.5).
-+    # https://forums.developer.nvidia.com/t/cuda-11-5-samples-throw-multiple-error-attribute-malloc-does-not-take-arguments/192750/15
-+    "11.4" = {
-+      clang = {
-+        maxMajorVersion = "12";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "10";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # No changes from 11.4 to 11.5
-+    "11.5" = {
-+      clang = {
-+        maxMajorVersion = "12";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "10";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # No changes from 11.5 to 11.6
-+    # However, as mentioned above, we add GCC 11 this release.
-+    "11.6" = {
-+      clang = {
-+        maxMajorVersion = "12";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "11";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for Clang 13
-+    # https://docs.nvidia.com/cuda/archive/11.7.1/cuda-toolkit-release-notes/index.html#cuda-compiler-new-features
-+    "11.7" = {
-+      clang = {
-+        maxMajorVersion = "13";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "11";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for Clang 14
-+    # https://docs.nvidia.com/cuda/archive/11.8.0/cuda-installation-guide-linux/index.html#system-requirements
-+    "11.8" = {
-+      clang = {
-+        maxMajorVersion = "14";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "11";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for GCC 12
-+    # https://docs.nvidia.com/cuda/archive/12.0.1/cuda-installation-guide-linux/index.html#system-requirements
-+    "12.0" = {
-+      clang = {
-+        maxMajorVersion = "14";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "12";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for Clang 15
-+    # https://docs.nvidia.com/cuda/archive/12.1.1/cuda-toolkit-release-notes/index.html#cuda-compilers-new-features
-+    "12.1" = {
-+      clang = {
-+        maxMajorVersion = "15";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "12";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Added support for Clang 16
-+    # https://docs.nvidia.com/cuda/archive/12.2.2/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    "12.2" = {
-+      clang = {
-+        maxMajorVersion = "16";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "12";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # No changes from 12.2 to 12.3
-+    # https://docs.nvidia.com/cuda/archive/12.3.2/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    "12.3" = {
-+      clang = {
-+        maxMajorVersion = "16";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "12";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Maximum Clang version is 17
-+    # Minimum GCC version is still 6, but all versions prior to GCC 7.3 are deprecated.
-+    # Maximum GCC version is 13.2
-+    # https://docs.nvidia.com/cuda/archive/12.4.1/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    "12.4" = {
-+      clang = {
-+        maxMajorVersion = "17";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "13";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # No changes from 12.4 to 12.5
-+    # https://docs.nvidia.com/cuda/archive/12.5.1/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    "12.5" = {
-+      clang = {
-+        maxMajorVersion = "17";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "13";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Maximum Clang version is 18
-+    # https://docs.nvidia.com/cuda/archive/12.6.0/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    "12.6" = {
-+      clang = {
-+        maxMajorVersion = "18";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "13";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # Maximum Clang version is 19, maximum GCC version is 14
-+    # https://docs.nvidia.com/cuda/archive/12.8.1/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    "12.8" = {
-+      clang = {
-+        maxMajorVersion = "19";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "14";
-+        minMajorVersion = "6";
-+      };
-+    };
-+
-+    # No changes from 12.8 to 12.9
-+    # https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#host-compiler-support-policy
-+    "12.9" = {
-+      clang = {
-+        maxMajorVersion = "19";
-+        minMajorVersion = "7";
-+      };
-+      gcc = {
-+        maxMajorVersion = "14";
-+        minMajorVersion = "6";
-+      };
-+    };
-+  };
-+}
-diff --git a/pkgs/development/cuda-modules/lib/default.nix b/pkgs/development/cuda-modules/lib/default.nix
-new file mode 100644
-index 000000000000..f4fe330df401
---- /dev/null
-+++ b/pkgs/development/cuda-modules/lib/default.nix
-@@ -0,0 +1,11 @@
-+{ lib }:
-+lib.fixedPoints.makeExtensible (final: {
-+  data = import ./data.nix {
-+    inherit lib;
-+    cudaLib = final;
-+  };
-+  utils = import ./utils.nix {
-+    inherit lib;
-+    cudaLib = final;
-+  };
-+})
-diff --git a/pkgs/development/cuda-modules/lib/utils.nix b/pkgs/development/cuda-modules/lib/utils.nix
-new file mode 100644
-index 000000000000..76b52335c169
---- /dev/null
-+++ b/pkgs/development/cuda-modules/lib/utils.nix
-@@ -0,0 +1,895 @@
-+{ cudaLib, lib }:
-+{
-+  /**
-+    Removes the dots from a string.
-+
-+    # Type
-+
-+    ```
-+    dropDots :: (str :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `str`
-+
-+    : The string to remove dots from
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.dropDots` usage examples
-+
-+    ```nix
-+    dropDots "1.2.3"
-+    => "123"
-+    ```
-+    :::
-+  */
-+  dropDots = lib.replaceStrings [ "." ] [ "" ];
-+
-+  /**
-+    Replaces dots in a string with underscores.
-+
-+    # Type
-+
-+    ```
-+    dotsToUnderscores :: (str :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `str`
-+
-+    : The string for which dots shall be replaced by underscores
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.dotsToUnderscores` usage examples
-+
-+    ```nix
-+    dotsToUnderscores "1.2.3"
-+    => "1_2_3"
-+    ```
-+    :::
-+  */
-+  dotsToUnderscores = lib.replaceStrings [ "." ] [ "_" ];
-+
-+  /**
-+    Create a versioned attribute name from a version.
-+
-+    # Type
-+
-+    ```
-+    mkVersionedName :: (name :: String) -> (version :: Version) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `name`
-+
-+    : The name to use
-+
-+    `version`
-+
-+    : The version to use
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkVersionedName` usage examples
-+
-+    ```nix
-+    mkVersionedName "hello" "1.2.3"
-+    => "hello_1_2_3"
-+    ```
-+
-+    ```nix
-+    mkVersionedName "cudaPackages" "12.8"
-+    => "cudaPackages_12_8"
-+    ```
-+    :::
-+  */
-+  mkVersionedName = name: version: "${name}_${cudaLib.utils.dotsToUnderscores version}";
-+
-+  /**
-+    Generates a CUDA variant name from a version.
-+
-+    # Type
-+
-+    ```
-+    mkCudaVariant :: (version :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `version`
-+
-+    : The version string
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkCudaVariant` usage examples
-+
-+    ```nix
-+    mkCudaVariant "11.0"
-+    => "cuda11"
-+    ```
-+    :::
-+  */
-+  mkCudaVariant = version: "cuda${lib.versions.major version}";
-+
-+  /**
-+    Extracts the major, minor, and patch version from a string.
-+
-+    # Type
-+
-+    ```
-+    majorMinorPatch :: (version :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `version`
-+
-+    : The version string
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.majorMinorPatch` usage examples
-+
-+    ```nix
-+    majorMinorPatch "11.0.3.4"
-+    => "11.0.3"
-+    ```
-+    :::
-+  */
-+  majorMinorPatch = cudaLib.utils.trimComponents 3;
-+
-+  /**
-+    Get a version string with no more than than the specified number of components.
-+
-+    # Type
-+
-+    ```
-+    trimComponents :: (numComponents :: Integer) -> (version :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `numComponents`
-+    : A positive integer corresponding to the maximum number of components to keep
-+
-+    `version`
-+    : A version string
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.trimComponents` usage examples
-+
-+    ```nix
-+    trimComponents 1 "1.2.3.4"
-+    => "1"
-+    ```
-+
-+    ```nix
-+    trimComponents 3 "1.2.3.4"
-+    => "1.2.3"
-+    ```
-+
-+    ```nix
-+    trimComponents 9 "1.2.3.4"
-+    => "1.2.3.4"
-+    ```
-+    :::
-+  */
-+  trimComponents =
-+    n: v:
-+    lib.pipe v [
-+      lib.splitVersion
-+      (lib.take n)
-+      (lib.concatStringsSep ".")
-+    ];
-+
-+  /**
-+    Function to generate a URL for something in the redistributable tree.
-+
-+    # Type
-+
-+    ```
-+    mkRedistUrl :: (redistName :: RedistName) -> (relativePath :: NonEmptyStr) -> RedistUrl
-+    ```
-+
-+    # Inputs
-+
-+    `redistName`
-+
-+    : The name of the redistributable
-+
-+    `relativePath`
-+
-+    : The relative path to a file in the redistributable tree
-+  */
-+  mkRedistUrl =
-+    redistName: relativePath:
-+    lib.concatStringsSep "/" (
-+      [ cudaLib.data.redistUrlPrefix ]
-+      ++ (
-+        if redistName != "tensorrt" then
-+          [
-+            redistName
-+            "redist"
-+          ]
-+        else
-+          [ "machine-learning" ]
-+      )
-+      ++ [ relativePath ]
-+    );
-+
-+  /**
-+    Function to generate a string of failed assertions.
-+
-+    # Type
-+
-+    ```
-+    mkFailedAssertionsString
-+      :: (assertions :: List { assertion :: Bool, message :: String })
-+      -> String
-+    ```
-+
-+    # Inputs
-+
-+    `assertions`
-+
-+    : A list of assertions to evaluate
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkFailedAssertionsString` usage examples
-+
-+    ```nix
-+    mkFailedAssertionsString [
-+      { assertion = false; message = "Assertion 1 failed"; }
-+      { assertion = true; message = "Assertion 2 failed"; }
-+    ]
-+    => "\n- Assertion 1 failed"
-+    ```
-+
-+    ```nix
-+    mkFailedAssertionsString [
-+      { assertion = false; message = "Assertion 1 failed"; }
-+      { assertion = false; message = "Assertion 2 failed"; }
-+    ]
-+    => "\n- Assertion 1 failed\n- Assertion 2 failed"
-+    ```
-+    :::
-+  */
-+  mkFailedAssertionsString = lib.foldl' (
-+    failedAssertionsString:
-+    { assertion, message }:
-+    failedAssertionsString + lib.optionalString (!assertion) ("\n- " + message)
-+  ) "";
-+
-+  /**
-+    Evaluate assertions and add error context to return value.
-+
-+    # Type
-+
-+    ```
-+    evaluateAssertions
-+      :: (assertions :: List { assertion :: Bool, message :: String })
-+      -> Bool
-+    ```
-+  */
-+  evaluateAssertions =
-+    assertions:
-+    let
-+      failedAssertionsString = cudaLib.utils.mkFailedAssertionsString assertions;
-+    in
-+    if failedAssertionsString == "" then
-+      true
-+    else
-+      lib.addErrorContext "with failed assertions:${failedAssertionsString}" false;
-+
-+  /**
-+    Returns a boolean indicating whether the package is broken as a result of `finalAttrs.passthru.brokenAssertions`,
-+    optionally logging evaluation warnings for each reason.
-+
-+    NOTE: This function requires `finalAttrs.passthru.brokenAssertions` to be a list of assertions and
-+    `finalAttrs.finalPackage.name` to be available.
-+
-+    # Type
-+
-+    ```
-+    mkMetaBroken :: (warn :: Bool) -> (finalAttrs :: AttrSet) -> Bool
-+    ```
-+
-+    # Inputs
-+
-+    `warn`
-+
-+    : A boolean indicating whether to log warnings
-+
-+    `finalAttrs`
-+
-+    : The final attributes of the package
-+  */
-+  mkMetaBroken =
-+    warn: finalAttrs:
-+    let
-+      failedAssertionsString = cudaLib.utils.mkFailedAssertionsString finalAttrs.passthru.brokenAssertions;
-+      hasFailedAssertions = failedAssertionsString != "";
-+    in
-+    lib.warnIf (warn && hasFailedAssertions)
-+      "Package ${finalAttrs.finalPackage.name} is marked as broken due to the following failed assertions:${failedAssertionsString}"
-+      hasFailedAssertions;
-+
-+  /**
-+    Returns a list of bad platforms for a given package if assertsions in `finalAttrs.passthru.platformAssertions` fail,
-+    optionally logging evaluation warnings for each reason.
-+
-+    NOTE: This function requires `finalAttrs.passthru.platformAssertions` to be a list of assertions and
-+    `finalAttrs.finalPackage.name` and `finalAttrs.finalPackage.stdenv` to be available.
-+
-+    # Type
-+
-+    ```
-+    mkMetaBadPlatforms :: (warn :: Bool) -> (finalAttrs :: AttrSet) -> List String
-+    ```
-+  */
-+  mkMetaBadPlatforms =
-+    warn: finalAttrs:
-+    let
-+      failedAssertionsString = cudaLib.utils.mkFailedAssertionsString finalAttrs.passthru.platformAssertions;
-+      hasFailedAssertions = failedAssertionsString != "";
-+      finalStdenv = finalAttrs.finalPackage.stdenv;
-+    in
-+    lib.warnIf (warn && hasFailedAssertions)
-+      "Package ${finalAttrs.finalPackage.name} is unsupported on this platform due to the following failed assertions:${failedAssertionsString}"
-+      (
-+        lib.optionals hasFailedAssertions (
-+          lib.unique [
-+            finalStdenv.buildPlatform.system
-+            finalStdenv.hostPlatform.system
-+            finalStdenv.targetPlatform.system
-+          ]
-+        )
-+      );
-+
-+  /**
-+    Maps a NVIDIA redistributable system to Nix systems.
-+
-+    NOTE: This function returns a list of systems because the redistributable systems `"linux-all"` and
-+    `"source"` can be built on multiple systems.
-+
-+    NOTE: This function *will* be called by unsupported systems because `cudaPackages` is part of
-+    `all-packages.nix`, which is evaluated on all systems. As such, we need to handle unsupported
-+    systems gracefully.
-+
-+    # Type
-+
-+    ```
-+    getNixSystems :: (redistSystem :: RedistSystem) -> [String]
-+    ```
-+
-+    # Inputs
-+
-+    `redistSystem`
-+
-+    : The NVIDIA redistributable system
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.getNixSystems` usage examples
-+
-+    ```nix
-+    getNixSystems "linux-sbsa"
-+    => [ "aarch64-linux" ]
-+    ```
-+
-+    ```nix
-+    getNixSystems "linux-aarch64"
-+    => [ "aarch64-linux" ]
-+    ```
-+    :::
-+  */
-+  getNixSystems =
-+    redistSystem:
-+    if redistSystem == "linux-x86_64" then
-+      [ "x86_64-linux" ]
-+    else if redistSystem == "linux-sbsa" || redistSystem == "linux-aarch64" then
-+      [ "aarch64-linux" ]
-+    else if redistSystem == "linux-all" || redistSystem == "source" then
-+      [
-+        "aarch64-linux"
-+        "x86_64-linux"
-+      ]
-+    else
-+      [ ];
-+
-+  /**
-+    Function to map Nix system to NVIDIA redist arch
-+
-+    NOTE: We swap out the default `linux-sbsa` redist (for server-grade ARM chips) with the
-+    `linux-aarch64` redist (which is for Jetson devices) if we're building any Jetson devices.
-+    Since both are based on aarch64, we can only have one or the other, otherwise there's an
-+    ambiguity as to which should be used.
-+
-+    NOTE: This function *will* be called by unsupported systems because `cudaPackages` is part of
-+    `all-packages.nix`, which is evaluated on all systems. As such, we need to handle unsupported
-+    systems gracefully.
-+
-+    # Type
-+
-+    ```
-+    getRedistSystem :: (hasJetsonCudaCapability :: Bool) -> (nixSystem :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `hasJetsonCudaCapability`
-+
-+    : If configured for a Jetson device
-+
-+    `nixSystem`
-+
-+    : The Nix system
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.getRedistSystem` usage examples
-+
-+    ```nix
-+    getRedistSystem true "aarch64-linux"
-+    => "linux-aarch64"
-+    ```
-+
-+    ```nix
-+    getRedistSystem false "aarch64-linux"
-+    => "linux-sbsa"
-+    ```
-+    :::
-+  */
-+  getRedistSystem =
-+    hasJetsonCudaCapability: nixSystem:
-+    if nixSystem == "x86_64-linux" then
-+      "linux-x86_64"
-+    else if nixSystem == "aarch64-linux" then
-+      if hasJetsonCudaCapability then "linux-aarch64" else "linux-sbsa"
-+    else
-+      "unsupported";
-+
-+  /**
-+    Returns a boolean indicating whether the provided redistSystem is supported by any of the redist systems.
-+  */
-+  redistSystemIsSupported =
-+    redistSystem: redistSystems:
-+    lib.findFirst (
-+      redistSystem':
-+      redistSystem' == redistSystem || redistSystem' == "linux-all" || redistSystem' == "source"
-+    ) null redistSystems != null;
-+
-+  /**
-+    Returns whether a capability should be built by default for a particular CUDA version.
-+
-+    Capabilities built by default are baseline, non-Jetson capabilities with relatively recent CUDA support.
-+
-+    # Type
-+
-+    ```
-+    cudaCapabilityIsDefault
-+      :: (cudaMajorMinorVersion :: Version)
-+      -> (cudaCapabilityInfo :: CudaCapabilityInfo)
-+      -> Bool
-+    ```
-+
-+    # Inputs
-+
-+    `cudaMajorMinorVersion`
-+
-+    : The CUDA version to check
-+
-+    `cudaCapabilityInfo`
-+
-+    : The capability information to check
-+  */
-+  cudaCapabilityIsDefault =
-+    cudaMajorMinorVersion: cudaCapabilityInfo:
-+    let
-+      recentCapability =
-+        cudaCapabilityInfo.dontDefaultAfterCudaMajorMinorVersion == null
-+        || lib.versionAtLeast cudaCapabilityInfo.dontDefaultAfterCudaMajorMinorVersion cudaMajorMinorVersion;
-+    in
-+    recentCapability
-+    && !cudaCapabilityInfo.isJetson
-+    && !cudaCapabilityInfo.isArchitectureSpecific
-+    && !cudaCapabilityInfo.isFamilySpecific;
-+
-+  /**
-+    Returns whether a capability is supported for a particular CUDA version.
-+
-+    # Type
-+
-+    ```
-+    cudaCapabilityIsSupported
-+      :: (cudaMajorMinorVersion :: Version)
-+      -> (cudaCapabilityInfo :: CudaCapabilityInfo)
-+      -> Bool
-+    ```
-+
-+    # Inputs
-+
-+    `cudaMajorMinorVersion`
-+
-+    : The CUDA version to check
-+
-+    `cudaCapabilityInfo`
-+
-+    : The capability information to check
-+  */
-+  cudaCapabilityIsSupported =
-+    cudaMajorMinorVersion: cudaCapabilityInfo:
-+    let
-+      lowerBoundSatisfied = lib.versionAtLeast cudaMajorMinorVersion cudaCapabilityInfo.minCudaMajorMinorVersion;
-+      upperBoundSatisfied =
-+        cudaCapabilityInfo.maxCudaMajorMinorVersion == null
-+        || lib.versionAtLeast cudaCapabilityInfo.maxCudaMajorMinorVersion cudaMajorMinorVersion;
-+    in
-+    lowerBoundSatisfied && upperBoundSatisfied;
-+
-+  /**
-+    Utility function to generate assertions for missing packages.
-+
-+    Used to mark a package as unsupported if any of its required packages are missing (null).
-+
-+    Expects a set of attributes.
-+
-+    Most commonly used in overrides files on a callPackage-provided attribute set of packages.
-+
-+    NOTE: We typically use platfromAssertions instead of brokenAssertions because the presence of packages set to null
-+    means evaluation will fail if package attributes are accessed without checking for null first. OfBorg
-+    evaluation sets allowBroken to true, which means we can't rely on brokenAssertions to prevent evaluation of
-+    a package with missing dependencies.
-+
-+    # Type
-+
-+    ```
-+    mkMissingPackagesAssertions
-+      :: (attrs :: AttrSet)
-+      -> (assertions :: List { assertion :: Bool, message :: String })
-+    ```
-+
-+    # Inputs
-+
-+    `attrs`
-+
-+    : The attributes to check for null
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkMissingPackagesAssertions` usage examples
-+
-+    ```nix
-+    {
-+      lib,
-+      libcal ? null,
-+      libcublas,
-+      utils,
-+    }:
-+    let
-+      inherit (lib.attrsets) recursiveUpdate;
-+      inherit (cudaLib.utils) mkMissingPackagesAssertions;
-+    in
-+    prevAttrs: {
-+      passthru = prevAttrs.passthru or { } // {
-+        platformAssertions =
-+          prevAttrs.passthru.platformAssertions or [ ]
-+          ++ mkMissingPackagesAssertions { inherit libcal; };
-+      };
-+    }
-+    ```
-+    :::
-+  */
-+  mkMissingPackagesAssertions = lib.flip lib.pipe [
-+    # Take the attributes that are null.
-+    (lib.filterAttrs (_: value: value == null))
-+    lib.attrNames
-+    # Map them to assertions.
-+    (lib.map (name: {
-+      message = "${name} is available";
-+      assertion = false;
-+    }))
-+  ];
-+
-+  /**
-+    Produces a real architecture string from a CUDA capability.
-+
-+    # Type
-+
-+    ```
-+    mkRealArchitecture :: (cudaCapability :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `cudaCapability`
-+
-+    : The CUDA capability to convert
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkRealArchitecture` usage examples
-+
-+    ```nix
-+    mkRealArchitecture "8.9"
-+    => "sm_89"
-+    ```
-+
-+    ```nix
-+    mkRealArchitecture "10.0a"
-+    => "sm_100a"
-+    ```
-+    :::
-+  */
-+  mkRealArchitecture = cudaCapability: "sm_" + cudaLib.utils.dropDots cudaCapability;
-+
-+  /**
-+    Produces a virtual architecture string from a CUDA capability.
-+
-+    # Type
-+
-+    ```
-+    mkVirtualArchitecture :: (cudaCapability :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `cudaCapability`
-+
-+    : The CUDA capability to convert
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkVirtualArchitecture` usage examples
-+
-+    ```nix
-+    mkVirtualArchitecture "8.9"
-+    => "compute_89"
-+    ```
-+
-+    ```nix
-+    mkVirtualArchitecture "10.0a"
-+    => "compute_100a"
-+    ```
-+    :::
-+  */
-+  mkVirtualArchitecture = cudaCapability: "compute_" + cudaLib.utils.dropDots cudaCapability;
-+
-+  /**
-+    Produces a CMake-compatible CUDA architecture string from a list of CUDA capabilities.
-+
-+    # Type
-+
-+    ```
-+    mkCmakeCudaArchitecturesString :: (cudaCapabilities :: List String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `cudaCapabilities`
-+
-+    : The CUDA capabilities to convert
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkCmakeCudaArchitecturesString` usage examples
-+
-+    ```nix
-+    mkCmakeCudaArchitecturesString [ "8.9" "10.0a" ]
-+    => "89;100a"
-+    ```
-+    :::
-+  */
-+  mkCmakeCudaArchitecturesString = lib.concatMapStringsSep ";" cudaLib.utils.dropDots;
-+
-+  /**
-+    Produces a gencode flag from a CUDA capability.
-+
-+    # Type
-+
-+    ```
-+    mkGencodeFlag :: (archPrefix :: String) -> (cudaCapability :: String) -> String
-+    ```
-+
-+    # Inputs
-+
-+    `archPrefix`
-+
-+    : The architecture prefix to use for the `code` field
-+
-+    `cudaCapability`
-+
-+    : The CUDA capability to convert
-+
-+    # Examples
-+
-+    :::{.example}
-+    ## `cudaLib.utils.mkGencodeFlag` usage examples
-+
-+    ```nix
-+    mkGencodeFlag "sm" "8.9"
-+    => "-gencode=arch=compute_89,code=sm_89"
-+    ```
-+
-+    ```nix
-+    mkGencodeFlag "compute" "10.0a"
-+    => "-gencode=arch=compute_100a,code=compute_100a"
-+    ```
-+    :::
-+  */
-+  mkGencodeFlag =
-+    archPrefix: cudaCapability:
-+    let
-+      cap = cudaLib.utils.dropDots cudaCapability;
-+    in
-+    "-gencode=arch=compute_${cap},code=${archPrefix}_${cap}";
-+
-+  /**
-+    Produces an attribute set of useful data and functionality for packaging CUDA software within Nixpkgs.
-+
-+    # Type
-+
-+    ```
-+    formatCapabilities
-+      :: { cudaCapabilityToInfo :: AttrSet CudaCapability CudaCapabilityInfo
-+         , cudaCapabilities :: List CudaCapability
-+         , cudaForwardCompat :: Bool
-+         }
-+      -> { cudaCapabilities :: List CudaCapability
-+         , cudaForwardCompat :: Bool
-+         , gencode :: List String
-+         , realArchs :: List String
-+         , virtualArchs :: List String
-+         , archNames :: List String
-+         , archs :: List String
-+         , gencodeString :: String
-+         , cmakeCudaArchitecturesString :: String
-+         }
-+    ```
-+
-+    # Inputs
-+
-+    `cudaCapabilityToInfo`
-+
-+    : A mapping of CUDA capabilities to their information
-+
-+    `cudaCapabilities`
-+
-+    : A list of CUDA capabilities to use
-+
-+    `cudaForwardCompat`
-+
-+    : A boolean indicating whether to include the forward compatibility gencode (+PTX) to support future GPU
-+      generations
-+  */
-+  formatCapabilities =
-+    {
-+      cudaCapabilityToInfo,
-+      cudaCapabilities,
-+      cudaForwardCompat,
-+    }:
-+    let
-+      /**
-+        The real architectures for the given CUDA capabilities.
-+
-+        # Type
-+
-+        ```
-+        realArchs :: List String
-+        ```
-+      */
-+      realArchs = lib.map cudaLib.utils.mkRealArchitecture cudaCapabilities;
-+
-+      /**
-+        The virtual architectures for the given CUDA capabilities.
-+
-+        These are typically used for forward compatibility, when trying to support an architecture newer than the CUDA
-+        version allows.
-+
-+        # Type
-+
-+        ```
-+        virtualArchs :: List String
-+        ```
-+      */
-+      virtualArchs = lib.map cudaLib.utils.mkVirtualArchitecture cudaCapabilities;
-+
-+      /**
-+        The gencode flags for the given CUDA capabilities.
-+
-+        # Type
-+
-+        ```
-+        gencode :: List String
-+        ```
-+      */
-+      gencode =
-+        let
-+          base = lib.map (cudaLib.utils.mkGencodeFlag "sm") cudaCapabilities;
-+          forward = cudaLib.utils.mkGencodeFlag "compute" (lib.last cudaCapabilities);
-+        in
-+        base ++ lib.optionals cudaForwardCompat [ forward ];
-+    in
-+    {
-+      inherit
-+        cudaCapabilities
-+        cudaForwardCompat
-+        gencode
-+        realArchs
-+        virtualArchs
-+        ;
-+
-+      /**
-+        The architecture names for the given CUDA capabilities.
-+
-+        # Type
-+
-+        ```
-+        archNames :: List String
-+        ```
-+      */
-+      # E.g. [ "Ampere" "Turing" ]
-+      archNames = lib.pipe cudaCapabilities [
-+        (lib.map (cudaCapability: cudaCapabilityToInfo.${cudaCapability}.archName))
-+        lib.unique
-+        lib.naturalSort
-+      ];
-+
-+      /**
-+        The architectures for the given CUDA capabilities, including both real and virtual architectures.
-+
-+        When `cudaForwardCompat` is enabled, the last architecture in the list is used as the forward compatibility architecture.
-+
-+        # Type
-+
-+        ```
-+        archs :: List String
-+        ```
-+      */
-+      # E.g. [ "sm_75" "sm_86" "compute_86" ]
-+      archs = realArchs ++ lib.optionals cudaForwardCompat [ (lib.last virtualArchs) ];
-+
-+      /**
-+        The gencode string for the given CUDA capabilities.
-+
-+        # Type
-+
-+        ```
-+        gencodeString :: String
-+        ```
-+      */
-+      gencodeString = lib.concatStringsSep " " gencode;
-+
-+      /**
-+        The CMake-compatible CUDA architectures string for the given CUDA capabilities.
-+
-+        # Type
-+
-+        ```
-+        cmakeCudaArchitecturesString :: String
-+        ```
-+      */
-+      cmakeCudaArchitecturesString = cudaLib.utils.mkCmakeCudaArchitecturesString cudaCapabilities;
-+    };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd0d5c8acd75..ae7bdd29b3c1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2732,6 +2732,8 @@ with pkgs;
- 
-   cron = isc-cron;
- 
-+  cudaLib = import ../development/cuda-modules/lib { inherit lib; };
-+
-   cudaPackages_11_0 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.0"; };
-   cudaPackages_11_1 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.1"; };
-   cudaPackages_11_2 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.2"; };
++  # This is what nvcc uses as a backend,
++  # and it has to be an officially supported one (e.g. gcc11 for cuda11).
++  #
++  # It, however, propagates current stdenv's libstdc++ to avoid "GLIBCXX_* not found errors"
++  # when linked with other C++ libraries.
++  # E.g. for cudaPackages_11_8 we use gcc11 with gcc12's libstdc++
++  # Cf. https://github.com/NixOS/nixpkgs/pull/218265 for context
++  cudaStdenv =
++    stdenvAdapters.useLibsFrom stdenv
++      pkgs."gcc${nvccCompatibilities.${cudaMajorMinorVersion}.gcc.maxMajorVersion}Stdenv";
++in
++# TODO: Consider testing whether we in fact use the newer libstdc++
++extendDerivation assertCondition passthruExtra cudaStdenv

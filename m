@@ -1,49 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimgolf: migrate to by-name
-Date: Sat, 10 May 2025 01:55:40 +0000
-Message-ID: <405754.c2868216608@nixpkgs.nixlore.dev>
-In-Reply-To: <405754@nixpkgs.nixlore.dev>
-References: <405754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: notify -> notify-reload
+Date: Sat, 10 May 2025 02:02:29 +0000
+Message-ID: <405726.c2868219720@nixpkgs.nixlore.dev>
+In-Reply-To: <405726@nixpkgs.nixlore.dev>
+References: <405726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405754#issuecomment-2868216608
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405726#issuecomment-2868219720
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Also will this even hot reload without changing the nixos IfChanged?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 405754`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14940658733
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vimgolf
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vimgolf
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vimgolf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vimgolf
+I'm not sure, I guess not because restart is still the default change? Maybe I have to adjust some restartTriggers -> reloadTriggers, and it seems like setting ifChanged isn't recommended? I'll do that tomorrow.

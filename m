@@ -1,17 +1,41 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mini-redis: init at 0.4.1
-Date: Sat, 10 May 2025 21:15:04 +0000
-Message-ID: <405626.r2831066968@nixpkgs.nixlore.dev>
-In-Reply-To: <405626@nixpkgs.nixlore.dev>
-References: <405626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensordict: disable tests that hangs on Darwin
+Date: Sat, 10 May 2025 21:16:33 +0000
+Message-ID: <405973.c2869157979@nixpkgs.nixlore.dev>
+In-Reply-To: <405973@nixpkgs.nixlore.dev>
+References: <405973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405626#pullrequestreview-2831066968
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405973#issuecomment-2869157979
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Nice! If you can fix that one thing, I'll try it out
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 405973`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/14949149994
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist

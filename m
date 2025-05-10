@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] touche: init at 2.0.14
-Date: Tue, 29 Apr 2025 12:16:44 +0000
-Message-ID: <364692.c2838590699@nixpkgs.nixlore.dev>
-In-Reply-To: <364692@nixpkgs.nixlore.dev>
-References: <364692@nixpkgs.nixlore.dev>
+Subject: Re: aider-chat crashes on start because of pillow dependency error
+Date: Sat, 10 May 2025 06:59:20 +0000
+Message-ID: <364944.c2868559564@nixpkgs.nixlore.dev>
+In-Reply-To: <364944@nixpkgs.nixlore.dev>
+References: <364944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364692#issuecomment-2838590699
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364944#issuecomment-2868559564
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After reviewing the [upstream RPM build script](https://github.com/JoseExposito/touche/blob/2.0.14/rpm/touche.spec#L49), it appears that the executable name is indeed supposed to be `com.github.joseexposito.touche`. Given that this is apparently intentional, I'm going to change `touche` into a symlink so that the original name is still respected
+Closed as stale and not reproducible. Feel free to reopen if the issue persists.

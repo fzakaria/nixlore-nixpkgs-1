@@ -1,40 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/59] python3Packages.oras: 0.2.29 -> 0.2.31
-Date: Sat, 10 May 2025 08:37:05 +0000
-Message-ID: <405825.patch.78b41f226da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/59] cargo-careful: 0.4.3 -> 0.4.5
+Date: Sat, 10 May 2025 08:37:06 +0000
+Message-ID: <405825.patch.48ac68a12394@nixpkgs.nixlore.dev>
 In-Reply-To: <405825@nixpkgs.nixlore.dev>
 References: <405825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/78b41f226da707e9b7ff97be5b98cca0d2f1d483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405825/commits/48ac68a12394e48d1372f8a126a60ea989f78cc9
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-careful/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oras/default.nix b/pkgs/development/python-modules/oras/default.nix
-index d3ad961a3c10..1834e02ce343 100644
---- a/pkgs/development/python-modules/oras/default.nix
-+++ b/pkgs/development/python-modules/oras/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/ca/cargo-careful/package.nix b/pkgs/by-name/ca/cargo-careful/package.nix
+index 849ec6df3eb3..8d168b4f9961 100644
+--- a/pkgs/by-name/ca/cargo-careful/package.nix
++++ b/pkgs/by-name/ca/cargo-careful/package.nix
+@@ -6,17 +6,17 @@
  
- buildPythonPackage rec {
-   pname = "oras";
--  version = "0.2.29";
-+  version = "0.2.31";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-careful";
+-  version = "0.4.3";
++  version = "0.4.5";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "oras-project";
-     repo = "oras-py";
-     tag = version;
--    hash = "sha256-+31DTtUie+Ve5H3jx/8AFzJ5YHPQzOKN3+fq2ujtj28=";
-+    hash = "sha256-8dew0GtVYFHwm/M4yIkJqqVaC1PURn5Pn3fPf7vWQzk=";
+   src = fetchFromGitHub {
+     owner = "RalfJung";
+     repo = "cargo-careful";
+     rev = "v${version}";
+-    hash = "sha256-pYfyqsS+bGwSP6YZAtI+8iMXdID/hrCiX+cuYoYiZmc=";
++    hash = "sha256-dalsBILFZzVHBIhGGIOUMSCWuM7xE46w91MbzCYa1Io=";
    };
  
-   build-system = [ setuptools ];
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-hb3x2LKtDNAhMbRCB3kAwHloFTojGzQdXsMjxeJYB6k=";
++  cargoHash = "sha256-Es5BT0jfyJXuw7TTtGRhI4PeplZgTYm6JhSxQiZ+6NE=";
+ 
+   meta = with lib; {
+     description = "Tool to execute Rust code carefully, with extra checking along the way";

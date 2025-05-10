@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.setuptoolsBuildHook:_deprecate_?= =?utf-8?q?=F0=9F=91=8B?=
-Date: Sat, 10 May 2025 15:06:16 +0000
-Message-ID: <405745.c2868953657@nixpkgs.nixlore.dev>
-In-Reply-To: <405745@nixpkgs.nixlore.dev>
-References: <405745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snappy: revert "1.2.1 -> 1.2.2"
+Date: Sat, 10 May 2025 15:09:34 +0000
+Message-ID: <405879.c2868956570@nixpkgs.nixlore.dev>
+In-Reply-To: <405879@nixpkgs.nixlore.dev>
+References: <405879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405745#issuecomment-2868953657
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405879#issuecomment-2868956570
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the other problem is python-updates, where we touch too many packages to migrate them one by one.
+I believe I see what's wrong.  I looked at diffs of the `./result-dev/`, and in `snappy-1.2.2-dev/lib/cmake/Snappy/SnappyTargets.cmake` they added an `INTERFACE_SOURCES` line that assumes everything is in a single prefix (and in nixpkgs it is not).  So those include files are then searched in `.out` instead of `.dev` and not found...
+
+EDIT: that kind of thing might be worth fixing upstream.

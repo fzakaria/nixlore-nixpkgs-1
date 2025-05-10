@@ -1,27 +1,47 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-vet: init at 0.1.4
-Date: Sat, 10 May 2025 14:28:46 +0000
-Message-ID: <405853.rc2083207984@nixpkgs.nixlore.dev>
-In-Reply-To: <405853.rc2083119352@nixpkgs.nixlore.dev>
-References: <405853@nixpkgs.nixlore.dev> <405853.rc2083119352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-cli: 2.30.3 -> 2.31.0
+Date: Sat, 10 May 2025 14:33:43 +0000
+Message-ID: <405614.c2868934828@nixpkgs.nixlore.dev>
+In-Reply-To: <405614@nixpkgs.nixlore.dev>
+References: <405614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405853#discussion_r2083207984
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405614#issuecomment-2868934828
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  };
-> +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-H2JAIMJeVqp8xq75eLEBKiK2pBrgC7vgXXlqbrSUifE=";
-> +
-> +  nativeBuildInputs = [
-> +    versionCheckHook
-> +  ];
+## `nixpkgs-review` result
 
-I figured it's a good idea to submit a little patch to upstream, so that `versionCheckHook` can be added in the next release anyways, because that way r-ryantm can test whether its updates are sound. https://github.com/NixOS/nixpkgs-vet/pull/158
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405614`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-cli

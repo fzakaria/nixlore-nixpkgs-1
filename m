@@ -1,15 +1,17 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fitparse: init at 1.2.0; garmin-grafana: init at 0.3.0
-Date: Sat, 10 May 2025 07:18:49 +0000
-Message-ID: <403107.c2868572040@nixpkgs.nixlore.dev>
-In-Reply-To: <403107@nixpkgs.nixlore.dev>
-References: <403107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flask-cors: 5.0.0 -> 5.0.1
+Date: Sat, 10 May 2025 10:26:54 +0000
+Message-ID: <403441.c2868728176@nixpkgs.nixlore.dev>
+In-Reply-To: <403441@nixpkgs.nixlore.dev>
+References: <403441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403107#issuecomment-2868572040
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403441#issuecomment-2868728176
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just updated to the new `0.2.0` version
+# [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
+
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14941838274

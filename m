@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] cudaPackages: doc fixup
-Date: Sat, 10 May 2025 01:33:36 +0000
-Message-ID: <405751.patch.40baa7df7506@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] fixup! cudaLib: init
+Date: Sat, 10 May 2025 01:33:37 +0000
+Message-ID: <405751.patch.b0f36d530d18@nixpkgs.nixlore.dev>
 In-Reply-To: <405751@nixpkgs.nixlore.dev>
 References: <405751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405751/commits/40baa7df7506749a24932e6927a73068539904bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405751/commits/b0f36d530d18052156c98ad3bf301a29f9889568
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,47 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/development/cuda-modules/README.md | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ pkgs/development/cuda-modules/lib/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
-index 3e6168e52be8..4d4e14eb5af8 100644
---- a/pkgs/development/cuda-modules/README.md
-+++ b/pkgs/development/cuda-modules/README.md
-@@ -8,15 +8,6 @@
- The files in this directory are added (in some way) to the `cudaPackages`
- package set by [cuda-packages.nix](../../top-level/cuda-packages.nix).
+diff --git a/pkgs/development/cuda-modules/lib/default.nix b/pkgs/development/cuda-modules/lib/default.nix
+index f4fe330df401..ca4e7fdc3e46 100644
+--- a/pkgs/development/cuda-modules/lib/default.nix
++++ b/pkgs/development/cuda-modules/lib/default.nix
+@@ -1,4 +1,6 @@
+-{ lib }:
++let
++  lib = import ../../../../lib;
++in
+ lib.fixedPoints.makeExtensible (final: {
+   data = import ./data.nix {
+     inherit lib;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae7bdd29b3c1..ac2bde4fa2bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2732,7 +2732,7 @@ with pkgs;
  
--## Top-level files
--
--Top-level nix files are included in the initial creation of the `cudaPackages`
--scope. These are typically required for the creation of the finalized
--`cudaPackages` scope:
--
--- `backend-stdenv.nix`: Standard environment for CUDA packages.
--- `flags.nix`: Flags set, or consumed by, NVCC in order to build packages.
--
- ## Top-level directories
+   cron = isc-cron;
  
- - `cuda`: CUDA redistributables! Provides extension to `cudaPackages` scope.
-@@ -38,6 +29,8 @@ scope. These are typically required for the creation of the finalized
-       short, the Multiplex builder adds multiple versions of a single package to
-       single instance of the CUDA Packages package set. It is used primarily for
-       packages like `cudnn` and `cutensor`.
-+- `lib`: A library of functions and data used by and for the CUDA package set.
-+    This library is exposed at the top-level as `pkgs.cudaLib`.
- - `modules`: Nixpkgs modules to check the shape and content of CUDA
-     redistributable and feature manifests. These modules additionally use shims
-     provided by some CUDA packages to allow them to re-use the
-@@ -45,9 +38,8 @@ scope. These are typically required for the creation of the finalized
-     own. `cudnn` and `tensorrt` are examples of packages which provide such
-     shims. These modules are further described in the
-     [Modules](./modules/README.md) documentation.
--- `nccl`: NVIDIA NCCL library.
--- `nccl-tests`: NVIDIA NCCL tests.
--- `saxpy`: Example CMake project that uses CUDA.
-+- `packages`: Contains packages which exist in every instance of the CUDA
-+    package set. These packages are built in a `by-name` fashion.
- - `setup-hooks`: Nixpkgs setup hooks for CUDA.
- - `tensorrt`: NVIDIA TensorRT library.
+-  cudaLib = import ../development/cuda-modules/lib { inherit lib; };
++  cudaLib = import ../development/cuda-modules/lib;
  
+   cudaPackages_11_0 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.0"; };
+   cudaPackages_11_1 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.1"; };

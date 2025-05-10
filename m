@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oras: 0.2.29 -> 0.2.31
-Date: Sat, 10 May 2025 00:32:23 +0000
-Message-ID: <405735.patch.78b41f226da7@nixpkgs.nixlore.dev>
-In-Reply-To: <405735@nixpkgs.nixlore.dev>
-References: <405735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Clarify that fetchPypi is not preferred for python
+Date: Sat, 10 May 2025 00:35:23 +0000
+Message-ID: <405714.c2868149270@nixpkgs.nixlore.dev>
+In-Reply-To: <405714@nixpkgs.nixlore.dev>
+References: <405714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405735/commits/78b41f226da707e9b7ff97be5b98cca0d2f1d483
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405714#issuecomment-2868149270
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/oras/default.nix b/pkgs/development/python-modules/oras/default.nix
-index d3ad961a3c10..1834e02ce343 100644
---- a/pkgs/development/python-modules/oras/default.nix
-+++ b/pkgs/development/python-modules/oras/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "oras";
--  version = "0.2.29";
-+  version = "0.2.31";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "oras-project";
-     repo = "oras-py";
-     tag = version;
--    hash = "sha256-+31DTtUie+Ve5H3jx/8AFzJ5YHPQzOKN3+fq2ujtj28=";
-+    hash = "sha256-8dew0GtVYFHwm/M4yIkJqqVaC1PURn5Pn3fPf7vWQzk=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405714`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual

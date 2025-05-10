@@ -1,23 +1,15 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sigstore,tuf: update to fix sigstore build
-Date: Sat, 10 May 2025 12:43:18 +0000
-Message-ID: <405679.rc2083135506@nixpkgs.nixlore.dev>
-In-Reply-To: <405679.rc2083081154@nixpkgs.nixlore.dev>
-References: <405679@nixpkgs.nixlore.dev> <405679.rc2083081154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msr-tools: drop
+Date: Sat, 10 May 2025 12:46:04 +0000
+Message-ID: <405858.c2868831022@nixpkgs.nixlore.dev>
+In-Reply-To: <405858@nixpkgs.nixlore.dev>
+References: <405858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405679#discussion_r2083135506
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405858#issuecomment-2868831022
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
-> @@ -10,15 +10,15 @@
->  
->  buildPythonPackage rec {
->    pname = "sigstore-protobuf-specs";
-> -  version = "0.4.0";
-> +  version = "0.3.2";
-
-Thanks for the review.
+cc @peterhoeg you had added the package and were listed as maintainer. If you actually deem it droppable, let us know please!

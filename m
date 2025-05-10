@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.cyclopts: 3.15.0 -> 3.16.0
+Subject: [PATCH 1/1] steampipePackages.steampipe-plugin-azure: 1.3.0 -> 1.4.0
 Date: Sat, 10 May 2025 08:55:18 +0000
-Message-ID: <405831.patch.1b36d05438ce@nixpkgs.nixlore.dev>
-In-Reply-To: <405831@nixpkgs.nixlore.dev>
-References: <405831@nixpkgs.nixlore.dev>
+Message-ID: <405832.patch.1b28532c6684@nixpkgs.nixlore.dev>
+In-Reply-To: <405832@nixpkgs.nixlore.dev>
+References: <405832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405831/commits/1b36d05438cedb5faa81f6442aab793d7707d8c0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405832/commits/1b28532c6684dc8095bcd4b9fa1280c12f451db5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BrianPugh/cyclopts/compare/refs/tags/v3.15.0...refs/tags/v3.16.0
-
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.16.0
 ---
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
+ .../steampipe-packages/steampipe-plugin-azure/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index 5ccc4bbadcf6..d580a343dcd3 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
+index 88b8e2886ee3..9bf158153a58 100644
+--- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
++++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "cyclopts";
--  version = "3.15.0";
-+  version = "3.16.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "steampipe-plugin-azure";
+-  version = "1.3.0";
++  version = "1.4.0";
  
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "BrianPugh";
-     repo = "cyclopts";
+   src = fetchFromGitHub {
+     owner = "turbot";
+     repo = "steampipe-plugin-azure";
      tag = "v${version}";
--    hash = "sha256-APg6Z1atVgkWy0/Gf30l7XrLZtxevt6Hj4z4ytKiy/0=";
-+    hash = "sha256-5njodmW28F1l9CO/FymNBh4wEsNNtJl74yBSucAH1EI=";
+-    hash = "sha256-flIgdQ10qrkjgf5Z0i47G/h5VIQicZ50itQ77CYuue0=";
++    hash = "sha256-eCUFXgFlC6PJ2SlWJ7dmIq5Kf1+VJErGY258ZYH4HxI=";
    };
  
-   build-system = [
+   vendorHash = "sha256-CYz76ttMgwS9VfCO/2MQ59bBsOpzOzT39q4ma19x644=";

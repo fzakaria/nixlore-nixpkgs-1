@@ -1,58 +1,34 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwax: install default importers
-Date: Sat, 10 May 2025 21:19:49 +0000
-Message-ID: <405985.patch.c8595a8bed2d@nixpkgs.nixlore.dev>
-In-Reply-To: <405985@nixpkgs.nixlore.dev>
-References: <405985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] creduce: move to by-name; 2.10.0 - > 2.10.0-unstable-2024-06-01
+Date: Sat, 10 May 2025 21:20:54 +0000
+Message-ID: <405598.rc2083292236@nixpkgs.nixlore.dev>
+In-Reply-To: <405598.rc2081920754@nixpkgs.nixlore.dev>
+References: <405598@nixpkgs.nixlore.dev> <405598.rc2081920754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405985/commits/c8595a8bed2d2a3b164c9c2a180351fc49ab6bed
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405598#discussion_r2083292236
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change user needs to supply their own importer and scanner.
-Discovered in https://github.com/NixOS/nixpkgs/pull/402378#issuecomment-2848182471
----
- pkgs/by-name/xw/xwax/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/cr/creduce/package.nix b/pkgs/by-name/cr/creduce/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +      C-Reduce is a tool that takes a large C or C++ program that has a
+> +      property of interest (such as triggering a compiler bug) and
+> +      automatically produces a much smaller C/C++ program that has the same
+> +      property.  It is intended for use by people who discover and report
+> +      bugs in compilers and other tools that process C/C++ code.
+> +    '';
+> +    mainProgram = "creduce";
+> +    maintainers = [ ];
 
-diff --git a/pkgs/by-name/xw/xwax/package.nix b/pkgs/by-name/xw/xwax/package.nix
-index 5550e81df577..a6e4f24b80db 100644
---- a/pkgs/by-name/xw/xwax/package.nix
-+++ b/pkgs/by-name/xw/xwax/package.nix
-@@ -32,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # therefore we patch interface.c to also look up in the dejavu_fonts nix store path
-     substituteInPlace interface.c \
-       --replace-fail "/usr/X11R6/lib/X11/fonts/TTF" "${dejavu_fonts.outPath}/share/fonts/truetype/"
-+
-+    # make paths to executed binaries hermetic:
-+    substituteInPlace import \
-+      --replace-fail "exec cdparanoia" "exec ${lib.getExe cdparanoia}" \
-+      --replace-fail "exec ffmpeg" "exec ${lib.getExe ffmpeg}"
-   '';
- 
-   buildInputs = [
-@@ -60,17 +65,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "-h";
-   doInstallCheck = true;
- 
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/bin
--    cp xwax  $out/bin/xwax
--    runHook postInstall
--  '';
--
-   meta = {
-     homepage = "https://xwax.org";
-     description = "Digital vinyl on Linux";
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+
+Please read these guidelines, specifically 
+
+> * Are you willing to maintain the package? You should care enough about the package to be willing to keep it up and running for at least one complete Nixpkgs' release life-cycle.
+>   * In case you are not able to maintain the package you wrote, you can seek someone to fill that role, effectively adopting the package.
+> 
+> If any of these questions' answer is no, then you should probably not add the package.

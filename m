@@ -1,15 +1,15 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: linuxcnc
-Date: Tue, 06 May 2025 01:15:33 +0000
-Message-ID: <376539.c2852895290@nixpkgs.nixlore.dev>
-In-Reply-To: <376539@nixpkgs.nixlore.dev>
-References: <376539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtwitch: improvements
+Date: Sat, 10 May 2025 07:41:46 +0000
+Message-ID: <376302.merged.1746862906@nixpkgs.nixlore.dev>
+In-Reply-To: <376302@nixpkgs.nixlore.dev>
+References: <376302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376539#issuecomment-2852895290
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376302
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we add that back as a marked insecure package, then? 🤔
+Merged into master as d93cea6cb6328f0488caa75586023ab73db60438.

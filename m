@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maturin: 1.8.3 -> 1.8.6
-Date: Sat, 10 May 2025 05:19:05 +0000
-Message-ID: <405788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maturin: 1.8.3 -> 1.8.6
+Date: Sat, 10 May 2025 05:19:06 +0000
+Message-ID: <405788.patch.92ad8f72d5a8@nixpkgs.nixlore.dev>
+In-Reply-To: <405788@nixpkgs.nixlore.dev>
+References: <405788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405788/commits/92ad8f72d5a8c354d47c02c8839359b54c3234e2
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +16,50 @@ Changes:
 - https://github.com/PyO3/maturin/releases/tag/v1.8.4
 - https://github.com/PyO3/maturin/releases/tag/v1.8.5
 - https://github.com/PyO3/maturin/releases/tag/v1.8.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/maturin/package.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405788
-base-commit: 7fd9e08b10ae01283873dd0c935a86b3165dfae4
+diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
+index c9f694e68cf9..140083a3e636 100644
+--- a/pkgs/by-name/ma/maturin/package.nix
++++ b/pkgs/by-name/ma/maturin/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+-  fetchpatch,
+   libiconv,
+   testers,
+   nix-update-script,
+@@ -13,27 +12,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "1.8.3";
++  version = "1.8.6";
+ 
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-qMiFHoEm6Q3Pwz8Gv6U75rTKO2Pj81g9rhqdyYJKOys=";
++    hash = "sha256-Dfq8kBg6gk1j/Y1flOb2yw9hhY40n5gi4h08znI2Yw8=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-7YPUTTRo9+aBmVXLq5NfU+t5VPxfEQc4+rdQnPN+AZ0=";
+-
+-  patches = [
+-    # Sorts RECORD file in wheel archives to make them deterministic. See: https://github.com/NixOS/nixpkgs/issues/384708
+-    # Remove on next bump https://github.com/PyO3/maturin/pull/2550
+-    (fetchpatch {
+-      name = "wheel-deterministic-record.patch";
+-      url = "https://github.com/PyO3/maturin/commit/bade37e108514f4288c1dd6457119a257bf95db4.patch";
+-      hash = "sha256-jcZ/NMHKFYQuOfR+fu5UPykEljUq3l/+ZAx0Tlyu3Zw=";
+-    })
+-  ];
++  cargoHash = "sha256-LDVmNtpu+J8rnSlpTslwm6QcyN6E3ZlVdpmowKc/kZo=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv

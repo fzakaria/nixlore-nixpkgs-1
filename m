@@ -1,15 +1,17 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] multiqc: 1.26 -> 1.28
-Date: Sat, 10 May 2025 09:41:12 +0000
-Message-ID: <404381.c2868699832@nixpkgs.nixlore.dev>
-In-Reply-To: <404381@nixpkgs.nixlore.dev>
-References: <404381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: correct WMClass
+Date: Sat, 10 May 2025 10:27:11 +0000
+Message-ID: <404154.r2830713898@nixpkgs.nixlore.dev>
+In-Reply-To: <404154@nixpkgs.nixlore.dev>
+References: <404154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404381#issuecomment-2868699832
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404154#pullrequestreview-2830713898
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to start from scratch. Too many conflicts and too many changed files.
+Approved.
+
+Reviewed-by: HHR2020 <HHR2020@users.noreply.github.com>

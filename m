@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antimatter-dimensions: 0-unstable-2024-10-16 -> 0-unstable-2025-05-08
-Date: Sat, 10 May 2025 09:07:45 +0000
-Message-ID: <405840.patch.b93976ee6df2@nixpkgs.nixlore.dev>
-In-Reply-To: <405840@nixpkgs.nixlore.dev>
-References: <405840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbreak linux v5.10 on x86_64 by disabling OF_OVERLAY
+Date: Sat, 10 May 2025 09:08:08 +0000
+Message-ID: <405841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405840/commits/b93976ee6df2bcc70a71ecf7318a7bbf9fb95334
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405841
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antimatter-dimensions/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix https://github.com/NixOS/nixpkgs/issues/403985 , i.e. unbreak linux v5.10 by disabling `OF_OVERLAY` on `x86_64`.  This is actually a workaround, as the root cause [might sit in `pahole`](https://github.com/NixOS/nixpkgs/issues/403985#issuecomment-2863338895).  See the discussion in the issue there for details.
 
-diff --git a/pkgs/by-name/an/antimatter-dimensions/package.nix b/pkgs/by-name/an/antimatter-dimensions/package.nix
-index 9e40ab88bf29..2a70d2d9722c 100644
---- a/pkgs/by-name/an/antimatter-dimensions/package.nix
-+++ b/pkgs/by-name/an/antimatter-dimensions/package.nix
-@@ -19,12 +19,12 @@ let
- in
- buildNpmPackage rec {
-   pname = "antimatter-dimensions";
--  version = "0-unstable-2024-10-16";
-+  version = "0-unstable-2025-05-08";
-   src = fetchFromGitHub {
-     owner = "IvarK";
-     repo = "AntimatterDimensionsSourceCode";
--    rev = "b813542c2f77501d0b8d07ae8b0044df2a994e86";
--    hash = "sha256-1uZeY0Lgqbo9X9xbXed0aYy8mNApMBXJRlaoliZb/mA=";
-+    rev = "7b29fa1c0771b93a8bf8198ca04886167ecffc0b";
-+    hash = "sha256-z7dVToxu8qWCPajf0vKprXF4zSBCRDquBgjf55ZPgyE=";
-   };
-   nativeBuildInputs = [
-     copyDesktopItems
+Notifying linux kernel maintainer team @TredwellGit , @K900 , @Ma27 , @NeQuissimus , @alyssais
+
+Notifying @martinetd
+
+Referencing [Zero Hydra Failures](https://github.com/NixOS/nixpkgs/issues/403336) (This kernel is currently listed as the most problematic dependency with 110 dependees).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+More:
+
+- [x] not tested on real hardware, but kernel 5.10 boots inside qemu
+- [x] `nixosTests.kernel-generic.linux_5_{4,10}` build/pass
+
+`nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` gets stuck while complaining about masses of invalid meta attributes and was therefore skipped.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405841
+base-commit: 920b60cb6b6b7047bac24cbc20728de1a03586d0

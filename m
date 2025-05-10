@@ -1,49 +1,73 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi8: drop
-Date: Sat, 10 May 2025 13:42:01 +0000
-Message-ID: <405894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi8: drop
+Date: Sat, 10 May 2025 13:42:02 +0000
+Message-ID: <405894.patch.7dd8c5b602de@nixpkgs.nixlore.dev>
+In-Reply-To: <405894@nixpkgs.nixlore.dev>
+References: <405894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405894/commits/7dd8c5b602de90f8fb8d7381438fb4ab12b100d7
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an alias to the unifi package, which has been updated to v9. To avoid confusion, remove this alias.
-
-Alternatively, I could reintroduce the unifi8 package, rename the existing unifi package to unifi9, and update `unifi` to be an alias instead. However it appears that v9 is backward compatible with v8 (and `unifi8` is pointing to v9 since #371428 and nobody complained), so probably it's not worth reintroducing.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was an alias to the unifi package, which has been updated to v9.
+To avoid confusion, remove this alias.
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 3 +++
+ nixos/modules/services/networking/unifi.nix       | 6 ++----
+ pkgs/top-level/aliases.nix                        | 2 +-
+ 3 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405894
-base-commit: e8734749a08cc334a48049acd281b0271833ce19
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 453e0ed450bd..2ccfdcb4118b 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -382,6 +382,9 @@
+ - `forgejo` and `forgejo-lts` have been updated to v11.
+   See upstreams [release blog post](https://forgejo.org/2025-04-release-v11-0/) for more information.
+ 
++- `unifi` has been updated to v9.1.
++  This version should be backward compatible with v8.x, however as a result, `unifi8` package has been removed.
++
+ - The behavior of `services.hostapd.radios.<name>.networks.<name>.authentication.enableRecommendedPairwiseCiphers` was changed to not include `CCMP-256` anymore.
+   Since all configured pairwise ciphers have to be supported by the radio, this caused startup failures on many devices which is hard to debug in hostapd.
+ 
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 8f05634f566b..50f8f844188a 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -47,9 +47,7 @@ in
+       '';
+     };
+ 
+-    services.unifi.unifiPackage = lib.mkPackageOption pkgs "unifi" {
+-      default = "unifi8";
+-    };
++    services.unifi.unifiPackage = lib.mkPackageOption pkgs "unifi" { };
+ 
+     services.unifi.mongodbPackage = lib.mkPackageOption pkgs "mongodb" {
+       default = "mongodb-7_0";
+@@ -116,7 +114,7 @@ in
+           only supports migrating one major version at a time; therefore, you
+           may wish to set `services.unifi.mongodbPackage = pkgs.mongodb-6_0;`
+           and activate your configuration before upgrading again to the default
+-          `mongodb-7_0` supported by `unifi8`.
++          `mongodb-7_0` supported by `unifi`.
+ 
+           For more information, see the MongoDB upgrade notes:
+           <https://www.mongodb.com/docs/manual/release-notes/7.0-upgrade-standalone/#upgrade-recommendations-and-checklists>
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 931cd09977ee..85f73b1da528 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1862,7 +1862,7 @@ mapAliases {
+   unifi5 = throw "'unifi5' has been removed since its required MongoDB version is EOL."; # Added 2024-04-11
+   unifi6 = throw "'unifi6' has been removed since its required MongoDB version is EOL."; # Added 2024-04-11
+   unifi7 = throw "'unifi7' has been removed since it is vulnerable to CVE-2024-42025 and its required MongoDB version is EOL."; # Added 2024-10-01
+-  unifi8 = unifi; # Added 2024-11-15
++  unifi8 = throw "'unifi8' has been removed. Use `pkgs.unifi` instead."; # Converted to throw 2025-05-10
+   unifiLTS = throw "'unifiLTS' has been removed since UniFi no longer has LTS and stable releases. Use `pkgs.unifi` instead."; # Added 2024-04-11
+   unifiStable = throw "'unifiStable' has been removed since UniFi no longer has LTS and stable releases. Use `pkgs.unifi` instead."; # Converted to throw 2024-04-11
+   unl0kr = throw "'unl0kr' is now included with buffybox. Use `pkgs.buffybox` instead."; # Removed 2024-12-20

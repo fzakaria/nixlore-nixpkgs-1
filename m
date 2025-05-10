@@ -1,43 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.holidays: 0.71 -> 0.72
-Date: Sat, 10 May 2025 09:03:03 +0000
-Message-ID: <405837.patch.64ddb9b040f9@nixpkgs.nixlore.dev>
-In-Reply-To: <405837@nixpkgs.nixlore.dev>
-References: <405837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.mypy-boto3-*: updates
+Date: Sat, 10 May 2025 09:03:26 +0000
+Message-ID: <405829.c2868660716@nixpkgs.nixlore.dev>
+In-Reply-To: <405829@nixpkgs.nixlore.dev>
+References: <405829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405837/commits/64ddb9b040f959a95eba733caf9d5fbbfdd6e8d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405829#issuecomment-2868660716
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vacanza/python-holidays/compare/refs/tags/v0.71...refs/tags/v0.72
+## `nixpkgs-review` result
 
-Changelog: https://github.com/vacanza/python-holidays/releases/tag/v0.72
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405829`
+
 ---
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 5be98a23ea4e..3941658f9b98 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.71";
-+  version = "0.72";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "vacanza";
-     repo = "python-holidays";
-     tag = "v${version}";
--    hash = "sha256-umfwSIi9Vu3fDvSVbq3cbQZ83q925VwxVPHedzrcqag=";
-+    hash = "sha256-WkmB0jzNai7iCpSAJBzeRhtTDa+E74K8ebMiPIImXS0=";
-   };
- 
-   build-system = [
+  :white_check_mark: 30 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-athena
+- python312Packages.mypy-boto3-athena.dist
+- python312Packages.mypy-boto3-logs
+- python312Packages.mypy-boto3-logs.dist
+- python312Packages.mypy-boto3-synthetics
+- python312Packages.mypy-boto3-synthetics.dist
+- python312Packages.mypy-boto3-workspaces
+- python312Packages.mypy-boto3-workspaces.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-athena
+- python313Packages.mypy-boto3-athena.dist
+- python313Packages.mypy-boto3-logs
+- python313Packages.mypy-boto3-logs.dist
+- python313Packages.mypy-boto3-synthetics
+- python313Packages.mypy-boto3-synthetics.dist
+- python313Packages.mypy-boto3-workspaces
+- python313Packages.mypy-boto3-workspaces.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

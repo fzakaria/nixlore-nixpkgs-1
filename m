@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
-Date: Sat, 10 May 2025 18:32:00 +0000
-Message-ID: <351158.rc2083264167@nixpkgs.nixlore.dev>
-In-Reply-To: <351158.patch.17d3052d4884@nixpkgs.nixlore.dev>
-References: <351158@nixpkgs.nixlore.dev> <351158.patch.17d3052d4884@nixpkgs.nixlore.dev>
+Date: Sat, 10 May 2025 18:37:40 +0000
+Message-ID: <351158.rc2083264921@nixpkgs.nixlore.dev>
+In-Reply-To: <351158.rc2083264167@nixpkgs.nixlore.dev>
+References: <351158@nixpkgs.nixlore.dev> <351158.rc2083264167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158#discussion_r2083264167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351158#discussion_r2083264921
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      validMinorVersions =
 > +        if patternIndex == 0 then [ ] else (lib.elemAt versionPatterns (patternIndex - 1)).minor;
 
-FWIW, this is terser and seems (at least to me) more straightforward:
-```nix
+Better, taking the union of regular and irregular releases makes (at least to me) the irregularity of `17.10` and `21.03` more obvious:
+```suggestion
       irregularMinorVersions = {
         "13" = [
           "07"
@@ -47,21 +47,14 @@ FWIW, this is terser and seems (at least to me) more straightforward:
           "08"
           "09"
         ];
-        "17" = [
-          "03"
-          "09"
-          "10"
-        ];
-        "21" = [
-          "03"
-          "05"
-          "11"
-        ];
+        "17" = [ "10" ];
+        "21" = [ "03" ];
       };
 
       validMinorVersions =
-        irregularMinorVersions.${lib.head parts} or (
-          if majorVersion >= 22 then
+        (irregularMinorVersions.${lib.head parts} or [ ])
+        ++ (
+          if majorVersion >= 21 then
             [
               "05"
               "11"

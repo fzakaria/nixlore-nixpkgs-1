@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samtools_0_1_19: drop
-Date: Sat, 10 May 2025 18:46:46 +0000
-Message-ID: <405947.merged.1746902806@nixpkgs.nixlore.dev>
-In-Reply-To: <405947@nixpkgs.nixlore.dev>
-References: <405947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langgraph-sdk: 0.1.63 -> 0.1.66
+Date: Sat, 10 May 2025 18:47:00 +0000
+Message-ID: <405860.c2869089462@nixpkgs.nixlore.dev>
+In-Reply-To: <405860@nixpkgs.nixlore.dev>
+References: <405860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405947
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405860#issuecomment-2869089462
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d21d16223d146d6e9542d7d1aebe9e186d29ac5.
+@OPNA2608 thank you for cleaning up the mess

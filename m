@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ProggerX" <ProggerX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 3.14.2 -> 3.15.0
-Date: Sat, 10 May 2025 08:53:56 +0000
-Message-ID: <405350.merged.1746867236@nixpkgs.nixlore.dev>
-In-Reply-To: <405350@nixpkgs.nixlore.dev>
-References: <405350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/terraria: Support running TShock instead
+Date: Sat, 10 May 2025 09:01:40 +0000
+Message-ID: <405322.r2830631442@nixpkgs.nixlore.dev>
+In-Reply-To: <405322@nixpkgs.nixlore.dev>
+References: <405322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405350
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405322#pullrequestreview-2830631442
+X-GitHub-Login: ProggerX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5d04938bf3e4e57cd353011c93ccb7b78325c56.
+Approved.
+
+Looks good
+
+Reviewed-by: ProggerX <ProggerX@users.noreply.github.com>

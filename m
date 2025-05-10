@@ -1,43 +1,60 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_agate:_3.3.14_=E2=86=92_3.3.16?=
-Date: Sat, 10 May 2025 11:27:36 +0000
-Message-ID: <405870.patch.2e6fb8c12a80@nixpkgs.nixlore.dev>
-In-Reply-To: <405870@nixpkgs.nixlore.dev>
-References: <405870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1373 -> 3.0.1375
+Date: Sat, 10 May 2025 11:30:21 +0000
+Message-ID: <405561.c2868769409@nixpkgs.nixlore.dev>
+In-Reply-To: <405561@nixpkgs.nixlore.dev>
+References: <405561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405870/commits/2e6fb8c12a80b2934f640ab8bd12e08d4aad0a8f
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405561#issuecomment-2868769409
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/agate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ag/agate/package.nix b/pkgs/by-name/ag/agate/package.nix
-index 74146a1e546c..4b03d4dcaffd 100644
---- a/pkgs/by-name/ag/agate/package.nix
-+++ b/pkgs/by-name/ag/agate/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "agate";
--  version = "3.3.14";
-+  version = "3.3.16";
- 
-   src = fetchFromGitHub {
-     owner = "mbrubeck";
-     repo = "agate";
-     rev = "v${version}";
--    hash = "sha256-3IVl11eG9gSriOddgzgF0FecdldBxEOE/UXlFDKGyic=";
-+    hash = "sha256-TLLmoQXrvgDskmH9sKxUi5AqYrCR0ZaJJdbOV03IbMc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-pVxXUFuHyQ7YBJ6cBv3wPK5aZOs2QIhKf9awwY/y1hw=";
-+  cargoHash = "sha256-HA1h06ZlWvq7z5hJFqKxGtXNk8/GHxUivigaVqWQCvA=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405561`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- open-webui
+- python312Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- open-webui
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- open-webui
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python

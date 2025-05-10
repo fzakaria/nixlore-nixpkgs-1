@@ -1,27 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darling: drop
-Date: Sat, 10 May 2025 08:35:01 +0000
-Message-ID: <405727.c2868632990@nixpkgs.nixlore.dev>
-In-Reply-To: <405727@nixpkgs.nixlore.dev>
-References: <405727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor: fix cross for different bit depths between build and host
+Date: Sat, 10 May 2025 08:35:21 +0000
+Message-ID: <405818.c2868633117@nixpkgs.nixlore.dev>
+In-Reply-To: <405818@nixpkgs.nixlore.dev>
+References: <405818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405727#issuecomment-2868632990
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405818#issuecomment-2868633117
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405727`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Indeed building a gnu32 host from a aarch64 build does fail too without this patch. So this does seem to be the proper fix.

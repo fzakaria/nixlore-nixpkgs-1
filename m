@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_24: 24.0.0 -> 24.0.1
-Date: Sat, 10 May 2025 07:14:36 +0000
-Message-ID: <405360.merged.1746861276@nixpkgs.nixlore.dev>
-In-Reply-To: <405360@nixpkgs.nixlore.dev>
-References: <405360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antares: 0.7.29 -> 0.7.35
+Date: Sat, 10 May 2025 07:21:55 +0000
+Message-ID: <405372.c2868573408@nixpkgs.nixlore.dev>
+In-Reply-To: <405372@nixpkgs.nixlore.dev>
+References: <405372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405360
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405372#issuecomment-2868573408
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31bc8f9698f9f3cbb09171ab5269f6773c1e2ac7.
+In this pr https://github.com/NixOS/nixpkgs/pull/335924,
+I followed @emilazy advice.
+And I think that nixpkgs guidline prefer to keep those kind of path in nixpkgs.
+
+Moreover, I don't really think that the repo checkout is a big problem. As the repo is already huge

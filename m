@@ -1,22 +1,49 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: build with get-authkey
-Date: Sat, 10 May 2025 03:03:21 +0000
-Message-ID: <405769.rc2082783216@nixpkgs.nixlore.dev>
-In-Reply-To: <405769.patch.d96d337dd912@nixpkgs.nixlore.dev>
-References: <405769@nixpkgs.nixlore.dev> <405769.patch.d96d337dd912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typewriter: init at 0.1.0
+Date: Sat, 10 May 2025 03:10:12 +0000
+Message-ID: <405758.c2868275228@nixpkgs.nixlore.dev>
+In-Reply-To: <405758@nixpkgs.nixlore.dev>
+References: <405758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405769#discussion_r2082783216
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405758#issuecomment-2868275228
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-> @@ -160,6 +161,7 @@ buildGoModule {
->        ln -s $out/bin/tailscaled $out/bin/tailscale
->        moveToOutput "bin/derper" "$derper"
->        moveToOutput "bin/derpprobe" "$derper"
-> +      mv $out/bin/get-authkey $out/bin/tailscale-get-authkey
+## `nixpkgs-review` result
 
-I thought `get-authkey` is a generic enough name that it might conflict with a different package, so I renamed it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 405758`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14940997648
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typewriter
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typewriter
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- typewriter
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- typewriter

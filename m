@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] poppler: 24.02.0 -> 25.05.0
-Date: Sat, 10 May 2025 20:50:42 +0000
-Message-ID: <405646.merged.1746910242@nixpkgs.nixlore.dev>
-In-Reply-To: <405646@nixpkgs.nixlore.dev>
-References: <405646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-05-10
+Date: Sat, 10 May 2025 20:50:47 +0000
+Message-ID: <405956.c2869149346@nixpkgs.nixlore.dev>
+In-Reply-To: <405956@nixpkgs.nixlore.dev>
+References: <405956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405646
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405956#issuecomment-2869149346
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45474a2ff3d305c4bae1e2cc4a0d58d9e3f6f2d5.
+> BTW what about updating nvim-treesitter parsers?
+
+Good catch, not sure why it didn't run... let me try running again and see if it generates

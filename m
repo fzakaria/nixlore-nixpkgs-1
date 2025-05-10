@@ -1,21 +1,23 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
-Date: Sat, 10 May 2025 05:31:40 +0000
-Message-ID: <392804.r2830260361@nixpkgs.nixlore.dev>
-In-Reply-To: <392804@nixpkgs.nixlore.dev>
-References: <392804@nixpkgs.nixlore.dev>
+Subject: Re: Steam: failed to create vulkan instance (Nvidia)(x86_64)
+Date: Sat, 10 May 2025 06:26:55 +0000
+Message-ID: <393003.c2868496157@nixpkgs.nixlore.dev>
+In-Reply-To: <393003@nixpkgs.nixlore.dev>
+References: <393003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#pullrequestreview-2830260361
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393003#issuecomment-2868496157
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I fixed this by adding this to my system config:
+```nix
+  hardware.graphics.extraPackages = with pkgs; [
+    vulkan-loader
+    vulkan-validation-layers
+    vulkan-extension-layer
+  ];
 
-There are some more places in nixpkgs where adjustments are needed, for example tests among other things.
-
-Refer to these Github search queries
-- https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%22services.xserver.desktopManager.gnome%22&type=code
-- https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%22services.xserver.displayManager.gdm%22&type=code
+```

@@ -1,12 +1,12 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nvidia-container-toolkit: build nvidia-container-runtime binary too
-Date: Sat, 10 May 2025 15:21:18 +0000
-Message-ID: <405919.patch.8b3b3b07ce61@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nvidia-container-toolkit: add myself as maintainer
+Date: Sat, 10 May 2025 15:21:19 +0000
+Message-ID: <405919.patch.0a8bcd4699c6@nixpkgs.nixlore.dev>
 In-Reply-To: <405919@nixpkgs.nixlore.dev>
 References: <405919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405919/commits/8b3b3b07ce610032ac6f0476fdea4e86c24ff2b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405919/commits/0a8bcd4699c6c4e54b5b816b15cdc211835bc434
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/by-name/nv/nvidia-container-toolkit/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ nixos/tests/nvidia-container-toolkit.nix             | 5 ++++-
+ pkgs/by-name/nv/nvidia-container-toolkit/package.nix | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
+diff --git a/nixos/tests/nvidia-container-toolkit.nix b/nixos/tests/nvidia-container-toolkit.nix
+index b22b989c0814..1b894a1cddd9 100644
+--- a/nixos/tests/nvidia-container-toolkit.nix
++++ b/nixos/tests/nvidia-container-toolkit.nix
+@@ -90,7 +90,10 @@ in
+ {
+   name = "nvidia-container-toolkit";
+   meta = with lib.maintainers; {
+-    maintainers = [ ereslibre ];
++    maintainers = [
++      ereslibre
++      christoph-heiss
++    ];
+   };
+   defaults =
+     { config, ... }:
 diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-index 5d3bfa962b42..dc545f0a76a9 100644
+index dc545f0a76a9..7543a52d4634 100644
 --- a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
 +++ b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-@@ -64,6 +64,7 @@ buildGoModule rec {
- 
-   subPackages = [
-     "cmd/nvidia-cdi-hook"
-+    "cmd/nvidia-container-runtime"
-     "cmd/nvidia-container-runtime.cdi"
-     "cmd/nvidia-container-runtime-hook"
-     "cmd/nvidia-container-runtime.legacy"
-@@ -104,11 +105,13 @@ buildGoModule rec {
- 
-   postInstall =
-     ''
--      wrapProgram $out/bin/nvidia-container-runtime-hook \
--        --prefix PATH : ${libnvidia-container}/bin
--
-       mkdir -p $tools/bin
--      mv $out/bin/{nvidia-cdi-hook,nvidia-container-runtime.cdi,nvidia-container-runtime-hook,nvidia-container-runtime.legacy} $tools/bin
-+      mv $out/bin/{nvidia-cdi-hook,nvidia-container-runtime,nvidia-container-runtime.cdi,nvidia-container-runtime-hook,nvidia-container-runtime.legacy} $tools/bin
-+
-+      for bin in nvidia-container-runtime-hook nvidia-container-runtime; do
-+        wrapProgram $tools/bin/$bin \
-+          --prefix PATH : ${libnvidia-container}/bin:$out/bin
-+      done
-     ''
-     + lib.optionalString (configTemplate != null || configTemplatePath != null) ''
-       mkdir -p $out/etc/nvidia-container-runtime
+@@ -127,6 +127,9 @@ buildGoModule rec {
+     description = "NVIDIA Container Toolkit";
+     license = licenses.asl20;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ cpcloud ];
++    maintainers = with maintainers; [
++      cpcloud
++      christoph-heiss
++    ];
+   };
+ }

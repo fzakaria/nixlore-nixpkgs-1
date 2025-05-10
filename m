@@ -1,48 +1,50 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pluginupdate.py: GITHUB_API_TOKEN -> GITHUB_TOKEN; nvim-treesitter/update.py: source from nurr; vimPlugins.nvim-treesitter: update grammars
-Date: Sat, 10 May 2025 18:20:42 +0000
-Message-ID: <405955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pluginupdate.py: GITHUB_API_TOKEN -> GITHUB_TOKEN
+Date: Sat, 10 May 2025 18:20:43 +0000
+Message-ID: <405955.patch.9831a2b6c3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <405955@nixpkgs.nixlore.dev>
+References: <405955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405955/commits/9831a2b6c3a4e5415f8b3ef940a1d405050f8b18
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Some fixes I needed to get updater working again for batch plugin updates
-nvim-treesitter updater fetch from nurr for parsers
-update nvim-treesitter parsers
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Should use the standard token variable that github and the rest of the
+codebase uses.
 ---
+ doc/languages-frameworks/vim.section.md             | 2 +-
+ maintainers/scripts/pluginupdate-py/pluginupdate.py | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405955
-base-commit: fb2217f2271ec13b7eb33a8ad5073fdb8e3b9a7a
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index f42995d94693..9c8c3faaecf0 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -177,7 +177,7 @@ Finally, there are some plugins that are also packaged in nodePackages because t
+ Run the update script with a GitHub API token that has at least `public_repo` access. Running the script without the token is likely to result in rate-limiting (429 errors). For steps on creating an API token, please refer to [GitHub's token documentation](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token).
+ 
+ ```sh
+-nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater --github-token=mytoken' # or set GITHUB_API_TOKEN environment variable
++nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater --github-token=mytoken' # or set GITHUB_TOKEN environment variable
+ ```
+ 
+ Alternatively, set the number of processes to a lower count to avoid rate-limiting.
+diff --git a/maintainers/scripts/pluginupdate-py/pluginupdate.py b/maintainers/scripts/pluginupdate-py/pluginupdate.py
+index 2f55c1359de7..060f7015de23 100644
+--- a/maintainers/scripts/pluginupdate-py/pluginupdate.py
++++ b/maintainers/scripts/pluginupdate-py/pluginupdate.py
+@@ -615,9 +615,9 @@ class Editor:
+             "--github-token",
+             "-t",
+             type=str,
+-            default=os.getenv("GITHUB_API_TOKEN"),
++            default=os.getenv("GITHUB_TOKEN"),
+             help="""Allows to set --proc to higher values.
+-            Uses GITHUB_API_TOKEN environment variables as the default value.""",
++            Uses GITHUB_TOKEN environment variables as the default value.""",
+         )
+         common.add_argument(
+             "--no-commit",

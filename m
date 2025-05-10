@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "suryasr007" <suryasr007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-docs-theme: 2025.2 -> 2025.4.1
-Date: Sat, 10 May 2025 13:00:53 +0000
-Message-ID: <405391.merged.1746882053@nixpkgs.nixlore.dev>
-In-Reply-To: <405391@nixpkgs.nixlore.dev>
-References: <405391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.21.9 -> 1.0.0
+Date: Sat, 10 May 2025 13:01:14 +0000
+Message-ID: <405125.r2830780461@nixpkgs.nixlore.dev>
+In-Reply-To: <405125@nixpkgs.nixlore.dev>
+References: <405125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405391
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405125#pullrequestreview-2830780461
+X-GitHub-Login: suryasr007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d81899c410db402b48c33f2a2582c9c262c2645c.
+Approved.
+
+Reviewed-by: suryasr007 <suryasr007@users.noreply.github.com>

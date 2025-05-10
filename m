@@ -1,46 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q2pro: 0-unstable-2025-04-27 -> 0-unstable-2025-05-03
-Date: Sat, 10 May 2025 10:14:14 +0000
-Message-ID: <405852.patch.f660e2407c8f@nixpkgs.nixlore.dev>
-In-Reply-To: <405852@nixpkgs.nixlore.dev>
-References: <405852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-vet: init at 0.1.4
+Date: Sat, 10 May 2025 10:14:55 +0000
+Message-ID: <405853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405852/commits/f660e2407c8f7f42711eb68e40fe631b6e518b4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405853
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/q2/q2pro/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This is currently run in CI, but not from nixpkgs. Instead it's pulled from the upstream repo. There is only a x86_64-linux release, though, which makes this approach inadequate for local usage on other systems.
 
-diff --git a/pkgs/by-name/q2/q2pro/package.nix b/pkgs/by-name/q2/q2pro/package.nix
-index 876f86337c99..d56ffd92ae7a 100644
---- a/pkgs/by-name/q2/q2pro/package.nix
-+++ b/pkgs/by-name/q2/q2pro/package.nix
-@@ -32,18 +32,18 @@
- 
- stdenv.mkDerivation (finalAttrs: rec {
-   pname = "q2pro";
--  version = "0-unstable-2025-04-27";
-+  version = "0-unstable-2025-05-03";
- 
-   src = fetchFromGitHub {
-     owner = "skullernet";
-     repo = "q2pro";
--    rev = "9d3b9d1628a0fcd17eb1cf8bb65cff6d917c9a25";
--    hash = "sha256-MyEAoBEASfB4MQdVTu6O8YcZCUWtuIijN34dpwsELPs=";
-+    rev = "aba81ef8bc277e9a4e11733a449a29d07ea28c7a";
-+    hash = "sha256-5iUvHmqhB8X9ylTMS1va4qTnPCRPI4yOg2L0Qp2d9hE=";
-   };
- 
-   # build date and rev number is displayed in the game's console
--  revCount = "3812"; # git rev-list --count ${src.rev}
--  SOURCE_DATE_EPOCH = "1745703870"; # git show -s --format=%ct ${src.rev}
-+  revCount = "3817"; # git rev-list --count ${src.rev}
-+  SOURCE_DATE_EPOCH = "1746223027"; # git show -s --format=%ct ${src.rev}
- 
-   nativeBuildInputs =
-     [
+We already use a pinned nixpkgs revision in CI, so we should move to use that for nixpkgs-vet, too.
+
+Shamelessly added @philiptaron and @willbush as the maintainers, because they have been actively maintaining the upstream package lately. Please confirm, whether you're OK with that.
+
+Before we can make use of this in CI, we need to merge it and then bump the pinned nixpkgs revision.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405853
+base-commit: 520534e533fee6f2460632d0b8e7e7a2617e1b2b

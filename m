@@ -1,17 +1,69 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.qrcode: 8.0 -> 8.2
-Date: Fri, 09 May 2025 21:14:47 +0000
-Message-ID: <403126.r2829683726@nixpkgs.nixlore.dev>
-In-Reply-To: <403126@nixpkgs.nixlore.dev>
-References: <403126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsupermesh: init at 2025.3.0
+Date: Sat, 10 May 2025 01:28:14 +0000
+Message-ID: <403098.c2868199917@nixpkgs.nixlore.dev>
+In-Reply-To: <403098@nixpkgs.nixlore.dev>
+References: <403098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403126#pullrequestreview-2829683726
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403098#issuecomment-2868199917
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 403098`
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/14940413379
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- libsupermesh
+- libsupermesh.dev
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- libsupermesh
+- libsupermesh.dev
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- libsupermesh
+- libsupermesh.dev
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- libsupermesh
+- libsupermesh.dev
+- python312Packages.libsupermesh
+- python312Packages.libsupermesh.dist
+- python313Packages.libsupermesh
+- python313Packages.libsupermesh.dist

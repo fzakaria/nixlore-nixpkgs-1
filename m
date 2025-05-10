@@ -1,47 +1,132 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] naev: 0.11.5 -> 0.12.5
-Date: Sat, 10 May 2025 01:25:33 +0000
-Message-ID: <405748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] naev: 0.11.5 -> 0.12.4
+Date: Sat, 10 May 2025 01:25:34 +0000
+Message-ID: <405748.patch.ce7762236b59@nixpkgs.nixlore.dev>
+In-Reply-To: <405748@nixpkgs.nixlore.dev>
+References: <405748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405748/commits/ce7762236b590b7877c2d070192faca6bc1c4db8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/naev/naev/compare/v0.11.5...v0.12.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/na/naev/package.nix | 55 ++++++++++++++++++++++++++------
+ 1 file changed, 45 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/405748
-base-commit: ac26f78d1b5f1fbdedafd250d2e8c42f9062a712
+diff --git a/pkgs/by-name/na/naev/package.nix b/pkgs/by-name/na/naev/package.nix
+index e94414ba8bc2..655f5b1725b4 100644
+--- a/pkgs/by-name/na/naev/package.nix
++++ b/pkgs/by-name/na/naev/package.nix
+@@ -1,9 +1,14 @@
+ {
+   lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  unzip,
++  pkg-config,
++  python3,
+   SDL2,
+   SDL2_image,
+   enet,
+-  fetchFromGitHub,
+   freetype,
+   glpk,
+   intltool,
+@@ -19,21 +24,39 @@
+   openblas,
+   pcre2,
+   physfs,
+-  pkg-config,
+-  python3,
+-  stdenv,
+   suitesparse,
++  libyaml,
++  cmark,
++  dbus,
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  lyaml = fetchFromGitHub {
++    owner = "gvvaughan";
++    repo = "lyaml";
++    tag = "v6.2.8";
++    hash = "sha256-ADLXi38sAs9ifQ4HJoYzgdp/dw0axGmVCtqJjpqWcmQ=";
++  };
++  nativefiledialog-extended = fetchFromGitHub {
++    owner = "btzy";
++    repo = "nativefiledialog-extended";
++    tag = "v1.2.1";
++    hash = "sha256-GwT42lMZAAKSJpUJE6MYOpSLKUD5o9nSe9lcsoeXgJY=";
++  };
++  nativefiledialog-extended-patch = fetchurl {
++    url = "https://wrapdb.mesonbuild.com/v2/nativefiledialog-extended_1.2.1-1/get_patch";
++    hash = "sha256-BEouiB2HTVWokrYc9VOqdnjRwPBs+us5obQ/NMqXawk=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "naev";
+-  version = "0.11.5";
++  version = "0.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "naev";
+     repo = "naev";
+-    rev = "v${version}";
+-    hash = "sha256-vdPkACgLGSTb9E/HZR5KoXn/fro0iHV7hX9kJim1j/M=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CnpxgHliJK29H4QKDvRp/e0tssTuIZy8hcwQO0tInbg=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -54,6 +77,9 @@ stdenv.mkDerivation rec {
+     pcre2
+     physfs
+     suitesparse
++    libyaml
++    cmark
++    dbus
+   ];
+ 
+   nativeBuildInputs = [
+@@ -67,6 +93,7 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     intltool
++    unzip
+   ];
+ 
+   mesonFlags = [
+@@ -76,13 +103,21 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    patchShebangs --build dat/outfits/bioship/generate.py utils/build/*.py utils/*.py
++    patchShebangs --build dat/outfits/bioship/generate.py utils/build/*.py utils/*.py dat/naevpedia/ships/ships.py dat/naevpedia/outfits/outfits.py
+ 
+     # Add a missing include to fix the build against luajit-2.1.1741730670.
+     # Otherwise the build fails as:
+     #   src/lutf8lib.c:421:22: error: 'INT_MAX' undeclared (first use in this function)
+     # TODO: drop after 0.12.3 release
+     sed -i '1i#include <limits.h>' src/lutf8lib.c
++    cp -r ${lyaml} subprojects/lyaml-6.2.8
++    chmod -R +w subprojects/lyaml-6.2.8
++    cp -r subprojects/packagefiles/lyaml/* subprojects/lyaml-6.2.8
++    cp -r ${nativefiledialog-extended} subprojects/nativefiledialog-extended-1.2.1
++    chmod -R +w subprojects/nativefiledialog-extended-1.2.1
++    tmp=$(mktemp -d)
++    unzip ${nativefiledialog-extended-patch} -d $tmp
++    cp -r $tmp/*/* subprojects/nativefiledialog-extended-1.2.1
+   '';
+ 
+   meta = {
+@@ -93,4 +128,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ ralismark ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

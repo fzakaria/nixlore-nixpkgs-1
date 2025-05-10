@@ -1,15 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policies on large package expressions / patch files / lock files
-Date: Sat, 10 May 2025 11:42:20 +0000
-Message-ID: <405824.c2868773685@nixpkgs.nixlore.dev>
-In-Reply-To: <405824@nixpkgs.nixlore.dev>
-References: <405824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: 3.10.3 -> 3.11.0
+Date: Sat, 10 May 2025 11:43:12 +0000
+Message-ID: <405724.c2868773931@nixpkgs.nixlore.dev>
+In-Reply-To: <405724@nixpkgs.nixlore.dev>
+References: <405724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405824#issuecomment-2868773685
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405724#issuecomment-2868773931
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly a duplicate of #327064
+> ⏩ 17 packages marked as broken and skipped: […]
+> ❌ 120 packages failed to build: […]
+> ✅ 70 packages built: […]
+
+What are the current numbers without this change?

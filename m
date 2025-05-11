@@ -1,47 +1,87 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quick-sasl: init at 0.13.2
-Date: Sun, 11 May 2025 22:32:34 +0000
-Message-ID: <406282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quick-sasl: init at 0.13.2
+Date: Sun, 11 May 2025 22:32:35 +0000
+Message-ID: <406282.patch.d5d36eb2271f@nixpkgs.nixlore.dev>
+In-Reply-To: <406282@nixpkgs.nixlore.dev>
+References: <406282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406282/commits/d5d36eb2271f7e0d88bd45520dfe6e4c94c858cd
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NGI project. Closes: https://github.com/ngi-nix/projects/issues/1894
+NGI project.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/qu/quick-sasl/package.nix | 59 ++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/qu/quick-sasl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406282
-base-commit: 47785e2f768db8cc52dc8b4224dee7abbb4b77d8
+diff --git a/pkgs/by-name/qu/quick-sasl/package.nix b/pkgs/by-name/qu/quick-sasl/package.nix
+new file mode 100644
+index 000000000000..8c778e617d56
+--- /dev/null
++++ b/pkgs/by-name/qu/quick-sasl/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  cmake,
++  arpa2cm,
++  arpa2common,
++  quickmem,
++  cyrus_sasl,
++  quickder,
++  libkrb5,
++  libev,
++  e2fsprogs,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "quick-sasl";
++  version = "0.13.2";
++
++  src = fetchFromGitLab {
++    owner = "arpa2";
++    repo = "quick-sasl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kMKZRromm/hb9PZwvWAzmJorSqTB8xMIbWASfSjajiQ=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    libkrb5
++  ];
++
++  buildInputs = [
++    arpa2cm
++    arpa2common
++    quickmem
++    cyrus_sasl
++    quickder
++    libev
++    e2fsprogs
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Gentle wrapper around any SASL implementation";
++    homepage = "https://gitlab.com/arpa2/Quick-SASL";
++    changelog = "https://gitlab.com/arpa2/Quick-SASL/-/blob/v${finalAttrs.version}/CHANGES";
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.linux;
++    teams = with lib.teams; [ ngi ];
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    mainProgram = "qsasl-server";
++  };
++})

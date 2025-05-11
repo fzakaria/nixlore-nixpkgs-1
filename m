@@ -1,19 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] execline: add passthru.writeScript
-Date: Sun, 11 May 2025 09:40:57 +0000
-Message-ID: <404109.r2831324110@nixpkgs.nixlore.dev>
-In-Reply-To: <404109@nixpkgs.nixlore.dev>
-References: <404109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: improve local peer authentication with default map
+Date: Sun, 11 May 2025 10:09:01 +0000
+Message-ID: <404315.merged.1746958141@nixpkgs.nixlore.dev>
+In-Reply-To: <404315@nixpkgs.nixlore.dev>
+References: <404315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404109#pullrequestreview-2831324110
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404315
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I like it :)
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+Merged into master as 797c149b3edda00e63ae60499f62fb8979197582.

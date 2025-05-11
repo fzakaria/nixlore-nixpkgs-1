@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer: fix broken search suggestion in default config
-Date: Fri, 09 May 2025 18:35:51 +0000
-Message-ID: <378797.merged.1746815751@nixpkgs.nixlore.dev>
-In-Reply-To: <378797@nixpkgs.nixlore.dev>
-References: <378797@nixpkgs.nixlore.dev>
+Subject: Re: OVMF.fd: Hardcoded directory on virt-manager (can break if profile don't referrence ovmf in the configuration after nix-collect-garbage)
+Date: Sun, 11 May 2025 14:42:31 +0000
+Message-ID: <378894.c2869906419@nixpkgs.nixlore.dev>
+In-Reply-To: <378894@nixpkgs.nixlore.dev>
+References: <378894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378797
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378894#issuecomment-2869906419
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 772ee195379baf547fc1dc2b53dcfee71d1034fe.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cannot-boot-qemu-due-to-unable-to-find-efi-firmware/64034/3

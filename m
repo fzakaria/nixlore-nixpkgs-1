@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-dbusmock: add withSystemd option
-Date: Sun, 11 May 2025 14:39:31 +0000
-Message-ID: <405581.r2831418371@nixpkgs.nixlore.dev>
-In-Reply-To: <405581@nixpkgs.nixlore.dev>
-References: <405581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libei: add withSystemd option
+Date: Sun, 11 May 2025 14:39:38 +0000
+Message-ID: <405579.r2831418404@nixpkgs.nixlore.dev>
+In-Reply-To: <405579@nixpkgs.nixlore.dev>
+References: <405579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405581#pullrequestreview-2831418371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405579#pullrequestreview-2831418404
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

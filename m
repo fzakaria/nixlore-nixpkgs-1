@@ -1,18 +1,15 @@
-From: "scraptux" <scraptux@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpc: 1.71.0 -> 1.72.0
-Date: Sun, 11 May 2025 13:02:52 +0000
-Message-ID: <406160.c2869842441@nixpkgs.nixlore.dev>
-In-Reply-To: <406160@nixpkgs.nixlore.dev>
-References: <406160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: update license with custom `Open WebUI` license
+Date: Sun, 11 May 2025 13:06:22 +0000
+Message-ID: <406125.c2869843969@nixpkgs.nixlore.dev>
+In-Reply-To: <406125@nixpkgs.nixlore.dev>
+References: <406125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406160#issuecomment-2869842441
-X-GitHub-Login: scraptux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406125#issuecomment-2869843969
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packages are already available for Python 3.13.
-The standard alias for python3Packages refers to python312Packages, so I think it would be out of line to use python313Packages.
-
-See https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md
+Looks like the switch from MIT to BSD was done in https://github.com/open-webui/open-webui/commit/a76068d69cd59568b920dfab85dc573dbbb8f131, without any obvious attempt to get permission from contributors and therefore seemingly in violation of the MIT licence they contributed their changes under (“this permission notice shall be included in all copies or substantial portions of the Software”). So “All code, modifications, or derivative works incorporated into this project prior to the incorporation of this branding clause remain licensed under the BSD 3-Clause License” seems wrong and it might not even be legal to redistribute the code.

@@ -1,52 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.ocrmypdf: 16.10.0 -> 16.10.1
-Date: Sun, 11 May 2025 04:48:03 +0000
-Message-ID: <406065.patch.2894a94a4618@nixpkgs.nixlore.dev>
-In-Reply-To: <406065@nixpkgs.nixlore.dev>
-References: <406065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncgopher: 0.5.0 -> 0.7.0
+Date: Sun, 11 May 2025 04:48:44 +0000
+Message-ID: <406066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406065/commits/2894a94a4618b5667369d957b6c95a6fcb0e77f5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406066
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v16.10.0...v16.10.1
+Diff: https://github.com/jansc/ncgopher/compare/v0.5.0...v0.7.0
 
-Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v16.10.1/docs/release_notes.md
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/ocrmypdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 8ad3f94c534e..eb9bb7e62dde 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "ocrmypdf";
--  version = "16.10.0";
-+  version = "16.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-tRq3qskZK39xfSof4RUTWC2h9mi7eGDHR6nI7reltm4=";
-+    hash = "sha256-9gjLznyR7LLvq+5HHyK5qSFAQEWW3i00N2SLM7x4NXo=";
-   };
- 
-   patches = [
-@@ -99,7 +99,7 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [
-       dotlambda
-     ];
--    changelog = "https://github.com/ocrmypdf/OCRmyPDF/blob/${src.rev}/docs/release_notes.rst";
-+    changelog = "https://github.com/ocrmypdf/OCRmyPDF/blob/${src.rev}/docs/release_notes.md";
-     mainProgram = "ocrmypdf";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406066
+base-commit: ac1c637cf5e2bd97a0cae55e203a9ea588ca82d9

@@ -1,40 +1,22 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_postgresqlPackages.pgrouting:_3.7.3_=E2=86=92_3.8.0?=
-Date: Sun, 11 May 2025 13:08:30 +0000
-Message-ID: <406167.patch.55116ee2c87a@nixpkgs.nixlore.dev>
-In-Reply-To: <406167@nixpkgs.nixlore.dev>
-References: <406167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: make some runtime dependencies optional
+Date: Sun, 11 May 2025 13:12:41 +0000
+Message-ID: <406118.rc2083521167@nixpkgs.nixlore.dev>
+In-Reply-To: <406118.patch.e64161d3caa3@nixpkgs.nixlore.dev>
+References: <406118@nixpkgs.nixlore.dev> <406118.patch.e64161d3caa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406167/commits/55116ee2c87a8c3c4b845dc1612d1ddf6f853dc5
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406118#discussion_r2083521167
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -35,6 +35,7 @@ let
+>        kernel ? null,
+>        kernelModuleMakeFlags ? [ ],
+>        enablePython ? true,
+> +      withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-index a9f15f87ce19..9ecd06f4d67f 100644
---- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-@@ -10,7 +10,7 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgrouting";
--  version = "3.7.3";
-+  version = "3.8.0";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -22,7 +22,7 @@ postgresqlBuildExtension (finalAttrs: {
-     owner = "pgRouting";
-     repo = "pgrouting";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jaevnDCJ6hRQeDhdAkvMTvnnFWElMNvo9gZRW53proQ=";
-+    hash = "sha256-Lvf7TQ3GywbzZmcd9wi3s8I5sCXIQAPeXNTRk/J46to=";
-   };
- 
-   meta = {
+I feel like Nixpkgs could use some consensus on `enableFoo` vs. `withFoo`. In lieu of that, I’m inclined to prefer `enableSystemd` here (which does have usage in Nixpkgs already, albeit less than `withSystemd`) purely because we already have two other `enableX` in the params here and no `withX`.

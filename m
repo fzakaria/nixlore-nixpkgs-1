@@ -1,12 +1,12 @@
 From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
-Date: Sun, 11 May 2025 22:54:37 +0000
-Message-ID: <404027.rc2083641897@nixpkgs.nixlore.dev>
-In-Reply-To: <404027.rc2075850129@nixpkgs.nixlore.dev>
-References: <404027@nixpkgs.nixlore.dev> <404027.rc2075850129@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 22:54:51 +0000
+Message-ID: <404027.rc2083641975@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.rc2080421718@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.rc2080421718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2083641897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2083641975
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
 > @@ -0,0 +1,134 @@
 > [...]
-> +    runHook preInstall
+> +  enableParallelBuilding = true;
+> +  doCheck = false;
 > +
-> +    for f in script_omni_*; do
-> +      patchShebangs $f
-> +    done
-> +
-> +    #mkdir -p $out/share/postgresql/extension
-> +    cmake --build . --target install_extensions
+> +  preConfigure = ''
+> +    mkdir -p $out/{lib,share}
+> +    cp --no-preserve=mode -rLv ${extensions}/lib/* $out/lib
+> +    cp --no-preserve=mode -rLv ${extensions}/share/* $out/share
+> +  '';
 
-@wolfgangwalther Thanks, that worked!
+Nope

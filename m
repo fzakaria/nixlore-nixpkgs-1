@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-terminal-app: 2.0.4 -> 2.0.5
-Date: Sun, 11 May 2025 17:45:54 +0000
-Message-ID: <406234.patch.0e5265c547eb@nixpkgs.nixlore.dev>
-In-Reply-To: <406234@nixpkgs.nixlore.dev>
-References: <406234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: update license with custom `Open WebUI` license
+Date: Sun, 11 May 2025 17:54:38 +0000
+Message-ID: <406125.c2870028173@nixpkgs.nixlore.dev>
+In-Reply-To: <406125@nixpkgs.nixlore.dev>
+References: <406125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406234/commits/0e5265c547ebbafbb38eca1ca2887452eb4f5913
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406125#issuecomment-2870028173
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/applications/lomiri-terminal-app/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Looks like the switch from MIT to BSD was done in [open-webui/open-webui@a76068d](https://github.com/open-webui/open-webui/commit/a76068d69cd59568b920dfab85dc573dbbb8f131), without any obvious attempt to get permission from contributors and therefore seemingly in violation of the MIT licence they contributed their changes under (“this permission notice shall be included in all copies or substantial portions of the Software”). So “All code, modifications, or derivative works incorporated into this project prior to the incorporation of this branding clause remain licensed under the BSD 3-Clause License” seems wrong and it might not even be legal to redistribute the code.
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix
-index 08cb91689c9a..ed6ebd0a68a0 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-terminal-app";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/apps/lomiri-terminal-app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-X+bq/6QPjNfHrOuSvNhFsKALoj9DSvxuyC3YoXBgBHE=";
-+    hash = "sha256-STL8Km5NVSW3wEjC96sT4Q9z/lTSYKFQ6ku6M+CKM78=";
-   };
- 
-   postPatch = ''
+Allrighty, what do you suggest to do here then?

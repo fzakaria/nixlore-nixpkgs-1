@@ -1,43 +1,55 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-25.05] xen: 4.19.1 -> 4.19.2
-Date: Sun, 11 May 2025 02:03:46 +0000
-Message-ID: <406036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xen: 4.19.1 -> 4.19.2
+Date: Sun, 11 May 2025 02:03:47 +0000
+Message-ID: <406036.patch.b3ea0c48e0ce@nixpkgs.nixlore.dev>
+In-Reply-To: <406036@nixpkgs.nixlore.dev>
+References: <406036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406036/commits/b3ea0c48e0ce0f9a4de92eb2c12664d3fd84abb2
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we won't be upgrading to 4.20 due to the unresolved issues regarding xen.efi, we'll track the 4.19 maintenance updates during this release cycle.
+Since we won't be upgrading to 4.20 due to the release freeze, we'll
+track the 4.19 maintenance updates during the 25.05 release cycle.
 
-This need to be merged first. After the branch-off, #373294 needs to be merged.
+Includes patches for XSA #469. (Training Solo)
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/by-name/xe/xen/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406036
-base-commit: 20e085b99c8b0ce50b2bc08ae9c2d9259e04ad1e
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index e5fffebe293b..29d4c68176b2 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -6,16 +6,8 @@
+ 
+ buildXenPackage.override { inherit python3Packages; } {
+   pname = "xen";
+-  version = "4.19.1";
++  version = "4.19.2";
+   patches = [
+-    (fetchpatch {
+-      url = "https://lore.kernel.org/xen-devel/e2caa6648a0b6c429349a9826d8fbc4338222482.1733766758.git.andrii.sultanov@cloud.com/raw";
+-      hash = "sha256-JC1ueXuC1Jdi2gtUsjOHmTeEx56zjotMMLde5vBonxc=";
+-    })
+-    (fetchpatch {
+-      url = "https://xenbits.xenproject.org/xsa/xsa467.patch";
+-      hash = "sha256-O2IwfRo6BnXAO04xjKmOyrV6J6Q1mAVLHWNCxqIEQGU=";
+-    })
+     (fetchpatch {
+       url = "https://xenbits.xenproject.org/xsa/xsa469/xsa469-4.19-01.patch";
+       hash = "sha256-YUcp9QI49RM/7WCxYzpzppv+vKtyl/NvLy6rIX5hVMw=";
+@@ -45,6 +37,6 @@ buildXenPackage.override { inherit python3Packages; } {
+       hash = "sha256-9S85nkQ9Nn0cMzyRe4KGrFUaLggVxXBeKhoFF4R0y78=";
+     })
+   ];
+-  rev = "ccf400846780289ae779c62ef0c94757ff43bb60";
+-  hash = "sha256-s0eCBCd6ybl+kLtXCC6E1sk++w7txXn/B/Cg5acQFfY=";
++  rev = "f3362182e028119e5ca2ab37e5628b9fa6d21254";
++  hash = "sha256-c6LXYJ61umJb/r5/utwBWLAfy+tIvpK7QLjI3zKfr6Y=";
+ }

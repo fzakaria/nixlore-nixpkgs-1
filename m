@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: fix incompatibility with latest pymodbus version
-Date: Sun, 11 May 2025 14:21:24 +0000
-Message-ID: <406185.c2869896676@nixpkgs.nixlore.dev>
-In-Reply-To: <406185@nixpkgs.nixlore.dev>
-References: <406185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metaflow: 2.15.9 -> 2.15.11
+Date: Sun, 11 May 2025 14:22:10 +0000
+Message-ID: <406081.r2831414235@nixpkgs.nixlore.dev>
+In-Reply-To: <406081@nixpkgs.nixlore.dev>
+References: <406081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406185#issuecomment-2869896676
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406081#pullrequestreview-2831414235
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Won't that break the package that non-Nix users use? Or can I somehow also change the version of `pymodbus` that `solax_modbus` wants to use?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,32 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typewriter: init at 0.1.0
-Date: Sun, 11 May 2025 17:27:58 +0000
-Message-ID: <405758.r2831455957@nixpkgs.nixlore.dev>
-In-Reply-To: <405758@nixpkgs.nixlore.dev>
-References: <405758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.14.1 -> 3.15.0
+Date: Sun, 11 May 2025 17:38:33 +0000
+Message-ID: <405752.r2831457765@nixpkgs.nixlore.dev>
+In-Reply-To: <405752@nixpkgs.nixlore.dev>
+References: <405752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405758#pullrequestreview-2831455957
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405752#pullrequestreview-2831457765
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs correctly. Great app! Never seen it before. That tagging scheme is a bit weird though.
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405758`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- typewriter
-
-Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>

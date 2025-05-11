@@ -1,33 +1,33 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/50] vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools: 1.3.22 -> 1.3.23
-Date: Sun, 11 May 2025 22:53:03 +0000
-Message-ID: <406290.patch.8ca956eedb86@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/50] vscode-extensions.ms-python.debugpy: 2025.6.0 -> 2025.8.0
+Date: Sun, 11 May 2025 22:53:04 +0000
+Message-ID: <406290.patch.659e163cf221@nixpkgs.nixlore.dev>
 In-Reply-To: <406290@nixpkgs.nixlore.dev>
 References: <406290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406290/commits/8ca956eedb86e4c080025bb46cd99a33149d37b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406290/commits/659e163cf2217319690be6bd691bfa7b2768f314
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ .../editors/vscode/extensions/ms-python.debugpy/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 14a9caf6f9a2..16bf10babc1f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3424,8 +3424,8 @@ let
-         mktplcRef = {
-           name = "vscode-kubernetes-tools";
-           publisher = "ms-kubernetes-tools";
--          version = "1.3.22";
--          hash = "sha256-9iSOBxsqjFa6OcwD8n8bwHtIvZUZYxgI9ug09Uk2NwE=";
-+          version = "1.3.23";
-+          hash = "sha256-8s1fuuTwUPd1Z32EqZNloD50KaFlPOxlvMmo5D6NaE4=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.debugpy/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.debugpy/default.nix
+index 4ae1856fe0b2..fd8338c2579f 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-python.debugpy/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.debugpy/default.nix
+@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "debugpy";
+     publisher = "ms-python";
+-    version = "2025.6.0";
+-    hash = "sha256-sdePoi+GdWi0AMWLOvVtCYkCbdxZMx2pMJAZF7aYluc=";
++    version = "2025.8.0";
++    hash = "sha256-sfQG5LgGruInheqA7C8YxdC0EhmmmKhbfyXhHUhCaNI=";
+   };
+ 
+   meta = {

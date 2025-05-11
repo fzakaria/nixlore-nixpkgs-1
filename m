@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] azure-cli: 2.71.0 -> 2.72.0
-Date: Sun, 11 May 2025 06:04:15 +0000
-Message-ID: <404857.merged.1746943455@nixpkgs.nixlore.dev>
-In-Reply-To: <404857@nixpkgs.nixlore.dev>
-References: <404857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: split xess derivation into a separate package
+Date: Sun, 11 May 2025 06:25:22 +0000
+Message-ID: <404923.c2869531677@nixpkgs.nixlore.dev>
+In-Reply-To: <404923@nixpkgs.nixlore.dev>
+References: <404923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404923#issuecomment-2869531677
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88cb04966c1b83706a80a71fc5926082ca5e7792.
+This needs a rebase since Anubis was updated.

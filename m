@@ -1,32 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] workflows/manual-nixpkgs: fix nixdoc path
-Date: Sun, 11 May 2025 10:28:53 +0000
-Message-ID: <406136.patch.198233156ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <406136@nixpkgs.nixlore.dev>
-References: <406136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shogihome: 1.22.1 -> 1.23.2
+Date: Sun, 11 May 2025 10:34:23 +0000
+Message-ID: <406134.c2869677738@nixpkgs.nixlore.dev>
+In-Reply-To: <406134@nixpkgs.nixlore.dev>
+References: <406134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406136/commits/198233156ad3f6ebb3b723187ae19edff4e1c58b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406134#issuecomment-2869677738
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2dfc31f47d81ef8719dc69377f45611a6d0b8c01)
----
- .github/workflows/manual-nixpkgs-v2.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
-index d68bbbf1e533..f899ad409d50 100644
---- a/.github/workflows/manual-nixpkgs-v2.yml
-+++ b/.github/workflows/manual-nixpkgs-v2.yml
-@@ -7,7 +7,7 @@ on:
-     paths:
-       - 'doc/**'
-       - 'lib/**'
--      - 'pkgs/tools/nix/nixdoc/**'
-+      - 'pkgs/by-name/ni/nixdoc/**'
- 
- permissions: {}
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406134`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome

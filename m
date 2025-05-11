@@ -1,46 +1,45 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kde-pim: include kcontacts for merkuro's widgets
-Date: Sun, 11 May 2025 16:59:33 +0000
-Message-ID: <406220.patch.b6c615196e15@nixpkgs.nixlore.dev>
-In-Reply-To: <406220@nixpkgs.nixlore.dev>
-References: <406220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sea-orm-cli: 1.1.8 -> 1.1.11
+Date: Sun, 11 May 2025 17:00:03 +0000
+Message-ID: <406221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406220/commits/b6c615196e151edb50091ff08d88c4d696c7b18d
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406221
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using Merkuro in Plasma 6, the 'Contacts' widget will automatically
-be added to the default panel. Unfortunately, it does not work unless
-`kdePackages.kcontacts` is also present in the environment. This adds
-the dependency if Plasma 6 is also enabled alongside Merkuro.
+## Things done
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/programs/kde-pim.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/kde-pim.nix b/nixos/modules/programs/kde-pim.nix
-index d0acaddd4b87..f00a316f20ff 100644
---- a/nixos/modules/programs/kde-pim.nix
-+++ b/nixos/modules/programs/kde-pim.nix
-@@ -33,8 +33,14 @@ in
-       ++ lib.optionals cfg.kontact [
-         kontact
-       ]
--      ++ lib.optionals cfg.merkuro [
--        merkuro
--      ];
-+      ++ lib.optionals cfg.merkuro (
-+        [
-+          merkuro
-+        ]
-+        # Only needed when using the Merkuro Contacts widget in Plasma.
-+        ++ lib.optionals config.services.desktopManager.plasma6.enable [
-+          kcontacts
-+        ]
-+      );
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406221
+base-commit: 5f688a48f310b8c12b02d42052c5f5b492a4797b

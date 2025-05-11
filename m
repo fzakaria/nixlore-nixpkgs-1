@@ -1,48 +1,64 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <anderson.torres.8519@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: use more robust directory detection in Bash scripts
-Date: Sun, 11 May 2025 17:28:22 +0000
-Message-ID: <406230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: use more robust directory detection in Bash scripts
+Date: Sun, 11 May 2025 17:28:23 +0000
+Message-ID: <406230.patch.1bd74837878f@nixpkgs.nixlore.dev>
+In-Reply-To: <406230@nixpkgs.nixlore.dev>
+References: <406230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406230/commits/1bd74837878f9e15c7ae1a992f6102a742ec89f0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split from #404239
-Part of #402168
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/elisp-packages/update        | 5 +++--
+ pkgs/applications/editors/emacs/elisp-packages/update-manual | 5 +++--
+ pkgs/applications/editors/emacs/elisp-packages/update-melpa  | 4 ++--
+ 3 files changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406230
-base-commit: 61acddb6a22e9cdc5acb6a0f3640d36ff6d105ae
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update b/pkgs/applications/editors/emacs/elisp-packages/update
+index 02701fb546d9..ea5ae57b6f81 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update
++++ b/pkgs/applications/editors/emacs/elisp-packages/update
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ 
+-SCRIPT_DIR="$( cd "$(dirname "$0")" ; pwd -P )"
+-cd "$SCRIPT_DIR"
++SCRIPT_DIRECTORY=$(cd "$(dirname "${BASH_SOURCE[@]}")"; cd -P "$(dirname "$(readlink "${BASH_SOURCE[@]}" || echo .)")"; pwd)
++
++cd -- "${SCRIPT_DIRECTORY}"
+ 
+ ./update-from-overlay
+ 
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-manual b/pkgs/applications/editors/emacs/elisp-packages/update-manual
+index 3b199eecc3d2..10dfa006ce25 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-manual
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-manual
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ 
+-SCRIPT_DIR="$( cd "$(dirname "$0")" ; pwd -P )"
+-cd "$SCRIPT_DIR"
++SCRIPT_DIRECTORY=$(cd "$(dirname "${BASH_SOURCE[@]}")"; cd -P "$(dirname "$(readlink "${BASH_SOURCE[@]}" || echo .)")"; pwd)
++
++cd -- "${SCRIPT_DIRECTORY}"
+ 
+ nix-build --no-out-link update-manual.nix | xargs -n 1 -P $(nproc) bash -c
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa b/pkgs/applications/editors/emacs/elisp-packages/update-melpa
+index 5c636416a5e6..ffd6cc899a04 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-melpa
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-melpa
+@@ -1,6 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell --show-trace ./updater-emacs.nix -i bash
+ 
+-SCRIPT_DIR="$( cd "$(dirname "$0")" ; pwd -P )"
++SCRIPT_DIRECTORY=$(cd "$(dirname "${BASH_SOURCE[@]}")"; cd -P "$(dirname "$(readlink "${BASH_SOURCE[@]}" || echo .)")"; pwd)
+ 
+-exec emacs --fg-daemon=updater --quick -l $SCRIPT_DIR/update-melpa.el -f run-updater "$@"
++exec emacs --fg-daemon=updater --quick -l "${SCRIPT_DIRECTORY}"/update-melpa.el -f run-updater "$@"

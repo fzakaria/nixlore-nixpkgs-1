@@ -1,109 +1,223 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] adcde: modernize
-Date: Sun, 11 May 2025 00:35:48 +0000
-Message-ID: <406018.patch.d99cedfa7104@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] abcde: move to by-name
+Date: Sun, 11 May 2025 00:35:49 +0000
+Message-ID: <406018.patch.d847c941b7b3@nixpkgs.nixlore.dev>
 In-Reply-To: <406018@nixpkgs.nixlore.dev>
 References: <406018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406018/commits/d99cedfa7104a256f4a6244482c90742577fe4a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406018/commits/d847c941b7b33b5e0b92d4aed5a47cece01e9241
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/abcde/default.nix | 29 ++++++++++-------------
- pkgs/top-level/all-packages.nix           |  4 +---
- 2 files changed, 14 insertions(+), 19 deletions(-)
+ pkgs/applications/audio/abcde/default.nix | 88 -----------------------
+ pkgs/by-name/ab/abcde/package.nix         | 88 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 88 insertions(+), 90 deletions(-)
+ delete mode 100644 pkgs/applications/audio/abcde/default.nix
+ create mode 100644 pkgs/by-name/ab/abcde/package.nix
 
 diff --git a/pkgs/applications/audio/abcde/default.nix b/pkgs/applications/audio/abcde/default.nix
-index 99dca3fe1716..517ddd6539e3 100644
+deleted file mode 100644
+index 517ddd6539e3..000000000000
 --- a/pkgs/applications/audio/abcde/default.nix
-+++ b/pkgs/applications/audio/abcde/default.nix
-@@ -8,23 +8,20 @@
-   which,
-   vorbis-tools,
-   id3v2,
--  eyed3,
-+  python3Packages,
-   lame,
-   flac,
-   glyr,
-   perlPackages,
-   makeWrapper,
- }:
--
--let
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  libcdio-paranoia,
+-  cddiscid,
+-  wget,
+-  which,
+-  vorbis-tools,
+-  id3v2,
+-  python3Packages,
+-  lame,
+-  flac,
+-  glyr,
+-  perlPackages,
+-  makeWrapper,
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "abcde";
 -  version = "2.9.3";
--in
--stdenv.mkDerivation {
+-
+-  src = fetchurl {
+-    url = "https://abcde.einval.com/download/abcde-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-BGzQu6eN1LvcvPgv5iWGXGDfNaAFSC3hOmaZxaO4MSQ=";
+-  };
+-
+-  # FIXME: This package does not support `distmp3', `eject', etc.
+-
+-  configurePhase = ''
+-    sed -i "s|^[[:blank:]]*prefix *=.*$|prefix = $out|g ;
+-            s|^[[:blank:]]*etcdir *=.*$|etcdir = $out/etc|g ;
+-            s|^[[:blank:]]*INSTALL *=.*$|INSTALL = install -c|g" \
+-      "Makefile";
+-
+-    echo 'CDPARANOIA=${lib.getExe libcdio-paranoia}' >>abcde.conf
+-    echo CDROMREADERSYNTAX=cdparanoia >>abcde.conf
+-
+-    substituteInPlace "abcde" \
+-      --replace "/etc/abcde.conf" "$out/etc/abcde.conf"
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  buildInputs = with perlPackages; [
+-    perl
+-    MusicBrainz
+-    MusicBrainzDiscID
+-    IOSocketSSL
+-  ];
+-
+-  installFlags = [ "sysconfdir=$(out)/etc" ];
+-
+-  postFixup = ''
+-    for cmd in abcde cddb-tool abcde-musicbrainz-tool; do
+-      wrapProgram "$out/bin/$cmd" \
+-        --prefix PERL5LIB : "$PERL5LIB" \
+-        --prefix PATH ":" ${
+-          lib.makeBinPath [
+-            "$out"
+-            which
+-            libcdio-paranoia
+-            cddiscid
+-            wget
+-            vorbis-tools
+-            id3v2
+-            python3Packages.eyed3
+-            lame
+-            flac
+-            glyr
+-          ]
+-        }
+-    done
+-  '';
+-
+-  meta = {
+-    homepage = "http://abcde.einval.com/wiki/";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-    description = "Command-line audio CD ripper";
+-    longDescription = ''
+-      abcde is a front-end command-line utility (actually, a shell
+-      script) that grabs tracks off a CD, encodes them to
+-      Ogg/Vorbis, MP3, FLAC, Ogg/Speex and/or MPP/MP+ (Musepack)
+-      format, and tags them, all in one go.
+-    '';
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/ab/abcde/package.nix b/pkgs/by-name/ab/abcde/package.nix
+new file mode 100644
+index 000000000000..517ddd6539e3
+--- /dev/null
++++ b/pkgs/by-name/ab/abcde/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  libcdio-paranoia,
++  cddiscid,
++  wget,
++  which,
++  vorbis-tools,
++  id3v2,
++  python3Packages,
++  lame,
++  flac,
++  glyr,
++  perlPackages,
++  makeWrapper,
++}:
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "abcde";
--  inherit version;
++  pname = "abcde";
 +  version = "2.9.3";
 +
-   src = fetchurl {
--    url = "https://abcde.einval.com/download/abcde-${version}.tar.gz";
--    sha256 = "091ip2iwb6b67bhjsj05l0sxyq2whqjycbzqpkfbpm4dlyxx0v04";
++  src = fetchurl {
 +    url = "https://abcde.einval.com/download/abcde-${finalAttrs.version}.tar.gz";
 +    hash = "sha256-BGzQu6eN1LvcvPgv5iWGXGDfNaAFSC3hOmaZxaO4MSQ=";
-   };
- 
-   # FIXME: This package does not support `distmp3', `eject', etc.
-@@ -35,7 +32,7 @@ stdenv.mkDerivation {
-             s|^[[:blank:]]*INSTALL *=.*$|INSTALL = install -c|g" \
-       "Makefile";
- 
--    echo 'CDPARANOIA=${libcdio-paranoia}/bin/cd-paranoia' >>abcde.conf
++  };
++
++  # FIXME: This package does not support `distmp3', `eject', etc.
++
++  configurePhase = ''
++    sed -i "s|^[[:blank:]]*prefix *=.*$|prefix = $out|g ;
++            s|^[[:blank:]]*etcdir *=.*$|etcdir = $out/etc|g ;
++            s|^[[:blank:]]*INSTALL *=.*$|INSTALL = install -c|g" \
++      "Makefile";
++
 +    echo 'CDPARANOIA=${lib.getExe libcdio-paranoia}' >>abcde.conf
-     echo CDROMREADERSYNTAX=cdparanoia >>abcde.conf
- 
-     substituteInPlace "abcde" \
-@@ -66,7 +63,7 @@ stdenv.mkDerivation {
-             wget
-             vorbis-tools
-             id3v2
--            eyed3
++    echo CDROMREADERSYNTAX=cdparanoia >>abcde.conf
++
++    substituteInPlace "abcde" \
++      --replace "/etc/abcde.conf" "$out/etc/abcde.conf"
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = with perlPackages; [
++    perl
++    MusicBrainz
++    MusicBrainzDiscID
++    IOSocketSSL
++  ];
++
++  installFlags = [ "sysconfdir=$(out)/etc" ];
++
++  postFixup = ''
++    for cmd in abcde cddb-tool abcde-musicbrainz-tool; do
++      wrapProgram "$out/bin/$cmd" \
++        --prefix PERL5LIB : "$PERL5LIB" \
++        --prefix PATH ":" ${
++          lib.makeBinPath [
++            "$out"
++            which
++            libcdio-paranoia
++            cddiscid
++            wget
++            vorbis-tools
++            id3v2
 +            python3Packages.eyed3
-             lame
-             flac
-             glyr
-@@ -75,10 +72,10 @@ stdenv.mkDerivation {
-     done
-   '';
- 
--  meta = with lib; {
++            lame
++            flac
++            glyr
++          ]
++        }
++    done
++  '';
++
 +  meta = {
-     homepage = "http://abcde.einval.com/wiki/";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ];
++    homepage = "http://abcde.einval.com/wiki/";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = [ ];
-     description = "Command-line audio CD ripper";
-     longDescription = ''
-       abcde is a front-end command-line utility (actually, a shell
-@@ -86,6 +83,6 @@ stdenv.mkDerivation {
-       Ogg/Vorbis, MP3, FLAC, Ogg/Speex and/or MPP/MP+ (Musepack)
-       format, and tags them, all in one go.
-     '';
--    platforms = platforms.linux;
++    description = "Command-line audio CD ripper";
++    longDescription = ''
++      abcde is a front-end command-line utility (actually, a shell
++      script) that grabs tracks off a CD, encodes them to
++      Ogg/Vorbis, MP3, FLAC, Ogg/Speex and/or MPP/MP+ (Musepack)
++      format, and tags them, all in one go.
++    '';
 +    platforms = lib.platforms.linux;
-   };
--}
++  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad1bacc7f5e4..6b39ed6181f0 100644
+index 6b39ed6181f0..d7c5612124c8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11898,9 +11898,7 @@ with pkgs;
+@@ -11898,8 +11898,6 @@ with pkgs;
      patches = config."2bwm".patches or [ ];
    };
  
--  abcde = callPackage ../applications/audio/abcde {
--    inherit (python3Packages) eyed3;
--  };
-+  abcde = callPackage ../applications/audio/abcde { };
- 
+-  abcde = callPackage ../applications/audio/abcde { };
+-
    acd-cli = callPackage ../applications/networking/sync/acd_cli {
      inherit (python3Packages)
+       buildPythonApplication

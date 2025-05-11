@@ -1,26 +1,23 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre-web: kobo support broken
-Date: Sun, 11 May 2025 12:06:07 +0000
-Message-ID: <405974.c2869814732@nixpkgs.nixlore.dev>
-In-Reply-To: <405974@nixpkgs.nixlore.dev>
-References: <405974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: 3.24.4 -> 3.25.2
+Date: Sun, 11 May 2025 12:11:30 +0000
+Message-ID: <405774.r2831379439@nixpkgs.nixlore.dev>
+In-Reply-To: <405774@nixpkgs.nixlore.dev>
+References: <405774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405974#issuecomment-2869814732
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774#pullrequestreview-2831379439
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into this and fixed it with
+Approved.
 
-```
-  services.calibre-web = {
-    enable = true;
-    package = pkgs.calibre-web.overridePythonAttrs (old: rec {
-      dependencies = old.dependencies ++ old.optional-dependencies.kobo;
-    });
-  };
-```
+Great, thank you @Bot-wxt1221 !  Looks very good to me.
 
-This is pretty unintuitive; I had to dig into https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md to figure it out. At the very least this regression and fix should be documented somewhere.
+Again tested `hplipWithPlugin` on `x86_64-linux` with an HP LaserJet 1000 printer, after cherry-picking onto [recent nixos-unstable](https://github.com/NixOS/nixpkgs/tree/dda3dcd3fe03e991015e9a74b22d35950f264a54): Package still builds fine, NixOS loads firmware into printer as soon as printer is connected via USB, prints beautiful test page.
+
+Works flawless for me, should be merged.
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ci: allow running jobs locally
-Date: Sun, 11 May 2025 09:13:37 +0000
-Message-ID: <404466.rc2083462083@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 09:23:04 +0000
+Message-ID: <404466.rc2083464167@nixpkgs.nixlore.dev>
 In-Reply-To: <404466.rc2083458837@nixpkgs.nixlore.dev>
 References: <404466@nixpkgs.nixlore.dev> <404466.rc2083458837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466#discussion_r2083462083
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466#discussion_r2083464167
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +    parse-all() {
 > +      fd -t file -e nix -X nix-instantiate --parse >/dev/null 2>/dev/null
 
-Yes, from the man page:
+Seems slower for me than find + xargs for the -X case:
 
-> [-x, --exec command](https://man.archlinux.org/man/extra/fd/fd.1.en#x,~2)
->
-> Execute command for each search result in parallel (use --threads=1 for sequential command execution).
+```
+% time find . -type f -name '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null 2>/dev/null
+find . -type f -name '*.nix'  0.13s user 0.37s system 99% cpu 0.495 total
+xargs -P $(nproc) nix-instantiate --parse > /dev/null 2> /dev/null  9.64s user 1.42s system 637% cpu 1.736 total
+```
 
-(this comment applies more to `parse-each`, not `parse-all`)
+```
+% time sh -c 'fd -t file -e nix -X nix-instantiate --parse >/dev/null 2>/dev/null'
+sh -c 'fd -t file -e nix -X nix-instantiate --parse >/dev/null 2>/dev/null'  8.27s user 2.29s system 135% cpu 7.778 total
+```

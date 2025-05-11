@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ns1: 2.6.3 -> 2.6.4
-Date: Sun, 11 May 2025 14:18:20 +0000
-Message-ID: <406024.merged.1746973100@nixpkgs.nixlore.dev>
-In-Reply-To: <406024@nixpkgs.nixlore.dev>
-References: <406024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 25.3.2-0 -> 25.4.2-0
+Date: Sun, 11 May 2025 14:18:57 +0000
+Message-ID: <406021.r2831413431@nixpkgs.nixlore.dev>
+In-Reply-To: <406021@nixpkgs.nixlore.dev>
+References: <406021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406021#pullrequestreview-2831413431
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eda2b9448d1d51084a5ddf57f9ac570e3dbdcfb7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

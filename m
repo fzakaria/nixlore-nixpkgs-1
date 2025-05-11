@@ -1,26 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-q2: disable failing tests on darwin tests
-Date: Sun, 11 May 2025 04:57:36 +0000
-Message-ID: <405998.rc2083398532@nixpkgs.nixlore.dev>
-In-Reply-To: <405998.rc2083383463@nixpkgs.nixlore.dev>
-References: <405998@nixpkgs.nixlore.dev> <405998.rc2083383463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.106 -> 0.2.107
+Date: Sun, 11 May 2025 04:59:59 +0000
+Message-ID: <405725.merged.1746939599@nixpkgs.nixlore.dev>
+In-Reply-To: <405725@nixpkgs.nixlore.dev>
+References: <405725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405998#discussion_r2083398532
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405725
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-q2/default.nix b/pkgs/development/python-modules/django-q2/default.nix
-> @@ -81,6 +81,37 @@ buildPythonPackage rec {
->    disabledTests = [
->      # requires a running mongodb
->      "test_mongo"
-> +    # flaky / timing sensitive
-> +    "test_max_rss"
-> +    "test_recycle"
-> +    "test_timeout"
-> +    # requires network access
-
-If you would prefer, I can gate these three on hostPlatform.isDarwin
+Merged into master as 0d83cba24a653ecc569c2062fceaa5a303cb3b0e.

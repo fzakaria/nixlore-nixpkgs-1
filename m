@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatty: 0.8.6 -> 0.8.7
-Date: Sun, 11 May 2025 18:21:40 +0000
-Message-ID: <406061.merged.1746987700@nixpkgs.nixlore.dev>
-In-Reply-To: <406061@nixpkgs.nixlore.dev>
-References: <406061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scipy: 1.15.2 -> 1.15.3
+Date: Sun, 11 May 2025 18:21:56 +0000
+Message-ID: <406102.merged.1746987716@nixpkgs.nixlore.dev>
+In-Reply-To: <406102@nixpkgs.nixlore.dev>
+References: <406102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406061
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406102
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eb89aae973dc9d336bb7506828ef9d08a39d574.
+Merged into staging-next as 9510bc8a06c71b0f27695e9b03adf956b6d8a262.

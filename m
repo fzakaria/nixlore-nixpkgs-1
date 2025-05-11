@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umockdev: support libudev-zero
-Date: Sun, 11 May 2025 14:46:47 +0000
-Message-ID: <406111.r2831420694@nixpkgs.nixlore.dev>
-In-Reply-To: <406111@nixpkgs.nixlore.dev>
-References: <406111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgudev: skip tests with transitional udev
+Date: Sun, 11 May 2025 14:46:58 +0000
+Message-ID: <406104.r2831420778@nixpkgs.nixlore.dev>
+In-Reply-To: <406104@nixpkgs.nixlore.dev>
+References: <406104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406111#pullrequestreview-2831420694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406104#pullrequestreview-2831420778
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

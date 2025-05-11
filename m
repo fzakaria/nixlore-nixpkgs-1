@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: add withSystemd option
-Date: Sun, 11 May 2025 14:38:29 +0000
-Message-ID: <405592.r2831418135@nixpkgs.nixlore.dev>
-In-Reply-To: <405592@nixpkgs.nixlore.dev>
-References: <405592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: add withSystemd option
+Date: Sun, 11 May 2025 14:38:38 +0000
+Message-ID: <405590.r2831418173@nixpkgs.nixlore.dev>
+In-Reply-To: <405590@nixpkgs.nixlore.dev>
+References: <405590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405592#pullrequestreview-2831418135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405590#pullrequestreview-2831418173
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

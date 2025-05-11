@@ -1,47 +1,51 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <anderson.torres.8519@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uget: remove null references, uget-integrator: use installShellFiles
-Date: Sun, 11 May 2025 20:03:31 +0000
-Message-ID: <406261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uget-integrator: use installShellFiles
+Date: Sun, 11 May 2025 20:03:32 +0000
+Message-ID: <406261.patch.d2a707506969@nixpkgs.nixlore.dev>
+In-Reply-To: <406261@nixpkgs.nixlore.dev>
+References: <406261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406261/commits/d2a7075069697e55a3d97df4f3c4fdaaa296532b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triggered by https://discourse.nixos.org/t/how-to-build-this-with-aria2/64152
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ug/uget-integrator/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406261
-base-commit: 57474f48478e3e7a3011211b695d6ffc3595809d
+diff --git a/pkgs/by-name/ug/uget-integrator/package.nix b/pkgs/by-name/ug/uget-integrator/package.nix
+index cda04712302f..507e4c45c886 100644
+--- a/pkgs/by-name/ug/uget-integrator/package.nix
++++ b/pkgs/by-name/ug/uget-integrator/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   uget,
+   python3Packages,
++  installShellFiles,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,7 +18,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0bfqwbpprxp5sy49p2hqcjdfj7zamnp2hhcnnyccffkn7pghx8pp";
+   };
+ 
+-  nativeBuildInputs = [ python3Packages.wrapPython ];
++  nativeBuildInputs = [
++    installShellFiles
++    python3Packages.wrapPython
++  ];
+ 
+   buildInputs = [
+     uget
+@@ -29,7 +33,7 @@ stdenv.mkDerivation rec {
+       substituteInPlace $f --replace "/usr" "$out"
+     done
+ 
+-    install -D -t $out/bin                                   bin/uget-integrator
++    installBin bin/uget-integrator
+     install -D -t $out/etc/opt/chrome/native-messaging-hosts conf/com.ugetdm.chrome.json
+     install -D -t $out/etc/chromium/native-messaging-hosts   conf/com.ugetdm.chrome.json
+     install -D -t $out/etc/opera/native-messaging-hosts      conf/com.ugetdm.chrome.json

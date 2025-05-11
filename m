@@ -1,48 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-bin: 1.19.2 -> 1.19.3
-Date: Sun, 11 May 2025 09:49:20 +0000
-Message-ID: <406126.patch.73161194c755@nixpkgs.nixlore.dev>
-In-Reply-To: <406126@nixpkgs.nixlore.dev>
-References: <406126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark: 3.5.4 -> 3.5.5
+Date: Sun, 11 May 2025 09:50:41 +0000
+Message-ID: <406120.c2869661358@nixpkgs.nixlore.dev>
+In-Reply-To: <406120@nixpkgs.nixlore.dev>
+References: <406120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406126/commits/73161194c7558422837237daafc4f57e3ed816f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406120#issuecomment-2869661358
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+```
+Automatic merge went well; stopped before committing as requested
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/illustris/.cache/nixpkgs-review/pr-406120/nixpkgs nixpkgs-overlays=/tmp/nix-shell-4043352-0/tmp7c_irnhk -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --meta
+--------- Impacted packages on 'x86_64-linux' ---------
+10 packages updated:
+hadoop hadoop hadoop pig python3.12-dask-yarn python3.12-skein python3.13-dask-yarn python3.13-skein spark spark (3.5.4 → 3.5.5)
 
-diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
-index 89f58628b170..f92e5d2b4908 100644
---- a/pkgs/by-name/va/vault-bin/package.nix
-+++ b/pkgs/by-name/va/vault-bin/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.19.2";
-+  version = "1.19.3";
- 
-   src =
-     let
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-11c1zmYHjefDX2bRXfFSzwzhOtAO4hbrbL9bTeAkvDM=";
--        aarch64-linux = "sha256-Y5KKw6IMNM9Zix98mRy4HNKBchGrQ3hLhWIlVZwNsK4=";
--        i686-linux = "sha256-iFldcD9Tr2oV//PhT3uvG9+xck5c5GWstbVobkyck8U=";
--        x86_64-darwin = "sha256-Z678lFCTXmbX4Dtsbrp9pwwP9Qfok01nHpet9yTbn8c=";
--        aarch64-darwin = "sha256-uKQHSekbuluRTrwWItQkAJFydsBolmLzCBQ9gMpDbt8=";
-+        x86_64-linux = "sha256-tdDMyvZHH9Lh4ZP0umGeWOQ01F4O7eq0n+8zz18/zlQ=";
-+        aarch64-linux = "sha256-WXRElEsmEQsk2CEno1oHk+e6UPcbE15uHrAgZkLS8Oc=";
-+        i686-linux = "sha256-+XDdrhHVLsaVqqYedp99uIKgfNiw7wHjZg6BTuiWAGw=";
-+        x86_64-darwin = "sha256-rXqAR/bnuwNjmt+KmbixV4RFC04ZRF9BNwM9uYYLGTI=";
-+        aarch64-darwin = "sha256-roHDJmgv8GfebhQnYeNrBc/pvwS2yoSB0YJwy/6eHVk=";
-       };
-     in
-     fetchzip {
+
+$ nix build --file /nix/store/dzdn42svsbjmkc1ydm5xjn2gbc5zy7r1-nixpkgs-review-3.2.0/lib/python3.12/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/illustris/.cache/nixpkgs-review/pr-406120/nixpkgs nixpkgs-overlays=/tmp/nix-shell-4043352-0/tmp7c_irnhk' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/illustris/.cache/nixpkgs-review/pr-406120/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-4043352-0/tmp0dd5222e.nix --argstr attrs-path /home/illustris/.cache/nixpkgs-review/pr-406120/attrs.nix
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/406120
+
+--------- Report for 'x86_64-linux' ---------
+14 packages built:
+hadoop hadoop2 hadoop_3_3 pig python312Packages.dask-yarn python312Packages.dask-yarn.dist python312Packages.skein python312Packages.skein.dist python313Packages.dask-yarn python313Packages.dask-yarn.dist python313Packages.skein python313Packages.skein.dist spark spark_3_4
+```

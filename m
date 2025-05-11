@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pynina: 0.3.5 -> 0.3.6
-Date: Sun, 11 May 2025 07:58:35 +0000
-Message-ID: <405996.merged.1746950315@nixpkgs.nixlore.dev>
-In-Reply-To: <405996@nixpkgs.nixlore.dev>
-References: <405996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yanic: 1.6.2 -> 1.7.1
+Date: Sun, 11 May 2025 08:10:11 +0000
+Message-ID: <405883.r2831301663@nixpkgs.nixlore.dev>
+In-Reply-To: <405883@nixpkgs.nixlore.dev>
+References: <405883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405996
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405883#pullrequestreview-2831301663
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71623df396a2382c096fe3c06ee938b9937aa1e8.
+Approved.
+
+LGTM
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>

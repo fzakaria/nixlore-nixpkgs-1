@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [Backport release-24.11] ci: allow running jobs locally
-Date: Sun, 11 May 2025 11:05:09 +0000
-Message-ID: <406136.c2869745724@nixpkgs.nixlore.dev>
-In-Reply-To: <406136@nixpkgs.nixlore.dev>
-References: <406136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scx.full: 1.0.11 -> 1.0.12
+Date: Sun, 11 May 2025 11:06:18 +0000
+Message-ID: <406124.r2831356243@nixpkgs.nixlore.dev>
+In-Reply-To: <406124@nixpkgs.nixlore.dev>
+References: <406124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406136#issuecomment-2869745724
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406124#pullrequestreview-2831356243
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the two failed backports of #406114 and #405943 in here as well.
+Approved.
+
+Verified new dependencies are in the change log. https://github.com/sched-ext/scx/releases/tag/v1.0.12
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocache: disable testing on Darwin due to redisTestHook not connecting
-Date: Sun, 11 May 2025 14:58:25 +0000
-Message-ID: <406045.c2869920738@nixpkgs.nixlore.dev>
-In-Reply-To: <406045@nixpkgs.nixlore.dev>
-References: <406045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanomsg: 1.1.5 -> 1.2.1
+Date: Sun, 11 May 2025 15:05:39 +0000
+Message-ID: <406055.c2869923842@nixpkgs.nixlore.dev>
+In-Reply-To: <406055@nixpkgs.nixlore.dev>
+References: <406055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406045#issuecomment-2869920738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406055#issuecomment-2869923842
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a lot of `Could not connect to Valkey at /private/tmp/nix-build-python3.13-aiocache-0.12.3.drv-0/run/redis.sock: No such file or directory` on macos 12 x86_64 during the `pytestCheckPhase` which eventually hangs.
+`criterion` fails to build for me on nixos x86_64.

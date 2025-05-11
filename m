@@ -1,12 +1,12 @@
 From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] argocd: 2.14.10 -> 2.14.11
-Date: Sat, 10 May 2025 23:58:56 +0000
-Message-ID: <402029.rc2083346851@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 00:01:13 +0000
+Message-ID: <402029.rc2083350326@nixpkgs.nixlore.dev>
 In-Reply-To: <402029.rc2072566783@nixpkgs.nixlore.dev>
 References: <402029@nixpkgs.nixlore.dev> <402029.rc2072566783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402029#discussion_r2083346851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402029#discussion_r2083350326
 X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,21 +19,20 @@ Content-Transfer-Encoding: 8bit
 >        package_url = "github.com/argoproj/argo-cd/v2/common";
 > +      kubectl_version = builtins.getEnv "KUBECTL_VERSION";
 
-having something like this
-```nix
-  ldflags =
-    let
-      packageUrl = "github.com/argoproj/argo-cd/v2/common";
-    in
-    [
-      "-s"
-      "-w"
-      "-X ${packageUrl}.version=${version}"
-      "-X ${packageUrl}.buildDate=unknown"
-      "-X ${packageUrl}.gitCommit=${src.rev}"
-      "-X ${packageUrl}.gitTag=${src.rev}"
-      "-X ${packageUrl}.gitTreeState=clean"
-      "-X ${packageUrl}.kubectlVersion=$KUBECTL_VERSION"
-    ];
-
-```
+I just tried with that:
+./result/bin/argocd version -o json --client   
+```json
+{
+  "client": {
+    "Version": "v2.14.11",
+    "BuildDate": "unknown",
+    "GitCommit": "v2.14.11",
+    "GitTag": "v2.14.11",
+    "GitTreeState": "clean",
+    "GoVersion": "go1.24.2",
+    "Compiler": "gc",
+    "Platform": "linux/amd64",
+    "KubectlVersion": "$KUBECTL_VERSION",
+    "ExtraBuildInfo": ""
+  }
+}

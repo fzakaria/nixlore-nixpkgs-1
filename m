@@ -1,26 +1,19 @@
-From: "gauravjuvekar" <gauravjuvekar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add cargo vendor filterer
-Date: Sun, 11 May 2025 20:06:25 +0000
-Message-ID: <405120.c2870130165@nixpkgs.nixlore.dev>
-In-Reply-To: <405120@nixpkgs.nixlore.dev>
-References: <405120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdf: 5.3.1 -> 5.4.0
+Date: Sun, 11 May 2025 21:54:41 +0000
+Message-ID: <405418.r2831513753@nixpkgs.nixlore.dev>
+In-Reply-To: <405418@nixpkgs.nixlore.dev>
+References: <405418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405120#issuecomment-2870130165
-X-GitHub-Login: gauravjuvekar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405418#pullrequestreview-2831513753
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64
 
-Command: `nixpkgs-review pr 405120`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-vendor-filterer
+Reviewed-by: risicle <risicle@users.noreply.github.com>

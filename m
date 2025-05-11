@@ -1,40 +1,31 @@
 From: "cy" <cy@cy7.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.rtl8821au: unstable-2024-03-16 -> unstable-2025-04-08
-Date: Sun, 11 May 2025 17:02:39 +0000
-Message-ID: <406222.patch.9fecdecb866f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.rtl8821au: fix meta.homepage
+Date: Sun, 11 May 2025 17:02:40 +0000
+Message-ID: <406222.patch.22966fa88918@nixpkgs.nixlore.dev>
 In-Reply-To: <406222@nixpkgs.nixlore.dev>
 References: <406222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406222/commits/9fecdecb866fc9aeb97047ff8c3815a8848055bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406222/commits/22966fa889182eae71feb5dbbaafcc1ae8d8b080
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/morrownr/8821au-20210708/compare/168ac48174067e17ffb9f8b15ab802f37447dacc...b90b76d30709fb82705cbc2e295a7dde9372a0a8
 ---
- pkgs/os-specific/linux/rtl8821au/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/rtl8821au/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/rtl8821au/default.nix b/pkgs/os-specific/linux/rtl8821au/default.nix
-index dacc0d1a357f..092663d7a5a1 100644
+index 092663d7a5a1..99864ce11fc0 100644
 --- a/pkgs/os-specific/linux/rtl8821au/default.nix
 +++ b/pkgs/os-specific/linux/rtl8821au/default.nix
-@@ -9,13 +9,13 @@
+@@ -62,7 +62,7 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation {
-   pname = "rtl8821au";
--  version = "${kernel.version}-unstable-2024-03-16";
-+  version = "${kernel.version}-unstable-2025-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "8821au-20210708";
--    rev = "168ac48174067e17ffb9f8b15ab802f37447dacc";
--    hash = "sha256-eB9RCoU5jg5fgZkfcef9fsQ6tyD8gTPD+wYcR6PbWNw=";
-+    rev = "b90b76d30709fb82705cbc2e295a7dde9372a0a8";
-+    hash = "sha256-rS7UXey2x00Dn9E2l5nRiVElYNKMRjIYDa+qDCGt5ac=";
-   };
- 
-   nativeBuildInputs = [
+   meta = with lib; {
+     description = "rtl8821AU and rtl8812AU chipset driver with firmware";
+-    homepage = "https://github.com/morrownr/8821au";
++    homepage = "https://github.com/morrownr/8821au-20210708";
+     license = licenses.gpl2Only;
+     platforms = lib.platforms.linux;
+     maintainers = with maintainers; [ plchldr ];

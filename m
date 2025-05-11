@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geteduroam-cli: 0.8 -> 0.10
-Date: Sun, 11 May 2025 14:19:32 +0000
-Message-ID: <406016.merged.1746973172@nixpkgs.nixlore.dev>
-In-Reply-To: <406016@nixpkgs.nixlore.dev>
-References: <406016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datadog: disable flaky tests
+Date: Sun, 11 May 2025 14:20:33 +0000
+Message-ID: <405986.r2831413814@nixpkgs.nixlore.dev>
+In-Reply-To: <405986@nixpkgs.nixlore.dev>
+References: <405986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406016
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405986#pullrequestreview-2831413814
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a99c3b8ffb74af0cc5b7987da5f14f29de4cfae3.
+Approved.
+
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

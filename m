@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hydrogram: don't use async in tests
-Date: Sun, 11 May 2025 13:38:44 +0000
-Message-ID: <406033.merged.1746970724@nixpkgs.nixlore.dev>
-In-Reply-To: <406033@nixpkgs.nixlore.dev>
-References: <406033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspectj: 1.9.22.1 -> 1.9.24
+Date: Sun, 11 May 2025 13:39:00 +0000
+Message-ID: <405669.r2831400605@nixpkgs.nixlore.dev>
+In-Reply-To: <405669@nixpkgs.nixlore.dev>
+References: <405669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406033
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405669#pullrequestreview-2831400605
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15854a2ec1023018666ce8e2cc081fa25a166cd0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

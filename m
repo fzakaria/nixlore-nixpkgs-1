@@ -1,47 +1,47 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions: fix on darwin
-Date: Sun, 11 May 2025 04:34:29 +0000
-Message-ID: <406062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] removeReferencesTo: unbreak when __structuredAttrs is enabled
+Date: Sun, 11 May 2025 04:34:30 +0000
+Message-ID: <406062.patch.262532f409d8@nixpkgs.nixlore.dev>
+In-Reply-To: <406062@nixpkgs.nixlore.dev>
+References: <406062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406062/commits/262532f409d893e2ef187972a9ef0a32b338e498
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some `__structuredAttrs` fixes that benefit both Darwin and everyone else. :)
+When `__structuredAttrs` is enabled, the `remove-references-to` script
+ends up being built with a shebang of `#!@shell@` (among other, Darwin-
+specific, breakages), as `$shell` isn't defined.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin (only `tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions`, not anything else yet)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A small interlude: the eagle-eyed stdenv knowers reading this may be
+thinking to themselves, "Doesn't stdenv set `$shell` if it's not
+defined?" This is true... *but* consider the state of this file before
+this change: it had `shell` as an argument to `mkDerivation`, and
+arguments to `mkDerivation` get defined as *Bash variables*. So, when
+stdenv was checking to see if `$shell` was defined, it was looking at
+the *Bash variable* and not the environment variable.
 ---
+ pkgs/build-support/remove-references-to/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406062
-base-commit: f6ddb809c4d68722048165cd74e3a2d63e0b9ecc
+diff --git a/pkgs/build-support/remove-references-to/default.nix b/pkgs/build-support/remove-references-to/default.nix
+index 30c79821b906..794c44572265 100644
+--- a/pkgs/build-support/remove-references-to/default.nix
++++ b/pkgs/build-support/remove-references-to/default.nix
+@@ -34,8 +34,10 @@ stdenv.mkDerivation {
+     substituteAll ${./darwin-sign-fixup.sh} $out/nix-support/setup-hooks.sh
+   '';
+ 
+-  inherit (builtins) storeDir;
+-  shell = lib.getBin shell + (shell.shellPath or "");
+-  signingUtils = if darwinCodeSign then signingUtils else null;
++  env = {
++    inherit (builtins) storeDir;
++    shell = lib.getBin shell + (shell.shellPath or "");
++  } // lib.optionalAttrs darwinCodeSign { inherit signingUtils; };
++
+   meta.mainProgram = "remove-references-to";
+ }

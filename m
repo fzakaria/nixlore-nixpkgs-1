@@ -1,17 +1,23 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/forgejo: document migration version restrictions
-Date: Sun, 11 May 2025 14:46:43 +0000
-Message-ID: <406169.c2869910652@nixpkgs.nixlore.dev>
-In-Reply-To: <406169@nixpkgs.nixlore.dev>
-References: <406169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umockdev: support libudev-zero
+Date: Sun, 11 May 2025 14:46:47 +0000
+Message-ID: <406111.r2831420694@nixpkgs.nixlore.dev>
+In-Reply-To: <406111@nixpkgs.nixlore.dev>
+References: <406111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406169#issuecomment-2869910652
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406111#pullrequestreview-2831420694
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That update could even include information on the revision which has v10.
+Changes requested.
 
-Alright, makes sense, let's do that.
+Please address some of the questions about the overall approach, instead of
+ignoring/dismissing them and further opening PRs on the same matter, just for
+other packages.
+
+See: https://github.com/NixOS/nixpkgs/pull/405551#pullrequestreview-2830873634
+See: https://github.com/NixOS/nixpkgs/pull/405551#pullrequestreview-2831000528
+See: https://github.com/NixOS/nixpkgs/pull/405583#issuecomment-2866882860

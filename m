@@ -1,141 +1,45 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sosreport: move to by-name
-Date: Sun, 11 May 2025 04:10:07 +0000
-Message-ID: <406056.patch.8e1f90866b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <406056@nixpkgs.nixlore.dev>
-References: <406056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moz-phab: 1.8.1 -> 1.9.0
+Date: Sun, 11 May 2025 04:10:22 +0000
+Message-ID: <406057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406056/commits/8e1f90866b0e5059c172e3ce9f21fa60d903626f
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406057
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../logging/sosreport/default.nix             | 47 -------------------
- pkgs/by-name/so/sosreport/package.nix         | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 47 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/logging/sosreport/default.nix
- create mode 100644 pkgs/by-name/so/sosreport/package.nix
+## Things done
 
-diff --git a/pkgs/applications/logging/sosreport/default.nix b/pkgs/applications/logging/sosreport/default.nix
-deleted file mode 100644
-index af8f7c768f2d..000000000000
---- a/pkgs/applications/logging/sosreport/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--  gettext,
--}:
--
--python3Packages.buildPythonPackage rec {
--  pname = "sosreport";
--  version = "4.9.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "sosreport";
--    repo = "sos";
--    tag = version;
--    hash = "sha256-97S8b4PfjUN8uzvp01PGCLs4J3CbwpJsgBKtY8kI0HE=";
--  };
--
--  build-system = [ python3Packages.setuptools ];
--
--  nativeBuildInputs = [
--    gettext
--  ];
--
--  dependencies = with python3Packages; [
--    packaging
--    pexpect
--    pyyaml
--  ];
--
--  # requires avocado-framework 94.0, latest version as of writing is 96.0
--  doCheck = false;
--
--  preCheck = ''
--    export PYTHONPATH=$PWD/tests:$PYTHONPATH
--  '';
--
--  pythonImportsCheck = [ "sos" ];
--
--  meta = {
--    description = "Unified tool for collecting system logs and other debug information";
--    homepage = "https://github.com/sosreport/sos";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/by-name/so/sosreport/package.nix b/pkgs/by-name/so/sosreport/package.nix
-new file mode 100644
-index 000000000000..af8f7c768f2d
---- /dev/null
-+++ b/pkgs/by-name/so/sosreport/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  gettext,
-+}:
-+
-+python3Packages.buildPythonPackage rec {
-+  pname = "sosreport";
-+  version = "4.9.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sosreport";
-+    repo = "sos";
-+    tag = version;
-+    hash = "sha256-97S8b4PfjUN8uzvp01PGCLs4J3CbwpJsgBKtY8kI0HE=";
-+  };
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  nativeBuildInputs = [
-+    gettext
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    packaging
-+    pexpect
-+    pyyaml
-+  ];
-+
-+  # requires avocado-framework 94.0, latest version as of writing is 96.0
-+  doCheck = false;
-+
-+  preCheck = ''
-+    export PYTHONPATH=$PWD/tests:$PYTHONPATH
-+  '';
-+
-+  pythonImportsCheck = [ "sos" ];
-+
-+  meta = {
-+    description = "Unified tool for collecting system logs and other debug information";
-+    homepage = "https://github.com/sosreport/sos";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41cafc4ae8cc..f9449ad34c7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12783,8 +12783,6 @@ with pkgs;
-     singularity-overriden-nixos
-     ;
- 
--  sosreport = callPackage ../applications/logging/sosreport { };
--
-   inherit (callPackages ../development/libraries/wlroots { })
-     wlroots_0_17
-     wlroots_0_18
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406057
+base-commit: cffc705037c542b713ef03f150e465c3759ac842

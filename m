@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libtorrent: 0.15.1 -> 0.15.4
-Date: Sun, 11 May 2025 04:01:25 +0000
-Message-ID: <406051.patch.70b4703609df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rtorrent: 0.15.1 -> 0.15.4
+Date: Sun, 11 May 2025 04:01:26 +0000
+Message-ID: <406051.patch.700a1e18eb0d@nixpkgs.nixlore.dev>
 In-Reply-To: <406051@nixpkgs.nixlore.dev>
 References: <406051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406051/commits/70b4703609df2fd05aea1404e8a9741df3430930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406051/commits/700a1e18eb0d6897fe1a5e8bf0f6bdd1d059e792
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/rt/rtorrent/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
-index 1b5ff8e0c9d3..1c0f49e0cb95 100644
---- a/pkgs/by-name/li/libtorrent/package.nix
-+++ b/pkgs/by-name/li/libtorrent/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
+index d2a892bde048..ad30eb71bea2 100644
+--- a/pkgs/by-name/rt/rtorrent/package.nix
++++ b/pkgs/by-name/rt/rtorrent/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  autoconf-archive,
+   autoreconfHook,
+   cppunit,
+   curl,
+@@ -17,15 +16,15 @@
+   gitUpdater,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "rakshasa-libtorrent";
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rakshasa-rtorrent";
 -  version = "0.15.1";
 +  version = "0.15.4";
  
    src = fetchFromGitHub {
      owner = "rakshasa";
-     repo = "libtorrent";
-     rev = "v${version}";
--    hash = "sha256-ejDne7vaV+GYP6M0n3VAEva4UHuxRGwfc2rgxf7U/EM=";
-+    hash = "sha256-EtT1g8fo2XRVO7pGUThoEklxpYKPI7OWwCZ2vVV73k4=";
+     repo = "rtorrent";
+-    rev = "68fdb86c723a0ae67ebaffec416af99fec41dcbc";
+-    hash = "sha256-/GWC28LsY7GcUH+SBzi01sOWVfA1lyM0r9OdUDTYbT8=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-0OnDxmfliVP3GF2xzUZkURippzCGUwLebuyjb7nz/vs=";
+   };
+ 
+   outputs = [
+@@ -38,7 +37,6 @@ stdenv.mkDerivation {
    };
  
    nativeBuildInputs = [
+-    autoconf-archive
+     autoreconfHook
+     installShellFiles
+     pkg-config
+@@ -85,4 +83,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.unix;
+     mainProgram = "rtorrent";
+   };
+-}
++})

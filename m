@@ -1,23 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-25.05] xen: 4.19.1 -> 4.19.2
-Date: Sun, 11 May 2025 02:59:34 +0000
-Message-ID: <406036.rc2083382977@nixpkgs.nixlore.dev>
-In-Reply-To: <406036.rc2083377112@nixpkgs.nixlore.dev>
-References: <406036@nixpkgs.nixlore.dev> <406036.rc2083377112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: link NixOS test
+Date: Sun, 11 May 2025 03:00:16 +0000
+Message-ID: <405931.r2831211218@nixpkgs.nixlore.dev>
+In-Reply-To: <405931@nixpkgs.nixlore.dev>
+References: <405931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406036#discussion_r2083382977
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405931#pullrequestreview-2831211218
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/xen-boot-builder.sh b/nixos/modules/virtualisation/xen-boot-builder.sh
-> @@ -89,7 +89,8 @@ EOF
->          # https://xenbits.xenproject.org/docs/unstable/misc/efi.html.
->          [ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m making Xen UKI..."
->          xenEfi=$(jq -re '."org.xenproject.bootspec.v1".xen' "$bootspecFile")
-> -        padding=$(objdump --header --section=".pad" "$xenEfi" | awk '/\.pad/ { printf("0x%016x\n", strtonum("0x"$3) + strtonum("0x"$4))};')
-> +        finalSection=$(objdump --header "$xenEfi" | tail -n 2 | head -n 1 | grep -Eo '\.[a-z]*')
+Approved.
 
-right, my bad!
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

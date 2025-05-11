@@ -1,47 +1,30 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "Fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nm-applet: fix service starting too early in some cases
-Date: Sun, 11 May 2025 22:05:17 +0000
-Message-ID: <406277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nm-applet: fix service starting too early in some cases
+Date: Sun, 11 May 2025 22:05:18 +0000
+Message-ID: <406277.patch.e9fda96c295c@nixpkgs.nixlore.dev>
+In-Reply-To: <406277@nixpkgs.nixlore.dev>
+References: <406277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406277/commits/e9fda96c295cf527761fb33a3d089424050497df
 X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On hyprland (haven't tested anywhere else), nm-applet would load too early, causing the service to fail and the tray icon not to show up. Setting the service to run after the graphical target makes it work.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/nm-applet.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406277
-base-commit: c520cc07066c915c1e9272782bebe94388cea5b0
+diff --git a/nixos/modules/programs/nm-applet.nix b/nixos/modules/programs/nm-applet.nix
+index 27a95dea57e2..285e0a896280 100644
+--- a/nixos/modules/programs/nm-applet.nix
++++ b/nixos/modules/programs/nm-applet.nix
+@@ -28,6 +28,7 @@
+       description = "Network manager applet";
+       wantedBy = [ "graphical-session.target" ];
+       partOf = [ "graphical-session.target" ];
++      after = [ "graphical-session.target" ];
+       serviceConfig.ExecStart = "${pkgs.networkmanagerapplet}/bin/nm-applet ${lib.optionalString config.programs.nm-applet.indicator "--indicator"}";
+     };
+ 

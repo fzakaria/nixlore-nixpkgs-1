@@ -1,55 +1,48 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xen: 4.19.1 -> 4.19.2
-Date: Sun, 11 May 2025 02:03:47 +0000
-Message-ID: <406036.patch.b3ea0c48e0ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/xen: dehardcode the .pad section from the UKI builder
+Date: Sun, 11 May 2025 02:03:48 +0000
+Message-ID: <406036.patch.54dadb2a6236@nixpkgs.nixlore.dev>
 In-Reply-To: <406036@nixpkgs.nixlore.dev>
 References: <406036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406036/commits/b3ea0c48e0ce0f9a4de92eb2c12664d3fd84abb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406036/commits/54dadb2a6236ecaa12d72dc8e0a5bdf96d919f84
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we won't be upgrading to 4.20 due to the release freeze, we'll
-track the 4.19 maintenance updates during the 25.05 release cycle.
+Upstream, intentionally or not, no longer appends the EFI image
+with a .pad section for us to hook the rest of the UKI to. This
+simply dehardcodes .pad from the awk script, instead using the
+very last section in the binary. (Currently .reloc)
 
-Includes patches for XSA #469. (Training Solo)
-
+Co-authored-by: Yaroslav Bolyukin <iam@lach.pw>
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/xe/xen/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ nixos/modules/virtualisation/xen-boot-builder.sh | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index e5fffebe293b..29d4c68176b2 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -6,16 +6,8 @@
+diff --git a/nixos/modules/virtualisation/xen-boot-builder.sh b/nixos/modules/virtualisation/xen-boot-builder.sh
+index 1b7c1470f6eb..f8363b337662 100755
+--- a/nixos/modules/virtualisation/xen-boot-builder.sh
++++ b/nixos/modules/virtualisation/xen-boot-builder.sh
+@@ -1,6 +1,8 @@
+ # This script is called by ./xen-dom0.nix to create the Xen boot entries.
+ # shellcheck shell=bash
  
- buildXenPackage.override { inherit python3Packages; } {
-   pname = "xen";
--  version = "4.19.1";
-+  version = "4.19.2";
-   patches = [
--    (fetchpatch {
--      url = "https://lore.kernel.org/xen-devel/e2caa6648a0b6c429349a9826d8fbc4338222482.1733766758.git.andrii.sultanov@cloud.com/raw";
--      hash = "sha256-JC1ueXuC1Jdi2gtUsjOHmTeEx56zjotMMLde5vBonxc=";
--    })
--    (fetchpatch {
--      url = "https://xenbits.xenproject.org/xsa/xsa467.patch";
--      hash = "sha256-O2IwfRo6BnXAO04xjKmOyrV6J6Q1mAVLHWNCxqIEQGU=";
--    })
-     (fetchpatch {
-       url = "https://xenbits.xenproject.org/xsa/xsa469/xsa469-4.19-01.patch";
-       hash = "sha256-YUcp9QI49RM/7WCxYzpzppv+vKtyl/NvLy6rIX5hVMw=";
-@@ -45,6 +37,6 @@ buildXenPackage.override { inherit python3Packages; } {
-       hash = "sha256-9S85nkQ9Nn0cMzyRe4KGrFUaLggVxXBeKhoFF4R0y78=";
-     })
-   ];
--  rev = "ccf400846780289ae779c62ef0c94757ff43bb60";
--  hash = "sha256-s0eCBCd6ybl+kLtXCC6E1sk++w7txXn/B/Cg5acQFfY=";
-+  rev = "f3362182e028119e5ca2ab37e5628b9fa6d21254";
-+  hash = "sha256-c6LXYJ61umJb/r5/utwBWLAfy+tIvpK7QLjI3zKfr6Y=";
- }
++export LC_ALL=C
++
+ # Handle input argument and exit if the flag is invalid. See virtualisation.xen.efi.bootBuilderVerbosity below.
+ [[ $# -ne 1 ]] && echo -e "\e[1;31merror:\e[0m xenBootBuilder must be called with exactly one verbosity argument. See the \e[1;34mvirtualisation.xen.efi.bootBuilderVerbosity\e[0m option." && exit 1
+ case "$1" in
+@@ -89,7 +91,8 @@ EOF
+         # https://xenbits.xenproject.org/docs/unstable/misc/efi.html.
+         [ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m making Xen UKI..."
+         xenEfi=$(jq -re '."org.xenproject.bootspec.v1".xen' "$bootspecFile")
+-        padding=$(objdump --header --section=".pad" "$xenEfi" | awk '/\.pad/ { printf("0x%016x\n", strtonum("0x"$3) + strtonum("0x"$4))};')
++        finalSection=$(objdump --header --wide "$xenEfi" | tail -n +6 | sort --key="4,4" | tail -n 1 | grep -Eo '\.[a-z]*')
++        padding=$(objdump --header --section="$finalSection" "$xenEfi" | awk -v section="$finalSection" '$0 ~ section { printf("0x%016x\n", and(strtonum("0x"$3) + strtonum("0x"$4) + 0xfff, compl(0xfff)))};')
+         [ "$1" = "debug" ] && echo "               - padding: $padding"
+         objcopy \
+             --add-section .config="$tmpCfg" \

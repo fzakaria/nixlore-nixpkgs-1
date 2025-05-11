@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: Set mainProgram
-Date: Sun, 11 May 2025 14:41:50 +0000
-Message-ID: <406117.merged.1746974510@nixpkgs.nixlore.dev>
-In-Reply-To: <406117@nixpkgs.nixlore.dev>
-References: <406117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-04-27 -> 0.4.0-unstable-2025-05-09
+Date: Sun, 11 May 2025 14:43:30 +0000
+Message-ID: <406186.c2869906779@nixpkgs.nixlore.dev>
+In-Reply-To: <406186@nixpkgs.nixlore.dev>
+References: <406186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406117
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406186#issuecomment-2869906779
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c61565e9c541472bb6a5e1f02ca1e58bc32db7a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406186`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- chirp
+- chirp.dist

@@ -1,61 +1,54 @@
-From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_pyzstd_0.16.2_=E2=86=92_0.17.0?=
-Date: Sun, 11 May 2025 19:19:09 +0000
-Message-ID: <406246@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: Build failure if package depends on package in git repo that uses workspace inheritance
+Date: Sun, 11 May 2025 19:20:00 +0000
+Message-ID: <406228.c2870058954@nixpkgs.nixlore.dev>
+In-Reply-To: <406228@nixpkgs.nixlore.dev>
+References: <406228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406246
-X-GitHub-Login: R1kaB3rN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406228#issuecomment-2870058954
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Not sure if this is an issue with nixpkgs. AFAICT this `lints.workspace = true` [only got added by 0.3.0](https://github.com/Jondolf/avian/blob/v0.3.0/crates/avian2d/Cargo.toml#L106), and at the same time the parent `Cargo.toml` also got a `lints` key, so it should be fine.
 
-- Unstable (25.05)
+Without using your flake, I managed to build your repo successfully:
+```ShellSession
+$ # Start a shell with rustc nightly
+$ nix shell github:nix-community/fenix/monthly#minimal.toolchain --override-input nixpkgs nixpkgs
+$ rustc --version
+rustc 1.88.0-nightly (b45dd71d1 2025-04-30)
+$ cargo build
+$ ./target/debug/rust_workspace_inheritance_test
+Hello, world!
+```
 
-### Package name
+I think you need to set your `avian2d` dependency differently so that `buildRustPackage` understands:
+```toml
+# either
+avian2d = "0.2.0"
+# or
+avian2d = { git = "https://github.com/Jondolf/avian.git", tag = "v0.2.0" }
+```
 
-pyzstd
+Because:
+> The `version` key always implies that the package is available in a registry, regardless of the presence of git or path keys.
 
-### Upstream version
+Source: https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#the-role-of-the-version-key
 
-0.17.0
+Then I get `ERROR: cargoHash or cargoSha256 is out of date`. But with these `git` dependencies (which you do not need as the dependency exists at `crates.io`, you could do:
+```nix
+cargoLock = {
+  lockFile = ./Cargo.lock;
+  outputHashes = {
+    "avian2d-0.2.0" = "sha256-12KzEOOGgW7gTU6ZMCnVcjOTTJlJNgjJTuaIJKN6ywc=";
+  };
+};
+# instead of cargoHash
+```
 
-### Nixpkgs version
+Or, instead, just use the `crates.io` dependency, and let cargo do the heavy lifting. When you don't use `git` dependencies, you can just say `cargoLock.lockFile = ./Cargo.lock;` and you never need to update any hash in `flake.nix`.
 
-0.16.2
-
-### Changelog
-
-https://github.com/Rogdham/pyzstd/compare/0.16.2...0.17.0
-
-### Additional context
-
-The new version addresses a potential memory leak, and updates the statically linked libzstd to 1.5.7.
-
-Also, similar to tomli, zstd will be a new addition to the Python standard library in 3.14 with pyzstd as the basis implementation 🥳 . If interested in the details, please see [PEP 784](https://peps.python.org/pep-0784/).
-
-### Notify maintainers
-
-@MattSturgeon @pitkling @poperigby
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/406246
+I hope I have informed you enough. Refer to the [nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#rust) for more information on how to use `buildRustPackage`.

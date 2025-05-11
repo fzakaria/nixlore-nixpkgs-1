@@ -1,19 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "no-materials" <no-materials@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopher: fix build for GCC 14
-Date: Sun, 11 May 2025 11:04:21 +0000
-Message-ID: <405905.c2869739608@nixpkgs.nixlore.dev>
-In-Reply-To: <405905@nixpkgs.nixlore.dev>
-References: <405905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mini-redis: init at 0.4.1
+Date: Sun, 11 May 2025 11:05:05 +0000
+Message-ID: <405626.rc2083489529@nixpkgs.nixlore.dev>
+In-Reply-To: <405626.rc2083291239@nixpkgs.nixlore.dev>
+References: <405626@nixpkgs.nixlore.dev> <405626.rc2083291239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405905#issuecomment-2869739608
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405626#discussion_r2083489529
+X-GitHub-Login: no-materials
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Have you tried submitting the fix upstream?
-> 
-> Yup [jgoerzen/gopher#8](https://github.com/jgoerzen/gopher/pull/8), though I thought to put it here as well
+> diff --git a/pkgs/by-name/mi/mini-redis/package.nix b/pkgs/by-name/mi/mini-redis/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    openssl
+> +  ];
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  doInstallCheck = true;
+> +  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
 
-Please link the PR in a comment next to the patch. (Or fetch the patch from the PR, but I'm not sure if unmerged PR commits are long-term stable.)
+I initially tried without setting the `versionCheckProgram`, however the following error occurs:
+```
+> versionCheckHook: /nix/store/27s8pxsggfc7r8ajw14fgq1fdaraid2v-mini-redis-0.4.1/bin/mini-redis was not found,
+ or is not an executable
+```
+[Seems like](https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook) the default is `${placeholder "out"}/bin/${pname}` .

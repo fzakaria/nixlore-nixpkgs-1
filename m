@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-psn-gui: 0.5.7 -> 0.5.8
-Date: Sun, 11 May 2025 19:12:24 +0000
-Message-ID: <406244.patch.adc03f40842d@nixpkgs.nixlore.dev>
-In-Reply-To: <406244@nixpkgs.nixlore.dev>
-References: <406244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Link to breaking changes Discourse thread in PR template
+Date: Sun, 11 May 2025 19:12:57 +0000
+Message-ID: <406213.c2870056359@nixpkgs.nixlore.dev>
+In-Reply-To: <406213@nixpkgs.nixlore.dev>
+References: <406213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406244/commits/adc03f40842d2c506212a76740eec921143bff90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406213#issuecomment-2870056359
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rusty-psn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Perhaps the thread will be uselessly noisy if every breaking change is posted there. On the other hand, perhaps it will become more useful with a more comprehensive view of breaking changes. Perhaps it will reveal that some things marked as breaking changes are in fact not: for example, "GIMP 3.0 available as `gimp3`" doesn't strike me as breaking. Maybe we will decide that some things, like "`xdragon` package has been renamed to `dragon-drop`", may not need posting (since `warnOnInstantiate` or `throw` in `pkgs/top-level/aliases.nix` will notify the affected users directly).
 
-diff --git a/pkgs/by-name/ru/rusty-psn/package.nix b/pkgs/by-name/ru/rusty-psn/package.nix
-index 1e56bdd52f9a..1c9c03a91c09 100644
---- a/pkgs/by-name/ru/rusty-psn/package.nix
-+++ b/pkgs/by-name/ru/rusty-psn/package.nix
-@@ -20,17 +20,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rusty-psn";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "RainbowCookie32";
-     repo = "rusty-psn";
-     tag = "v${version}";
--    hash = "sha256-ldGbEsKK2l7d3V7pWtDij0tS2fPrNhvxdIw8N8GvqaY=";
-+    hash = "sha256-n2h+sgqNZhFgUa4MFp501W4YPtlWN94GhP9Rlu5plBA=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-fOG01cTwbBddSKCC7YObcbxYRIs548HtPnIYF7lvKwg=";
-+  cargoHash = "sha256-ffqTzu8/ra6SwvqDne/g9EgISGlEBSleEGn6gQ/DWAY=";
- 
-   # Tests require network access
-   doCheck = false;
+This makes me think that we should actually encode the release notes in a more structured format. So not as a plain markdown document, but as a `.nix` file, where each entry can have more metadata - for example something like `breaking = true|false`. Of course this could be more fine-grained, too - describing the kinds of *significant* changes that were made.
+
+Once there is structure, we could build tooling. A simple tool could be a CI job posting to the Discourse thread when a certain type of change is merged.

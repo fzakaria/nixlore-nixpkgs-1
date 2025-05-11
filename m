@@ -1,26 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: 5.4.2 -> 5.6.7
-Date: Sun, 11 May 2025 20:00:12 +0000
-Message-ID: <406069.c2870082934@nixpkgs.nixlore.dev>
-In-Reply-To: <406069@nixpkgs.nixlore.dev>
-References: <406069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.13.1 -> 1.14.0
+Date: Sun, 11 May 2025 20:00:26 +0000
+Message-ID: <406153.merged.1746993626@nixpkgs.nixlore.dev>
+In-Reply-To: <406153@nixpkgs.nixlore.dev>
+References: <406153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406069#issuecomment-2870082934
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406153
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406069`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nchat
+Merged into master as d3c31920ffa0f248c95e703ed261b5ec23a0d3c2.

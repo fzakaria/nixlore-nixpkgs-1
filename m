@@ -1,42 +1,27 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_trayscale:_0.14.3_=E2=86=92_0.16.0?=
-Date: Sun, 11 May 2025 11:49:55 +0000
-Message-ID: <406154.patch.776f0ecd9681@nixpkgs.nixlore.dev>
-In-Reply-To: <406154@nixpkgs.nixlore.dev>
-References: <406154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/manual-nixpkgs: fix nixdoc path
+Date: Sun, 11 May 2025 11:52:19 +0000
+Message-ID: <406150.c2869785688@nixpkgs.nixlore.dev>
+In-Reply-To: <406150@nixpkgs.nixlore.dev>
+References: <406150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406154/commits/776f0ecd9681a40e0788c7c00a2fb98b7e86f0b4
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406150#issuecomment-2869785688
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trayscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Git push to origin failed for release-24.11 with exitcode 1
 
-diff --git a/pkgs/by-name/tr/trayscale/package.nix b/pkgs/by-name/tr/trayscale/package.nix
-index bd6f2f2cf1bc..6e3cf5691830 100644
---- a/pkgs/by-name/tr/trayscale/package.nix
-+++ b/pkgs/by-name/tr/trayscale/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "trayscale";
--  version = "0.14.3";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "DeedleFake";
-     repo = "trayscale";
-     tag = "v${version}";
--    hash = "sha256-HIx3icecgu29jlrHpXfIXzJAxgKSgpeGexouiL2lYB8=";
-+    hash = "sha256-Fvp75DaU/ZB4VZsUIgiSAg9eWU2JO6aGGwEYaC+VzIE=";
-   };
- 
--  vendorHash = "sha256-hFUzFjQ8LWOKifDp3FiIUwdttX0FrPpRdtWj6fqE5uQ=";
-+  vendorHash = "sha256-KC2eWO3pS8Xbq9FwWfT3bAodhxdTOzpvkBxzxPa9pUY=";
- 
-   subPackages = [ "cmd/trayscale" ];
- 
+The backport action currently fails consistently for CI related things. The log shows this:
+
+```
+git push --set-upstream origin backport-406150-to-release-24.11
+To https://github.com/NixOS/nixpkgs
+ ! [remote rejected]     backport-406150-to-release-24.11 -> backport-406150-to-release-24.11 (refusing to allow a GitHub App to create or update workflow `.github/workflows/manual-nixpkgs-v2.yml` without `workflows` permission)
+error: failed to push some refs to 'https://github.com/NixOS/nixpkgs'
+Git push to origin failed for release-24.11 with exitcode 1
+```
+
+This is odd. It seems to have come out of nowhere.

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ci: allow running jobs locally
-Date: Sun, 11 May 2025 09:26:29 +0000
-Message-ID: <404466.rc2083465149@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 09:32:34 +0000
+Message-ID: <404466.rc2083466419@nixpkgs.nixlore.dev>
 In-Reply-To: <404466.rc2083458837@nixpkgs.nixlore.dev>
 References: <404466@nixpkgs.nixlore.dev> <404466.rc2083458837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466#discussion_r2083465149
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466#discussion_r2083466419
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    parse-all() {
 > +      fd -t file -e nix -X nix-instantiate --parse >/dev/null 2>/dev/null
 
-Ah, interesting. So maybe the `-x` case is parallelized, but `-X` is not.
+Yeah. That and my gut feeling tells me that fd will result in a bigger dependency closure than findutils.

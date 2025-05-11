@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages.ghc912.{feed,xml-conduit}: fix
-Date: Sun, 11 May 2025 08:59:45 +0000
-Message-ID: <406003.c2869640679@nixpkgs.nixlore.dev>
-In-Reply-To: <406003@nixpkgs.nixlore.dev>
-References: <406003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nnd: init at 0.19
+Date: Sun, 11 May 2025 09:00:19 +0000
+Message-ID: <405806.r2830565627@nixpkgs.nixlore.dev>
+In-Reply-To: <405806@nixpkgs.nixlore.dev>
+References: <405806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406003#issuecomment-2869640679
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405806#pullrequestreview-2830565627
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

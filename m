@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.txredisapi: 1.4.9 -> 1.4.11
-Date: Sun, 11 May 2025 13:40:50 +0000
-Message-ID: <405647.merged.1746970850@nixpkgs.nixlore.dev>
-In-Reply-To: <405647@nixpkgs.nixlore.dev>
-References: <405647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spire: 1.12.0 -> 1.12.1
+Date: Sun, 11 May 2025 13:41:42 +0000
+Message-ID: <405622.r2831401366@nixpkgs.nixlore.dev>
+In-Reply-To: <405622@nixpkgs.nixlore.dev>
+References: <405622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405622#pullrequestreview-2831401366
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3ec0adb58e6ef1b784bc5a539783d22f293b52f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

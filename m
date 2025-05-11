@@ -1,136 +1,49 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llhttp: 9.2.1 -> 9.3.0
-Date: Sun, 11 May 2025 09:09:23 +0000
-Message-ID: <406115.patch.cc9c34ff0d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <406115@nixpkgs.nixlore.dev>
-References: <406115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ell: 0.76 -> 0.77, iwd: 3.6 -> 3.8
+Date: Sun, 11 May 2025 09:11:11 +0000
+Message-ID: <406116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406115/commits/cc9c34ff0d3db14f9801c6496eb4aa8b28a503a3
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406116
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llhttp/package.nix   | 20 ++++++++++++--------
- pkgs/by-name/op/opendht/package.nix  | 10 ----------
- pkgs/by-name/re/restinio/package.nix |  4 ++--
- 3 files changed, 14 insertions(+), 20 deletions(-)
+Changes:
+- https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.77
+- https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=3.8
 
-diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
-index 2b2e55df913b..e1e34082491f 100644
---- a/pkgs/by-name/ll/llhttp/package.nix
-+++ b/pkgs/by-name/ll/llhttp/package.nix
-@@ -3,19 +3,20 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  nix-update-script,
-   testers,
-   python3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llhttp";
--  version = "9.2.1";
-+  version = "9.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "llhttp";
--    rev = "release/v${finalAttrs.version}";
--    hash = "sha256-cnEp7Ds32bqu3jeUU/rqJOr/VW3KNmJU4pmNNaTpXRs=";
-+    tag = "release/v${finalAttrs.version}";
-+    hash = "sha256-VL58h8sdJIpzMiWNqTvfp8oITjb0b3X/F8ygaE9cH94=";
-   };
- 
-   outputs = [
-@@ -28,9 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    "-DBUILD_STATIC_LIBS=ON"
-+    "-DBUILD_SHARED_LIBS=ON"
-   ];
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=release/v(.+)" ];
-+  };
-   passthru.tests = {
-     inherit (python3.pkgs) aiohttp;
- 
-@@ -40,12 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Port of http_parser to llparse";
-     homepage = "https://llhttp.org/";
-     changelog = "https://github.com/nodejs/llhttp/releases/tag/release/v${finalAttrs.version}";
--    license = licenses.mit;
--    maintainers = [ ];
--    platforms = platforms.all;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aduh95 ];
-+    platforms = lib.platforms.all;
-   };
- })
-diff --git a/pkgs/by-name/op/opendht/package.nix b/pkgs/by-name/op/opendht/package.nix
-index eb6b2b8c5168..1cdbd0f17f89 100644
---- a/pkgs/by-name/op/opendht/package.nix
-+++ b/pkgs/by-name/op/opendht/package.nix
-@@ -15,7 +15,6 @@
-   llhttp,
-   openssl,
-   fmt,
--  fetchpatch2,
-   nix-update-script,
-   enableProxyServerAndClient ? false,
-   enablePushNotifications ? false,
-@@ -32,15 +31,6 @@ stdenv.mkDerivation rec {
-     hash = "sha256-WNN4aCZiJuz9CgEKIzFmy50HBj0ZL/d1uU7L518lPhk=";
-   };
- 
--  patches = lib.optionals enableProxyServerAndClient [
--    # Remove this patch when switching to using shared llhttp
--    (fetchpatch2 {
--      url = "https://github.com/savoirfairelinux/opendht/commit/2bc46e9657c94adcce2479807a0a04c2f783bd4e.patch?full_index=1";
--      hash = "sha256-znft836nPx8uvfHm0fQE9h+l5G006Im6IJOrsmElx6w=";
--      revert = true;
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-diff --git a/pkgs/by-name/re/restinio/package.nix b/pkgs/by-name/re/restinio/package.nix
-index 486fc3c9287c..e8df6bb5d625 100644
---- a/pkgs/by-name/re/restinio/package.nix
-+++ b/pkgs/by-name/re/restinio/package.nix
-@@ -46,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     [
-       expected-lite
-       fmt
--      llhttp
-       openssl
-       pcre2
-       zlib
-@@ -64,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     catch2_3
-+    llhttp
-   ];
- 
-   cmakeDir = "../dev";
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DRESTINIO_ASIO_SOURCE=${if with_boost_asio then "boost" else "standalone"}"
-     "-DRESTINIO_DEP_EXPECTED_LITE=find"
-     "-DRESTINIO_DEP_FMT=find"
--    "-DRESTINIO_DEP_LLHTTP=find"
-+    "-DRESTINIO_DEP_LLHTTP=system"
-     "-DRESTINIO_DEP_CATCH2=find"
-   ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406116
+base-commit: 2b01dbcf9184303691f0360899ea874eba8469d8

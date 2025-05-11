@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.32.3 -> 0.32.5
-Date: Sun, 11 May 2025 13:57:54 +0000
-Message-ID: <405786.r2831405330@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 13:57:59 +0000
+Message-ID: <405786.merged.1746971879@nixpkgs.nixlore.dev>
 In-Reply-To: <405786@nixpkgs.nixlore.dev>
 References: <405786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405786#pullrequestreview-2831405330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405786
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4005defdb9e8f5ea3a21fae42944965ecd1b2bed.

@@ -1,16 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzstd: 0.16.2 -> 0.17.0
-Date: Sun, 11 May 2025 22:36:48 +0000
-Message-ID: <406283.c2870256286@nixpkgs.nixlore.dev>
-In-Reply-To: <406283@nixpkgs.nixlore.dev>
-References: <406283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.13.279 -> 2.14.8
+Date: Sun, 11 May 2025 22:37:29 +0000
+Message-ID: <406096.c2870256537@nixpkgs.nixlore.dev>
+In-Reply-To: <406096@nixpkgs.nixlore.dev>
+References: <406096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#issuecomment-2870256286
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406096#issuecomment-2870256537
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @MattSturgeon @pitkling @poperigby (pyzstd)
-cc @pmiddend (typing-extensions)
+@NixOS/nixpkgs-merge-bot merge

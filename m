@@ -1,17 +1,19 @@
-From: "scraptux" <scraptux@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpc: 1.71.0 -> 1.72.0
-Date: Sun, 11 May 2025 12:35:14 +0000
-Message-ID: <406160.c2869829109@nixpkgs.nixlore.dev>
-In-Reply-To: <406160@nixpkgs.nixlore.dev>
-References: <406160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] direwolf: refactor; direwolf-unstable: init at 1.7-unstable-2025-04-29
+Date: Sun, 11 May 2025 12:38:46 +0000
+Message-ID: <406106.r2831383975@nixpkgs.nixlore.dev>
+In-Reply-To: <406106@nixpkgs.nixlore.dev>
+References: <406106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406160#issuecomment-2869829109
-X-GitHub-Login: scraptux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106#pullrequestreview-2831383975
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not need to be. The commits are just named that way because previous updates also named them `python312Packages`.
+Changes requested.
 
-What would be the correct naming? `python3Packages`?
+`versionCheckHook` should just work because `direwolf` will always display its version when calling for `--help` (which `versionCheckHook` already does) or getting the help menu after passing an invalid flag.
+
+You can also set `versionCheckProgramArg` to `version`, which *is* a command in `direwolf`, but that shouldn't be necessary either.

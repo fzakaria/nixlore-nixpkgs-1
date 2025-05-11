@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Celibistrial" <Celibistrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.openslide: 1.4.1 -> 1.4.2
-Date: Sun, 11 May 2025 06:42:12 +0000
-Message-ID: <406085.patch.7bc3114eb9d6@nixpkgs.nixlore.dev>
-In-Reply-To: <406085@nixpkgs.nixlore.dev>
-References: <406085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbfc-linux: 0.2.7 -> 0.3.15
+Date: Sun, 11 May 2025 06:51:16 +0000
+Message-ID: <406063.r2831267661@nixpkgs.nixlore.dev>
+In-Reply-To: <406063@nixpkgs.nixlore.dev>
+References: <406063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406085/commits/7bc3114eb9d6c87f2bfe257933ec89cba7709b70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406063#pullrequestreview-2831267661
+X-GitHub-Login: Celibistrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openslide/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/openslide/default.nix b/pkgs/development/python-modules/openslide/default.nix
-index 6ff373546507..12eba245ff24 100644
---- a/pkgs/development/python-modules/openslide/default.nix
-+++ b/pkgs/development/python-modules/openslide/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "openslide";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "openslide";
-     repo = "openslide-python";
-     tag = "v${version}";
--    hash = "sha256-V4vOeeXGng1zunSLbIfqbGePNkWqf0HEOyv40OVPw1Y=";
-+    hash = "sha256-iI92lsW+hshMxl2rtc3/iq0LmQBuvpwqpqJXMXcCiLc=";
-   };
- 
-   postPatch = ''
+Reviewed-by: Celibistrial <Celibistrial@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/factorio: disable builting mods introduced with Factorio Space Age
-Date: Sun, 11 May 2025 15:18:20 +0000
-Message-ID: <392183.c2869935146@nixpkgs.nixlore.dev>
-In-Reply-To: <392183@nixpkgs.nixlore.dev>
-References: <392183@nixpkgs.nixlore.dev>
+Subject: Re: Request for the committer delegation team
+Date: Sun, 11 May 2025 20:56:13 +0000
+Message-ID: <392548.c2870193480@nixpkgs.nixlore.dev>
+In-Reply-To: <392548@nixpkgs.nixlore.dev>
+References: <392548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392183#issuecomment-2869935146
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392548#issuecomment-2870193480
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try setting the package to [factorio](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=factorio) instead of factorio space age
+Committer team hat on: with the [recent team changes](https://github.com/NixOS/nixpkgs-committers/issues/50#issuecomment-2870192304) unblocking things, we hope to respond to this some time this week. Thank you for your patience, and we apologize for the radio silence thus far.

@@ -1,15 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "JustAlternate" <JustAlternate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sklearn-compat: init at 0.1.3, python3packages.imbalanced-learn: fix build
-Date: Sun, 11 May 2025 04:42:17 +0000
-Message-ID: <392405.merged.1746938537@nixpkgs.nixlore.dev>
-In-Reply-To: <392405@nixpkgs.nixlore.dev>
-References: <392405@nixpkgs.nixlore.dev>
+Subject: Re: nixos/factorio: disable builting mods introduced with Factorio Space Age
+Date: Sun, 11 May 2025 13:10:21 +0000
+Message-ID: <392183.c2869845751@nixpkgs.nixlore.dev>
+In-Reply-To: <392183@nixpkgs.nixlore.dev>
+References: <392183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392405
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392183#issuecomment-2869845751
+X-GitHub-Login: JustAlternate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac1c637cf5e2bd97a0cae55e203a9ea588ca82d9.
+This is still a problem
+
+Would it be possible to create something like this ?: 
+
+```Nix
+service.factorio.mod-list = ''
+      mods = [
+        {
+          name = "base";
+          enabled = true;
+        }
+        {
+          name = "elevated-rails";
+          enabled = false;
+        }
+        {
+          name = "quality";
+          enabled = false;
+        }
+        {
+          name = "space-age";
+          enabled = false;
+        }
+      ];
+''
+```

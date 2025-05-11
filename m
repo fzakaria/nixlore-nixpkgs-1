@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix running NixOS tests on darwin
-Date: Sun, 11 May 2025 15:16:45 +0000
-Message-ID: <405599.c2869934490@nixpkgs.nixlore.dev>
-In-Reply-To: <405599@nixpkgs.nixlore.dev>
-References: <405599@nixpkgs.nixlore.dev>
+Subject: Re: waypaper: man page uses '.gz' when it really is a text file
+Date: Sun, 11 May 2025 15:24:35 +0000
+Message-ID: <405642.c2869937832@nixpkgs.nixlore.dev>
+In-Reply-To: <405642@nixpkgs.nixlore.dev>
+References: <405642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405599#issuecomment-2869934490
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405642#issuecomment-2869937832
+X-GitHub-Login: antoniocorbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that now these 2*5 jobs really aren't present (if I didn't make some typo).
+> This issue should be filed upstream. https://github.com/anufrievroman/waypaper/blob/main/data/waypaper.1.gz
+
+OK, thanks!

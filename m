@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: use more robust directory detection in Bash scripts
-Date: Sun, 11 May 2025 14:40:35 +0000
-Message-ID: <404239.c2869905777@nixpkgs.nixlore.dev>
-In-Reply-To: <404239@nixpkgs.nixlore.dev>
-References: <404239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] haskellPackages: Stackage 23.19 -> 23.21
+Date: Sun, 11 May 2025 14:42:31 +0000
+Message-ID: <404362.c2869906423@nixpkgs.nixlore.dev>
+In-Reply-To: <404362@nixpkgs.nixlore.dev>
+References: <404362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404239#issuecomment-2869905777
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404362#issuecomment-2869906423
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "check shell" failures probably need a rebase on latest master.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/packaging-prebuilt-haskell-binaries/64031/15

@@ -1,89 +1,66 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/dotool: init module
-Date: Sun, 11 May 2025 20:29:10 +0000
-Message-ID: <406262.patch.2907c4e782de@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/dotool: add test
+Date: Sun, 11 May 2025 20:29:11 +0000
+Message-ID: <406262.patch.656bd5265f97@nixpkgs.nixlore.dev>
 In-Reply-To: <406262@nixpkgs.nixlore.dev>
 References: <406262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406262/commits/2907c4e782de6db7e117cb3cae855fe999ea1ae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406262/commits/656bd5265f9735acddc90ca96ff8f8b90411129f
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/programs/dotool.nix             | 33 +++++++++++++++++++
- pkgs/by-name/do/dotool-udev-rules/package.nix |  6 +++-
- 3 files changed, 39 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/programs/dotool.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/dotool.nix    | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 nixos/tests/dotool.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5326f1b216d5..c903398d2a89 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -197,6 +197,7 @@
-   ./programs/digitalbitbox/default.nix
-   ./programs/direnv.nix
-   ./programs/dmrconfig.nix
-+  ./programs/dotool.nix
-   ./programs/droidcam.nix
-   ./programs/dublin-traceroute.nix
-   ./programs/ecryptfs.nix
-diff --git a/nixos/modules/programs/dotool.nix b/nixos/modules/programs/dotool.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a50c15852666..21b13908d1e3 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -456,6 +456,7 @@ in
+   dokuwiki = runTest ./dokuwiki.nix;
+   dolibarr = runTest ./dolibarr.nix;
+   domination = runTest ./domination.nix;
++  dotool = runTest ./dotool.nix;
+   dovecot = runTest ./dovecot.nix;
+   drawterm = discoverTests (import ./drawterm.nix);
+   draupnir = runTest ./matrix/draupnir.nix;
+diff --git a/nixos/tests/dotool.nix b/nixos/tests/dotool.nix
 new file mode 100644
-index 000000000000..e8fd29c8e507
+index 000000000000..982f8d2b9b3a
 --- /dev/null
-+++ b/nixos/modules/programs/dotool.nix
-@@ -0,0 +1,33 @@
++++ b/nixos/tests/dotool.nix
+@@ -0,0 +1,28 @@
++{ lib, ... }:
 +{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
-+
-+let
-+  cfg = config.programs.dotool;
-+in
-+{
++  name = "dotool";
 +  meta.maintainers = with lib.maintainers; [ dtomvan ];
 +
-+  options.programs.dotool = {
-+    enable = lib.mkEnableOption "Simulate keyboard/mouse with dotool";
-+    allowedUsers = lib.mkOption {
-+      description = "List of users which are allowed to use dotool without root permissions";
-+      type = with lib.types; listOf (passwdEntry str);
-+      default = [ ];
-+      example = [ "alice" ];
++  enableOCR = true;
++
++  nodes.machine = {
++    imports = [ ./common/user-account.nix ];
++
++    programs.dotool = {
++      enable = true;
++      allowedUsers = [ "alice" ];
 +    };
++
++    services.getty.autologinUser = "alice";
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    hardware.uinput.enable = true;
-+    environment.systemPackages = [ pkgs.dotool ];
-+    services.udev.packages = [ pkgs.dotool-udev-rules ];
-+    # in theory the dotool-udev-rules allows any user in input to use rootless
-+    # dotool, but in practice is the /dev/uinput gated behind the uinput group
-+    users.groups.input.members = cfg.allowedUsers;
-+    users.groups.uinput.members = cfg.allowedUsers;
-+  };
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_text("alice")
++    machine.succeed("echo 'type echo \"Hello world\" > /tmp/output' | sudo -u alice -i dotool")
++    machine.succeed("echo 'key enter' | sudo -u alice -i dotool")
++    machine.wait_until_succeeds("grep -F 'Hello world' /tmp/output")
++  '';
 +}
-diff --git a/pkgs/by-name/do/dotool-udev-rules/package.nix b/pkgs/by-name/do/dotool-udev-rules/package.nix
-index a44d1f98b309..9af1c4ea531d 100644
---- a/pkgs/by-name/do/dotool-udev-rules/package.nix
-+++ b/pkgs/by-name/do/dotool-udev-rules/package.nix
-@@ -4,7 +4,11 @@
- }:
- 
- ## Usage
--# In NixOS, set programs.dotool.enable = true;
-+# In NixOS, set:
-+# programs.dotool = {
-+#   enable = true;
-+#   allowedUsers = [ "alice" ];
-+# };
- 
- stdenv.mkDerivation {
-   pname = "dotool-udev-rules";

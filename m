@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/nix-parse-v2: also check parseability with Nix 2.3
-Date: Sat, 10 May 2025 20:38:05 +0000
-Message-ID: <398122.closed.1746909485@nixpkgs.nixlore.dev>
-In-Reply-To: <398122@nixpkgs.nixlore.dev>
-References: <398122@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: libglvnd vs libGL vs libGLX vs libGLU vs mesa
+Date: Sun, 11 May 2025 14:11:30 +0000
+Message-ID: <398473.c2869890701@nixpkgs.nixlore.dev>
+In-Reply-To: <398473@nixpkgs.nixlore.dev>
+References: <398473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398122
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398473#issuecomment-2869890701
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If I were to write documentation for this, where would I do it? Add a new section in the Nixpkgs manual? If so, under which section?

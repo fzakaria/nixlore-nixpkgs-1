@@ -1,27 +1,19 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsnip: init at 0.1.1
-Date: Sun, 11 May 2025 11:02:06 +0000
-Message-ID: <405966.rc2083488185@nixpkgs.nixlore.dev>
-In-Reply-To: <405966.rc2083301611@nixpkgs.nixlore.dev>
-References: <405966@nixpkgs.nixlore.dev> <405966.rc2083301611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher: fix build for GCC 14
+Date: Sun, 11 May 2025 11:04:21 +0000
+Message-ID: <405905.c2869739608@nixpkgs.nixlore.dev>
+In-Reply-To: <405905@nixpkgs.nixlore.dev>
+References: <405905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405966#discussion_r2083488185
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405905#issuecomment-2869739608
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitsnip/package.nix b/pkgs/by-name/gi/gitsnip/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "version";
-> +  doInstallCheck = true;
-> +
-> +  meta = {
-> +    description = " A CLI tool to download specific folders from a git repository";
+> > Have you tried submitting the fix upstream?
+> 
+> Yup [jgoerzen/gopher#8](https://github.com/jgoerzen/gopher/pull/8), though I thought to put it here as well
 
-Good catch. Fixed.
+Please link the PR in a comment next to the patch. (Or fetch the patch from the PR, but I'm not sure if unmerged PR commits are long-term stable.)

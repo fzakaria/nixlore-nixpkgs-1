@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q2pro: 0-unstable-2025-04-27 -> 0-unstable-2025-05-03
-Date: Sun, 11 May 2025 07:25:43 +0000
-Message-ID: <405852.c2869601944@nixpkgs.nixlore.dev>
-In-Reply-To: <405852@nixpkgs.nixlore.dev>
-References: <405852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: allow nix-output-monitor to be optional
+Date: Sun, 11 May 2025 07:27:33 +0000
+Message-ID: <405648.r2831287059@nixpkgs.nixlore.dev>
+In-Reply-To: <405648@nixpkgs.nixlore.dev>
+References: <405648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405852#issuecomment-2869601944
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405648#pullrequestreview-2831287059
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Changes requested.
+
+I would not do that and remove it completely. I would also remove the part that update the path with the wrapper.
+
+This way, we make it optional only if those dependencies are found (nvd, nom) by nh.

@@ -1,29 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.wgpu-py: 0.21.1 -> 0.22.2
-Date: Sun, 11 May 2025 04:04:46 +0000
-Message-ID: <402163.rc2083389967@nixpkgs.nixlore.dev>
-In-Reply-To: <402163.patch.cbec98198257@nixpkgs.nixlore.dev>
-References: <402163@nixpkgs.nixlore.dev> <402163.patch.cbec98198257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.22.1791 -> 0.22.1887
+Date: Sun, 11 May 2025 04:33:09 +0000
+Message-ID: <402323.merged.1746937989@nixpkgs.nixlore.dev>
+In-Reply-To: <402323@nixpkgs.nixlore.dev>
+References: <402323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402163#discussion_r2083389967
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402323
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-> @@ -27,24 +27,26 @@
-> [...]
-> +  pypng,
->    pytest,
->    ruff,
->    trio,
->  
->    # passthru
-> -  wgpu-py,
-> +  pkgs,
-
-```suggestion
-  runCommandNoCC
-```
+Merged into master as c293ff5520146b10798c8be2634fb1824d1680b3.

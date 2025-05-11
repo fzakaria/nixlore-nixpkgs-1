@@ -1,26 +1,37 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.phonopy: 2.37.0 -> 2.38.2
+Subject: [PATCH 0/1] python3Packages.aioopenssl: disable failing network tests
 Date: Sun, 11 May 2025 02:51:35 +0000
-Message-ID: <406043@nixpkgs.nixlore.dev>
+Message-ID: <406044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406043
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406044
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Hydra: https://hydra.nixos.org/build/296397620
+
+Building was failing in Hydra under Darwin when `test_renegotiate` failed with "address in use". Other tests were found to fail under the sandbox.
+
+Fixes:
+1. Disable `test_renegotiate` on Darwin
+2. Enable `__darwinAllowLocalNetworking`
+3. Modernize derivation
+
+ZHF: #403336
 
 ## Things done
 
 - Built on platform(s)
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = relaxed`
   - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
+- [x] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -31,7 +42,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -41,5 +52,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/406043
-base-commit: 677bab0a617334187b10d9382566abba9a175ef1
+GitHub: https://github.com/NixOS/nixpkgs/pull/406044
+base-commit: fd3e85686bd3b27332a61055fd8ff7a569791761

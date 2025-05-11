@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sladeUnstable: 3.2.6-unstable-2024-11-26 -> 3.2.7-unstable-2025-04-22
-Date: Sun, 11 May 2025 07:07:57 +0000
-Message-ID: <403176.c2869545936@nixpkgs.nixlore.dev>
-In-Reply-To: <403176@nixpkgs.nixlore.dev>
-References: <403176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyvex: 9.2.152 -> 9.2.153
+Date: Sun, 11 May 2025 07:45:24 +0000
+Message-ID: <403525.closed.1746949524@nixpkgs.nixlore.dev>
+In-Reply-To: <403525@nixpkgs.nixlore.dev>
+References: <403525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403176#issuecomment-2869545936
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, it doesn't compile with `sfml`. The stable package has done the same thing, see https://github.com/NixOS/nixpkgs/pull/375215#issuecomment-2764676592.
+Closed without merging.

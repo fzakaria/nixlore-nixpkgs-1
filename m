@@ -1,30 +1,47 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] direwolf: add meta.mainProgram
-Date: Sun, 11 May 2025 08:05:12 +0000
-Message-ID: <406106.patch.dd9b2be8ea06@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] direwolf: add versionCheckHook
+Date: Sun, 11 May 2025 08:05:13 +0000
+Message-ID: <406106.patch.d7fbda50e00b@nixpkgs.nixlore.dev>
 In-Reply-To: <406106@nixpkgs.nixlore.dev>
 References: <406106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106/commits/dd9b2be8ea067a2357b20faef7c210bf35e2ec8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106/commits/d7fbda50e00b1b34f1ddcd4dee46afcaa62eb206
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/direwolf/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/di/direwolf/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/di/direwolf/package.nix b/pkgs/by-name/di/direwolf/package.nix
-index 0413e7ea9963..348a1d65cc41 100644
+index 348a1d65cc41..b25d6eed655f 100644
 --- a/pkgs/by-name/di/direwolf/package.nix
 +++ b/pkgs/by-name/di/direwolf/package.nix
-@@ -90,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -16,6 +16,7 @@
+   espeak,
+   udev,
+   udevCheckHook,
++  versionCheckHook,
+   nix-update-script,
+   extraScripts ? false,
+ }:
+@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+       perl
+       espeak
+     ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   preConfigure = lib.optionals (!extraScripts) ''
+     echo "" > scripts/CMakeLists.txt
+@@ -85,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doInstallCheck = true;
+ 
++  versionCheckProgramArg = [ "-u" ];
++
+   passthru.updateScript = nix-update-script { };
+ 
    meta = {
-     description = "Soundcard Packet TNC, APRS Digipeater, IGate, APRStt gateway";
-     homepage = "https://github.com/wb2osz/direwolf/";
-+    mainProgram = "direwolf";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [

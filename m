@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openssl: 3.4.1 -> 3.5.0
-Date: Sun, 11 May 2025 02:20:47 +0000
-Message-ID: <397123.c2869351875@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 16:27:30 +0000
+Message-ID: <397123.c2869967409@nixpkgs.nixlore.dev>
 In-Reply-To: <397123@nixpkgs.nixlore.dev>
 References: <397123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397123#issuecomment-2869351875
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397123#issuecomment-2869967409
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could introduce this package without making it the default for now.
+@mweinelt thanks for the ping. I took a look what others do with OpenSSL 3.5. It's already running for some weeks in Arch Linux I saw. Therefore I no longer have objections here. Let's give this a try as new default IMHO.

@@ -1,43 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jikken: 0.8.1 -> 0.8.2
-Date: Sun, 11 May 2025 16:16:06 +0000
-Message-ID: <406211.patch.a7de281e8a59@nixpkgs.nixlore.dev>
-In-Reply-To: <406211@nixpkgs.nixlore.dev>
-References: <406211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/forgejo: document migration version restrictions
+Date: Sun, 11 May 2025 16:18:45 +0000
+Message-ID: <406169.rc2083564919@nixpkgs.nixlore.dev>
+In-Reply-To: <406169.rc2083561011@nixpkgs.nixlore.dev>
+References: <406169@nixpkgs.nixlore.dev> <406169.rc2083561011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406211/commits/a7de281e8a59b9ceb14a57eefb38146fa65b44eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406169#discussion_r2083564919
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jikken/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/forgejo.md b/nixos/modules/services/misc/forgejo.md
+> @@ -24,6 +24,40 @@ Both modules and projects are likely to diverge further with each release.
+> [...]
+> +NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/3bb45b041e7147e2fd2daf689e26a1f970a55d65.tar.gz" \
+> +  nixos-rebuild switch
+> +```
+> +
+> +If using a _flake_ for the NixOS configuration, replace the input:
+> +
+> +```sh
+> +nixos-rebuild switch \
 
-diff --git a/pkgs/by-name/ji/jikken/package.nix b/pkgs/by-name/ji/jikken/package.nix
-index c75aaddbe037..414fdbf372a0 100644
---- a/pkgs/by-name/ji/jikken/package.nix
-+++ b/pkgs/by-name/ji/jikken/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "jikken";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "jikkenio";
-     repo = "jikken";
-     rev = "v${version}";
--    hash = "sha256-WJxrCCDe39RYwHb+zbr7ugFsFsP5Uc/arw3s6USQoN4=";
-+    hash = "sha256-8A9b9Ms/unv+qQRd5jiTV/6SJa6ZYLsE0fK97ohacPI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-8GulTGiXMgG0ysrRwv5CbS3AKCM3FpieNiJW2pZnEx4=";
-+  cargoHash = "sha256-nwFTKol5phXFuDzAcnPoFq8UrrqMDE6NuitpXE5qJwU=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+> I personally still feel like having a marked-insecure transition package would be the easiest
+
+Easiest for the user, probably yes, but from a maintainers point of view I get why they don't want to keep an old package possibly indefinitely.
+
+> This would downgrade/upgrade the whole system right
+
+Yes.
+
+> Those would break badly
+
+That's why, with these things, it's always good practice to keep good backups. We could mention it again in the docs, like "Before proceeding, please make a backup of your existing Gitea installation".
+
+> I think the preferred way to do this would be to build only forgejo from that old revision
+
+For a flake, you could add a second nixpkgs input, then specify `services.forgejo.package = inputs.nixpkgs-forgejo-10.legacyPackages.${pkgs.stdenv.hostPlatform.system}.forgejo;`.
+
+For non-flake, you'd need to probably use `npins` or:
+```nix
+{ pkgs, ... }:
+let
+  nixpkgs-forgejo-10 = import (pkgs.fetchFromGitHub {
+    owner = "NixOS";
+    repo = "nixpkgs";
+    rev = "3bb45b041e7147e2fd2daf689e26a1f970a55d65";
+    hash = "sha256-8JL5NI9eUcGzzbR/ARkrG81WLwndoxqI650mA/4rUGI=";
+  }) {};
+in
+{
+  services.forgejo.package = nixpkgs-forgejo-10.forgejo;
+}
+```
+
+Should it be documented like that?

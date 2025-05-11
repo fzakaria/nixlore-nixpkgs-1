@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicy-parser-generator: 1.12.0 -> 1.13.0
-Date: Sun, 11 May 2025 09:37:22 +0000
-Message-ID: <406110.c2869656690@nixpkgs.nixlore.dev>
-In-Reply-To: <406110@nixpkgs.nixlore.dev>
-References: <406110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prrte: 3.0.9 -> 3.0.10
+Date: Sun, 11 May 2025 09:42:38 +0000
+Message-ID: <406067.c2869658559@nixpkgs.nixlore.dev>
+In-Reply-To: <406067@nixpkgs.nixlore.dev>
+References: <406067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406110#issuecomment-2869656690
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406067#issuecomment-2869658559
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@ofborg test slurm

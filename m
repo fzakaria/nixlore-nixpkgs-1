@@ -1,45 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <emery@slow.janky.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: add withSystemd option
-Date: Sun, 11 May 2025 07:39:58 +0000
-Message-ID: <406099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: add withSystemd option
+Date: Sun, 11 May 2025 07:39:59 +0000
+Message-ID: <406099.patch.4d9a63cbb0d3@nixpkgs.nixlore.dev>
+In-Reply-To: <406099@nixpkgs.nixlore.dev>
+References: <406099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406099/commits/4d9a63cbb0d3696b4d9f96ce37e0ada221572cc1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/generic.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406099
-base-commit: 2b01dbcf9184303691f0360899ea874eba8469d8
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 3360b2cc7319..c12179585810 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -35,6 +35,7 @@ let
+       kernel ? null,
+       kernelModuleMakeFlags ? [ ],
+       enablePython ? true,
++      withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+       ...
+     }@outerArgs:
+ 
+@@ -123,13 +124,15 @@ let
+           substituteInPlace ./udev/vdev_id \
+             --replace-fail "PATH=/bin:/sbin:/usr/bin:/usr/sbin" \
+              "PATH=${
+-               makeBinPath [
+-                 coreutils
+-                 gawk
+-                 gnused
+-                 gnugrep
+-                 systemd
+-               ]
++               makeBinPath (
++                 [
++                   coreutils
++                   gawk
++                   gnused
++                   gnugrep
++                 ]
++                 ++ optional withSystemd systemd
++               )
+              }"
+ 
+           substituteInPlace ./config/zfs-build.m4 \
+@@ -183,9 +186,9 @@ let
+           "--libexecdir=$(out)/libexec"
+           "--sysconfdir=/etc"
+           "--localstatedir=/var"
+-          "--enable-systemd"
+           "--enable-pam"
+         ]
++        ++ optional withSystemd "--enable-systemd"
+         ++ optionals buildKernel (
+           [
+             "--with-linux=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source"
+@@ -278,6 +281,7 @@ let
+         ) innerArgs;
+ 
+         inherit tests;
++        features = { inherit withSystemd; };
+       };
+ 
+       meta = {

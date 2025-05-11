@@ -1,39 +1,37 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ncftp: remove with lib
-Date: Sun, 11 May 2025 04:42:38 +0000
-Message-ID: <406064.patch.6505c34bdaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ncftp: 3.2.7 -> 3.3.0
+Date: Sun, 11 May 2025 04:42:39 +0000
+Message-ID: <406064.patch.65c3cee0cadf@nixpkgs.nixlore.dev>
 In-Reply-To: <406064@nixpkgs.nixlore.dev>
 References: <406064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406064/commits/6505c34bdaafb1a86d9fcf7ba81291b92116c52f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406064/commits/65c3cee0cadf234a284ac19fc385721f5157181f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nc/ncftp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/nc/ncftp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/nc/ncftp/package.nix b/pkgs/by-name/nc/ncftp/package.nix
-index 9ed5733d8925..b7d7ed2c27ac 100644
+index b7d7ed2c27ac..85146b1b2527 100644
 --- a/pkgs/by-name/nc/ncftp/package.nix
 +++ b/pkgs/by-name/nc/ncftp/package.nix
-@@ -53,12 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "--mandir=$(out)/share/man/"
-   ];
+@@ -8,11 +8,11 @@
  
--  meta = with lib; {
-+  meta = {
-     description = "Command line FTP (File Transfer Protocol) client";
-     homepage = "https://www.ncftp.com/ncftp/";
--    maintainers = with maintainers; [ bjornfor ];
--    platforms = platforms.unix;
--    license = licenses.clArtistic;
-+    maintainers = with lib.maintainers; [ bjornfor ];
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.clArtistic;
-     mainProgram = "ncftp";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ncftp";
+-  version = "3.2.7";
++  version = "3.3.0";
+ 
+   src = fetchurl {
+-    url = "https://www.ncftp.com/public_ftp/ncftp/ncftp-${finalAttrs.version}-src.tar.xz";
+-    hash = "sha256-1BxcTWYUqOri7U5NetprbTr8yftlpO2bhxE0S+8k9+g=";
++    url = "https://www.ncftp.com/public_ftp/ncftp/ncftp-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-eSD4hMKtr8gsjkHEbW89ImmHhcez9W9Wd6jVyGY5Y4Y=";
    };
- })
+ 
+   buildInputs = [ ncurses ];

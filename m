@@ -1,15 +1,15 @@
-From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Millennium
-Date: Thu, 08 May 2025 20:47:00 +0000
-Message-ID: <325142.c2864276141@nixpkgs.nixlore.dev>
-In-Reply-To: <325142@nixpkgs.nixlore.dev>
-References: <325142@nixpkgs.nixlore.dev>
+Subject: Re: linux-rpi: 6.6 kernel causes boot loop on Raspberry Pi 4
+Date: Sun, 11 May 2025 15:02:20 +0000
+Message-ID: <325473.c2869922419@nixpkgs.nixlore.dev>
+In-Reply-To: <325473@nixpkgs.nixlore.dev>
+References: <325473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325142#issuecomment-2864276141
-X-GitHub-Login: Sk7Str1p3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325473#issuecomment-2869922419
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kinda abandoned packaging due to other projects but now I can continue. I will create new fork (or rather clean repository) (because I experienced some bugs then building on master )and if you want to help please open PR
+Closing, as the issue seems to be resolved.

@@ -1,74 +1,106 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixpkgs-manual: do not use underscores in identifiers
-Date: Sun, 11 May 2025 19:48:46 +0000
-Message-ID: <406256.patch.060dc1a44303@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixpkgs-manual: enable python code block formatting with ruff
+Date: Sun, 11 May 2025 19:48:47 +0000
+Message-ID: <406256.patch.976fba544ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <406256@nixpkgs.nixlore.dev>
 References: <406256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406256/commits/060dc1a44303b52e8777901ed72abfee8e77d945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406256/commits/976fba544ac216c4421ce936a4821c9416cede8b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commands:
-
-```
-redirects rename-identifier module-system-lib-evalModules-return-value-_configurationClass module-system-lib-evalModules-return-value--configurationClass
-redirects rename-identifier module-system-lib-evalModules-return-value-_module module-system-lib-evalModules-return-value--module
-redirects rename-identifier module-system-lib-evalModules-return-value-_type module-system-lib-evalModules-return-value--type
-```
 ---
- doc/module-system/module-system.chapter.md | 6 +++---
- doc/redirects.json                         | 9 ++++++---
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ doc/languages-frameworks/python.section.md | 15 +++++++++------
+ doc/packages/python-tree-sitter.section.md |  2 +-
+ doc/tests/check-nix-code-blocks.nix        |  2 ++
+ doc/tests/mdcr-config.toml                 |  4 ++++
+ 4 files changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
-index 0c91012eebb4..bd293a3149a8 100644
---- a/doc/module-system/module-system.chapter.md
-+++ b/doc/module-system/module-system.chapter.md
-@@ -102,16 +102,16 @@ The real work of module evaluation happens while computing the values in `config
- If you do reference multiple `config` (or `options`) from before and after `extendModules`, evaluation performance is the same as with multiple `evalModules` invocations, because the new modules' ability to override existing configuration fundamentally requires constructing a new `config` and `options` fixpoint.
- :::
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index e048fe939313..35cf990ede34 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -708,8 +708,9 @@ Sometimes, we have a script whose header looks like this:
+ ```python
+ #!/usr/bin/env python3
+ import numpy as np
+-a = np.array([1,2])
+-b = np.array([3,4])
++
++a = np.array([1, 2])
++b = np.array([3, 4])
+ print(f"The dot product of {a} and {b} is: {np.dot(a, b)}")
+ ```
  
--#### `_module` {#module-system-lib-evalModules-return-value-_module}
-+#### `_module` {#module-system-lib-evalModules-return-value--module}
+@@ -730,8 +731,9 @@ without that bit of knowledge. That can be done by using `nix-shell` as a
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i python3 -p "python3.withPackages(ps: [ ps.numpy ])"
+ import numpy as np
+-a = np.array([1,2])
+-b = np.array([3,4])
++
++a = np.array([1, 2])
++b = np.array([3, 4])
+ print(f"The dot product of {a} and {b} is: {np.dot(a, b)}")
+ ```
  
- A portion of the configuration tree which is elided from `config`.
+@@ -760,8 +762,9 @@ can make it fully reproducible by pinning the `nixpkgs` import:
+ #!nix-shell -i python3 -p "python3.withPackages (ps: [ ps.numpy ])"
+ #!nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/e51209796c4262bfb8908e3d6d72302fe4e96f5f.tar.gz
+ import numpy as np
+-a = np.array([1,2])
+-b = np.array([3,4])
++
++a = np.array([1, 2])
++b = np.array([3, 4])
+ print(f"The dot product of {a} and {b} is: {np.dot(a, b)}")
+ ```
  
- <!-- TODO: when markdown migration is complete, make _module docs visible again and reference _module docs. Maybe move those docs into this chapter? -->
+diff --git a/doc/packages/python-tree-sitter.section.md b/doc/packages/python-tree-sitter.section.md
+index 6ccaa31a6283..5c4c2426c027 100644
+--- a/doc/packages/python-tree-sitter.section.md
++++ b/doc/packages/python-tree-sitter.section.md
+@@ -44,7 +44,7 @@ tree = parser.parse(
+           println!("Hello, world!");
+         }
+         """,
+-        "utf8"
++        "utf8",
+     )
+ )
  
--#### `_type` {#module-system-lib-evalModules-return-value-_type}
-+#### `_type` {#module-system-lib-evalModules-return-value--type}
+diff --git a/doc/tests/check-nix-code-blocks.nix b/doc/tests/check-nix-code-blocks.nix
+index 5ec934f6bba8..774cf1c005c5 100644
+--- a/doc/tests/check-nix-code-blocks.nix
++++ b/doc/tests/check-nix-code-blocks.nix
+@@ -2,6 +2,7 @@
+   runCommand,
+   markdown-code-runner,
+   nixfmt-rfc-style,
++  ruff,
+ }:
  
- A nominal type marker, always `"configuration"`.
- 
--#### `class` {#module-system-lib-evalModules-return-value-_configurationClass}
-+#### `class` {#module-system-lib-evalModules-return-value--configurationClass}
- 
- The [`class` argument](#module-system-lib-evalModules-param-class).
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 4c243c6cc852..263c61571887 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -391,13 +391,16 @@
-   "module-system-lib-evalModules-return-value-extendModules": [
-     "index.html#module-system-lib-evalModules-return-value-extendModules"
-   ],
--  "module-system-lib-evalModules-return-value-_module": [
-+  "module-system-lib-evalModules-return-value--module": [
-+    "index.html#module-system-lib-evalModules-return-value--module",
-     "index.html#module-system-lib-evalModules-return-value-_module"
-   ],
--  "module-system-lib-evalModules-return-value-_type": [
-+  "module-system-lib-evalModules-return-value--type": [
-+    "index.html#module-system-lib-evalModules-return-value--type",
-     "index.html#module-system-lib-evalModules-return-value-_type"
-   ],
--  "module-system-lib-evalModules-return-value-_configurationClass": [
-+  "module-system-lib-evalModules-return-value--configurationClass": [
-+    "index.html#module-system-lib-evalModules-return-value--configurationClass",
-     "index.html#module-system-lib-evalModules-return-value-_configurationClass"
-   ],
-   "part-stdenv": [
+ runCommand "manual_check-nix-code-blocks"
+@@ -9,6 +10,7 @@ runCommand "manual_check-nix-code-blocks"
+     nativeBuildInputs = [
+       markdown-code-runner
+       nixfmt-rfc-style
++      ruff
+     ];
+   }
+   ''
+diff --git a/doc/tests/mdcr-config.toml b/doc/tests/mdcr-config.toml
+index 489049f648f0..aac61be733f0 100644
+--- a/doc/tests/mdcr-config.toml
++++ b/doc/tests/mdcr-config.toml
+@@ -1,3 +1,7 @@
+ [presets.nixfmt]
+ language = "nix"
+ command = ["nixfmt"]
++
++[presets.ruff]
++language = "python"
++command = ["ruff", "format", "-"]

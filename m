@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rezarajan" <rezarajan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: added .desktop file
-Date: Sat, 10 May 2025 23:10:59 +0000
-Message-ID: <403012.c2869208687@nixpkgs.nixlore.dev>
-In-Reply-To: <403012@nixpkgs.nixlore.dev>
-References: <403012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder: 5.2.0 -> 5.4.0
+Date: Sun, 11 May 2025 01:10:34 +0000
+Message-ID: <402864.c2869301801@nixpkgs.nixlore.dev>
+In-Reply-To: <402864@nixpkgs.nixlore.dev>
+References: <402864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403012#issuecomment-2869208687
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402864#issuecomment-2869301801
+X-GitHub-Login: rezarajan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes sense to install an icon. I can see multiple candidates in src.
+> v5.5.1 is already here: https://git.dec05eba.com/gpu-screen-recorder/tag/?h=5.5.1
+
+Updated to 5.5.2

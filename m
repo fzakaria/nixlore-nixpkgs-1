@@ -1,49 +1,125 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "thtrf" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eloquent: init at 1.2
-Date: Sun, 11 May 2025 23:54:58 +0000
-Message-ID: <406301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eloquent: init at 1.2
+Date: Sun, 11 May 2025 23:54:59 +0000
+Message-ID: <406301.patch.acc13227f63a@nixpkgs.nixlore.dev>
+In-Reply-To: <406301@nixpkgs.nixlore.dev>
+References: <406301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406301/commits/acc13227f63ae0f864ca1366572536b906170575
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sonnyp/Eloquent
-
-Proofreading software for English, Spanish, French, German, and more than 20 other languages
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/el/eloquent/package.nix | 100 +++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/el/eloquent/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406301
-base-commit: 400ae9b325aa2322c319e51fc8598806f10e4fb9
+diff --git a/pkgs/by-name/el/eloquent/package.nix b/pkgs/by-name/el/eloquent/package.nix
+new file mode 100644
+index 000000000000..f3364611b620
+--- /dev/null
++++ b/pkgs/by-name/el/eloquent/package.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  glib,
++  gjs,
++  ninja,
++  gtk4,
++  gsettings-desktop-schemas,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  gobject-introspection,
++  glib-networking,
++  pkg-config,
++  libadwaita,
++  appstream,
++  blueprint-compiler,
++  gettext,
++  libportal-gtk4,
++  languagetool,
++  libsoup_3,
++  openjdk,
++  xdg-desktop-portal,
++  dbus,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "eloquent";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    owner = "sonnyp";
++    repo = "Eloquent";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-I4AQZl1zoZPhOwDR1uYNJTMRq5vQHPvyimC8OUAe+vY=";
++  };
++
++  nativeBuildInputs = [
++    appstream
++    blueprint-compiler
++    desktop-file-utils
++    gjs
++    gobject-introspection
++    libportal-gtk4
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    dbus
++    gettext
++    gjs
++    glib
++    glib-networking
++    gsettings-desktop-schemas
++    gtk4
++    libadwaita
++    libportal-gtk4
++    libsoup_3
++    xdg-desktop-portal
++  ];
++
++  postPatch = ''
++    substituteInPlace troll/gjspack/bin/gjspack \
++      --replace-fail "/usr/bin/env -S gjs" "${gjs}/bin/gjs"
++
++    substituteInPlace src/languagetool.js \
++      --replace-fail "/app/LanguageTool/languagetool-server.jar" "${languagetool}/share/languagetool-server.jar" \
++      --replace-fail "--config" "" \
++      --replace-fail "/app/share/server.properties" ""
++
++    sed -i "1 a imports.package._findEffectiveEntryPointName = () => 're.sonny.Eloquent';" src/bin.js
++    patchShebangs .
++  '';
++
++  strictDeps = true;
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --set JAVA_HOME ${openjdk}
++      --prefix PATH : ${openjdk}/bin
++    )
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Proofreading software for English, Spanish, French, German, and more than 20 other languages";
++    homepage = "https://github.com/sonnyp/eloquent";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ thtrf ];
++    mainProgram = "eloquent";
++    platforms = lib.platforms.linux;
++  };
++})

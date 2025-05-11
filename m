@@ -1,47 +1,102 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncnn: 20241226 -> 20250503
-Date: Sun, 11 May 2025 07:01:44 +0000
-Message-ID: <406087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncnn: 20241226 -> 20250503
+Date: Sun, 11 May 2025 07:01:45 +0000
+Message-ID: <406087.patch.1901448c92ec@nixpkgs.nixlore.dev>
+In-Reply-To: <406087@nixpkgs.nixlore.dev>
+References: <406087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406087/commits/1901448c92ecede7f809c287fe74fa7acf9a1487
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/Tencent/ncnn/compare/20241226...20250503
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nc/ncnn/cmakelists.patch |  8 ++++----
+ pkgs/by-name/nc/ncnn/package.nix      | 25 ++++++++++++-------------
+ 2 files changed, 16 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406087
-base-commit: 93ae12cf2d3d93b7a822cc6bf48f0e02da1c7c60
+diff --git a/pkgs/by-name/nc/ncnn/cmakelists.patch b/pkgs/by-name/nc/ncnn/cmakelists.patch
+index a43d7b0c4b72..54f4270fc9ef 100644
+--- a/pkgs/by-name/nc/ncnn/cmakelists.patch
++++ b/pkgs/by-name/nc/ncnn/cmakelists.patch
+@@ -2,17 +2,17 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
+ index 785e2cd..459024d 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -589,7 +589,8 @@ endif()
+- if(NCNN_VULKAN)
+-     if(NCNN_SYSTEM_GLSLANG)
++@@ -762,7 +762,8 @@
+          find_package(Threads)
++         find_package(SPIRV-Tools QUIET)
++         find_package(SPIRV-Tools-opt QUIET)
+ -        find_package(glslang QUIET)
+ +        find_package(SPIRV-Tools-opt REQUIRED)
+ +        find_package(glslang REQUIRED)
+          if(glslang_FOUND)
+              add_library(glslang ALIAS glslang::glslang)
+              add_library(SPIRV ALIAS glslang::SPIRV)
+-@@ -601,7 +602,6 @@ if(NCNN_VULKAN)
++@@ -774,7 +775,6 @@
+                  set(NCNN_SYSTEM_GLSLANG OFF)
+              else()
+                  include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
+diff --git a/pkgs/by-name/nc/ncnn/package.nix b/pkgs/by-name/nc/ncnn/package.nix
+index 64fdee7449a9..a4e8b4649d2f 100644
+--- a/pkgs/by-name/nc/ncnn/package.nix
++++ b/pkgs/by-name/nc/ncnn/package.nix
+@@ -10,20 +10,18 @@
+   protobuf,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ncnn";
+-  version = "20241226";
++  version = "20250503";
+ 
+   src = fetchFromGitHub {
+     owner = "Tencent";
+     repo = "ncnn";
+-    rev = version;
+-    hash = "sha256-XmIuXR/uxJbXaB0G+tS9I47Pke20qj8jI1vqnDDgrpE=";
++    tag = finalAttrs.version;
++    hash = "sha256-7wktoeei16QaPdcxVVS25sZYPhTQMEq9PjaHBwm5Eas=";
+   };
+ 
+-  patches = [
+-    ./cmakelists.patch
+-  ];
++  patches = [ ./cmakelists.patch ];
+ 
+   cmakeFlags =
+     [
+@@ -40,6 +38,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ "-DVulkan_LIBRARY=-lvulkan" ];
+ 
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+     vulkan-headers
+     vulkan-loader
+@@ -48,11 +47,11 @@ stdenv.mkDerivation rec {
+     protobuf
+   ];
+ 
+-  meta = with lib; {
+-    description = "ncnn is a high-performance neural network inference framework optimized for the mobile platform";
++  meta = {
++    description = "Neural network inference framework";
+     homepage = "https://github.com/Tencent/ncnn";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ tilcreator ];
+-    platforms = platforms.all;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ tilcreator ];
++    platforms = lib.platforms.all;
+   };
+-}
++})

@@ -1,223 +1,45 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] abcde: move to by-name
-Date: Sun, 11 May 2025 00:35:49 +0000
-Message-ID: <406018.patch.d847c941b7b3@nixpkgs.nixlore.dev>
-In-Reply-To: <406018@nixpkgs.nixlore.dev>
-References: <406018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aeolus: move to by-name
+Date: Sun, 11 May 2025 00:39:10 +0000
+Message-ID: <406019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406018/commits/d847c941b7b33b5e0b92d4aed5a47cece01e9241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406019
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/abcde/default.nix | 88 -----------------------
- pkgs/by-name/ab/abcde/package.nix         | 88 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 -
- 3 files changed, 88 insertions(+), 90 deletions(-)
- delete mode 100644 pkgs/applications/audio/abcde/default.nix
- create mode 100644 pkgs/by-name/ab/abcde/package.nix
+## Things done
 
-diff --git a/pkgs/applications/audio/abcde/default.nix b/pkgs/applications/audio/abcde/default.nix
-deleted file mode 100644
-index 517ddd6539e3..000000000000
---- a/pkgs/applications/audio/abcde/default.nix
-+++ /dev/null
-@@ -1,88 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  libcdio-paranoia,
--  cddiscid,
--  wget,
--  which,
--  vorbis-tools,
--  id3v2,
--  python3Packages,
--  lame,
--  flac,
--  glyr,
--  perlPackages,
--  makeWrapper,
--}:
--stdenv.mkDerivation (finalAttrs: {
--  pname = "abcde";
--  version = "2.9.3";
--
--  src = fetchurl {
--    url = "https://abcde.einval.com/download/abcde-${finalAttrs.version}.tar.gz";
--    hash = "sha256-BGzQu6eN1LvcvPgv5iWGXGDfNaAFSC3hOmaZxaO4MSQ=";
--  };
--
--  # FIXME: This package does not support `distmp3', `eject', etc.
--
--  configurePhase = ''
--    sed -i "s|^[[:blank:]]*prefix *=.*$|prefix = $out|g ;
--            s|^[[:blank:]]*etcdir *=.*$|etcdir = $out/etc|g ;
--            s|^[[:blank:]]*INSTALL *=.*$|INSTALL = install -c|g" \
--      "Makefile";
--
--    echo 'CDPARANOIA=${lib.getExe libcdio-paranoia}' >>abcde.conf
--    echo CDROMREADERSYNTAX=cdparanoia >>abcde.conf
--
--    substituteInPlace "abcde" \
--      --replace "/etc/abcde.conf" "$out/etc/abcde.conf"
--  '';
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  buildInputs = with perlPackages; [
--    perl
--    MusicBrainz
--    MusicBrainzDiscID
--    IOSocketSSL
--  ];
--
--  installFlags = [ "sysconfdir=$(out)/etc" ];
--
--  postFixup = ''
--    for cmd in abcde cddb-tool abcde-musicbrainz-tool; do
--      wrapProgram "$out/bin/$cmd" \
--        --prefix PERL5LIB : "$PERL5LIB" \
--        --prefix PATH ":" ${
--          lib.makeBinPath [
--            "$out"
--            which
--            libcdio-paranoia
--            cddiscid
--            wget
--            vorbis-tools
--            id3v2
--            python3Packages.eyed3
--            lame
--            flac
--            glyr
--          ]
--        }
--    done
--  '';
--
--  meta = {
--    homepage = "http://abcde.einval.com/wiki/";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
--    description = "Command-line audio CD ripper";
--    longDescription = ''
--      abcde is a front-end command-line utility (actually, a shell
--      script) that grabs tracks off a CD, encodes them to
--      Ogg/Vorbis, MP3, FLAC, Ogg/Speex and/or MPP/MP+ (Musepack)
--      format, and tags them, all in one go.
--    '';
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/ab/abcde/package.nix b/pkgs/by-name/ab/abcde/package.nix
-new file mode 100644
-index 000000000000..517ddd6539e3
---- /dev/null
-+++ b/pkgs/by-name/ab/abcde/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  libcdio-paranoia,
-+  cddiscid,
-+  wget,
-+  which,
-+  vorbis-tools,
-+  id3v2,
-+  python3Packages,
-+  lame,
-+  flac,
-+  glyr,
-+  perlPackages,
-+  makeWrapper,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "abcde";
-+  version = "2.9.3";
-+
-+  src = fetchurl {
-+    url = "https://abcde.einval.com/download/abcde-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-BGzQu6eN1LvcvPgv5iWGXGDfNaAFSC3hOmaZxaO4MSQ=";
-+  };
-+
-+  # FIXME: This package does not support `distmp3', `eject', etc.
-+
-+  configurePhase = ''
-+    sed -i "s|^[[:blank:]]*prefix *=.*$|prefix = $out|g ;
-+            s|^[[:blank:]]*etcdir *=.*$|etcdir = $out/etc|g ;
-+            s|^[[:blank:]]*INSTALL *=.*$|INSTALL = install -c|g" \
-+      "Makefile";
-+
-+    echo 'CDPARANOIA=${lib.getExe libcdio-paranoia}' >>abcde.conf
-+    echo CDROMREADERSYNTAX=cdparanoia >>abcde.conf
-+
-+    substituteInPlace "abcde" \
-+      --replace "/etc/abcde.conf" "$out/etc/abcde.conf"
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = with perlPackages; [
-+    perl
-+    MusicBrainz
-+    MusicBrainzDiscID
-+    IOSocketSSL
-+  ];
-+
-+  installFlags = [ "sysconfdir=$(out)/etc" ];
-+
-+  postFixup = ''
-+    for cmd in abcde cddb-tool abcde-musicbrainz-tool; do
-+      wrapProgram "$out/bin/$cmd" \
-+        --prefix PERL5LIB : "$PERL5LIB" \
-+        --prefix PATH ":" ${
-+          lib.makeBinPath [
-+            "$out"
-+            which
-+            libcdio-paranoia
-+            cddiscid
-+            wget
-+            vorbis-tools
-+            id3v2
-+            python3Packages.eyed3
-+            lame
-+            flac
-+            glyr
-+          ]
-+        }
-+    done
-+  '';
-+
-+  meta = {
-+    homepage = "http://abcde.einval.com/wiki/";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ ];
-+    description = "Command-line audio CD ripper";
-+    longDescription = ''
-+      abcde is a front-end command-line utility (actually, a shell
-+      script) that grabs tracks off a CD, encodes them to
-+      Ogg/Vorbis, MP3, FLAC, Ogg/Speex and/or MPP/MP+ (Musepack)
-+      format, and tags them, all in one go.
-+    '';
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b39ed6181f0..d7c5612124c8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11898,8 +11898,6 @@ with pkgs;
-     patches = config."2bwm".patches or [ ];
-   };
- 
--  abcde = callPackage ../applications/audio/abcde { };
--
-   acd-cli = callPackage ../applications/networking/sync/acd_cli {
-     inherit (python3Packages)
-       buildPythonApplication
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406019
+base-commit: 77651729bfca97a12cd76245ce7e983e8c3a1083

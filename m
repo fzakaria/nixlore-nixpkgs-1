@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "rmgpinto" <rmgpinto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yanic: 1.6.2 -> 1.7.1
-Date: Sun, 11 May 2025 08:10:26 +0000
-Message-ID: <405883.c2869621411@nixpkgs.nixlore.dev>
-In-Reply-To: <405883@nixpkgs.nixlore.dev>
-References: <405883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 4.4.0 -> 4.6.2
+Date: Sun, 11 May 2025 08:19:37 +0000
+Message-ID: <406027.r2831303846@nixpkgs.nixlore.dev>
+In-Reply-To: <406027@nixpkgs.nixlore.dev>
+References: <406027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405883#issuecomment-2869621411
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406027#pullrequestreview-2831303846
+X-GitHub-Login: rmgpinto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM
+
+Reviewed-by: rmgpinto <rmgpinto@users.noreply.github.com>

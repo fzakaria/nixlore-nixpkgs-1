@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.4.2 -> 3.4.3
-Date: Sun, 11 May 2025 07:40:16 +0000
-Message-ID: <405346.closed.1746949216@nixpkgs.nixlore.dev>
-In-Reply-To: <405346@nixpkgs.nixlore.dev>
-References: <405346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: switch to unity build for 70% compilation speed improvement
+Date: Sun, 11 May 2025 07:48:24 +0000
+Message-ID: <405385.c2869612549@nixpkgs.nixlore.dev>
+In-Reply-To: <405385@nixpkgs.nixlore.dev>
+References: <405385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405346
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405385#issuecomment-2869612549
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Waiting on https://github.com/NixOS/nixpkgs/pull/384691

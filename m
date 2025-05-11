@@ -1,17 +1,22 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uucp: patch code for GCC 14 compilation
-Date: Sun, 11 May 2025 13:14:33 +0000
-Message-ID: <405863.c2869847598@nixpkgs.nixlore.dev>
-In-Reply-To: <405863@nixpkgs.nixlore.dev>
-References: <405863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: automatically import system certificates
+Date: Sun, 11 May 2025 13:28:30 +0000
+Message-ID: <405873.rc2083524909@nixpkgs.nixlore.dev>
+In-Reply-To: <405873.rc2083214337@nixpkgs.nixlore.dev>
+References: <405873@nixpkgs.nixlore.dev> <405873.rc2083214337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405863#issuecomment-2869847598
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405873#discussion_r2083524909
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any chance of upstreaming this?
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1205,6 +1205,8 @@ in
+>  
+>                ${lib.getExe occ} upgrade
+>  
+> +              ${lib.getExe occ} security:certificates:import /etc/ssl/certs/ca-certificates.crt
 
-Not too sure how to go about that, this 1.07 version was made in 2003, though they do have a github that was updated ~10 years ago (though this package is based off the 2003 version on GNU site). There's also another github repo (https://github.com/Rhizomatica/uucp) where some patches have been applied (including this one).
+Thinking more about this, the least intrusive and most useful way to fix this would be adding a new config.php option to specify the base certificate bundle. Then we can easily set it in the module without patching the package.

@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] udev: select by config.withSystemd
-Date: Sun, 11 May 2025 08:16:48 +0000
-Message-ID: <405551.c2869623897@nixpkgs.nixlore.dev>
-In-Reply-To: <405551@nixpkgs.nixlore.dev>
-References: <405551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkclean: 0.8.10 -> 0.9.0
+Date: Sun, 11 May 2025 08:22:14 +0000
+Message-ID: <405439.merged.1746951734@nixpkgs.nixlore.dev>
+In-Reply-To: <405439@nixpkgs.nixlore.dev>
+References: <405439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405551#issuecomment-2869623897
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405439
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continued here https://github.com/NixOS/nixpkgs/pull/406104, and loads of other 'withSystemd' PR's currently open
+Merged into master as 839f5b328c3578698c2614f4a2660609217b1bcb.

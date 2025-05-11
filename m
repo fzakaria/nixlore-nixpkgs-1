@@ -1,21 +1,28 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mycorrhiza: Add darwin platform; modernize
-Date: Sun, 11 May 2025 16:47:27 +0000
-Message-ID: <405826.r2831446103@nixpkgs.nixlore.dev>
-In-Reply-To: <405826@nixpkgs.nixlore.dev>
-References: <405826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add home-assistant custom component rct-power
+Date: Sun, 11 May 2025 16:52:10 +0000
+Message-ID: <405715.rc2083572155@nixpkgs.nixlore.dev>
+In-Reply-To: <405715.rc2082571071@nixpkgs.nixlore.dev>
+References: <405715@nixpkgs.nixlore.dev> <405715.rc2082571071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405826#pullrequestreview-2831446103
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405715#discussion_r2083572155
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rctclient/default.nix b/pkgs/development/python-modules/rctclient/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    #  pytestCheckHook
+> +  ];
+> +
+> +  pythonImportsCheck = [ "rctclient" ];
+> +
+> +  meta = with lib; {
 
-Builds & runs for me, macos 12 x86_64.
-
-FWIW you could expand it to just `lib.platforms.unix` unless you know it doesn't run on BSD for some reason.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Thanks for your review and sorry for the many mistakes. I had prepared this a while back and thought I had cleaned it up, but that was not the case... m(
+Was successfully tested again with the applied changes on the hardware today and I hope this is good to go now.

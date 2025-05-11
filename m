@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: add port option
-Date: Sun, 11 May 2025 11:35:40 +0000
-Message-ID: <405728.r2831366759@nixpkgs.nixlore.dev>
-In-Reply-To: <405728@nixpkgs.nixlore.dev>
-References: <405728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: sync pname to top-level package name
+Date: Sun, 11 May 2025 11:47:57 +0000
+Message-ID: <405891.c2869783890@nixpkgs.nixlore.dev>
+In-Reply-To: <405891@nixpkgs.nixlore.dev>
+References: <405891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405728#pullrequestreview-2831366759
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405891#issuecomment-2869783890
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM and `nix-build -A bind.tests` pass.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+@superherointj Would you mind rebasing?  I'd like to get this in soon, but I caused conflicts by merging another PR.  Sorry about that.

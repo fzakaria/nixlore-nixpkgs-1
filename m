@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.gcal-sync: 7.0.0 -> 7.0.1
-Date: Sun, 11 May 2025 18:20:44 +0000
-Message-ID: <406046.merged.1746987644@nixpkgs.nixlore.dev>
-In-Reply-To: <406046@nixpkgs.nixlore.dev>
-References: <406046@nixpkgs.nixlore.dev>
+Subject: Re: waypaper: man page uses '.gz' when it really is a text file
+Date: Sun, 11 May 2025 18:36:53 +0000
+Message-ID: <405642.c2870043601@nixpkgs.nixlore.dev>
+In-Reply-To: <405642@nixpkgs.nixlore.dev>
+References: <405642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406046
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405642#issuecomment-2870043601
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72adf6e9ab03b4c624642eb051ffa6877e5d1aea.
+upstream issue: https://github.com/anufrievroman/waypaper/issues/159

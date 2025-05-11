@@ -1,41 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.llama-index-readers-database: 0.3.0 -> 0.4.0
-Date: Sun, 11 May 2025 19:36:37 +0000
-Message-ID: <406251.patch.d9fc9333f2e9@nixpkgs.nixlore.dev>
-In-Reply-To: <406251@nixpkgs.nixlore.dev>
-References: <406251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Link to breaking changes Discourse thread in PR template
+Date: Sun, 11 May 2025 19:36:56 +0000
+Message-ID: <406213.rc2083602995@nixpkgs.nixlore.dev>
+In-Reply-To: <406213.rc2083597673@nixpkgs.nixlore.dev>
+References: <406213@nixpkgs.nixlore.dev> <406213.rc2083597673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406251/commits/d9fc9333f2e946e669b7db9c79a6cb666e585e99
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406213#discussion_r2083602995
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/run-llama/llama_index/blob/main/llama-index-integrations/readers/llama-index-readers-database/CHANGELOG.md
----
- .../python-modules/llama-index-readers-database/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -29,6 +29,7 @@ For new packages please briefly describe the package or provide a link to its ho
+>    - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+>    - [ ] (Module updates) Added a release notes entry if the change is significant
+>    - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+> +- [ ] Posted to [Breaking Changes Announcement thread](https://discourse.nixos.org/t/17574) if the change might cause breakage
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-database/default.nix b/pkgs/development/python-modules/llama-index-readers-database/default.nix
-index 45318049796f..aecb2c627899 100644
---- a/pkgs/development/python-modules/llama-index-readers-database/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-database/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-readers-database";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_readers_database";
-     inherit version;
--    hash = "sha256-AL5KoDBKKvN6rlXyvIEY1Dh0j6DyFLgSaWEk3nh6kRY=";
-+    hash = "sha256-BdZzn2T3EkR0N3C0uEF3kj1QV5Qnzut7yapAVxdc7C8=";
-   };
- 
-   build-system = [ poetry-core ];
+> Having it in this list could be confusing and lead to people posting in that thread before the breaking change is even merged.
+
+That is in fact the original intent of the thread! From the first post:
+
+> - If you run on unstable and want to know in advance when something is about to break, subscribe to this thread.
+> - If you have a breaking PR, give people enough time to react to it before merging.
+
+But it's a fair point that it's not wise to do so until you're sure that the change _will_ be merged.

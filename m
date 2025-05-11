@@ -1,41 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.243 -> 0.13.244
-Date: Sun, 11 May 2025 02:10:08 +0000
-Message-ID: <406039.patch.b8ba18fe82cd@nixpkgs.nixlore.dev>
-In-Reply-To: <406039@nixpkgs.nixlore.dev>
-References: <406039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-25.05] xen: 4.19.1 -> 4.19.2
+Date: Sun, 11 May 2025 02:17:22 +0000
+Message-ID: <406036.rc2083377112@nixpkgs.nixlore.dev>
+In-Reply-To: <406036.patch.54dadb2a6236@nixpkgs.nixlore.dev>
+References: <406036@nixpkgs.nixlore.dev> <406036.patch.54dadb2a6236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406039/commits/b8ba18fe82cd4dae19d1b49f223d4d612cc16941
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406036#discussion_r2083377112
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.244/CHANGELOG.md
----
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/xen-boot-builder.sh b/nixos/modules/virtualisation/xen-boot-builder.sh
+> @@ -89,7 +89,8 @@ EOF
+>          # https://xenbits.xenproject.org/docs/unstable/misc/efi.html.
+>          [ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m making Xen UKI..."
+>          xenEfi=$(jq -re '."org.xenproject.bootspec.v1".xen' "$bootspecFile")
+> -        padding=$(objdump --header --section=".pad" "$xenEfi" | awk '/\.pad/ { printf("0x%016x\n", strtonum("0x"$3) + strtonum("0x"$4))};')
+> +        finalSection=$(objdump --header "$xenEfi" | tail -n 2 | head -n 1 | grep -Eo '\.[a-z]*')
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index e7d255f61164..0a778170fe0c 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.243";
-+  version = "0.13.244";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Y3+W+tS585N7+xikwhEdyn8mX19h/Udz1Uf6Ixw8OVo=";
-+    hash = "sha256-jYKPkhOKxi3Ue4Q/FHaBn/3p8b1VYsje1/awvOCBDfk=";
-   };
- 
-   build-system = [ setuptools ];
+While it works now, we should probably add sort by VMA here (4th column, lexicographical order will work), so that we get section that is last in memory, not the section with the last index
+
+Or at least add a comment that mentions this as a potential problem

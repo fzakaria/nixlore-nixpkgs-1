@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bangla: 0.0.2 -> 0.0.5
-Date: Sun, 11 May 2025 21:01:27 +0000
-Message-ID: <406268.patch.c7e817b6bebb@nixpkgs.nixlore.dev>
-In-Reply-To: <406268@nixpkgs.nixlore.dev>
-References: <406268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.3.14 -> 0.4.4
+Date: Sun, 11 May 2025 21:01:34 +0000
+Message-ID: <406181.c2870195824@nixpkgs.nixlore.dev>
+In-Reply-To: <406181@nixpkgs.nixlore.dev>
+References: <406181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406268/commits/c7e817b6bebbc9f837601e93897cf7fb3d1001f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406181#issuecomment-2870195824
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bangla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/bangla/default.nix b/pkgs/development/python-modules/bangla/default.nix
-index c5b00393bada..46dcbbb43aba 100644
---- a/pkgs/development/python-modules/bangla/default.nix
-+++ b/pkgs/development/python-modules/bangla/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "bangla";
--  version = "0.0.2";
-+  version = "0.0.5";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-F8j9UBMhZgB31atqebdGu6cfnkk573isDZp1171xXag=";
-+    hash = "sha256-rX2/rUUf9g4otYMNX0LDPXSIDRbIE8xRl95NamHzRwQ=";
-   };
- 
-   pythonImportsCheck = [ "bangla" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406181`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli

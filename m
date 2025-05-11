@@ -1,17 +1,15 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.10 -> 0.12.11
-Date: Sun, 11 May 2025 04:42:02 +0000
-Message-ID: <406026.r2831225415@nixpkgs.nixlore.dev>
-In-Reply-To: <406026@nixpkgs.nixlore.dev>
-References: <406026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tests: eval and build more tests
+Date: Sun, 11 May 2025 04:42:19 +0000
+Message-ID: <405702.c2869414901@nixpkgs.nixlore.dev>
+In-Reply-To: <405702@nixpkgs.nixlore.dev>
+References: <405702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406026#pullrequestreview-2831225415
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405702#issuecomment-2869414901
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
+Alright, Darwin fixes are in #406062.

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vscode_1.99.3_=E2=86=92_1.100?=
-Date: Sun, 11 May 2025 03:33:21 +0000
-Message-ID: <405528.c2869388407@nixpkgs.nixlore.dev>
-In-Reply-To: <405528@nixpkgs.nixlore.dev>
-References: <405528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.parfive: 2.1.0 -> 2.2.0
+Date: Sun, 11 May 2025 03:36:40 +0000
+Message-ID: <405176.merged.1746934600@nixpkgs.nixlore.dev>
+In-Reply-To: <405176@nixpkgs.nixlore.dev>
+References: <405176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405528#issuecomment-2869388407
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405176
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/392444#issuecomment-2869387027
+Merged into master as d3f5eb4f98f9fd892aa7c3423f260008a7b1a3ba.

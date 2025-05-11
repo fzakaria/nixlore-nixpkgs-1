@@ -1,49 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.redshift-connector: 2.1.5 -> 2.1.6
-Date: Sun, 11 May 2025 18:36:44 +0000
-Message-ID: <406240.patch.3c4c39f8f9fc@nixpkgs.nixlore.dev>
-In-Reply-To: <406240@nixpkgs.nixlore.dev>
-References: <406240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.3.14 -> 0.4.4
+Date: Sun, 11 May 2025 18:38:44 +0000
+Message-ID: <406181.c2870044237@nixpkgs.nixlore.dev>
+In-Reply-To: <406181@nixpkgs.nixlore.dev>
+References: <406181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406240/commits/3c4c39f8f9fc32409e4d364f58ac880abd6b4395
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406181#issuecomment-2870044237
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/redshift-connector/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
-index af6ffede5aed..59b509aa942d 100644
---- a/pkgs/development/python-modules/redshift-connector/default.nix
-+++ b/pkgs/development/python-modules/redshift-connector/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "redshift-connector";
--  version = "2.1.5";
-+  version = "2.1.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "amazon-redshift-python-driver";
-     tag = "v${version}";
--    hash = "sha256-q8OF8osAfnAXL1BSgnhE3vQpLHfD/8vPeU2+wCCGSQs=";
-+    hash = "sha256-+tZMg0AmfmAFOqUQhOl+vHQVF1DApZbVNjGV4BkGRTg=";
-   };
- 
-   # remove addops as they add test directory and coverage parameters to pytest
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Redshift interface library";
-     homepage = "https://github.com/aws/amazon-redshift-python-driver";
--    changelog = "https://github.com/aws/amazon-redshift-python-driver/releases/tag/v${version}";
-+    changelog = "https://github.com/aws/amazon-redshift-python-driver/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ mcwitt ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406181`
+
+---
+### `aarch64-darwin`
+
+  :x: 5 packages failed to build:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- luajitPackages.lux-lua
+
+  :white_check_mark: 1 package built:
+
+- lux-cli

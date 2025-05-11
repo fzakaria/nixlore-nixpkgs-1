@@ -1,31 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "guy-who-googles" <guy-who-googles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lux-cli: 0.3.14 -> 0.4.4
-Date: Sun, 11 May 2025 21:01:34 +0000
-Message-ID: <406181.c2870195824@nixpkgs.nixlore.dev>
-In-Reply-To: <406181@nixpkgs.nixlore.dev>
-References: <406181@nixpkgs.nixlore.dev>
+Subject: Re: Package request: numen
+Date: Sun, 11 May 2025 21:07:11 +0000
+Message-ID: <406225.c2870198182@nixpkgs.nixlore.dev>
+In-Reply-To: <406225@nixpkgs.nixlore.dev>
+References: <406225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406181#issuecomment-2870195824
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406225#issuecomment-2870198182
+X-GitHub-Login: guy-who-googles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406181`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- luajitPackages.lux-lua
-- lux-cli
+Considered, but hesitated due to issues with dependencies. Makes it seem like I'd need a lot more hand-holding as a beginner.

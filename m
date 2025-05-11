@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.botorch: 0.13.0 -> 0.14.0
-Date: Sun, 11 May 2025 03:42:00 +0000
-Message-ID: <405479.r2831217197@nixpkgs.nixlore.dev>
-In-Reply-To: <405479@nixpkgs.nixlore.dev>
-References: <405479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtg: replace imp with importlib
+Date: Sun, 11 May 2025 03:42:26 +0000
+Message-ID: <405285.closed.1746934946@nixpkgs.nixlore.dev>
+In-Reply-To: <405285@nixpkgs.nixlore.dev>
+References: <405285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405479#pullrequestreview-2831217197
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405285
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Closed without merging.

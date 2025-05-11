@@ -1,19 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier
-Date: Sun, 11 May 2025 09:54:34 +0000
-Message-ID: <400369.r2831327144@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 09:58:21 +0000
+Message-ID: <400369.c2869663955@nixpkgs.nixlore.dev>
 In-Reply-To: <400369@nixpkgs.nixlore.dev>
 References: <400369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400369#pullrequestreview-2831327144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400369#issuecomment-2869663955
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Commit [3ae1d6b](https://github.com/NixOS/nixpkgs/commit/3ae1d6b28ab0833b17f1b06c4ed499a0e86da72a) applies the above compromise and updates the documentation accordingly. As seen in the screenshots hereunder, the generated HTML is slightly different, I would argue that the readability and clarity have improved.
 
-> Add a new check nixpkgs-manual.tests.check-formatting (https://github.com/NixOS/nixpkgs/commit/541861cefb2be3dbdc5702f57fdc470f0751bd16) using [prettier](https://prettier.io/)
-
-A formatting check that just fails a CI job is bad UX. There should be a way for users to automatically run this as well. See my comment in https://github.com/NixOS/nixpkgs/pull/396914#issuecomment-2869661993 - this should be part of `treefmt` ideally.
+I disagree. The part in the second screenshot, where we have "the following shell variables:" looks **really** odd. The list with those shell variables has less indent than the introduction to that list. That's not an improvement.

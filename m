@@ -1,45 +1,215 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] casync: 2-226-gbd8898e -> 2-unstable-2023-10-16
-Date: Sun, 11 May 2025 13:49:39 +0000
-Message-ID: <406180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] casync: move to `pkgs/by-name`
+Date: Sun, 11 May 2025 13:49:40 +0000
+Message-ID: <406180.patch.37e664ed04d9@nixpkgs.nixlore.dev>
+In-Reply-To: <406180@nixpkgs.nixlore.dev>
+References: <406180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406180/commits/37e664ed04d9b9a83d6981f5e048535d5f10c5f2
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/sync/casync/default.nix        | 83 -------------------
+ pkgs/by-name/ca/casync/package.nix            | 83 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 83 insertions(+), 87 deletions(-)
+ delete mode 100644 pkgs/applications/networking/sync/casync/default.nix
+ create mode 100644 pkgs/by-name/ca/casync/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406180
-base-commit: e224a2dc1a617fab62413517b30b882e59ba54ba
+diff --git a/pkgs/applications/networking/sync/casync/default.nix b/pkgs/applications/networking/sync/casync/default.nix
+deleted file mode 100644
+index 3e8fa37f5d4b..000000000000
+--- a/pkgs/applications/networking/sync/casync/default.nix
++++ /dev/null
+@@ -1,83 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  python3,
+-  sphinx,
+-  acl,
+-  curl,
+-  fuse,
+-  libselinux,
+-  udev,
+-  xz,
+-  zstd,
+-  fuseSupport ? true,
+-  selinuxSupport ? true,
+-  udevSupport ? true,
+-  glibcLocales,
+-  rsync,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "casync";
+-  version = "2-226-gbd8898e";
+-
+-  src = fetchFromGitHub {
+-    owner = "systemd";
+-    repo = "casync";
+-    rev = "bd8898ed92685e12022dd33a04c87786b5262344";
+-    sha256 = "04ibglizjzyd7ih13q6m7ic78n0mzw9nfmb3zd1fcm9j62qlq11i";
+-  };
+-
+-  buildInputs =
+-    [
+-      acl
+-      curl
+-      xz
+-      zstd
+-    ]
+-    ++ lib.optionals (fuseSupport) [ fuse ]
+-    ++ lib.optionals (selinuxSupport) [ libselinux ]
+-    ++ lib.optionals (udevSupport) [ udev ];
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    python3
+-    sphinx
+-  ];
+-  nativeCheckInputs = [
+-    glibcLocales
+-    rsync
+-  ];
+-
+-  postPatch = ''
+-    for f in test/test-*.sh.in; do
+-      patchShebangs $f
+-    done
+-    patchShebangs test/http-server.py
+-  '';
+-
+-  PKG_CONFIG_UDEV_UDEVDIR = "lib/udev";
+-  mesonFlags =
+-    lib.optionals (!fuseSupport) [ "-Dfuse=false" ]
+-    ++ lib.optionals (!udevSupport) [ "-Dudev=false" ]
+-    ++ lib.optionals (!selinuxSupport) [ "-Dselinux=false" ];
+-
+-  doCheck = true;
+-  preCheck = ''
+-    export LC_ALL="en_US.utf-8"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Content-Addressable Data Synchronizer";
+-    mainProgram = "casync";
+-    homepage = "https://github.com/systemd/casync";
+-    license = licenses.lgpl21Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ flokli ];
+-  };
+-}
+diff --git a/pkgs/by-name/ca/casync/package.nix b/pkgs/by-name/ca/casync/package.nix
+new file mode 100644
+index 000000000000..3e8fa37f5d4b
+--- /dev/null
++++ b/pkgs/by-name/ca/casync/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  python3,
++  sphinx,
++  acl,
++  curl,
++  fuse,
++  libselinux,
++  udev,
++  xz,
++  zstd,
++  fuseSupport ? true,
++  selinuxSupport ? true,
++  udevSupport ? true,
++  glibcLocales,
++  rsync,
++}:
++
++stdenv.mkDerivation {
++  pname = "casync";
++  version = "2-226-gbd8898e";
++
++  src = fetchFromGitHub {
++    owner = "systemd";
++    repo = "casync";
++    rev = "bd8898ed92685e12022dd33a04c87786b5262344";
++    sha256 = "04ibglizjzyd7ih13q6m7ic78n0mzw9nfmb3zd1fcm9j62qlq11i";
++  };
++
++  buildInputs =
++    [
++      acl
++      curl
++      xz
++      zstd
++    ]
++    ++ lib.optionals (fuseSupport) [ fuse ]
++    ++ lib.optionals (selinuxSupport) [ libselinux ]
++    ++ lib.optionals (udevSupport) [ udev ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3
++    sphinx
++  ];
++  nativeCheckInputs = [
++    glibcLocales
++    rsync
++  ];
++
++  postPatch = ''
++    for f in test/test-*.sh.in; do
++      patchShebangs $f
++    done
++    patchShebangs test/http-server.py
++  '';
++
++  PKG_CONFIG_UDEV_UDEVDIR = "lib/udev";
++  mesonFlags =
++    lib.optionals (!fuseSupport) [ "-Dfuse=false" ]
++    ++ lib.optionals (!udevSupport) [ "-Dudev=false" ]
++    ++ lib.optionals (!selinuxSupport) [ "-Dselinux=false" ];
++
++  doCheck = true;
++  preCheck = ''
++    export LC_ALL="en_US.utf-8"
++  '';
++
++  meta = with lib; {
++    description = "Content-Addressable Data Synchronizer";
++    mainProgram = "casync";
++    homepage = "https://github.com/systemd/casync";
++    license = licenses.lgpl21Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ flokli ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af08305faa5c..541cba050e1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2033,10 +2033,6 @@ with pkgs;
+   capstone = callPackage ../development/libraries/capstone { };
+   capstone_4 = callPackage ../development/libraries/capstone/4.nix { };
+ 
+-  casync = callPackage ../applications/networking/sync/casync {
+-    sphinx = buildPackages.python3Packages.sphinx;
+-  };
+-
+   cataract = callPackage ../applications/misc/cataract { };
+   cataract-unstable = callPackage ../applications/misc/cataract/unstable.nix { };
+ 

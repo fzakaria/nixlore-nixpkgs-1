@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: split xess derivation into a separate package
-Date: Sun, 11 May 2025 06:25:22 +0000
-Message-ID: <404923.c2869531677@nixpkgs.nixlore.dev>
-In-Reply-To: <404923@nixpkgs.nixlore.dev>
-References: <404923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2025-05-07
+Date: Sun, 11 May 2025 07:13:33 +0000
+Message-ID: <404858.c2869547796@nixpkgs.nixlore.dev>
+In-Reply-To: <404858@nixpkgs.nixlore.dev>
+References: <404858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404923#issuecomment-2869531677
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404858#issuecomment-2869547796
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs a rebase since Anubis was updated.
+That doesn't sound "breaking"/risky to me.  When in real doubt, it would be up to 25.05 release managers, e.g. https://matrix.to/#/#nixos-release-management:nixos.org

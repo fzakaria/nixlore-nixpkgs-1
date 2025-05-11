@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.6.6 -> 2.6.8
-Date: Sun, 11 May 2025 15:58:53 +0000
-Message-ID: <405560.merged.1746979133@nixpkgs.nixlore.dev>
-In-Reply-To: <405560@nixpkgs.nixlore.dev>
-References: <405560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snappy: revert "1.2.1 -> 1.2.2"
+Date: Sun, 11 May 2025 16:00:09 +0000
+Message-ID: <405879.c2869954224@nixpkgs.nixlore.dev>
+In-Reply-To: <405879@nixpkgs.nixlore.dev>
+References: <405879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405560
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405879#issuecomment-2869954224
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 35d007419d4881efdddf5e59a470f275811bc5b4.
+I don't get what's going on here, but I notified upstream at least.

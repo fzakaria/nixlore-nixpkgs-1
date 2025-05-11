@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.13.279 -> 2.14.8
-Date: Sun, 11 May 2025 22:37:39 +0000
-Message-ID: <406096.c2870256610@nixpkgs.nixlore.dev>
-In-Reply-To: <406096@nixpkgs.nixlore.dev>
-References: <406096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] app2unit: init at 0-unstable-2025-05-09
+Date: Sun, 11 May 2025 22:38:03 +0000
+Message-ID: <406279.rc2083639106@nixpkgs.nixlore.dev>
+In-Reply-To: <406279.rc2083636937@nixpkgs.nixlore.dev>
+References: <406279@nixpkgs.nixlore.dev> <406279.rc2083636937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406096#issuecomment-2870256610
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406279#discussion_r2083639106
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/ap/app2unit/package.nix b/pkgs/by-name/ap/app2unit/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    install -Dt $out/bin app2unit
+> +    ln -s $out/bin/app2unit $out/bin/app2unit-open
+> +  '';
+> +
+> +  dontPatchShebangs = true;
+> +  postFixup = ''
+> +    substituteInPlace $out/bin/app2unit \
+> +      --replace-fail '#!/bin/sh' '#!${lib.getExe dash}'
+
+I followed the same as what is done in `xdg-terminal-exec` and it seems to work fine.
+
+Do you mean replace `#!/bin/sh` with `#!/bin/dash` and then `patchShebangs`?

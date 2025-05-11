@@ -1,47 +1,103 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vunnel: 0.31.0 -> 0.32.0
-Date: Sun, 11 May 2025 07:38:27 +0000
-Message-ID: <406098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vunnel: 0.31.0 -> 0.32.0
+Date: Sun, 11 May 2025 07:38:28 +0000
+Message-ID: <406098.patch.857a98fdf16f@nixpkgs.nixlore.dev>
+In-Reply-To: <406098@nixpkgs.nixlore.dev>
+References: <406098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406098/commits/857a98fdf16f3735ad5f02bbe1785a73af0561ac
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/anchore/vunnel/releases/tag/v0.32.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vu/vunnel/package.nix | 58 ++++++++++++++++--------------
+ 1 file changed, 32 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406098
-base-commit: ad3eb3c290be742e0b83608cfdcc4a90fedade75
+diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
+index 7291d49cfad4..b40a86a96d16 100644
+--- a/pkgs/by-name/vu/vunnel/package.nix
++++ b/pkgs/by-name/vu/vunnel/package.nix
+@@ -7,14 +7,15 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "vunnel";
+-  version = "0.31.0";
++  version = "0.32.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = "vunnel";
+     tag = "v${version}";
+-    hash = "sha256-3o4ap8BElDxxg3pohzXz38AQlQbzOPeSc5/OYZg8VFM=";
++    hash = "sha256-5zO1/lfB5ULJqSt14by9OYFT/0H9ZGSkA90wmf7dB5U=";
++    leaveDotGit = true;
+   };
+ 
+   pythonRelaxDeps = [
+@@ -27,32 +28,37 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   build-system = with python3.pkgs; [
+-    poetry-core
+-    poetry-dynamic-versioning
++    hatchling
++    uv-dynamic-versioning
+   ];
+ 
+-  dependencies = with python3.pkgs; [
+-    click
+-    colorlog
+-    cvss
+-    defusedxml
+-    ijson
+-    importlib-metadata
+-    iso8601
+-    lxml
+-    mashumaro
+-    mergedeep
+-    orjson
+-    packageurl-python
+-    pytest-snapshot
+-    python-dateutil
+-    pyyaml
+-    requests
+-    sqlalchemy
+-    xsdata
+-    xxhash
+-    zstandard
+-  ];
++  dependencies =
++    with python3.pkgs;
++    [
++      click
++      colorlog
++      cvss
++      defusedxml
++      ijson
++      importlib-metadata
++      iso8601
++      lxml
++      mashumaro
++      mergedeep
++      orjson
++      packageurl-python
++      pytest-snapshot
++      python-dateutil
++      pyyaml
++      requests
++      sqlalchemy
++      xsdata
++      xxhash
++      zstandard
++    ]
++    ++ xsdata.optional-dependencies.cli
++    ++ xsdata.optional-dependencies.lxml
++    ++ xsdata.optional-dependencies.soap;
+ 
+   nativeCheckInputs =
+     [ git ]

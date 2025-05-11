@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ruff: 0.11.8 -> 0.11.9, exclude ty crate tests
-Date: Sun, 11 May 2025 10:46:50 +0000
-Message-ID: <405660.rc2083482438@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 10:47:55 +0000
+Message-ID: <405660.rc2083482644@nixpkgs.nixlore.dev>
 In-Reply-To: <405660.rc2083440958@nixpkgs.nixlore.dev>
 References: <405660@nixpkgs.nixlore.dev> <405660.rc2083440958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660#discussion_r2083482438
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405660#discussion_r2083482644
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--exclude=ty_vendored"
 > +    "--exclude=ty_wasm"
 
-Ok, then let's add a commit explaining this.
+I'll amend the description of the second commit.

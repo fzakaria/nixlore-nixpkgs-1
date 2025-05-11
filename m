@@ -1,47 +1,65 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sudachidict: 2024102 -> 20250129
-Date: Sun, 11 May 2025 06:36:44 +0000
-Message-ID: <406083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sudachidict: add updateScript
+Date: Sun, 11 May 2025 06:36:45 +0000
+Message-ID: <406083.patch.e17666dd1621@nixpkgs.nixlore.dev>
+In-Reply-To: <406083@nixpkgs.nixlore.dev>
+References: <406083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406083/commits/e17666dd16212e307289b45e788b281eab8dd22e
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/WorksApplications/SudachiDict/releases/tag/v20250129
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/su/sudachidict/package.nix |  1 +
+ pkgs/by-name/su/sudachidict/update.sh   | 27 +++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100755 pkgs/by-name/su/sudachidict/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406083
-base-commit: 5cfe0cd77890a45fc6b13c178606e7a3ea66c8d2
+diff --git a/pkgs/by-name/su/sudachidict/package.nix b/pkgs/by-name/su/sudachidict/package.nix
+index 8a885001a346..ccd670e522c2 100644
+--- a/pkgs/by-name/su/sudachidict/package.nix
++++ b/pkgs/by-name/su/sudachidict/package.nix
+@@ -47,6 +47,7 @@ lib.checkListOfEnum "${pname}: dict-type" [ "core" "full" "small" ] [ dict-type
+ 
+     passthru = {
+       dict-type = dict-type;
++      updateScript = ./update.sh;
+     };
+ 
+     meta = {
+diff --git a/pkgs/by-name/su/sudachidict/update.sh b/pkgs/by-name/su/sudachidict/update.sh
+new file mode 100755
+index 000000000000..4d89a50c00c1
+--- /dev/null
++++ b/pkgs/by-name/su/sudachidict/update.sh
+@@ -0,0 +1,27 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nix-update
++
++set -euo pipefail
++
++pushd "$(dirname "$0")" >/dev/null
++
++ORG="WorksApplications"
++REPO="SudachiDict"
++VERSION="$(curl -s "https://api.github.com/repos/$ORG/$REPO/releases/latest" | jq -r '.tag_name' | sed 's/^v//')"
++
++sed -i "s/version = \"[0-9]*\";/version = \"$VERSION\";/" package.nix
++
++DICT_TYPES=("core" "small" "full")
++
++for TYPE in "${DICT_TYPES[@]}"; do
++  URL="https://github.com/$ORG/$REPO/releases/download/v$VERSION/sudachi-dictionary-$VERSION-$TYPE.zip"
++
++  PLAIN_HASH=$(nix-prefetch-url --type sha256 "$URL" --unpack)
++  HASH=$(nix hash convert --hash-algo sha256 --to sri "$PLAIN_HASH")
++
++  sed -i -E "/(${TYPE} = fetchzip \{|^ *url = .*${TYPE}\.zip\";\$)/,/^ *hash = / s|hash = \"[^\"]*\"|hash = \"$HASH\"|" package.nix
++done
++
++popd >/dev/null
++
++nix-update "python3Packages.sudachidict-core" --version=skip

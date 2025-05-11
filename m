@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsnip: init at 0.1.1
-Date: Sun, 11 May 2025 18:54:51 +0000
-Message-ID: <405966.merged.1746989691@nixpkgs.nixlore.dev>
-In-Reply-To: <405966@nixpkgs.nixlore.dev>
-References: <405966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiocache: disable testing on Darwin due to redisTestHook not connecting
+Date: Sun, 11 May 2025 19:05:23 +0000
+Message-ID: <406045.c2870053625@nixpkgs.nixlore.dev>
+In-Reply-To: <406045@nixpkgs.nixlore.dev>
+References: <406045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405966
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406045#issuecomment-2870053625
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b872109bd3fb3bd4d822ba12392d6812294250fa.
+> I get a lot of `Could not connect to Valkey at /private/tmp/nix-build-python3.13-aiocache-0.12.3.drv-0/run/redis.sock: No such file or directory` on macos 12 x86_64 during the `pytestCheckPhase` which eventually hangs.
+
+That notification also appears in the [Hydra logs for this]((https://hydra.nixos.org/build/296397297)) and other Python packages.
+
+Unfortunately, I can't reproduce your hang on MacOS 14. Could it be a memory issue?

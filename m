@@ -1,28 +1,45 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbctl: 0.16 -> 0.17, adoption
-Date: Sun, 11 May 2025 00:24:50 +0000
-Message-ID: <406002.r2831173140@nixpkgs.nixlore.dev>
-In-Reply-To: <406002@nixpkgs.nixlore.dev>
-References: <406002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adlplug: modernize, move to by-name
+Date: Sun, 11 May 2025 00:28:28 +0000
+Message-ID: <406015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406002#pullrequestreview-2831173140
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406015
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Things done
 
-Are you really sure you built this? Every version bump accompanies a hash change.
-changed version -> changed sources -> changed hash. If you did build this then probably nix substituted from cache due to the hash not changing...
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Anyway, please replace both hashes with `lib.fakeHash` and try building again. The nix build process will tell you exactly what you need to replace it with.
+---
 
-Also on a separate note please remove the nested `with` statement according to https://nix.dev/guides/best-practices#with-attrset-expression.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Also change your pr title to `sbctl: 0.16 -> 0.17, adoption`.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Edit: this will not work properly. You also need to add yourself to the maintainers file at https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix in a separate commit
-
-Please (for real) read CONTRIBUTING.md. I know it's very long but it will make this easier
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406015
+base-commit: 77651729bfca97a12cd76245ce7e983e8c3a1083

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Burpsuite: 2025.1.4 -> 2025.2.2
-Date: Sun, 11 May 2025 07:43:09 +0000
-Message-ID: <391565.closed.1746949389@nixpkgs.nixlore.dev>
-In-Reply-To: <391565@nixpkgs.nixlore.dev>
-References: <391565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pykrige: init at 1.7.2
+Date: Sun, 11 May 2025 11:17:38 +0000
+Message-ID: <391955.c2869772570@nixpkgs.nixlore.dev>
+In-Reply-To: <391955@nixpkgs.nixlore.dev>
+References: <391955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391565
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391955#issuecomment-2869772570
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5463

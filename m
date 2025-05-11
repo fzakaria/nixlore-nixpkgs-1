@@ -1,15 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dazl: 8.0.0 -> 8.2.1
-Date: Sun, 11 May 2025 06:03:44 +0000
-Message-ID: <405042.merged.1746943424@nixpkgs.nixlore.dev>
-In-Reply-To: <405042@nixpkgs.nixlore.dev>
-References: <405042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] azure-cli: 2.71.0 -> 2.72.0
+Date: Sun, 11 May 2025 06:04:08 +0000
+Message-ID: <404857.r2831256664@nixpkgs.nixlore.dev>
+In-Reply-To: <404857@nixpkgs.nixlore.dev>
+References: <404857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404857#pullrequestreview-2831256664
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7553ba3fe0baa26c1257729d25236013f72c2beb.
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

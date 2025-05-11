@@ -1,23 +1,17 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hplip: 3.24.4 -> 3.25.2
-Date: Sun, 11 May 2025 12:11:30 +0000
-Message-ID: <405774.r2831379439@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 12:12:59 +0000
+Message-ID: <405774.c2869818728@nixpkgs.nixlore.dev>
 In-Reply-To: <405774@nixpkgs.nixlore.dev>
 References: <405774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774#pullrequestreview-2831379439
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774#issuecomment-2869818728
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Great, thank you @Bot-wxt1221 !  Looks very good to me.
-
-Again tested `hplipWithPlugin` on `x86_64-linux` with an HP LaserJet 1000 printer, after cherry-picking onto [recent nixos-unstable](https://github.com/NixOS/nixpkgs/tree/dda3dcd3fe03e991015e9a74b22d35950f264a54): Package still builds fine, NixOS loads firmware into printer as soon as printer is connected via USB, prints beautiful test page.
-
-Works flawless for me, should be merged.
-
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2371

@@ -1,31 +1,70 @@
-From: "cy" <cy@cy7.sh>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.rtl8821au: fix meta.homepage
-Date: Sun, 11 May 2025 17:02:40 +0000
-Message-ID: <406222.patch.22966fa88918@nixpkgs.nixlore.dev>
-In-Reply-To: <406222@nixpkgs.nixlore.dev>
-References: <406222@nixpkgs.nixlore.dev>
+Subject: Make ``HAProxy`` configuration more Nix-friendly using structured options instead of raw strings
+Date: Sun, 11 May 2025 17:05:06 +0000
+Message-ID: <406223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406222/commits/22966fa889182eae71feb5dbbaafcc1ae8d8b080
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406223
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8821au/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi,
 
-diff --git a/pkgs/os-specific/linux/rtl8821au/default.nix b/pkgs/os-specific/linux/rtl8821au/default.nix
-index 092663d7a5a1..99864ce11fc0 100644
---- a/pkgs/os-specific/linux/rtl8821au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821au/default.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "rtl8821AU and rtl8812AU chipset driver with firmware";
--    homepage = "https://github.com/morrownr/8821au";
-+    homepage = "https://github.com/morrownr/8821au-20210708";
-     license = licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-     maintainers = with maintainers; [ plchldr ];
+Currently, the HAProxy module in `nixpkgs` relies on passing a raw string to the `config` option, like this:
+
+```nix
+services.haproxy.config = ''
+  global
+    maxconn 1000
+
+  defaults
+    log global
+    option dontlognull
+    option redispatch
+
+  ...
+'';
+```
+
+This approach, while functional, lacks type safety and composability, and it goes against the declarative and structured nature of Nix.
+
+Would it be possible to support a more Nix-native way of writing HAProxy configurations, such as:
+
+```nix
+services.haproxy.config = {
+  global = {
+    maxconn = 1000;
+  };
+  defaults = {
+    log = "global";
+    option = [
+      "dontlognull"
+      "redispatch"
+    ];
+  };
+  frontend = {
+    myfrontend = {
+      name = "frontend_test";
+      bind = {
+        address = "*";
+        port = 80;
+      };
+      mode = "http";
+    };
+  };
+  # Similarly for backend, listen, etc.
+};
+```
+
+This would greatly improve the developer experience by making configurations easier to validate, override, and compose.
+
+Is there any plan or openness to move in this direction? I’d be happy to contribute or help design the structure if there's interest.
+
+Thanks!
+
+@vifino
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/406223

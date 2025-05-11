@@ -1,269 +1,171 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mc: move to by-name
-Date: Sun, 11 May 2025 04:04:20 +0000
-Message-ID: <406053.patch.0dca53864b95@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xfe: move to by-name
+Date: Sun, 11 May 2025 04:04:21 +0000
+Message-ID: <406053.patch.c523570c9116@nixpkgs.nixlore.dev>
 In-Reply-To: <406053@nixpkgs.nixlore.dev>
 References: <406053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406053/commits/0dca53864b950d5a4cdb09c0a5bb4caaa457c210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406053/commits/c523570c911679a8d31cfa8087c9d2be906b2c0b
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/file-managers/mc/default.nix | 110 ------------------
- pkgs/by-name/mc/mc/package.nix                | 110 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 -
- 3 files changed, 110 insertions(+), 114 deletions(-)
- delete mode 100644 pkgs/applications/file-managers/mc/default.nix
- create mode 100644 pkgs/by-name/mc/mc/package.nix
+ .../file-managers/xfe/default.nix             | 62 -------------------
+ pkgs/by-name/xf/xfe/package.nix               | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 63 insertions(+), 63 deletions(-)
+ delete mode 100644 pkgs/applications/file-managers/xfe/default.nix
+ create mode 100644 pkgs/by-name/xf/xfe/package.nix
 
-diff --git a/pkgs/applications/file-managers/mc/default.nix b/pkgs/applications/file-managers/mc/default.nix
+diff --git a/pkgs/applications/file-managers/xfe/default.nix b/pkgs/applications/file-managers/xfe/default.nix
 deleted file mode 100644
-index 4174e5bc82e7..000000000000
---- a/pkgs/applications/file-managers/mc/default.nix
+index 1f28b59322fc..000000000000
+--- a/pkgs/applications/file-managers/xfe/default.nix
 +++ /dev/null
-@@ -1,110 +0,0 @@
+@@ -1,62 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  buildPackages,
+-  fox,
+-  fontconfig,
+-  freetype,
 -  pkg-config,
--  glib,
--  gpm,
--  file,
--  e2fsprogs,
--  libICE,
--  perl,
--  zip,
--  unzip,
 -  gettext,
--  slang,
--  libssh2,
--  openssl,
--  coreutils,
--  autoSignDarwinBinariesHook,
--  x11Support ? true,
--  libX11,
--
--  # updater only
--  writeScript,
+-  xcbutil,
+-  gcc,
+-  intltool,
+-  file,
+-  libpng,
+-  xorg,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "mc";
--  version = "4.8.33";
+-  pname = "xfe";
+-  version = "2.0.1";
 -
 -  src = fetchurl {
--    url = "https://ftp.osuosl.org/pub/midnightcommander/${pname}-${version}.tar.xz";
--    hash = "sha256-yuFJ1C+ETlGF2MgdfbOROo+iFMZfhSIAqdiWtGivFkw=";
+-    url = "mirror://sourceforge/xfe/xfe-${version}.tar.xz";
+-    sha256 = "sha256-vlu0yshT72rWQB0aqCleIsdJSZ4kEL8MUsYET1VqJbM=";
 -  };
 -
--  nativeBuildInputs =
--    [
--      pkg-config
--      unzip
--    ]
--    # The preFixup hook rewrites the binary, which invaliates the code
--    # signature. Add the fixup hook to sign the output.
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
--      autoSignDarwinBinariesHook
--    ];
+-  nativeBuildInputs = [
+-    pkg-config
+-    intltool
+-  ];
+-  buildInputs = [
+-    fox
+-    gettext
+-    xcbutil
+-    gcc
+-    file
+-    libpng
+-    fontconfig
+-    freetype
+-    xorg.libX11
+-    xorg.libXft
+-  ];
 -
--  buildInputs =
--    [
--      file
--      gettext
--      glib
--      libICE
--      libssh2
--      openssl
--      slang
--      zip
--    ]
--    ++ lib.optionals x11Support [ libX11 ]
--    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
--      e2fsprogs
--      gpm
--    ];
+-  preConfigure = ''
+-    sed -i s,/usr/share/xfe,$out/share/xfe, src/xfedefs.h
+-  '';
 -
 -  enableParallelBuilding = true;
 -
--  configureFlags = [
--    # used for vfs helpers at run time:
--    "PERL=${perl}/bin/perl"
--    # used for .hlp generation at build time:
--    "PERL_FOR_BUILD=${buildPackages.perl}/bin/perl"
--
--    # configure arguments have a bunch of build-only dependencies.
--    # Avoid their retention in final closure.
--    "--disable-configure-args"
--  ];
--
--  postPatch = ''
--    substituteInPlace src/filemanager/ext.c \
--      --replace /bin/rm ${coreutils}/bin/rm
--  '';
--
--  postFixup = lib.optionalString ((!stdenv.hostPlatform.isDarwin) && x11Support) ''
--    # libX11.so is loaded dynamically so autopatch doesn't detect it
--    patchelf \
--      --add-needed ${libX11}/lib/libX11.so \
--      $out/bin/mc
--  '';
--
--  passthru.updateScript = writeScript "update-mc" ''
--    #!/usr/bin/env nix-shell
--    #!nix-shell -i bash -p curl pcre common-updater-scripts
--
--    set -eu -o pipefail
--
--    # Expect the text in format of "Current version is: 4.8.27; ...".
--    new_version="$(curl -s https://midnight-commander.org/ | pcregrep -o1 'Current version is: (([0-9]+\.?)+);')"
--    update-source-version mc "$new_version"
--  '';
--
 -  meta = with lib; {
--    description = "File Manager and User Shell for the GNU Project, known as Midnight Commander";
--    downloadPage = "https://ftp.osuosl.org/pub/midnightcommander/";
--    homepage = "https://midnight-commander.org";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ sander ];
--    platforms = with platforms; linux ++ darwin;
--    mainProgram = "mc";
+-    description = "MS-Explorer like file manager for X";
+-    longDescription = ''
+-      X File Explorer (Xfe) is an MS-Explorer like file manager for X.
+-      It is based on the popular, but discontinued, X Win Commander, which was developed by Maxim Baranov.
+-      Xfe aims to be the filemanager of choice for all the Unix addicts!
+-    '';
+-    homepage = "https://sourceforge.net/projects/xfe/";
+-    license = licenses.gpl2;
+-    maintainers = [ ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/mc/mc/package.nix b/pkgs/by-name/mc/mc/package.nix
+diff --git a/pkgs/by-name/xf/xfe/package.nix b/pkgs/by-name/xf/xfe/package.nix
 new file mode 100644
-index 000000000000..76e563bbbb21
+index 000000000000..1f28b59322fc
 --- /dev/null
-+++ b/pkgs/by-name/mc/mc/package.nix
-@@ -0,0 +1,110 @@
++++ b/pkgs/by-name/xf/xfe/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  buildPackages,
++  fox,
++  fontconfig,
++  freetype,
 +  pkg-config,
-+  glib,
-+  gpm,
-+  file,
-+  e2fsprogs,
-+  libICE,
-+  perl,
-+  zip,
-+  unzip,
 +  gettext,
-+  slang,
-+  libssh2,
-+  openssl,
-+  coreutils,
-+  darwin,
-+  x11Support ? true,
-+  libX11,
-+
-+  # updater only
-+  writeScript,
++  xcbutil,
++  gcc,
++  intltool,
++  file,
++  libpng,
++  xorg,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mc";
-+  version = "4.8.33";
++  pname = "xfe";
++  version = "2.0.1";
 +
 +  src = fetchurl {
-+    url = "https://ftp.osuosl.org/pub/midnightcommander/${pname}-${version}.tar.xz";
-+    hash = "sha256-yuFJ1C+ETlGF2MgdfbOROo+iFMZfhSIAqdiWtGivFkw=";
++    url = "mirror://sourceforge/xfe/xfe-${version}.tar.xz";
++    sha256 = "sha256-vlu0yshT72rWQB0aqCleIsdJSZ4kEL8MUsYET1VqJbM=";
 +  };
 +
-+  nativeBuildInputs =
-+    [
-+      pkg-config
-+      unzip
-+    ]
-+    # The preFixup hook rewrites the binary, which invaliates the code
-+    # signature. Add the fixup hook to sign the output.
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+      darwin.autoSignDarwinBinariesHook
-+    ];
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++  ];
++  buildInputs = [
++    fox
++    gettext
++    xcbutil
++    gcc
++    file
++    libpng
++    fontconfig
++    freetype
++    xorg.libX11
++    xorg.libXft
++  ];
 +
-+  buildInputs =
-+    [
-+      file
-+      gettext
-+      glib
-+      libICE
-+      libssh2
-+      openssl
-+      slang
-+      zip
-+    ]
-+    ++ lib.optionals x11Support [ libX11 ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      e2fsprogs
-+      gpm
-+    ];
++  preConfigure = ''
++    sed -i s,/usr/share/xfe,$out/share/xfe, src/xfedefs.h
++  '';
 +
 +  enableParallelBuilding = true;
 +
-+  configureFlags = [
-+    # used for vfs helpers at run time:
-+    "PERL=${perl}/bin/perl"
-+    # used for .hlp generation at build time:
-+    "PERL_FOR_BUILD=${buildPackages.perl}/bin/perl"
-+
-+    # configure arguments have a bunch of build-only dependencies.
-+    # Avoid their retention in final closure.
-+    "--disable-configure-args"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/filemanager/ext.c \
-+      --replace /bin/rm ${coreutils}/bin/rm
-+  '';
-+
-+  postFixup = lib.optionalString ((!stdenv.hostPlatform.isDarwin) && x11Support) ''
-+    # libX11.so is loaded dynamically so autopatch doesn't detect it
-+    patchelf \
-+      --add-needed ${libX11}/lib/libX11.so \
-+      $out/bin/mc
-+  '';
-+
-+  passthru.updateScript = writeScript "update-mc" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl pcre common-updater-scripts
-+
-+    set -eu -o pipefail
-+
-+    # Expect the text in format of "Current version is: 4.8.27; ...".
-+    new_version="$(curl -s https://midnight-commander.org/ | pcregrep -o1 'Current version is: (([0-9]+\.?)+);')"
-+    update-source-version mc "$new_version"
-+  '';
-+
 +  meta = with lib; {
-+    description = "File Manager and User Shell for the GNU Project, known as Midnight Commander";
-+    downloadPage = "https://ftp.osuosl.org/pub/midnightcommander/";
-+    homepage = "https://midnight-commander.org";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ sander ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+    mainProgram = "mc";
++    description = "MS-Explorer like file manager for X";
++    longDescription = ''
++      X File Explorer (Xfe) is an MS-Explorer like file manager for X.
++      It is based on the popular, but discontinued, X Win Commander, which was developed by Maxim Baranov.
++      Xfe aims to be the filemanager of choice for all the Unix addicts!
++    '';
++    homepage = "https://sourceforge.net/projects/xfe/";
++    license = licenses.gpl2;
++    maintainers = [ ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ff7b7613ced..a32c295c8ba3 100644
+index a32c295c8ba3..3e80b0e5c643 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1528,10 +1528,6 @@ with pkgs;
-     inherit (libsForQt5) libqtpas wrapQtAppsHook;
+@@ -1533,7 +1533,7 @@ with pkgs;
+     inherit lib udisks2 python3;
    };
  
--  mc = callPackage ../applications/file-managers/mc {
--    inherit (darwin) autoSignDarwinBinariesHook;
--  };
--
-   vifm-full = vifm.override {
-     mediaSupport = true;
-     inherit lib udisks2 python3;
+-  xfe = callPackage ../applications/file-managers/xfe {
++  xfe = callPackage ../by-name/xf/xfe/package.nix {
+     fox = fox_1_6;
+   };
+ 

@@ -1,17 +1,15 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp2il: init at 2022.1.0-pre-release.19
-Date: Thu, 08 May 2025 14:56:00 +0000
-Message-ID: <367555.c2863351488@nixpkgs.nixlore.dev>
-In-Reply-To: <367555@nixpkgs.nixlore.dev>
-References: <367555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
+Date: Sun, 11 May 2025 10:07:49 +0000
+Message-ID: <367552.c2869667950@nixpkgs.nixlore.dev>
+In-Reply-To: <367552@nixpkgs.nixlore.dev>
+References: <367552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367555#issuecomment-2863351488
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#issuecomment-2869667950
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This package failed to build on my `aarch64-darwin` machine
-
-Fixed the build on darwin, but it can still crash at runtime when you try to do something that needs capstone, because `buildDotnetModule`'s `runtimeDeps` doesn't work there.
+I'm not sure why ofborg-eval failed, but this still compiles and run fine.

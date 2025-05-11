@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kevincardona" <kevincardona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnop: init at 0-unstable-2022-09-04
-Date: Sun, 11 May 2025 11:07:22 +0000
-Message-ID: <393017.merged.1746961642@nixpkgs.nixlore.dev>
-In-Reply-To: <393017@nixpkgs.nixlore.dev>
-References: <393017@nixpkgs.nixlore.dev>
+Subject: Re: Steam: failed to create vulkan instance (Nvidia)(x86_64)
+Date: Sun, 11 May 2025 20:18:05 +0000
+Message-ID: <393003.c2870178137@nixpkgs.nixlore.dev>
+In-Reply-To: <393003@nixpkgs.nixlore.dev>
+References: <393003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393017
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393003#issuecomment-2870178137
+X-GitHub-Login: kevincardona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53e05a971d8ea30d931bc1f21fa1b030716d4e32.
+> There is in fact a difference. Installing via `programs.steam` (which you should do) pulls the graphics drivers from your system config into the Steam environment.
+
+This saved me after an hour of frustration. Adding `programs.steam.enable = true;` to my configuration fixed it for me, thank you

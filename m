@@ -1,26 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: use more robust directory detection in Bash scripts
-Date: Sun, 11 May 2025 21:52:04 +0000
-Message-ID: <406230.rc2083629800@nixpkgs.nixlore.dev>
-In-Reply-To: <406230.rc2083623678@nixpkgs.nixlore.dev>
-References: <406230@nixpkgs.nixlore.dev> <406230.rc2083623678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.eufylife-ble-client: 0.1.9 -> 0.1.10
+Date: Sun, 11 May 2025 22:00:09 +0000
+Message-ID: <406178.c2870223657@nixpkgs.nixlore.dev>
+In-Reply-To: <406178@nixpkgs.nixlore.dev>
+References: <406178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406230#discussion_r2083629800
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406178#issuecomment-2870223657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa b/pkgs/applications/editors/emacs/elisp-packages/update-melpa
-> @@ -1,6 +1,6 @@
->  #! /usr/bin/env nix-shell
->  #! nix-shell --show-trace ./updater-emacs.nix -i bash
->  
-> -SCRIPT_DIR="$( cd "$(dirname "$0")" ; pwd -P )"
-> +SCRIPT_DIRECTORY=$(cd "$(dirname "${BASH_SOURCE[@]}")"; cd -P "$(dirname "$(readlink "${BASH_SOURCE[@]}" || echo .)")"; pwd)
->  
-> -exec emacs --fg-daemon=updater --quick -l $SCRIPT_DIR/update-melpa.el -f run-updater "$@"
-> +exec emacs --fg-daemon=updater --quick -l $SCRIPT_DIRECTORY/update-melpa.el -f run-updater "$@"
+## `nixpkgs-review` result
 
-Well remembered. I will fix it rn.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406178`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.eufylife_ble
+- python312Packages.eufylife-ble-client
+- python312Packages.eufylife-ble-client.dist
+- python313Packages.eufylife-ble-client
+- python313Packages.eufylife-ble-client.dist

@@ -1,19 +1,23 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plant-it: init at 0.10.0
-Date: Sun, 11 May 2025 14:51:22 +0000
-Message-ID: <404158.r2831421952@nixpkgs.nixlore.dev>
-In-Reply-To: <404158@nixpkgs.nixlore.dev>
-References: <404158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yeahconsole: fix platforms, modernize
+Date: Sun, 11 May 2025 15:19:35 +0000
+Message-ID: <404539.rc2083553284@nixpkgs.nixlore.dev>
+In-Reply-To: <404539.rc2078450396@nixpkgs.nixlore.dev>
+References: <404539@nixpkgs.nixlore.dev> <404539.rc2078450396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404158#pullrequestreview-2831421952
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404539#discussion_r2083553284
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ye/yeahconsole/package.nix b/pkgs/by-name/ye/yeahconsole/package.nix
+> @@ -31,6 +31,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://github.com/jceb/yeahconsole";
+>      license = lib.licenses.gpl2Only;
+>      maintainers = with lib.maintainers; [ jceb ];
+> -    platforms = lib.platforms.all;
+> +    platforms = lib.platforms.linux;
 
-However, I'm assuming I'm just holding it wrong and I trust that it works on your (properly-configured) end. Diff looks good to me.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Marked broken on Darwin

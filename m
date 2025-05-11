@@ -1,17 +1,27 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timg: 1.6.1 -> 1.6.2
-Date: Sun, 11 May 2025 17:15:55 +0000
-Message-ID: <406212.r2831453748@nixpkgs.nixlore.dev>
-In-Reply-To: <406212@nixpkgs.nixlore.dev>
-References: <406212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/stage-2-init: support nosuid/nodev mount options for /nix/store
+Date: Sun, 11 May 2025 17:17:51 +0000
+Message-ID: <406184.rc2083576531@nixpkgs.nixlore.dev>
+In-Reply-To: <406184.patch.4e440ec12443@nixpkgs.nixlore.dev>
+References: <406184@nixpkgs.nixlore.dev> <406184.patch.4e440ec12443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406212#pullrequestreview-2831453748
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406184#discussion_r2083576531
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+> @@ -68,18 +68,25 @@ fi
+> [...]
+> -    if ! [[ "$(findmnt --direction backward --first-only --noheadings --output OPTIONS /nix/store)" =~ (^|,)ro(,|$) ]]; then
+> -        if [ -z "$container" ]; then
+> -            mount --bind /nix/store /nix/store
+> -        else
+> -            mount --rbind /nix/store /nix/store
+> -        fi
+> -        mount -o remount,ro,bind /nix/store
+> +    if ! [[ "$(findmnt --direction backward --first-only --noheadings --output OPTIONS /nix/store)" =~ (^|,)"$mount_opt"(,|$) ]]; then
 
-Reviewed-by: lromor <lromor@users.noreply.github.com>
+We should probably hold onto this findmnt output instead of calling it every single time

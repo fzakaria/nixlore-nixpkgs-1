@@ -1,45 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] haskell.compiler.ghc94: also apply i386 adjustor patch
-Date: Sun, 11 May 2025 20:36:35 +0000
-Message-ID: <406265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc94: also apply i386 adjustor patch
+Date: Sun, 11 May 2025 20:36:36 +0000
+Message-ID: <406265.patch.d57a835fd728@nixpkgs.nixlore.dev>
+In-Reply-To: <406265@nixpkgs.nixlore.dev>
+References: <406265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406265/commits/d57a835fd728c1698b001c3becd0f9e6f21465b8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/ghc/common-make-native-bignum.nix      | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406265
-base-commit: d56e241e0800fc84d4431e60938fb1a7c33fc4f6
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index 3c236bb4c45d..b545f81c0d1d 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -364,6 +364,18 @@ stdenv.mkDerivation (
+           else
+             ./Cabal-3.2-3.4-paths-fix-cycle-aarch64-darwin.patch
+         )
++      ]
++      # Fixes stack overrun in rts which crashes an process whenever
++      # freeHaskellFunPtr is called with nixpkgs' hardening flags.
++      # https://gitlab.haskell.org/ghc/ghc/-/issues/25485
++      # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13599
++      # TODO: patch doesn't apply for < 9.4, but may still be necessary?
++      ++ lib.optionals (lib.versionAtLeast version "9.4") [
++        (fetchpatch {
++          name = "ghc-rts-adjustor-fix-i386-stack-overrun.patch";
++          url = "https://gitlab.haskell.org/ghc/ghc/-/commit/39bb6e583d64738db51441a556d499aa93a4fc4a.patch";
++          sha256 = "0w5fx413z924bi2irsy1l4xapxxhrq158b5gn6jzrbsmhvmpirs0";
++        })
+       ];
+ 
+     postPatch = "patchShebangs .";

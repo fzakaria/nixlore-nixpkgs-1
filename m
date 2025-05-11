@@ -1,24 +1,33 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/virtualisation.cri-o: Enabling the CNI bridge configuration should be an option, not the default
-Date: Sun, 11 May 2025 23:24:00 +0000
-Message-ID: <406296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzstd: 0.16.2 -> 0.17.0
+Date: Sun, 11 May 2025 23:39:17 +0000
+Message-ID: <406283.c2870283547@nixpkgs.nixlore.dev>
+In-Reply-To: <406283@nixpkgs.nixlore.dev>
+References: <406283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406296
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#issuecomment-2870283547
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/dda3dcd3fe03e991015e9a74b22d35950f264a54/nixos/modules/virtualisation/cri-o.nix#L151
+Thanks for tackling this version bump!
 
-This line blindly slaps the default config onto crio for handling bridging with the cni0 interface. While its shipped from upstream, this is unlikely to be helpful or desirable to EVERYONE, especially setups with existing CIDRs setup (ie as the container runtime for a kubernetes node).
+I'm guessing `typing-extensions` is an input for a lot of packages, because this PR is causing rebuilds for nearly 60k packages (57'758).
 
-Therefore, I believe this should be an option - something like `virtualisation.cri-o.customCNIConfig = <config>` or `virtualisation.cri-o.disableCNIConfig = true;` and then the user would supply their own with `environment.etc`.
+Does `typing-extensions` actually need to be bumped for this PR, or is upstream being overly cautions with their dependency range?
 
-Currently, `.enable = true;` forces this file making it inconvenient to change. Given that it's not going to work for everyone, I believe there should be an option in the module for this. We could keep it enabled by default to preserve backwards compat.
+If it's the latter, we could avoid bumping it in this PR by relaxing the version requirements, e.g. using [`pythonRelaxDepsHook`](https://nixos.org/manual/nixpkgs/unstable/#using-pythonrelaxdepshook), or manually using [`substituteInPlace`](https://nixos.org/manual/nixpkgs/unstable/#fun-substitute).
 
-CC: @zowoq (since you've commited to this recently)
+```nix
+nativeBuildInputs = [
+  pythonRelaxDepsHook
+];
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/406296
+pythonRelaxDeps = [
+  "typing-extensions"
+];
+```
+
+If we can't avoid bumping it, then this PR will need to target staging or otherwise wait for the python maintainers to bump it.

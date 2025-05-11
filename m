@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
-Date: Fri, 09 May 2025 08:59:11 +0000
-Message-ID: <373201.closed.1746781151@nixpkgs.nixlore.dev>
-In-Reply-To: <373201@nixpkgs.nixlore.dev>
-References: <373201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xen: 4.19.1 -> 4.20.0
+Date: Sun, 11 May 2025 02:04:50 +0000
+Message-ID: <373294.c2869334145@nixpkgs.nixlore.dev>
+In-Reply-To: <373294@nixpkgs.nixlore.dev>
+References: <373294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373294#issuecomment-2869334145
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ready for a final review. This can only be merged in 25.11.

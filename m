@@ -1,31 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lux-cli: 0.3.14 -> 0.4.4
-Date: Sun, 11 May 2025 19:42:39 +0000
-Message-ID: <406181.c2870066847@nixpkgs.nixlore.dev>
-In-Reply-To: <406181@nixpkgs.nixlore.dev>
-References: <406181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2025.3.0 -> 2025.4.0
+Date: Sun, 11 May 2025 19:42:50 +0000
+Message-ID: <406058.r2831478790@nixpkgs.nixlore.dev>
+In-Reply-To: <406058@nixpkgs.nixlore.dev>
+References: <406058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406181#issuecomment-2870066847
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406058#pullrequestreview-2831478790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Lgtm
 
-Command: `nixpkgs-review pr 406181`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lux-lua
-- luaPackages.lux-lua (lua52Packages.lux-lua)
-- lua53Packages.lux-lua
-- lua54Packages.lux-lua
-- luajitPackages.lux-lua
-- lux-cli
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

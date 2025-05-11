@@ -1,17 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki-ng: 1.9.6 -> 1.9.7
-Date: Sun, 11 May 2025 13:49:59 +0000
-Message-ID: <406023.c2869868155@nixpkgs.nixlore.dev>
-In-Reply-To: <406023@nixpkgs.nixlore.dev>
-References: <406023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pcffont: 0.0.19 -> 0.0.20
+Date: Sun, 11 May 2025 13:50:03 +0000
+Message-ID: <405778.r2831403402@nixpkgs.nixlore.dev>
+In-Reply-To: <405778@nixpkgs.nixlore.dev>
+References: <405778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406023#issuecomment-2869868155
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405778#pullrequestreview-2831403402
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
 
-edit: forgot it wasn't in `by-name` because of `kdePackages.callPackage`. bah.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

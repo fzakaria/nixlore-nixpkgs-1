@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.msgraph-sdk: 1.28.0 -> 1.29.0
-Date: Sun, 11 May 2025 09:17:24 +0000
-Message-ID: <406119.patch.d2acc2291f01@nixpkgs.nixlore.dev>
-In-Reply-To: <406119@nixpkgs.nixlore.dev>
-References: <406119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval-aliases: split from eval
+Date: Sun, 11 May 2025 09:18:19 +0000
+Message-ID: <406113.rc2083462968@nixpkgs.nixlore.dev>
+In-Reply-To: <406113.rc2083461970@nixpkgs.nixlore.dev>
+References: <406113@nixpkgs.nixlore.dev> <406113.rc2083461970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406119/commits/d2acc2291f01d581be871fe9d560d4cbb2dfeb95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406113#discussion_r2083462968
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/eval-aliases.yml b/.github/workflows/eval-aliases.yml
+> @@ -0,0 +1,33 @@
+> [...]
+> +on:
+> +  pull_request_target:
+> +
+> +permissions: {}
+> +
+> +jobs:
+> +  get-merge-commit:
+> +    uses: ./.github/workflows/get-merge-commit.yml
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index eb9dde0636ac..98eac1bf6292 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.28.0";
-+  version = "1.29.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-ZENjxJPGdMUGwNdETuwXqmlTYR2HkTb8UuDqs/cly7Q=";
-+    hash = "sha256-eyEvGR0KEqhT3hztDZoXoRx/0+/n9Eb63JChX0OCX3I=";
-   };
- 
-   build-system = [ flit-core ];
+Yeah, I thought about this too a while ago, but I think there was a problem with that, which required it to run as a separate job. Can't remember what exactly anymore, though. @infinisil do you remember?

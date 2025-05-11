@@ -1,18 +1,15 @@
-From: "itpropro" <itpropro@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
-Date: Sun, 11 May 2025 13:42:24 +0000
-Message-ID: <404938.c2869864133@nixpkgs.nixlore.dev>
-In-Reply-To: <404938@nixpkgs.nixlore.dev>
-References: <404938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 2.5.0 -> 3.0.1
+Date: Sun, 11 May 2025 16:50:25 +0000
+Message-ID: <404773.c2869990055@nixpkgs.nixlore.dev>
+In-Reply-To: <404773@nixpkgs.nixlore.dev>
+References: <404773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2869864133
-X-GitHub-Login: itpropro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404773#issuecomment-2869990055
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.14 and .15 also released in the meantime. Just keeping this up to date.
-We are now at ~~0.185.15~~ 0.185.16
-
-EDIT (2025-05-12): Updated to 0.185.16
+@NixOS/nixpkgs-merge-bot merge

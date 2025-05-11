@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcanberra: add withSystemd option
-Date: Sun, 11 May 2025 14:38:57 +0000
-Message-ID: <405587.r2831418236@nixpkgs.nixlore.dev>
-In-Reply-To: <405587@nixpkgs.nixlore.dev>
-References: <405587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: add withSystemd option
+Date: Sun, 11 May 2025 14:39:07 +0000
+Message-ID: <405583.r2831418276@nixpkgs.nixlore.dev>
+In-Reply-To: <405583@nixpkgs.nixlore.dev>
+References: <405583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405587#pullrequestreview-2831418236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405583#pullrequestreview-2831418276
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

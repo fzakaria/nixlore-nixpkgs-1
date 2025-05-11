@@ -1,43 +1,83 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bacon: 3.12.0 -> 3.13.0
-Date: Sun, 11 May 2025 15:11:18 +0000
-Message-ID: <406199.patch.05168b836292@nixpkgs.nixlore.dev>
-In-Reply-To: <406199@nixpkgs.nixlore.dev>
-References: <406199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: 4.6.2 -> 4.6.3
+Date: Sun, 11 May 2025 15:12:30 +0000
+Message-ID: <406158.c2869932765@nixpkgs.nixlore.dev>
+In-Reply-To: <406158@nixpkgs.nixlore.dev>
+References: <406158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406199/commits/05168b83629262134632ee4f639a4db017343481
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406158#issuecomment-2869932765
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bacon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#406158](https://github.com/NixOS/nixpkgs/pull/406158)
 
-diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
-index 117d14393940..bb635a085887 100644
---- a/pkgs/by-name/ba/bacon/package.nix
-+++ b/pkgs/by-name/ba/bacon/package.nix
-@@ -27,17 +27,17 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bacon";
--  version = "3.12.0";
-+  version = "3.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "bacon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M/9QzLRY0QhMSSadjxZArLhcM3S6yjLPdP6R9p/1cL4=";
-+    hash = "sha256-8wxxg3Ahp8n2Zpr/3paqDkUShONLDBW/rgMSj9Vx5TQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-799hpVUj4RfF2ei19bE/+qOixk5/v7PPuxmmDC0Zkqw=";
-+  cargoHash = "sha256-o5va9iEz/wKFNoosLYVtY3VRFwXwkOaROdxo7RBmfZk=";
- 
-   buildFeatures = lib.optionals withSound [
-     "sound"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 406158`
+
+Logs: https://github.com/LoCrealloc/nixpkgs-review-gha/actions/runs/14957001191
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.php
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.php
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 9 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 9 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl

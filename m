@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.rootly: 2.26.8 -> 2.27.0
-Date: Sun, 11 May 2025 23:17:49 +0000
-Message-ID: <406295.patch.cf2f6aa84fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <406295@nixpkgs.nixlore.dev>
-References: <406295@nixpkgs.nixlore.dev>
+Subject: nixos/virtualisation.cri-o: Enabling the CNI bridge configuration should be an option, not the default
+Date: Sun, 11 May 2025 23:24:00 +0000
+Message-ID: <406296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406295/commits/cf2f6aa84fbdedc32477f738fb4d12b0fbd25be3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406296
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/dda3dcd3fe03e991015e9a74b22d35950f264a54/nixos/modules/virtualisation/cri-o.nix#L151
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 440e52227b79..4bfb1a8c9f44 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1102,11 +1102,11 @@
-     "vendorHash": "sha256-xo0alLK3fccbKRG5bN1G7orDsP47I3ySAzpZ9O0f2Fg="
-   },
-   "rootly": {
--    "hash": "sha256-HvUvRDoRalOzHHnCM0uBR+xc0i0ItfglgoJ0H1QLovg=",
-+    "hash": "sha256-oAxjqJnA8kg7j9THplkCdcG4eVTpRKtenUIuAmeUULI=",
-     "homepage": "https://registry.terraform.io/providers/rootlyhq/rootly",
-     "owner": "rootlyhq",
-     "repo": "terraform-provider-rootly",
--    "rev": "v2.26.8",
-+    "rev": "v2.27.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-IJJjA7SCQib5GdqbS2rnZtbBNB8sYYPYH+vHMGf1Bfk="
-   },
+This line blindly slaps the default config onto crio for handling bridging with the cni0 interface. While its shipped from upstream, this is unlikely to be helpful or desirable to EVERYONE, especially setups with existing CIDRs setup (ie as the container runtime for a kubernetes node).
+
+Therefore, I believe this should be an option - something like `virtualisation.cri-o.customCNIConfig = <config>` or `virtualisation.cri-o.disableCNIConfig = true;` and then the user would supply their own with `environment.etc`.
+
+Currently, `.enable = true;` forces this file making it inconvenient to change. Given that it's not going to work for everyone, I believe there should be an option in the module for this. We could keep it enabled by default to preserve backwards compat.
+
+CC: @zowoq (since you've commited to this recently)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/406296

@@ -1,47 +1,46 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/udev: verify udev rules with udevadm
-Date: Sun, 11 May 2025 22:39:03 +0000
-Message-ID: <406284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Reapply "nixos/udev: verify udev rules using udevadm"
+Date: Sun, 11 May 2025 22:39:04 +0000
+Message-ID: <406284.patch.51a43f8ad346@nixpkgs.nixlore.dev>
+In-Reply-To: <406284@nixpkgs.nixlore.dev>
+References: <406284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406284/commits/51a43f8ad346573b75558c6209fce46a5a6a63ff
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Re-apply of #404323, but this time I made sure that the installer tests still pass
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 5d69558f0de61336e028a5f117e8d9ea65133b59.
 ---
+ nixos/modules/services/hardware/udev.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406284
-base-commit: fe18c7451fcdfa83fed07643734235b0feff7331
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 1284dc86f0a7..b122c1f65807 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -55,6 +55,10 @@ let
+         preferLocalBuild = true;
+         allowSubstitutes = false;
+         packages = lib.unique (map toString udevPackages);
++
++        nativeBuildInputs = [
++          pkgs.systemdMinimal
++        ];
+       }
+       ''
+         mkdir -p $out
+@@ -147,6 +151,11 @@ let
+           exit 1
+         fi
+ 
++        # Verify all the udev rules
++        echo "Verifying udev rules using udevadm verify..."
++        udevadm verify --resolve-names=never --no-style $out
++        echo "OK"
++
+         # If auto-configuration is disabled, then remove
+         # udev's 80-drivers.rules file, which contains rules for
+         # automatically calling modprobe.

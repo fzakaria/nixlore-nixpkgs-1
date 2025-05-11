@@ -1,41 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.waste_collection_schedule: 2.7.0 -> 2.8.0
-Date: Sun, 11 May 2025 21:51:33 +0000
-Message-ID: <406275.patch.50fc3f69b075@nixpkgs.nixlore.dev>
-In-Reply-To: <406275@nixpkgs.nixlore.dev>
-References: <406275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: use more robust directory detection in Bash scripts
+Date: Sun, 11 May 2025 21:52:04 +0000
+Message-ID: <406230.rc2083629800@nixpkgs.nixlore.dev>
+In-Reply-To: <406230.rc2083623678@nixpkgs.nixlore.dev>
+References: <406230@nixpkgs.nixlore.dev> <406230.rc2083623678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406275/commits/50fc3f69b075c89900830d32c561c58714ff8b49
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406230#discussion_r2083629800
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mampfes/hacs_waste_collection_schedule/compare/refs/tags/2.7.0...refs/tags/2.8.0
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa b/pkgs/applications/editors/emacs/elisp-packages/update-melpa
+> @@ -1,6 +1,6 @@
+>  #! /usr/bin/env nix-shell
+>  #! nix-shell --show-trace ./updater-emacs.nix -i bash
+>  
+> -SCRIPT_DIR="$( cd "$(dirname "$0")" ; pwd -P )"
+> +SCRIPT_DIRECTORY=$(cd "$(dirname "${BASH_SOURCE[@]}")"; cd -P "$(dirname "$(readlink "${BASH_SOURCE[@]}" || echo .)")"; pwd)
+>  
+> -exec emacs --fg-daemon=updater --quick -l $SCRIPT_DIR/update-melpa.el -f run-updater "$@"
+> +exec emacs --fg-daemon=updater --quick -l $SCRIPT_DIRECTORY/update-melpa.el -f run-updater "$@"
 
-Changelog: https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/2.8.0
----
- .../custom-components/waste_collection_schedule/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-index 43f69ac891f2..84f605d84536 100644
---- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-@@ -13,13 +13,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mampfes";
-   domain = "waste_collection_schedule";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "hacs_waste_collection_schedule";
-     tag = version;
--    hash = "sha256-llrECprqzjioEAF+eGbDJ8pkyG3ejTrQd5L60JpPp/Y=";
-+    hash = "sha256-2dsuDVk2vFZPKLuFdNISg3b3z7PI+Ag3c2IZRbQnrgg=";
-   };
- 
-   dependencies = [
+Well remembered. I will fix it rn.

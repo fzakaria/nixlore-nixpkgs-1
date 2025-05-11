@@ -1,19 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
-Date: Sun, 11 May 2025 21:05:26 +0000
-Message-ID: <403862.r2831504311@nixpkgs.nixlore.dev>
-In-Reply-To: <403862@nixpkgs.nixlore.dev>
-References: <403862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: init at 0-unstable-2025-05-16
+Date: Sun, 11 May 2025 22:54:37 +0000
+Message-ID: <404027.rc2083641897@nixpkgs.nixlore.dev>
+In-Reply-To: <404027.rc2075850129@nixpkgs.nixlore.dev>
+References: <404027@nixpkgs.nixlore.dev> <404027.rc2075850129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#pullrequestreview-2831504311
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404027#discussion_r2083641897
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    for f in script_omni_*; do
+> +      patchShebangs $f
+> +    done
+> +
+> +    #mkdir -p $out/share/postgresql/extension
+> +    cmake --build . --target install_extensions
 
-cmake is not my domain of expertise :sweat_smile:
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+@wolfgangwalther Thanks, that worked!

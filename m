@@ -1,26 +1,19 @@
-From: "David-Kopczynski" <David-Kopczynski@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nav: 1.2.1 -> 1.3.1
-Date: Sun, 11 May 2025 11:40:53 +0000
-Message-ID: <405425.rc2083499084@nixpkgs.nixlore.dev>
-In-Reply-To: <405425.rc2083303111@nixpkgs.nixlore.dev>
-References: <405425@nixpkgs.nixlore.dev> <405425.rc2083303111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: do not put Adobe ICC profiles in the build cache
+Date: Sun, 11 May 2025 12:07:37 +0000
+Message-ID: <405388.r2831378398@nixpkgs.nixlore.dev>
+In-Reply-To: <405388@nixpkgs.nixlore.dev>
+References: <405388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405425#discussion_r2083499084
-X-GitHub-Login: David-Kopczynski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405388#pullrequestreview-2831378398
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nav/package.nix b/pkgs/by-name/na/nav/package.nix
-> @@ -40,7 +37,10 @@ stdenv.mkDerivation rec {
->      runHook postInstall
->    '';
->  
-> -  passthru.updateScript = nix-update-script { };
-> +  passthru.updateScript = writeScript "update" ''
-> +    ${nix-update}/bin/nix-update nav --system x86_64-linux
-> +    ${nix-update}/bin/nix-update nav --system aarch64-linux --version "skip"
-> +  '';
+Approved.
 
-I moved the script into its own file with appropriate shebangs. However, running `nix-shell maintainers/scripts/update.nix --argstr package nav` still seems to have some issues... not sure if this only works correctly in the pipeline or `--system` is broken with `nix-update`
+Tested locally
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

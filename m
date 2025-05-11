@@ -1,17 +1,18 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "itpropro" <itpropro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: improve update script
-Date: Sun, 11 May 2025 13:15:41 +0000
-Message-ID: <404828.c2869848074@nixpkgs.nixlore.dev>
-In-Reply-To: <404828@nixpkgs.nixlore.dev>
-References: <404828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
+Date: Sun, 11 May 2025 13:42:24 +0000
+Message-ID: <404938.c2869864133@nixpkgs.nixlore.dev>
+In-Reply-To: <404938@nixpkgs.nixlore.dev>
+References: <404938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404828#issuecomment-2869848074
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2869864133
+X-GitHub-Login: itpropro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DataHearth merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+.14 and .15 also released in the meantime. Just keeping this up to date.
+We are now at ~~0.185.15~~ 0.185.16
+
+EDIT (2025-05-12): Updated to 0.185.16

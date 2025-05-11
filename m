@@ -1,49 +1,234 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.firedrake: init at 2025.4.0.post0
-Date: Sun, 11 May 2025 18:24:10 +0000
-Message-ID: <406239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.firedrake: init at 2025.4.0.post0
+Date: Sun, 11 May 2025 18:24:11 +0000
+Message-ID: <406239.patch.04dd87a7b3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <406239@nixpkgs.nixlore.dev>
+References: <406239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406239/commits/04dd87a7b3e0e36d856157440ca00132ec2a5ee8
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firedrake is an Automated Finite Element System.
-
-Hope this pr get reviewed/merged before nixpkgs 25.05 release
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/firedrake/default.nix      | 195 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 197 insertions(+)
+ create mode 100644 pkgs/development/python-modules/firedrake/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406239
-base-commit: 123114268019aa1c6fbb2408a03c576b3381cec2
+diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
+new file mode 100644
+index 000000000000..6fa7ef63a24a
+--- /dev/null
++++ b/pkgs/development/python-modules/firedrake/default.nix
+@@ -0,0 +1,195 @@
++{
++  lib,
++  newScope,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch2,
++  python,
++  pax-utils,
++
++  # build-system
++  setuptools,
++  cython,
++  pybind11,
++
++  # dependencies
++  decorator,
++  cachetools,
++  mpi4py,
++  fenics-ufl,
++  firedrake-fiat,
++  h5py,
++  libsupermesh,
++  loopy,
++  petsc4py,
++  numpy,
++  packaging,
++  pkgconfig,
++  progress,
++  pyadjoint-ad,
++  pycparser,
++  pytools,
++  requests,
++  rtree,
++  scipy,
++  sympy,
++  islpy,
++  matplotlib,
++
++  # tests
++  pytest,
++  mpi-pytest,
++  mpiCheckPhaseHook,
++  writableTmpDirAsHomeHook,
++
++  # passthru.tests
++  firedrake,
++  mpich,
++}:
++let
++  firedrakePackages = lib.makeScope newScope (self: {
++    inherit (petsc4py.petscPackages) mpi hdf5;
++    mpi4py = self.callPackage mpi4py.override { };
++    h5py = self.callPackage h5py.override { };
++    mpi-pytest = self.callPackage mpi-pytest.override { };
++  });
++in
++buildPythonPackage rec {
++  pname = "firedrake";
++  version = "2025.4.0.post0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "firedrakeproject";
++    repo = "firedrake";
++    tag = version;
++    hash = "sha256-wQOS4v/YkIwXdQq6JMvRbmyhnzvx6wj0O6aszNa5ZMw=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/firedrakeproject/firedrake/commit/b358e33ab12b3c4bc3819c9c6e9ed0930082b750.patch?full_index=1";
++      hash = "sha256-y00GB8njhmHgtAVvlv8ImsJe+hMCU1QFtbB8llEhv/I=";
++    })
++  ];
++
++  postPatch =
++    ''
++      # relax build-dependency petsc4py
++      substituteInPlace pyproject.toml --replace-fail \
++        "petsc4py==3.23.0" "petsc4py"
++
++      # These scripts are used by official source distribution only,
++      # and do not make sense in our binary distribution.
++      sed -i '/firedrake-\(check\|status\|run-split-tests\)/d' pyproject.toml
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      substituteInPlace firedrake/petsc.py --replace-fail \
++        'program = ["ldd"]' \
++        'program = ["${lib.getExe' pax-utils "lddtree"}"]'
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace firedrake/petsc.py --replace-fail \
++        'program = ["otool"' \
++        'program = ["${lib.getExe' stdenv.cc.bintools.bintools "otool"}"'
++    '';
++
++  pythonRelaxDeps = [
++    "decorator"
++  ];
++
++  build-system = [
++    cython
++    libsupermesh
++    firedrakePackages.mpi4py
++    numpy
++    pkgconfig
++    pybind11
++    setuptools
++    petsc4py
++    rtree
++  ];
++
++  nativeBuildInputs = [
++    firedrakePackages.mpi
++  ];
++
++  dependencies =
++    [
++      decorator
++      cachetools
++      firedrakePackages.mpi4py
++      fenics-ufl
++      firedrake-fiat
++      firedrakePackages.h5py
++      libsupermesh
++      loopy
++      petsc4py
++      numpy
++      packaging
++      pkgconfig
++      progress
++      pyadjoint-ad
++      pycparser
++      pytools
++      requests
++      rtree
++      scipy
++      sympy
++      # required by script spydump
++      matplotlib
++    ]
++    ++ pytools.optional-dependencies.siphash
++    ++ lib.optional stdenv.hostPlatform.isDarwin islpy;
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    install_name_tool -add_rpath ${libsupermesh}/${python.sitePackages}/libsupermesh/lib \
++      $out/${python.sitePackages}/firedrake/cython/supermeshimpl.cpython-*-darwin.so
++  '';
++
++  doCheck = true;
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "firedrake" ];
++
++  nativeCheckInputs = [
++    pytest
++    firedrakePackages.mpi-pytest
++    mpiCheckPhaseHook
++    writableTmpDirAsHomeHook
++  ];
++
++  preCheck = ''
++    rm -rf firedrake pyop2 tinyasm tsfc
++  '';
++
++  # run official smoke tests
++  checkPhase = ''
++    runHook preCheck
++
++    make check
++
++    runHook postCheck
++  '';
++
++  passthru = {
++    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++      mpich = firedrake.override {
++        petsc4py = petsc4py.override { mpi = mpich; };
++      };
++    };
++  };
++
++  meta = {
++    homepage = "https://www.firedrakeproject.org";
++    downloadPage = "https://github.com/firedrakeproject/firedrake";
++    description = "Automated Finite Element System";
++    license = with lib.licenses; [
++      bsd3
++      lgpl3Plus
++    ];
++    maintainers = with lib.maintainers; [ qbisi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0c5f1d007bd1..7bc44291b581 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4947,6 +4947,8 @@ self: super: with self; {
+ 
+   firecrawl-py = callPackage ../development/python-modules/firecrawl-py { };
+ 
++  firedrake = callPackage ../development/python-modules/firedrake { };
++
+   firedrake-fiat = callPackage ../development/python-modules/firedrake-fiat { };
+ 
+   fireflyalgorithm = callPackage ../development/python-modules/fireflyalgorithm { };

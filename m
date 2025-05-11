@@ -1,47 +1,40 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "cy" <cy@cy7.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.rtl8189es: 2024-01-21 -> 2025-04-29, linuxPackages.rtl8189fs: 2024-01-22 -> 2025-05-04
-Date: Sun, 11 May 2025 16:43:06 +0000
-Message-ID: <406218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.rtl8189es: 2024-01-21 -> 2025-04-29
+Date: Sun, 11 May 2025 16:43:07 +0000
+Message-ID: <406218.patch.0c6c817aa88b@nixpkgs.nixlore.dev>
+In-Reply-To: <406218@nixpkgs.nixlore.dev>
+References: <406218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406218/commits/0c6c817aa88bccd94df7f1ee37b77ece059a9d92
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-ZHF: #403336
-Hydra: https://hydra.nixos.org/build/296928798 and https://hydra.nixos.org/build/296928761
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://github.com/jwrdegoede/rtl8189ES_linux/compare/eb51e021b0e1b6f94a4b49da3f4ee5c5fb20b715...7b43c5c7971eabea263dc2b6cc0928b84323f310
 ---
+ pkgs/os-specific/linux/rtl8189es/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406218
-base-commit: b57fac359c24a75ab39ea8cde1744cbdd3e45790
+diff --git a/pkgs/os-specific/linux/rtl8189es/default.nix b/pkgs/os-specific/linux/rtl8189es/default.nix
+index 561b7ca72e14..60c62d8222d3 100644
+--- a/pkgs/os-specific/linux/rtl8189es/default.nix
++++ b/pkgs/os-specific/linux/rtl8189es/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rtl8189es-${kernel.version}-${version}";
+-  version = "2024-01-21";
++  version = "2025-04-29";
+ 
+   src = fetchFromGitHub {
+     owner = "jwrdegoede";
+     repo = "rtl8189ES_linux";
+-    rev = "eb51e021b0e1b6f94a4b49da3f4ee5c5fb20b715";
+-    sha256 = "sha256-n7Bsstr1H1RvguAyJnVqk/JgEx8WEZWaVg7ZfEYykR0=";
++    rev = "7b43c5c7971eabea263dc2b6cc0928b84323f310";
++    sha256 = "sha256-1BCrMJlXswVZrnbulrF2m0lh7jw8PgHzYPkLk6Stbx8=";
+   };
+ 
+   nativeBuildInputs = [

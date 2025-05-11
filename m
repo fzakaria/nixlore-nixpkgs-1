@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hplip: 3.24.4 -> 3.25.2
-Date: Sun, 11 May 2025 12:12:59 +0000
-Message-ID: <405774.c2869818728@nixpkgs.nixlore.dev>
-In-Reply-To: <405774@nixpkgs.nixlore.dev>
-References: <405774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisicalsdk: init at 1.0.8
+Date: Sun, 11 May 2025 12:22:40 +0000
+Message-ID: <405924.rc2083509970@nixpkgs.nixlore.dev>
+In-Reply-To: <405924.rc2083293780@nixpkgs.nixlore.dev>
+References: <405924@nixpkgs.nixlore.dev> <405924.rc2083293780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405774#issuecomment-2869818728
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405924#discussion_r2083509970
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/in/infisicalsdk/package.nix b/pkgs/by-name/in/infisicalsdk/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    boto3
+> +    botocore
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/Infisical/python-sdk-official";
+> +    description = "Infisical Python SDK";
+> +    license = lib.licenses.unfree;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2371
+i somewhat got confused with `unlicense` i think

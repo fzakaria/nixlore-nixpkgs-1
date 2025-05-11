@@ -1,18 +1,19 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hamrs-pro: 2.33.0 -> 2.37.1
-Date: Sun, 11 May 2025 20:26:59 +0000
-Message-ID: <402860.c2870181616@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 21:09:06 +0000
+Message-ID: <402860.c2870198816@nixpkgs.nixlore.dev>
 In-Reply-To: <402860@nixpkgs.nixlore.dev>
 References: <402860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402860#issuecomment-2870181616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402860#issuecomment-2870198816
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `x86_64-darwin`
-> ✅ 1 package built:
+> I don't think the build failed
 
-It failed on my machine when doing the same build (couldn't find patchelf). That's why I requested the change. (It doesn't hurt to include it for those systems which have issues.)
+An empty nixpkgs-review result isn't definitive so I double-checked. I ran `NIXPKGS_ALLOW_UNFREE=1 nix-build -A hamrs-pro -vv` and the last lines of the build (before it failed) said that patchelf couldn't be found.
+
+EDIT: Hmmm, I can't reproduce that result now. I'll go ahead and approve and we can both keep an eye on Hydra.

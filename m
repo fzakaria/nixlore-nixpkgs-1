@@ -1,15 +1,111 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox: 4.3.5 -> 4.3.6
-Date: Sun, 11 May 2025 06:50:55 +0000
-Message-ID: <405880.c2869540017@nixpkgs.nixlore.dev>
-In-Reply-To: <405880@nixpkgs.nixlore.dev>
-References: <405880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/application/graphics: use callPackage
+Date: Sun, 11 May 2025 06:52:26 +0000
+Message-ID: <406042.c2869540528@nixpkgs.nixlore.dev>
+In-Reply-To: <406042@nixpkgs.nixlore.dev>
+References: <406042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405880#issuecomment-2869540017
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406042#issuecomment-2869540528
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.3.0 has breaking changes, so it needs to be a separate package. Let's also wait for #401110 first.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 406042`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14952867569
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- luminanceHDR
+- yacreader
+
+  :white_check_mark: 15 packages built:
+
+- glabels-qt
+- hdrmerge
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- mandelbulber
+- meshlab
+- openboard
+- openscad
+- photoflare
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- scantailor-advanced
+- snis-unwrapped
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- luminanceHDR
+- yacreader
+
+  :white_check_mark: 15 packages built:
+
+- glabels-qt
+- hdrmerge
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- mandelbulber
+- meshlab
+- openboard
+- openscad
+- photoflare
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- scantailor-advanced
+- snis-unwrapped
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+
+  :x: 2 packages failed to build:
+
+- openscad
+- yacreader
+
+  :white_check_mark: 1 package built:
+
+- scantailor-advanced
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+
+  :x: 1 package failed to build:
+
+- yacreader
+
+  :white_check_mark: 2 packages built:
+
+- openscad
+- scantailor-advanced

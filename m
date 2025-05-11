@@ -1,23 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinysparql: add withSystemd option
-Date: Sun, 11 May 2025 14:39:46 +0000
-Message-ID: <405575.r2831418434@nixpkgs.nixlore.dev>
-In-Reply-To: <405575@nixpkgs.nixlore.dev>
-References: <405575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: automatically import system certificates
+Date: Sun, 11 May 2025 14:44:10 +0000
+Message-ID: <405873.rc2083544904@nixpkgs.nixlore.dev>
+In-Reply-To: <405873.rc2083214337@nixpkgs.nixlore.dev>
+References: <405873@nixpkgs.nixlore.dev> <405873.rc2083214337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405575#pullrequestreview-2831418434
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405873#discussion_r2083544904
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1205,6 +1205,8 @@ in
+>  
+>                ${lib.getExe occ} upgrade
+>  
+> +              ${lib.getExe occ} security:certificates:import /etc/ssl/certs/ca-certificates.crt
 
-Please address some of the questions about the overall approach, instead of
-ignoring/dismissing them and further opening PRs on the same matter, just for
-other packages.
-
-See: https://github.com/NixOS/nixpkgs/pull/405551#pullrequestreview-2830873634
-See: https://github.com/NixOS/nixpkgs/pull/405551#pullrequestreview-2831000528
-See: https://github.com/NixOS/nixpkgs/pull/405583#issuecomment-2866882860
+I wrote some code to add an option for this, let's see if it will be accepted: https://github.com/nextcloud/server/pull/52749

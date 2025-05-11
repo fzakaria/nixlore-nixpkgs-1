@@ -1,33 +1,81 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitsnip: init at 0.1.1
-Date: Sun, 11 May 2025 18:41:10 +0000
-Message-ID: <405966.rc2083591974@nixpkgs.nixlore.dev>
-In-Reply-To: <405966.rc2083301571@nixpkgs.nixlore.dev>
-References: <405966@nixpkgs.nixlore.dev> <405966.rc2083301571@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 18:47:53 +0000
+Message-ID: <405966.c2870047456@nixpkgs.nixlore.dev>
+In-Reply-To: <405966@nixpkgs.nixlore.dev>
+References: <405966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405966#discussion_r2083591974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405966#issuecomment-2870047456
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitsnip/package.nix b/pkgs/by-name/gi/gitsnip/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-m5mBubfbXXqXKsygF5j7cHEY+bXhAMcXUts5KBKoLzM=";
-> +
-> +  ldflags = [
-> +    "-s -w"
-> +    "-X github.com/dagimg-dot/gitsnip/internal/cli.version=${finalAttrs.version}"
-> +    "-X github.com/dagimg-dot/gitsnip/internal/cli.commit=${finalAttrs.src.rev}"
+## `nixpkgs-review` result
 
-> I have seen quite a few people use this pattern in nixpkgs, and furthermore, set the commit to the tag version. Should one fix these instances in those packages as well, then?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Yes, there seems to be a number of packages that use `finalAttrs.src.rev` (or similar) where it's not necessary, I guess most of them in `meta.changelog`. I do think these instances should be fixed as well since it usually makes it harder to override the `src`. In this package for example if you wanted to override `src` to a path in the Nix store you would also have to override `ldflags` because `finalAttrs.src` would now refer to the path and paths don't have attributes.
+Command: `nixpkgs-review pr 405966`
 
-> Other than that, I would personally prefer to keep it here, but set the commit to the tag (refs/tags/v${finalAttrs.version}). It does uniquely specify a commit and is better than nothing, in my eyes.
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14958670395
 
-In most cases this is true but tags can be deleted and re-created to point to a different commit (unfortunately this actually happens from time to time). Of course this isn't really a problem here, just something to keep in mind, but that is the reason why I would have removed this line. But setting it to the version is fine for me as well.
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-405966-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/v2fq34cri5khph6adqqpx4vxnbvn7m6h-gitsnip-0.1.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-405966-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/720f9hdcbrg5y9zfb3z8sh4xiddvjkix-gitsnip-0.1.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-405966-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/q5qlcmshc6lqaw0gpm3axrmrvcy7zlhd-gitsnip-0.1.1
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitsnip
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitsnip
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitsnip
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gitsnip

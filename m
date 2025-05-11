@@ -1,55 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tideways-cli: 1.2.8 -> 1.2.10
-Date: Sun, 11 May 2025 11:27:42 +0000
-Message-ID: <406147.patch.075563d2cb0b@nixpkgs.nixlore.dev>
-In-Reply-To: <406147@nixpkgs.nixlore.dev>
-References: <406147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "code-cursor: use chromium's inbuilt x11wayland renderer by default"
+Date: Sun, 11 May 2025 11:29:23 +0000
+Message-ID: <406148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406147/commits/075563d2cb0ba7c9d2f56f5f9025ae39264b1f5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406148
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tideways-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This reverts commit 8ceaa4acec7ac3111b118bc7245a18450d9033af.
 
-diff --git a/pkgs/by-name/ti/tideways-cli/package.nix b/pkgs/by-name/ti/tideways-cli/package.nix
-index a262e0db8343..e937f5a2fe02 100644
---- a/pkgs/by-name/ti/tideways-cli/package.nix
-+++ b/pkgs/by-name/ti/tideways-cli/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-cli";
--  version = "1.2.8";
-+  version = "1.2.10";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -38,19 +38,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_linux_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-eIgCUgyjGDJ1cPVJb3tuN45VrQGXegbcxUGYj4BRQ/k=";
-+        hash = "sha256-dUWwX+0rDQce/AklrBU4ALRSmHbBnbQQGlUtfK+Foeg=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_linux_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-4g7zXmz5e9PjmWV5WHc3zmDkJQyn6lYvDHqqhGsTZeg=";
-+        hash = "sha256-a/0H64NSJZG2ixJCeCAp1SD/2l6HGCT1oECTSsgfu2E=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_macos_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-++B5ut7a4kIEJS5cRlG2q7QQzNH9VQh6K1JdFWAJ6Ns=";
-+        hash = "sha256-B5K7CvBVdSpgRfPXxYraPIZwkwW/kxlkPmaDEy1cOuE=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://s3-eu-west-1.amazonaws.com/tideways/cli/${finalAttrs.version}/tideways-cli_macos_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-ot3MQhOYHow7gh92CmEw5nw7OLuBTHMnXP/4GPAo0k4=";
-+        hash = "sha256-xstTc8y03uWmN33Oi8h7zmoMm4XtY8kl3taLlaJCYmk=";
-       };
-     };
- 
+This is just bad and not intended behaviour.
+
+`x11` is the default, and setting this to "auto" means Electron will choose the platform to run automatically (potentially switching to use Wayland backend).
+
+if an user does not want to run this app on Wayland they should unset `NIXOS_OZONE_WL` instead.
+
+General distro wide (NixOS) expectation is that `NIXOS_OZONE_WL` will make all electron apps use Wayland backend. and this contradicts that.
+
+If the idea is to force X11, due to upstream not having proper Wayland support, this whole line should be removed instead. https://github.com/NixOS/nixpkgs/pull/401864/files#r2083493979
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406148
+base-commit: 08ed87ccc6a3467c00413db3bd394a6c7682efef

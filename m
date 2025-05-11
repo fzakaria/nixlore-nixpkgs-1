@@ -1,45 +1,47 @@
-From: "Emery Hemingway" <emery@slow.janky.email>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfs-utils: add withSystemd option
-Date: Sun, 11 May 2025 07:38:17 +0000
-Message-ID: <406097.patch.f674a1495ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <406097@nixpkgs.nixlore.dev>
-References: <406097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vunnel: 0.31.0 -> 0.32.0
+Date: Sun, 11 May 2025 07:38:27 +0000
+Message-ID: <406098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406097/commits/f674a1495ef60667dcd66953df5b7a72ab5e18a2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406098
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nf/nfs-utils/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Changelog: https://github.com/anchore/vunnel/releases/tag/v0.32.0
 
-diff --git a/pkgs/by-name/nf/nfs-utils/package.nix b/pkgs/by-name/nf/nfs-utils/package.nix
-index 532f87fecf11..dffb1cb41bbe 100644
---- a/pkgs/by-name/nf/nfs-utils/package.nix
-+++ b/pkgs/by-name/nf/nfs-utils/package.nix
-@@ -26,14 +26,17 @@
-   libxml2,
-   enablePython ? true,
-   enableLdap ? true,
-+  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
- }:
- 
- let
--  statdPath = lib.makeBinPath [
--    systemd
--    util-linux
--    coreutils
--  ];
-+  statdPath = lib.makeBinPath (
-+    [
-+      util-linux
-+      coreutils
-+    ]
-+    ++ lib.optional withSystemd systemd
-+  );
- in
- 
- stdenv.mkDerivation rec {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406098
+base-commit: ad3eb3c290be742e0b83608cfdcc4a90fedade75

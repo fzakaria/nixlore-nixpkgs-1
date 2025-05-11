@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.homeassistant-stubs: 2025.5.0 -> 2025.5.1
-Date: Sun, 11 May 2025 02:10:07 +0000
-Message-ID: <406039.patch.ed86b04aaccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.243 -> 0.13.244
+Date: Sun, 11 May 2025 02:10:08 +0000
+Message-ID: <406039.patch.b8ba18fe82cd@nixpkgs.nixlore.dev>
 In-Reply-To: <406039@nixpkgs.nixlore.dev>
 References: <406039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406039/commits/ed86b04aaccf0137df98ddad41d1df6d9b24eff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406039/commits/b8ba18fe82cd4dae19d1b49f223d4d612cc16941
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.5.1
+https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.244/CHANGELOG.md
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index da1c7e1f1634..8b0a5d41c854 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+index e7d255f61164..0a778170fe0c 100644
+--- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
++++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2025.5.0";
-+  version = "2025.5.1";
+   pname = "pytest-homeassistant-custom-component";
+-  version = "0.13.243";
++  version = "0.13.244";
    pyproject = true;
  
-   disabled = python.version != home-assistant.python.version;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     tag = version;
--    hash = "sha256-90rtXrTCYlply34iDRKkS8Wtx88NRK0eQBLtb4odRHo=";
-+    hash = "sha256-esKI8bqTI2ov5i0vrUDTjCPWKp7PG/Pay/lvYbvMQkU=";
+   disabled = pythonOlder "3.13";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "MatthewFlamm";
+     repo = "pytest-homeassistant-custom-component";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Y3+W+tS585N7+xikwhEdyn8mX19h/Udz1Uf6Ixw8OVo=";
++    hash = "sha256-jYKPkhOKxi3Ue4Q/FHaBn/3p8b1VYsje1/awvOCBDfk=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];

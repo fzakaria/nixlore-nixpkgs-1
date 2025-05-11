@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb: 1.10.0 -> 1.11.4
-Date: Wed, 07 May 2025 18:17:21 +0000
-Message-ID: <383013.merged.1746641841@nixpkgs.nixlore.dev>
-In-Reply-To: <383013@nixpkgs.nixlore.dev>
-References: <383013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idmail: init at 1.0.1
+Date: Sun, 11 May 2025 11:16:25 +0000
+Message-ID: <382928.r2831362077@nixpkgs.nixlore.dev>
+In-Reply-To: <382928@nixpkgs.nixlore.dev>
+References: <382928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383013
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382928#pullrequestreview-2831362077
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47c82b0cf53c12c190b5c9badfd7554e82e6ddc0.
+Approved.
+
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>

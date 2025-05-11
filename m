@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/{manual-nixos,nix-parse}: fix failing workflows
-Date: Sun, 11 May 2025 10:42:19 +0000
-Message-ID: <406138.c2869680808@nixpkgs.nixlore.dev>
-In-Reply-To: <406138@nixpkgs.nixlore.dev>
-References: <406138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-psp: init at 0.2.8
+Date: Sun, 11 May 2025 10:43:16 +0000
+Message-ID: <406129.r2831338393@nixpkgs.nixlore.dev>
+In-Reply-To: <406129@nixpkgs.nixlore.dev>
+References: <406129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406138#issuecomment-2869680808
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406129#pullrequestreview-2831338393
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-406138-to-release-24.11 origin/release-24.11
-cd .worktree/backport-406138-to-release-24.11
-git switch --create backport-406138-to-release-24.11
-git cherry-pick -x 3605e434726dbf478b63b3a4c410c76cdd489580 b431c55e32b4b782f4b39dc7ccd15df84ed7ae81
+DRV LGTM. Maybe `homepage` could have `/tree/master/cargo-psp` appended. Was able to test with:
+```ShellSession
+$ git clone https://github.com/overdrivenpotato/rust-psp
+$ cd rust-psp/examples/hello-world
+$ nix shell github:nix-community/fenix/monthly#complete.toolchain --override-input nixpkgs nixpkgs
+$ PATH=~/.cache/nixpkgs-review/pr-406129/results/cargo-psp-x86_64-linux/bin/:$PATH cargo-psp
 ```
+That `PATH` tomfoolery is needed in order to allow `cargo-psp` to find `prxgen`. Should we wrap `cargo-psp`?
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406129`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-psp
+
+Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>

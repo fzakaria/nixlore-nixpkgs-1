@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireplumber: add withSystemd option
-Date: Sun, 11 May 2025 09:33:15 +0000
-Message-ID: <405594.c2869654987@nixpkgs.nixlore.dev>
-In-Reply-To: <405594@nixpkgs.nixlore.dev>
-References: <405594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratox: drop
+Date: Sun, 11 May 2025 09:40:46 +0000
+Message-ID: <405951.c2869657919@nixpkgs.nixlore.dev>
+In-Reply-To: <405951@nixpkgs.nixlore.dev>
+References: <405951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405594#issuecomment-2869654987
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405951#issuecomment-2869657919
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And why do you want that? How do you justify the added maintenance cost of adding these options all over the tree?
+Still works. Ratox is just a frontend to the `libtoxcore` library so it is being updated everytime that library updates.

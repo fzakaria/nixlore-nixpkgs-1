@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovito: 3.11.1 -> 3.12.2
-Date: Sun, 11 May 2025 03:33:43 +0000
-Message-ID: <404097.c2869388968@nixpkgs.nixlore.dev>
-In-Reply-To: <404097@nixpkgs.nixlore.dev>
-References: <404097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] warp-terminal: 0.2025.04.23.08.11.stable_01 -> 0.2025.04.30.08.11.stable_01
+Date: Sun, 11 May 2025 03:34:46 +0000
+Message-ID: <404505.merged.1746934486@nixpkgs.nixlore.dev>
+In-Reply-To: <404505@nixpkgs.nixlore.dev>
+References: <404505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404097#issuecomment-2869388968
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404505
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CHN-beta merge not permitted (#305350): 
-pkgs/applications/graphics/ovito/default.nix is not in pkgs/by-name/
+Merged into master as 2a573ad886a4b7a6c35b4871a0f276f2ae298783.

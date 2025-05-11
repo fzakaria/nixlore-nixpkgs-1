@@ -1,35 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thisisarnabdas" <thisisarnabdas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3backer: 2.1.3 -> 2.1.4
-Date: Sun, 11 May 2025 13:06:47 +0000
-Message-ID: <406165.patch.86a5b55c3a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <406165@nixpkgs.nixlore.dev>
-References: <406165@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mpd_0.24.2_=E2=86=92_0.24.3?=
+Date: Sun, 11 May 2025 13:08:08 +0000
+Message-ID: <406166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406165/commits/86a5b55c3a7b8349a32e1375f78376bdbddc3ccd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406166
+X-GitHub-Login: thisisarnabdas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s3/s3backer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/s3/s3backer/package.nix b/pkgs/by-name/s3/s3backer/package.nix
-index 51945c40b108..eb4312c0b7bc 100644
---- a/pkgs/by-name/s3/s3backer/package.nix
-+++ b/pkgs/by-name/s3/s3backer/package.nix
-@@ -11,10 +11,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s3backer";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-BttU5wdnifhsFPdNX3yb/l12biskzED72v0Qfxi7FWU=";
-+    sha256 = "sha256-QOTQsU2R68217eO2+2yZhBWtjAdkHuVRbCGv1JD0YLQ=";
-     rev = version;
-     repo = "s3backer";
-     owner = "archiecobbs";
+- Unstable (25.05)
+
+### Package name
+
+mpd
+
+### Upstream version
+
+0.24.3
+
+### Nixpkgs version
+
+0.24.2
+
+### Changelog
+
+https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.24.3/NEWS
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@astsmtl 
+@tobim 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/406166

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "code-cursor: use chromium's inbuilt x11wayland renderer by default"
-Date: Sun, 11 May 2025 18:35:52 +0000
-Message-ID: <406148.c2870043199@nixpkgs.nixlore.dev>
-In-Reply-To: <406148@nixpkgs.nixlore.dev>
-References: <406148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.daff: 1.3.46 -> 1.4.2
+Date: Sun, 11 May 2025 18:36:09 +0000
+Message-ID: <406144.merged.1746988569@nixpkgs.nixlore.dev>
+In-Reply-To: <406144@nixpkgs.nixlore.dev>
+References: <406144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406148#issuecomment-2870043199
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406144
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for handling this @JohnRTitor!
+Merged into master as ee69ac8ff82be7c418534158356337f3d7969d08.

@@ -1,30 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-utils.buildVscodeExtension: set passthru.updateScript default to vscode-extension-update-script
-Date: Sun, 11 May 2025 14:02:27 +0000
-Message-ID: <404503.rc2083532811@nixpkgs.nixlore.dev>
-In-Reply-To: <404503.rc2076279026@nixpkgs.nixlore.dev>
-References: <404503@nixpkgs.nixlore.dev> <404503.rc2076279026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plant-it: init at 0.10.0
+Date: Sun, 11 May 2025 14:07:05 +0000
+Message-ID: <404158.rc2083533815@nixpkgs.nixlore.dev>
+In-Reply-To: <404158.rc2083519023@nixpkgs.nixlore.dev>
+References: <404158@nixpkgs.nixlore.dev> <404158.rc2083519023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404503#discussion_r2083532811
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404158#discussion_r2083533815
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-> @@ -40,9 +41,14 @@ let
+> diff --git a/pkgs/by-name/pl/plant-it/package.nix b/pkgs/by-name/pl/plant-it/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> -        passthru = passthru // {
-> -          inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
-> -        };
-> +        passthru =
-> +          {
-> +            updateScript = vscode-extension-update-script { };
-> +          }
-> +          // passthru
+> +    install -Dm644 target/plant-it-*.jar $out/share/plant-it/plant-it.jar
+> +
+> +    makeBinaryWrapper ${jdk21_headless}/bin/java $out/bin/plant-it --add-flags "-jar $out/share/plant-it/plant-it.jar"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  doCheck = false; # An integration test requires an Internet access, and therefore breaks sandbox mode
 
-I haven't read through the complete update script. Here are some comments:
-
-1. Update scripts based on `vsce` is certainly a good idea.
-2. Current `vscode-utils.fetchVsixFromVscodeMarketplace` uses the "legacy" URL pattern instead of the one currently used by VSCode to download the extensions. I had a concern that it didn't support `targetPlatform` aside from `universal (https://github.com/NixOS/nixpkgs/pull/161369#issuecomment-1483854812), but such concern is now addressed by PR #178513.
+I found a way to single the test out. I'm pushing my changes.

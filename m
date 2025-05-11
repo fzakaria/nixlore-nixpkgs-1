@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sedutil: 1.49.7 -> 1.49.13
-Date: Sun, 11 May 2025 16:38:53 +0000
-Message-ID: <406216.patch.39405b545647@nixpkgs.nixlore.dev>
-In-Reply-To: <406216@nixpkgs.nixlore.dev>
-References: <406216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: multiplex builder always provides attributes
+Date: Sun, 11 May 2025 16:39:51 +0000
+Message-ID: <406207.rc2083569087@nixpkgs.nixlore.dev>
+In-Reply-To: <406207.patch.19d4f53b72f8@nixpkgs.nixlore.dev>
+References: <406207@nixpkgs.nixlore.dev> <406207.patch.19d4f53b72f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406216/commits/39405b5456476465c50f9c599651517c80a096f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406207#discussion_r2083569087
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sedutil/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+> @@ -77,8 +92,15 @@ let
+> [...]
+> +            # Only keep the existing package if it is newer than the one we are considering or it is supported on the
+> +            # current platform and the one we are considering is not.
+> +            if
+> +              existingPackage != null
+> +              && (
+> +                packageOlder package existingPackage
+> +                || (!packageSupportedPlatform package && packageSupportedPlatform existingPackage)
+> +              )
 
-diff --git a/pkgs/by-name/se/sedutil/package.nix b/pkgs/by-name/se/sedutil/package.nix
-index fab012482eec..99e0f70c9022 100644
---- a/pkgs/by-name/se/sedutil/package.nix
-+++ b/pkgs/by-name/se/sedutil/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sedutil";
--  version = "1.49.7";
-+  version = "1.49.13";
- 
-   src = fetchFromGitHub {
-     owner = "Drive-Trust-Alliance";
-     repo = "sedutil";
-     tag = version;
--    hash = "sha256-gas2OMy3p8cQHKsniRXYyxKo98dxmHg44AA2KujLN6w=";
-+    hash = "sha256-bSeTbpeecufXNZKNb5A0gWYF3qkBc2fSmNTZxkDW+Vc=";
-   };
- 
-   postPatch = ''
+https://github.com/NixOS/nixpkgs/pull/368366/files#diff-3f6a5eea0b39457aafc25a8802186e0685957214bce4cc2455d6f66e0d2822cbR83-R84

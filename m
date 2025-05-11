@@ -1,19 +1,15 @@
-From: "elsirion" <elsirion@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedimint: 0.5.1 -> 0.7.1
-Date: Sat, 10 May 2025 22:02:46 +0000
-Message-ID: <397967.r2831072796@nixpkgs.nixlore.dev>
-In-Reply-To: <397967@nixpkgs.nixlore.dev>
-References: <397967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.8.6 -> 5.9
+Date: Sun, 11 May 2025 07:58:21 +0000
+Message-ID: <397842.c2869615938@nixpkgs.nixlore.dev>
+In-Reply-To: <397842@nixpkgs.nixlore.dev>
+References: <397842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397967#pullrequestreview-2831072796
-X-GitHub-Login: elsirion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397842#issuecomment-2869615938
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now :tada:
-
-Reviewed-by: elsirion <elsirion@users.noreply.github.com>
+With update to 5.9.1 this one is obsolete.

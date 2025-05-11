@@ -1,15 +1,28 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: sync pname to top-level package name
-Date: Sun, 11 May 2025 11:51:22 +0000
-Message-ID: <405891.closed.1746964282@nixpkgs.nixlore.dev>
-In-Reply-To: <405891@nixpkgs.nixlore.dev>
-References: <405891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-q2: disable failing tests on darwin tests
+Date: Sun, 11 May 2025 11:57:16 +0000
+Message-ID: <405998.rc2083502819@nixpkgs.nixlore.dev>
+In-Reply-To: <405998.rc2083383463@nixpkgs.nixlore.dev>
+References: <405998@nixpkgs.nixlore.dev> <405998.rc2083383463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405891
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405998#discussion_r2083502819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/django-q2/default.nix b/pkgs/development/python-modules/django-q2/default.nix
+> @@ -81,6 +81,37 @@ buildPythonPackage rec {
+>    disabledTests = [
+>      # requires a running mongodb
+>      "test_mongo"
+> +    # flaky / timing sensitive
+> +    "test_max_rss"
+> +    "test_recycle"
+> +    "test_timeout"
+> +    # requires network access
+
+I mean did you try setting __darwinAllowLocalNetworking to true? 
+
+Also yes, we definitely want them to be Darwin specific

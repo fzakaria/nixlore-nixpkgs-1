@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpoly: 0.1.13 -> 0.2.0
-Date: Sun, 11 May 2025 19:28:16 +0000
-Message-ID: <405708.merged.1746991696@nixpkgs.nixlore.dev>
-In-Reply-To: <405708@nixpkgs.nixlore.dev>
-References: <405708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: automatically import system certificates
+Date: Sun, 11 May 2025 19:41:34 +0000
+Message-ID: <405873.rc2083603843@nixpkgs.nixlore.dev>
+In-Reply-To: <405873.rc2083214337@nixpkgs.nixlore.dev>
+References: <405873@nixpkgs.nixlore.dev> <405873.rc2083214337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405708
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405873#discussion_r2083603843
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c14e075ea325fcd75e06a99b145dbf13ad2b73b.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1205,6 +1205,8 @@ in
+>  
+>                ${lib.getExe occ} upgrade
+>  
+> +              ${lib.getExe occ} security:certificates:import /etc/ssl/certs/ca-certificates.crt
+
+Done: https://github.com/NixOS/nixpkgs/pull/406252
+
+Now having done this, I'm not even sure if we should also proceed with the config.php option as the patching approach should be enough for the use-case. What do you think @Ma27 ?

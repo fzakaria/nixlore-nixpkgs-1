@@ -1,31 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ci: allow running jobs locally
-Date: Sun, 11 May 2025 10:14:05 +0000
-Message-ID: <404466.rc2083475720@nixpkgs.nixlore.dev>
-In-Reply-To: <404466.rc2083458837@nixpkgs.nixlore.dev>
-References: <404466@nixpkgs.nixlore.dev> <404466.rc2083458837@nixpkgs.nixlore.dev>
+Date: Sun, 11 May 2025 10:28:04 +0000
+Message-ID: <404466.merged.1746959284@nixpkgs.nixlore.dev>
+In-Reply-To: <404466@nixpkgs.nixlore.dev>
+References: <404466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466#discussion_r2083475720
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404466
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/parse.nix b/ci/parse.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    export NIX_STATE_DIR=$TMPDIR/state
-> +
-> +    cd "${nixpkgs}"
-> +
-> +    # Passes all files to nix-instantiate at once with -X.
-> +    # Much faster, but will only show first error.
-> +    parse-all() {
-> +      fd -t file -e nix -X nix-instantiate --parse >/dev/null 2>/dev/null
-
-I double checked: `fd -x` and `xargs -n1 -P` are equally slow, so no difference there.
-
-> Yeah. That and my gut feeling tells me that fd will result in a bigger dependency closure than findutils.
-
-It's only 4 MB additionally, but we sure don't need that, agreed.
+Merged into master as 7fd771ee97e6ee032dd364bd125a7c02ffa4b786.

@@ -1,35 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.88.28 -> 3.88.29
-Date: Sun, 11 May 2025 05:45:35 +0000
-Message-ID: <406070.c2869518944@nixpkgs.nixlore.dev>
-In-Reply-To: <406070@nixpkgs.nixlore.dev>
-References: <406070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 21.1.9 -> 21.1.11
+Date: Sun, 11 May 2025 05:45:39 +0000
+Message-ID: <406073.merged.1746942339@nixpkgs.nixlore.dev>
+In-Reply-To: <406073@nixpkgs.nixlore.dev>
+References: <406073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406070#issuecomment-2869518944
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406073
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406070`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- trufflehog
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406070`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- trufflehog
+Merged into master as 90b263d1041672ad3f6bf2d84a7d1c659d984f9a.

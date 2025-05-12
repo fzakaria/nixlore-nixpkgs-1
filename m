@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Burpsuite: 2025.1.5 -> 2025.2.3
-Date: Sun, 11 May 2025 07:42:47 +0000
-Message-ID: <394865.closed.1746949367@nixpkgs.nixlore.dev>
-In-Reply-To: <394865@nixpkgs.nixlore.dev>
-References: <394865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.textfsm: 1.1.3 -> 2.1.0
+Date: Mon, 12 May 2025 00:05:10 +0000
+Message-ID: <395026.closed.1747008310@nixpkgs.nixlore.dev>
+In-Reply-To: <395026@nixpkgs.nixlore.dev>
+References: <395026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394865
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395026
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

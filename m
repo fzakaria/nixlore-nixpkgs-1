@@ -1,24 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add geoclock
-Date: Mon, 12 May 2025 15:53:45 +0000
-Message-ID: <405472.r2833741652@nixpkgs.nixlore.dev>
-In-Reply-To: <405472@nixpkgs.nixlore.dev>
-References: <405472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.1 -> 2025.1.2
+Date: Mon, 12 May 2025 16:13:03 +0000
+Message-ID: <405101.c2873177587@nixpkgs.nixlore.dev>
+In-Reply-To: <405101@nixpkgs.nixlore.dev>
+References: <405101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405472#pullrequestreview-2833741652
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405101#issuecomment-2873177587
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Great job on the derivation:
-![image](https://github.com/user-attachments/assets/db8951db-fa9e-49da-8b10-32229bd805dc)
-
-Can you squash reorganize commits into 2 theses distincts ones?:
-- `maintainers: add fgrcl`
-- `geoclock: init at 1.0.0`
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+From my point of view this is fine to be merged, but I don't have permissions. I think leona and most other contributors with merge permissions are currently pretty occupied with getting NixOS 25.04 out, so please be patient.

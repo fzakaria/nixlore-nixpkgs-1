@@ -1,46 +1,73 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "Yingchi Long" <longyingchi24s@ict.ac.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixf: 2.6.3 -> 2.6.4
-Date: Mon, 12 May 2025 14:50:38 +0000
-Message-ID: <406478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixf: 2.6.3 -> 2.6.4
+Date: Mon, 12 May 2025 14:50:39 +0000
+Message-ID: <406478.patch.87bdc66dd9e2@nixpkgs.nixlore.dev>
+In-Reply-To: <406478@nixpkgs.nixlore.dev>
+References: <406478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406478/commits/87bdc66dd9e2002a45b260cdb8fd51b5c293c01d
 X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/nix-community/nixd/releases/tag/2.6.4
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/language-servers/nixd/default.nix         | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406478
-base-commit: 548725bd3c013997c9d53605555d5dc542de73ea
+diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+index e5f03d10205e..0813dcc24fe9 100644
+--- a/pkgs/development/tools/language-servers/nixd/default.nix
++++ b/pkgs/development/tools/language-servers/nixd/default.nix
+@@ -20,14 +20,15 @@
+ }:
+ 
+ let
++  nix = nixVersions.nix_2_28;
+   common = rec {
+-    version = "2.6.3";
++    version = "2.6.4";
+ 
+     src = fetchFromGitHub {
+       owner = "nix-community";
+       repo = "nixd";
+       tag = version;
+-      hash = "sha256-Gd7VFyQ/ayw0NI72sdZ1wFuXaxlIPWyE31Kl53d3zB4=";
++      hash = "sha256-K7S626SPzlNCmRhntSKhGP1iyHJXBZEeHliX4iEwbKk=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -101,13 +102,11 @@ in
+       ];
+ 
+       buildInputs = [
+-        nixVersions.nix_2_24
++        nix
+         gtest
+         boost
+       ];
+ 
+-      env.CXXFLAGS = "-include ${nixVersions.nix_2_24.dev}/include/nix/config.h";
+-
+       passthru.tests.pkg-config = testers.hasPkgConfigModules {
+         package = nixt;
+         moduleNames = [ "nixt" ];
+@@ -127,7 +126,7 @@ in
+       sourceRoot = "${common.src.name}/nixd";
+ 
+       buildInputs = [
+-        nixVersions.nix_2_24
++        nix
+         nixf
+         nixt
+         llvmPackages.llvm
+@@ -137,8 +136,6 @@ in
+ 
+       nativeBuildInputs = common.nativeBuildInputs ++ [ cmake ];
+ 
+-      env.CXXFLAGS = "-include ${nixVersions.nix_2_24.dev}/include/nix/config.h";
+-
+       # See https://github.com/nix-community/nixd/issues/519
+       doCheck = false;
+ 

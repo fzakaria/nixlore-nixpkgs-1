@@ -1,18 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] init multiple yuzu forks
-Date: Mon, 12 May 2025 13:11:39 +0000
-Message-ID: <403752.c2872524489@nixpkgs.nixlore.dev>
-In-Reply-To: <403752@nixpkgs.nixlore.dev>
-References: <403752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlframe: 3.31.2 -> 3.31.3
+Date: Mon, 12 May 2025 14:27:07 +0000
+Message-ID: <403895.r2833449230@nixpkgs.nixlore.dev>
+In-Reply-To: <403895@nixpkgs.nixlore.dev>
+References: <403895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403752#issuecomment-2872524489
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403895#pullrequestreview-2833449230
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some additional context there is an official maintained yuzu Debian package but I can't find what is their take on the takedown drama.
+Approved.
 
-https://salsa.debian.org/debian/yuzu
-https://packages.debian.org/source/sid/yuzu
+Reviewed-by: drupol <drupol@users.noreply.github.com>

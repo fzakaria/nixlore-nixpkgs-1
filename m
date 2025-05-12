@@ -1,17 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keymapp: 1.3.6 -> 1.3.7; add darwin platform
-Date: Mon, 12 May 2025 08:27:49 +0000
-Message-ID: <402237.c2871419772@nixpkgs.nixlore.dev>
-In-Reply-To: <402237@nixpkgs.nixlore.dev>
-References: <402237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail-enterprise: init at 0.11.7
+Date: Mon, 12 May 2025 11:27:44 +0000
+Message-ID: <402286.rc2084469905@nixpkgs.nixlore.dev>
+In-Reply-To: <402286.rc2062673220@nixpkgs.nixlore.dev>
+References: <402286@nixpkgs.nixlore.dev> <402286.rc2062673220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402237#issuecomment-2871419772
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402286#discussion_r2084469905
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the silence on this, @Shawn8901, my attention was needed elsewhere. I took the liberty to rework this PR and split up linux and darwin into separate files. I believe this should make maintaining this package's platform versions easier.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -1164,6 +1164,13 @@ lib.mapAttrs mkLicense (
+> [...]
+>      };
+>  
+> +    sel = {
+> +      fullName = "Stalwart Enterprise License 1.0 (SELv1) Agreement";
+> +      url = "https://github.com/stalwartlabs/mail-server/blob/main/LICENSES/LicenseRef-SEL.txt";
+> +      free = false;
+> +      redistributable = false;
+> +    };
 
-Thanks for the invitation to become a maintainer, happy to help out here 🙂
+Done

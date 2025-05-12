@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [BACKPORT 24.11] cosmic-*: 1.0.0-alpha.6 -> 1.0.0-alpha.7 (#401497)
-Date: Mon, 12 May 2025 21:04:49 +0000
-Message-ID: <404509.closed.1747083889@nixpkgs.nixlore.dev>
-In-Reply-To: <404509@nixpkgs.nixlore.dev>
-References: <404509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grig: fix for hamlib-4.6.2
+Date: Mon, 12 May 2025 21:09:41 +0000
+Message-ID: <404320.r2834572337@nixpkgs.nixlore.dev>
+In-Reply-To: <404320@nixpkgs.nixlore.dev>
+References: <404320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404509
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404320#pullrequestreview-2834572337
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

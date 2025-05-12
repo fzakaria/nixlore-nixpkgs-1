@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suyu: drop
-Date: Mon, 12 May 2025 17:19:23 +0000
-Message-ID: <406504.c2873362936@nixpkgs.nixlore.dev>
-In-Reply-To: <406504@nixpkgs.nixlore.dev>
-References: <406504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sso-cli: 1.17.0 -> 2.0.0
+Date: Mon, 12 May 2025 17:21:38 +0000
+Message-ID: <406507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406504#issuecomment-2873362936
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406507
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we should keep all of these very related drops centralized into one PR. @pbsds WDYT?
+https://github.com/synfinatic/aws-sso-cli/releases/tag/v2.0.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406507
+base-commit: ff566ca9c981243696ed60531cfdf8b8d702a41c

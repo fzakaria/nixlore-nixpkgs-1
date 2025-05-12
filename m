@@ -1,20 +1,31 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/ollama: Fix systemd service doesn't use AMD GPU
-Date: Mon, 12 May 2025 10:12:45 +0000
-Message-ID: <406411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Resolves #405846
+Date: Mon, 12 May 2025 10:12:46 +0000
+Message-ID: <406411.patch.fee1b14d1c06@nixpkgs.nixlore.dev>
+In-Reply-To: <406411@nixpkgs.nixlore.dev>
+References: <406411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406411/commits/fee1b14d1c062a9c07c6add983fb75fc314fa8b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #405857.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1d483cbef1b6b9864df8699895693b11dcbd17cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/406411
-base-commit: 40909cce0f2c3346ded03302b86228d8b292b9ce
+ nixos/modules/services/misc/ollama.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+index f9d151927995..f1e9503cdaf0 100644
+--- a/nixos/modules/services/misc/ollama.nix
++++ b/nixos/modules/services/misc/ollama.nix
+@@ -223,6 +223,7 @@ in
+             "char-nvidia-uvm"
+             # ROCm
+             "char-drm"
++            "char-fb"
+             "char-kfd"
+           ];
+           DevicePolicy = "closed";

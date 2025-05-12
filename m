@@ -1,25 +1,26 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: exit early if /dev/vhost-vsock isn't available
-Date: Mon, 12 May 2025 13:39:07 +0000
-Message-ID: <406455.rc2084702013@nixpkgs.nixlore.dev>
-In-Reply-To: <406455.patch.c6978e8a58ff@nixpkgs.nixlore.dev>
-References: <406455@nixpkgs.nixlore.dev> <406455.patch.c6978e8a58ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemminx: 0.30.1 -> 0.31.0
+Date: Mon, 12 May 2025 13:39:40 +0000
+Message-ID: <406139.c2872623588@nixpkgs.nixlore.dev>
+In-Reply-To: <406139@nixpkgs.nixlore.dev>
+References: <406139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406455#discussion_r2084702013
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406139#issuecomment-2872623588
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-> @@ -75,6 +75,12 @@ An SSH-based backdoor to log into machines can be enabled with
->  }
->  ```
->  
-> +::: {.warning}
-> +Setting `sshBackdoor.enable = true;` is __only__ supported for interactive debugging!
-> +Running a test in a sandbox with this will fail because `/dev/vhost-vsock` isn't available
-> +in the sandbox.
+## `nixpkgs-review` result
 
-please add the information or example that users can simply add this attribute only in the driverInteractive sub attribute, so it's automatically only enabled for interactive runs. Many many people don't know about this because documentation readers are still rare.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406139`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- lemminx

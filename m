@@ -2,14 +2,14 @@ From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spidev: fix formatting (repair nixfmt CI)
 Date: Mon, 12 May 2025 16:37:29 +0000
-Message-ID: <406497.c2873250670@nixpkgs.nixlore.dev>
+Message-ID: <406497.closed.1747067849@nixpkgs.nixlore.dev>
 In-Reply-To: <406497@nixpkgs.nixlore.dev>
 References: <406497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406497#issuecomment-2873250670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406497
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dupe of #406498.
+Closed without merging.

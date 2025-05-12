@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-linguist: init at 9.1.0
-Date: Sun, 11 May 2025 22:13:34 +0000
-Message-ID: <402831.merged.1747001614@nixpkgs.nixlore.dev>
-In-Reply-To: <402831@nixpkgs.nixlore.dev>
-References: <402831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.blessed: 1.20.0 -> 1.21.0
+Date: Mon, 12 May 2025 00:03:46 +0000
+Message-ID: <402995.closed.1747008226@nixpkgs.nixlore.dev>
+In-Reply-To: <402995@nixpkgs.nixlore.dev>
+References: <402995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402831
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402995
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff7250b1f886b5a94c26fba2132455dd8a357990.
+Closed without merging.

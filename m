@@ -1,15 +1,15 @@
-From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] legendsviewer-next: init at 1.2.5
-Date: Mon, 12 May 2025 18:30:06 +0000
-Message-ID: <405918.c2873600275@nixpkgs.nixlore.dev>
-In-Reply-To: <405918@nixpkgs.nixlore.dev>
-References: <405918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cudaPackages: introduce cudaLib and switch from backendStdenv to cudaStdenv
+Date: Mon, 12 May 2025 18:32:08 +0000
+Message-ID: <405751.c2873606379@nixpkgs.nixlore.dev>
+In-Reply-To: <405751@nixpkgs.nixlore.dev>
+References: <405751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405918#issuecomment-2873600275
-X-GitHub-Login: donottellmetonottellyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405751#issuecomment-2873606379
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Introduction of `cudaLib` has been split into #406531. This PR is closed as discussions about goals and implementation details of `cudaStdenv` need to happen first.

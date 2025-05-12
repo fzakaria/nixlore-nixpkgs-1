@@ -1,19 +1,19 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] direwolf: refactor; direwolf-unstable: init at 1.7-unstable-2025-04-29
-Date: Mon, 12 May 2025 21:59:38 +0000
-Message-ID: <406106.c2874299171@nixpkgs.nixlore.dev>
-In-Reply-To: <406106@nixpkgs.nixlore.dev>
-References: <406106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv.mkDerivation: warn when overriding version without also overriding src
+Date: Mon, 12 May 2025 22:01:02 +0000
+Message-ID: <406535.c2874301240@nixpkgs.nixlore.dev>
+In-Reply-To: <406535@nixpkgs.nixlore.dev>
+References: <406535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106#issuecomment-2874299171
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535#issuecomment-2874301240
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Haven't looked at this in depth, only added myself as maintainer because there was no one else at the time. But I was the one who added gpsd support initially, and someone else disabled it by default due to frequent breakages in the gpsd API for what that's worth. It seems like a fairly marginal feature not worth breaking the package on a regular basis IMO, unless someone is really on top of maintaining it.
+> > sounds like it's something in a similar realm to #317663.
+> 
+> Yeah, good point -- though this is obviously not _the_ solution, just a footgun remover. (Though I really do want to stop people from using `finalAttrs.version` like that, maybe some day it'll come to fruition.)
 
-I set `gpsdSupport ? false` as the default originally in: https://github.com/NixOS/nixpkgs/pull/258056
-
-`gpsd` defaults to `guiSupport = true`:  https://github.com/NixOS/nixpkgs/blob/db8c5bd59837c0e80005f9484c0f3d01816a0a77/pkgs/by-name/gp/gpsd/package.nix#L20 so simply by including direwolf you end up with X11. Id like to keep this off by default since that adds a significant amount of packages which arent necessary.
+Yeah, just wanted to link it for visibility. Imo, this is an incremental step towards it.

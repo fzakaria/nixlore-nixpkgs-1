@@ -1,51 +1,44 @@
-From: "lweqx" <lweqx@users.noreply.github.com>
+From: "Lucie" <135951230+lweqx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.coq-elpi: 2.5.0 -> 2.5.2
-Date: Mon, 12 May 2025 13:23:04 +0000
-Message-ID: <406451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.coq-elpi: 2.5.0 -> 2.5.2
+Date: Mon, 12 May 2025 13:23:05 +0000
+Message-ID: <406451.patch.875559d53830@nixpkgs.nixlore.dev>
+In-Reply-To: <406451@nixpkgs.nixlore.dev>
+References: <406451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406451/commits/875559d5383020a461cb656ce3dccb2687ae2de2
 X-GitHub-Login: lweqx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LPCIC/coq-elpi/blob/master/Changelog.md#252-2942025
-
-Coq Nix toolbox CI test: https://github.com/rocq-community/coq-nix-toolbox/pull/348
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I did not attempt to build its reverse dependencies since those are automatically tested coq-elpi's CI, thanks to the [Coq Nix toolbox](https://github.com/coq-community/coq-nix-toolbox).
-
 ---
+ pkgs/development/coq-modules/coq-elpi/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406451
-base-commit: 496d7ecbe6794172090229169324f0b8fc426dc5
+diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
+index 3fc2225e157a..9c555dce51e8 100644
+--- a/pkgs/development/coq-modules/coq-elpi/default.nix
++++ b/pkgs/development/coq-modules/coq-elpi/default.nix
+@@ -72,11 +72,11 @@ let
+     defaultVersion = lib.switch coq.coq-version [
+       {
+         case = "9.0";
+-        out = "2.5.0";
++        out = "2.5.2";
+       }
+       {
+         case = "8.20";
+-        out = "2.5.0";
++        out = "2.5.2";
+       }
+       {
+         case = "8.19";
+@@ -115,6 +115,7 @@ let
+         out = "1.6.3_8.11";
+       }
+     ] null;
++    release."2.5.2".sha256 = "sha256-lLzjPrbVB3rrqox528YiheUb0u89R84Xmrgkn0oplOs=";
+     release."2.5.0".sha256 = "sha256-Z5xjO83X/ZoTQlWnVupGXPH3HuJefr57Kv128I0dltg=";
+     release."2.4.0".sha256 = "sha256-W2+vVGExLLux8e0nSZESSoMVvrLxhL6dmXkb+JuKiqc=";
+     release."2.2.0".sha256 = "sha256-rADEoqTXM7/TyYkUKsmCFfj6fjpWdnZEOK++5oLfC/I=";

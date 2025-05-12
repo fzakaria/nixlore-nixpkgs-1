@@ -1,15 +1,22 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
-Date: Mon, 12 May 2025 17:36:29 +0000
-Message-ID: <406514.patch.25121ca7ff00@nixpkgs.nixlore.dev>
-In-Reply-To: <406514@nixpkgs.nixlore.dev>
-References: <406514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzstd: 0.16.2 -> 0.17.0
+Date: Mon, 12 May 2025 17:37:51 +0000
+Message-ID: <406283.rc2085151089@nixpkgs.nixlore.dev>
+In-Reply-To: <406283.rc2084171637@nixpkgs.nixlore.dev>
+References: <406283@nixpkgs.nixlore.dev> <406283.rc2084171637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406514/commits/25121ca7ff0096c784c980f4f2167246c2946039
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#discussion_r2085151089
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 25121ca7ff0096c784c980f4f2167246c2946039 is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
+> @@ -25,8 +28,17 @@ buildPythonPackage rec {
+>          --replace-fail '"setuptools>=64,<74"' '"setuptools"'
+>    '';
+> 
+> +  dependencies = [
+
+IMHO it doesn't *really* matter, but I'll listen to the feedback nonetheless. I'm fairly new to Python packages in Nixpkgs, let alone contributing to it, so please forgive me if I don't know about unwritten coding conventions.

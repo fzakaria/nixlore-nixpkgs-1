@@ -1,33 +1,60 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slimevr: fix blank gui
-Date: Mon, 12 May 2025 00:36:27 +0000
-Message-ID: <406308.patch.1516bc0326f0@nixpkgs.nixlore.dev>
-In-Reply-To: <406308@nixpkgs.nixlore.dev>
-References: <406308@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_swiftpm_5.8.0_=E2=86=92_6.1.0?=
+Date: Mon, 12 May 2025 00:37:33 +0000
+Message-ID: <406309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406308/commits/1516bc0326f08d28cba6d6358689597a2596df9a
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406309
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GUI is built with electron, changes to how electron is packaged in nixpkgs requires ELECTRON_FORCE_IS_PACKAGED to be set or the GUI doesn't render and crashes
----
- pkgs/by-name/sl/slimevr/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
-index a9e94ebf6d51..8df8d0540255 100644
---- a/pkgs/by-name/sl/slimevr/package.nix
-+++ b/pkgs/by-name/sl/slimevr/package.nix
-@@ -119,7 +119,8 @@ rustPlatform.buildRustPackage rec {
-     wrapProgram "$out/bin/slimevr" \
-       --set JAVA_HOME "${slimevr-server.passthru.java.home}" \
-       --set JAVA_TOOL_OPTIONS "${slimevr-server.passthru.javaOptions}" \
--      --add-flags "--launch-from-path ${slimevr-server}/share/slimevr"
-+      --add-flags "--launch-from-path ${slimevr-server}/share/slimevr" \
-+      --set ELECTRON_FORCE_IS_PACKAGED 1
-   '';
- 
-   passthru.updateScript = ./update.sh;
+- Unstable (25.05)
+
+### Package name
+
+swiftpm
+
+### Upstream version
+
+6.1.0
+
+### Nixpkgs version
+
+5.9.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@dduan @stephank @trepetti @Trundle
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/406309

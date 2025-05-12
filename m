@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] btrfs-progs.meta.mainProgram: init
-Date: Mon, 12 May 2025 14:38:08 +0000
-Message-ID: <406471.merged.1747060688@nixpkgs.nixlore.dev>
-In-Reply-To: <406471@nixpkgs.nixlore.dev>
-References: <406471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemminx: 0.30.1 -> 0.31.0
+Date: Mon, 12 May 2025 14:42:28 +0000
+Message-ID: <406139.r2833501829@nixpkgs.nixlore.dev>
+In-Reply-To: <406139@nixpkgs.nixlore.dev>
+References: <406139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406471
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406139#pullrequestreview-2833501829
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 2c21052647cc731afc815668bd750dfb0946a870.
+Approved.
+
+The maven dependencies are a bit flaky. But since they have not been changed with this version bump and hydra builds on x86_64-linux and it builds for me locally on aarch64-darwin, this should be fine.
+
+Reviewed-by: tricktron <tricktron@users.noreply.github.com>

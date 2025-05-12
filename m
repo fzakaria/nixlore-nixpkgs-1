@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.midea-local: 6.1.0 -> 6.2.0
-Date: Mon, 12 May 2025 00:05:53 +0000
-Message-ID: <374707.closed.1747008353@nixpkgs.nixlore.dev>
-In-Reply-To: <374707@nixpkgs.nixlore.dev>
-References: <374707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-socketio: 5.12.1 -> 5.13.0
+Date: Mon, 12 May 2025 00:05:55 +0000
+Message-ID: <374658.closed.1747008355@nixpkgs.nixlore.dev>
+In-Reply-To: <374658@nixpkgs.nixlore.dev>
+References: <374658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374658
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

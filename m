@@ -1,138 +1,161 @@
 From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/containers: mtu setting for veths
-Date: Mon, 12 May 2025 03:39:19 +0000
-Message-ID: <406339.patch.1f0b2cef2fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/containers: tests for MTU functionality
+Date: Mon, 12 May 2025 03:39:20 +0000
+Message-ID: <406339.patch.cb2741a81df8@nixpkgs.nixlore.dev>
 In-Reply-To: <406339@nixpkgs.nixlore.dev>
 References: <406339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406339/commits/1f0b2cef2fe5a6578f3850d5e0d4bebd010f9244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406339/commits/cb2741a81df8f0db9380f69032e41d50e214c1ba
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allowing to specify the MTU for veths makes it possible to use jumbo frames, as well as to forego MSS clamping in setups where either is needed.
-To be noted here is that the MTU for veths is in fact relevant, unlike the loopback interface (which is weird about MTUs), or e.g. the link speed which seems to be purely CPU bound for veths.
-Since MTUs are a relatively common thing (VPNs being ubiquitous these days) which can cause connectivity issues when MSS clamping isn't performed (something that works *most* of the time, but which many people may not be aware of) this options seems warranted.
-
-Since the conditions for setting up the interface in most places are that an address is provided either on the host side or the guest side, this change enables using that mechanic but without an address.
-This can be useful in environment where the interface is configured via a network manager on both sides of the pair.
-Basically; setting the MTU alone is now sufficient to have the NixOS scripts handle the interface, but not configure addresses or routes on it, in case a user wants to manage those settings themselves.
-For everyone using the address built-in mechanics it merely allows to specify the MTU.
-
-The envvar for private users in the nspawn call is moved up so that the network options are grouped together.
+The tests are pretty straightforward; create containers for IPv6 and IPv4 each with MTUs at 1000, 1500, 9000, and no MTU, and then ping them with appropriate link layer sizes.
 
 Signed-off-by: benaryorg <binary@benary.org>
 ---
- .../virtualisation/nixos-containers.nix       | 39 +++++++++++++++++--
- 1 file changed, 35 insertions(+), 4 deletions(-)
+ nixos/tests/all-tests.nix      |   1 +
+ nixos/tests/containers-mtu.nix | 120 +++++++++++++++++++++++++++++++++
+ 2 files changed, 121 insertions(+)
+ create mode 100644 nixos/tests/containers-mtu.nix
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index a952e64c5b65..6008cb9a1fa4 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -27,6 +27,10 @@ let
-       renderExtraVeth = (
-         name: cfg: ''
-           echo "Bringing ${name} up"
-+          ${optionalString (cfg.mtu != null) ''
-+            echo "Setting MTU for ${name}"
-+            ip link set dev ${name} mtu ${builtins.toString cfg.mtu}
-+          ''}
-           ip link set dev ${name} up
-           ${optionalString (cfg.localAddress != null) ''
-             echo "Setting ip for ${name}"
-@@ -56,13 +60,18 @@ let
-       # Initialise the container side of the veth pair.
-       if [[ -n "''${HOST_ADDRESS-}" ]]   || [[ -n "''${HOST_ADDRESS6-}" ]]  ||
-          [[ -n "''${LOCAL_ADDRESS-}" ]]  || [[ -n "''${LOCAL_ADDRESS6-}" ]] ||
--         [[ -n "''${HOST_BRIDGE-}" ]]    || [[ -n "''${LOCAL_MAC_ADDRESS-}" ]]; then
-+         [[ -n "''${HOST_BRIDGE-}" ]]    || [[ -n "''${LOCAL_MAC_ADDRESS-}" ]] ||
-+         [[ -n "''${NET_MTU-}" ]]; then
-         ip link set host0 name eth0
- 
-         if [[ -n "''${LOCAL_MAC_ADDRESS-}" ]]; then
-           ip link set dev eth0 address "$LOCAL_MAC_ADDRESS"
-         fi
- 
-+        if [[ -n "''${NET_MTU-}" ]]; then
-+          ip link set dev eth0 mtu "$NET_MTU"
-+        fi
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 83c759e3de0c..d159487e2db1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -390,6 +390,7 @@ in
+   containers-ip = runTest ./containers-ip.nix;
+   containers-ipv6-slaac = runTest ./containers-ipv6-slaac.nix;
+   containers-macvlans = runTest ./containers-macvlans.nix;
++  containers-mtu = runTest ./containers-mtu.nix;
+   containers-names = runTest ./containers-names.nix;
+   containers-nested = runTest ./containers-nested.nix;
+   containers-physical_interfaces = runTest ./containers-physical_interfaces.nix;
+diff --git a/nixos/tests/containers-mtu.nix b/nixos/tests/containers-mtu.nix
+new file mode 100644
+index 000000000000..27f9804c69ec
+--- /dev/null
++++ b/nixos/tests/containers-mtu.nix
+@@ -0,0 +1,120 @@
++let
++  nullOr = value: default: if value != null then value else default;
++  defaultContainer =
++    args:
++    {
++      # save some time compared to sequential starting
++      # these containers eat basically zero resources anyway
++      autoStart = true;
++      privateNetwork = true;
++      config = {
++        networking.firewall.enable = false;
++      };
++    }
++    // args;
 +
-         ip link set dev eth0 up
- 
-         if [[ -n "''${LOCAL_ADDRESS-}" ]]; then
-@@ -206,8 +215,9 @@ let
-       --bind="/nix/var/nix/profiles/per-container/$INSTANCE:/nix/var/nix/profiles$NIX_BIND_OPT" \
-       --bind="/nix/var/nix/gcroots/per-container/$INSTANCE:/nix/var/nix/gcroots$NIX_BIND_OPT" \
-       ${optionalString (!cfg.ephemeral) "--link-journal=try-guest"} \
--      --setenv PRIVATE_NETWORK="''${PRIVATE_NETWORK-}" \
-       --setenv PRIVATE_USERS="''${PRIVATE_USERS-}" \
-+      --setenv PRIVATE_NETWORK="''${PRIVATE_NETWORK-}" \
-+      --setenv NET_MTU="''${NET_MTU-}" \
-       --setenv HOST_BRIDGE="''${HOST_BRIDGE-}" \
-       --setenv HOST_ADDRESS="''${HOST_ADDRESS-}" \
-       --setenv LOCAL_ADDRESS="''${LOCAL_ADDRESS-}" \
-@@ -236,7 +246,8 @@ let
-     machinectl terminate "$INSTANCE" 2> /dev/null || true
- 
-     if [[ -n "''${HOST_ADDRESS-}" ]]  || [[ -n "''${LOCAL_ADDRESS-}" ]] ||
--       [[ -n "''${HOST_ADDRESS6-}" ]] || [[ -n "''${LOCAL_ADDRESS6-}" ]]; then
-+       [[ -n "''${HOST_ADDRESS6-}" ]] || [[ -n "''${LOCAL_ADDRESS6-}" ]] ||
-+       [[ -n "''${NET_MTU-}" ]]; then
-       ip link del dev "ve-$INSTANCE" 2> /dev/null || true
-       ip link del dev "vb-$INSTANCE" 2> /dev/null || true
-     fi
-@@ -269,6 +280,9 @@ let
-         else
-           ''
-             echo "Bring ${name} up"
-+            ${optionalString (cfg.mtu != null) ''
-+              ip link set dev "${name}" mtu ${builtins.toString cfg.mtu}
-+            ''}
-             ip link set dev "${name}" up
-             # Set IPs and routes for ${name}
-             ${optionalString (cfg.hostAddress != null) ''
-@@ -287,9 +301,13 @@ let
-     in
-     ''
-       if [[ -n "''${HOST_ADDRESS-}" ]]  || [[ -n "''${LOCAL_ADDRESS-}" ]] ||
--         [[ -n "''${HOST_ADDRESS6-}" ]] || [[ -n "''${LOCAL_ADDRESS6-}" ]]; then
-+         [[ -n "''${HOST_ADDRESS6-}" ]] || [[ -n "''${LOCAL_ADDRESS6-}" ]] ||
-+         [[ -n "''${NET_MTU-}" ]]; then
-         if [[ -z "''${HOST_BRIDGE-}" ]]; then
-           ifaceHost=ve-$INSTANCE
-+          if [[ -n "''${NET_MTU-}" ]]; then
-+            ip link set dev "$ifaceHost" mtu "$NET_MTU"
-+          fi
-           ip link set dev "$ifaceHost" up
- 
-           ${ipcall cfg "ip addr" "HOST_ADDRESS" "hostAddress"}
-@@ -452,6 +470,16 @@ let
-       '';
-     };
- 
-+    mtu = mkOption {
-+      type = types.nullOr types.int;
-+      default = null;
-+      example = 1500;
-+      description = ''
-+        The MTU to be assigned to the interface.
-+        (Not used when hostBridge is set.)
-+      '';
++in
++{ lib, ... }:
++{
++  name = "containers-mtu";
++  meta = {
++    maintainers = with lib.maintainers; [
++      benaryorg
++    ];
++  };
++
++  nodes.machine.containers = {
++    # minimum MTU sizes for IPv6 and IPv4 are 1280 and 68 respectively
++    # maximum are quite a bit higher but testing for the usual 9000 suffices to confirm that the MTU is in fact set
++    # default should use the ubiquitious 1500 since it being absent will default to whatever Linux decides to use
++    small6 = defaultContainer {
++      mtu = 1280;
++      hostAddress6 = "fc00::1";
++      localAddress6 = "fd17:4ab0:cdf3::1";
 +    };
++    small4 = defaultContainer {
++      mtu = 68;
++      hostAddress = "169.254.0.1";
++      localAddress = "10.0.0.1";
++    };
++    regular6 = defaultContainer {
++      mtu = 1500;
++      hostAddress6 = "fc00::1";
++      localAddress6 = "fd17:4ab0:cdf3::2";
++    };
++    regular4 = defaultContainer {
++      mtu = 1500;
++      hostAddress = "169.254.0.1";
++      localAddress = "10.0.0.2";
++    };
++    default6 = defaultContainer {
++      hostAddress6 = "fc00::1";
++      localAddress6 = "fd17:4ab0:cdf3::3";
++    };
++    default4 = defaultContainer {
++      hostAddress = "169.254.0.1";
++      localAddress = "10.0.0.3";
++    };
++    large6 = defaultContainer {
++      mtu = 9000;
++      hostAddress6 = "fc00::1";
++      localAddress6 = "fd17:4ab0:cdf3::4";
++    };
++    large4 = defaultContainer {
++      mtu = 9000;
++      hostAddress = "169.254.0.1";
++      localAddress = "10.0.0.4";
++    };
++  };
 +
-     hostAddress = mkOption {
-       type = types.nullOr types.str;
-       default = null;
-@@ -1123,6 +1151,9 @@ in
-                   ${optionalString (length cfg.forwardPorts > 0) ''
-                     HOST_PORT=${concatStringsSep "," (map mkPortStr cfg.forwardPorts)}
-                   ''}
-+                  ${optionalString (cfg.mtu != null) ''
-+                    NET_MTU=${builtins.toString cfg.mtu}
-+                  ''}
-                   ${optionalString (cfg.hostAddress != null) ''
-                     HOST_ADDRESS=${cfg.hostAddress}
-                   ''}
++  testScript =
++    { nodes, ... }:
++    ''
++      def ping_host(ip, size=0):
++          # 4 pings to avoid a single random packet being lost from failing the entire test suite
++          # default of size 0 to ensure that reachability pings always work
++          return f"ping -n -i 0.2 -c 4 -s {size} -M probe {ip}"
++
++      machine.start()
++      machine.wait_for_unit("default.target")
++
++      containers: list[tuple[str, str, int]] = ${
++        lib.pipe nodes.machine.containers [
++          # just using builtins.toJSON all the way would've been easier but make the Python type checker angy
++          (lib.mapAttrsToList (
++            name: config: [
++              name
++              (nullOr config.localAddress6 config.localAddress)
++              (nullOr config.mtu 1500)
++            ]
++          ))
++          (builtins.map (builtins.map builtins.toJSON))
++          (builtins.map (builtins.concatStringsSep ", "))
++          (builtins.map (tuple: "    (${tuple})"))
++          (builtins.concatStringsSep ",\n")
++          (list: "[\n${list}\n]")
++        ]
++      }
++      for container, ip, mtu in containers:
++          print(f"{container}: {ip} ({mtu})")
++          assert container in machine.succeed("nixos-container list")
++
++          with subtest(f"{container} is reachable"):
++              machine.wait_until_succeeds(ping_host(ip), timeout=16)
++
++          # IPv6: 40 bytes IPv6 header, 4 byte ICMPv6 header, 4 byte Echo Request header
++          # IPv4: 20 bytes IPv4 header, 4 byte ICMP header, 4 byte Echo Request header
++          header_size: int = 48 if ":" in ip else 28
++          with subtest(f"{container} MTU bounds check"):
++              # 1 below MTU
++              machine.succeed(ping_host(ip, mtu - header_size - 1))
++              # exact MTU
++              machine.succeed(ping_host(ip, mtu - header_size))
++              # 1 above MTU
++              machine.fail(ping_host(ip, mtu - header_size + 1))
++
++          with subtest(f"Stop container {container}"):
++              machine.succeed(f"nixos-container stop {container}")
++              machine.fail(ping_host(ip) + " -W 1")
++    '';
++}

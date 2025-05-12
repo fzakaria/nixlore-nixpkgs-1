@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
-Date: Mon, 12 May 2025 21:26:48 +0000
-Message-ID: <401159.c2874176514@nixpkgs.nixlore.dev>
-In-Reply-To: <401159@nixpkgs.nixlore.dev>
-References: <401159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.26.6 -> 0.27.2
+Date: Mon, 12 May 2025 23:11:15 +0000
+Message-ID: <401269.c2874418603@nixpkgs.nixlore.dev>
+In-Reply-To: <401269@nixpkgs.nixlore.dev>
+References: <401269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#issuecomment-2874176514
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401269#issuecomment-2874418603
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should all the things hardcoded in cosmic-session in `corePkgs` for now, COSMIC is planning to make it optional later on.
+Maybe merge it ?

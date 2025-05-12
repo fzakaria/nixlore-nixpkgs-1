@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: error on rtw89 wifi hardware
-Date: Wed, 07 May 2025 07:45:12 +0000
-Message-ID: <400067.c2857459794@nixpkgs.nixlore.dev>
-In-Reply-To: <400067@nixpkgs.nixlore.dev>
-References: <400067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.music-assistant-models: 1.1.43 -> 1.1.45
+Date: Mon, 12 May 2025 00:04:43 +0000
+Message-ID: <400105.closed.1747008283@nixpkgs.nixlore.dev>
+In-Reply-To: <400105@nixpkgs.nixlore.dev>
+References: <400105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400067#issuecomment-2857459794
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400105
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/network-firmware-broken/63311/3
+Closed without merging.

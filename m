@@ -1,24 +1,40 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Mon, 12 May 2025 07:03:19 +0000
-Message-ID: <398587.rc2083965306@nixpkgs.nixlore.dev>
-In-Reply-To: <398587.rc2083883799@nixpkgs.nixlore.dev>
-References: <398587@nixpkgs.nixlore.dev> <398587.rc2083883799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: enable frame pointers by default.
+Date: Mon, 12 May 2025 08:23:09 +0000
+Message-ID: <399014.c2871403932@nixpkgs.nixlore.dev>
+In-Reply-To: <399014@nixpkgs.nixlore.dev>
+References: <399014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2083965306
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399014#issuecomment-2871403932
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall-firewalld.nix b/nixos/modules/services/networking/firewall-firewalld.nix
+## `nixpkgs-review` result
 
-Judging from the current iptables and nftables backend (for current behaviors),
-- `allowPing` should be able to be implemented via a combination of `icmp-block-inversion` and `icmp-block` in `nixos-fw-default`
-- `checkReversePath` is not so straightforward: For IPv4 packets firewalld uses configuration from sysctl, so we can use `boot.kernel.sysctl`, but for IPv6 packets we need to configure firewalld directly.
-- as for per interface `allowed(TCP|UDP)Port(s|Ranges)`, firewalld doesn't support per-interface configurations, only per-zone, and we could create a zone file for each interface, but it may not be perfect as firewalld has a length limitation of 17 bytes on zone name, so if the interface name is long we will have to truncate.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think we can:
-- Support `allowPing` and `checkReversePath`
-- Not support per interface configurations, instead encourage users to create zones directly.
+Command: `nixpkgs-review pr 399014 --package stdenv --package util-linux --package hello`
+Commit: `8eed8fb1a5041849aa84605604b106f2e79e6a32`
+
+---
+### `aarch64-linux`
+
+  :x: 9 packages failed to build:
+
+- util-linux
+- util-linux.bin (util-linux.bin.bin, util-linux.bin.debug, util-linux.bin.dev, util-linux.bin.lib, util-linux.bin.login, util-linux.bin.man, util-linux.bin.mount, util-linux.bin.swap)
+- util-linux.debug (util-linux.debug.bin, util-linux.debug.debug, util-linux.debug.dev, util-linux.debug.lib, util-linux.debug.login, util-linux.debug.man, util-linux.debug.mount, util-linux.debug.swap)
+- util-linux.dev (util-linux.dev.bin, util-linux.dev.debug, util-linux.dev.dev, util-linux.dev.lib, util-linux.dev.login, util-linux.dev.man, util-linux.dev.mount, util-linux.dev.swap)
+- util-linux.lib (util-linux.lib.bin, util-linux.lib.debug, util-linux.lib.dev, util-linux.lib.lib, util-linux.lib.login, util-linux.lib.man, util-linux.lib.mount, util-linux.lib.swap)
+- util-linux.login (util-linux.login.bin, util-linux.login.debug, util-linux.login.dev, util-linux.login.lib, util-linux.login.login, util-linux.login.man, util-linux.login.mount, util-linux.login.swap)
+- util-linux.man (util-linux.man.bin, util-linux.man.debug, util-linux.man.dev, util-linux.man.lib, util-linux.man.login, util-linux.man.man, util-linux.man.mount, util-linux.man.swap)
+- util-linux.mount (util-linux.mount.bin, util-linux.mount.debug, util-linux.mount.dev, util-linux.mount.lib, util-linux.mount.login, util-linux.mount.man, util-linux.mount.mount, util-linux.mount.swap)
+- util-linux.swap (util-linux.swap.bin, util-linux.swap.debug, util-linux.swap.dev, util-linux.swap.lib, util-linux.swap.login, util-linux.swap.man, util-linux.swap.mount, util-linux.swap.swap)
+
+  :white_check_mark: 2 packages built:
+
+- hello
+- stdenv

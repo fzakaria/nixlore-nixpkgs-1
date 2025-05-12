@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conduktor-ctl: 0.4.0 -> 0.5.0
-Date: Mon, 12 May 2025 16:03:00 +0000
-Message-ID: <406490.patch.00f686aeeecf@nixpkgs.nixlore.dev>
-In-Reply-To: <406490@nixpkgs.nixlore.dev>
-References: <406490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzstd: 0.16.2 -> 0.17.0
+Date: Mon, 12 May 2025 16:03:04 +0000
+Message-ID: <406283.c2873147260@nixpkgs.nixlore.dev>
+In-Reply-To: <406283@nixpkgs.nixlore.dev>
+References: <406283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406490/commits/00f686aeeecfd739222fdfdabc78db7b8bf728e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#issuecomment-2873147260
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/conduktor-ctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/conduktor-ctl/package.nix b/pkgs/by-name/co/conduktor-ctl/package.nix
-index 2b5cd8832535..b9762a293a56 100644
---- a/pkgs/by-name/co/conduktor-ctl/package.nix
-+++ b/pkgs/by-name/co/conduktor-ctl/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule rec {
-   pname = "conduktor-ctl";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "conduktor";
-     repo = "ctl";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NNhaYBhLCCVXBbZKKefPRk1CD8GQm98FvChgeHvPDKs=";
-+    hash = "sha256-8FsYkwYAXmfLKdFmg6t8DSQkx+/EpGxKX7l+k+ey8MA=";
-   };
- 
-   vendorHash = "sha256-kPCBzLU6aH6MNlKZcKKFcli99ZmdOtPV5+5gxPs5GH4=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406283`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- heroic
+
+  :white_check_mark: 18 packages built:
+
+- calibre-web
+- calibre-web.dist
+- py7zr (python312Packages.py7zr)
+- py7zr.dist (python312Packages.py7zr.dist)
+- python312Packages.comicapi
+- python312Packages.comicapi.dist
+- python312Packages.pyzstd
+- python312Packages.pyzstd.dist
+- python313Packages.comicapi
+- python313Packages.comicapi.dist
+- python313Packages.py7zr
+- python313Packages.py7zr.dist
+- python313Packages.pyzstd
+- python313Packages.pyzstd.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- unblob
+- unblob.dist

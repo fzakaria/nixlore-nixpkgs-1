@@ -1,47 +1,51 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: don't recommend using emulator for completions
-Date: Mon, 12 May 2025 00:48:22 +0000
-Message-ID: <406310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "installShellFiles: add emulator doc for installShellCompletion"
+Date: Mon, 12 May 2025 00:48:23 +0000
+Message-ID: <406310.patch.2cf25e711ce4@nixpkgs.nixlore.dev>
+In-Reply-To: <406310@nixpkgs.nixlore.dev>
+References: <406310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406310/commits/2cf25e711ce4721cdac41ac20d8d153bc3af6acc
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as discussed in https://github.com/NixOS/nixpkgs/issues/308283
+This reverts commit 149a6e0a917d7704ba58614eda817f39e8245e7a.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See discussion in https://github.com/NixOS/nixpkgs/issues/308283 for
+more details on why this isn't something we want to suggest.
 ---
+ doc/hooks/installShellFiles.section.md | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406310
-base-commit: cd797152c8b1045e335c7f8821274e7dec7cfb16
+diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+index f33545477c6d..edaea5895a3b 100644
+--- a/doc/hooks/installShellFiles.section.md
++++ b/doc/hooks/installShellFiles.section.md
+@@ -99,17 +99,12 @@ failure. To prevent this, guard the completion generation commands.
+ ```nix
+ {
+   nativeBuildInputs = [ installShellFiles ];
+-  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
+-    let
+-      emulator = stdenv.hostPlatform.emulator buildPackages;
+-    in
+-    ''
+-      # using named fd
+-      installShellCompletion --cmd foobar \
+-        --bash <(${emulator} $out/bin/foobar --bash-completion) \
+-        --fish <(${emulator} $out/bin/foobar --fish-completion) \
+-        --zsh <(${emulator} $out/bin/foobar --zsh-completion)
+-    ''
+-  );
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    # using named fd
++    installShellCompletion --cmd foobar \
++      --bash <($out/bin/foobar --bash-completion) \
++      --fish <($out/bin/foobar --fish-completion) \
++      --zsh <($out/bin/foobar --zsh-completion)
++  '';
+ }
+ ```

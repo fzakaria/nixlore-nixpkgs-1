@@ -1,47 +1,67 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aeron: 1.44.1 -> 1.47.4
-Date: Mon, 12 May 2025 22:11:35 +0000
-Message-ID: <406595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aeron: 1.44.1 -> 1.47.4
+Date: Mon, 12 May 2025 22:11:36 +0000
+Message-ID: <406595.patch.070963feae57@nixpkgs.nixlore.dev>
+In-Reply-To: <406595@nixpkgs.nixlore.dev>
+References: <406595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406595/commits/070963feae578d0216bb457a602561decf0af481
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade aeron and fixed outdated java class version support error.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ae/aeron/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406595
-base-commit: deb8833fd813fecbabed844301545ad4b4aca79c
+diff --git a/pkgs/by-name/ae/aeron/package.nix b/pkgs/by-name/ae/aeron/package.nix
+index e24a4db1c012..fda5a1884e8b 100644
+--- a/pkgs/by-name/ae/aeron/package.nix
++++ b/pkgs/by-name/ae/aeron/package.nix
+@@ -2,13 +2,13 @@
+   lib,
+   stdenv,
+   fetchMavenArtifact,
+-  jdk11,
++  jdk24,
+   makeWrapper,
+ }:
+ 
+ let
+   pname = "aeron";
+-  version = "1.44.1";
++  version = "1.47.4";
+   groupId = "io.aeron";
+ 
+   aeronAll_1_40_0 = fetchMavenArtifact {
+@@ -56,15 +56,15 @@ let
+   aeronAll_1_44_1 = fetchMavenArtifact {
+     inherit groupId;
+     artifactId = "aeron-all";
+-    version = "1.44.1";
+-    hash = "sha256-O80bWp7F6mRh3me1znzpfFfFEpvvMVjL4PrAt7+3Fq0=";
++    version = "1.47.4";
++    hash = "sha256-PHc3vcRYI1rIJanrNyz7wCFE9znzPZMprPGO+oO8Tgc=";
+   };
+ 
+   aeronSamples_1_44_1 = fetchMavenArtifact {
+     inherit groupId;
+-    version = "1.44.1";
++    version = "1.47.4";
+     artifactId = "aeron-samples";
+-    hash = "sha256-ZSuTed45BRzr4JJuGeXghUgEifv/FpnCzTNJWa+nwjo=";
++    hash = "sha256-z/FubK2sIDm8KtlaNwrO1nTlZrw+PC9tjGoiWbe7wBE=";
+   };
+ 
+   aeronAll = aeronAll_1_44_1;
+@@ -100,7 +100,7 @@ stdenv.mkDerivation {
+ 
+   postFixup = ''
+     function wrap {
+-      makeWrapper "${jdk11}/bin/java" "$out/bin/$1" \
++      makeWrapper "${jdk24}/bin/java" "$out/bin/$1" \
+         --add-flags "--add-opens java.base/sun.nio.ch=ALL-UNNAMED" \
+         --add-flags "--class-path ${aeronAll.jar}" \
+         --add-flags "$2"

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langfuse: 2.60.3 -> 2.60.4
-Date: Mon, 12 May 2025 20:31:21 +0000
-Message-ID: <406237.merged.1747081881@nixpkgs.nixlore.dev>
-In-Reply-To: <406237@nixpkgs.nixlore.dev>
-References: <406237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.external: 2.3.4 -> 2.3.5
+Date: Mon, 12 May 2025 20:31:33 +0000
+Message-ID: <406235.r2834413629@nixpkgs.nixlore.dev>
+In-Reply-To: <406235@nixpkgs.nixlore.dev>
+References: <406235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406235#pullrequestreview-2834413629
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86bf4b4eacf3da7a23c85be6f4228f0b4120b830.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

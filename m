@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] tree-wide: cudaPackages.flags updates
-Date: Mon, 12 May 2025 18:30:20 +0000
-Message-ID: <406531.patch.ead65813623f@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] cudaPackages: doc fixup
+Date: Mon, 12 May 2025 18:30:21 +0000
+Message-ID: <406531.patch.8fcff2390e32@nixpkgs.nixlore.dev>
 In-Reply-To: <406531@nixpkgs.nixlore.dev>
 References: <406531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531/commits/ead65813623f92f8630811b1b3616877a727b1d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531/commits/8fcff2390e3224e970291975cedcbd23f743c6da
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,112 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/applications/science/misc/colmap/default.nix         | 2 +-
- pkgs/by-name/dl/dlib/package.nix                          | 2 +-
- pkgs/by-name/gp/gpu-burn/package.nix                      | 4 ++--
- pkgs/by-name/mi/mistral-rs/package.nix                    | 2 +-
- pkgs/by-name/mo/moshi/package.nix                         | 2 +-
- pkgs/by-name/ti/tiny-cuda-nn/package.nix                  | 2 +-
- pkgs/development/libraries/science/math/magma/generic.nix | 2 +-
- 7 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/cuda-modules/README.md | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-index c28c1b15b96e..39c5798ff096 100644
---- a/pkgs/applications/science/misc/colmap/default.nix
-+++ b/pkgs/applications/science/misc/colmap/default.nix
-@@ -46,7 +46,7 @@ stdenv'.mkDerivation rec {
-   cmakeFlags = lib.optionals cudaSupport [
-     (lib.cmakeBool "CUDA_ENABLED" true)
-     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" (
--      lib.strings.concatStringsSep ";" (map cudaPackages.flags.dropDot cudaCapabilities)
-+      lib.strings.concatStringsSep ";" (map cudaPackages.flags.dropDots cudaCapabilities)
-     ))
-   ];
+diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
+index 3e6168e52be8..4d4e14eb5af8 100644
+--- a/pkgs/development/cuda-modules/README.md
++++ b/pkgs/development/cuda-modules/README.md
+@@ -8,15 +8,6 @@
+ The files in this directory are added (in some way) to the `cudaPackages`
+ package set by [cuda-packages.nix](../../top-level/cuda-packages.nix).
  
-diff --git a/pkgs/by-name/dl/dlib/package.nix b/pkgs/by-name/dl/dlib/package.nix
-index 7817b88b25e5..09135b652d75 100644
---- a/pkgs/by-name/dl/dlib/package.nix
-+++ b/pkgs/by-name/dl/dlib/package.nix
-@@ -42,7 +42,7 @@
-     ]
-     ++ lib.optionals cudaSupport [
-       (lib.cmakeFeature "DLIB_USE_CUDA_COMPUTE_CAPABILITIES" (
--        builtins.concatStringsSep "," (with cudaPackages.flags; map dropDot cudaCapabilities)
-+        builtins.concatStringsSep "," (with cudaPackages.flags; map dropDots cudaCapabilities)
-       ))
-     ];
+-## Top-level files
+-
+-Top-level nix files are included in the initial creation of the `cudaPackages`
+-scope. These are typically required for the creation of the finalized
+-`cudaPackages` scope:
+-
+-- `backend-stdenv.nix`: Standard environment for CUDA packages.
+-- `flags.nix`: Flags set, or consumed by, NVCC in order to build packages.
+-
+ ## Top-level directories
  
-diff --git a/pkgs/by-name/gp/gpu-burn/package.nix b/pkgs/by-name/gp/gpu-burn/package.nix
-index 2028427c96c1..8f95db66b43c 100644
---- a/pkgs/by-name/gp/gpu-burn/package.nix
-+++ b/pkgs/by-name/gp/gpu-burn/package.nix
-@@ -17,7 +17,7 @@ let
-     cuda_nvcc
-     libcublas
-     ;
--  inherit (cudaPackages.flags) cudaCapabilities dropDot isJetsonBuild;
-+  inherit (cudaPackages.flags) cudaCapabilities dropDots isJetsonBuild;
- in
- backendStdenv.mkDerivation {
-   pname = "gpu-burn";
-@@ -53,7 +53,7 @@ backendStdenv.mkDerivation {
+ - `cuda`: CUDA redistributables! Provides extension to `cudaPackages` scope.
+@@ -38,6 +29,8 @@ scope. These are typically required for the creation of the finalized
+       short, the Multiplex builder adds multiple versions of a single package to
+       single instance of the CUDA Packages package set. It is used primarily for
+       packages like `cudnn` and `cutensor`.
++- `lib`: A library of functions and data used by and for the CUDA package set.
++    This library is exposed at the top-level as `pkgs.cudaLib`.
+ - `modules`: Nixpkgs modules to check the shape and content of CUDA
+     redistributable and feature manifests. These modules additionally use shims
+     provided by some CUDA packages to allow them to re-use the
+@@ -45,9 +38,8 @@ scope. These are typically required for the creation of the finalized
+     own. `cudnn` and `tensorrt` are examples of packages which provide such
+     shims. These modules are further described in the
+     [Modules](./modules/README.md) documentation.
+-- `nccl`: NVIDIA NCCL library.
+-- `nccl-tests`: NVIDIA NCCL tests.
+-- `saxpy`: Example CMake project that uses CUDA.
++- `packages`: Contains packages which exist in every instance of the CUDA
++    package set. These packages are built in a `by-name` fashion.
+ - `setup-hooks`: Nixpkgs setup hooks for CUDA.
+ - `tensorrt`: NVIDIA TensorRT library.
  
-   makeFlags = [
-     "CUDAPATH=${getBin cuda_nvcc}"
--    "COMPUTE=${last (map dropDot cudaCapabilities)}"
-+    "COMPUTE=${last (map dropDots cudaCapabilities)}"
-     "IS_JETSON=${boolToString isJetsonBuild}"
-   ];
- 
-diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
-index 18d3eccf6e3f..a3c22e807014 100644
---- a/pkgs/by-name/mi/mistral-rs/package.nix
-+++ b/pkgs/by-name/mi/mistral-rs/package.nix
-@@ -60,7 +60,7 @@ let
-       ))
-     else
-       cudaCapability;
--  cudaCapability' = lib.toInt (cudaPackages.flags.dropDot cudaCapabilityString);
-+  cudaCapability' = lib.toInt (cudaPackages.flags.dropDots cudaCapabilityString);
- 
-   mklSupport =
-     assert accelIsValid;
-diff --git a/pkgs/by-name/mo/moshi/package.nix b/pkgs/by-name/mo/moshi/package.nix
-index 94fd6af59326..f0e2b3db2235 100644
---- a/pkgs/by-name/mo/moshi/package.nix
-+++ b/pkgs/by-name/mo/moshi/package.nix
-@@ -38,7 +38,7 @@ let
-       ))
-     else
-       cudaCapability;
--  cudaCapability' = lib.toInt (cudaPackages.flags.dropDot cudaCapabilityString);
-+  cudaCapability' = lib.toInt (cudaPackages.flags.dropDots cudaCapabilityString);
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moshi";
-diff --git a/pkgs/by-name/ti/tiny-cuda-nn/package.nix b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
-index 924d691e52bd..e2c2f75d13da 100644
---- a/pkgs/by-name/ti/tiny-cuda-nn/package.nix
-+++ b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
-@@ -43,7 +43,7 @@ let
- 
-   cudaCapabilities = lists.subtractLists unsupportedCudaCapabilities flags.cudaCapabilities;
- 
--  cudaArchitecturesString = strings.concatMapStringsSep ";" flags.dropDot cudaCapabilities;
-+  cudaArchitecturesString = strings.concatMapStringsSep ";" flags.dropDots cudaCapabilities;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tiny-cuda-nn";
-diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
-index 53407ebe7bcb..c7938b98368a 100644
---- a/pkgs/development/libraries/science/math/magma/generic.nix
-+++ b/pkgs/development/libraries/science/math/magma/generic.nix
-@@ -94,7 +94,7 @@ let
-   minArch =
-     let
-       # E.g. [ "80" "86" "90" ]
--      cudaArchitectures = (builtins.map flags.dropDot flags.cudaCapabilities);
-+      cudaArchitectures = (builtins.map flags.dropDots flags.cudaCapabilities);
-       minArch' = builtins.head (builtins.sort strings.versionOlder cudaArchitectures);
-     in
-     # "75" -> "750"  Cf. https://github.com/icl-utk-edu/magma/blob/v2.9.0/CMakeLists.txt#L200-L201

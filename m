@@ -1,214 +1,77 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/pdns-recursor: deprecate settings, add yaml-settings
-Date: Mon, 12 May 2025 18:54:13 +0000
-Message-ID: <406534.patch.b71d4f5fb335@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/pdns-recursor: test old-settings
+Date: Mon, 12 May 2025 18:54:14 +0000
+Message-ID: <406534.patch.13accc23b088@nixpkgs.nixlore.dev>
 In-Reply-To: <406534@nixpkgs.nixlore.dev>
 References: <406534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406534/commits/b71d4f5fb335b8d126273b5b24d3a23a4f5f674a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406534/commits/13accc23b088b7f721e76afd39adaa4e5aa01409
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/pdns-recursor.nix     | 135 +++++++++++++-----
- 1 file changed, 102 insertions(+), 33 deletions(-)
+ nixos/tests/all-tests.nix     |  2 +-
+ nixos/tests/pdns-recursor.nix | 35 ++++++++++++++++++++---------------
+ 2 files changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/networking/pdns-recursor.nix b/nixos/modules/services/networking/pdns-recursor.nix
-index 3b554c7e31a1..42f609128b95 100644
---- a/nixos/modules/services/networking/pdns-recursor.nix
-+++ b/nixos/modules/services/networking/pdns-recursor.nix
-@@ -38,12 +38,34 @@ let
-     else
-       "";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f0e816446511..5eb38c085824 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1018,7 +1018,7 @@ in
+   paperless = handleTest ./paperless.nix { };
+   parsedmarc = handleTest ./parsedmarc { };
+   password-option-override-ordering = handleTest ./password-option-override-ordering.nix { };
+-  pdns-recursor = handleTest ./pdns-recursor.nix { };
++  pdns-recursor = runTest ./pdns-recursor.nix;
+   pds = handleTest ./pds.nix { };
+   peerflix = handleTest ./peerflix.nix { };
+   peering-manager = handleTest ./web-apps/peering-manager.nix { };
+diff --git a/nixos/tests/pdns-recursor.nix b/nixos/tests/pdns-recursor.nix
+index 42a227ae8eb5..0c326d7db965 100644
+--- a/nixos/tests/pdns-recursor.nix
++++ b/nixos/tests/pdns-recursor.nix
+@@ -1,20 +1,25 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "powerdns-recursor";
++{ lib, pkgs, ... }:
  
--  configDir = pkgs.writeTextDir "recursor.conf" (
--    concatStringsSep "\n" (flip mapAttrsToList cfg.settings (name: val: "${name}=${serialize val}"))
--  );
-+  settingsFormat = pkgs.formats.yaml { };
- 
-   mkDefaultAttrs = mapAttrs (n: v: mkDefault v);
- 
-+  mkForwardZone = mapAttrsToList (
-+    zone: uri: {
-+      inherit zone;
-+      forwarders = [ uri ];
-+    }
-+  );
-+
-+  configFile =
-+    if cfg.old-settings != { } then
-+      # Convert recursor.conf to recursor.yml and merge it
-+      let
-+        conf = pkgs.writeText "recursor.conf" (
-+          concatStringsSep "\n" (mapAttrsToList (name: val: "${name}=${serialize val}") cfg.old-settings)
-+        );
-+
-+        yaml = settingsFormat.generate "recursor.yml" cfg.yaml-settings;
-+      in
-+      pkgs.runCommand "recursor-merged.yml" { } ''
-+        ${pkgs.pdns-recursor}/bin/rec_control show-yaml --config ${conf} > override.yml
-+        ${pkgs.yq-go}/bin/yq '. *= load("override.yml")' ${yaml} > $out
-+      ''
-+    else
-+      settingsFormat.generate "recursor.yml" cfg.yaml-settings;
-+
- in
- {
-   options.services.pdns-recursor = {
-@@ -175,7 +197,7 @@ in
-       '';
-     };
- 
--    settings = mkOption {
-+    old-settings = mkOption {
-       type = configType;
-       default = { };
-       example = literalExpression ''
-@@ -184,11 +206,34 @@ in
-           log-common-errors = true;
-         }
-       '';
-+      description = ''
-+        Older PowerDNS Recursor settings. Use this option to configure
-+        Recursor settings not exposed in a NixOS option or to bypass one.
-+        See the full documentation at
-+        <https://doc.powerdns.com/recursor/settings.html>
-+        for the available options.
-+
-+        ::: {.warning}
-+        This option is provided for backward compatibility only
-+        and will be removed in the next release of NixOS.
-+        :::
-+      '';
-+    };
-+
-+    yaml-settings = mkOption {
-+      type = settingsFormat.type;
-+      default = { };
-+      example = literalExpression ''
-+        {
-+          loglevel = 8;
-+          log-common-errors = true;
-+        }
-+      '';
-       description = ''
-         PowerDNS Recursor settings. Use this option to configure Recursor
-         settings not exposed in a NixOS option or to bypass one.
-         See the full documentation at
--        <https://doc.powerdns.com/recursor/settings.html>
-+        <https://doc.powerdns.com/recursor/yamlsettings.html>
-         for the available options.
-       '';
-     };
-@@ -205,42 +250,44 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    environment.etc."pdns-recursor".source = configDir;
-+    environment.etc."/pdns-recursor/recursor.yml".source = configFile;
- 
--    services.pdns-recursor.settings = mkDefaultAttrs {
--      local-address = cfg.dns.address;
--      local-port = cfg.dns.port;
--      allow-from = cfg.dns.allowFrom;
-+    services.pdns-recursor.yaml-settings = {
-+      incoming = mkDefaultAttrs {
-+        listen = cfg.dns.address;
-+        port = cfg.dns.port;
-+        allow_from = cfg.dns.allowFrom;
-+      };
-+
-+      webservice = mkDefaultAttrs {
-+        address = cfg.api.address;
-+        port = cfg.api.port;
-+        allow_from = cfg.api.allowFrom;
-+      };
- 
--      webserver-address = cfg.api.address;
--      webserver-port = cfg.api.port;
--      webserver-allow-from = cfg.api.allowFrom;
-+      recursor = mkDefaultAttrs {
-+        forward_zones = mkForwardZone cfg.forwardZones;
-+        forward_zones_recurse = mkForwardZone cfg.forwardZonesRecurse;
-+        export_etc_hosts = cfg.exportHosts;
-+        serve_rfc1918 = cfg.serveRFC1918;
-+        lua_config_file = pkgs.writeText "recursor.lua" cfg.luaConfig;
-+        daemon = false;
-+        write_pid = false;
-+      };
- 
--      forward-zones = mapAttrsToList (zone: uri: "${zone}.=${uri}") cfg.forwardZones;
--      forward-zones-recurse = mapAttrsToList (zone: uri: "${zone}.=${uri}") cfg.forwardZonesRecurse;
--      export-etc-hosts = cfg.exportHosts;
--      dnssec = cfg.dnssecValidation;
--      serve-rfc1918 = cfg.serveRFC1918;
--      lua-config-file = pkgs.writeText "recursor.lua" cfg.luaConfig;
-+      dnssec = mkDefaultAttrs {
-+        validation = cfg.dnssecValidation;
-+      };
- 
--      daemon = false;
--      write-pid = false;
--      log-timestamp = false;
--      disable-syslog = true;
-+      logging = mkDefaultAttrs {
-+        timestamp = false;
-+        disable_syslog = true;
-+      };
-     };
- 
-     systemd.packages = [ pkgs.pdns-recursor ];
- 
--    systemd.services.pdns-recursor = {
--      wantedBy = [ "multi-user.target" ];
--
--      serviceConfig = {
--        ExecStart = [
--          ""
--          "${pkgs.pdns-recursor}/bin/pdns_recursor --config-dir=${configDir}"
--        ];
+-    nodes.server =
+-      { ... }:
+-      {
+-        services.pdns-recursor.enable = true;
+-        services.pdns-recursor.exportHosts = true;
+-        networking.hosts."192.0.2.1" = [ "example.com" ];
 -      };
--    };
-+    systemd.services.pdns-recursor.wantedBy = [ "multi-user.target" ];
++{
++  name = "powerdns-recursor";
++  meta.maintainers = with lib.maintainers; [ rnhmjoj ];
  
-     users.users.pdns-recursor = {
-       isSystemUser = true;
-@@ -250,6 +297,15 @@ in
- 
-     users.groups.pdns-recursor = { };
- 
-+    warnings = lib.optional (cfg.old-settings != { }) ''
-+      pdns-recursor has changed its configuration file format from pdns-recursor.conf
-+      (mapped to `services.pdns-recursor.old-settings`) to the newer pdns-recursor.yml
-+      (mapped to `services.pdns-recursor.yaml-settings`).
+-    testScript = ''
++  nodes.server = {
++    services.pdns-recursor.enable = true;
++    services.pdns-recursor.exportHosts = true;
++    services.pdns-recursor.old-settings.dnssec-log-bogus = true;
++    networking.hosts."192.0.2.1" = [ "example.com" ];
++  };
 +
-+      Support for the older format will be removed in a future version, so please migrate
-+      your settings over. See <https://doc.powerdns.com/recursor/yamlsettings.html>.
-+    '';
++  testScript = ''
++    with subtest("pdns-recursor is running"):
+       server.wait_for_unit("pdns-recursor")
+       server.wait_for_open_port(53)
 +
-   };
- 
-   imports = [
-@@ -258,6 +314,19 @@ in
-       "pdns-recursor"
-       "extraConfig"
-     ] "To change extra Recursor settings use services.pdns-recursor.settings instead.")
++    with subtest("can resolve names"):
+       assert "192.0.2.1" in server.succeed("host example.com localhost")
+-    '';
+-  }
+-)
 +
-+    (mkRenamedOptionModule
-+      [
-+        "services"
-+        "pdns-recursor"
-+        "settings"
-+      ]
-+      [
-+        "services"
-+        "pdns-recursor"
-+        "old-settings"
-+      ]
-+    )
-   ];
- 
-   meta.maintainers = with lib.maintainers; [ rnhmjoj ];
++    with subtest("old-settings have been merged in"):
++      server.succeed("${lib.getExe pkgs.yq-go} -e .dnssec.log_bogus /etc/pdns-recursor/recursor.yml")
++  '';
++}

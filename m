@@ -1,49 +1,35 @@
-From: "lweqx" <lweqx@users.noreply.github.com>
+From: "Lucie" <135951230+lweqx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocqPackages.rocq-elpi: 2.5.0 -> 2.5.2
-Date: Mon, 12 May 2025 13:49:20 +0000
-Message-ID: <406462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.rocq-elpi: 2.5.0 -> 2.5.2
+Date: Mon, 12 May 2025 13:49:21 +0000
+Message-ID: <406462.patch.0ac78f1c3966@nixpkgs.nixlore.dev>
+In-Reply-To: <406462@nixpkgs.nixlore.dev>
+References: <406462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406462/commits/0ac78f1c39661c2f7a4f9d34c9e8f65ee437e58e
 X-GitHub-Login: lweqx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LPCIC/coq-elpi/blob/master/Changelog.md#252-2942025
-
-Replaces #401001
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/rocq-modules/rocq-elpi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406462
-base-commit: 7a93962cd546f0a73cabf30db4addb764bd5bf3e
+diff --git a/pkgs/development/rocq-modules/rocq-elpi/default.nix b/pkgs/development/rocq-modules/rocq-elpi/default.nix
+index 74b02ce3e1e2..38415e85db37 100644
+--- a/pkgs/development/rocq-modules/rocq-elpi/default.nix
++++ b/pkgs/development/rocq-modules/rocq-elpi/default.nix
+@@ -31,10 +31,10 @@ let
+     defaultVersion = lib.switch rocq-core.rocq-version [
+       {
+         case = "9.0";
+-        out = "2.5.0";
++        out = "2.5.2";
+       }
+     ] null;
+-    release."2.5.0".sha256 = "sha256-Z5xjO83X/ZoTQlWnVupGXPH3HuJefr57Kv128I0dltg=";
++    release."2.5.2".sha256 = "sha256-lLzjPrbVB3rrqox528YiheUb0u89R84Xmrgkn0oplOs=";
+     releaseRev = v: "v${v}";
+ 
+     mlPlugin = true;

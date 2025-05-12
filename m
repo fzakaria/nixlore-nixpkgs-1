@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.temporalcloud: 0.7.0 -> 0.7.1
-Date: Mon, 12 May 2025 14:28:53 +0000
-Message-ID: <406475.patch.8b0056e04a26@nixpkgs.nixlore.dev>
-In-Reply-To: <406475@nixpkgs.nixlore.dev>
-References: <406475@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Mon, 12 May 2025 14:33:16 +0000
+Message-ID: <406306.c2872825932@nixpkgs.nixlore.dev>
+In-Reply-To: <406306@nixpkgs.nixlore.dev>
+References: <406306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406475/commits/8b0056e04a26c57848eee492f3bfa48dcb81aa2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406306#issuecomment-2872825932
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Local build process is running, 56 cores are crunching in tmpfs, so it should be done in a few minutes.
+The error happened at around 82% which is uncomfortably late though.
+At the same time my comparatively weak [Hydra is also chipping away](https://hydra.cloud.bsocat.net/build/307572/nixlog/2) at the compile process.
+The latter is using the downloaded and added-to-nixpkgs patch (since the upstream one isn't yet merged).
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 440e52227b79..4c86ebe760a0 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1300,13 +1300,13 @@
-     "vendorHash": "sha256-V0dK5G3zheyyqexBud+9Hg9ExYI/9X1wuYx+lEn6pVg="
-   },
-   "temporalcloud": {
--    "hash": "sha256-scM3cz4DVv66+VyLKWSjNbGFRcbUt9uZU4QooWQPioI=",
-+    "hash": "sha256-hLY9C0df1h8JCwuXBPxemNurQR57oGXAq2v7NbAyZnU=",
-     "homepage": "https://registry.terraform.io/providers/temporalio/temporalcloud",
-     "owner": "temporalio",
-     "repo": "terraform-provider-temporalcloud",
--    "rev": "v0.7.0",
-+    "rev": "v0.7.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-IKoDnClkmcCDFyt9QqWp10vZjfQpWByoUArY+hkXkVE="
-+    "vendorHash": "sha256-HBdvXWZNPPAqPEKodwG0ZeiJOhfJHe9HRCcuozKpwVs="
-   },
-   "tencentcloud": {
-     "hash": "sha256-GhIdOdS098ko1o1HMdu6EGqNaSQmodhY8mu3hyhMiew=",
+If everything goes well I'm going to open a PR with the [vendored patch](https://git.shell.bsocat.net/infra/tree/nixpkgs/patch/ceph-0001-compatibility-patch-for-arrow-cpp-v20.patch?id=7d7ad3a3f1220a7bc4b9871c99edda18e73efabd).
+Alternatively we could wait until upstream merges the patch so we can dispense with the vendoring, but we're three days from 25.05 branch-off, so I'd prefer merging this sooner rather than later (if nobody vetos that of course).
+
+---
+
+Update: Seems there is still an issue; looks like something triggers the [wrong branch of an ifdef](https://github.com/ceph/s3select/blob/8da50fe3138e72831efd935d0d41c329974ce760/include/s3select_parquet_intrf.h#L1301) to be taken resulting in:
+```text
+ceph> /build/ceph-19.2.2/src/s3select/include/s3select_parquet_intrf.h: In member function 'void parquet::ceph::SerializedFile::ParseMetaDataOfEncryptedFileWithEncryptedFooter(const std::shared_ptr<arrow::Buffer>&, int64_t)':
+ceph> /build/ceph-19.2.2/src/s3select/include/s3select_parquet_intrf.h:1278:68: error: cannot convert 'std::shared_ptr<parquet::InternalFileDecryptor>' to 'const parquet::ReaderProperties&'
+ceph>  1278 |         FileMetaData::Make(metadata_buffer->data(), &metadata_len, file_decryptor_);
+ceph>       |                                                                    ^~~~~~~~~~~~~~~
+```

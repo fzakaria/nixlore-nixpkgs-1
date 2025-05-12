@@ -1,49 +1,56 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.py-opensonic: 5.3.1 -> 7.0.1
-Date: Mon, 12 May 2025 15:05:10 +0000
-Message-ID: <406481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.py-opensonic: 5.3.1 -> 7.0.1
+Date: Mon, 12 May 2025 15:05:11 +0000
+Message-ID: <406481.patch.d7e04b6ad3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <406481@nixpkgs.nixlore.dev>
+References: <406481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406481/commits/d7e04b6ad3e2f3678b45136fb94c722ab6e91638
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/khers/py-opensonic/blob/refs/tags/v7.0.1/CHANGELOG.md
-
-Waiting for https://github.com/music-assistant/server/commit/e8cb0dee72ea06effaec0be389cfa8402a33b5d6.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/py-opensonic/default.nix            | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406481
-base-commit: 2aa02917b2046bdc4b86fb6a24f1d5d74787a775
+diff --git a/pkgs/development/python-modules/py-opensonic/default.nix b/pkgs/development/python-modules/py-opensonic/default.nix
+index 67ed8d88e5cb..152282f9c15c 100644
+--- a/pkgs/development/python-modules/py-opensonic/default.nix
++++ b/pkgs/development/python-modules/py-opensonic/default.nix
+@@ -2,25 +2,29 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  mashumaro,
+   setuptools,
+   requests,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "py-opensonic";
+-  version = "5.3.1";
++  version = "7.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "khers";
+     repo = "py-opensonic";
+     tag = "v${version}";
+-    hash = "sha256-bgD+wtq9AXCobUCpDfGVe6Ze1cTbbM5auXohQw5gcnk=";
++    hash = "sha256-qKuF/Ox7EkZ5II6lFoiWvuqS8YAdoM9AQQLpbf1uZTI=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ requests ];
++  dependencies = [
++    mashumaro
++    requests
++  ];
+ 
+   doCheck = false; # no tests
+ 

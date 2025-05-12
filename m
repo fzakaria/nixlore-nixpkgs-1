@@ -1,27 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] direwolf: refactor; direwolf-unstable: init at 1.7-unstable-2025-04-29
-Date: Mon, 12 May 2025 17:05:49 +0000
-Message-ID: <406106.rc2085104104@nixpkgs.nixlore.dev>
-In-Reply-To: <406106.patch.25e32a44f52e@nixpkgs.nixlore.dev>
-References: <406106@nixpkgs.nixlore.dev> <406106.patch.25e32a44f52e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: 1.17.0 -> 2.0.0
+Date: Mon, 12 May 2025 17:05:50 +0000
+Message-ID: <406084.c2873329937@nixpkgs.nixlore.dev>
+In-Reply-To: <406084@nixpkgs.nixlore.dev>
+References: <406084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106#discussion_r2085104104
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406084#issuecomment-2873329937
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/direwolf-unstable/package.nix b/pkgs/by-name/di/direwolf-unstable/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +        [
-> +          "deviceid.c"
-> +          "tocalls.yaml"
-> +          "--replace-fail /usr/lib/udev/rules.d/ ${placeholder "out"}/lib/udev/rules.d/ --replace-fail /etc/udev/rules.d/"
-> +        ]
-> +        oldAttrs.postPatch;
-> +
-> +    dontVersionCheck = true;
-
-Is the `-u` flag broken on `main`?
+Merge completed (#306934)

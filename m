@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "addict3d" <addict3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: use breakpointHook to debug tests with pdb & ssh; add `dump()` function
-Date: Sun, 11 May 2025 21:18:17 +0000
-Message-ID: <392117.c2870202238@nixpkgs.nixlore.dev>
-In-Reply-To: <392117@nixpkgs.nixlore.dev>
-References: <392117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.diagrams: 0.24.2 -> 0.24.4
+Date: Mon, 12 May 2025 17:58:57 +0000
+Message-ID: <392370.c2873483366@nixpkgs.nixlore.dev>
+In-Reply-To: <392370@nixpkgs.nixlore.dev>
+References: <392370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392117#issuecomment-2870202238
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392370#issuecomment-2873483366
+X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc this would be the last round of the OceanSprint stuff, the more controversial one adding the breakpointHook (+pdb) to the sandbox for debugging inside it.
-
-I know that you had reservations about this addition, but I figured that having the breakpointHook thing as last resort is quite useful, also for VM tests. So here it is :)
+This bump (0.24.2 -> 0.24.4) was merged in https://github.com/NixOS/nixpkgs/pull/405143

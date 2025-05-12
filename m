@@ -1,17 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: switch to tmpfiles
-Date: Mon, 12 May 2025 16:13:12 +0000
-Message-ID: <402646.c2873178007@nixpkgs.nixlore.dev>
-In-Reply-To: <402646@nixpkgs.nixlore.dev>
-References: <402646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nh: allow flake uris
+Date: Mon, 12 May 2025 23:32:04 +0000
+Message-ID: <402572.c2874522306@nixpkgs.nixlore.dev>
+In-Reply-To: <402572@nixpkgs.nixlore.dev>
+References: <402572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402646#issuecomment-2873178007
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402572#issuecomment-2874522306
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I don't think I have the energy right now to properly finish this.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hi, I completely understand, sorry for the inconvenience.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2373

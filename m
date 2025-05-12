@@ -1,36 +1,38 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brightnessctl: add withSystemd option
+Subject: [PATCH 1/1] sigtop: 0.18.0 -> 0.19.0
 Date: Mon, 12 May 2025 13:04:48 +0000
-Message-ID: <406260.c2872493625@nixpkgs.nixlore.dev>
-In-Reply-To: <406260@nixpkgs.nixlore.dev>
-References: <406260@nixpkgs.nixlore.dev>
+Message-ID: <406444.patch.6b3e7e63fd50@nixpkgs.nixlore.dev>
+In-Reply-To: <406444@nixpkgs.nixlore.dev>
+References: <406444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406260#issuecomment-2872493625
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406444/commits/6b3e7e63fd50acea5c96718019a3b12548c998cf
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ehmry,
+---
+ pkgs/by-name/si/sigtop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-This PR follows a concerning pattern: https://github.com/NixOS/nixpkgs/pulls?q=author%3Aehmry+created%3A%3E2025-05-08
-
-Those 18 (at the time of writing) are clearly linked together, but you did not mention that anywhere.
-
-In several of those, concerns have been raised by various reviewers, and you did not address those, and kept opening new PRs instead.
-
-This is dangerously close to spam.
-
-You were then asked to stop that and discuss the overall approach first, eg. in https://github.com/NixOS/nixpkgs/pull/405583#pullrequestreview-2831418276,
-and you still opened this PR.
-
-This is not respectful behavior: please understand this will not take you anywhere.
-
-Therefore, we are hereby warning you: to be a part of this community, you need to be more considerate of the other members:
-
-> We treat each other with respect and civility.
--- https://nixos.org/values/#community-values-values
-
-Sincerely, 
-the @NixOS/moderation team
+diff --git a/pkgs/by-name/si/sigtop/package.nix b/pkgs/by-name/si/sigtop/package.nix
+index 6fbfe532c363..b07bd8c59aac 100644
+--- a/pkgs/by-name/si/sigtop/package.nix
++++ b/pkgs/by-name/si/sigtop/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule rec {
+   name = "sigtop";
+-  version = "0.18.0";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tbvdm";
+     repo = "sigtop";
+     rev = "v${version}";
+-    sha256 = "sha256-wZdQq5u44AcZs2CWRQ92wih5WBzZFywt78+slVBYseg=";
++    sha256 = "sha256-HJYdz+vJE6CM9BH4Vx9nCfVyP5uXhhb+/1j4t01TucI=";
+   };
+ 
+   vendorHash = "sha256-EWppsnZ/Ch7JjltkejOYKepZUfKNZY9+F7VbzjNCYNU=";

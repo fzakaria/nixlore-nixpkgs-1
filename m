@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mise: 2025.4.11 -> 2025.5.3
-Date: Mon, 12 May 2025 16:19:03 +0000
-Message-ID: <406493.patch.da211785a64d@nixpkgs.nixlore.dev>
-In-Reply-To: <406493@nixpkgs.nixlore.dev>
-References: <406493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [24.11] electron{-source,-bin,-chromedriver}: updates, electron-{bin,source,chromedriver}_36: init at 36.1.0
+Date: Mon, 12 May 2025 16:19:06 +0000
+Message-ID: <406425.c2873202099@nixpkgs.nixlore.dev>
+In-Reply-To: <406425@nixpkgs.nixlore.dev>
+References: <406425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406493/commits/da211785a64d1dfcaa430c6a770e2475dd0dde9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406425#issuecomment-2873202099
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mise/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'd regenerate the hashes by doing:
+```
+for v in 33 34 35 36; do  pkgs/development/tools/electron/binary/update.py update --version $v; done
+```
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index 7c9f33511237..59bbc8ed4346 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -21,17 +21,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mise";
--  version = "2025.4.11";
-+  version = "2025.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     rev = "v${version}";
--    hash = "sha256-qnVLVT+evB/gUxU8HQaOhT3imdtVN2Iwh+7ldx6NR6s=";
-+    hash = "sha256-BNGjkWBw2RKHmZH5HYy7AGALaVLStXK91ilw9K8iO0U=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-TBkU10eqNT5825QlDyeBUAw3CZXUGSu4ufoC5XrmJ04=";
-+  cargoHash = "sha256-1bbj66+h9gnXqpf55cprqzZ5Ld44dsfET3FldututR4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+(this also regenerates 33, which update-all wouldn't update)

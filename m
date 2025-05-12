@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Minimal: make it truly minimal
-Date: Mon, 12 May 2025 18:16:22 +0000
-Message-ID: <405822.merged.1747073782@nixpkgs.nixlore.dev>
-In-Reply-To: <405822@nixpkgs.nixlore.dev>
-References: <405822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legendsviewer-next: init at 1.2.5
+Date: Mon, 12 May 2025 18:30:06 +0000
+Message-ID: <405918.c2873600275@nixpkgs.nixlore.dev>
+In-Reply-To: <405918@nixpkgs.nixlore.dev>
+References: <405918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405822
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405918#issuecomment-2873600275
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ada29458c993ad8cf8be3fb9c0afb776c29747b3.
+@ofborg eval

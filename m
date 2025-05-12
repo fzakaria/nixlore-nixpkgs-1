@@ -1,15 +1,47 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/archtika: remove module and package
-Date: Mon, 12 May 2025 06:09:24 +0000
-Message-ID: <406192.merged.1747030164@nixpkgs.nixlore.dev>
-In-Reply-To: <406192@nixpkgs.nixlore.dev>
-References: <406192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzstd: 0.16.2 -> 0.17.0
+Date: Mon, 12 May 2025 06:09:51 +0000
+Message-ID: <406283.c2870960470@nixpkgs.nixlore.dev>
+In-Reply-To: <406283@nixpkgs.nixlore.dev>
+References: <406283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406192
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#issuecomment-2870960470
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3724b3777055597755b83de07f57c4bf3e55bc60.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406283`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- heroic
+
+  :white_check_mark: 18 packages built:
+
+- calibre-web
+- calibre-web.dist
+- py7zr (python312Packages.py7zr)
+- py7zr.dist (python312Packages.py7zr.dist)
+- python312Packages.comicapi
+- python312Packages.comicapi.dist
+- python312Packages.pyzstd
+- python312Packages.pyzstd.dist
+- python313Packages.comicapi
+- python313Packages.comicapi.dist
+- python313Packages.py7zr
+- python313Packages.py7zr.dist
+- python313Packages.pyzstd
+- python313Packages.pyzstd.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- unblob
+- unblob.dist

@@ -1,19 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv.mkDerivation: warn when overriding version without also overriding src
-Date: Mon, 12 May 2025 21:09:47 +0000
-Message-ID: <406535.r2834572911@nixpkgs.nixlore.dev>
-In-Reply-To: <406535@nixpkgs.nixlore.dev>
-References: <406535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: init at 0.20.0
+Date: Mon, 12 May 2025 21:10:06 +0000
+Message-ID: <406488.r2834574236@nixpkgs.nixlore.dev>
+In-Reply-To: <406488@nixpkgs.nixlore.dev>
+References: <406488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535#pullrequestreview-2834572911
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406488#pullrequestreview-2834574236
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, sounds like it's something in a similar realm to #317663.
+Diff LGTM!
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

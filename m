@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3-disc-dumper: 4.3.2 -> 4.3.6
-Date: Mon, 12 May 2025 19:30:36 +0000
-Message-ID: <405936.c2873758173@nixpkgs.nixlore.dev>
-In-Reply-To: <405936@nixpkgs.nixlore.dev>
-References: <405936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skorch: disable broken tests
+Date: Mon, 12 May 2025 19:44:21 +0000
+Message-ID: <405978.c2873789009@nixpkgs.nixlore.dev>
+In-Reply-To: <405978@nixpkgs.nixlore.dev>
+References: <405978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405936#issuecomment-2873758173
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978#issuecomment-2873789009
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Completed testing on x86_64-linux. I needed to disable a few more tests and found the one test in `test_history.py` that was failing, so I disabled the test instead of the whole file.

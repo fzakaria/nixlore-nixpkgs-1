@@ -1,114 +1,49 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocenaudio: 3.13.8 -> 3.14.11
-Date: Mon, 12 May 2025 22:34:21 +0000
-Message-ID: <406601.patch.3af419812a8e@nixpkgs.nixlore.dev>
-In-Reply-To: <406601@nixpkgs.nixlore.dev>
-References: <406601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: 4.2.1 -> 4.3.0
+Date: Mon, 12 May 2025 22:38:50 +0000
+Message-ID: <406602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406601/commits/3af419812a8e588ea877cc2744f9ac0b429889fd
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406602
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocenaudio/package.nix | 51 ++++++++++++++-------------
- 1 file changed, 26 insertions(+), 25 deletions(-)
+Changelog: https://github.com/buildbot/buildbot/releases/tag/v4.3.0
 
-diff --git a/pkgs/by-name/oc/ocenaudio/package.nix b/pkgs/by-name/oc/ocenaudio/package.nix
-index a6f62dd127ed..d75dde3ab0ba 100644
---- a/pkgs/by-name/oc/ocenaudio/package.nix
-+++ b/pkgs/by-name/oc/ocenaudio/package.nix
-@@ -1,10 +1,10 @@
- {
--  stdenv,
-   lib,
-+  stdenv,
-   fetchurl,
-   autoPatchelfHook,
-   dpkg,
--  qt5,
-+  qt6,
-   libjack2,
-   alsa-lib,
-   bzip2,
-@@ -12,54 +12,55 @@
-   xz,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ocenaudio";
--  version = "3.13.8";
-+  version = "3.14.11";
- 
-   src = fetchurl {
--    url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian9_64.deb?version=v${version}";
--    hash = "sha256-GKNho2xV6Lc4U5Ys4j+ZiGxE8irolcrTttN3PG1S2Ug=";
-+    name = "ocenaudio.deb";
-+    url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian12.deb?version=v${finalAttrs.version}";
-+    hash = "sha256-+UQ4veSoqwNC6ENQVWmOFebiI6RQlV7rBL7n238xxyc=";
-   };
- 
-   nativeBuildInputs = [
--    alsa-lib
-     autoPatchelfHook
-+    qt6.wrapQtAppsHook
-+    dpkg
-+  ];
-+
-+  buildInputs = [
-+    xz
-+    qt6.qtbase
-     bzip2
-     libjack2
-+    alsa-lib
-     libpulseaudio
--    qt5.qtbase
--    qt5.wrapQtAppsHook
--    xz
-   ];
- 
--  buildInputs = [ dpkg ];
--
--  dontUnpack = true;
-   dontBuild = true;
-   dontStrip = true;
- 
-   installPhase = ''
--    mkdir -p $out
--    dpkg -x $src $out
--    cp -av $out/opt/ocenaudio/* $out
--    rm -rf $out/opt
--    mv $out/usr/share $out/share
--    rm -rf $out/usr
-+    runHook preInstall
-+
-+    cp -r opt/ocenaudio $out
-+    cp -r usr/share $out/share
-     substituteInPlace $out/share/applications/ocenaudio.desktop \
-       --replace-fail "/opt/ocenaudio/bin/ocenaudio" "ocenaudio"
-     mkdir -p $out/share/licenses/ocenaudio
-     mv $out/bin/ocenaudio_license.txt $out/share/licenses/ocenaudio/LICENSE
--
-     # Create symlink bzip2 library
-     ln -s ${bzip2.out}/lib/libbz2.so.1 $out/lib/libbz2.so.1.0
-+
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Cross-platform, easy to use, fast and functional audio editor";
-     homepage = "https://www.ocenaudio.com";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-     platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ onny ];
-+    maintainers = with lib.maintainers; [ onny ];
-   };
--}
-+})
+Closes #406953
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406602
+base-commit: 30e24fe3ea7c19e513ee3b0fe0c2b15971bb68a4

@@ -1,47 +1,63 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] silc_client,silc_server: drop
-Date: Mon, 12 May 2025 20:05:24 +0000
-Message-ID: <406560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] silc_server: drop
+Date: Mon, 12 May 2025 20:05:25 +0000
+Message-ID: <406560.patch.36f29ace4fbd@nixpkgs.nixlore.dev>
+In-Reply-To: <406560@nixpkgs.nixlore.dev>
+References: <406560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406560/commits/36f29ace4fbd913c512a0bbb7ac4e49809914c26
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A 'secure' chat client and server written in C [from 2014](https://github.com/silc/silc/tags). The tarball download for the server is dead. I could fix it, but I think it's better to remove this altogether.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+An unmaintained chat server written in C from 2014. Upstream is dead.
 ---
+ pkgs/by-name/si/silc_server/package.nix | 24 ------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ 2 files changed, 1 insertion(+), 24 deletions(-)
+ delete mode 100644 pkgs/by-name/si/silc_server/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406560
-base-commit: 0fdd249854c73495ce0fde5e7ff50929a9411003
+diff --git a/pkgs/by-name/si/silc_server/package.nix b/pkgs/by-name/si/silc_server/package.nix
+deleted file mode 100644
+index 22d706ce3fa4..000000000000
+--- a/pkgs/by-name/si/silc_server/package.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "silc-server";
+-  version = "1.1.18";
+-
+-  src = fetchurl {
+-    url = "http://silcnet.org/download/server/sources/silc-server-${version}.tar.bz2";
+-    sha256 = "0nr0hrwr4kbi611qazmrify7a27nzxb5n7d97f5i9cw3avxlw38s";
+-  };
+-
+-  meta = {
+-    homepage = "http://silcnet.org/";
+-    description = "Secure Internet Live Conferencing server";
+-    mainProgram = "silcd";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-    platforms = with lib.platforms; linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6f6dbc1d17dd..28a9a400a5db 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1679,6 +1679,7 @@ mapAliases {
+   siduck76-st = st-snazzy; # Added 2024-12-24
+   signal-desktop-beta = throw "signal-desktop-beta has been removed to make the signal-desktop package easier to maintain";
+   signal-desktop-source = lib.warnOnInstantiate "'signal-desktop-source' is now exposed at 'signal-desktop'." signal-desktop; # Added 2025-04-16
++  silc_server = throw "'silc_server' has been removed because it is unmaintained"; # Added 2025-05-12
+   sheesy-cli = throw "'sheesy-cli' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
+   shout = nodePackages.shout; # Added unknown; moved 2024-10-19
+   sky = throw "'sky' has been removed because its upstream website disappeared"; # Added 2024-07-21

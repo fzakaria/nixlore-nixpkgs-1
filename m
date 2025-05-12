@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidev: fix formatting (repair nixfmt CI)
-Date: Mon, 12 May 2025 16:37:29 +0000
-Message-ID: <406497.closed.1747067849@nixpkgs.nixlore.dev>
-In-Reply-To: <406497@nixpkgs.nixlore.dev>
-References: <406497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.8.6 -> 0.8.8
+Date: Mon, 12 May 2025 16:37:34 +0000
+Message-ID: <406143.merged.1747067854@nixpkgs.nixlore.dev>
+In-Reply-To: <406143@nixpkgs.nixlore.dev>
+References: <406143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406497
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406143
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8ae4c6fdd64488377db6f3bab2ed98de820ef3fe.

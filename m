@@ -1,19 +1,15 @@
-From: "ALameLlama" <ALameLlama@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pay-respects: modernize
-Date: Mon, 12 May 2025 01:35:09 +0000
-Message-ID: <406214.r2831609290@nixpkgs.nixlore.dev>
-In-Reply-To: <406214@nixpkgs.nixlore.dev>
-References: <406214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sta: unbreak on darwin
+Date: Mon, 12 May 2025 01:40:14 +0000
+Message-ID: <406304.c2870478439@nixpkgs.nixlore.dev>
+In-Reply-To: <406304@nixpkgs.nixlore.dev>
+References: <406304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406214#pullrequestreview-2831609290
-X-GitHub-Login: ALameLlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406304#issuecomment-2870478439
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: ALameLlama <ALameLlama@users.noreply.github.com>
+Okay, should be fine now. Sorry for the back and forth.

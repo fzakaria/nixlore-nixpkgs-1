@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkcs11-dnie: init at 1.6.8-1
-Date: Mon, 12 May 2025 07:35:34 +0000
-Message-ID: <405382.c2871233247@nixpkgs.nixlore.dev>
-In-Reply-To: <405382@nixpkgs.nixlore.dev>
-References: <405382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marktext: fix version string downgrade by r-ryantm in 10cbb0b
+Date: Mon, 12 May 2025 07:37:09 +0000
+Message-ID: <405082.r2832137922@nixpkgs.nixlore.dev>
+In-Reply-To: <405082@nixpkgs.nixlore.dev>
+References: <405082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405382#issuecomment-2871233247
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405082#pullrequestreview-2832137922
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5465
+Reviewed-by: eduarrrd <eduarrrd@users.noreply.github.com>

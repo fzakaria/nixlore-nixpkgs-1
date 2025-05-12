@@ -1,27 +1,29 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-forecast: 0.3.0 -> 0.4.0
-Date: Mon, 12 May 2025 00:16:40 +0000
-Message-ID: <406289.rc2083662992@nixpkgs.nixlore.dev>
-In-Reply-To: <406289.rc2083659254@nixpkgs.nixlore.dev>
-References: <406289@nixpkgs.nixlore.dev> <406289.rc2083659254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.pgtcl: init at 3.3.0
+Date: Mon, 12 May 2025 00:17:01 +0000
+Message-ID: <406253.rc2083663070@nixpkgs.nixlore.dev>
+In-Reply-To: <406253.patch.15bced913880@nixpkgs.nixlore.dev>
+References: <406253@nixpkgs.nixlore.dev> <406253.patch.15bced913880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406289#discussion_r2083662992
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406253#discussion_r2083663070
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-forecast/package.nix b/pkgs/by-name/ni/nix-forecast/package.nix
-> @@ -11,17 +11,17 @@
+> diff --git a/pkgs/development/tcl-modules/by-name/pg/pgtcl/package.nix b/pkgs/development/tcl-modules/by-name/pg/pgtcl/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
->    };
->  
->    useFetchCargoVendor = true;
-> -  cargoHash = "sha256-n5LKfHBmua8iridnHY0C6ayjREwnqQpDI75+Ips4aNc=";
-> +  cargoHash = "sha256-FQph9QOc0JrVjdilUxjRc77/obICK7fgzcDuqAoE2cs=";
->  
->    nativeBuildInputs = [
->      installShellFiles
+> +mkTclDerivation rec {
+> +  pname = "pgtcl";
+> +  version = "3.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "flightaware";
+> +    repo = "Pgtcl";
+> +    rev = "v${version}";
 
-Sadly no, I forgot to bump the version in Cargo.toml again lol
+```suggestion
+    tag = "v${version}";
+```

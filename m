@@ -1,31 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtg-tools: fix path to core executables for hap.py.
-Date: Mon, 12 May 2025 14:55:55 +0000
-Message-ID: <406276.rc2084875004@nixpkgs.nixlore.dev>
-In-Reply-To: <406276.patch.023b50d066a5@nixpkgs.nixlore.dev>
-References: <406276@nixpkgs.nixlore.dev> <406276.patch.023b50d066a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.8.6 -> 0.8.8
+Date: Mon, 12 May 2025 14:56:04 +0000
+Message-ID: <406143.c2872911009@nixpkgs.nixlore.dev>
+In-Reply-To: <406143@nixpkgs.nixlore.dev>
+References: <406143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406276#discussion_r2084875004
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406143#issuecomment-2872911009
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtg-tools/package.nix b/pkgs/by-name/rt/rtg-tools/package.nix
-> @@ -44,11 +47,19 @@ stdenv.mkDerivation rec {
->      # Use a location outside nix (must be writable)
->      substituteInPlace installer/rtg \
->        --replace-fail  '$THIS_DIR/rtg.cfg' '$HOME/.config/rtg-tools/rtg.cfg'  \
-> -      --replace-fail 'RTG_JAVA="java"' 'RTG_JAVA="${jdk}/lib/openjdk/bin/java"'
-> +      --replace-fail 'RTG_JAVA="java"' 'RTG_JAVA="${jdk}/lib/opendk/bin/java"' \
-> +      --replace-fail uname ${coreutils}/bin/uname \
-> +      --replace awk ${gawk}/bin/awk \
-> +      --replace "hostname -s" "${hostname}/bin/hostname -s"
+## `nixpkgs-review` result
 
-```suggestion
-      --replace-fail uname ${lib.getExe' coreutils "uname"} \
-      --replace awk ${lib.getExe gawk} \
-      --replace "hostname -s" "${lib.getExe hostname} -s"
-```
-nit
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 406143`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14975208355
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jjui
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jjui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jjui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jjui

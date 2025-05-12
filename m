@@ -1,48 +1,62 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] electron-source.electron_35: 35.2.1 -> 35.3.0
-Date: Mon, 12 May 2025 11:11:45 +0000
-Message-ID: <406425.patch.c66cea4c3a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] electron-source.electron_36: 36.1.0 -> 36.2.0
+Date: Mon, 12 May 2025 11:11:46 +0000
+Message-ID: <406425.patch.a71d6e5d6c73@nixpkgs.nixlore.dev>
 In-Reply-To: <406425@nixpkgs.nixlore.dev>
 References: <406425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406425/commits/c66cea4c3a4448e4ff02f620e977881ea502b3a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406425/commits/a71d6e5d6c73634931e9f02f87cff957c119d84c
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v35.3.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v35.2.1...v35.3.0
+- Changelog: https://github.com/electron/electron/releases/tag/v36.2.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v36.1.0...v36.2.0
 
-(cherry picked from commit c6c6ce650e000462eae70e0888749cee45fb32b7)
+(cherry picked from commit 39926be5701ed711624702146222aed8b5048e13)
 ---
- pkgs/development/tools/electron/info.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/electron/info.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index db75417f6cd9..dffd668c9f70 100644
+index dffd668c9f70..085c4bcc2dbc 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -2595,10 +2595,10 @@
+@@ -3904,10 +3904,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-5+LqyQs8wC7EwmO3/YSGsvb+JNBPliycNSrLLUBeNnM=",
-+                    "hash": "sha256-rRrXXuCfS9X+00u7/18A3m8V+k9MK0QITuheQlHFZdQ=",
+-                    "hash": "sha256-A0/PXVPEtDKtLuy5oUQOyB8TsmvUWgdAGn0cq4k4+14=",
++                    "hash": "sha256-mErVGqPBvplWEEOnEFnEdxDU34jc5YECLj18rU7E/XM=",
                      "owner": "electron",
                      "repo": "electron",
--                    "rev": "v35.2.1"
-+                    "rev": "v35.3.0"
+-                    "rev": "v36.1.0"
++                    "rev": "v36.2.0"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -3844,7 +3844,7 @@
-         "electron_yarn_hash": "0l38rbmlrcrgkw7ggj33xszcs7arm601gzq4c8v0rn3m5zp6yr77",
-         "modules": "133",
-         "node": "22.14.0",
--        "version": "35.2.1"
-+        "version": "35.3.0"
-     },
-     "36": {
-         "chrome": "136.0.7103.49",
+@@ -4233,10 +4233,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-bJPSHe3CsL9T1SYwC8hyDbAMqj/5WvgM8VqQU9mpVww=",
++                    "hash": "sha256-KXhkO1qKbf7/KktyLQcPGEzcIErsIKAUE89oGTP2mbI=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "rev": "v22.14.0"
++                    "rev": "v22.15.0"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -5168,7 +5168,7 @@
+         },
+         "electron_yarn_hash": "195amc05nj4p1x0mqi04m3qgw15k7fj62lw0xbrjz5iyjdyrdxan",
+         "modules": "135",
+-        "node": "22.14.0",
+-        "version": "36.1.0"
++        "node": "22.15.0",
++        "version": "36.2.0"
+     }
+ }

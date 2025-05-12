@@ -1,15 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: 0.12.3 -> 0.12.6
-Date: Mon, 12 May 2025 11:26:59 +0000
-Message-ID: <405530.merged.1747049219@nixpkgs.nixlore.dev>
-In-Reply-To: <405530@nixpkgs.nixlore.dev>
-References: <405530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-macos: init at 1.29.2-2
+Date: Mon, 12 May 2025 11:30:45 +0000
+Message-ID: <405434.rc2084474249@nixpkgs.nixlore.dev>
+In-Reply-To: <405434.patch.7507c4643dcc@nixpkgs.nixlore.dev>
+References: <405434@nixpkgs.nixlore.dev> <405434.patch.7507c4643dcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405530
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405434#discussion_r2084474249
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d61d00cb9e77701d3b07b72b019b0213826f239e.
+> diff --git a/pkgs/by-name/sy/syncthing-macos/package.nix b/pkgs/by-name/sy/syncthing-macos/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Official frugal and native macOS Syncthing application bundle";
+> +    homepage = "https://github.com/syncthing/syncthing-macos";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ Enzime ];
+
+```suggestion
+    maintainers = with lib.maintainers; [ Enzime ];
+    hydraPlatforms = [ ]; # no building required
+```

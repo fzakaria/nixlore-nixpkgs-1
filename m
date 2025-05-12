@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc-menu-generator: 0.1.0-unstable-2025-04-26 -> 0.2.0-unstable-2025-04-30
-Date: Mon, 12 May 2025 15:07:33 +0000
-Message-ID: <406482.patch.ae441d427408@nixpkgs.nixlore.dev>
-In-Reply-To: <406482@nixpkgs.nixlore.dev>
-References: <406482@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Mon, 12 May 2025 15:09:58 +0000
+Message-ID: <406306.c2872966587@nixpkgs.nixlore.dev>
+In-Reply-To: <406306@nixpkgs.nixlore.dev>
+References: <406306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406482/commits/ae441d427408d64806d81bb3362749278214165d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406306#issuecomment-2872966587
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labwc-menu-generator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> What about just bringing back `arrow-cpp: 19.0.1` for Ceph, and getting rid of it when there's an upstream release with the fix?
+> 
+> Especially when the upstream bug is only 1 day old and the upstream PR is only 6 days old, not-yet-reviewed, and touches crypto, I am not very eager to pick that patch into production clusters.
 
-diff --git a/pkgs/by-name/la/labwc-menu-generator/package.nix b/pkgs/by-name/la/labwc-menu-generator/package.nix
-index 7c5ad28f3217..0df66576026f 100644
---- a/pkgs/by-name/la/labwc-menu-generator/package.nix
-+++ b/pkgs/by-name/la/labwc-menu-generator/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc-menu-generator";
--  version = "0.1.0-unstable-2025-04-26";
-+  version = "0.2.0-unstable-2025-04-30";
- 
-   src = fetchFromGitHub {
-     owner = "labwc";
-     repo = "labwc-menu-generator";
--    rev = "1f5ff5d9ce672694f0e72e35bbc6e6dc91f5c54e";
--    hash = "sha256-n+NXiVxxq9spSzH2lQkgP5LdOSWdovS4tedzQqim4kc=";
-+    rev = "2ca1be707aca1a06852e3a0ce70941e50bd7c02e";
-+    hash = "sha256-LoRhTeS7wnv/yqUibQ9+3y8q3JvYPCZZJ51rDOe9EtM=";
-   };
- 
-   nativeBuildInputs = [
+True. That was my first thought, but I happened to find the PR more or less by accident and tried to build it. Since it doesn't work I was about to look into bringing back arrow 19, though the way it's structured seems like more than just some `.overrideAttrs`.
+If by "bring back" you mean having 19 and 20 live alongside in nixpkgs.
+
+> > If everything goes well I'm going to open a PR with the [vendored patch](https://git.shell.bsocat.net/infra/tree/nixpkgs/patch/ceph-0001-compatibility-patch-for-arrow-cpp-v20.patch?id=7d7ad3a3f1220a7bc4b9871c99edda18e73efabd).
+> 
+> That link does not resolve for me.
+
+Most of my infra is IPv6-only, I bet it's that?

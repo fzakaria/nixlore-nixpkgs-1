@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp: 0.8.1 -> 0.9.2
-Date: Mon, 12 May 2025 04:49:34 +0000
-Message-ID: <394146.merged.1747025374@nixpkgs.nixlore.dev>
-In-Reply-To: <394146@nixpkgs.nixlore.dev>
-References: <394146@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: Allow enabling text-input-v3 for electron apps using wayland
+Date: Mon, 12 May 2025 15:57:44 +0000
+Message-ID: <394395.c2873132064@nixpkgs.nixlore.dev>
+In-Reply-To: <394395@nixpkgs.nixlore.dev>
+References: <394395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394146
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394395#issuecomment-2873132064
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e709f90036ef9e92c382b168c2cce8254e11b1fa.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ibus-not-working-with-electron-apps/64128/6

@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 9.0.1 -> 9.0.2
-Date: Mon, 12 May 2025 00:15:45 +0000
-Message-ID: <406285.closed.1747008945@nixpkgs.nixlore.dev>
-In-Reply-To: <406285@nixpkgs.nixlore.dev>
-References: <406285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-forecast: 0.3.0 -> 0.4.0
+Date: Mon, 12 May 2025 00:16:40 +0000
+Message-ID: <406289.rc2083662992@nixpkgs.nixlore.dev>
+In-Reply-To: <406289.rc2083659254@nixpkgs.nixlore.dev>
+References: <406289@nixpkgs.nixlore.dev> <406289.rc2083659254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406285
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406289#discussion_r2083662992
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ni/nix-forecast/package.nix b/pkgs/by-name/ni/nix-forecast/package.nix
+> @@ -11,17 +11,17 @@
+> [...]
+>    };
+>  
+>    useFetchCargoVendor = true;
+> -  cargoHash = "sha256-n5LKfHBmua8iridnHY0C6ayjREwnqQpDI75+Ips4aNc=";
+> +  cargoHash = "sha256-FQph9QOc0JrVjdilUxjRc77/obICK7fgzcDuqAoE2cs=";
+>  
+>    nativeBuildInputs = [
+>      installShellFiles
+
+Sadly no, I forgot to bump the version in Cargo.toml again lol

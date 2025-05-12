@@ -1,33 +1,43 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vcpkg: 2025.02.14 -> 2025.04.09
-Date: Mon, 12 May 2025 17:12:52 +0000
-Message-ID: <393542.rc2085113653@nixpkgs.nixlore.dev>
-In-Reply-To: <393542.rc2084976336@nixpkgs.nixlore.dev>
-References: <393542@nixpkgs.nixlore.dev> <393542.rc2084976336@nixpkgs.nixlore.dev>
+Date: Mon, 12 May 2025 17:29:19 +0000
+Message-ID: <393542.c2873389098@nixpkgs.nixlore.dev>
+In-Reply-To: <393542@nixpkgs.nixlore.dev>
+References: <393542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393542#discussion_r2085113653
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393542#issuecomment-2873389098
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/imgui/default.nix b/pkgs/development/libraries/imgui/default.nix
-> @@ -32,26 +34,36 @@
-> [...]
-> -    patches = [
-> -      # Install imgui into split outputs:
-> -      (fetchpatch {
-> +    patches = lib.optionals vcpkgRevs.postSdl3 [
-> +      # This patch was not accepted mainstream, as out-of-scope
-> +      # and also to not encourage dependencies between Nixpkgs and Vcpkg.
-> +      # Currently @SomeoneSerge is responsible for rebasing it when necessary.
-> +      # Consider vendoring instead?
 
-I don't think applying patches to a vcpkg ports is a scalable solution to provide a CMake package for imgui. I looked more in depth and it seem we're borrowing vcpkg's CMake script to build imgui while upstream imgui does not offer a CMake package. Vcpkg cmake scripts are not meant to be used outside of vcpkg at all, and looking now upstream made the right choice to refuse the patch.
+> instead we should provide our own CMake build script and update it as 
+we need it
 
-Honestly, I think we should not copy the vcpkg cmake script just to patch it, and instead we should provide our own CMake build script and update it as we need it. It would also remove an artificial dependency on the vcpkg package while keeping the feature you implemented. What do you think?
+Yes. One downside to this (the reason I went for introducing the 
+explicit dependency) is this way we won't receive signal about our 
+CMakeLists missing out on new features (like SDL3 in this case), instead 
+we'll just silently build w/o those features.
 
-The following is probably a bit outside of the scope of this conversation, but I think the imgui nix package shouldn't try to expose a CMake package when imgui upstream does not support it and is not documented by upstream. If vcpkg's script makes it easier to use, then I would say the package wanting to use imgui with vcpkg's CMake script should use vcpkg as documented, then use the CMake package as documented. 
+> looking now upstream made the right choice to refuse the patch
 
-On another note, the imgui community already wrote a [single file CMake build script](https://gist.github.com/rokups/f771217b2d530d170db5cb1e08e9a8f4) and they also have an active PR https://github.com/ocornut/imgui/pull/3027 to add CMake right into imgui itself. Both solution don't need vcpkg and I think they are more suitable than the vcpkg specific build script.
+Yes, except for the part they kept their CMakeLists non-relocatable, 
+which is a bit sus from CMake point of view AFAIK. They're in their 
+right though
+
+> I think the imgui nix package shouldn't try to expose a CMake package 
+when imgui upstream does not support it
+
+In this case we might as well delete everything that depends on imgui. 
+Upstream has had a semi-political stance about "imgui not requiring any 
+build systems", which is just not how this works. The majority of the 
+projects I came across, that consume imgui, consume it via Vcpkg's CMake 
+interface, which I interpret as evidence that (1) a standardized 
+interface is needed, (2) this interface is pretty much the only available.
+
+>an active PR https://github.com/ocornut/imgui/pull/3027 to add CMake
+
+I'm aware of the PR, so far it seemed more or less stalled, but if it 
+ever comes through we'll obviously upgrade to it

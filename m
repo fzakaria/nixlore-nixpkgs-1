@@ -1,45 +1,24 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoemoji: 0.15.1 -> 0.15.3
-Date: Mon, 12 May 2025 07:15:34 +0000
-Message-ID: <406052.r2832083200@nixpkgs.nixlore.dev>
-In-Reply-To: <406052@nixpkgs.nixlore.dev>
-References: <406052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-way: pull source from github to be able to run unit tests
+Date: Mon, 12 May 2025 07:26:19 +0000
+Message-ID: <405637.rc2084004102@nixpkgs.nixlore.dev>
+In-Reply-To: <405637.rc2083512367@nixpkgs.nixlore.dev>
+References: <405637@nixpkgs.nixlore.dev> <405637.rc2083512367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406052#pullrequestreview-2832083200
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405637#discussion_r2084004102
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/th/the-way/package.nix b/pkgs/by-name/th/the-way/package.nix
+> @@ -19,8 +19,6 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> -  useNextest = true;
+> -
+>    postInstall = ''
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406052`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- nanoemoji (python312Packages.nanoemoji)
-- nanoemoji.dist (python312Packages.nanoemoji.dist)
-- openmoji-black
-- openmoji-color
-- python312Packages.gftools
-- python312Packages.gftools.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python313Packages.gftools
-- python313Packages.gftools.dist
-- python313Packages.nanoemoji
-- python313Packages.nanoemoji.dist
-- python313Packages.notobuilder
-- python313Packages.notobuilder.dist
-
-lgtm
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+I updated the PR to include this.

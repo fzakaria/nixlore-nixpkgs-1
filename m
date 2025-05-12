@@ -1,55 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python312Packages.llama-index-graph-stores-neptune: 0.3.2 -> 0.3.3
-Date: Mon, 12 May 2025 16:45:06 +0000
-Message-ID: <406499.patch.f9aa2ca7fff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.llama-index-embeddings-huggingface: 0.5.3 -> 0.5.4
+Date: Mon, 12 May 2025 16:45:07 +0000
+Message-ID: <406499.patch.4e03a8ac2b90@nixpkgs.nixlore.dev>
 In-Reply-To: <406499@nixpkgs.nixlore.dev>
 References: <406499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406499/commits/f9aa2ca7fff52f1619ae52cf2e61bb3128cc6e11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406499/commits/4e03a8ac2b907ea502007ed1ab4883ad26287515
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-graph-stores-neptune/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../llama-index-embeddings-huggingface/default.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
-index e2d995905121..98bf1e735e19 100644
---- a/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
-+++ b/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
-@@ -1,16 +1,16 @@
- {
-   lib,
-+  boto3,
+diff --git a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+index 180d1449382e..e72790208bb2 100644
+--- a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
++++ b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+@@ -3,14 +3,14 @@
    buildPythonPackage,
    fetchPypi,
--  boto3,
-+  hatchling,
    llama-index-core,
 -  poetry-core,
++  hatchling,
    pythonOlder,
+   sentence-transformers,
  }:
  
  buildPythonPackage rec {
-   pname = "llama-index-graph-stores-neptune";
--  version = "0.3.2";
-+  version = "0.3.3";
+   pname = "llama-index-embeddings-huggingface";
+-  version = "0.5.3";
++  version = "0.5.4";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
 @@ -18,10 +18,10 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_graph_stores_neptune";
+     pname = "llama_index_embeddings_huggingface";
      inherit version;
--    hash = "sha256-jSZ86qdK5KklPFtgyruPtYhJ2Yesd8C1QufhojhKO0A=";
-+    hash = "sha256-IqY4dEWcbM9371vuZ7C9NlDux9O/j6wF7Hcc4aiBiIE=";
+-    hash = "sha256-P+yzY8wNBYkGia78LRvaLwJDGFfgRW/a8ujElg+drq8=";
++    hash = "sha256-nFjFrPt38Heo5DZgsbA3RgEmqNGAwXVwP/MeidqxnT4=";
    };
  
 -  build-system = [ poetry-core ];
 +  build-system = [ hatchling ];
  
    dependencies = [
-     boto3
+     llama-index-core

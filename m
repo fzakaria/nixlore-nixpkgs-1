@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs.meta.mainProgram: init
-Date: Mon, 12 May 2025 13:01:11 +0000
-Message-ID: <406440.r2833138760@nixpkgs.nixlore.dev>
-In-Reply-To: <406440@nixpkgs.nixlore.dev>
-References: <406440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecopcr: fix build
+Date: Mon, 12 May 2025 13:01:25 +0000
+Message-ID: <406441.r2833139488@nixpkgs.nixlore.dev>
+In-Reply-To: <406441@nixpkgs.nixlore.dev>
+References: <406441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406440#pullrequestreview-2833138760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406441#pullrequestreview-2833139488
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

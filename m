@@ -1,26 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] telegram-desktop: 5.13.1 -> 5.14.3
-Date: Mon, 12 May 2025 21:12:53 +0000
-Message-ID: <405944.rc2085512877@nixpkgs.nixlore.dev>
-In-Reply-To: <405944.rc2085511281@nixpkgs.nixlore.dev>
-References: <405944@nixpkgs.nixlore.dev> <405944.rc2085511281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mygpoclient: 1.9 -> 1.10
+Date: Mon, 12 May 2025 21:13:38 +0000
+Message-ID: <405734.r2834588309@nixpkgs.nixlore.dev>
+In-Reply-To: <405734@nixpkgs.nixlore.dev>
+References: <405734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405944#discussion_r2085512877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405734#pullrequestreview-2834588309
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/td/tdlib/package.nix b/pkgs/by-name/td/tdlib/package.nix
-> @@ -85,6 +92,10 @@ stdenv.mkDerivation {
->      ''
->      + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
->        sed -i "/vptr/d" test/CMakeLists.txt
-> +    ''
-> +    + lib.optionalString tde2eOnly ''
-> +      substituteInPlace CMakeLists.txt \
-> +        --replace-fail 'NAMESPACE tde2e::' 'NAMESPACE Td::'
->      '';
+Approved.
 
-(The linked PRs have all been merged)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

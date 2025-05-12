@@ -1,49 +1,69 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlx: unbreak, modernize
-Date: Mon, 12 May 2025 19:51:28 +0000
-Message-ID: <406552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlx: unbreak, modernize
+Date: Mon, 12 May 2025 19:51:29 +0000
+Message-ID: <406552.patch.4c05d5aa2cbc@nixpkgs.nixlore.dev>
+In-Reply-To: <406552@nixpkgs.nixlore.dev>
+References: <406552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406552/commits/4c05d5aa2cbcfa0e57b39aa695ec639e2ff71492
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is abandoned, but this is pretty trivial to fix. Breakage caused by upgrade to GCC 14: see #388196
+Upstream is abandoned, but this is pretty trivial to fix.
+Breakage caused by upgrade to GCC 14: see #388196
 
 Part of ZHF #403336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dl/dlx/package.nix | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406552
-base-commit: c8aa9e04dddaa23e076b8d89c3dec49852210a5a
+diff --git a/pkgs/by-name/dl/dlx/package.nix b/pkgs/by-name/dl/dlx/package.nix
+index 4aa97c8efd28..5afed01df063 100644
+--- a/pkgs/by-name/dl/dlx/package.nix
++++ b/pkgs/by-name/dl/dlx/package.nix
+@@ -6,18 +6,21 @@
+ 
+ stdenv.mkDerivation {
+   pname = "dlx";
+-  version = "2012-07-08";
++  version = "0-unstable-2012-07-08";
+ 
+   src = fetchzip {
+     url = "https://www.davidviner.com/zip/dlx/dlx.zip";
+-    sha256 = "0508linnar9ivy3xr99gzrb2l027ngx12dlxaxs7w67cnwqnb0dg";
++    hash = "sha256-r4FlMbfsGH50V502EfqzRwAqVv4vpdyH3zFlZW2kCBQ=";
+   };
+ 
+-  makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-    "LINK=${stdenv.cc.targetPrefix}cc"
+-    "CFLAGS=-O2"
+-  ];
++  preBuild = ''
++    makeFlagsArray+=(
++      CC="${stdenv.cc.targetPrefix}cc"
++      LINK="${stdenv.cc.targetPrefix}cc"
++      CFLAGS="-O2 -Wno-implicit-function-declaration"
++    )
++  '';
++
+   hardeningDisable = [ "format" ];
+ 
+   installPhase = ''
+@@ -28,10 +31,10 @@ stdenv.mkDerivation {
+     mv README.txt MANUAL.TXT $out/share/dlx/doc/
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.davidviner.com/dlx.html?name=DLX+Simulator";
+     description = "DLX simulator written in C";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
+   };
+ }

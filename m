@@ -1,17 +1,19 @@
-From: "ivalery111" <ivalery111@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
-Date: Mon, 12 May 2025 05:24:30 +0000
-Message-ID: <403862.c2870880996@nixpkgs.nixlore.dev>
-In-Reply-To: <403862@nixpkgs.nixlore.dev>
-References: <403862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] versionCheckHook: add `versionCheckDontIgnoreEnvironment` parameter
+Date: Mon, 12 May 2025 06:26:34 +0000
+Message-ID: <403971.r2831954030@nixpkgs.nixlore.dev>
+In-Reply-To: <403971@nixpkgs.nixlore.dev>
+References: <403971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862#issuecomment-2870880996
-X-GitHub-Login: ivalery111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403971#pullrequestreview-2831954030
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cmake is not my domain of expertise 😅
+Approved.
 
-Anyway, thanks for the review :)
+Cool.When can this be merged?
+
+Reviewed-by: eihqnh <eihqnh@users.noreply.github.com>

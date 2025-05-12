@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlspool: init at 0.9.7
-Date: Mon, 12 May 2025 22:33:43 +0000
-Message-ID: <406600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlspool: init at 0.9.7
+Date: Mon, 12 May 2025 22:33:44 +0000
+Message-ID: <406600.patch.f98793419d93@nixpkgs.nixlore.dev>
+In-Reply-To: <406600@nixpkgs.nixlore.dev>
+References: <406600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406600/commits/f98793419d936c5034f69e7ca8081eccbf8bf80c
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,85 @@ Content-Transfer-Encoding: 8bit
 
 NGI project.
 
-Closes: https://github.com/ngi-nix/projects/issues/1893
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/tl/tlspool/package.nix | 70 +++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/tl/tlspool/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406600
-base-commit: d1a07176d3d987c6fc5bab6b076ef5188600aa39
+diff --git a/pkgs/by-name/tl/tlspool/package.nix b/pkgs/by-name/tl/tlspool/package.nix
+new file mode 100644
+index 000000000000..4671c258b5ef
+--- /dev/null
++++ b/pkgs/by-name/tl/tlspool/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  cmake,
++  pkg-config,
++  arpa2cm,
++  arpa2common,
++  db,
++  gnutls,
++  ldns,
++  libkrb5,
++  libtasn1,
++  openldap,
++  p11-kit,
++  quickder,
++  unbound,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tlspool";
++  version = "0.9.7";
++
++  src = fetchFromGitLab {
++    owner = "arpa2";
++    repo = "tlspool";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-nODnRoFlgCTtBjPief9SkVlLgD3g+2zbwM0V9pt3Crk=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    libkrb5
++  ];
++
++  buildInputs = [
++    arpa2cm
++    arpa2common
++    db
++    gnutls
++    ldns
++    libkrb5
++    libtasn1
++    openldap
++    p11-kit
++    quickder
++    unbound
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "TLS daemon with PKCS #11 backend";
++    homepage = "https://gitlab.com/arpa2/tlspool";
++    changelog = "https://gitlab.com/arpa2/tlspool/-/blob/v${finalAttrs.version}/CHANGES";
++    license = with lib.licenses; [
++      gpl3Plus # daemon
++      cc-by-sa-40 # docs
++      bsd2 # userspace
++    ];
++    teams = with lib.teams; [ ngi ];
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    platforms = lib.platforms.linux;
++    mainProgram = "tlsserver";
++  };
++})

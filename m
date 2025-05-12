@@ -1,26 +1,19 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sta: unbreak on darwin
-Date: Mon, 12 May 2025 00:13:48 +0000
-Message-ID: <406304.c2870375733@nixpkgs.nixlore.dev>
+Date: Mon, 12 May 2025 00:13:49 +0000
+Message-ID: <406304.r2831559788@nixpkgs.nixlore.dev>
 In-Reply-To: <406304@nixpkgs.nixlore.dev>
 References: <406304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406304#issuecomment-2870375733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406304#pullrequestreview-2831559788
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 406304`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sta
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

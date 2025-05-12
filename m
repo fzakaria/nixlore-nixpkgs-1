@@ -1,50 +1,54 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ecopcr: fix build
-Date: Mon, 12 May 2025 12:59:44 +0000
-Message-ID: <406441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ecopcr: fix build
+Date: Mon, 12 May 2025 12:59:45 +0000
+Message-ID: <406441.patch.f8d286480dd7@nixpkgs.nixlore.dev>
+In-Reply-To: <406441@nixpkgs.nixlore.dev>
+References: <406441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406441/commits/f8d286480dd775dedd72bb2416643591fa88c3a0
 X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply patch to make compilation work on GCC 14. Note: the upstream source website seems to be down currently.
-
-Hydra failure: https://hydra.nixos.org/build/296139066
-ZHF: https://github.com/NixOS/nixpkgs/issues/403336
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Apply patch to make compilation work on GCC 14
 ---
+ pkgs/by-name/ec/ecopcr/gcc14.patch | 12 ++++++++++++
+ pkgs/by-name/ec/ecopcr/package.nix |  4 ++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/ec/ecopcr/gcc14.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406441
-base-commit: ad7e3ecf88795823711a22473e22aacfd10645b1
+diff --git a/pkgs/by-name/ec/ecopcr/gcc14.patch b/pkgs/by-name/ec/ecopcr/gcc14.patch
+new file mode 100644
+index 000000000000..524e5b7b144d
+--- /dev/null
++++ b/pkgs/by-name/ec/ecopcr/gcc14.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/ecogrep.c b/src/ecogrep.c
++index 8d45312..d9fe676 100644
++--- a/src/ecogrep.c
+++++ b/src/ecogrep.c
++@@ -5,6 +5,7 @@
++ #include <getopt.h>
++ #include <stdlib.h>
++ #include <sys/stat.h>
+++#include <unistd.h>
++ 
++ 
++ #define VERSION "0.1"
+diff --git a/pkgs/by-name/ec/ecopcr/package.nix b/pkgs/by-name/ec/ecopcr/package.nix
+index b49f26826d62..c337244350fa 100644
+--- a/pkgs/by-name/ec/ecopcr/package.nix
++++ b/pkgs/by-name/ec/ecopcr/package.nix
+@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-ssvWpi7HuuRRAkpqqrX3ijLuBqM3QsrmrG+t7/m6fZA=";
+   };
+ 
++  patches = [
++    ./gcc14.patch
++  ];
++
+   buildInputs = [
+     gcc
+     python3

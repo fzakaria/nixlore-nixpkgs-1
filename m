@@ -1,24 +1,24 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcld: init at 0.40.0
-Date: Mon, 12 May 2025 18:51:12 +0000
-Message-ID: <404991.rc2085265313@nixpkgs.nixlore.dev>
-In-Reply-To: <404991.rc2085264496@nixpkgs.nixlore.dev>
-References: <404991@nixpkgs.nixlore.dev> <404991.rc2085264496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
+Date: Mon, 12 May 2025 18:52:45 +0000
+Message-ID: <404864.rc2085267431@nixpkgs.nixlore.dev>
+In-Reply-To: <404864.rc2085259462@nixpkgs.nixlore.dev>
+References: <404864@nixpkgs.nixlore.dev> <404864.rc2085259462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404991#discussion_r2085265313
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#discussion_r2085267431
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tc/tcld/package.nix b/pkgs/by-name/tc/tcld/package.nix
-> @@ -42,5 +42,6 @@ buildGoModule (finalAttrs: {
->      description = "The temporal cloud cli.";
->      homepage = "https://www.github.com/temporalio/tcld";
->      license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ jkachmar ];
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -87,6 +88,10 @@
+>    bpftools,
+>    libbpf,
+>  
+> +  # vmlinux.h file containing the kernel's BTF information,
+> +  # used throughout systemd's BPF programs.
+> +  vmlinux-h ? "${callPackage ./vmlinux-btf.nix { }}/vmlinux.h",
 
-example:
-
-https://github.com/nixos/nixpkgs/blob/05580f4b4433fda48fff30f60dfd303d6ee05d21/pkgs/test/haskell/incremental/default.nix#L36-L38
+Oh, it's a thin `runCommand` wrapper around the actual `vmlinux` derivation. I guess that should be in the `runCommand`'s `passthru` as well.

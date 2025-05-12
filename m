@@ -1,37 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wfview: init at 2.10, {libsForQt5,kdePackages}.qcustomplot: init at 2.1.1
-Date: Mon, 12 May 2025 14:28:03 +0000
-Message-ID: <404699.rc2084816882@nixpkgs.nixlore.dev>
-In-Reply-To: <404699.patch.9d500f45ea13@nixpkgs.nixlore.dev>
-References: <404699@nixpkgs.nixlore.dev> <404699.patch.9d500f45ea13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrypted: init at 0.139.0
+Date: Mon, 12 May 2025 14:43:13 +0000
+Message-ID: <404971.c2872859088@nixpkgs.nixlore.dev>
+In-Reply-To: <404971@nixpkgs.nixlore.dev>
+References: <404971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404699#discussion_r2084816882
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404971#issuecomment-2872859088
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wf/wfview/package.nix b/pkgs/by-name/wf/wfview/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    ]
-> +    ++ (with qt6; [
-> +      qtbase
-> +      qtserialport
-> +      qtmultimedia
-> +      qtwebsockets
-> +    ])
-> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+The version of `portable-python` that scrypted `0.139.0` uses is [`0.1.114`](https://www.npmjs.com/package/@bjia56/portable-python/v/0.1.114?activeTab=code), which obviously doesn't ship `cpython-v3.9.22-build.1`, only `cpython-v3.9.21-build.0`. So I guess it would start working when scrypted bumps their `py` dependency. I get the following error:
 
-```suggestion
-      qt6Packages.qcustomplot
-      qt6.qtbase
-      qt6.qtserialport
-      qt6.qtmultimedia
-      qt6.qtwebsockets
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+```
+e Tensorflow Lite Object Detection @scrypted/tensorflow-lite error Error: spawn /home/tomvd/.scrypted/volume/plugins/@scrypted/tensorflow-lite/py/0.1.114/python-headless-3.9.21-linux-x86_64/bin/python ENOENT
 ```
 
-It's a bit excessive to add `with` here, also the parentheses wrapping `buildInputs` are unnecessary.
+Because this version of `@scrypted/tensorflow-lite/py` doesn't patch its binaries correctly for NixOS.
+
+When I patch `server/package.json` even further:
+```jq
+.dependencies.py |= "npm:@bjia56/portable-python@^0.1.131"
+```
+
+I only get `libedgetpu.so.1: cannot open shared object file: No such file or directory` but this is expected, as I didn't install that library anywhere, but that library is deprecated anyways so as far as I'm concerned it is working fine!
+
+Should this change get included in this PR or should we wait for upstream?

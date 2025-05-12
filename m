@@ -1,27 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wcarlsen" <wcarlsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcat-gnu: use final attrs and no "with"
-Date: Mon, 12 May 2025 05:02:19 +0000
-Message-ID: <405127.rc2083819062@nixpkgs.nixlore.dev>
-In-Reply-To: <405127.rc2082034461@nixpkgs.nixlore.dev>
-References: <405127@nixpkgs.nixlore.dev> <405127.rc2082034461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ec2-instance-selector: init at 3.1.1
+Date: Mon, 12 May 2025 05:49:16 +0000
+Message-ID: <405319.rc2083863165@nixpkgs.nixlore.dev>
+In-Reply-To: <405319.rc2083356151@nixpkgs.nixlore.dev>
+References: <405319@nixpkgs.nixlore.dev> <405319.rc2083356151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405127#discussion_r2083819062
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405319#discussion_r2083863165
+X-GitHub-Login: wcarlsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netcat-gnu/package.nix b/pkgs/by-name/ne/netcat-gnu/package.nix
-> @@ -4,21 +4,21 @@
+> diff --git a/pkgs/by-name/ec/ec2-instance-selector/package.nix b/pkgs/by-name/ec/ec2-instance-selector/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "netcat-gnu";
->    version = "0.7.1";
->  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/netcat/netcat-${version}.tar.bz2";
-> +    url = "mirror://sourceforge/netcat/netcat-${finalAttrs.version}.tar.bz2";
->      sha256 = "1frjcdkhkpzk0f84hx6hmw5l0ynpmji8vcbaxg8h5k2svyxz0nmm";
+> +    "-s"
+> +    "-w"
+> +    "-X=main.versionID=${finalAttrs.version}"
+> +    "-X=github.com/aws/amazon-ec2-instance-selector/v3/pkg/selector.versionID=${finalAttrs.version}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/cmd $out/bin/ec2-instance-selector
 
-Done
+Oh damn. Nice catch

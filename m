@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-{power,scheduler} use throw rather lib.warn
-Date: Wed, 30 Apr 2025 08:40:32 +0000
-Message-ID: <357825.closed.1746002432@nixpkgs.nixlore.dev>
-In-Reply-To: <357825@nixpkgs.nixlore.dev>
-References: <357825@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixStatic (bash: Argument list too long)
+Date: Mon, 12 May 2025 22:20:37 +0000
+Message-ID: <357949.c2874330121@nixpkgs.nixlore.dev>
+In-Reply-To: <357949@nixpkgs.nixlore.dev>
+References: <357949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357825
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357949#issuecomment-2874330121
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still an issue, is there a way to get the latest nix statically-linked from some cache?

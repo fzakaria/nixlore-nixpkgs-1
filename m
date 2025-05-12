@@ -1,47 +1,96 @@
-From: "richiejp" <richiejp@users.noreply.github.com>
+From: "Richard Palethorpe" <io@richiejp.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] voxinput: init at 0.3.0
-Date: Mon, 12 May 2025 08:30:10 +0000
-Message-ID: <406393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] voxinput: init at 0.3.0
+Date: Mon, 12 May 2025 08:30:11 +0000
+Message-ID: <406393.patch.373441ecfe92@nixpkgs.nixlore.dev>
+In-Reply-To: <406393@nixpkgs.nixlore.dev>
+References: <406393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406393/commits/373441ecfe927798499737617b078104fe25b7d5
 X-GitHub-Login: richiejp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Voice to text for any Linux app via dotool/uinput and the LocalAI/OpenAI transcription API.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vo/voxinput/package.nix | 71 ++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/vo/voxinput/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406393
-base-commit: a9f01fab6784cbae1690d37dd1c2a1d38bd8833a
+diff --git a/pkgs/by-name/vo/voxinput/package.nix b/pkgs/by-name/vo/voxinput/package.nix
+new file mode 100644
+index 000000000000..1b8eb706ac57
+--- /dev/null
++++ b/pkgs/by-name/vo/voxinput/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  makeWrapper,
++  testers,
++  libpulseaudio,
++  dotool,
++  stdenv,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "voxinput";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "richiejp";
++    repo = "VoxInput";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ykWb5I3cd3DMDVqYrcmOtCKhLpmob7HBXs5Ek5E7/do=";
++  };
++
++  vendorHash = "sha256-OserWlRhKyTvLrYSikNCjdDdTATIcWTfqJi9n4mHVLE=";
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildInputs = [
++    libpulseaudio
++    dotool
++  ];
++
++  # To take advantage of the udev rule something like `services.udev.packages = [ nixpkgs.voxinput ]`
++  # needs to be added to your configuration.nix
++  postInstall =
++    ''
++      mv $out/bin/VoxInput $out/bin/voxinput_tmp ; mv $out/bin/voxinput_tmp $out/bin/voxinput
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      wrapProgram $out/bin/voxinput \
++        --prefix PATH : ${lib.makeBinPath [ dotool ]}
++      mkdir -p $out/lib/udev/rules.d
++      echo 'KERNEL=="uinput", GROUP="input", MODE="0620", OPTIONS+="static_node=uinput"' > $out/lib/udev/rules.d/99-voxinput.rules
++    '';
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    patchelf $out/bin/.voxinput-wrapped \
++      --add-rpath ${lib.makeLibraryPath [ libpulseaudio ]}
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "voxinput ver";
++      version = "v${finalAttrs.version}";
++    };
++  };
++
++  meta = {
++    homepage = "https://github.com/richiejp/VoxInput";
++    description = "Voice to text for any Linux app via dotool/uinput and the LocalAI/OpenAI transcription API";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.richiejp ];
++    platforms = lib.platforms.unix;
++    changelog = "https://github.com/richiejp/VoxInput/releases/tag/v${finalAttrs.version}";
++    mainProgram = "voxinput";
++  };
++})

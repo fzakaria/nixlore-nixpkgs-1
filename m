@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sqlframe: 3.31.2 -> 3.31.3
-Date: Mon, 12 May 2025 14:27:16 +0000
-Message-ID: <403895.merged.1747060036@nixpkgs.nixlore.dev>
-In-Reply-To: <403895@nixpkgs.nixlore.dev>
-References: <403895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sobjectizer: init at 5.8.4
+Date: Mon, 12 May 2025 15:37:55 +0000
+Message-ID: <403862.merged.1747064275@nixpkgs.nixlore.dev>
+In-Reply-To: <403862@nixpkgs.nixlore.dev>
+References: <403862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403895
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403862
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d7386c13076f6b067bbbe5bac269b2714b91b50.
+Merged into master as 1f2b2b8ef51ac2221e9131b0b7828d5c6d9557fb.

@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bdffont: 0.0.30 -> 0.0.31
-Date: Mon, 12 May 2025 00:04:27 +0000
-Message-ID: <400679.closed.1747008267@nixpkgs.nixlore.dev>
-In-Reply-To: <400679@nixpkgs.nixlore.dev>
-References: <400679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] guile-lsp-server: init at 0.4.7 + deps
+Date: Mon, 12 May 2025 03:18:42 +0000
+Message-ID: <400634.merged.1747019922@nixpkgs.nixlore.dev>
+In-Reply-To: <400634@nixpkgs.nixlore.dev>
+References: <400634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400679
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400634
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 89a8456d4e87d6c97fea65bb819bedce8db8712c.

@@ -1,90 +1,72 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sta: unbreak on darwin
-Date: Mon, 12 May 2025 01:29:03 +0000
-Message-ID: <406304.r2831603911@nixpkgs.nixlore.dev>
-In-Reply-To: <406304@nixpkgs.nixlore.dev>
-References: <406304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rspamd: disable blas by default
+Date: Mon, 12 May 2025 01:30:10 +0000
+Message-ID: <406318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406304#pullrequestreview-2831603911
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406318
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
+We run integration tests in the nixos-mailserver project and identified
+the commit enable blas breaking rspamc learn_ham/spam calls from within
+dovecot sieve scripts using the pipe command.
+
+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/issues/321
 ```
-$ nix build --print-build-logs --no-link --refresh github:NixOS/nixpkgs/pull/406304/head#sta
-Found existing alias for "nix build". You should use: "nb"
-sta-unstable> Running phase: unpackPhase
-sta-unstable> unpacking source archive /nix/store/nlhlbwvmhkbp3sy3r3qallsl782gmnvw-source
-sta-unstable> source root is source
-sta-unstable> Running phase: patchPhase
-sta-unstable> Running phase: autoreconfPhase
-sta-unstable> autoreconf: export WARNINGS=
-sta-unstable> autoreconf: Entering directory '.'
-sta-unstable> autoreconf: configure.ac: not using Gettext
-sta-unstable> autoreconf: running: aclocal --force
-sta-unstable> autoreconf: configure.ac: tracing
-sta-unstable> autoreconf: configure.ac: not using Libtool
-sta-unstable> autoreconf: configure.ac: not using Intltool
-sta-unstable> autoreconf: configure.ac: not using Gtkdoc
-sta-unstable> autoreconf: running: /nix/store/al2a0kqslc7s5wqcq5rybv1qnbi0kxnj-autoconf-2.72/bin/autoconf --force
-sta-unstable> autoreconf: configure.ac: not using Autoheader
-sta-unstable> autoreconf: running: automake --add-missing --copy --force-missing
-sta-unstable> configure.ac:3: installing './install-sh'
-sta-unstable> configure.ac:3: installing './missing'
-sta-unstable> Makefile.am: installing './depcomp'
-sta-unstable> autoreconf: './install-sh' is updated
-sta-unstable> autoreconf: Leaving directory '.'
-sta-unstable> Running phase: updateAutotoolsGnuConfigScriptsPhase
-sta-unstable> Running phase: configurePhase
-sta-unstable> patching script interpreter paths in ./configure
-sta-unstable> ./configure: interpreter directive changed from "#! /bin/sh" to "/nix/store/5mblgwjbmax2k1gksk5mpzak54m2k7z0-bash-5.2p37/bin/sh"
-sta-unstable> configure flags: --disable-dependency-tracking --prefix=/nix/store/y0ald95kwqq122bbdcqhkb3g6s94dz5i-sta-unstable-2021-11-30
-sta-unstable> checking for a BSD-compatible install... /nix/store/7snvxb9g7cb42vrma4almw8f5wh409rz-coreutils-9.7/bin/install -c
-sta-unstable> checking whether build environment is sane... yes
-sta-unstable> checking for a race-free mkdir -p... /nix/store/7snvxb9g7cb42vrma4almw8f5wh409rz-coreutils-9.7/bin/mkdir -p
-sta-unstable> checking for gawk... gawk
-sta-unstable> checking whether make sets $(MAKE)... yes
-sta-unstable> checking whether make supports nested variables... yes
-sta-unstable> checking whether the C++ compiler works... yes
-sta-unstable> checking for C++ compiler default output file name... a.out
-sta-unstable> checking for suffix of executables...
-sta-unstable> checking whether we are cross compiling... no
-sta-unstable> checking for suffix of object files... o
-sta-unstable> checking whether the compiler supports GNU C++... yes
-sta-unstable> checking whether clang++ accepts -g... yes
-sta-unstable> checking for clang++ option to enable C++11 features... none needed
-sta-unstable> checking whether make supports the include directive... yes (GNU style)
-sta-unstable> checking dependency style of clang++... none
-sta-unstable> checking that generated files are newer than configure... done
-sta-unstable> configure: creating ./config.status
-sta-unstable> config.status: creating Makefile
-sta-unstable> config.status: executing depfiles commands
-sta-unstable> Running phase: buildPhase
-sta-unstable> build flags: SHELL=/nix/store/5mblgwjbmax2k1gksk5mpzak54m2k7z0-bash-5.2p37/bin/bash
-sta-unstable> clang++ -DPACKAGE_NAME=\"Sta\" -DPACKAGE_TARNAME=\"sta\" -DPACKAGE_VERSION=\"0.1\" -DPACKAGE_STRING=\"Sta\ 0.1\" -DPACKAGE_BUGREPORT=\"simon.c.carter@gmail.com\" -DPACKAGE_URL=\"https://github.com/simonccarter/sta\" -I.     -g -O2 -c -o src/main.o src/main.cpp
-sta-unstable> clang++ -DPACKAGE_NAME=\"Sta\" -DPACKAGE_TARNAME=\"sta\" -DPACKAGE_VERSION=\"0.1\" -DPACKAGE_STRING=\"Sta\ 0.1\" -DPACKAGE_BUGREPORT=\"simon.c.carter@gmail.com\" -DPACKAGE_URL=\"https://github.com/simonccarter/sta\" -I.     -g -O2 -c -o src/sta.o src/sta.cpp
-sta-unstable> clang++  -g -O2   -o sta src/main.o src/sta.o
-sta-unstable> Running phase: checkPhase
-sta-unstable> /private/tmp/nix-build-sta-unstable-2021-11-30.drv-0/source/test /private/tmp/nix-build-sta-unstable-2021-11-30.drv-0/source
-sta-unstable> Running cxxtest tests (40 tests)........................................OK!
-sta-unstable> /private/tmp/nix-build-sta-unstable-2021-11-30.drv-0/source
-sta-unstable> Running phase: installPhase
-sta-unstable> install flags: SHELL=/nix/store/5mblgwjbmax2k1gksk5mpzak54m2k7z0-bash-5.2p37/bin/bash install
-sta-unstable> make[1]: Entering directory '/private/tmp/nix-build-sta-unstable-2021-11-30.drv-0/source'
-sta-unstable>  /nix/store/7snvxb9g7cb42vrma4almw8f5wh409rz-coreutils-9.7/bin/mkdir -p '/nix/store/y0ald95kwqq122bbdcqhkb3g6s94dz5i-sta-unstable-2021-11-30/bin'
-sta-unstable>   /nix/store/7snvxb9g7cb42vrma4almw8f5wh409rz-coreutils-9.7/bin/install -c sta '/nix/store/y0ald95kwqq122bbdcqhkb3g6s94dz5i-sta-unstable-2021-11-30/bin'
-sta-unstable> make[1]: Nothing to be done for 'install-data-am'.
-sta-unstable> make[1]: Leaving directory '/private/tmp/nix-build-sta-unstable-2021-11-30.drv-0/source'
-sta-unstable> Running phase: fixupPhase
-sta-unstable> checking for references to /private/tmp/nix-build-sta-unstable-2021-11-30.drv-0/ in /nix/store/y0ald95kwqq122bbdcqhkb3g6s94dz5i-sta-unstable-2021-11-30...
-sta-unstable> patching script interpreter paths in /nix/store/y0ald95kwqq122bbdcqhkb3g6s94dz5i-sta-unstable-2021-11-30
-sta-unstable> stripping (with command strip and flags -S) in  /nix/store/y0ald95kwqq122bbdcqhkb3g6s94dz5i-sta-unstable-2021-11-30/bin
+Debug: sieve: action pipe: running program: sa-learn-spam.sh
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh: Created
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh: Pass environment: USER=user1@example.com
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh: Pass environment: HOME=/var/vmail
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh: Pass environment: HOST=server
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh: Establishing connection
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh: Forked child process
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Connected to program
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Finished streaming payload to program
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Finished input to program
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Disconnected
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Waiting for program to finish after 8 msecs (timeout = 9992 msecs)
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Execution timed out after 10000 milliseconds: Sending TERM signal
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Child process ended
+Error: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Forcibly terminated with signal 15
+Debug: program exec:/nix/store/3yv9zxi9ls8w4vmp4sxmil30jj8n08kk-sieve-pipe-bins/sa-learn-spam.sh (1945): Destroy
+Error: sieve: failed to pipe message to program `sa-learn-spam.sh': refer to server log for more information. [2025-05-09 23:31:40]
 ```
+The root cause is still unknown.
 
-LGTM the checks build and pass
+## Things done
 
-Reviewed-by: Enzime <Enzime@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406318
+base-commit: 0d7386c13076f6b067bbbe5bac269b2714b91b50

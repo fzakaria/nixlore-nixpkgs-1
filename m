@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: add withSystemd option
+Subject: Re: [PATCH 0/1] libcanberra: add withSystemd option
 Date: Mon, 12 May 2025 21:50:43 +0000
-Message-ID: <405583.closed.1747086643@nixpkgs.nixlore.dev>
-In-Reply-To: <405583@nixpkgs.nixlore.dev>
-References: <405583@nixpkgs.nixlore.dev>
+Message-ID: <405587.closed.1747086643@nixpkgs.nixlore.dev>
+In-Reply-To: <405587@nixpkgs.nixlore.dev>
+References: <405587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405587
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

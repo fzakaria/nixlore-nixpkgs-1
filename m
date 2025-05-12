@@ -1,36 +1,58 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-notes: deprecate services.pdns-recursor.settings
-Date: Mon, 12 May 2025 18:54:15 +0000
-Message-ID: <406534.patch.ab8653abd560@nixpkgs.nixlore.dev>
-In-Reply-To: <406534@nixpkgs.nixlore.dev>
-References: <406534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] stdenv.mkDerivation: warn when overriding version without also overriding src
+Date: Mon, 12 May 2025 18:57:38 +0000
+Message-ID: <406535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406534/commits/ab8653abd56044c8f645b792843a36226eb21754
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2505.section.md | 7 +++++++
- 1 file changed, 7 insertions(+)
+With the addition of `finalAttrs`, lots of packages have started to use this pattern:
+```nix
+stdenv.mkDerivation (finalAttrs: {
+  version = "1.0.0";
+  src = fetchurl {
+    url = "https://example.com/foo/${finalAttrs.version}.tar.gz";
+  };
+})
+```
+in the hopes that when a user overrides `version` with `overrideAttrs`, the source's URL will get modified too. Unfortunately, this doesn't have any effect due to how most of our FODs are named, basically behaving no differently to using `rec` in package definitions to reuse attributes.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 27c96d4e3883..f7f2b3dfc3f1 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -267,6 +267,13 @@
-   [not recommended by upstream](https://docs.nextcloud.com/server/30/admin_manual/installation/system_requirements.html)
-   and thus doesn't qualify as default.
- 
-+- PowerDNS Recursor has been updated to version 5.1.2, which comes with a new YAML configuration format (`recursor.yml`)
-+  and deprecates the previous format (`recursor.conf`). Accordingly, the NixOS option `services.pdns-recursor.settings`
-+  has been renamed to [old-settings](#opt-services.pdns-recursor.old-settings) and will be provided for backward compatibility
-+  until the next NixOS release. Users are asked to migrate their settings to the new [yaml-settings](#opt-services.pdns-recursor.old-settings)
-+  option following this [guide](https://doc.powerdns.com/recursor/appendices/yamlconversion.html).
-+  Note that options other than `services.pdns-recursor.settings` are unaffacted by this change.
-+
- - Nextcloud's default FPM pool settings have been increased according to upstream recommentations. It's advised
-   to review the new defaults and description of
-   [](#opt-services.nextcloud.poolSettings).
+This change hopes to improve the user experience a bit by adding a warning when `overrideAttrs` is used in this way, which will help no matter if the package is using `finalAttrs` or `rec`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406535
+base-commit: 26c8814ee4a152037a034e484c92bc3a92124926

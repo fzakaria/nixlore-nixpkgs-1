@@ -1,35 +1,73 @@
 From: "Mike A." <git@mikealmel.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add malmeloo
-Date: Mon, 12 May 2025 18:46:25 +0000
-Message-ID: <406532.patch.5316919ae582@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deskthing: init at 0.11.17
+Date: Mon, 12 May 2025 18:46:26 +0000
+Message-ID: <406532.patch.acc76d9fc195@nixpkgs.nixlore.dev>
 In-Reply-To: <406532@nixpkgs.nixlore.dev>
 References: <406532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406532/commits/5316919ae58275e84afdd22efdc3258ee1bdc930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406532/commits/acc76d9fc195f8df20a6a0d8d74322744abf6c7e
 X-GitHub-Login: malmeloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/de/deskthing/package.nix | 48 +++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/de/deskthing/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 97fae26c5682..3cab5b25971a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14868,6 +14868,12 @@
-     githubId = 117918464;
-     keys = [ { fingerprint = "B5ED 595C 8C7E 133C 6B68  63C8 CFEF 1E35 0351 F72D"; } ];
-   };
-+  malmeloo = {
-+    email = "git@mikealmel.ooo";
-+    github = "malmeloo";
-+    githubId = 32306794;
-+    name = "Mike Almeloo";
+diff --git a/pkgs/by-name/de/deskthing/package.nix b/pkgs/by-name/de/deskthing/package.nix
+new file mode 100644
+index 000000000000..76bfc57fafaa
+--- /dev/null
++++ b/pkgs/by-name/de/deskthing/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  fetchurl,
++  appimageTools,
++  makeDesktopItem,
++  imagemagick,
++}:
++let
++  pname = "deskthing";
++  version = "0.11.17";
++
++  src = fetchurl {
++    url = "https://github.com/ItsRiprod/${pname}/releases/download/v${version}/deskthing-linux-${version}-setup.AppImage";
++    hash = "sha256-BdWibxt3vHHlBzUST5fMW9H+pnejf5kcl/E8fxwg2nE=";
 +  };
-   malo = {
-     email = "mbourgon@gmail.com";
-     github = "malob";
++
++  appimageContents = appimageTools.extract { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
++
++    # install "0x0" icon as 512x512
++    install -m 444 -D \
++      ${appimageContents}/usr/share/icons/hicolor/0x0/apps/deskthing.png \
++      $out/share/icons/hicolor/512x512/apps/deskthing.png
++  '';
++
++  extraPkgs =
++    pkgs: with pkgs; [
++      vips
++    ];
++
++  meta = {
++    homepage = "https://deskthing.app/";
++    downloadPage = "https://github.com/ItsRiprod/deskthing/releases/";
++    description = "DeskThing desktop companion app";
++    mainProgram = "deskthing";
++    platforms = [ "x86_64-linux" ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ malmeloo ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}

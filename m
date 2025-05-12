@@ -1,17 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-server: 3.5.2 -> 3.6.0
-Date: Mon, 12 May 2025 16:15:09 +0000
-Message-ID: <406346.r2833798005@nixpkgs.nixlore.dev>
-In-Reply-To: <406346@nixpkgs.nixlore.dev>
-References: <406346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: tidy up the boot menu
+Date: Mon, 12 May 2025 16:16:29 +0000
+Message-ID: <406421.c2873187546@nixpkgs.nixlore.dev>
+In-Reply-To: <406421@nixpkgs.nixlore.dev>
+References: <406421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406346#pullrequestreview-2833798005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406421#issuecomment-2873187546
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Should I prefix specialisations just in case somebody decides to name their specialisation `Default`?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It's very unlikely that is going to happen.
+And even then, it should be obvious due to the order of the entries.

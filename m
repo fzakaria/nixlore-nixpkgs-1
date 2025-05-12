@@ -1,15 +1,29 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.willow: 1.9.0 -> 1.10.0
-Date: Mon, 12 May 2025 00:04:10 +0000
-Message-ID: <401869.closed.1747008250@nixpkgs.nixlore.dev>
-In-Reply-To: <401869@nixpkgs.nixlore.dev>
-References: <401869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_17: 17.4.5 -> 17.4.8; teleport_16: 16.5.3 -> 16.5.8
+Date: Mon, 12 May 2025 05:34:32 +0000
+Message-ID: <401973.c2870896184@nixpkgs.nixlore.dev>
+In-Reply-To: <401973@nixpkgs.nixlore.dev>
+References: <401973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401869
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401973#issuecomment-2870896184
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401973`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client

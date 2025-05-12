@@ -1,45 +1,129 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netlogo: 6.1.1 -> 6.4.0
-Date: Mon, 12 May 2025 06:24:16 +0000
-Message-ID: <406370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netlogo: 6.1.1 -> 6.4.0
+Date: Mon, 12 May 2025 06:24:17 +0000
+Message-ID: <406370.patch.7cfb663639a1@nixpkgs.nixlore.dev>
+In-Reply-To: <406370@nixpkgs.nixlore.dev>
+References: <406370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406370/commits/7cfb663639a1dbfd07c9dfd6cc7fdc6df7012d90
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/netlogo/package.nix | 75 +++++++++++++++--------------
+ 1 file changed, 39 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406370
-base-commit: d4e1343eae7a83e74a7da5a0dd59e7b54e7f629f
+diff --git a/pkgs/by-name/ne/netlogo/package.nix b/pkgs/by-name/ne/netlogo/package.nix
+index f7375bc7c78d..168ad2a917af 100644
+--- a/pkgs/by-name/ne/netlogo/package.nix
++++ b/pkgs/by-name/ne/netlogo/package.nix
+@@ -1,57 +1,60 @@
+ {
+-  jre,
+   lib,
+   stdenv,
+   fetchurl,
+-  makeWrapper,
++  jre,
++  makeBinaryWrapper,
++  copyDesktopItems,
+   makeDesktopItem,
+ }:
+ 
+ let
+-
+-  desktopItem = makeDesktopItem rec {
+-    name = "netlogo";
+-    exec = name;
+-    icon = name;
+-    comment = "A multi-agent programmable modeling environment";
+-    desktopName = "NetLogo";
+-    categories = [ "Science" ];
++  desktopicon = fetchurl {
++    name = "netlogo.png";
++    url = "https://netlogoweb.org/assets/images/desktopicon.png";
++    hash = "sha256-KCsXt1dnBNUEBKvusp5JpKOSH7u9gSwaUvvTMDKkg8Q=";
+   };
+-
+ in
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "netlogo";
+-  version = "6.1.1";
++  version = "6.4.0";
+ 
+   src = fetchurl {
+-    url = "https://ccl.northwestern.edu/netlogo/${version}/NetLogo-${version}-64.tgz";
+-    sha256 = "1j08df68pgggxqkmpzd369w4h97q0pivmmljdb48hjghx7hacblp";
++    url = "https://ccl.northwestern.edu/netlogo/${finalAttrs.version}/NetLogo-${finalAttrs.version}-64.tgz";
++    hash = "sha256-hkciO0KC4L4+YtycRSB/gkELpj3SiSsIrylAy6pq0d4=";
+   };
+ 
+-  src1 = fetchurl {
+-    name = "netlogo.png";
+-    url = "https://netlogoweb.org/assets/images/desktopicon.png";
+-    sha256 = "1i43lhr31lzva8d2r0dxpcgr58x496gb5vmb0h2da137ayvifar8";
+-  };
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    copyDesktopItems
++  ];
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  desktopItems = [
++    (makeDesktopItem {
++      name = "netlogo";
++      exec = "netlogo";
++      icon = "netlogo";
++      comment = "A multi-agent programmable modeling environment";
++      desktopName = "NetLogo";
++      categories = [ "Science" ];
++    })
++  ];
+ 
+   installPhase = ''
+-    mkdir -pv $out/share/netlogo $out/share/icons/hicolor/256x256/apps $out/share/applications $out/share/doc
+-    cp -rv app $out/share/netlogo
+-    cp -v readme.md $out/share/doc/
++    runHook preInstall
+ 
++    mkdir -p $out/opt
++    cp -r lib/app $out/opt/netlogo
+     # launcher with `cd` is required b/c otherwise the model library isn't usable
+-    makeWrapper "${jre}/bin/java" "$out/bin/netlogo" \
+-      --chdir "$out/share/netlogo/app" \
+-      --add-flags "-jar netlogo-${version}.jar"
++    makeWrapper ${jre}/bin/java $out/bin/netlogo \
++      --chdir $out/opt/netlogo \
++      --add-flags "-jar netlogo-${finalAttrs.version}.jar"
++    install -Dm644 ${desktopicon} $out/share/pixmaps/netlogo.png
+ 
+-    cp $src1 $out/share/icons/hicolor/256x256/apps/netlogo.png
+-    cp ${desktopItem}/share/applications/* $out/share/applications
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Multi-agent programmable modeling environment";
+     mainProgram = "netlogo";
+     longDescription = ''
+@@ -59,9 +62,9 @@ stdenv.mkDerivation rec {
+       many tens of thousands of students, teachers and researchers worldwide.
+     '';
+     homepage = "https://ccl.northwestern.edu/netlogo/index.shtml";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.dpaetzel ];
+-    platforms = platforms.linux;
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.dpaetzel ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

@@ -1,22 +1,32 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph
-Date: Mon, 12 May 2025 13:41:19 +0000
-Message-ID: <406306.c2872628711@nixpkgs.nixlore.dev>
-In-Reply-To: <406306@nixpkgs.nixlore.dev>
-References: <406306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: exit early if /dev/vhost-vsock isn't available
+Date: Mon, 12 May 2025 13:41:34 +0000
+Message-ID: <406455.rc2084707019@nixpkgs.nixlore.dev>
+In-Reply-To: <406455@nixpkgs.nixlore.dev>
+References: <406455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406306#issuecomment-2872628711
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406455#discussion_r2084707019
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Upstream bug report](https://tracker.ceph.com/issues/71269) located.
-And my not-very-C++ eyes would chalk it up to [upstream PR 44990](https://github.com/apache/arrow/pull/44990) which [changed a pointer to a factory](https://github.com/apache/arrow/pull/44990/files#diff-05802abb678d7f865de06497651d9ca057bf0b44ec37ceeae2a5d720ffe98e28R338-R339) AFAICT which would match the `std::shared_ptr<_>` vs. `std::function<std::unique_ptr<_>()>` signature.
+> diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+> @@ -142,12 +143,22 @@ def main() -> None:
+> [...]
+>                  user_ns=driver.test_symbols(),
+>                  history_filename=history_path,
+>              )  # type:ignore
+>          else:
+> +            if args.dump_vsocks and not Path("/dev/vhost-vsock").is_char_device():
+> +                logger.error(
+> +                    "`/dev/vhost-vsock` doesn't exist, but vsock backdoor is enabled for a non-interactive run. Are you trying to run a VM test in the sandbox with `sshBackdoor.enable = true;`?"
+> +                )
 
-(the [changelog for arrow 20](https://arrow.apache.org/release/20.0.0.html) does not list breaking changes)
+looking at https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/testing/interactive.nix, i think we could simply add an assertion that fires if the backdoor was enabled in the non-interactive config part and warn/fail about it.
 
-The (ceph git submodule) [*s3select* already has an open PR for this](https://github.com/ceph/s3select/pull/169) it seems.
-Since [we are already patching for arrow 18](https://github.com/NixOS/nixpkgs/blob/56ad754f5ba91a6f06fce0553fe3b2be7a178204/pkgs/tools/filesystems/ceph/default.nix#L371-L377) I think it should be possible to just slap the patch onto that with a bit of wiggle room.
-I'll see what I can do on that end.
+this would be good because:
+
+- it provides actionable feedback on what is wrong and how to fix it
+- we can remove run time code from the python driver as the case we need to defend against is illegal to express.

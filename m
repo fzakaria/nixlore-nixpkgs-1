@@ -1,17 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: update information
-Date: Mon, 12 May 2025 14:36:33 +0000
-Message-ID: <406474.r2833480851@nixpkgs.nixlore.dev>
-In-Reply-To: <406474@nixpkgs.nixlore.dev>
-References: <406474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] btrfs-progs.meta.mainProgram: init
+Date: Mon, 12 May 2025 14:38:08 +0000
+Message-ID: <406471.merged.1747060688@nixpkgs.nixlore.dev>
+In-Reply-To: <406471@nixpkgs.nixlore.dev>
+References: <406471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406474#pullrequestreview-2833480851
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406471
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Merged into release-24.11 as 2c21052647cc731afc815668bd750dfb0946a870.

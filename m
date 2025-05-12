@@ -1,30 +1,30 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] luaPackages.cqueues: silence false positive overrideAttrs warning
-Date: Mon, 12 May 2025 18:57:42 +0000
-Message-ID: <406535.patch.ac8413565545@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] obs-studio: silence false positive overrideAttrs warning
+Date: Mon, 12 May 2025 18:57:43 +0000
+Message-ID: <406535.patch.1de5fb50b066@nixpkgs.nixlore.dev>
 In-Reply-To: <406535@nixpkgs.nixlore.dev>
 References: <406535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535/commits/ac8413565545c9894c9c139bdc317e1662d0a9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535/commits/1de5fb50b066390e876565e0fb94815dbe869e2e
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/overrides.nix | 1 +
+ pkgs/applications/video/obs-studio/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index d28301530344..d51b7c42474b 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -111,6 +111,7 @@ in
-         rev = lib.last (lib.splitString "-" (lib.last rel));
-       in
-       "${date}-${rev}";
-+    __intentionallyOverridingVersion = true;
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index f3ddf8f24ae8..85619d66e647 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -67,6 +67,7 @@ let
  
-     meta.broken = luaOlder "5.1" || luaAtLeast "5.5";
+   cef = cef-binary.overrideAttrs (oldAttrs: {
+     version = "127.3.5";
++    __intentionallyOverridingVersion = true; # `cef-binary` uses the overridden `srcHash` values in its source FOD
+     gitRevision = "114ea2a";
+     chromiumVersion = "127.0.6533.120";
  

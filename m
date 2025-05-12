@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.99.32846 -> 1.100.03093
-Date: Mon, 12 May 2025 08:57:12 +0000
-Message-ID: <406381.merged.1747040232@nixpkgs.nixlore.dev>
-In-Reply-To: <406381@nixpkgs.nixlore.dev>
-References: <406381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timg: 1.6.1 -> 1.6.2
+Date: Mon, 12 May 2025 08:58:37 +0000
+Message-ID: <406212.rc2084186128@nixpkgs.nixlore.dev>
+In-Reply-To: <406212.rc2084157878@nixpkgs.nixlore.dev>
+References: <406212@nixpkgs.nixlore.dev> <406212.rc2084157878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406381
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406212#discussion_r2084186128
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6931d938fc5a1235bb903cf86a4fa7a31fe84b54.
+> diff --git a/pkgs/by-name/ti/timg/package.nix b/pkgs/by-name/ti/timg/package.nix
+> @@ -20,13 +20,13 @@
+> [...]
+>    pname = "timg";
+> -  version = "1.6.1";
+> +  version = "1.6.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "hzeller";
+>      repo = "timg";
+>      rev = "v${finalAttrs.version}";
+
+sounds good. I didn't know there was a way to express that `tag`

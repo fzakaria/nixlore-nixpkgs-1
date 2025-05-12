@@ -1,27 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyzstd: 0.16.2 -> 0.17.0
-Date: Mon, 12 May 2025 17:53:29 +0000
-Message-ID: <406283.rc2085171998@nixpkgs.nixlore.dev>
-In-Reply-To: <406283.rc2084172601@nixpkgs.nixlore.dev>
-References: <406283@nixpkgs.nixlore.dev> <406283.rc2084172601@nixpkgs.nixlore.dev>
+Date: Mon, 12 May 2025 17:54:44 +0000
+Message-ID: <406283.rc2085174240@nixpkgs.nixlore.dev>
+In-Reply-To: <406283.rc2084172004@nixpkgs.nixlore.dev>
+References: <406283@nixpkgs.nixlore.dev> <406283.rc2084172004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#discussion_r2085171998
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#discussion_r2085174240
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
 > @@ -25,8 +28,17 @@ buildPythonPackage rec {
-> [...]
-> +
->    nativeBuildInputs = [
->      setuptools
-> +    pythonRelaxDepsHook
+>          --replace-fail '"setuptools>=64,<74"' '"setuptools"'
+>    '';
+> 
+> +  dependencies = [
+> +    typing-extensions
 > +  ];
 > +
-> +  pythonRelaxDeps = [
-> +    "typing-extensions"
+>    nativeBuildInputs = [
 
-It won't be backported but we can target master if you prefer.
+So do you want me to put `typing-extensions` inside of `build-system`?

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mamba-cpp: 2.1.0 -> 2.1.1
-Date: Mon, 12 May 2025 22:18:23 +0000
-Message-ID: <406598.patch.774e7eb6f23a@nixpkgs.nixlore.dev>
-In-Reply-To: <406598@nixpkgs.nixlore.dev>
-References: <406598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter332: 3.32.0-0.3.pre -> 3.32.0-0.4.pre
+Date: Mon, 12 May 2025 22:19:18 +0000
+Message-ID: <406579.reopened.1747088358@nixpkgs.nixlore.dev>
+In-Reply-To: <406579@nixpkgs.nixlore.dev>
+References: <406579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406598/commits/774e7eb6f23a7ac9e68af72c4e10e9678711a123
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406579
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mamba-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mamba-cpp/package.nix b/pkgs/by-name/ma/mamba-cpp/package.nix
-index f541eb67dd4b..75dbacee94dc 100644
---- a/pkgs/by-name/ma/mamba-cpp/package.nix
-+++ b/pkgs/by-name/ma/mamba-cpp/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "mamba-cpp";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "mamba-org";
-     repo = "mamba";
-     tag = version;
--    hash = "sha256-7YR3ToPz80I9d1pRNiEaoIacVyaz2mqzdm0h5WGSb2g=";
-+    hash = "sha256-JBwdfYM7J5R7HZyw5kVXwu4FlZUd2QPrsTaGuXnyAJI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Reopened.

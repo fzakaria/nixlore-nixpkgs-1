@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.spidev: 3.6 -> 3.7
-Date: Mon, 12 May 2025 16:35:02 +0000
-Message-ID: <406492.c2873244491@nixpkgs.nixlore.dev>
-In-Reply-To: <406492@nixpkgs.nixlore.dev>
-References: <406492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-collaboration-ui: 2.0.1 -> 2.0.2
+Date: Mon, 12 May 2025 16:35:03 +0000
+Message-ID: <406259.merged.1747067703@nixpkgs.nixlore.dev>
+In-Reply-To: <406259@nixpkgs.nixlore.dev>
+References: <406259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406492#issuecomment-2873244491
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406259
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads up and for causing this mess. Will provide a fix momentarily.
+Merged into master as 46122f8b998067de394a53a16b2a7be70a21c621.

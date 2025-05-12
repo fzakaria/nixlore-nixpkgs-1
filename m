@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio-warp: 1.1.2 -> 1.1.4
-Date: Mon, 12 May 2025 15:57:10 +0000
-Message-ID: <406391.merged.1747065430@nixpkgs.nixlore.dev>
-In-Reply-To: <406391@nixpkgs.nixlore.dev>
-References: <406391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam26Packages.hex: 2.1.1 -> 2.2.1
+Date: Mon, 12 May 2025 15:59:10 +0000
+Message-ID: <406487.merged.1747065550@nixpkgs.nixlore.dev>
+In-Reply-To: <406487@nixpkgs.nixlore.dev>
+References: <406487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406391
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406487
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 555191f1ca23da0023951bbaecdadd19aefa77e3.
+Merged into master as 4bdcdf6823dbde0b86b9146c405d663d70057de5.

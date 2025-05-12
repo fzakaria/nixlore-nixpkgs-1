@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-ci-ls: 1.0.4 -> 1.0.5
-Date: Mon, 12 May 2025 01:48:08 +0000
-Message-ID: <406322.patch.db37d3050823@nixpkgs.nixlore.dev>
-In-Reply-To: <406322@nixpkgs.nixlore.dev>
-References: <406322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: multiplex builder always provides attributes
+Date: Mon, 12 May 2025 01:50:32 +0000
+Message-ID: <406207.rc2083703265@nixpkgs.nixlore.dev>
+In-Reply-To: <406207.rc2083569087@nixpkgs.nixlore.dev>
+References: <406207@nixpkgs.nixlore.dev> <406207.rc2083569087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406322/commits/db37d30508236d871c45f2a80d75acf7b4548dcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406207#discussion_r2083703265
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-ci-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+> @@ -77,8 +92,15 @@ let
+> [...]
+> +            # Only keep the existing package if it is newer than the one we are considering or it is supported on the
+> +            # current platform and the one we are considering is not.
+> +            if
+> +              existingPackage != null
+> +              && (
+> +                packageOlder package existingPackage
+> +                || (!packageSupportedPlatform package && packageSupportedPlatform existingPackage)
+> +              )
 
-diff --git a/pkgs/by-name/gi/gitlab-ci-ls/package.nix b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-index c38041e4f577..29a8de572a53 100644
---- a/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-+++ b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitlab-ci-ls";
--  version = "1.0.4";
-+  version = "1.0.5";
-   src = fetchFromGitHub {
-     owner = "alesbrelih";
-     repo = "gitlab-ci-ls";
-     rev = "${version}";
--    hash = "sha256-rgdrbPqpdQlIVcQMLAi2rtTPpeWj+azbm6FaqUBHIIw=";
-+    hash = "sha256-nfcG1fGmWutWwyROlTEnKN2+wPVmDkN0Z1VKdZDHGmU=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-WjTfIKWu5fivPXmlGXduHWA5dKmKz2620tprtuoJbD4=";
-+  cargoHash = "sha256-I8LSN50uSEAGAlaQzscAZWUqRpLUq+7gfzdj0UPkg4o=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+I'd still recover the named function

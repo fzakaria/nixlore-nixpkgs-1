@@ -1,61 +1,29 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.amazonwebservices.amazon-q-vscode: init at 1.66.0
-Date: Mon, 12 May 2025 13:15:33 +0000
-Message-ID: <406449.patch.2d1675a0d63f@nixpkgs.nixlore.dev>
-In-Reply-To: <406449@nixpkgs.nixlore.dev>
-References: <406449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trurl: 0.16 -> 0.16.1
+Date: Mon, 12 May 2025 13:15:43 +0000
+Message-ID: <406394.c2872538311@nixpkgs.nixlore.dev>
+In-Reply-To: <406394@nixpkgs.nixlore.dev>
+References: <406394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406449/commits/2d1675a0d63feee5d83f59f03075bb873bcf19a2
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406394#issuecomment-2872538311
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 22 +++++++++++++++++++
- .../editors/vscode/extensions/default.nix     |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-new file mode 100644
-index 000000000000..306df8c3cb55
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-@@ -0,0 +1,22 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-+  mktplcRef = {
-+    name = "amazon-q-vscode";
-+    publisher = "AmazonWebServices";
-+    version = "1.66.0";
-+    hash = "sha256-EnNwlSmJWBcSfFCayxJS94qVUqgQlbX0RLCB4jJsn+4=";
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/aws/aws-toolkit-vscode/releases/tag/amazonq%2Fv${finalAttrs.version}";
-+    description = "Amazon Q, CodeCatalyst, Local Lambda debug, SAM/CFN syntax, ECS Terminal, AWS resources";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=AmazonWebServices.amazon-q-vscode";
-+    homepage = "https://github.com/aws/aws-toolkit-vscode";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+})
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index d7af32418e9a..d8ab642fff23 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -254,6 +254,8 @@ let
-         };
-       };
- 
-+      amazonwebservices.amazon-q-vscode = callPackage ./amazonwebservices.amazon-q-vscode { };
-+
-       angular.ng-template = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "ng-template";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406394`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- trurl
+- trurl.debug
+- trurl.dev
+- trurl.man

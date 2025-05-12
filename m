@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier
-Date: Sun, 11 May 2025 20:45:24 +0000
-Message-ID: <400369.rc2083617601@nixpkgs.nixlore.dev>
-In-Reply-To: <400369.rc2083476466@nixpkgs.nixlore.dev>
-References: <400369@nixpkgs.nixlore.dev> <400369.rc2083476466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-kusto-data: 4.6.3 -> 5.0.2
+Date: Mon, 12 May 2025 00:04:28 +0000
+Message-ID: <400541.closed.1747008268@nixpkgs.nixlore.dev>
+In-Reply-To: <400541@nixpkgs.nixlore.dev>
+References: <400541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400369#discussion_r2083617601
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400541
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/anchor.min.js b/doc/anchor.min.js
-
-Fixed.
+Closed without merging.

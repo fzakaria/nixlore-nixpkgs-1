@@ -1,35 +1,51 @@
 From: "tebro" <git@tebro.simplelogin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tebro
-Date: Mon, 12 May 2025 20:17:27 +0000
-Message-ID: <406562.patch.2bf2bd506577@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sql-migrate: init at 1.8.0
+Date: Mon, 12 May 2025 20:17:28 +0000
+Message-ID: <406562.patch.5464d0d811c3@nixpkgs.nixlore.dev>
 In-Reply-To: <406562@nixpkgs.nixlore.dev>
 References: <406562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406562/commits/2bf2bd506577af42c9b47aedf047075d8904d8cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406562/commits/5464d0d811c3a23478fc6f00a2c837c42cd89825
 X-GitHub-Login: Tebro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sq/sql-migrate/package.nix | 26 +++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/sq/sql-migrate/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d023db3e0b4c..ecb83bc66986 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24070,6 +24070,12 @@
-     github = "tebriel";
-     githubId = 821688;
-   };
-+  tebro = {
-+    email = "git@tebro.simplelogin.com";
-+    name = "Richard Weber";
-+    github = "Tebro";
-+    githubId = 3861339;
+diff --git a/pkgs/by-name/sq/sql-migrate/package.nix b/pkgs/by-name/sq/sql-migrate/package.nix
+new file mode 100644
+index 000000000000..3d84128bf142
+--- /dev/null
++++ b/pkgs/by-name/sq/sql-migrate/package.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++buildGoModule rec {
++  pname = "sql-migrate";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "rubenv";
++    repo = "sql-migrate";
++    tag = "v${version}";
++    hash = "sha256-zk1ryQSjmO1ziZvMeb3BOb5rvZWgbZm39Sz1N9dJ8dM=";
 +  };
-   techknowlogick = {
-     email = "techknowlogick@gitea.com";
-     github = "techknowlogick";
++
++  vendorHash = "sha256-p/7oKqvbCNWom9q6UaY89GZ4sv0hx1IuzCIw0CH1EwQ=";
++
++  meta = {
++    description = "SQL Schema migration tool for Go. Based on gorp and goose";
++    homepage = "https://github.com/rubenv/sql-migrate";
++    mainProgram = "sql-migrate";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.tebro ];
++  };
++}

@@ -1,47 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/librenms: seed database in module, not only in test
-Date: Mon, 12 May 2025 19:33:12 +0000
-Message-ID: <406546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/librenms: seed database in module, not only in test
+Date: Mon, 12 May 2025 19:33:13 +0000
+Message-ID: <406546.patch.314cfdddb5b8@nixpkgs.nixlore.dev>
+In-Reply-To: <406546@nixpkgs.nixlore.dev>
+References: <406546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406546/commits/314cfdddb5b844a299920613db39a440cff1e4f4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To properly use librenms and create a user, you need the seeded roles like admin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To properly use librenms and create a user, you need the seeded roles
+like admin.
 ---
+ nixos/modules/services/monitoring/librenms.nix | 6 ++++++
+ nixos/tests/librenms.nix                       | 3 ---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406546
-base-commit: d1a07176d3d987c6fc5bab6b076ef5188600aa39
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+index 49d76a82a921..06ee43f2a26d 100644
+--- a/nixos/modules/services/monitoring/librenms.nix
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -596,7 +596,9 @@ in
+           ${pkgs.envsubst}/bin/envsubst -i ${configJson} -o ${cfg.dataDir}/config.json
+           export PHPRC=${phpIni}
+ 
++          INIT=false
+           if [[ ! -s ${cfg.dataDir}/.env ]]; then
++            INIT=true
+             # init .env file
+             echo "APP_KEY=" > ${cfg.dataDir}/.env
+             ${artisanWrapper}/bin/librenms-artisan key:generate --ansi
+@@ -655,6 +657,10 @@ in
+             echo "${package.version}" > ${cfg.dataDir}/version
+           fi
+ 
++          if [[ $INIT == "true" ]]; then
++            ${artisanWrapper}/bin/librenms-artisan db:seed --force --no-interaction
++          fi
++
+           # regenerate cache if package has changed
+           if [[ $OLD_PACKAGE != "${package}" ]]; then
+             ${artisanWrapper}/bin/librenms-artisan view:clear
+diff --git a/nixos/tests/librenms.nix b/nixos/tests/librenms.nix
+index d8d3e5eb92fa..d4aff22392cf 100644
+--- a/nixos/tests/librenms.nix
++++ b/nixos/tests/librenms.nix
+@@ -50,9 +50,6 @@ in
+         API_USER_NAME=api
+         API_TOKEN=${api_token} # random md5 hash
+ 
+-        # seeding database to get the admin roles
+-        ${pkgs.librenms}/artisan db:seed --force --no-interaction
+-
+         # we don't need to know the password, it just has to exist
+         API_USER_PASS=$(${pkgs.pwgen}/bin/pwgen -s 64 1)
+         ${pkgs.librenms}/artisan user:add $API_USER_NAME -r admin -p $API_USER_PASS

@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GitHub_Actions_eval_still_doesn=E2=80=99t_check_every_chann?= =?utf-8?q?el=E2=80=90blocking_eval_issue?=
-Date: Sun, 11 May 2025 22:19:30 +0000
-Message-ID: <393430.c2870246390@nixpkgs.nixlore.dev>
-In-Reply-To: <393430@nixpkgs.nixlore.dev>
-References: <393430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openant: 1.3.1 -> 1.3.3
+Date: Mon, 12 May 2025 00:05:20 +0000
+Message-ID: <393318.closed.1747008320@nixpkgs.nixlore.dev>
+In-Reply-To: <393318@nixpkgs.nixlore.dev>
+References: <393318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393430#issuecomment-2870246390
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393318
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @wolfgangwalther
+Closed without merging.

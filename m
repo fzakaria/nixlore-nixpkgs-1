@@ -1,49 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.8.6 -> 0.8.8
-Date: Mon, 12 May 2025 14:56:04 +0000
-Message-ID: <406143.c2872911009@nixpkgs.nixlore.dev>
-In-Reply-To: <406143@nixpkgs.nixlore.dev>
-References: <406143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.opensfm: fix build, fixup, add maintainer pbsds
+Date: Mon, 12 May 2025 14:56:20 +0000
+Message-ID: <406414.rc2084875915@nixpkgs.nixlore.dev>
+In-Reply-To: <406414.patch.95a230e3bb7f@nixpkgs.nixlore.dev>
+References: <406414@nixpkgs.nixlore.dev> <406414.patch.95a230e3bb7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406143#issuecomment-2872911009
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406414#discussion_r2084875915
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -64,16 +66,25 @@ buildPythonPackage rec {
+>      echo 'feature_type: SIFT' >> data/berlin/config.yaml
+>      echo 'feature_type: HAHOG' >> data/lund/config.yaml
+>  
+> +    # make opensfm correctly import glog headers
+> +    substituteInPlace opensfm/src/CMakeLists.txt \
+> +      --replace \
+> +        'find_package(glog REQUIRED)' \
+> +        "add_compile_definitions(GLOG_USE_GLOG_EXPORT)"$'\n'"find_package(glog REQUIRED)"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 406143`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14975208355
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jjui
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jjui
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jjui
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jjui
+Can't we do https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_FLAGS.html#variable:CMAKE_%3CLANG%3E_FLAGS instead? Would be less fragile wrt overrides/updates probably

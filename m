@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.awa: 0.5.0 -> 0.5.1
-Date: Mon, 12 May 2025 04:24:16 +0000
-Message-ID: <401535.merged.1747023856@nixpkgs.nixlore.dev>
-In-Reply-To: <401535@nixpkgs.nixlore.dev>
-References: <401535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
+Date: Mon, 12 May 2025 05:40:48 +0000
+Message-ID: <401159.rc2083854814@nixpkgs.nixlore.dev>
+In-Reply-To: <401159.rc2067402849@nixpkgs.nixlore.dev>
+References: <401159@nixpkgs.nixlore.dev> <401159.rc2067402849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401535
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2083854814
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ff79ab909a6ccfbe1ca5d632f3f2bfb78e5c46a.
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -7,11 +7,39 @@
+> [...]
+> +      cosmic-workspaces-epoch
+> +    ]
+> +    ++ lib.optionals cfg.xwayland.enable [
+> +      # Why would you want to enable XWayland but exclude the package
+> +      # providing XWayland support? Doesn't make sense. Add `xwayland` to the
+> +      # `corePkgs` list.
+> +      xwayland
+> +    ];
+
+> I didn't mean to make xwayland excludable, I just think we can move it to outside the variable, to make the code cleaner
+
+I don't follow. Move it where?

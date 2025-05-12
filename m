@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.68.21 -> 2.71.2
-Date: Mon, 12 May 2025 03:19:05 +0000
-Message-ID: <403270.merged.1747019945@nixpkgs.nixlore.dev>
-In-Reply-To: <403270@nixpkgs.nixlore.dev>
-References: <403270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] temurin-{,jre-}bin-23: drop, open{jdk,jfx}23: drop
+Date: Mon, 12 May 2025 06:57:03 +0000
+Message-ID: <403247.c2871106319@nixpkgs.nixlore.dev>
+In-Reply-To: <403247@nixpkgs.nixlore.dev>
+References: <403247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403270
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247#issuecomment-2871106319
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56ad754f5ba91a6f06fce0553fe3b2be7a178204.
+I think you need to drop openjdk 23 first, it depends on temurin for building.

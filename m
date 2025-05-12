@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hextazy: 0.7 -> 0.8
-Date: Mon, 12 May 2025 20:15:04 +0000
-Message-ID: <405979.r2834363721@nixpkgs.nixlore.dev>
-In-Reply-To: <405979@nixpkgs.nixlore.dev>
-References: <405979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidd: 1.34.1 -> 1.34.2
+Date: Mon, 12 May 2025 20:18:15 +0000
+Message-ID: <405982.merged.1747081095@nixpkgs.nixlore.dev>
+In-Reply-To: <405982@nixpkgs.nixlore.dev>
+References: <405982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405979#pullrequestreview-2834363721
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405982
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as f2200a6fa553fae936be4c43029307e368e50297.

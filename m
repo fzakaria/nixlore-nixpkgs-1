@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] workflows/eval: remove attrs step
-Date: Mon, 12 May 2025 14:10:59 +0000
-Message-ID: <406467.merged.1747059059@nixpkgs.nixlore.dev>
-In-Reply-To: <406467@nixpkgs.nixlore.dev>
-References: <406467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs.meta.mainProgram: init
+Date: Mon, 12 May 2025 14:11:29 +0000
+Message-ID: <406440.merged.1747059089@nixpkgs.nixlore.dev>
+In-Reply-To: <406440@nixpkgs.nixlore.dev>
+References: <406440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406467
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406440
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 40bf6552d08d006488dbfa6f3e729062797c82b8.
+Merged into master as fddf18a8fc616cf8f706ae58b95489ce87588faf.

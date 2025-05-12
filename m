@@ -1,25 +1,19 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.torch
-Date: Mon, 12 May 2025 07:06:40 +0000
-Message-ID: <405559.c2871149948@nixpkgs.nixlore.dev>
-In-Reply-To: <405559@nixpkgs.nixlore.dev>
-References: <405559@nixpkgs.nixlore.dev>
+Subject: Re: calibre-web: kobo support broken
+Date: Mon, 12 May 2025 07:08:54 +0000
+Message-ID: <405974.c2871155941@nixpkgs.nixlore.dev>
+In-Reply-To: <405974@nixpkgs.nixlore.dev>
+References: <405974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405559#issuecomment-2871149948
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405974#issuecomment-2871155941
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This `substituteInPlace` is failing:
+> At the very least this regression and fix should be documented somewhere.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/torch/source/default.nix#L334
+Indeed. The author of the commit @getchoo  stated [in the PR](https://github.com/NixOS/nixpkgs/pull/356882) that the commit adheres to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), which it clearly doesn't since it introduced a breaking change without any release notes. And somehow it slipped by all the reviewers and the committer. That isn't very cool :\ Mistakes can happen, of course. But this was also an intentional breaking change.
 
-The error message references this file which doesn't contain `/opt/rocm` in it:
-https://github.com/pytorch/kineto/blob/fb36cce6dc3169aee003df30384f45a46fda8f4c/libkineto/CMakeLists.txt
-
-References to `/opt/rocm` were removed Apr 26, 2024 w/ this commit:
-https://github.com/pytorch/kineto/commit/a941f2ed79c2de9cd585a67b0ad34b88d03952d0
-
-PyTorch w/ RoCM was previously marked as broken before that, so this `substituteInPlace` probably just needs to be dropped.
+Thanks @RyanGibb for posting the workaround. I will leave this bug issue open until either the changes to the package are reverted or the release notes are updated.

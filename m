@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ufo2ft: 3.4.2 -> 3.4.3
-Date: Mon, 12 May 2025 00:04:09 +0000
-Message-ID: <402272.closed.1747008249@nixpkgs.nixlore.dev>
-In-Reply-To: <402272@nixpkgs.nixlore.dev>
-References: <402272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Mon, 12 May 2025 05:21:14 +0000
+Message-ID: <402198.c2870873688@nixpkgs.nixlore.dev>
+In-Reply-To: <402198@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402272
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#issuecomment-2870873688
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Anything blocking this to merge or can we just merge it?

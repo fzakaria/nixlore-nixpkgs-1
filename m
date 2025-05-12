@@ -1,110 +1,150 @@
-From: "maximoffua" <maximoffua@users.noreply.github.com>
+From: "goodmartian" <goodmartian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: flutter329: Unable to build apk
-Date: Mon, 12 May 2025 10:58:11 +0000
-Message-ID: <395096.c2872059294@nixpkgs.nixlore.dev>
+Date: Mon, 12 May 2025 14:02:39 +0000
+Message-ID: <395096.c2872703836@nixpkgs.nixlore.dev>
 In-Reply-To: <395096@nixpkgs.nixlore.dev>
 References: <395096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395096#issuecomment-2872059294
-X-GitHub-Login: maximoffua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395096#issuecomment-2872703836
+X-GitHub-Login: goodmartian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also another workaround, if anybody interested. Because I need Android SDK 35, I have to use gradle 8.10. To make Flutter working, I just copy flutter-sdk-links derivation into writable directory (it contains mostly symlinks) and set `FLUTTER_ROOT` & `DART_ROOT`.
+I was able to solve the problem by moving android-sdk and flutter to the home directory
 
-Below you can find a [devenv.sh](https://devenv.sh) setup for the project, but it can be easily rewritten into `mkShell`. Just put script from `flutterInstall` into `enterShell` like following:
 ```
-  enterShell = ''
-    ${flutterInstall}
-  '';
-```
-  My devenv shell configuration
-Configure nix shell in `devenv.nix`:
+{ pkgs, config, lib, ... }:
 
-`flutterMod` is the target path, where Flutter SDK will be installed to.
-`flutterInstall` is the script which copies derivation and replaces `flutter` command wrapper to make everything work.
+let
+  androidApiLevel = "35";
+  buildToolsVersion = "35.0.0";
 
-  ```nix
-  # devenv.nix
-  { pkgs, lib, config, inputs, ... }: let
-    android-sdk = inputs.android.sdk.${pkgs.stdenv.system} (sdk: with sdk; [
-      cmdline-tools-latest
-      platform-tools
-      build-tools-34-0-0
-      build-tools-36-0-0
-      platforms-android-31
-      platforms-android-34
-      platforms-android-35
-      # ndk-26-3-11579264
-      ndk-27-0-12077973
-      cmake-3-22-1
-      # emulator
-      # system-images-android-36-google-apis-x86-64
-      # system-images-android-35-default-x86-64
-      # system-images-android-35-google-apis-x86-64
-    ]);
-    flutter = pkgs.flutter;
-    flutterMod = "${config.devenv.state}/flutter";
-  
-    # dirty hack to make Flutter SDK modifiable
-    # see https://github.com/NixOS/nixpkgs/issues/395096
-    flutterInstall = ''
-      target=${flutterMod}
-      if test -d $target/bin; then
-        exit 0
-        # rm -rf $target
-      fi
-      mkdir $target
-      cp -rvd ${flutter}/* ${flutter}/.* $target
-      chmod u+wX -R $target
-      rm $target/bin/flutter
-      ln -rs $target/bin/.flutter-wrapped $target/bin/flutter
-      ln -sf $(readlink -f ${flutter}/bin/dart) $target/bin/dart
-    '';
-  in {
-    dotenv.enable = true;
-  
-    packages = [
-      android-sdk
-      flutter
+  androidEnv = pkgs.androidenv.override { licenseAccepted = true; };
+  androidComposition = androidEnv.composeAndroidPackages {
+    buildToolsVersions = [ buildToolsVersion ];
+    platformVersions = [ androidApiLevel ];
+
+    includeSystemImages = true;
+    systemImageTypes = [ "google_apis_playstore" ];
+    abiVersions = [ "x86_64" ];
+
+    includeEmulator = true;
+
+    extraLicenses = [
+      "android-googletv-license"
+      "android-sdk-arm-dbt-license"
+      "android-sdk-license"
+      "android-sdk-preview-license"
+      "google-gdk-license"
+      "intel-android-extra-license"
+      "intel-android-sysimage-license"
+      "mips-android-sysimage-license"
     ];
-  
-    languages.java = {
-      enable = true;
-      jdk.package = pkgs.jdk17;
-      gradle.enable = true;
-    };
-    # languages.dart.enable = true;
-  
-    env = rec {
-      # These are provided with android-sdk derivation
-      # ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
-      # ANDROID_NDK_ROOT = "${androidSdk}/libexec/android-sdk/ndk-bundle";
-      CHROME_EXECUTABLE = lib.getExe pkgs.chromium;
-      ANDROID_AVD_HOME = "${ANDROID_USER_HOME}/avd";
-      ANDROID_USER_HOME = "${config.devenv.state}/android";
-      FLUTTER_ROOT = flutterMod;
-      DART_ROOT = "${FLUTTER_ROOT}/bin/cache/dart-sdk";
-      GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${android-sdk}/share/android-sdk/build-tools/36.0.0/aapt2";
-    };
-  
-    tasks."flutter-sdk:install".exec = flutterInstall;
-  }
-  
-  ```
-  And flake inputs in `devenv.yaml`:
+  };
 
-  ```yaml
-  # yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
-  allowUnfree: true
-  inputs:
-    nixpkgs:
-      url: github:NixOS/nixpkgs/nixos-unstable
-    android:
-      url: github:tadfisher/android-nixpkgs/stable
-      inputs:
-        nixpkgs:
-          follow: nixpkgs
-  ```
+  androidSdk = androidComposition.androidsdk;
+
+  # Using JDK 17
+  javaHome = pkgs.jdk17;
+
+  # Path to user's home directory
+  homeDir = config.home.homeDirectory;
+
+  # Paths for storing tool data
+  androidSdkPath = "${homeDir}/Android/Sdk";
+  androidUserHome = "${homeDir}/.android";
+  androidAvdHome = "${androidUserHome}/avd";
+  flutterSdkPath = "${homeDir}/Android/flutter";
+  gradleUserHome = "${homeDir}/.gradle";
+  pubCache = "${config.xdg.cacheHome or "${homeDir}/.cache"}/dart/pub";
+
+in
+{
+  # Packages to be installed
+  home.packages = with pkgs; [
+    flutter
+    javaHome
+    androidSdk
+    gradle
+    chromium
+    android-studio
+  ];
+
+  # Environment variables
+  home.sessionVariables = {
+    ANDROID_SDK_ROOT = androidSdkPath;
+    ANDROID_HOME = androidSdkPath;
+    ANDROID_AVD_HOME = androidAvdHome;
+    ANDROID_USER_HOME = androidUserHome;
+    JAVA_HOME = "${javaHome}";
+    GRADLE_USER_HOME = gradleUserHome;
+    CHROME_EXECUTABLE = "${pkgs.chromium}/bin/chromium";
+    PUB_CACHE = pubCache;
+    FLUTTER_ROOT = flutterSdkPath;
+  };
+
+  # Add executable paths to PATH
+  home.sessionPath = [
+    "${homeDir}/.local/bin"
+    "${flutterSdkPath}/bin"
+    "${pubCache}/bin"
+    "${androidSdkPath}/platform-tools"
+    "${androidSdkPath}/emulator"
+    "${androidSdkPath}/cmdline-tools/latest/bin"
+    "${androidSdkPath}/tools/bin"
+  ];
+
+  # Activation script for SDK setup
+  home.activation.setupAndroidSdk = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    # Create Android SDK directory if it doesn't exist
+    if [ ! -d "${androidSdkPath}" ]; then
+      $DRY_RUN_CMD mkdir -p "${androidSdkPath}"
+      $DRY_RUN_CMD cp -r ${androidSdk}/libexec/android-sdk/* "${androidSdkPath}/"
+      $DRY_RUN_CMD chmod -R u+w "${androidSdkPath}"
+    fi
+
+    # Flutter SDK setup
+    if [ ! -d "${flutterSdkPath}" ]; then
+      echo "Setting up Flutter SDK..."
+      $DRY_RUN_CMD mkdir -p "${flutterSdkPath}"
+      $DRY_RUN_CMD cp -r ${pkgs.flutter}/* "${flutterSdkPath}/"
+      $DRY_RUN_CMD chmod -R u+w "${flutterSdkPath}"
+    fi
+
+    # Create required directories
+    $DRY_RUN_CMD mkdir -p "${androidUserHome}"
+    $DRY_RUN_CMD mkdir -p "${androidAvdHome}"
+    $DRY_RUN_CMD mkdir -p "${gradleUserHome}"
+    $DRY_RUN_CMD mkdir -p "${pubCache}"
+    $DRY_RUN_CMD mkdir -p "${homeDir}/.local/bin"
+
+    # Create repositories file if it doesn't exist
+    if [ ! -f "${androidUserHome}/repositories.cfg" ]; then
+      $DRY_RUN_CMD touch "${androidUserHome}/repositories.cfg"
+    fi
+  '';
+
+  # Shell aliases for convenience
+  home.shellAliases = {
+    flutter-setup-android = ''
+      if [ -d ./android ]; then
+        echo "sdk.dir=${androidSdkPath}" > ./android/local.properties
+        echo "flutter.sdk=${flutterSdkPath}" >> ./android/local.properties
+        echo "local.properties generated for Android project"
+      else
+        echo "No android directory found in current path"
+      fi
+    '';
+  };
+
+  # Flutter configuration file
+  home.file.".flutter_settings".text = ''
+    {
+      "android-sdk": "${androidSdkPath}",
+      "enable-linux-desktop": true
+    }
+  '';
+}
+```

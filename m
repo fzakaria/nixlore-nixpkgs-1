@@ -1,49 +1,76 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/etc-overlay: mount etc with nodev,nosuid
-Date: Mon, 12 May 2025 08:46:48 +0000
-Message-ID: <406397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/etc-overlay: mount etc with nodev,nosuid
+Date: Mon, 12 May 2025 08:46:49 +0000
+Message-ID: <406397.patch.a2f3516c24cd@nixpkgs.nixlore.dev>
+In-Reply-To: <406397@nixpkgs.nixlore.dev>
+References: <406397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406397/commits/a2f3516c24cdaeb228e29f64900cd8c40ce3ee23
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I've been sitting on this one for a bit, but I think there is no good reason to have either suid binaries or device nodes in /etc, so mounting with nodev,nosuid makes sense as a security-in-depth measure.
-
-I would really like to add noexec as well, but I think that some setups do have scripts in /etc (from the top of my head, network manager hooks?).
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/etc/etc-activation.nix |  4 +++-
+ nixos/modules/system/etc/etc.nix            | 14 +++++++-------
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406397
-base-commit: cf24880e454d5d452452f3e975ab80fb55238016
+diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+index ed08ba928785..355e9695d8b9 100644
+--- a/nixos/modules/system/etc/etc-activation.nix
++++ b/nixos/modules/system/etc/etc-activation.nix
+@@ -52,7 +52,7 @@
+             where = "/run/nixos-etc-metadata";
+             what = "/etc-metadata-image";
+             type = "erofs";
+-            options = "loop,ro";
++            options = "loop,ro,nodev,nosuid";
+             unitConfig = {
+               # Since this unit depends on the nix store being mounted, it cannot
+               # be a dependency of local-fs.target, because if it did, we'd have
+@@ -81,6 +81,8 @@
+             type = "overlay";
+             options = lib.concatStringsSep "," (
+               [
++                "nodev"
++                "nosuid"
+                 "relatime"
+                 "redirect_dir=on"
+                 "metacopy=on"
+diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+index 9fbfda5814d5..d96bffa953a1 100644
+--- a/nixos/modules/system/etc/etc.nix
++++ b/nixos/modules/system/etc/etc.nix
+@@ -285,23 +285,23 @@ in
+             ''}
+ 
+             tmpMetadataMount=$(TMPDIR="/run" mktemp --directory -t nixos-etc-metadata.XXXXXXXXXX)
+-            mount --type erofs -o ro ${config.system.build.etcMetadataImage} $tmpMetadataMount
++            mount --type erofs --options ro,nodev,nosuid ${config.system.build.etcMetadataImage} $tmpMetadataMount
+ 
+             # There was no previous /etc mounted. This happens when we're called
+             # directly without an initrd, like with nixos-enter.
+             if ! mountpoint -q /etc; then
+-              mount --type overlay overlay \
+-                --options lowerdir=$tmpMetadataMount::${config.system.build.etcBasedir},${etcOverlayOptions} \
+-                /etc
++              mount --type overlay \
++                --options nodev,nosuid,lowerdir=$tmpMetadataMount::${config.system.build.etcBasedir},${etcOverlayOptions} \
++                overlay /etc
+             else
+               # Mount the new /etc overlay to a temporary private mount.
+               # This needs the indirection via a private bind mount because you
+               # cannot move shared mounts.
+               tmpEtcMount=$(TMPDIR="/run" mktemp --directory -t nixos-etc.XXXXXXXXXX)
+               mount --bind --make-private $tmpEtcMount $tmpEtcMount
+-              mount --type overlay overlay \
+-                --options lowerdir=$tmpMetadataMount::${config.system.build.etcBasedir},${etcOverlayOptions} \
+-                $tmpEtcMount
++              mount --type overlay \
++                --options nodev,nosuid,lowerdir=$tmpMetadataMount::${config.system.build.etcBasedir},${etcOverlayOptions} \
++                overlay $tmpEtcMount
+ 
+               # Before moving the new /etc overlay under the old /etc, we have to
+               # move mounts on top of /etc to the new /etc mountpoint.

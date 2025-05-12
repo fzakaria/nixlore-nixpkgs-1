@@ -1,42 +1,17 @@
 From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.skorch: disable broken tests
-Date: Mon, 12 May 2025 12:25:45 +0000
-Message-ID: <405978.c2872354907@nixpkgs.nixlore.dev>
+Date: Mon, 12 May 2025 12:32:17 +0000
+Message-ID: <405978.c2872376539@nixpkgs.nixlore.dev>
 In-Reply-To: <405978@nixpkgs.nixlore.dev>
 References: <405978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978#issuecomment-2872354907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978#issuecomment-2872376539
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This package also fails on x86_64-linux, [here is the latest hydra attempt](https://hydra.nixos.org/build/296425507)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 405978`
-
-Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/14971977948
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.skorch
-- python312Packages.skorch.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.skorch
-- python312Packages.skorch.dist
+I tested this package by making your new darwin only `disabledTestPaths` and `disabledTests` to disable these tests on every architecture and it builded the package successfully. If you can simply move these like me that would be awesome.

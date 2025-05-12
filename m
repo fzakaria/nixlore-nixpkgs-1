@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] direwolf: refactor; direwolf-unstable: init at 1.7-unstable-2025-04-29
-Date: Mon, 12 May 2025 16:22:07 +0000
-Message-ID: <406106.c2873209994@nixpkgs.nixlore.dev>
-In-Reply-To: <406106@nixpkgs.nixlore.dev>
-References: <406106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.spidev: 3.6 -> 3.7
+Date: Mon, 12 May 2025 16:25:34 +0000
+Message-ID: <406492.c2873218993@nixpkgs.nixlore.dev>
+In-Reply-To: <406492@nixpkgs.nixlore.dev>
+References: <406492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106#issuecomment-2873209994
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406492#issuecomment-2873218993
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-someone might have merged a broken PR :p 
+I don't think this is properly formatted, I just got a formatting error on an unrelated PR: https://github.com/NixOS/nixpkgs/actions/runs/14977361517/job/42072970003#step:4:401
 
-Edit: yeah it was #406492
+Just a heads up

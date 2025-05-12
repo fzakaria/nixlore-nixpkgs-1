@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sgt-puzzles: 20250303.7da4641 -> 20250510.50985e9
-Date: Mon, 12 May 2025 18:20:43 +0000
-Message-ID: <406529.patch.03a78d96bba7@nixpkgs.nixlore.dev>
-In-Reply-To: <406529@nixpkgs.nixlore.dev>
-References: <406529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzstd: 0.16.2 -> 0.17.0
+Date: Mon, 12 May 2025 18:21:06 +0000
+Message-ID: <406283.rc2085211691@nixpkgs.nixlore.dev>
+In-Reply-To: <406283.rc2085203463@nixpkgs.nixlore.dev>
+References: <406283@nixpkgs.nixlore.dev> <406283.rc2085203463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406529/commits/03a78d96bba77a12831d4b27c5dcb4c3edb53afb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406283#discussion_r2085211691
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/sgt-puzzles/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
+> @@ -31,6 +34,10 @@ buildPythonPackage rec {
+>  
+>    build-system = [
+>      setuptools
+> +  ] ++ lib.optional (pythonOlder "3.13") typing-extensions;
+> +
+> +  pythonRelaxDeps = [
 
-diff --git a/pkgs/games/sgt-puzzles/default.nix b/pkgs/games/sgt-puzzles/default.nix
-index 6ca82b613453..62e8b77a08d6 100644
---- a/pkgs/games/sgt-puzzles/default.nix
-+++ b/pkgs/games/sgt-puzzles/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sgt-puzzles";
--  version = "20250303.7da4641";
-+  version = "20250510.50985e9";
- 
-   src = fetchurl {
-     url = "http://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${version}.tar.gz";
--    hash = "sha256-fwphR47zUV+H+Avjco0Dlb94TeH+s6v81MU/H+mbEAk=";
-+    hash = "sha256-xAKhlhM+DRyfwIKoMcAW8Yn3RGuvgw1TM3gzffXsP0Q=";
-   };
- 
-   sgt-puzzles-menu = fetchurl {
+Not really.

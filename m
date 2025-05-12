@@ -1,49 +1,48 @@
-From: "Winter" <winter@winter.cafe>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OWNERS: remove ehmry
-Date: Mon, 12 May 2025 21:48:22 +0000
-Message-ID: <406586.patch.940c27de0049@nixpkgs.nixlore.dev>
-In-Reply-To: <406586@nixpkgs.nixlore.dev>
-References: <406586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.hf-xet: 1.1.0 -> 1.1.2
+Date: Mon, 12 May 2025 21:49:41 +0000
+Message-ID: <406587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406586/commits/940c27de00491c11276347af1c8c09c276fafcb4
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406587
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-User was banned [0], so do this to stop the CI from failing.
+## Things done
 
-[0]: https://github.com/NixOS/moderation/commit/06298268253d22c7a4612c6d82c976fff699bddc
+Diff: https://github.com/huggingface/xet-core/compare/refs/tags/v1.1.0...refs/tags/v1.1.2
+Changelog: https://github.com/huggingface/xet-core/releases/tag/v1.1.2
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- ci/OWNERS | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 0c8b566796fc..85882a2a8fc6 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -304,8 +304,8 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/build-support/dlang @jtbx @TomaSajt
- 
- # Dhall
--/pkgs/development/dhall-modules      @Gabriella439 @Profpatsch @ehmry
--/pkgs/development/interpreters/dhall @Gabriella439 @Profpatsch @ehmry
-+/pkgs/development/dhall-modules      @Gabriella439 @Profpatsch
-+/pkgs/development/interpreters/dhall @Gabriella439 @Profpatsch
- 
- # Idris
- /pkgs/development/idris-modules @Infinisil
-@@ -379,12 +379,6 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- # Xfce
- /doc/hooks/xfce4-dev-tools.section.md @NixOS/xfce
- 
--# nim
--/doc/languages-frameworks/nim.section.md  @ehmry
--/pkgs/build-support/build-nim-package.nix @ehmry
--/pkgs/build-support/build-nim-sbom.nix    @ehmry
--/pkgs/top-level/nim-overrides.nix         @ehmry
--
- # terraform providers
- /pkgs/applications/networking/cluster/terraform-providers @zowoq
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406587
+base-commit: 9cc8cd7b13f99a0c2f3a689d033e2f391f44df1d

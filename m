@@ -1,26 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: add sscg to dependencies
-Date: Mon, 12 May 2025 02:23:24 +0000
-Message-ID: <406288.c2870540710@nixpkgs.nixlore.dev>
-In-Reply-To: <406288@nixpkgs.nixlore.dev>
-References: <406288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: multiplex builder always provides attributes
+Date: Mon, 12 May 2025 02:23:35 +0000
+Message-ID: <406207.rc2083720301@nixpkgs.nixlore.dev>
+In-Reply-To: <406207.rc2083569426@nixpkgs.nixlore.dev>
+References: <406207@nixpkgs.nixlore.dev> <406207.rc2083569426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406288#issuecomment-2870540710
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406207#discussion_r2083720301
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+> @@ -52,12 +52,27 @@ let
+> [...]
+> +      in
+> +      lib.concatMap (
+> +        package: lib.optionals (satisfiesCudaVersion package) [ ({ inherit redistArch; } // package) ]
+> +      ) packages
+> +    ) redistArchs;
+> +
+> +  packageOlder = p1: p2: lib.versionOlder p1.version p2.version;
+> +  packageSupportedPlatform = p: p.redistArch == redistArch;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> match the version
 
-Command: `nixpkgs-review pr 406288 --package nixosTests.cockpit`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.cockpit
+Good point. FYI my plan for the fallback is to `runCommand pname { ... } "false"`, but it might be easier to do after the evalModules schema update

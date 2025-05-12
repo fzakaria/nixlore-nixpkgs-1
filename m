@@ -1,77 +1,47 @@
-From: "Tert0" <tert0byte@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mcpelauncher-{client,ui-qt}: 1.2.0-qt6 -> 1.3.0-qt6
-Date: Mon, 12 May 2025 22:00:28 +0000
-Message-ID: <406591.patch.4de1e6816f76@nixpkgs.nixlore.dev>
-In-Reply-To: <406591@nixpkgs.nixlore.dev>
-References: <406591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adminer: 5.2.1 -> 5.3.0
+Date: Mon, 12 May 2025 22:00:47 +0000
+Message-ID: <406592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406591/commits/4de1e6816f76f11a3d509542c48f9b97a3ce4ed5
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406592
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11f8d162a742de88871d2c24e1fbb4c249f490db)
----
- pkgs/by-name/mc/mcpelauncher-client/package.nix |  4 ++--
- pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix  | 13 +------------
- 2 files changed, 3 insertions(+), 14 deletions(-)
+Diff: https://github.com/vrana/adminer/compare/v5.2.1...v5.3.0
 
-diff --git a/pkgs/by-name/mc/mcpelauncher-client/package.nix b/pkgs/by-name/mc/mcpelauncher-client/package.nix
-index 0c2efbb4a994..17e705fcd8d3 100644
---- a/pkgs/by-name/mc/mcpelauncher-client/package.nix
-+++ b/pkgs/by-name/mc/mcpelauncher-client/package.nix
-@@ -25,7 +25,7 @@
- # Bionic libc part doesn't compile with GCC
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "mcpelauncher-client";
--  version = "1.2.0-qt6";
-+  version = "1.3.0-qt6";
- 
-   # NOTE: check mcpelauncher-ui-qt when updating
-   src = fetchFromGitHub {
-@@ -33,7 +33,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     repo = "mcpelauncher-manifest";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-SyIiBUZCGcV4NFD7IcQv8YdRkDGhkBeqE0qVsKp+44Y=";
-+    hash = "sha256-/I6hCnRSFHX30Gd0jErx5Uy/o8JCdYexsMRDKMUOWWI=";
-   };
- 
-   patches = [ ./dont_download_glfw_client.patch ];
-diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
-index d0c0241be79d..39ccb25196d6 100644
---- a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
-+++ b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   mcpelauncher-client,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   zlib,
-@@ -23,21 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "mcpelauncher-ui-manifest";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-333PwfBWhdfJSi1XrJNHidMYZrzSReb8s4VxBASFQ6Q=";
-+    hash = "sha256-OvzdXr2Q7PHonaQ+y3VeAODCCVWBwuSCgUW3GghA1Ys=";
-   };
- 
-   patches = [
-     ./dont_download_glfw_ui.patch
--    # Qt 6.9 no longer implicitly converts non-char types (such as booleans) to
--    # construct a QChar. This leads to a build failure with Qt 6.9. Upstream
--    # has merged a patch, but has not yet formalized it through a release, so
--    # we must fetch it manually. Remove this fetch on the next point release.
--    (fetchpatch {
--      url = "https://github.com/minecraft-linux/mcpelauncher-ui-qt/commit/0526b1fd6234d84f63b216bf0797463f41d2bea0.diff";
--      hash = "sha256-vL5iqbs50qVh4BKDxTOpCwFQWO2gLeqrVLfnpeB6Yp8=";
--      stripLen = 1;
--      extraPrefix = "mcpelauncher-ui-qt/";
--    })
-   ];
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406592
+base-commit: 4460400ada747e36eaa6d3c0c73082395562d260

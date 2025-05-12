@@ -1,60 +1,115 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: Run OCR tasks in parallel
-Date: Mon, 12 May 2025 17:44:50 +0000
-Message-ID: <406517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: Run OCR tasks in parallel
+Date: Mon, 12 May 2025 17:44:51 +0000
+Message-ID: <406517.patch.df6d2c05092e@nixpkgs.nixlore.dev>
+In-Reply-To: <406517@nixpkgs.nixlore.dev>
+References: <406517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406517/commits/df6d2c05092e0232f69c31d7d098c9b09f9f291f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Added a `ThreadPoolExecutor`, with an `int(os.getenv("NIX_BUILD_CORES", "1"))` amount of workers
-- All `tesseract` jobs get scheduled at the same time, and run whenever there are free workers, and collected in the order they complete
-  - The last one changes the order of results from the call - if preserving this is important, then I can adjust the way the results get collected
-- `_perform_ocr_on_screenshot` behaviour:
-  - normally: once all jobs have completed, returns the list of strings
-  - if any job failed: once all already-running jobs have completed (they don't seem easily cancellable once they're started? :slightly_frowning_face:), re-throws the encountered exception
-
-This is in response to certain VM tests of mine that involve running OCR suddenly having massively increased individual `tesseract` runtimes (20+ minutes), where sequentially running all of them will absolutely run into test timeouts. Might be due to a recent `icewm` bump messing with the recognition?
-
-With this, some individual OCR runs are now *just* way too long:
-```
-machine: (finished: waiting for (January|February|March|April|May|June|July|August|September|October|November|December) to appear on screen, in 1333.61 seconds)
-```
-Still not great ofc… Independently working on adjusting them.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Amount of parallelism is based on `NIX_BUILD_CORES`, defaulting to 1.
 ---
+ .../test-driver/src/test_driver/machine.py    | 61 ++++++++++++-------
+ 1 file changed, 40 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406517
-base-commit: c94b30965daf430d098c104dc4238f0d8d526b41
+diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
+index 1b9dd1262ce6..40e9965487ec 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine.py
++++ b/nixos/lib/test-driver/src/test_driver/machine.py
+@@ -1,4 +1,5 @@
+ import base64
++import concurrent.futures
+ import io
+ import os
+ import platform
+@@ -137,8 +138,28 @@ def _preprocess_screenshot(screenshot_path: str, negate: bool = False) -> str:
+     return out_file
+ 
+ 
++def _ocr_task(image_path: str, model_id: int) -> str:
++    ret = subprocess.run(
++        [
++            "tesseract",
++            image_path,
++            "-",
++            "--oem",
++            str(model_id),
++            "-c",
++            "debug_file=/dev/null",
++            "--psm",
++            "11",
++        ],
++        capture_output=True,
++    )
++    if ret.returncode != 0:
++        raise MachineError(f"OCR failed with exit code {ret.returncode}")
++    return ret.stdout.decode("utf-8")
++
++
+ def _perform_ocr_on_screenshot(
+-    screenshot_path: str, model_ids: Iterable[int]
++    screenshot_path: str, model_ids: Iterable[int], parallelism: int = 1
+ ) -> list[str]:
+     if shutil.which("tesseract") is None:
+         raise MachineError("OCR requested but enableOCR is false")
+@@ -146,26 +167,20 @@ def _perform_ocr_on_screenshot(
+     processed_image = _preprocess_screenshot(screenshot_path, negate=False)
+     processed_negative = _preprocess_screenshot(screenshot_path, negate=True)
+ 
++    ocr_futures = []
+     model_results = []
+-    for image in [screenshot_path, processed_image, processed_negative]:
+-        for model_id in model_ids:
+-            ret = subprocess.run(
+-                [
+-                    "tesseract",
+-                    image,
+-                    "-",
+-                    "--oem",
+-                    str(model_id),
+-                    "-c",
+-                    "debug_file=/dev/null",
+-                    "--psm",
+-                    "11",
+-                ],
+-                capture_output=True,
+-            )
+-            if ret.returncode != 0:
+-                raise MachineError(f"OCR failed with exit code {ret.returncode}")
+-            model_results.append(ret.stdout.decode("utf-8"))
++
++    with concurrent.futures.ThreadPoolExecutor(max_workers=parallelism) as executor:
++        for image in [screenshot_path, processed_image, processed_negative]:
++            for model_id in model_ids:
++                ocr_futures.append(executor.submit(_ocr_task, image, model_id))
++
++        for ocr_future in concurrent.futures.as_completed(ocr_futures):
++            try:
++                model_results.append(ocr_future.result())
++            except Exception as e:
++                executor.shutdown(wait=True, cancel_futures=True)
++                raise e
+ 
+     return model_results
+ 
+@@ -1004,10 +1019,14 @@ class Machine:
+         self.execute(f"fold -w 80 /dev/vcs{tty} | systemd-cat")
+ 
+     def _get_screen_text_variants(self, model_ids: Iterable[int]) -> list[str]:
++        ocr_parallelism = int(os.getenv("NIX_BUILD_CORES", "1"))
++
+         with tempfile.TemporaryDirectory() as tmpdir:
+             screenshot_path = os.path.join(tmpdir, "ppm")
+             self.send_monitor_command(f"screendump {screenshot_path}")
+-            return _perform_ocr_on_screenshot(screenshot_path, model_ids)
++            return _perform_ocr_on_screenshot(
++                screenshot_path, model_ids, ocr_parallelism
++            )
+ 
+     def get_screen_text_variants(self) -> list[str]:
+         """

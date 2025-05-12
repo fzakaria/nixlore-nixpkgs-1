@@ -1,15 +1,15 @@
-From: "krostar" <krostar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: fix config validation to avoid check at build time
-Date: Tue, 06 May 2025 17:39:02 +0000
-Message-ID: <375886.closed.1746553142@nixpkgs.nixlore.dev>
-In-Reply-To: <375886@nixpkgs.nixlore.dev>
-References: <375886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rundeck: init
+Date: Mon, 12 May 2025 15:56:17 +0000
+Message-ID: <375846.c2873127451@nixpkgs.nixlore.dev>
+In-Reply-To: <375846@nixpkgs.nixlore.dev>
+References: <375846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375886
-X-GitHub-Login: krostar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#issuecomment-2873127451
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry, I don't think I have the energy right now to properly finish this.

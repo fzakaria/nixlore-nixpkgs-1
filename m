@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages_5: remove
-Date: Sun, 11 May 2025 19:33:16 +0000
-Message-ID: <378226.r2831477027@nixpkgs.nixlore.dev>
-In-Reply-To: <378226@nixpkgs.nixlore.dev>
-References: <378226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchvision: 0.20.1 -> 0.21.0
+Date: Mon, 12 May 2025 00:05:45 +0000
+Message-ID: <378424.closed.1747008345@nixpkgs.nixlore.dev>
+In-Reply-To: <378424@nixpkgs.nixlore.dev>
+References: <378424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378226#pullrequestreview-2831477027
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378424
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I agree that we should remove this, the likelihood many people are using something which is broken isn't high. Let's see what @leona-ya thinks for the final decision.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Closed without merging.

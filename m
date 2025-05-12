@@ -1,15 +1,15 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: libglvnd vs libGL vs libGLX vs libGLU vs mesa
-Date: Sun, 11 May 2025 15:38:05 +0000
-Message-ID: <398473.c2869944965@nixpkgs.nixlore.dev>
-In-Reply-To: <398473@nixpkgs.nixlore.dev>
-References: <398473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.django-phonenumber-field: 8.0.0 -> 8.1.0
+Date: Mon, 12 May 2025 00:04:54 +0000
+Message-ID: <398218.closed.1747008294@nixpkgs.nixlore.dev>
+In-Reply-To: <398218@nixpkgs.nixlore.dev>
+References: <398218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398473#issuecomment-2869944965
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398218
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically yeah. Maybe this fits better into the NixOS wiki.
+Closed without merging.

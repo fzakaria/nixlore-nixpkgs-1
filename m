@@ -1,49 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docformatter: 1.7.5 -> 1.7.7
-Date: Mon, 12 May 2025 08:05:49 +0000
-Message-ID: <406388.patch.a54e95ef866d@nixpkgs.nixlore.dev>
-In-Reply-To: <406388@nixpkgs.nixlore.dev>
-References: <406388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.litellm: 1.65.0 -> 1.69.0
+Date: Mon, 12 May 2025 08:05:51 +0000
+Message-ID: <406389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406388/commits/a54e95ef866d3d2c460e704af8297a8768cab5ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406389
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docformatter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/BerriAI/litellm/compare/v1.65.0-stable...v1.69.0-stable
 
-diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
-index 7a6aa0c1b0cf..188d0d2bc487 100644
---- a/pkgs/development/python-modules/docformatter/default.nix
-+++ b/pkgs/development/python-modules/docformatter/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "docformatter";
--  version = "1.7.5";
-+  version = "1.7.7";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-QUjeG84KwI5Y3MU1wrmjHBXU2tEJ0CuiR3Y/S+dX7Gs=";
-+    hash = "sha256-eLjaHso1p/nD9K0E+HkeBbnCnvjZ1sdpfww9tzBh0TI=";
-   };
- 
-   patches = [ ./test-path.patch ];
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "docformatter" ];
- 
-   meta = {
--    changelog = "https://github.com/PyCQA/docformatter/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/PyCQA/docformatter/blob/${src.tag}/CHANGELOG.md";
-     description = "Formats docstrings to follow PEP 257";
-     mainProgram = "docformatter";
-     homepage = "https://github.com/myint/docformatter";
+* Bumped version to v1.69.0 (no new dependency in requirements.txt).
+* Made auto update script only search for `*-stable` versions.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406389
+base-commit: 1f2b2b8ef51ac2221e9131b0b7828d5c6d9557fb

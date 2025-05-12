@@ -1,17 +1,15 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
-Date: Sun, 11 May 2025 03:53:49 +0000
-Message-ID: <340136.c2869398129@nixpkgs.nixlore.dev>
-In-Reply-To: <340136@nixpkgs.nixlore.dev>
-References: <340136@nixpkgs.nixlore.dev>
+Subject: Re: mounting /run/etc-metadata fails with overlay based `/etc`
+Date: Mon, 12 May 2025 09:23:39 +0000
+Message-ID: <340511.c2871739811@nixpkgs.nixlore.dev>
+In-Reply-To: <340511@nixpkgs.nixlore.dev>
+References: <340511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#issuecomment-2869398129
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340511#issuecomment-2871739811
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/acmesh-official/acme.sh/wiki/TLS-ALPN-without-downtime#nginx
-
-This guide might help us to implement TLS-ALPN without downtime.
+Has any of you been able to reproduce this in a VM test that you could share here? I'd like to solve this once and for all, but I am not able to reproduce the issue.

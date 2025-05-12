@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mccartykim" <mccartykim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] udev: select by config.withSystemd
-Date: Mon, 12 May 2025 14:45:29 +0000
-Message-ID: <405551.rc2084853064@nixpkgs.nixlore.dev>
-In-Reply-To: <405551.rc2083252970@nixpkgs.nixlore.dev>
-References: <405551@nixpkgs.nixlore.dev> <405551.rc2083252970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm: 0.24.2 -> 0.25
+Date: Mon, 12 May 2025 15:01:02 +0000
+Message-ID: <405112.r2833570525@nixpkgs.nixlore.dev>
+In-Reply-To: <405112@nixpkgs.nixlore.dev>
+References: <405112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405551#discussion_r2084853064
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405112#pullrequestreview-2833570525
+X-GitHub-Login: mccartykim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/um/umockdev/package.nix b/pkgs/by-name/um/umockdev/package.nix
-> @@ -15,11 +15,17 @@
-> [...]
->    usbutils,
->    vala,
->    which,
-> +  withSystemd ? udev.passthru.features.withSystemd,
->  }:
->  
-> +let
-> +  udev' = if withSystemd then systemdMinimal else udev;
+Approved.
 
-It's only a testing package and doesn't affect downstream packages at runtime.
+Reviewed-by: mccartykim <mccartykim@users.noreply.github.com>

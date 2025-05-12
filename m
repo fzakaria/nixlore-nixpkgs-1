@@ -1,29 +1,16 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_17: 17.4.5 -> 17.4.8; teleport_16: 16.5.3 -> 16.5.8
-Date: Mon, 12 May 2025 05:34:32 +0000
-Message-ID: <401973.c2870896184@nixpkgs.nixlore.dev>
-In-Reply-To: <401973@nixpkgs.nixlore.dev>
-References: <401973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.torch: 2.6.0 -> 2.7.0
+Date: Mon, 12 May 2025 11:14:24 +0000
+Message-ID: <401807.c2872125786@nixpkgs.nixlore.dev>
+In-Reply-To: <401807@nixpkgs.nixlore.dev>
+References: <401807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401973#issuecomment-2870896184
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401807#issuecomment-2872125786
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 401973`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- teleport (teleport_17)
-- teleport.client (teleport_17.client)
-- teleport_16
-- teleport_16.client
+1. needs rebase
+2. @lunnova would you like to look at the ROCm build failure? i vaguely remember ROCm build of torch built just fine on master?

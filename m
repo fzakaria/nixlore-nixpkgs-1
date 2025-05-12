@@ -1,22 +1,20 @@
-From: "someoneignorable" <someoneignorable@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installing gives SQUASHFS error
-Date: Mon, 12 May 2025 13:18:03 +0000
-Message-ID: <406450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torzu: drop
+Date: Mon, 12 May 2025 13:18:43 +0000
+Message-ID: <406445.c2872548935@nixpkgs.nixlore.dev>
+In-Reply-To: <406445@nixpkgs.nixlore.dev>
+References: <406445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406450
-X-GitHub-Login: someoneignorable
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406445#issuecomment-2872548935
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am attempting to install nixos. However, while trying to do so, I end up with a blank screen with a underscore flashing on my screen after NixOS Stage 2. After screen recording the verbose messages on the screen, there are many squashfs errors such as SQUASHFS error: Unable to read fragment cache entry [random string]. 
+A pretty good observation ([link](https://github.com/NixOS/nixpkgs/pull/403752#issuecomment-2872524489)) by @nyanloutre: 
 
-I read on another thread that I need to create a custom ISO with boot.initrd.availableKernelModules = ["onboard_usb_hub"] but I don't know how with no sources of information regarding how to do it.
-
-Please help
-
-https://github.com/user-attachments/assets/07845e3a-3d25-4ceb-8a9f-f510ebf97146
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/406450
+> For some additional context there is an official maintained yuzu Debian package but I can't find what is their take on the takedown drama.
+> 
+> [salsa.debian.org/debian/yuzu](https://salsa.debian.org/debian/yuzu)
+> [packages.debian.org/source/sid/yuzu](https://packages.debian.org/source/sid/yuzu)

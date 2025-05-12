@@ -1,30 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.spidev: nixfmt
-Date: Mon, 12 May 2025 16:35:51 +0000
-Message-ID: <406498.patch.cbbee4641ef3@nixpkgs.nixlore.dev>
-In-Reply-To: <406498@nixpkgs.nixlore.dev>
-References: <406498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] direwolf: refactor; direwolf-unstable: init at 1.7-unstable-2025-04-29
+Date: Mon, 12 May 2025 16:36:42 +0000
+Message-ID: <406106.c2873248759@nixpkgs.nixlore.dev>
+In-Reply-To: <406106@nixpkgs.nixlore.dev>
+References: <406106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406498/commits/cbbee4641ef3321011091ba0afe1777359e7e70d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106#issuecomment-2873248759
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spidev/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Spurious newline, sorry.
 
-diff --git a/pkgs/development/python-modules/spidev/default.nix b/pkgs/development/python-modules/spidev/default.nix
-index aaa0db17b597..346ebc5a60e6 100644
---- a/pkgs/development/python-modules/spidev/default.nix
-+++ b/pkgs/development/python-modules/spidev/default.nix
-@@ -10,7 +10,6 @@ buildPythonPackage rec {
-   version = "3.7";
-   pyproject = true;
- 
--
-   src = fetchFromGitHub {
-     owner = "doceme";
-     repo = "py-spidev";
+Fix is in #406498

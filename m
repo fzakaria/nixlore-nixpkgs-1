@@ -1,15 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrypted: init at 0.139.0
-Date: Mon, 12 May 2025 14:54:49 +0000
-Message-ID: <404971.c2872902548@nixpkgs.nixlore.dev>
-In-Reply-To: <404971@nixpkgs.nixlore.dev>
-References: <404971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcld: init at 0.40.0
+Date: Mon, 12 May 2025 15:28:15 +0000
+Message-ID: <404991.rc2084940693@nixpkgs.nixlore.dev>
+In-Reply-To: <404991.rc2078140365@nixpkgs.nixlore.dev>
+References: <404991@nixpkgs.nixlore.dev> <404991.rc2078140365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404971#issuecomment-2872902548
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404991#discussion_r2084940693
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem is that, when scrypted eventually updates its version of `portable-python` beyond my pinned `0.1.131`, the version actually gets downgraded by this snippet. I think that since I need to patch the dependencies anyways in order to get a working package, it's fine to include it for now, but in theory it's just extra unneeded technical debt.
+> diff --git a/pkgs/by-name/tc/tcld/package.nix b/pkgs/by-name/tc/tcld/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  # NOTE: Some tests appear to require (local only?) network access, which
+> +  # doesn't work in the sandbox.
+> +  doCheck = false;
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+> +    installShellCompletion --cmd ${finalAttrs.pname} --bash ${./bash_autocomplete}
+> +    installShellCompletion --cmd ${finalAttrs.pname} --zsh ${./zsh_autocomplete}
+
+fixed

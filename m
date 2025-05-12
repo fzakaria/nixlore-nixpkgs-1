@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jx: 3.11.78 -> 3.11.81
-Date: Mon, 12 May 2025 10:14:59 +0000
-Message-ID: <406412.patch.030c0fe39242@nixpkgs.nixlore.dev>
-In-Reply-To: <406412@nixpkgs.nixlore.dev>
-References: <406412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxplay: 1.71.1 -> 1.72
+Date: Mon, 12 May 2025 10:15:43 +0000
+Message-ID: <406408.c2871926786@nixpkgs.nixlore.dev>
+In-Reply-To: <406408@nixpkgs.nixlore.dev>
+References: <406408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406412/commits/030c0fe39242781d66dc58f0b278a4424cd0ccec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406408#issuecomment-2871926786
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jx/jx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jx/jx/package.nix b/pkgs/by-name/jx/jx/package.nix
-index 8dd6a6f14518..86f3c87e2687 100644
---- a/pkgs/by-name/jx/jx/package.nix
-+++ b/pkgs/by-name/jx/jx/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "jx";
--  version = "3.11.78";
-+  version = "3.11.81";
- 
-   src = fetchFromGitHub {
-     owner = "jenkins-x";
-     repo = "jx";
-     rev = "v${version}";
--    sha256 = "sha256-ZGOCjNxj2tcIW82HN6MQBedIJEuguqeTP1GdkXeMJew=";
-+    sha256 = "sha256-VpQV0R/+gqmypo3iGT8Zy1jqRvZsUqBabfaF5/6eS2o=";
-   };
- 
-   vendorHash = "sha256-8I4yTzLAL7E0ozHcBZDNsJLHkTh+SjT0SjDSECGRYIc=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406408`
+Commit: `9615b76f62b00c9a44a08f914bd1f006c26e6b2c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uxplay

@@ -1,13 +1,13 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.spatialgeometry: init at 1.1.0; python3Packages.swift-sim: init at 1.1.0; python3Packages.roboticstoolbox-python: init at 1.1.1
-Date: Wed, 07 May 2025 06:49:57 +0000
-Message-ID: <321912.closed.1746600597@nixpkgs.nixlore.dev>
-In-Reply-To: <321912@nixpkgs.nixlore.dev>
-References: <321912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: accept fixed-point function argument
+Date: Mon, 12 May 2025 21:51:00 +0000
+Message-ID: <321791.closed.1747086660@nixpkgs.nixlore.dev>
+In-Reply-To: <321791@nixpkgs.nixlore.dev>
+References: <321791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321912
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321791
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

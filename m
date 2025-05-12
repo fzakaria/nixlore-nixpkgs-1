@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: fix patsh cross patching
-Date: Sun, 11 May 2025 23:51:04 +0000
-Message-ID: <403184.c2870292360@nixpkgs.nixlore.dev>
-In-Reply-To: <403184@nixpkgs.nixlore.dev>
-References: <403184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygit2: 1.17.0 -> 1.18.0
+Date: Mon, 12 May 2025 00:03:28 +0000
+Message-ID: <403528.closed.1747008208@nixpkgs.nixlore.dev>
+In-Reply-To: <403528@nixpkgs.nixlore.dev>
+References: <403528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403184#issuecomment-2870292360
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403528
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test sx
+Closed without merging.

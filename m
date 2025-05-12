@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoind: static build should work again on linux
-Date: Mon, 12 May 2025 10:09:42 +0000
-Message-ID: <406294.merged.1747044582@nixpkgs.nixlore.dev>
-In-Reply-To: <406294@nixpkgs.nixlore.dev>
-References: <406294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/ollama: Fix systemd service doesn't use AMD GPU
+Date: Mon, 12 May 2025 10:12:45 +0000
+Message-ID: <406411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406294
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38f4d3e9c97065c78418b9b1c1c8504aaf877a2b.
+Bot-based backport to `release-24.11`, triggered by a label in #405857.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406411
+base-commit: 40909cce0f2c3346ded03302b86228d8b292b9ce

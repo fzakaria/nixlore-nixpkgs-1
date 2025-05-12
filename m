@@ -1,15 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.4.15.2787 -> 0.4.16.2793
-Date: Mon, 12 May 2025 17:06:41 +0000
-Message-ID: <406399.c2873331909@nixpkgs.nixlore.dev>
-In-Reply-To: <406399@nixpkgs.nixlore.dev>
-References: <406399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torzu: drop
+Date: Mon, 12 May 2025 17:06:46 +0000
+Message-ID: <406445.c2873332114@nixpkgs.nixlore.dev>
+In-Reply-To: <406445@nixpkgs.nixlore.dev>
+References: <406445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406399#issuecomment-2873331909
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406445#issuecomment-2873332114
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@liberodark 
+
+> no valid reason was given
+
+I think the reasons given are plenty valid.
+
+> Could you shed some light on this perhaps?
+
+Sure. Nintendo is taking down and going after all Yuzu (adjacent) software. Torzu itself gets taken down all the time to the point they don't want a clearnet website. Just taking the software and putting a copy somewhere paints a massive target on your back, which nixpkgs should avoid. The risk itself is simply not worth it for nixpkgs as a whole.
+
+If you want to have the software you can keep it out-of-tree, and do with it as you please.

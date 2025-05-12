@@ -1,28 +1,15 @@
-From: "magthe" <magthe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `haskellPackages.postgresql-libpq-configure`
-Date: Sat, 10 May 2025 04:27:43 +0000
-Message-ID: <370138.c2868339091@nixpkgs.nixlore.dev>
-In-Reply-To: <370138@nixpkgs.nixlore.dev>
-References: <370138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boost: Split python module into separate derivation
+Date: Mon, 12 May 2025 13:16:06 +0000
+Message-ID: <370251.c2872539461@nixpkgs.nixlore.dev>
+In-Reply-To: <370251@nixpkgs.nixlore.dev>
+References: <370251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370138#issuecomment-2868339091
-X-GitHub-Login: magthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370251#issuecomment-2872539461
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those of us who aren't using master I've gotten it to build by making an overlay that ensures both `pkg-config` and `postgresql` is available at build time:
-
-```
-postgresql-libpq-configure = (hl.dontCheck
-  (oldpkgs.callHackageDirect {
-    pkg = "postgresql-libpq-configure";
-    ver = "0.10.0.1";
-    sha256 =
-      "sha256-gjkUAX4XVMFcNOqtltzM1HsevgtRg4x4Hd/mVq4ZOp8=";
-  } { })).overrideAttrs (finalAttrs: prevAttrs: {
-    nativeBuildInputs = prevAttrs.nativeBuildInputs
-      ++ [ prev.pkg-config prev.postgresql ];
-  });
-```
+I do not know if this falls under a potential breaking change and we still can merge it for the release.

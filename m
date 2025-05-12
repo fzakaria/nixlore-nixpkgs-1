@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ko: 0.17.1 -> 0.18.0
-Date: Mon, 12 May 2025 21:08:39 +0000
-Message-ID: <406571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ko: 0.17.1 -> 0.18.0
+Date: Mon, 12 May 2025 21:08:40 +0000
+Message-ID: <406571.patch.6b587b1623d8@nixpkgs.nixlore.dev>
+In-Reply-To: <406571@nixpkgs.nixlore.dev>
+References: <406571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406571/commits/6b587b1623d80807514d809199cc7758de7851f1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ko-build/ko/compare/refs/tags/v0.17.1...refs/tags/v0.18.0
 
 Changelog: https://github.com/ko-build/ko/releases/tag/v0.18.0
-
-Closing https://github.com/NixOS/nixpkgs/issues/406541
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ko/ko/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406571
-base-commit: e108f7b9b358129d39acc4d700940e8226e3df02
+diff --git a/pkgs/by-name/ko/ko/package.nix b/pkgs/by-name/ko/ko/package.nix
+index 0ad274bba87b..4f366d7b20a9 100644
+--- a/pkgs/by-name/ko/ko/package.nix
++++ b/pkgs/by-name/ko/ko/package.nix
+@@ -1,24 +1,23 @@
+ {
+   lib,
+-  # broken with go 1.24 for some reason
+-  buildGo123Module,
++  buildGoModule,
+   fetchFromGitHub,
+   gitMinimal,
+   installShellFiles,
+ }:
+ 
+-buildGo123Module rec {
++buildGoModule rec {
+   pname = "ko";
+-  version = "0.17.1";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ko-build";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-OQtYyokARrjaf0MWQ0sMqJPb+C5pRkKFumAmtxS4SBo=";
++    hash = "sha256-fAdogzNCuz8vHWF1UOFmDKSRXbNvY5knKIhfJzXNGzw=";
+   };
+ 
+-  vendorHash = "sha256-YQggwX6fUsfZMM+GdgeNAIHkfX84FMF84xHsP/SNiS4=";
++  vendorHash = "sha256-R+vGG2u/unXffD/9Aq065zR7Xq9KEWZl4llYFxR0HLU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

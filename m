@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php84Extensions.blackfire: available on linux system
-Date: Mon, 12 May 2025 13:42:51 +0000
-Message-ID: <399748.c2872633348@nixpkgs.nixlore.dev>
-In-Reply-To: <399748@nixpkgs.nixlore.dev>
-References: <399748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluejay: init at 1.0.2
+Date: Mon, 12 May 2025 22:08:52 +0000
+Message-ID: <399921.c2874313153@nixpkgs.nixlore.dev>
+In-Reply-To: <399921@nixpkgs.nixlore.dev>
+References: <399921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399748#issuecomment-2872633348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399921#issuecomment-2874313153
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-399748-to-release-24.11 origin/release-24.11
-cd .worktree/backport-399748-to-release-24.11
-git switch --create backport-399748-to-release-24.11
-git cherry-pick -x 29b535c2fc17b76df663ac3dbaf22325e8d1425a
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5469

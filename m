@@ -1,38 +1,23 @@
-From: "Brian McGee" <brian@bmcgee.ie>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-facter: 0.3.2 -> 0.4.0
-Date: Mon, 12 May 2025 13:44:55 +0000
-Message-ID: <406460.patch.22c7f2157bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <406460@nixpkgs.nixlore.dev>
-References: <406460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torzu: drop
+Date: Mon, 12 May 2025 13:45:36 +0000
+Message-ID: <406445.r2833292872@nixpkgs.nixlore.dev>
+In-Reply-To: <406445@nixpkgs.nixlore.dev>
+References: <406445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406460/commits/22c7f2157bfcc48076fba75019308ade228bb408
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406445#pullrequestreview-2833292872
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-facter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nixos-facter/package.nix b/pkgs/by-name/ni/nixos-facter/package.nix
-index 91b9c2588009..f762d2f78a22 100644
---- a/pkgs/by-name/ni/nixos-facter/package.nix
-+++ b/pkgs/by-name/ni/nixos-facter/package.nix
-@@ -23,13 +23,13 @@ let
- in
- buildGoModule rec {
-   pname = "nixos-facter";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "numtide";
-     repo = "nixos-facter";
-     rev = "v${version}";
--    hash = "sha256-QD9b3r91ukGbAg+ZWj9cdBsXb6pl3wlVgEY3zF+tDQI=";
-+    hash = "sha256-SuD6FTyCGT+H5uEPkPmBSI00R87weAoO5xZHPJElSu8=";
-   };
- 
-   vendorHash = "sha256-A7ZuY8Gc/a0Y8O6UG2WHWxptHstJOxi4n9F8TY6zqiw=";
+It looks like we switched to a fork opened by the PR author in https://github.com/NixOS/nixpkgs/pull/388823 without any review scrutiny. Even [that fork’s readme](https://git.ynh.ovh/liberodark/torzu/src/commit/eaa9c9e3a46eb5099193b11d620ddfe96b6aec83/README.md) says:
+
+> A lot of fake Torzu websites have popped up. These are not mine. **This project will not have a clearnet website for the foreseeable future!** I highly advice against downloading anything from these websites, specially if their intention is clearly to make money through advertisements.
+
+Regardless of the Nintendo side of it, I don’t think we can support packages without canonical clearnet upstreams in Nixpkgs, at least in the absence of a `fetchtor` or something. I agree that we probably shouldn’t package at least this specific software.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

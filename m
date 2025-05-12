@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ojsef39" <ojsef39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update dblsaiko
-Date: Mon, 12 May 2025 18:04:23 +0000
-Message-ID: <405405.merged.1747073063@nixpkgs.nixlore.dev>
-In-Reply-To: <405405@nixpkgs.nixlore.dev>
-References: <405405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 39.264.0 -> 40.14.4
+Date: Mon, 12 May 2025 18:06:01 +0000
+Message-ID: <405395.c2873501226@nixpkgs.nixlore.dev>
+In-Reply-To: <405395@nixpkgs.nixlore.dev>
+References: <405395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405405
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405395#issuecomment-2873501226
+X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c40e81b38a7ebb5e53073a3c57dca12048e5edb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405395 --package renovate`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- renovate

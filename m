@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.amazonwebservices.amazon-q-vscode: init at 1.66.0
-Date: Mon, 12 May 2025 14:00:57 +0000
-Message-ID: <406449.merged.1747058457@nixpkgs.nixlore.dev>
-In-Reply-To: <406449@nixpkgs.nixlore.dev>
-References: <406449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows/eval: remove attrs step
+Date: Mon, 12 May 2025 14:02:19 +0000
+Message-ID: <406266.merged.1747058539@nixpkgs.nixlore.dev>
+In-Reply-To: <406266@nixpkgs.nixlore.dev>
+References: <406266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406449
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406266
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b1b1119b478c016b6705da306c19fb1ca8beaa1.
+Merged into master as 9aa8cd8dc4fc7e7fa16eb3a9965b0a99628b5588.

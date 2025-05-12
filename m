@@ -1,27 +1,30 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
-Date: Mon, 12 May 2025 07:54:22 +0000
-Message-ID: <401159.rc2084052827@nixpkgs.nixlore.dev>
-In-Reply-To: <401159.rc2067414030@nixpkgs.nixlore.dev>
-References: <401159@nixpkgs.nixlore.dev> <401159.rc2067414030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixosTests: fix some eval errors and warnings
+Date: Mon, 12 May 2025 09:45:54 +0000
+Message-ID: <401553.rc2084284818@nixpkgs.nixlore.dev>
+In-Reply-To: <401553.rc2072861817@nixpkgs.nixlore.dev>
+References: <401553@nixpkgs.nixlore.dev> <401553.rc2072861817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#discussion_r2084052827
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401553#discussion_r2084284818
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -32,45 +67,32 @@ in
+> diff --git a/nixos/tests/vm-variant.nix b/nixos/tests/vm-variant.nix
+> @@ -6,12 +6,13 @@ let
 > [...]
-> +          xdg-user-dirs
-> +        ]
-> +        ++ lib.optionals config.services.flatpak.enable [
-> +          # User may have Flatpaks enabled but might not want the `cosmic-store` package.
-> +          cosmic-store
-> +        ]
-> +      )
-> +    ) config.environment.cosmic.excludePackages;
+> +    system = pkgs.stdenv.hostPlatform.system;
+>      modules = [
+>        {
+>          system.stateVersion = "25.05";
+>          fileSystems."/".device = "/dev/null";
+>          boot.loader.grub.device = "nodev";
+> -        nixpkgs.hostPlatform = pkgs.system;
+> +        nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform.system;
 
-I think you're currently thinking a use case exists where one currently does not. If/when a valid substitute for `cosmic-panel` exists, we can always make this not error.
+Got it, thank you. Marked my suggestion with a little :-1: in agreement.
+I feel like we should probably fix that problem at some point. A suggestion like mine is rather tempting in any case.
+
+The `vm-variant.nix` module is about `nixos-rebuild build-vm`. This line only affects the file it's in, not the whole test suite, so we should be good.

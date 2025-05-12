@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clazy: 1.13 -> 1.14
-Date: Mon, 12 May 2025 16:26:47 +0000
-Message-ID: <406494.patch.db170a9c623d@nixpkgs.nixlore.dev>
-In-Reply-To: <406494@nixpkgs.nixlore.dev>
-References: <406494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/eval: use xargs' native early termination feature
+Date: Mon, 12 May 2025 16:27:54 +0000
+Message-ID: <406495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406494/commits/db170a9c623dc81a7fe38c10ad2f23c18f0e74bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406495
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/clazy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`xargs` terminates iteration if any of the spawned processes exits with a status of 255, so let's use that instead of `kill $PPID`.
 
-diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
-index 6b355d4493b0..cf1997015ec4 100644
---- a/pkgs/development/tools/analysis/clazy/default.nix
-+++ b/pkgs/development/tools/analysis/clazy/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clazy";
--  version = "1.13";
-+  version = "1.14";
- 
-   src = fetchFromGitHub {
-     owner = "KDE";
-     repo = "clazy";
-     tag = finalAttrs.version;
--    hash = "sha256-cNckRQ3+9HjJ1xYIDkosEP7K66+G0J3K9wt4OWLokLs=";
-+    hash = "sha256-t1j/MrKD8ocmhbFtWz6BJUbPSCSWjlRmuYnsPhHWgAM=";
-   };
- 
-   buildInputs = [
+(Note: the `kill $PPID` behavior may be different between Linux and macOS, but on the latter it doesn't abort all eval processes, instead waiting for the others to complete.)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406495
+base-commit: 8ae4c6fdd64488377db6f3bab2ed98de820ef3fe

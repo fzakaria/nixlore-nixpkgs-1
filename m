@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mkdocs-git-revision-date-localized-plugin: 1.3.0 -> 1.4.5
-Date: Mon, 12 May 2025 00:05:15 +0000
-Message-ID: <394276.closed.1747008315@nixpkgs.nixlore.dev>
-In-Reply-To: <394276@nixpkgs.nixlore.dev>
-References: <394276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-homewizard-energy: 8.3.2 -> 9.0.0
+Date: Mon, 12 May 2025 00:05:17 +0000
+Message-ID: <394232.closed.1747008317@nixpkgs.nixlore.dev>
+In-Reply-To: <394232@nixpkgs.nixlore.dev>
+References: <394232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394232
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

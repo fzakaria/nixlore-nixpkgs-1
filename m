@@ -1,103 +1,49 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ezstream: clean & fix on darwin
-Date: Mon, 12 May 2025 23:20:21 +0000
-Message-ID: <406610.patch.f8585fb65537@nixpkgs.nixlore.dev>
-In-Reply-To: <406610@nixpkgs.nixlore.dev>
-References: <406610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heimdall{,-gui}: modernize and update
+Date: Mon, 12 May 2025 23:21:32 +0000
+Message-ID: <406611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406610/commits/f8585fb65537173761778e93b32cb8c9420efbb7
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406611
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ez/ezstream/package.nix | 48 +++++++++++++++++++---------
- 1 file changed, 33 insertions(+), 15 deletions(-)
+~~completely untested and the darwin conditions have been setup blindly since I don't have any darwin machine. Will test with few devices that I have once I have time.~~
 
-diff --git a/pkgs/by-name/ez/ezstream/package.nix b/pkgs/by-name/ez/ezstream/package.nix
-index 5ea87bb73e51..02b6ceba1e4c 100644
---- a/pkgs/by-name/ez/ezstream/package.nix
-+++ b/pkgs/by-name/ez/ezstream/package.nix
-@@ -2,38 +2,56 @@
-   lib,
-   stdenv,
-   fetchurl,
--  check,
-+
-+  # nativeBuildInputs
-+  pkg-config,
-+
-+  # buildInputs
-   libiconv,
-   libshout,
--  taglib,
-   libxml2,
--  pkg-config,
-+  taglib,
-+
-+  # checkInputs
-+  check,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ezstream";
-   version = "1.0.2";
- 
-   src = fetchurl {
--    url = "https://ftp.osuosl.org/pub/xiph/releases/ezstream/${pname}-${version}.tar.gz";
-+    url = "https://ftp.osuosl.org/pub/xiph/releases/ezstream/ezstream-${finalAttrs.version}.tar.gz";
-     hash = "sha256-Ed6Jf0ValbpYVGvc1AqV072mmGbsX3h5qDsCQSbFTCo=";
-   };
- 
--  checkInputs = [
--    check
--  ];
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace src/playlist.c \
-+      --replace-fail "#include <sys/stat.h>" $'#include <stddef.h>\n#include <sys/stat.h>'
-+    substituteInPlace tests/Makefile.am \
-+      --replace-fail "check_playlist " ""
-+    substituteInPlace tests/check_mdata.c \
-+      --replace-fail 'ck_assert_int_eq(mdata_run_program(md, SRCDIR "/test-meta03-huge.sh"), 0);' ""
-+  '';
-+
-+  nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    check
-     libiconv
-     libshout
--    taglib
-     libxml2
-+    check
-+    taglib
-+  ];
-+
-+  checkInputs = [
-+    check
-   ];
--  nativeBuildInputs = [ pkg-config ];
- 
-   doCheck = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Command line source client for Icecast media streaming servers";
-     longDescription = ''
-       Ezstream is a command line source client for Icecast media
-@@ -45,8 +63,8 @@ stdenv.mkDerivation rec {
-       very little CPU resources.
-     '';
-     homepage = "https://icecast.org/ezstream/";
--    license = licenses.gpl2Only;
--    maintainers = [ maintainers.barrucadu ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.barrucadu ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+fixes #393181
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406611
+base-commit: b944afb346bd59b6810ea26850fa988ccb7f6f69

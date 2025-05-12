@@ -1,50 +1,88 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "hustlerone" <nine-ball@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/limine: tidy up the boot menu
-Date: Mon, 12 May 2025 11:00:45 +0000
-Message-ID: <406421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/limine: tidy up the boot menu
+Date: Mon, 12 May 2025 11:00:46 +0000
+Message-ID: <406421.patch.93b46ea3b33f@nixpkgs.nixlore.dev>
+In-Reply-To: <406421@nixpkgs.nixlore.dev>
+References: <406421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406421/commits/93b46ea3b33f7db26eb7085f364fbe8d376a7c32
 X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR aims at de-cluttering the menu for users that use specialisations. In case a generation has more than 0 specialisations, it and its specialisations will be nested inside a tab.
-
-This is what it currently looks like:
-![image](https://github.com/user-attachments/assets/1025aae5-bd35-4fcb-ba98-170c23c47373)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../boot/loader/limine/limine-install.py      | 34 +++++++++++++++----
+ 1 file changed, 28 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406421
-base-commit: ef3fb8b6300b56c9046296d892e9e317f4b39e64
+diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+index 9279db7f58f0..2ff3ce206d77 100644
+--- a/nixos/modules/system/boot/loader/limine/limine-install.py
++++ b/nixos/modules/system/boot/loader/limine/limine-install.py
+@@ -168,14 +168,29 @@ def config_entry(levels: int, bootspec: BootSpec, label: str, time: str) -> str:
+     return entry
+ 
+ 
+-def generate_config_entry(profile: str, gen: str) -> str:
++def generate_config_entry(profile: str, gen: str, special: bool) -> str:
+     time = datetime.datetime.fromtimestamp(os.stat(get_system_path(profile,gen), follow_symlinks=False).st_mtime).strftime("%F %H:%M:%S")
+     boot_json = json.load(open(os.path.join(get_system_path(profile, gen), 'boot.json'), 'r'))
+     boot_spec = bootjson_to_bootspec(boot_json)
+ 
+-    entry = config_entry(2, boot_spec, f'Generation {gen}', time)
+-    for spec, spec_boot_spec in boot_spec.specialisations.items():
+-        entry += config_entry(2, spec_boot_spec, f'Generation {gen}, Specialisation {spec}', str(time))
++    specialisation_list = boot_spec.specialisations.items()
++    depth = 2
++    entry = ""
++
++    if len(specialisation_list) > 0:
++        depth += 1
++        entry += '/' * (depth-1)
++
++        if special:
++            entry += '+'
++
++        entry += f'Generation {gen}' + '\n'
++        entry += config_entry(depth, boot_spec, f'Default', str(time))
++    else:
++        entry += config_entry(depth, boot_spec, f'Generation {gen}', str(time))
++
++    for spec, spec_boot_spec in specialisation_list:
++        entry += config_entry(depth, spec_boot_spec, f'{spec}', str(time))
+     return entry
+ 
+ 
+@@ -265,13 +280,17 @@ def main():
+     editor_enabled = 'yes' if config('enableEditor') else 'no'
+     hash_mismatch_panic = 'yes' if config('panicOnChecksumMismatch') else 'no'
+ 
++    last_gen = get_gens()[-1]
++    last_gen_json = json.load(open(os.path.join(get_system_path('system', last_gen), 'boot.json'), 'r'))
++    last_gen_boot_spec = bootjson_to_bootspec(last_gen_json)
++
+     config_file = config('extraConfig') + '\n'
+     config_file += textwrap.dedent(f'''
+         timeout: {timeout}
+         editor_enabled: {editor_enabled}
+         hash_mismatch_panic: {hash_mismatch_panic}
+         graphics: yes
+-        default_entry: 2
++        default_entry: {3 if len(last_gen_boot_spec.specialisations.items()) > 0 else 2}
+     ''')
+ 
+     for wallpaper in config('style', 'wallpapers'):
+@@ -303,8 +322,11 @@ def main():
+         group_name = 'default profile' if profile == 'system' else f"profile '{profile}'"
+         config_file += f'/+NixOS {group_name}\n'
+ 
++        isFirst = True
++
+         for gen in sorted(gens, key=lambda x: x, reverse=True):
+-            config_file += generate_config_entry(profile, gen)
++            config_file += generate_config_entry(profile, gen, isFirst)
++            isFirst = False
+ 
+     config_file_path = os.path.join(limine_dir, 'limine.conf')
+     config_file += '\n# NixOS boot entries end here\n\n'

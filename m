@@ -1,18 +1,24 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torzu: drop
-Date: Mon, 12 May 2025 15:43:33 +0000
-Message-ID: <406445.c2873078983@nixpkgs.nixlore.dev>
-In-Reply-To: <406445@nixpkgs.nixlore.dev>
-References: <406445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] direwolf: refactor; direwolf-unstable: init at 1.7-unstable-2025-04-29
+Date: Mon, 12 May 2025 15:46:51 +0000
+Message-ID: <406106.c2873087884@nixpkgs.nixlore.dev>
+In-Reply-To: <406106@nixpkgs.nixlore.dev>
+References: <406106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406445#issuecomment-2873078983
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406106#issuecomment-2873087884
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, sorry, but I don't really see why you want to delete my package, which is also an emulator that works very well.
-I didn't see a valid reason for this deletion; maybe I missed something.
+Actually it looks like the `-u` unicode test pattern option could be used:
 
-Best Regards
+```
+nixpkgs on  direwolf-refactor [$]
+❯ result/bin/direwolf -u
+Dire Wolf DEVELOPMENT version 1.8 D (Jan  1 1980)
+Includes optional support for:  gpsd hamlib cm108-ptt
+
+  UTF-8 test string: mañana ° Füße
+```

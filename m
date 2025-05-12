@@ -1,13 +1,13 @@
-From: "David-Kopczynski" <David-Kopczynski@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nav: 1.2.1 -> 1.3.1
-Date: Fri, 09 May 2025 00:44:33 +0000
-Message-ID: <397466.closed.1746751473@nixpkgs.nixlore.dev>
-In-Reply-To: <397466@nixpkgs.nixlore.dev>
-References: <397466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.markdownify: 0.14.1 -> 1.1.0
+Date: Mon, 12 May 2025 00:05:04 +0000
+Message-ID: <397554.closed.1747008304@nixpkgs.nixlore.dev>
+In-Reply-To: <397554@nixpkgs.nixlore.dev>
+References: <397554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397466
-X-GitHub-Login: David-Kopczynski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397554
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

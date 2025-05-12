@@ -1,47 +1,149 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaneuraou: init at 8.60
-Date: Mon, 12 May 2025 05:56:01 +0000
-Message-ID: <406363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaneuraou: init at 8.60
+Date: Mon, 12 May 2025 05:56:02 +0000
+Message-ID: <406363.patch.237f9242d070@nixpkgs.nixlore.dev>
+In-Reply-To: <406363@nixpkgs.nixlore.dev>
+References: <406363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406363/commits/237f9242d0705a8b282461cabdcc7030fc360eba
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces [YaneuraOu](https://github.com/yaneurao/YaneuraOu). It is a USI-compliant shogi engine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yaneuraou/package.nix | 124 ++++++++++++++++++++++++++
+ 1 file changed, 124 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yaneuraou/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406363
-base-commit: 264bf79d85c8735c2ed828b93c939306f3c0fbef
+diff --git a/pkgs/by-name/ya/yaneuraou/package.nix b/pkgs/by-name/ya/yaneuraou/package.nix
+new file mode 100644
+index 000000000000..f0f8280db1be
+--- /dev/null
++++ b/pkgs/by-name/ya/yaneuraou/package.nix
+@@ -0,0 +1,124 @@
++{
++  lib,
++  stdenv,
++  clangStdenv,
++  lld,
++  # Available labels: https://github.com/yaneurao/YaneuraOu/blob/59f6265cebbd4f03138091098059a881a021eefa/source/Makefile#L53-L92
++  targetLabel ?
++    with stdenv.hostPlatform;
++    if isDarwin then
++      if isAarch64 then
++        "APPLEM1"
++      else if avx2Support then
++        "APPLEAVX2"
++      else
++        "APPLESSE42"
++    else if isx86_64 then
++      if avx512Support then
++        "AVX512"
++      else if avx2Support then
++        "AVX2"
++      else if sse4_2Support then
++        "SSE42"
++      else if sse4_1Support then
++        "SSE41"
++      else if ssse3Support then
++        "SSSE3"
++      else
++        "SSE2"
++    else if isx86_32 then
++      "NO_SSE"
++    else
++      "OTHER",
++  fetchFromGitHub,
++  fetchurl,
++  _7zz,
++  nix-update-script,
++}:
++
++# Use clangStdenv instead of the default stdenv because:
++# - The upstream author treats clang++ as the primary compiler in the docs
++#   and Makefile, even though the code also builds with g++.
++# - With just stdenv the build fails on macOS, while it works out of the box
++#   with clangStdenv.
++clangStdenv.mkDerivation (finalAttrs: {
++  pname = "yaneuraou";
++  version = "8.60";
++
++  src = fetchFromGitHub {
++    owner = "yaneurao";
++    repo = "YaneuraOu";
++    tag = "v${finalAttrs.version}git";
++    hash = "sha256-1awnGCGIdeMAqAd0TWgoJr5spJo2mFBWdR3iMc2i4OM=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/source";
++
++  nativeBuildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    lld
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc # For libstdc++.so.6
++  ];
++
++  buildFlags = [
++    "TARGET_CPU=${targetLabel}"
++    "YANEURAOU_EDITION=YANEURAOU_ENGINE_NNUE"
++    "COMPILER=clang++"
++    "OBJDIR=$NIX_BUILD_TOP/obj"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/bin"
++    mv ./YaneuraOu-by-* "$out/bin/YaneuraOu"
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    _7zz
++  ];
++  installCheckPhase =
++    let
++      nnue = fetchurl {
++        url = "https://github.com/yaneurao/YaneuraOu/releases/download/suisho5/Suisho5.7z";
++        hash = "sha256-ZzTjo9KOZ7kgbDRC9tEPFhSBODJ9/4Ecre389YH3mAk=";
++      };
++    in
++    ''
++      runHook preInstallCheck
++
++      7zz x '${nnue}'
++      usi_command="setoption name EvalDir value $PWD
++      isready
++      go byoyomi 1000
++      wait"
++      usi_output="$("$out/bin/YaneuraOu" <<< "$usi_command")"
++      [[ "$usi_output" == *'bestmove'* ]]
++
++      runHook postInstallCheck
++    '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex=^v([\\d.]+)git$"
++      ];
++    };
++  };
++
++  meta = {
++    description = "USI compliant shogi engine";
++    homepage = "https://github.com/yaneurao/YaneuraOu";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      kachick
++    ];
++    mainProgram = "YaneuraOu";
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
++  };
++})

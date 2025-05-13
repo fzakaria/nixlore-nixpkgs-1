@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.14.5-zen1 -> 6.14.6-zen1, linuxKernel.kernels.linux_lqx: 6.14.5-lqx1 -> 6.14.6-lqx1
-Date: Tue, 13 May 2025 10:33:32 +0000
-Message-ID: <405801.c2875949818@nixpkgs.nixlore.dev>
-In-Reply-To: <405801@nixpkgs.nixlore.dev>
-References: <405801@nixpkgs.nixlore.dev>
+Subject: Re: rustc: missing standard library documentation
+Date: Tue, 13 May 2025 11:07:37 +0000
+Message-ID: <405914.c2876052498@nixpkgs.nixlore.dev>
+In-Reply-To: <405914@nixpkgs.nixlore.dev>
+References: <405914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405801#issuecomment-2875949818
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405914#issuecomment-2876052498
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #406731
+Sounds good to me.

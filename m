@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-authentication-service: migrate to finalAttrs
-Date: Tue, 13 May 2025 10:04:20 +0000
-Message-ID: <406697.merged.1747130660@nixpkgs.nixlore.dev>
-In-Reply-To: <406697@nixpkgs.nixlore.dev>
-References: <406697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sonarsource.sonarlint-vscode: 4.21.0 -> 4.22.0
+Date: Tue, 13 May 2025 10:04:39 +0000
+Message-ID: <406696.merged.1747130679@nixpkgs.nixlore.dev>
+In-Reply-To: <406696@nixpkgs.nixlore.dev>
+References: <406696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406696
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f4ed032f1d0f6b52a5dd7fc938686a06b20ec6e.
+Merged into master as a370be6accf8e334b8b4e2864ad869349b518642.

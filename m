@@ -1,29 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Tue, 13 May 2025 08:49:14 +0000
-Message-ID: <402198.rc2086281167@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.patch.e9b2edb49163@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.patch.e9b2edb49163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.{idea,pycharm}-community-src: 2024.3.1.1 -> 2025.1.1.1, refactor
+Date: Tue, 13 May 2025 11:52:09 +0000
+Message-ID: <402057.rc2086635818@nixpkgs.nixlore.dev>
+In-Reply-To: <402057.patch.729618a9b8db@nixpkgs.nixlore.dev>
+References: <402057@nixpkgs.nixlore.dev> <402057.patch.729618a9b8db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2086281167
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402057#discussion_r2086635818
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-flags.nix b/pkgs/os-specific/linux/kernel/common-flags.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
+> @@ -30,16 +30,27 @@
 > [...]
-> +  buildPackages,
-> +  extraMakeFlags ? [ ],
-> +}:
-> +# Absolute paths for compilers avoid any PATH-clobbering issues.
-> +[
-> +  "CC=${
-> +    if stdenv.cc.isClang then
-> +      lib.getExe' stdenv.cc.cc "clang"
+> -      url = oldAttrs.src.url;
+> -      sha256 = "sha256-A1LApFvSL4D2sm5IXNBNqAR7ql3lSGUoH7n4mkp7zyo=";
+> +      url = "https://cache-redirector.jetbrains.com/maven.pkg.jetbrains.space/kotlin/p/kotlin/kotlin-ide-plugin-dependencies/org/jetbrains/kotlin/kotlin-dist-for-ide/${version}/kotlin-dist-for-ide-${version}.jar";
+> +      sha256 = kotlinc.hash;
+>      };
+> -  });
+> +
+> +    unpackPhase = ''
 
-I was about to ask what this is about then I found https://github.com/NixOS/nixpkgs/pull/390631/commits/fbc5923fb30c7e1957a729f19f22968083fb473f.
-
-Can you add the reasoning as comment here, please? Because without the necessary context the condition here looks pretty weird :D
+Why is this change needed?

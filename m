@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readeck: 0.17.1 -> 0.18.2
-Date: Tue, 13 May 2025 15:10:09 +0000
-Message-ID: <405276.c2876919652@nixpkgs.nixlore.dev>
-In-Reply-To: <405276@nixpkgs.nixlore.dev>
-References: <405276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ec2-instance-selector: init at 3.1.1
+Date: Tue, 13 May 2025 15:10:37 +0000
+Message-ID: <405319.c2876921260@nixpkgs.nixlore.dev>
+In-Reply-To: <405319@nixpkgs.nixlore.dev>
+References: <405319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405276#issuecomment-2876919652
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405319#issuecomment-2876921260
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS module fixed.
+seems like the versionCheckHook won't work here, you can remove it

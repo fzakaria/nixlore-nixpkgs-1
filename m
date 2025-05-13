@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-05-10
-Date: Tue, 13 May 2025 05:21:36 +0000
-Message-ID: <405828.merged.1747113696@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 05:22:28 +0000
+Message-ID: <405828.c2875083079@nixpkgs.nixlore.dev>
 In-Reply-To: <405828@nixpkgs.nixlore.dev>
 References: <405828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405828
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405828#issuecomment-2875083079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d82f8004dff82c45450f7297462d23a4d270d9ff.
+Successfully created backport PR for `release-24.11`:
+- #406665

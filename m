@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling: 2.31.1 -> 2.31.2
-Date: Tue, 13 May 2025 18:21:07 +0000
-Message-ID: <406796.merged.1747160467@nixpkgs.nixlore.dev>
-In-Reply-To: <406796@nixpkgs.nixlore.dev>
-References: <406796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_11_0.autoAddCudaCompatRunpath.libcudaPath: fix the eval
+Date: Tue, 13 May 2025 18:22:37 +0000
+Message-ID: <406668.c2877538910@nixpkgs.nixlore.dev>
+In-Reply-To: <406668@nixpkgs.nixlore.dev>
+References: <406668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406796
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406668#issuecomment-2877538910
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f03c4d8bae923dfb64a9da6033ba815aa8d0c1c.
+@trofi If I may ask, how did you even find this if you're not just blanket evaling everything while allowing broken and unsupported platforms?

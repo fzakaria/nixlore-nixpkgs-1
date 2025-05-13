@@ -1,16 +1,19 @@
-From: "janTatesa" <janTatesa@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Window managers should be wrapped with dbus-run-session
-Date: Tue, 13 May 2025 13:50:57 +0000
-Message-ID: <406755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: 21.0.4 -> 21.0.6, jetbrains.jcef: 867 -> 1014
+Date: Tue, 13 May 2025 13:53:07 +0000
+Message-ID: <406654.r2836882269@nixpkgs.nixlore.dev>
+In-Reply-To: <406654@nixpkgs.nixlore.dev>
+References: <406654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406755
-X-GitHub-Login: janTatesa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406654#pullrequestreview-2836882269
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A while ago I had an issue with opening links https://discourse.nixos.org/t/some-apps-such-as-gtk-apps-cannot-open-links-in-browser-even-though-xdg-open-works/59698. Later I heard several other people have a similar issue and I think that there is no reason why sway and other wms shouldn't be ran with dbus by default
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/406755
+LGTM. Thanks!
+
+Reviewed-by: aoli-al <aoli-al@users.noreply.github.com>

@@ -1,22 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] argocd: 2.14.10 -> 2.14.11
-Date: Mon, 12 May 2025 21:44:58 +0000
-Message-ID: <402029.rc2085584198@nixpkgs.nixlore.dev>
-In-Reply-To: <402029.rc2072566783@nixpkgs.nixlore.dev>
-References: <402029@nixpkgs.nixlore.dev> <402029.rc2072566783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-lasuite: init at 0.0.9
+Date: Tue, 13 May 2025 00:22:59 +0000
+Message-ID: <401770.c2874639734@nixpkgs.nixlore.dev>
+In-Reply-To: <401770@nixpkgs.nixlore.dev>
+References: <401770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402029#discussion_r2085584198
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401770#issuecomment-2874639734
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
-> @@ -27,6 +28,7 @@ buildGoModule rec {
->    ldflags =
->      let
->        package_url = "github.com/argoproj/argo-cd/v2/common";
-> +      kubectl_version = builtins.getEnv "KUBECTL_VERSION";
-
-thank you :) yeah I'd say that will do it
+Please update to 0.0.8 so we get Python 3.13 support.

@@ -1,41 +1,17 @@
-From: "nani8ot" <github@wiedemer.xyz>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-mpv-shim: fix discord rich presence by adding dependencie
-Date: Tue, 13 May 2025 22:13:39 +0000
-Message-ID: <406879.patch.d28c7f6a01bb@nixpkgs.nixlore.dev>
-In-Reply-To: <406879@nixpkgs.nixlore.dev>
-References: <406879@nixpkgs.nixlore.dev>
+Subject: Re: gtk4: Fails to cross compile
+Date: Tue, 13 May 2025 22:14:28 +0000
+Message-ID: <406813.c2878083414@nixpkgs.nixlore.dev>
+In-Reply-To: <406813@nixpkgs.nixlore.dev>
+References: <406813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406879/commits/d28c7f6a01bb3ff75238a8f8272047d3d30a6ea5
-X-GitHub-Login: nani8ot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406813#issuecomment-2878083414
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pypresence is required for jellyfin-mpv-shim's Discord Rich Presence to work.
----
- pkgs/applications/video/jellyfin-mpv-shim/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> I would probably suggest having `zint` not build the Qt GUI, since there are no consumers in Nixpkgs, and then creating separate `zint-qt` package that would build it.
 
-diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-index 5fe8e8be2f25..4b70074b29f0 100644
---- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-+++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-@@ -15,6 +15,7 @@
-   pywebview,
-   tkinter,
-   wrapGAppsHook3,
-+  pypresence,
- }:
- 
- buildPythonApplication rec {
-@@ -45,6 +46,9 @@ buildPythonApplication rec {
-     # display_mirror dependencies
-     jinja2
-     pywebview
-+    
-+    # discord rich presence dependencie
-+    pypresence
-   ];
- 
-   # override $HOME directory:
+Yeah, I can do that. Any ideas on how existing zint Qt frontend users should get notified about this change? Just leaving the `zint` attribute without certian expected binaries sounds like a big breakage. Will a release notes entry be sufficient? Will this land in 25.05 or 25.11?

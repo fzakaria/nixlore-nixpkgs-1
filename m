@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot-mono: Couldn't find a valid ICU package installed on the system
-Date: Tue, 13 May 2025 17:21:13 +0000
-Message-ID: <393332.c2877368525@nixpkgs.nixlore.dev>
-In-Reply-To: <393332@nixpkgs.nixlore.dev>
-References: <393332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-openrouter: add acruru as maintainer
+Date: Tue, 13 May 2025 19:26:35 +0000
+Message-ID: <393231.c2877701190@nixpkgs.nixlore.dev>
+In-Reply-To: <393231@nixpkgs.nixlore.dev>
+References: <393231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393332#issuecomment-2877368525
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393231#issuecomment-2877701190
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vasilevp could this be caused by graphics drivers using a mismatched libc as with the case above?
-
-If you share the `LD_DEBUG=files` log we could probably tell.
+Thanks for the PR, would love to see this merged!

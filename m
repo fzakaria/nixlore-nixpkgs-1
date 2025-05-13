@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam26Packages.elvis-erlang: 4.0.0 -> 4.1.1
-Date: Tue, 13 May 2025 11:55:40 +0000
-Message-ID: <406677.c2876211283@nixpkgs.nixlore.dev>
-In-Reply-To: <406677@nixpkgs.nixlore.dev>
-References: <406677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krillinai: 1.1.4 -> 1.1.5
+Date: Tue, 13 May 2025 11:55:43 +0000
+Message-ID: <406667.merged.1747137343@nixpkgs.nixlore.dev>
+In-Reply-To: <406667@nixpkgs.nixlore.dev>
+References: <406667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406677#issuecomment-2876211283
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406667
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't have OTP 24 and this seems to be a compatibility release.
+Merged into master as 5f296019ea247f59f91bd06a02ea44691b8775c2.

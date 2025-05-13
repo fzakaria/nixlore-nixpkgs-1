@@ -1,17 +1,69 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buck2: unstable-2025-01-02 -> unstable-2025-05-06
+Subject: [PATCH 1/2] nightlight: init
 Date: Tue, 13 May 2025 16:34:30 +0000
-Message-ID: <406786.r2837448125@nixpkgs.nixlore.dev>
-In-Reply-To: <406786@nixpkgs.nixlore.dev>
-References: <406786@nixpkgs.nixlore.dev>
+Message-ID: <406792.patch.c53f219b53e2@nixpkgs.nixlore.dev>
+In-Reply-To: <406792@nixpkgs.nixlore.dev>
+References: <406792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406786#pullrequestreview-2837448125
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406792/commits/c53f219b53e2ca6c806500ed33b4cf67f0e7480e
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nightlight cargo hash added.
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+suggested changes
+
+sri hash change, remove unnecessary wrapper
+---
+ pkgs/by-name/ni/nightlight/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nightlight/package.nix
+
+diff --git a/pkgs/by-name/ni/nightlight/package.nix b/pkgs/by-name/ni/nightlight/package.nix
+new file mode 100644
+index 000000000000..187d99965d2e
+--- /dev/null
++++ b/pkgs/by-name/ni/nightlight/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  makeWrapper,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "nightlight";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "smudge";
++    repo = "nightlight";
++    tag = "v${version}";
++    hash = "sha256-NOphjrqsnO5693Zw3NkX3c74I3PdJ8W6sxYwOEJ1yCU=";
++  };
++
++  useFetchCargoVendor = true;
++
++  cargoHash = "sha256-v5Oo1AxwvJs66l9CtVjO+WfwgsM16zSLT1SSnDi1kSo=";
++
++  checkFlags = [
++    "--skip=repl"
++    "--skip=printer::tests"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/smudge/nightlight";
++    description = "CLI tool for configuring Night Shift macOS";
++    maintainers = with lib.maintainers; [ aspauldingcode ];
++    platforms = lib.platforms.darwin;
++    license = lib.licenses.mit;
++    mainProgram = "nightlight";
++  };
++}

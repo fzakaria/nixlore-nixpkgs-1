@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-05-10
-Date: Tue, 13 May 2025 07:47:03 +0000
-Message-ID: <405956.c2875411371@nixpkgs.nixlore.dev>
-In-Reply-To: <405956@nixpkgs.nixlore.dev>
-References: <405956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mycorrhiza: Add darwin platform; modernize
+Date: Tue, 13 May 2025 08:52:05 +0000
+Message-ID: <405826.c2875601576@nixpkgs.nixlore.dev>
+In-Reply-To: <405826@nixpkgs.nixlore.dev>
+References: <405826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405956#issuecomment-2875411371
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405826#issuecomment-2875601576
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, let's hope treesitter parsers won't break
+Thanks for reviewing, approving and merging this, @risicle, very helpful and much appreciated 🙏

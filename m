@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "atimofeev" <atimofeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootdev-cli: 1.19.0 -> 1.19.1
-Date: Tue, 13 May 2025 20:20:11 +0000
-Message-ID: <406850.patch.4321b75a4cb8@nixpkgs.nixlore.dev>
-In-Reply-To: <406850@nixpkgs.nixlore.dev>
-References: <406850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cato-client: 5.2.1.1 -> 5.4.0.1006
+Date: Tue, 13 May 2025 20:20:28 +0000
+Message-ID: <406851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406850/commits/4321b75a4cb8921cb53234fb0b489f51105036f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406851
+X-GitHub-Login: atimofeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bootdev-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://support.catonetworks.com/hc/en-us/articles/11276525937053-Summary-of-Cato-Linux-Client-Releases
 
-diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
-index a798a8854916..780f40250026 100644
---- a/pkgs/by-name/bo/bootdev-cli/package.nix
-+++ b/pkgs/by-name/bo/bootdev-cli/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "bootdev-cli";
--  version = "1.19.0";
-+  version = "1.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "bootdotdev";
-     repo = "bootdev";
-     tag = "v${version}";
--    hash = "sha256-5S4XjqajX1Y9XKxfWFDeFVC2d14/C9fo6zytbwXuW7E=";
-+    hash = "sha256-cAVCTA4SZdD3QVgbSbha860fExq1swWnJjpWKpfHP2Q=";
-   };
- 
-   vendorHash = "sha256-jhRoPXgfntDauInD+F7koCaJlX4XDj+jQSe/uEEYIMM=";
+Haven't tested this by patching upstream branch, but been running exact copy of the package in my config (24.11), as it was only recently merged in #339533.
+
+Although official release notes are missing `5.4.*` release altogether, I've been using `5.4.0.1006` for more than a month at this point without issues.
+
+Got this version id from cato-client cli, as it was trying to upgrade upon connection attempt.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406851
+base-commit: 26a82c12dd25cf71e2575c8672f360be995227f1

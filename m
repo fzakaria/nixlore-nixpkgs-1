@@ -1,57 +1,99 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "0xf61" <0xf61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: default withCoreText to true on darwin
-Date: Tue, 13 May 2025 17:15:38 +0000
-Message-ID: <406734.c2877342873@nixpkgs.nixlore.dev>
-In-Reply-To: <406734@nixpkgs.nixlore.dev>
-References: <406734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.23.7 -> 1.23.8
+Date: Tue, 13 May 2025 17:15:55 +0000
+Message-ID: <406754.c2877344020@nixpkgs.nixlore.dev>
+In-Reply-To: <406754@nixpkgs.nixlore.dev>
+References: <406754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406734#issuecomment-2877342873
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406754#issuecomment-2877344020
+X-GitHub-Login: 0xf61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 406734`
+Command: `nixpkgs-review pr 406754`
+
+Logs: https://github.com/0xf61/nixpkgs-review-gha/actions/runs/15002319680
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-406754-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://cachixfornix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  cachixfornix.cachix.org-1:CN3Rm7iBM+QgZkAy7U9vJ65NGthr7neAeQkRzqzWZZk=
+  ' \
+  /nix/store/f7akiwn4hs7xm13ks4srhm6icgk3l20j-gitea-1.23.8 \
+  /nix/store/flxlz40v1474bqdr6almpz1hvgynkcyd-gitea-1.23.8-data
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-406754-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://cachixfornix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  cachixfornix.cachix.org-1:CN3Rm7iBM+QgZkAy7U9vJ65NGthr7neAeQkRzqzWZZk=
+  ' \
+  /nix/store/w083z4w67xhgq63b2y7nviffb6s3yfkg-gitea-1.23.8 \
+  /nix/store/m0mmrar1vj5cfpjhs5wh4slbz8zag4ck-gitea-1.23.8-data
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-406754-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://cachixfornix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  cachixfornix.cachix.org-1:CN3Rm7iBM+QgZkAy7U9vJ65NGthr7neAeQkRzqzWZZk=
+  ' \
+  /nix/store/lb5l8n904d8dhy0wj61ngmblxwy74ljx-gitea-1.23.8 \
+  /nix/store/1cw62xfys3hrkxgps6d5fg2xdx9p0wmp-gitea-1.23.8-data
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-406754-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://cachixfornix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  cachixfornix.cachix.org-1:CN3Rm7iBM+QgZkAy7U9vJ65NGthr7neAeQkRzqzWZZk=
+  ' \
+  /nix/store/fdvw8cd2hjvi17ax3y8qchwl8bwd9cb3-gitea-1.23.8 \
+  /nix/store/hssxlm2pnjlyhlv6yynbcxp46148kppp-gitea-1.23.8-data
+```
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gitea
+- gitea.data
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux` (sandbox = true)
 
-  :fast_forward: 6 packages marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.trytond
-- python312Packages.trytond.dist
-- python313Packages.trytond
-- python313Packages.trytond.dist
-- trytond
-- trytond.dist
+- gitea
+- gitea.data
 
-  :x: 2 packages failed to build:
+---
+### `x86_64-darwin` (sandbox = true)
 
-- python313Packages.presenterm-export
-- python313Packages.presenterm-export.dist
+  :white_check_mark: 2 packages built:
 
-  :white_check_mark: 18 packages built:
+- gitea
+- gitea.data
 
-- md2pdf (python312Packages.md2pdf)
-- md2pdf.dist (python312Packages.md2pdf.dist)
-- python312Packages.dnachisel
-- python312Packages.dnachisel.dist
-- python312Packages.flametree
-- python312Packages.flametree.dist
-- python312Packages.presenterm-export
-- python312Packages.presenterm-export.dist
-- python312Packages.weasyprint
-- python312Packages.weasyprint.dist
-- python313Packages.dnachisel
-- python313Packages.dnachisel.dist
-- python313Packages.flametree
-- python313Packages.flametree.dist
-- python313Packages.md2pdf
-- python313Packages.md2pdf.dist
-- python313Packages.weasyprint
-- python313Packages.weasyprint.dist
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gitea
+- gitea.data

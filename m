@@ -1,76 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/34] cargo-crev: use `gitSetupHook`
-Date: Tue, 13 May 2025 06:13:37 +0000
-Message-ID: <406679.patch.c983c2832a7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/34] cargo-crev: use `writableTmpDirAsHomeHook`
+Date: Tue, 13 May 2025 06:13:38 +0000
+Message-ID: <406679.patch.1134c3db4767@nixpkgs.nixlore.dev>
 In-Reply-To: <406679@nixpkgs.nixlore.dev>
 References: <406679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/c983c2832a7ee2ee1513446a5b021bc71c5c3733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/1134c3db4767635e0ab5e74c6beb92941189c6cd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-crev/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/by-name/ca/cargo-crev/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-crev/package.nix b/pkgs/by-name/ca/cargo-crev/package.nix
-index 11b1a97c8724..cce283d3fcfe 100644
+index cce283d3fcfe..bd59a20dddf0 100644
 --- a/pkgs/by-name/ca/cargo-crev/package.nix
 +++ b/pkgs/by-name/ca/cargo-crev/package.nix
-@@ -9,6 +9,7 @@
-   libiconv,
+@@ -10,6 +10,7 @@
    openssl,
    gitMinimal,
-+  gitSetupHook,
+   gitSetupHook,
++  writableTmpDirAsHomeHook,
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -18,8 +19,8 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "crev-dev";
-     repo = "cargo-crev";
--    rev = "v${version}";
--    sha256 = "sha256-tuOFanGmIRQs0whXINplfHNyKBhJ1QGF+bBVxqGX/yU=";
-+    tag = "v${version}";
-+    hash = "sha256-tuOFanGmIRQs0whXINplfHNyKBhJ1QGF+bBVxqGX/yU=";
-   };
- 
+@@ -26,10 +27,6 @@ rustPlatform.buildRustPackage rec {
    useFetchCargoVendor = true;
-@@ -27,8 +28,6 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-CmDTNE0nn2BxB//3vE1ao+xnzA1JBhIQdqcQNWuIKHU=";
  
-   preCheck = ''
-     export HOME=$(mktemp -d)
--    git config --global user.name "Nixpkgs Test"
--    git config --global user.email "nobody@example.com"
-   '';
- 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
    nativeBuildInputs = [
-@@ -43,18 +42,21 @@ rustPlatform.buildRustPackage rec {
-       curl
-     ];
+     perl
+     pkg-config
+@@ -45,6 +42,7 @@ rustPlatform.buildRustPackage rec {
+   nativeCheckInputs = [
+     gitMinimal
+     gitSetupHook
++    writableTmpDirAsHomeHook
+   ];
  
--  nativeCheckInputs = [ gitMinimal ];
-+  nativeCheckInputs = [
-+    gitMinimal
-+    gitSetupHook
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Cryptographically verifiable code review system for the cargo (Rust) package manager";
-     mainProgram = "cargo-crev";
-     homepage = "https://github.com/crev-dev/cargo-crev";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       asl20
-       mit
-       mpl20
-     ];
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       b4dm4n
-       matthiasbeyer
-     ];
+   meta = {

@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.hdf5plugin: 5.0.0 -> 5.1.0
-Date: Tue, 13 May 2025 08:53:26 +0000
-Message-ID: <406712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.hdf5plugin: 5.0.0 -> 5.1.0
+Date: Tue, 13 May 2025 08:53:27 +0000
+Message-ID: <406712.patch.75a918c9f044@nixpkgs.nixlore.dev>
+In-Reply-To: <406712@nixpkgs.nixlore.dev>
+References: <406712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406712/commits/75a918c9f0444d0f264874843ebddfbbbc945405
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,95 @@ Content-Transfer-Encoding: 8bit
 
 release: https://github.com/silx-kit/hdf5plugin/releases/tag/v5.1.0
 
-Of note is that they added a environment variable to build filters with system libraries. This PR configures the ones I could get working.
-Closes https://github.com/NixOS/nixpkgs/pull/406580
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Of note is that they added a environment variable to build filters with system libraries
 ---
+ .../python-modules/hdf5plugin/default.nix     | 38 ++++++++++++++++++-
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 39 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406712
-base-commit: e55a1a2c560fe8e9afb7a3e31fe40a2824a3b29e
+diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
+index a5d53bd09420..29fee28b2d25 100644
+--- a/pkgs/development/python-modules/hdf5plugin/default.nix
++++ b/pkgs/development/python-modules/hdf5plugin/default.nix
+@@ -5,30 +5,64 @@
+   setuptools,
+   py-cpuinfo,
+   h5py,
++  pkgconfig,
++  c-blosc2,
++  charls,
++  lz4,
++  zlib,
++  zstd,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hdf5plugin";
+-  version = "5.0.0";
++  version = "5.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "silx-kit";
+     repo = "hdf5plugin";
+     tag = "v${version}";
+-    hash = "sha256-6lEU8ZGJKazDqloel5QcaXAbNGzV1fAbAjYC/hFUOdI=";
++    hash = "sha256-12OWsNZfKToNLyokNrwgPc7WRISJI4nRA0J/zwgCZwI=";
+   };
+ 
+   build-system = [
+     setuptools
+     py-cpuinfo
++    pkgconfig # only needed if HDF5PLUGIN_SYSTEM_LIBRARIES is used
+   ];
+ 
+   dependencies = [ h5py ];
+ 
++  buildInputs = [
++    #c-blosc
++    c-blosc2
++    # bzip2_1_1
++    charls
++    lz4
++    # snappy
++    # zfp
++    zlib
++    zstd
++  ];
++
++  # opt-in to use use system libs instead
++  env.HDF5PLUGIN_SYSTEM_LIBRARIES = lib.concatStringsSep "," [
++    #"blosc" # AssertionError: 4000 not less than 4000
++    "blosc2"
++    # "bz2" # only works with bzip2_1_1
++    "charls"
++    "lz4"
++    # "snappy" # snappy tests fail
++    # "sperr" # not packaged?
++    # "zfp" #  pkgconfig: (lib)zfp not found
++    "zlib"
++    "zstd"
++  ];
++
+   checkPhase = ''
+     python test/test.py
+   '';
++
+   pythonImportsCheck = [ "hdf5plugin" ];
+ 
+   preBuild = ''
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 157e7314e4f7..a0283e145bd7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6127,7 +6127,9 @@ self: super: with self; {
+ 
+   hdbscan = callPackage ../development/python-modules/hdbscan { };
+ 
+-  hdf5plugin = callPackage ../development/python-modules/hdf5plugin { };
++  hdf5plugin = callPackage ../development/python-modules/hdf5plugin {
++    inherit (pkgs) zstd lz4;
++  };
+ 
+   hdfs = callPackage ../development/python-modules/hdfs { };
+ 

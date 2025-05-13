@@ -1,21 +1,26 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qt5.qtsvg. Qt introduced by sdl3 dependency.
-Date: Tue, 13 May 2025 14:36:48 +0000
-Message-ID: <400479.c2876786417@nixpkgs.nixlore.dev>
-In-Reply-To: <400479@nixpkgs.nixlore.dev>
-References: <400479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightlight: init
+Date: Tue, 13 May 2025 17:13:50 +0000
+Message-ID: <400178.c2877337961@nixpkgs.nixlore.dev>
+In-Reply-To: <400178@nixpkgs.nixlore.dev>
+References: <400178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400479#issuecomment-2876786417
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2877337961
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@brianmcgillion](https://github.com/brianmcgillion) try building from staging-next
+## `nixpkgs-review` result
 
-`nix build .#nixosConfigurations.nvidia-jetson-orin-agx-debug-from-x86_64.pkgs.qemu_kvm` 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Actually, this succeeds when the nixpkgs is pinned to [staging-next](https://github.com/NixOS/nixpkgs/commit/f13b927cebf320bda02136a7a8149bd80dbcd669). 
+Command: `nixpkgs-review pr 400178`
 
-so some more patience on my side needed :)
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nightlight

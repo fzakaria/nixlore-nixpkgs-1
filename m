@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomnatong: 5.14 -> 5.15
-Date: Tue, 13 May 2025 18:48:43 +0000
-Message-ID: <406818.patch.73ea9acc7f68@nixpkgs.nixlore.dev>
-In-Reply-To: <406818@nixpkgs.nixlore.dev>
-References: <406818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: remove android cruft
+Date: Tue, 13 May 2025 18:51:15 +0000
+Message-ID: <406682.c2877611349@nixpkgs.nixlore.dev>
+In-Reply-To: <406682@nixpkgs.nixlore.dev>
+References: <406682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406818/commits/73ea9acc7f68e4244f4366558ad7070a65e19595
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406682#issuecomment-2877611349
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nomnatong/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On related notes for @NixOS/android:
 
-diff --git a/pkgs/by-name/no/nomnatong/package.nix b/pkgs/by-name/no/nomnatong/package.nix
-index 894ecc0c999d..9c157b1c3e85 100644
---- a/pkgs/by-name/no/nomnatong/package.nix
-+++ b/pkgs/by-name/no/nomnatong/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "nomnatong";
--  version = "5.14";
-+  version = "5.15";
- 
-   src = fetchFromGitHub {
-     owner = "nomfoundation";
-     repo = "font";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-H9Cdl27qg94SgyDS1KvoyHTQC4s2geLBPKKupEXGJQE=";
-+    hash = "sha256-QVg54EX2ctfADe5976PHHId3r35oQEPDejvGU89+QeU=";
-   };
- 
-   nativeBuildInputs = [
+- It looks like the autoupdate for Android packages is not looking at the correct attribute, despite it working from the update.nix maintainer script.
+- We should probably take full ownership of androidndkPkgs by moving it inside androidenv. There are hardcoded NDK versions in there, and we just tried to get rid of all those.
+- Secondarily, this currently basically only works for building simple packages like GNU Hello because xcrypt and ncurses (and others) appear broken under cross to Android. This is unsurprising, but still worth a mention.
+
+I'll probably start working on these, but help is already appreciated. :-)

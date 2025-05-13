@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jinja2-git-dir: init at 0.5.0
-Date: Tue, 13 May 2025 15:02:41 +0000
-Message-ID: <406748.rc2087054086@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 15:02:55 +0000
+Message-ID: <406748.rc2087054528@nixpkgs.nixlore.dev>
 In-Reply-To: <406748.rc2086957076@nixpkgs.nixlore.dev>
 References: <406748@nixpkgs.nixlore.dev> <406748.rc2086957076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406748#discussion_r2087054086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406748#discussion_r2087054528
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        nix-instantiate --eval maintainers/scripts/check-maintainers-sorted.nix
 > +    * keep the list alphabetically sorted
 
-Separate that out to a different commit, please.
+Probably should also make that another PR.

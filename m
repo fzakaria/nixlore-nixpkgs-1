@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
-Date: Tue, 13 May 2025 09:09:54 +0000
-Message-ID: <369540.rc2086320467@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 09:29:46 +0000
+Message-ID: <369540.rc2086359680@nixpkgs.nixlore.dev>
 In-Reply-To: <369540.rc2078760852@nixpkgs.nixlore.dev>
 References: <369540@nixpkgs.nixlore.dev> <369540.rc2078760852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r2086320467
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r2086359680
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    mainProgram = "satdump";
 
-You can make mainProgram conditional on withGUI
+I think even with the GUI enabled, the CLI version is arguably the 'main' program if it's being run e.g. in `nix run nixpkgs#satdump`

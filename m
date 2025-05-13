@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-texttospeech: 2.26.0 -> 2.27.0
-Date: Tue, 13 May 2025 20:08:54 +0000
-Message-ID: <406848.patch.eafac01f808e@nixpkgs.nixlore.dev>
-In-Reply-To: <406848@nixpkgs.nixlore.dev>
-References: <406848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Tue, 13 May 2025 20:10:56 +0000
+Message-ID: <406825.rc2087555907@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406848/commits/eafac01f808e835eab3c0fa1f7a88af14401bc67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2087555907
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/eval/release-checks.nix b/ci/eval/release-checks.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  };
+> +
+> +  # NOTE: We differ from the original release checks here in that we are
+> +  # more strict with regards to attrpath evaluation:
+> +  #
+> +  # The original release checks evaluates the attrpaths on the same system
+> +  # that is evaluated on, but what we do is calculate the attrpaths for *all
+> +  # systems* and then evaluate all of those paths on each system.
 
-diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-index 7d3538a7959b..0eaa025c84d0 100644
---- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-texttospeech";
--  version = "2.26.0";
-+  version = "2.27.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_texttospeech";
-     inherit version;
--    hash = "sha256-Q68biKa5vs3mmju/iqgM36XxL4mZ5WvPnew3Q1Ttf2o=";
-+    hash = "sha256-lKOCyVt8xY79JQWiTClo4mFPxr3512+5qBnU7SmuGI4=";
-   };
- 
-   build-system = [ setuptools ];
+Aha, reading this after I wrote the other comment. I'm not clear on whether we actually *want* this difference - or whether that was just an artifact of starting to implement this before I did #406266.

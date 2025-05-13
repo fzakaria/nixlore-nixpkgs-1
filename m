@@ -1,46 +1,47 @@
-From: "Daniel Schaefer" <dhs@frame.work>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] framework-tool: 0.4.1 -> 0.4.2
-Date: Tue, 13 May 2025 00:14:14 +0000
-Message-ID: <406618.patch.43600d343e39@nixpkgs.nixlore.dev>
-In-Reply-To: <406618@nixpkgs.nixlore.dev>
-References: <406618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray-domain-list-community: 20250430053132 -> 20250508005311
+Date: Tue, 13 May 2025 00:15:25 +0000
+Message-ID: <406619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406618/commits/43600d343e39c667053ce1b8550513d6e8da65ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406619
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FrameworkComputer/framework-system/compare/refs/tags/v0.4.1...refs/tags/v0.4.2
+Diff: https://github.com/v2fly/domain-list-community/compare/20250430053132...20250508005311
 
-Signed-off-by: Daniel Schaefer <dhs@frame.work>
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/fr/framework-tool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fr/framework-tool/package.nix b/pkgs/by-name/fr/framework-tool/package.nix
-index 7a7c47291477..b05fc3fffe45 100644
---- a/pkgs/by-name/fr/framework-tool/package.nix
-+++ b/pkgs/by-name/fr/framework-tool/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "framework-tool";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "FrameworkComputer";
-     repo = "framework-system";
-     tag = "v${version}";
--    hash = "sha256-tC20ca5dRGumRQAcdGLOtEPAwBYYUg6+j7Xbowp3WAo=";
-+    hash = "sha256-eH6EUpdITFX3FDV0LbeOnqvDmbriDT5R02jhM2DVqtA=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-W2kiZB/ddXGpKVfaYlpaEBSYtp6EdXs/vMKenYcA+EY=";
-+  cargoHash = "sha256-qS65k/cqP9t71TxuqP1/0xIPkhe56WEEbzDzV6JfKrs=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ udev ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406619
+base-commit: 740ccecccb097c71993a3ad1090c9151272b3c7d

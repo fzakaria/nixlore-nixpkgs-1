@@ -1,71 +1,45 @@
-From: "cy" <cy@cy7.sh>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hobbes: 0-unstable-2023-06-03 -> 0-unstable-2025-04-23
-Date: Tue, 13 May 2025 17:26:18 +0000
-Message-ID: <406803.patch.1b09e0219fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <406803@nixpkgs.nixlore.dev>
-References: <406803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.foobot-async: fix build
+Date: Tue, 13 May 2025 17:28:26 +0000
+Message-ID: <406804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406803/commits/1b09e0219fa052fcc778ac6c139f028d76462f86
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406804
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hobbes/package.nix | 27 ++++++---------------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ho/hobbes/package.nix b/pkgs/by-name/ho/hobbes/package.nix
-index 7e62d9e02686..c89bab84c2ab 100644
---- a/pkgs/by-name/ho/hobbes/package.nix
-+++ b/pkgs/by-name/ho/hobbes/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   llvmPackages,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   llvm_12,
-   ncurses,
-@@ -14,34 +13,20 @@
- }:
- llvmPackages.stdenv.mkDerivation {
-   pname = "hobbes";
--  version = "0-unstable-2023-06-03";
-+  version = "0-unstable-2025-04-23";
- 
-   src = fetchFromGitHub {
-     owner = "morganstanley";
-     repo = "hobbes";
--    rev = "88a712b85bc896a4c87e60c12321445f1cdcfd00";
--    hash = "sha256-2v0yk35/cLKTjX0Qbc8cjc7Y6bamRSa9GpPvGoxL2Cw=";
-+    rev = "0829030be03d47f91075cbebd0c9565f44bf9911";
-+    hash = "sha256-GZ26XL4++2MWQED2tVWeJ8HFcFQUXnXZ3+JCgdlAXNo=";
-   };
- 
--  patches = [
--    # fix build for LLVM-12+
--    # https://github.com/morganstanley/hobbes/pull/452
--    (fetchpatch {
--      name = "include-cstdint.patch";
--      url = "https://github.com/morganstanley/hobbes/commit/924b71fca06c61e606792cc8db8521fb499d4237.patch";
--      hash = "sha256-/VsWtTYc3LBOnm4Obgx/MOqaaWZhUc8yzmkygtNz+mY=";
--    })
-+  CXXFLAGS = [
-+    "-Wno-error=missing-template-arg-list-after-template-kw"
-+    "-Wno-error=deprecated-copy"
-   ];
- 
--  # only one warning generated. try to remove on next update
--  env.CXXFLAGS = "-Wno-error=deprecated-copy";
--
--  # TODO: re-enable Python tests once they work on Python 3
--  # currently failing with "I don't know how to decode the primitive type: b'bool'"
--  postPatch = ''
--    rm test/Python.C
--  '';
--
-   nativeBuildInputs = [
-     cmake
-   ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406804
+base-commit: c549cc924fb1765c31a1c6e74c87dd636892235d

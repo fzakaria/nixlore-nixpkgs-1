@@ -1,50 +1,54 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] python312Packages.pint-pandas: unbreak on Darwin
-Date: Tue, 13 May 2025 07:28:41 +0000
-Message-ID: <406692.patch.880f3ada6c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] python312Packages.pysptk: unbreak on Darwin
+Date: Tue, 13 May 2025 07:28:42 +0000
+Message-ID: <406692.patch.59ac94d35925@nixpkgs.nixlore.dev>
 In-Reply-To: <406692@nixpkgs.nixlore.dev>
 References: <406692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406692/commits/880f3ada6c5b40d3d703112b254ec3675907fee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406692/commits/59ac94d35925b86f84439887fc87ee2d36a42f62
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add setuptools as dependency to fix pkg_resources import error.
 ---
- pkgs/development/python-modules/pint-pandas/default.nix | 4 ++--
+ pkgs/development/python-modules/pysptk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pint-pandas/default.nix b/pkgs/development/python-modules/pint-pandas/default.nix
-index 6bd27a237e7f..44688b331958 100644
---- a/pkgs/development/python-modules/pint-pandas/default.nix
-+++ b/pkgs/development/python-modules/pint-pandas/default.nix
-@@ -1,5 +1,4 @@
+diff --git a/pkgs/development/python-modules/pysptk/default.nix b/pkgs/development/python-modules/pysptk/default.nix
+index e148d8af8b06..1e070413f8f0 100644
+--- a/pkgs/development/python-modules/pysptk/default.nix
++++ b/pkgs/development/python-modules/pysptk/default.nix
+@@ -1,6 +1,5 @@
  {
--  stdenv,
    lib,
+-  stdenv,
    buildPythonPackage,
-   fetchFromGitHub,
-@@ -9,6 +8,7 @@
-   wheel,
-   pint,
-   pandas,
-+  packaging,
-   pytestCheckHook,
+   cython,
+   decorator,
+@@ -8,6 +7,7 @@
+   numpy,
+   pythonOlder,
+   scipy,
++  setuptools,
+   six,
  }:
  
-@@ -35,12 +35,12 @@ buildPythonPackage rec {
-   dependencies = [
-     pint
-     pandas
-+    packaging
+@@ -31,6 +31,7 @@ buildPythonPackage rec {
+     decorator
+     numpy
+     scipy
++    setuptools
+     six
    ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+@@ -40,7 +41,6 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pysptk" ];
  
-   meta = {
+   meta = with lib; {
 -    broken = stdenv.hostPlatform.isDarwin;
-     description = "Pandas support for pint";
-     license = lib.licenses.bsd3;
-     homepage = "https://github.com/hgrecco/pint-pandas";
+     description = "Wrapper for Speech Signal Processing Toolkit (SPTK)";
+     homepage = "https://pysptk.readthedocs.io/";
+     license = licenses.mit;

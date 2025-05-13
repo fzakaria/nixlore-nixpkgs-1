@@ -1,35 +1,43 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pkgs/top-level/release-outpaths: explicitly enable unfree packages
-Date: Tue, 13 May 2025 19:10:44 +0000
-Message-ID: <406825.patch.1a474bc4c3f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ci/eval: don't evaluate packages marked as broken
+Date: Tue, 13 May 2025 19:10:45 +0000
+Message-ID: <406825.patch.6fa8d16a1b98@nixpkgs.nixlore.dev>
 In-Reply-To: <406825@nixpkgs.nixlore.dev>
 References: <406825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825/commits/1a474bc4c3f1093e89b93e8700a5f9131fac5620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825/commits/6fa8d16a1b981a87f6591e2a46d26cb995125099
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This codifies what we've been doing by setting `includeBroken` to `true`,
-which is evaluating unfree packages anyways. I don't see a reason to not
-eval them, so this makes it so that we can do it when we set `includeBroken`
-to false in the next commit.
----
- pkgs/top-level/release-outpaths.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+We really can't expect packages that are marked as broken to evaluate,
+and *especially* not on unsupported platforms.
 
-diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
-index 8ca14fc95007..731c65da73e3 100644
---- a/pkgs/top-level/release-outpaths.nix
-+++ b/pkgs/top-level/release-outpaths.nix
-@@ -27,7 +27,7 @@ let
-           config = {
-             allowAliases = false;
-             allowBroken = includeBroken;
--            allowUnfree = false;
-+            allowUnfree = true;
-             allowInsecurePredicate = x: true;
-             checkMeta = checkMeta;
- 
+For context, we were attempting to eval them *past* the broken throw
+previously, which caused fun side effects like [0], but given that the
+next change will cause us to eval packages regardless of `meta.platforms`
+as a sanity check, this is required anyways (e.g. `airtame` needs `libgcc`,
+which is `null` on Darwin).
+
+[0]: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2878873137
+---
+ ci/eval/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index fff771054450..d6f94926742f 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -73,7 +73,9 @@ let
+       # The number of attributes per chunk, see ./README.md for more info.
+       chunkSize,
+       checkMeta ? true,
+-      includeBroken ? true,
++
++      # Don't try to eval packages marked as broken.
++      includeBroken ? false,
+       # Whether to just evaluate a single chunk for quick testing
+       quickTest ? false,
+     }:

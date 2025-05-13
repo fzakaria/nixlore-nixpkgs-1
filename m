@@ -1,32 +1,15 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steampipe: 1.1.0 -> 1.1.2
-Date: Tue, 13 May 2025 20:58:43 +0000
-Message-ID: <405170.r2838109621@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 20:59:03 +0000
+Message-ID: <405170.merged.1747169943@nixpkgs.nixlore.dev>
 In-Reply-To: <405170@nixpkgs.nixlore.dev>
 References: <405170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405170#pullrequestreview-2838109621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405170
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://github.com/turbot/steampipe/compare/v1.1.0...v1.1.2
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 405170`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- steampipe
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Merged into master as 67202a3b4be80f0f472ad430e7d12625acb42f8c.

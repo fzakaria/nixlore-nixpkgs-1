@@ -1,50 +1,59 @@
-From: "jmpunkt" <jmpunkt@users.noreply.github.com>
+From: "Jonas Meurer" <jmpunkt@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pidginPackages.pidgin-sipe: fix compilation error with libxml2
-Date: Tue, 13 May 2025 19:57:50 +0000
-Message-ID: <406843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pidginPackages.pidgin-sipe: fix compilation error with libxml2
+Date: Tue, 13 May 2025 19:57:51 +0000
+Message-ID: <406843.patch.7970325edbd3@nixpkgs.nixlore.dev>
+In-Reply-To: <406843@nixpkgs.nixlore.dev>
+References: <406843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406843/commits/7970325edbd3ec479b86907bce31f3af885858ba
 X-GitHub-Login: jmpunkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a patch to fix the signature in the libxml2 error handling. Without this fix, the build fails.
-
-ZHF: #403336
-Hydra: https://hydra.nixos.org/build/296201087
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-fix-libxml-error-signature.patch     | 21 +++++++++++++++++++
+ .../pidgin/pidgin-plugins/sipe/default.nix    |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406843
-base-commit: fd2a3f7ff4f18f8e48a991e25642c81302dec3e9
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch
+new file mode 100644
+index 000000000000..2ff8821e6119
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/0001-fix-libxml-error-signature.patch
+@@ -0,0 +1,21 @@
++diff --git a/src/core/sipe-xml.c b/src/core/sipe-xml.c
++index cfc5311..c38f6e8 100644
++--- a/src/core/sipe-xml.c
+++++ b/src/core/sipe-xml.c
++@@ -29,6 +29,7 @@
++ #include <time.h>
++ 
++ #include "libxml/parser.h"
+++#include "libxml/xmlerror.h"
++ #include "libxml/c14n.h"
++ #include "libxml/xmlversion.h"
++ 
++@@ -154,7 +155,7 @@ static void callback_error(void *user_data, const char *msg, ...)
++ 	g_free(errmsg);
++ }
++ 
++-static void callback_serror(void *user_data, xmlErrorPtr error)
+++static void callback_serror(void *user_data, const xmlError *error)
++ {
++ 	struct _parser_data *pd = user_data;
++ 
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
+index 37e69759286f..15706024b23c 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+       url = "https://repo.or.cz/siplcs.git/patch/583a734e63833f03d11798b7b0d59a17d08ae60f";
+       sha256 = "Ai6Czpy/FYvBi4GZR7yzch6OcouJgfreI9HcojhGVV4=";
+     })
++    ./0001-fix-libxml-error-signature.patch
+   ];
+ 
+   nativeBuildInputs = [ intltool ];

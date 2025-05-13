@@ -1,16 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: greatly reduce the chance of the bootloader script rendering the system unbootable
-Date: Tue, 13 May 2025 18:30:41 +0000
-Message-ID: <406537.c2877562649@nixpkgs.nixlore.dev>
-In-Reply-To: <406537@nixpkgs.nixlore.dev>
-References: <406537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.linux-builder: split `create-builder` script
+Date: Tue, 13 May 2025 18:38:52 +0000
+Message-ID: <406533.merged.1747161532@nixpkgs.nixlore.dev>
+In-Reply-To: <406533@nixpkgs.nixlore.dev>
+References: <406533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406537#issuecomment-2877562649
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406533
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it's good to go.
-For real this time.
+Merged into master as 0784176a58ee388089e90134750ce963fd812a74.

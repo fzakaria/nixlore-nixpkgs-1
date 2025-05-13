@@ -1,47 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chawan: 0-unstable-2025-04-18 -> 0-unstable-2025-05-25
-Date: Tue, 13 May 2025 09:29:44 +0000
-Message-ID: <406717.c2875725147@nixpkgs.nixlore.dev>
-In-Reply-To: <406717@nixpkgs.nixlore.dev>
-References: <406717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8821ce: 0-unstable-2025-03-31 -> 0-unstable-2025-05-02
+Date: Tue, 13 May 2025 09:29:56 +0000
+Message-ID: <406661.merged.1747128596@nixpkgs.nixlore.dev>
+In-Reply-To: <406661@nixpkgs.nixlore.dev>
+References: <406661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406717#issuecomment-2875725147
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406661
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406717`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chawan
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chawan
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- chawan
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- chawan
+Merged into master as 679320c2410ced84a29ecb9000b71b47a7ca85c0.

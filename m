@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_066/100]_evolution-data-server:_3.56.0_=E2=86=92_3.56.1?=
-Date: Tue, 13 May 2025 11:18:39 +0000
-Message-ID: <406737.patch.a9c0d508438c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_gtk-frdp:_0-unstable-2024-12-23_=E2=86=92_0-uns?= =?utf-8?q?table-2025-03-14?=
+Date: Tue, 13 May 2025 11:18:40 +0000
+Message-ID: <406737.patch.cc65230071f7@nixpkgs.nixlore.dev>
 In-Reply-To: <406737@nixpkgs.nixlore.dev>
 References: <406737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/a9c0d508438ca2f2c91f0a1e5fc3c83027b241a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/cc65230071f7dc024172f1eef7c6ecfa78a69d76
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.56.0...3.56.1
+https://gitlab.gnome.org/GNOME/gtk-frdp/-/compare/46ca0beb9b5bf8c9b245a596231016bcca9baf6b...a0187fa02e1ff249e9583e8c09a2c2f5915ce2a3
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/ev/evolution-data-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gt/gtk-frdp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ev/evolution-data-server/package.nix b/pkgs/by-name/ev/evolution-data-server/package.nix
-index b651167020a3..be967882f9d3 100644
---- a/pkgs/by-name/ev/evolution-data-server/package.nix
-+++ b/pkgs/by-name/ev/evolution-data-server/package.nix
-@@ -51,7 +51,7 @@
+diff --git a/pkgs/by-name/gt/gtk-frdp/package.nix b/pkgs/by-name/gt/gtk-frdp/package.nix
+index ca436b741222..9196214e4616 100644
+--- a/pkgs/by-name/gt/gtk-frdp/package.nix
++++ b/pkgs/by-name/gt/gtk-frdp/package.nix
+@@ -16,14 +16,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "evolution-data-server";
--  version = "3.56.0";
-+  version = "3.56.1";
+ stdenv.mkDerivation {
+   pname = "gtk-frdp";
+-  version = "0-unstable-2024-12-23";
++  version = "0-unstable-2025-03-14";
  
-   outputs = [
-     "out"
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/evolution-data-server-${version}.tar.xz";
--    hash = "sha256-euVIKqTuKJRGdxbFvpglAOHVEd3fSrKbaP2xB9f4qP8=";
-+    hash = "sha256-ZGzAA32j+fKVeUxjfZU5StdvjJvuImi+LEGD4ncgwTc=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gtk-frdp";
+-    rev = "46ca0beb9b5bf8c9b245a596231016bcca9baf6b";
+-    sha256 = "zRC3YVe2WwOmVzEDaJwsct3YQ4ZbvYTr2CTyRmfCXFY=";
++    rev = "a0187fa02e1ff249e9583e8c09a2c2f5915ce2a3";
++    hash = "sha256-oi4Iwi9/elfUDKK0IhoNgtS8ORIzVUBagqBVdNRxGjI=";
    };
  
-   patches = [
+   nativeBuildInputs = [

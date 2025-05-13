@@ -1,45 +1,66 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 8.2.100 -> 8.4.0
-Date: Tue, 13 May 2025 20:28:59 +0000
-Message-ID: <406853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 8.2.100 -> 8.4.0
+Date: Tue, 13 May 2025 20:29:00 +0000
+Message-ID: <406853.patch.5e633d811f79@nixpkgs.nixlore.dev>
+In-Reply-To: <406853@nixpkgs.nixlore.dev>
+References: <406853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406853/commits/5e633d811f797e2843b9679ad826b34209d41ae8
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/calibre/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406853
-base-commit: 28b3476b385f8e27d1bef2e38e95ceb8d0a2777e
+diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
+index fdfa5d6b195f..05c75dd360ba 100644
+--- a/pkgs/by-name/ca/calibre/package.nix
++++ b/pkgs/by-name/ca/calibre/package.nix
+@@ -35,11 +35,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "calibre";
+-  version = "8.2.100";
++  version = "8.4.0";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-lUHnaorIUwoac1YgYimxF8KTJOPSUiJg5BKC+hFy0lc=";
++    hash = "sha256-5uexcItbBgO2Tv52clS0N+IhplqpKwq43p2yqSxANek=";
+   };
+ 
+   patches = [
+@@ -91,8 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+     piper-tts
+     podofo
+     poppler-utils
+-    qt6.qtbase
+-    qt6.qtwayland
++    (if stdenv.hostPlatform.isLinux then qt6.qtwayland else qt6.qtbase)
+     sqlite
+     (python3Packages.python.withPackages (
+       ps:
+@@ -143,7 +142,9 @@ stdenv.mkDerivation (finalAttrs: {
+       ++ lib.optional unrarSupport unrardll
+     ))
+     xdg-utils
+-  ] ++ lib.optional speechSupport speechd-minimal;
++  ] ++ lib.optionals (speechSupport && stdenv.hostPlatform.isLinux) [
++    speechd-minimal
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -240,7 +241,6 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/kovidgoyal/calibre/releases/tag/v${finalAttrs.version}";
+     license = if unrarSupport then lib.licenses.unfreeRedistributable else lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ pSub ];
+-    platforms = lib.platforms.unix;
+-    broken = stdenv.hostPlatform.isDarwin;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ })

@@ -1,15 +1,31 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat: init at 0.2.8
-Date: Tue, 13 May 2025 05:57:14 +0000
-Message-ID: <402539.c2875141738@nixpkgs.nixlore.dev>
-In-Reply-To: <402539@nixpkgs.nixlore.dev>
-References: <402539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitSetupHook: init
+Date: Tue, 13 May 2025 07:03:13 +0000
+Message-ID: <402320.c2875281666@nixpkgs.nixlore.dev>
+In-Reply-To: <402320@nixpkgs.nixlore.dev>
+References: <402320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402539#issuecomment-2875141738
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#issuecomment-2875281666
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mcat 0.2.5 released
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402320`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- gitSetupHook

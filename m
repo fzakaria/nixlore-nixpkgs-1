@@ -1,44 +1,29 @@
-From: "Julius Michaelis" <gitter@liftm.de>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensplat: patch for torch 2.6
-Date: Tue, 13 May 2025 21:29:22 +0000
-Message-ID: <406869.patch.8c7f0a16b70a@nixpkgs.nixlore.dev>
-In-Reply-To: <406869@nixpkgs.nixlore.dev>
-References: <406869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taguette: init at 1.4.1, nixos/taguette: init
+Date: Tue, 13 May 2025 21:29:27 +0000
+Message-ID: <406742.rc2087662861@nixpkgs.nixlore.dev>
+In-Reply-To: <406742.rc2087654150@nixpkgs.nixlore.dev>
+References: <406742@nixpkgs.nixlore.dev> <406742.rc2087654150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406869/commits/8c7f0a16b70a270ca9edc01c8b5a5eefb0d2f0ce
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406742#discussion_r2087662861
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opensplat/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/nixos/modules/services/web-apps/taguette.nix b/nixos/modules/services/web-apps/taguette.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +
+> +      openFirewall = lib.mkEnableOption "firewall passthrough for Taguette";
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    # Override the `settings` with custom config options
+> +    services.taguette.settings = opt.settings.default;
 
-diff --git a/pkgs/by-name/op/opensplat/package.nix b/pkgs/by-name/op/opensplat/package.nix
-index e54210130682..2fd337091b11 100644
---- a/pkgs/by-name/op/opensplat/package.nix
-+++ b/pkgs/by-name/op/opensplat/package.nix
-@@ -16,6 +16,7 @@
-   cudaSupport ? config.cudaSupport,
-   cudaPackages,
-   autoAddDriverRunpath,
-+  fetchpatch2,
- }:
- let
-   version = "1.1.4";
-@@ -35,6 +36,13 @@ stdenv'.mkDerivation {
-     hash = "sha256-u2UmD0O3sUWELYb4CjQE19i4HUjLMcaWqOinQH0PPTM=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/pierotofy/OpenSplat/commit/7fb96e86a43ac6cfd3eb3a7f6be190c5f2dbeb73.patch";
-+      hash = "sha256-hWJWU/n1pRAAbExAYUap6CoSjIu2dzCToUmacSSpa0I=";
-+    })
-+  ];
-+
-   nativeBuildInputs =
-     [
-       cmake
+Ah, you use `mkDefault` in `services.taguette.settings.default`... This is unexpected.
+
+I _believe_ it's more common to apply it when setting the options (I've never seen it done your way).

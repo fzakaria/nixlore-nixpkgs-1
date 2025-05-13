@@ -1,44 +1,23 @@
-From: "clementpoiret" <poiret.clement@outlook.fr>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bibiman: 0.11.4 -> 0.11.6
-Date: Tue, 13 May 2025 07:11:59 +0000
-Message-ID: <406689.patch.981bc83eb075@nixpkgs.nixlore.dev>
-In-Reply-To: <406689@nixpkgs.nixlore.dev>
-References: <406689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixf-diagnose: init at 0.1.2
+Date: Tue, 13 May 2025 07:12:41 +0000
+Message-ID: <406649.c2875318788@nixpkgs.nixlore.dev>
+In-Reply-To: <406649@nixpkgs.nixlore.dev>
+References: <406649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406689/commits/981bc83eb075543a04bf3becfd8acd7cd5a800b0
-X-GitHub-Login: clementpoiret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406649#issuecomment-2875318788
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bibiman/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Did you mean that I need to modify `nixf-diagnose`, and accept CLI flags to conform [formatters-spec](https://treefmt.com/formatters-spec/)?
+> 
+> Yes, that would be great.
 
-diff --git a/pkgs/by-name/bi/bibiman/package.nix b/pkgs/by-name/bi/bibiman/package.nix
-index 5cf56994b93c..5cecc77e6938 100644
---- a/pkgs/by-name/bi/bibiman/package.nix
-+++ b/pkgs/by-name/bi/bibiman/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bibiman";
--  version = "0.11.4";
-+  version = "0.11.6";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "lukeflo";
-     repo = "bibiman";
-     tag = "v${version}";
--    hash = "sha256-LYoo3j3On4oCANg0acsyL7knFhOjKW0/zBVyK20knDs=";
-+    hash = "sha256-nyONqQmS8MvgMrq6XIuMjc8FkP9wKQu+EVnQUcSAjEo=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-VYG9KshZ4/MIgtwmfJ+sa8PKj9dgPuNgCUgqF+XRiMA=";
-+  cargoHash = "sha256-fdUCrf6gdZZtrL93GQMnA+4ZJ8qkjsBKJJN5u4VKE1w=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+I understand the point. To verify it works, how can I reproduce the treefmt result in my local nixpkgs clone? I cannot find `treefmt.toml` file in this repo?
+
+> We already run `nixfmt`, `keep-sorted`, `editorconfig-checker` and `actionlint` via treefmt. Some of them are purely formatters, some of them are purely linters, and some are inbetween.
+
+i.e. how to run those checks?

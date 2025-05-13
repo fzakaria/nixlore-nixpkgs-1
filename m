@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docling: 2.31.1 -> 2.31.2
-Date: Tue, 13 May 2025 17:00:28 +0000
-Message-ID: <406796.patch.ddb28e9c5ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <406796@nixpkgs.nixlore.dev>
-References: <406796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: default withCoreText to true on darwin
+Date: Tue, 13 May 2025 17:00:38 +0000
+Message-ID: <406734.rc2087273559@nixpkgs.nixlore.dev>
+In-Reply-To: <406734.rc2086891294@nixpkgs.nixlore.dev>
+References: <406734@nixpkgs.nixlore.dev> <406734.rc2086891294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406796/commits/ddb28e9c5ae982100b49520eccdc6e16a412c79a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406734#discussion_r2087273559
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+> @@ -93,10 +93,14 @@ buildPythonPackage rec {
+> [...]
+> -  '';
+> +  preCheck =
+> +    ''
+> +      # Fontconfig wants to create a cache.
+> +      export HOME=$TMPDIR
+> +    ''
+> +    + lib.optionalString stdenv.isDarwin ''
+> +      export DYLD_LIBRARY_PATH="${harfbuzz.out}/lib:${pango.out}/lib:${glib.out}/lib:${fontconfig.lib}/lib:$DYLD_LIBRARY_PATH";
 
-diff --git a/pkgs/development/python-modules/docling/default.nix b/pkgs/development/python-modules/docling/default.nix
-index 2d825e89ffc6..e8d7bd7654bf 100644
---- a/pkgs/development/python-modules/docling/default.nix
-+++ b/pkgs/development/python-modules/docling/default.nix
-@@ -52,14 +52,14 @@
- 
- buildPythonPackage rec {
-   pname = "docling";
--  version = "2.31.1";
-+  version = "2.31.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling";
-     tag = "v${version}";
--    hash = "sha256-XGOEYGv5l+7PO03S1YljjU//BuJZ1xpclrVnKTff7bg=";
-+    hash = "sha256-a2PZORT4Umf6AI3yEDDcUD0tm22Ahzm7Dwij/5ZUjNs=";
-   };
- 
-   build-system = [
+Narrowed down the issue. harfbuzz needs to be built with `withCoreText=true` on darwin.

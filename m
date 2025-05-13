@@ -1,63 +1,41 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: ensure standard library docs are installed
-Date: Tue, 13 May 2025 15:55:02 +0000
-Message-ID: <406779.patch.45aa194a637c@nixpkgs.nixlore.dev>
-In-Reply-To: <406779@nixpkgs.nixlore.dev>
-References: <406779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxGTK32: 3.2.7.1 -> 3.2.8.1
+Date: Tue, 13 May 2025 15:55:26 +0000
+Message-ID: <406780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406779/commits/45aa194a637c4f8705d370c927f6dede031ccbdb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406780
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #405914
+https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.8
+https://github.com/wxWidgets/wxWidgets/releases/tag/v3.2.8.1
 
-Upstream's installation script installs the `docs` component
-for every target that is built.
-Unfortunately, installing the docs for a target removes the
-previous target's docs, ultimately leaving only the docs
-of the last target in the list.
-In our case, that is a `no_std` target, for which no `alloc`
-or `std` docs are built, thus leaving `rustc.doc` without any
-standard library docs.
-Moving stdenv's `targetPlatform` to the end of the list ensures
-we get standard library docs.
+## Things done
 
-(cherry picked from commit ffbfd9c828ec7a75fc506d952dbc6e38a9562466)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/rust/rustc.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 263feaa61704..0e69639b0514 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -153,11 +153,8 @@ stdenv.mkDerivation (finalAttrs: {
-       # std is built for all platforms in --target.
-       "--target=${
-         concatStringsSep "," (
--          [
--            stdenv.targetPlatform.rust.rustcTargetSpec
--          ]
-           # Other targets that don't need any extra dependencies to build.
--          ++ optionals (!fastCross) [
-+          optionals (!fastCross) [
-             "wasm32-unknown-unknown"
-             "wasm32v1-none"
-             "bpfel-unknown-none"
-@@ -175,6 +172,13 @@ stdenv.mkDerivation (finalAttrs: {
-           ++ optionals (stdenv.hostPlatform != stdenv.targetPlatform && !fastCross) [
-             stdenv.hostPlatform.rust.rustcTargetSpec
-           ]
-+          ++ [
-+            # `make install` only keeps the docs of the last target in the list.
-+            # If the `targetPlatform` is not the last entry, we may end up without
-+            # `alloc` or `std` docs (if the last target is `no_std`).
-+            # More information: https://github.com/rust-lang/rust/issues/140922
-+            stdenv.targetPlatform.rust.rustcTargetSpec
-+          ]
-         )
-       }"
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/406780
+base-commit: aad4666edb2deea6443a0bb88bc0b2e087d5f3c5

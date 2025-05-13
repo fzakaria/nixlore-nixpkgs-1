@@ -1,41 +1,62 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_084/100]_gnome-music:_48.beta_=E2=86=92_48.0?=
-Date: Tue, 13 May 2025 11:18:57 +0000
-Message-ID: <406737.patch.14a3cc9268ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] tinysparql: Use docs from the tarball
+Date: Tue, 13 May 2025 11:18:58 +0000
+Message-ID: <406737.patch.ad4f0f91f356@nixpkgs.nixlore.dev>
 In-Reply-To: <406737@nixpkgs.nixlore.dev>
 References: <406737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/14a3cc9268ab38931de9d16dac4a1b65632108eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/ad4f0f91f3564d9a9eacfcb8fec3a1754edce4e4
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-music/-/compare/48.beta...48.0
+The Meson build script will not use gi-docgen or graphviz
+since the API reference ships prebuilt in the tarball.
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+This has apparently been the case since gi-docgen has been introduced:
+https://github.com/GNOME/tinysparql/commit/c27eb6be6ce747c4112f528acd214d63f1504476
 ---
- pkgs/by-name/gn/gnome-music/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ti/tinysparql/package.nix | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-music/package.nix b/pkgs/by-name/gn/gnome-music/package.nix
-index f477d5c5e1cc..32bfa64b6f78 100644
---- a/pkgs/by-name/gn/gnome-music/package.nix
-+++ b/pkgs/by-name/gn/gnome-music/package.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
+index fbd8fe14b69f..2024fbf72c38 100644
+--- a/pkgs/by-name/ti/tinysparql/package.nix
++++ b/pkgs/by-name/ti/tinysparql/package.nix
+@@ -15,8 +15,6 @@
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   vala,
+   python3,
+-  gi-docgen,
+-  graphviz,
+   libxml2,
+   glib,
+   wrapGAppsNoGuiHook,
+@@ -67,8 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+       gettext
+       glib
+       wrapGAppsNoGuiHook
+-      gi-docgen
+-      graphviz
+       (python3.pythonOnBuildForHost.withPackages (p: [ p.pygobject3 ]))
+     ]
+     ++ lib.optionals withIntrospection [
+@@ -126,15 +122,8 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gnome-music";
--  version = "48.beta";
-+  version = "48.0";
+   postPatch = ''
+-    chmod +x \
+-      docs/reference/docgen-wrapper.sh \
+-      docs/reference/embed-files.py \
+-      docs/reference/generate-svgs.sh
+     patchShebangs \
+-      utils/data-generators/cc/generate \
+-      docs/reference/docgen-wrapper.sh \
+-      docs/reference/embed-files.py \
+-      docs/reference/generate-svgs.sh
++      utils/data-generators/cc/generate
  
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-music/${lib.versions.major version}/gnome-music-${version}.tar.xz";
--    hash = "sha256-qIw01hGwr0zg2LFAvTPfhowpTSMYMQxTZJN9QwgmJOw=";
-+    hash = "sha256-jNqs0FJitjuxYIolrK1RboksMyIyNXy5t/aPLPuG1m4=";
-   };
- 
-   nativeBuildInputs = [
+     # File "/build/tinysparql-3.8.0/tests/functional-tests/test_cli.py", line 233, in test_help
+     # self.assertIn("TINYSPARQL-IMPORT(1)", output, "Manpage not found")

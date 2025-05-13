@@ -1,16 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Window managers should be wrapped with dbus-run-session
-Date: Tue, 13 May 2025 14:14:23 +0000
-Message-ID: <406755.c2876703154@nixpkgs.nixlore.dev>
-In-Reply-To: <406755@nixpkgs.nixlore.dev>
-References: <406755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-cloud-services: init at 0.6.22
+Date: Tue, 13 May 2025 14:18:55 +0000
+Message-ID: <406757.r2836986134@nixpkgs.nixlore.dev>
+In-Reply-To: <406757@nixpkgs.nixlore.dev>
+References: <406757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406755#issuecomment-2876703154
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406757#pullrequestreview-2836986134
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What exactly is the issue that this solves?
-By the way, I use sway without `dbus-run-session`, and I don't recall any issues with opening links in the past year or so.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

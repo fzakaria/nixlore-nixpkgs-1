@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "sybereal" <sybereal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymorphy3: 2.0.2 -> 2.0.3
-Date: Mon, 12 May 2025 00:05:35 +0000
-Message-ID: <385230.closed.1747008335@nixpkgs.nixlore.dev>
-In-Reply-To: <385230@nixpkgs.nixlore.dev>
-References: <385230@nixpkgs.nixlore.dev>
+Subject: Re: lintspec: fetch-cargo-vendor-util fails during build
+Date: Tue, 13 May 2025 08:11:41 +0000
+Message-ID: <385366.c2875477771@nixpkgs.nixlore.dev>
+In-Reply-To: <385366@nixpkgs.nixlore.dev>
+References: <385366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385230
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385366#issuecomment-2875477771
+X-GitHub-Login: sybereal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@TomaSajt Updated my previous comment with new information.

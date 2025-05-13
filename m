@@ -1,52 +1,47 @@
-From: "Jeremy Schlatter" <jeremy@jeremyschlatter.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pm2: 5.4.2 -> 6.0.6
-Date: Tue, 13 May 2025 21:31:46 +0000
-Message-ID: <406871.patch.cd21e4131cda@nixpkgs.nixlore.dev>
-In-Reply-To: <406871@nixpkgs.nixlore.dev>
-References: <406871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/limine: substituteAll -> replaceVarsWith
+Date: Tue, 13 May 2025 21:31:49 +0000
+Message-ID: <406872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406871/commits/cd21e4131cda290d289dd914ac2be4f8f89762b7
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406872
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pm/pm2/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+substituteAll will be gone in 25.11
 
-diff --git a/pkgs/by-name/pm/pm2/package.nix b/pkgs/by-name/pm/pm2/package.nix
-index 6884ea8d91eb..731c0c8b0561 100644
---- a/pkgs/by-name/pm/pm2/package.nix
-+++ b/pkgs/by-name/pm/pm2/package.nix
-@@ -2,20 +2,26 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
-+  npm-lockfile-fix,
- }:
- 
- buildNpmPackage rec {
-   pname = "pm2";
--  version = "5.4.2";
-+  version = "6.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "Unitech";
-     repo = "pm2";
-     rev = "v${version}";
--    hash = "sha256-8Fsh7rld7rtT55qVgj3/XbujNpZx0BfzTRcLjdPLFSA=";
-+    hash = "sha256-ji6IOlPSEj+qpSusF3OX056KuZDL3JjvaTNT/UQTiqA=";
-+
-+    # Requested patch upstream: https://github.com/Unitech/pm2/pull/5985
-+    postFetch = ''
-+      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-+    '';
-   };
- 
--  npmDepsHash = "sha256-Rp3euhURkZgVyszyAwrIftL7lY4aoP+Q4kSQBFxwTcs=";
-+  npmDepsHash = "sha256-b+SSal4eNruQOMNAFoLLJdzfFhz1T3EieDv4kTwwA1Y=";
- 
-   dontNpmBuild = true;
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406872
+base-commit: 002ebbc4de4d2a6a89f480594615aeab90faaa27

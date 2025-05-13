@@ -1,20 +1,17 @@
-From: "patmuk" <patmuk@users.noreply.github.com>
+From: "Tebro" <Tebro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq: crashes on launch on aarch64-darwin
-Date: Tue, 13 May 2025 09:11:04 +0000
-Message-ID: <404821.c2875660939@nixpkgs.nixlore.dev>
-In-Reply-To: <404821@nixpkgs.nixlore.dev>
-References: <404821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
+Date: Tue, 13 May 2025 11:00:15 +0000
+Message-ID: <404938.c2876030884@nixpkgs.nixlore.dev>
+In-Reply-To: <404938@nixpkgs.nixlore.dev>
+References: <404938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404821#issuecomment-2875660939
-X-GitHub-Login: patmuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938#issuecomment-2876030884
+X-GitHub-Login: Tebro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt thanks for your patience and the fix!
+I just checked this PR out and tried to build with `nix-build -A zed-editor` and I get an error `FileExistsError: [Errno 17] File exists: '/nix/store/sl33abmiggzv72scik2xb598wkbyq0v2-zed-editor-0.185.15-vendor/reqwest-0.12.15'`
 
-Meanwhile @ofalvai confirmed it works on aarch64-darwin. 
-
-Would it help if I test as well?
-For that, where exactly do I have to point `nixpkgs.url =` from my `flake.nix` to?
+Edit: never mind, I just now see that it is the same error posted above.

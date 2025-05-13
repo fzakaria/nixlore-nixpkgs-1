@@ -1,89 +1,27 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: init at 0.0.1-alpha.1
-Date: Tue, 13 May 2025 22:29:58 +0000
-Message-ID: <406881.patch.191a76089168@nixpkgs.nixlore.dev>
-In-Reply-To: <406881@nixpkgs.nixlore.dev>
-References: <406881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Tue, 13 May 2025 22:30:50 +0000
+Message-ID: <406825.rc2087722062@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2087553126@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2087553126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406881/commits/191a7608916849bb453ef084188dda3b0b8c13d0
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2087722062
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/ty/package.nix | 64 ++++++++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/ty/ty/package.nix
+> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+> @@ -36,26 +36,48 @@ let
+> [...]
+>  
+>    attrpathsSuperset =
+> +    {
+> +      # Evaluates attrpaths from all supported systems, then takes the unique union of the
+> +      # results. This isn't the default because it doesn't match Hydra's behavior, but this
+> +      # can be useful for testing sets whose existence is gated on some platform. For
+> +      # example, strict mode would have caught https://github.com/NixOS/nixpkgs/pull/406303.
+> +      evalSystems ? [ "x86_64-linux" ],
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-new file mode 100644
-index 000000000000..390e047a5ec0
---- /dev/null
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  installShellFiles,
-+
-+  buildPackages,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "ty";
-+  version = "0.0.1-alpha.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "astral-sh";
-+    repo = "ruff";
-+    rev = "f8890b70c35b2d05a8fa21958077de2aab5ba2ad";
-+    hash = "sha256-5kkUYa7fwGf+X11W//XXsEAna8fiNcl3bhALOiXjnHQ=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-zKy2hlU3Buy+SzN1lNEXb/7V6VlhbGOc78nz1/Ruk+0=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "ty"
-+  ];
-+
-+  # Tests require python3
-+  doCheck = false;
-+
-+  postInstall =
-+    let
-+      emulator = stdenv.hostPlatform.emulator buildPackages;
-+    in
-+    ''
-+      installShellCompletion --cmd ty \
-+        --bash <(${emulator} $out/bin/ty generate-shell-completion bash) \
-+        --fish <(${emulator} $out/bin/ty generate-shell-completion fish) \
-+        --zsh <(${emulator} $out/bin/ty generate-shell-completion zsh)
-+    '';
-+
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Extremely fast Python type checker and language server, written in Rust.";
-+    homepage = "https://github.com/astral-sh/ty";
-+    changelog = "https://github.com/astral-sh/ty/blob/${version}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ ryantm ];
-+    mainProgram = "ty";
-+  };
-+}
+Not sure I follow -- I don't think we'll catch 100% of channel-breaking issues unless we also follow Hydra's attrpath gathering for x86_64-linux and then check it across all systems, right? I guess that's where the perf argument comes in.

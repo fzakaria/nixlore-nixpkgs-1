@@ -1,52 +1,75 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pong3d: fix build
-Date: Tue, 13 May 2025 19:59:46 +0000
-Message-ID: <406844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pong3d: fix build
+Date: Tue, 13 May 2025 19:59:47 +0000
+Message-ID: <406844.patch.f45177459c64@nixpkgs.nixlore.dev>
+In-Reply-To: <406844@nixpkgs.nixlore.dev>
+References: <406844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406844/commits/f45177459c64777ad22b5aebd2f4b2e0672b3da6
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #403336
-
-hydra: https://hydra.nixos.org/build/296202843
-
-I still have no idea how XWayland is supposed to work, but I was able to play with
-`cage -- ./result/bin/3dpong :0 --computer`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/pong3d/package.nix | 32 ++++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406844
-base-commit: fd2a3f7ff4f18f8e48a991e25642c81302dec3e9
+diff --git a/pkgs/by-name/po/pong3d/package.nix b/pkgs/by-name/po/pong3d/package.nix
+index 32614d8db292..d94b42d23303 100644
+--- a/pkgs/by-name/po/pong3d/package.nix
++++ b/pkgs/by-name/po/pong3d/package.nix
+@@ -2,28 +2,44 @@
+   lib,
+   stdenv,
+   fetchurl,
++
+   libX11,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "3dpong";
+   version = "0.5";
++
+   src = fetchurl {
+-    url = "ftp://ftp.tuxpaint.org/unix/x/3dpong/src/3dpong-${version}.tar.gz";
+-    sha256 = "1ibb79sbzlbn4ra3n0qk22gqr6fg7q0jy6cm0wg2qj4z64c7hmdi";
++    url = "https://tuxpaint.org/ftp/unix/x/3dpong/src/3dpong-${finalAttrs.version}.tar.gz";
++    hash = "sha256-sVV4GDGfSCweB5UZLwE+z5mMnxATAztUJnbRv3Q6a8U=";
+   };
+ 
+-  buildInputs = [ libX11 ];
++  postPatch = ''
++    substituteInPlace src/3dpong.c --replace-fail \
++      "#include <stdio.h>" \
++      "#include <stdio.h>
++       #include <unistd.h>"
++
++    substituteInPlace src/randnum.c --replace-fail \
++      "#include <stdio.h>" \
++      "#include <stdio.h>
++       #include <stdlib.h>"
+ 
+-  preConfigure = ''
+-    sed -i s,/usr/local,$out, Makefile
+-    mkdir -p $out/bin
++    substituteInPlace src/text.c --replace-fail \
++      "#include <X11/Xlib.h>" \
++      "#include <X11/Xlib.h>
++       #include <string.h>"
+   '';
+ 
++  buildInputs = [ libX11 ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
+   meta = {
+     homepage = "http://www.newbreedsoftware.com/3dpong/";
+     description = "One or two player 3d sports game based on Pong from Atari";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+   };
+-}
++})

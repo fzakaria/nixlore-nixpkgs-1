@@ -1,28 +1,57 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] harfbuzz: default withCoreText to true on darwin
-Date: Tue, 13 May 2025 17:14:56 +0000
-Message-ID: <406734.rc2087295983@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 17:15:38 +0000
+Message-ID: <406734.c2877342873@nixpkgs.nixlore.dev>
 In-Reply-To: <406734@nixpkgs.nixlore.dev>
 References: <406734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406734#discussion_r2087295983
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406734#issuecomment-2877342873
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -18879,7 +18879,9 @@ self: super: with self; {
->  
->    weasel = callPackage ../development/python-modules/weasel { };
->  
-> -  weasyprint = callPackage ../development/python-modules/weasyprint { };
-> +  weasyprint = callPackage ../development/python-modules/weasyprint {
-> +    harfbuzz = pkgs.harfbuzz.override { withCoreText = stdenv.hostPlatform.isDarwin; };
+## `nixpkgs-review` result
 
-I wondered why `withCoreText` is not enabled by default for darwin and dug out the PR where it was introduced: https://github.com/NixOS/nixpkgs/pull/39502#issuecomment-384417462
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I don't understand the reason for not defaulting to it.
+Command: `nixpkgs-review pr 406734`
 
-Given that this seg fault (I looked into it a while ago without results, too) is rather obscure and not easy to find the fix for, I wonder whether we're better of with defaulting to build harfbuzz `withCoreText` on darwin.
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.trytond
+- python312Packages.trytond.dist
+- python313Packages.trytond
+- python313Packages.trytond.dist
+- trytond
+- trytond.dist
+
+  :x: 2 packages failed to build:
+
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+
+  :white_check_mark: 18 packages built:
+
+- md2pdf (python312Packages.md2pdf)
+- md2pdf.dist (python312Packages.md2pdf.dist)
+- python312Packages.dnachisel
+- python312Packages.dnachisel.dist
+- python312Packages.flametree
+- python312Packages.flametree.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python312Packages.weasyprint
+- python312Packages.weasyprint.dist
+- python313Packages.dnachisel
+- python313Packages.dnachisel.dist
+- python313Packages.flametree
+- python313Packages.flametree.dist
+- python313Packages.md2pdf
+- python313Packages.md2pdf.dist
+- python313Packages.weasyprint
+- python313Packages.weasyprint.dist

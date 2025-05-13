@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skorch: disable broken tests
-Date: Tue, 13 May 2025 21:30:29 +0000
-Message-ID: <405978.c2878000257@nixpkgs.nixlore.dev>
-In-Reply-To: <405978@nixpkgs.nixlore.dev>
-References: <405978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 7.9.0 -> 8.0.1
+Date: Tue, 13 May 2025 21:35:01 +0000
+Message-ID: <405753.c2878008260@nixpkgs.nixlore.dev>
+In-Reply-To: <405753@nixpkgs.nixlore.dev>
+References: <405753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978#issuecomment-2878000257
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405753#issuecomment-2878008260
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+(Oh right, dynamic libraries have different suffixes on different platforms)

@@ -1,48 +1,26 @@
-From: "Kevin van Zonneveld" <kevin@vanzonneveld.net>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update maintainer-list.nix
-Date: Tue, 13 May 2025 08:14:21 +0000
-Message-ID: <406699.patch.9bfbf9c8269d@nixpkgs.nixlore.dev>
-In-Reply-To: <406699@nixpkgs.nixlore.dev>
-References: <406699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20241201_a -> 20250401_b
+Date: Tue, 13 May 2025 08:15:12 +0000
+Message-ID: <406622.c2875488718@nixpkgs.nixlore.dev>
+In-Reply-To: <406622@nixpkgs.nixlore.dev>
+References: <406622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406699/commits/9bfbf9c8269db14a5cec4885ed269eeffb979773
-X-GitHub-Login: kvz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406622#issuecomment-2875488718
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f96cb396fbc3..a57aaffd0f6c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -537,6 +537,12 @@
-       }
-     ];
-   };
-+  Acconut = {
-+    email = "marius@transloadit.com";
-+    github = "Acconut";
-+    githubId = 1375043;
-+    name = "Marius Kleidl";
-+  };
-   acesyde = {
-     name = "Pierre-Emmanuel Mercier";
-     email = "acesyde@gmail.com";
-@@ -13423,6 +13429,12 @@
-     githubId = 58425080;
-     name = "Viktor Pocedulić";
-   };
-+  kvz = {
-+    email = "kevin@transloadit.com";
-+    github = "kvz";
-+    githubId = 26752;
-+    name = "Kevin van Zonneveld";
-+  };
-   kwaa = {
-     name = "藍+85CD";
-     email = "kwa@kwaa.dev";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406622`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas

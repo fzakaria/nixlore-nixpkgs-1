@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "szcharlesji" <szcharlesji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sendme: 0.25.0 -> 0.26.0
-Date: Tue, 13 May 2025 04:12:37 +0000
-Message-ID: <406651.patch.db438a631388@nixpkgs.nixlore.dev>
-In-Reply-To: <406651@nixpkgs.nixlore.dev>
-References: <406651@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_bun:_1.2.12_=E2=86=92_1.2.13?=
+Date: Tue, 13 May 2025 04:12:55 +0000
+Message-ID: <406640.closed.1747109575@nixpkgs.nixlore.dev>
+In-Reply-To: <406640@nixpkgs.nixlore.dev>
+References: <406640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406651/commits/db438a631388791b1f31b3b9f5ebe7a5506afd64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406640
+X-GitHub-Login: szcharlesji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sendme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/se/sendme/package.nix b/pkgs/by-name/se/sendme/package.nix
-index 432265d65ac7..6e3fac4be48a 100644
---- a/pkgs/by-name/se/sendme/package.nix
-+++ b/pkgs/by-name/se/sendme/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sendme";
--  version = "0.25.0";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "n0-computer";
-     repo = "sendme";
-     rev = "v${version}";
--    hash = "sha256-OmP2FLvBupeJeGhMMBgcTpMSgQZ5JWzXBVeFZt7EU4Q=";
-+    hash = "sha256-21JNyncChl8rv3IDdvYRF/nvMpAGCBps4xsBP9b/1lA=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-8Ry3rpGTNcvMIA3Q10Cb3uJHOBQin9AhlLNRekaKw/0=";
-+  cargoHash = "sha256-1VVpjeGU6/+apTHv7klo7FkAQ3AVjiziQRNI7yFbvh0=";
- 
-   meta = with lib; {
-     description = "Tool to send files and directories, based on iroh";
+Closed.

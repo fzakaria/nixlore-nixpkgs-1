@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuned: init at 2.25.1
-Date: Sun, 27 Apr 2025 11:41:58 +0000
-Message-ID: <357480.c2833414539@nixpkgs.nixlore.dev>
-In-Reply-To: <357480@nixpkgs.nixlore.dev>
-References: <357480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] entangled: init at 2.1.12
+Date: Tue, 13 May 2025 14:18:57 +0000
+Message-ID: <357554.rc2086948765@nixpkgs.nixlore.dev>
+In-Reply-To: <357554.patch.389800381191@nixpkgs.nixlore.dev>
+References: <357554@nixpkgs.nixlore.dev> <357554.patch.389800381191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357480#issuecomment-2833414539
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357554#discussion_r2086948765
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/br/brei/package.nix b/pkgs/by-name/br/brei/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    hypothesis
+> +    pytest-asyncio
+> +  ];
+> +
+> +  meta = src.meta // {
+> +    description = "Minimal workflow system and alternative to Make";
+> +    maintainers = with lib.maintainers; [ mgttlinger ];
+> +    platforms = python3Packages.python.meta.platforms;
 
-https://discourse.nixos.org/t/what-is-the-best-option-for-power-management/63406/6
+I think you want `platforms.unix`, or if it supports Windows, `platforms.all`.
+
+Looks good otherwise.

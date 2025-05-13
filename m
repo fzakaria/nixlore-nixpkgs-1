@@ -1,27 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taguette: init at 1.4.1, nixos/taguette: init
-Date: Tue, 13 May 2025 21:34:38 +0000
-Message-ID: <406742.rc2087669654@nixpkgs.nixlore.dev>
-In-Reply-To: <406742.patch.13a681af8bea@nixpkgs.nixlore.dev>
-References: <406742@nixpkgs.nixlore.dev> <406742.patch.13a681af8bea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bstone: 1.2.15 -> 1.2.16
+Date: Tue, 13 May 2025 21:34:42 +0000
+Message-ID: <406855.r2838186985@nixpkgs.nixlore.dev>
+In-Reply-To: <406855@nixpkgs.nixlore.dev>
+References: <406855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406742#discussion_r2087669654
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406855#pullrequestreview-2838186985
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/taguette.nix b/nixos/modules/services/web-apps/taguette.nix
-> @@ -0,0 +1,160 @@
-> [...]
-> +      settings = lib.mkOption {
-> +        description = ''
-> +          Configuration options.
-> +        '';
-> +
-> +        defaultText = ''
-> +          NAME = "NixOS Taguette Server";
-> +        '';
+Approved.
 
-The `defaultText` isn't aligned with `default`.
+Playing as expected on x86_64-linux. Waiting for CI before merging.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

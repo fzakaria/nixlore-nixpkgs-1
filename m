@@ -1,15 +1,28 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owl-compositor: fix XDG_RUNTIME_DIR not set on darwin
-Date: Tue, 13 May 2025 21:48:09 +0000
-Message-ID: <406794.closed.1747172889@nixpkgs.nixlore.dev>
-In-Reply-To: <406794@nixpkgs.nixlore.dev>
-References: <406794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensnitch{,-ui}: modernize, adopt
+Date: Tue, 13 May 2025 21:48:40 +0000
+Message-ID: <406829.c2878032440@nixpkgs.nixlore.dev>
+In-Reply-To: <406829@nixpkgs.nixlore.dev>
+References: <406829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406794
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406829#issuecomment-2878032440
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406829`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- opensnitch
+- opensnitch-ui
+- opensnitch-ui.dist

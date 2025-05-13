@@ -1,37 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/34] python312Packages.uv-dynamic-versioning: use `gitSetupHook`
-Date: Tue, 13 May 2025 06:13:29 +0000
-Message-ID: <406679.patch.ae7553cf8b02@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/34] python312Packages.dunamai: use `gitSetupHook`
+Date: Tue, 13 May 2025 06:13:30 +0000
+Message-ID: <406679.patch.d5a1e0f8e449@nixpkgs.nixlore.dev>
 In-Reply-To: <406679@nixpkgs.nixlore.dev>
 References: <406679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/ae7553cf8b0281d0737925fc285b62e0816cd34d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/d5a1e0f8e4496fcb98b5dc280c57259c835468b8
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uv-dynamic-versioning/default.nix     | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/dunamai/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-index 32bb64e8b834..a33f26c5ec83 100644
---- a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-+++ b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-@@ -18,6 +18,8 @@
-   gitpython,
-   pytestCheckHook,
-   writableTmpDirAsHomeHook,
+diff --git a/pkgs/development/python-modules/dunamai/default.nix b/pkgs/development/python-modules/dunamai/default.nix
+index 105302ca0d3a..e290ec330f0f 100644
+--- a/pkgs/development/python-modules/dunamai/default.nix
++++ b/pkgs/development/python-modules/dunamai/default.nix
+@@ -12,8 +12,8 @@
+   # tests
+   addBinToPathHook,
+   gitMinimal,
 +  gitSetupHook,
-+  gitMinimal,
+   pytestCheckHook,
+-  writableTmpDirAsHomeHook,
  }:
  
  buildPythonPackage rec {
-@@ -52,15 +54,12 @@ buildPythonPackage rec {
-     "uv_dynamic_versioning"
-   ];
+@@ -32,16 +32,11 @@ buildPythonPackage rec {
+ 
+   dependencies = [ packaging ];
  
 -  preCheck = ''
 -    git config --global user.email "nobody@example.com"
@@ -39,11 +40,11 @@ index 32bb64e8b834..a33f26c5ec83 100644
 -  '';
 -
    nativeCheckInputs = [
-     gitpython
+     addBinToPathHook
+     gitMinimal
      pytestCheckHook
-     writableTmpDirAsHomeHook
+-    writableTmpDirAsHomeHook
 +    gitSetupHook
-+    gitMinimal
    ];
  
-   meta = {
+   disabledTests = [

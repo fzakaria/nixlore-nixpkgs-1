@@ -1,55 +1,46 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeciv: 3.1.4 -> 3.1.5
-Date: Tue, 13 May 2025 18:57:45 +0000
-Message-ID: <406820.patch.35e29819e3cc@nixpkgs.nixlore.dev>
-In-Reply-To: <406820@nixpkgs.nixlore.dev>
-References: <406820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.blink-cmp-npm-nvim: init at 2025-05-12
+Date: Tue, 13 May 2025 18:58:25 +0000
+Message-ID: <406821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406820/commits/35e29819e3cc0c2b7ff0822602fac0b39bb6c383
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406821
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/games/freeciv/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+## Things done
+https://github.com/alexandre-abrioux/blink-cmp-npm.nvim
 
-diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
-index 13154fab62d8..19bc95582e47 100644
---- a/pkgs/games/freeciv/default.nix
-+++ b/pkgs/games/freeciv/default.nix
-@@ -18,7 +18,6 @@
-   SDL2_image,
-   SDL2_ttf,
-   SDL2_gfx,
--  libX11,
-   freetype,
-   fluidsynth,
-   sdl2Client ? false,
-@@ -35,13 +34,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freeciv";
--  version = "3.1.4";
-+  version = "3.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "freeciv";
-     repo = "freeciv";
-     rev = "R${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-lT3sXD5lFjG/63eBXEG+rU9idem/8kXfUXj6iB3AGOg=";
-+    hash = "sha256-+kAV9Jz0aQpzeVUFp3so+rYbWOn52NuxRwE8kP5hzM8=";
-   };
- 
-   postPatch = ''
-@@ -79,7 +78,6 @@ stdenv.mkDerivation rec {
-       SDL2_image
-       SDL2_ttf
-       SDL2_gfx
--      libX11 # can be removed when https://github.com/freeciv/freeciv/commit/00a9d69fa38d8618893e1eaad2830abb395ef25b is tagged, likely in 3.2.0
-       freetype
-       fluidsynth
-     ]
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406821
+base-commit: 0784176a58ee388089e90134750ce963fd812a74

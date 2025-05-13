@@ -1,179 +1,45 @@
-From: "Winter" <winter@winter.cafe>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] workflows/release-checks: init
+Subject: [PATCH 0/1] cherry-studio: 1.3.0 -> 1.3.2
 Date: Tue, 13 May 2025 19:10:47 +0000
-Message-ID: <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
-In-Reply-To: <406825@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev>
+Message-ID: <406826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825/commits/c5ecf2ed1ed2654cd84619d0f0d005b358229240
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406826
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/release-checks.yml | 142 +++++++++++++++++++++++++++
- ci/eval/release-checks.nix           |   3 +
- 2 files changed, 145 insertions(+)
- create mode 100644 .github/workflows/release-checks.yml
+## Things done
 
-diff --git a/.github/workflows/release-checks.yml b/.github/workflows/release-checks.yml
-new file mode 100644
-index 000000000000..e8e5b40ecde5
---- /dev/null
-+++ b/.github/workflows/release-checks.yml
-@@ -0,0 +1,142 @@
-+name: Release checks
-+
-+on:
-+  pull_request:
-+    paths:
-+      - .github/workflows/release-checks.yml
-+  pull_request_target:
-+
-+permissions: {}
-+
-+jobs:
-+  get-merge-commit:
-+    uses: ./.github/workflows/get-merge-commit.yml
-+
-+  outpaths:
-+    name: Outpaths
-+    runs-on: ubuntu-24.04-arm
-+    needs: [ get-merge-commit ]
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        system: ${{ fromJSON(needs.get-merge-commit.outputs.systems) }}
-+    steps:
-+      - name: Enable swap
-+        run: |
-+          sudo fallocate -l 10G /swap
-+          sudo chmod 600 /swap
-+          sudo mkswap /swap
-+          sudo swapon /swap
-+
-+      - name: Check out the PR at the test merge commit
-+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        with:
-+          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
-+          path: nixpkgs
-+
-+      - name: Install Nix
-+        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
-+        with:
-+          extra_nix_config: sandbox = true
-+
-+      - name: Evaluate the ${{ matrix.system }} output paths for all derivation attributes from a different path
-+        env:
-+          MATRIX_SYSTEM: ${{ matrix.system }}
-+        run: |
-+          nix-build nixpkgs/ci -A eval.releaseChecks.secondEval \
-+            --argstr evalSystem "$MATRIX_SYSTEM" \
-+            --arg chunkSize 10000
-+          # If it uses too much memory, slightly decrease chunkSize
-+
-+      - name: Upload the output paths and eval stats
-+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-+        with:
-+          name: intermediate-${{ matrix.system }}
-+          path: result
-+
-+  release-checks:
-+    name: Release checks
-+    runs-on: ubuntu-24.04-arm
-+    needs: [ outpaths, get-merge-commit ]
-+    steps:
-+      - name: Download output paths and eval stats from second eval for all systems
-+        uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-+        with:
-+          pattern: intermediate-*
-+          path: second
-+
-+      - name: Check out the PR at the test merge commit
-+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        with:
-+          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
-+          fetch-depth: 2
-+          path: nixpkgs
-+
-+      - name: Install Nix
-+        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
-+        with:
-+          extra_nix_config: sandbox = true
-+
-+      - name: Get first eval run id
-+        id: evalRunId
-+        run: |
-+          # Get the latest eval.yml workflow run for the head commit
-+          if ! run=$(gh api --method GET /repos/"$REPOSITORY"/actions/workflows/eval.yml/runs \
-+            -f head_sha="$HEAD_SHA" \
-+            --jq '.workflow_runs | sort_by(.run_started_at) | .[-1]') \
-+            || [[ -z "$run" ]]; then
-+            echo "Could not find an eval.yml workflow run for $HEAD_SHA, cannot make comparison"
-+            exit 1
-+          fi
-+          echo "First eval is $(jq .html_url <<< "$run")"
-+          runId=$(jq .id <<< "$run")
-+          conclusion=$(jq -r .conclusion <<< "$run")
-+
-+          while [[ "$conclusion" == null || "$conclusion" == "" ]]; do
-+            echo "Workflow not done, waiting 10 seconds before checking again"
-+            sleep 10
-+            conclusion=$(gh api /repos/"$REPOSITORY"/actions/runs/"$runId" --jq '.conclusion')
-+          done
-+
-+          if [[ "$conclusion" != "success" ]]; then
-+            echo "Workflow was not successful (conclusion: $conclusion), cannot perform release checks"
-+            exit 1
-+          fi
-+
-+          echo "evalRunId=$runId" >> "$GITHUB_OUTPUT"
-+        env:
-+          REPOSITORY: ${{ github.repository }}
-+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-+          GH_TOKEN: ${{ github.token }}
-+
-+      - name: Download output paths and eval stats from first eval for all systems
-+        uses: actions/download-artifact@v4
-+        if: steps.evalRunId.outputs.evalRunId
-+        with:
-+          pattern: intermediate-*
-+          path: first
-+          github-token: ${{ github.token }}
-+          run-id: ${{ steps.evalRunId.outputs.evalRunId }}
-+
-+      - name: Run release checks
-+        if: steps.evalRunId.outputs.evalRunId
-+        run: |
-+          failed=
-+          for system in $(echo -n "$SYSTEMS" | jq -r ".[]"); do
-+            echo "::group::$system"
-+
-+            nix-build nixpkgs/ci -A eval.releaseChecks \
-+              --argstr evalSystem "$system" \
-+              --arg firstEval "./first/intermediate-$system" \
-+              --arg secondEval "./second/intermediate-$system" \
-+              --arg chunkSize 10000 || failed=1
-+
-+            echo "::endgroup::"
-+          done
-+
-+          if [[ $failed ]]; then
-+            echo "Release checks failed for at least one system"
-+            exit 1
-+          fi
-+        env:
-+          SYSTEMS: ${{ needs.get-merge-commit.outputs.systems }}
-diff --git a/ci/eval/release-checks.nix b/ci/eval/release-checks.nix
-index 209704c45c19..5dc61f942ada 100644
---- a/ci/eval/release-checks.nix
-+++ b/ci/eval/release-checks.nix
-@@ -64,3 +64,6 @@ in
-   }) checks
- ))
- // checks
-+// {
-+  inherit secondEval;
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406826
+base-commit: fc68a0bc9382f8ac8501ac83ea860601bce1857c

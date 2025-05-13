@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 138.0.1 -> 138.0.3
-Date: Tue, 13 May 2025 23:24:54 +0000
-Message-ID: <406770.c2878170937@nixpkgs.nixlore.dev>
-In-Reply-To: <406770@nixpkgs.nixlore.dev>
-References: <406770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yash: 2.58.1 -> 2.59
+Date: Tue, 13 May 2025 23:25:36 +0000
+Message-ID: <406815.c2878171724@nixpkgs.nixlore.dev>
+In-Reply-To: <406815@nixpkgs.nixlore.dev>
+References: <406815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406770#issuecomment-2878170937
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406815#issuecomment-2878171724
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-406770-to-release-24.11 origin/release-24.11
-cd .worktree/backport-406770-to-release-24.11
-git switch --create backport-406770-to-release-24.11
-git cherry-pick -x e408e2547160eead1390d30305d8ee34780f2689 bb667e2046f0203c1cfae8ccdcb9a2da765802ef
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406815`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- getoptions
+- yash

@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exult: 1.10.1 -> 1.12.0
-Date: Tue, 13 May 2025 21:08:03 +0000
-Message-ID: <406863.patch.d840367223bf@nixpkgs.nixlore.dev>
-In-Reply-To: <406863@nixpkgs.nixlore.dev>
-References: <406863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ente: init modules
+Date: Tue, 13 May 2025 21:08:55 +0000
+Message-ID: <406847.rc2087637536@nixpkgs.nixlore.dev>
+In-Reply-To: <406847.rc2087590625@nixpkgs.nixlore.dev>
+References: <406847@nixpkgs.nixlore.dev> <406847.rc2087590625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406863/commits/d840367223bf9cb44db8392ed97e9fbd9f337937
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2087637536
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exult/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -8,10 +8,17 @@
+>    yarnBuildHook,
+>    nix-update-script,
+>    extraBuildEnv ? { },
+> +  # This package contains serveral sub-applications. This specifies which of them you want to build.
+> +  enteApp ? "photos",
 
-diff --git a/pkgs/by-name/ex/exult/package.nix b/pkgs/by-name/ex/exult/package.nix
-index 10fba6cb9406..1be937d0a0d4 100644
---- a/pkgs/by-name/ex/exult/package.nix
-+++ b/pkgs/by-name/ex/exult/package.nix
-@@ -18,16 +18,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exult";
--  version = "1.10.1";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "exult";
-     repo = "exult";
-     rev = "v${version}";
--    hash = "sha256-NlvtYtmJNYhOC1BtIxIij3NEQHWAGOeD4XgRq7evjzE=";
-+    hash = "sha256-SZwYaqTTWESNRphXefa3JyH988y3WiaIr12yORhiFow=";
-   };
- 
--  # We can't use just DESTDIR because with it we'll have /nix/store/...-exult-1.10.1/nix/store/...-exult-1.10.1/bin
-+  # We can't use just DESTDIR because with it we'll have /nix/store/...-exult-1.12.0/nix/store/...-exult-1.12.0/bin
-   postPatch = ''
-     substituteInPlace macosx/macosx.am \
-       --replace-fail DESTDIR NIX_DESTDIR
+We could theoretically do that, but the ente-web package existed before I made this module and this change would be breaking for anyone who used ente-web before. What are your thoughs on this @pinpox ?

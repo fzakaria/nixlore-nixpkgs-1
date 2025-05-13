@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitizen: 4.6.2 -> 4.7.0
-Date: Tue, 13 May 2025 20:52:31 +0000
-Message-ID: <406405.merged.1747169551@nixpkgs.nixlore.dev>
-In-Reply-To: <406405@nixpkgs.nixlore.dev>
-References: <406405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbs: 20241213 -> 20250510
+Date: Tue, 13 May 2025 20:58:01 +0000
+Message-ID: <406374.merged.1747169881@nixpkgs.nixlore.dev>
+In-Reply-To: <406374@nixpkgs.nixlore.dev>
+References: <406374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406405
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406374
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9ec4fa863a90c62c088673749bbb0e5b8f9e58.
+Merged into master as ef7a3f39aefb2c1625b8e54f365422a1dc962783.

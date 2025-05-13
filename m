@@ -1,22 +1,47 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Window managers should be wrapped with dbus-run-session
-Date: Tue, 13 May 2025 19:43:17 +0000
-Message-ID: <406755.c2877753871@nixpkgs.nixlore.dev>
-In-Reply-To: <406755@nixpkgs.nixlore.dev>
-References: <406755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 1.2.0 -> 1.3.0
+Date: Tue, 13 May 2025 19:44:27 +0000
+Message-ID: <406822.c2877756795@nixpkgs.nixlore.dev>
+In-Reply-To: <406822@nixpkgs.nixlore.dev>
+References: <406822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406755#issuecomment-2877753871
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406822#issuecomment-2877756795
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, I use sway without `dbus-run-session`, and I don't recall any issues with opening links in the past year or so.
+## `nixpkgs-review` result
 
-This is because we already configure some variables and import them to dbus and systemd enviornment with the sway NixOS module. It also wraps it with dbus-run-session (https://github.com/NixOS/nixpkgs/blob/d89fc19e405cb2d55ce7cc114356846a0ee5e956/nixos/modules/programs/wayland/sway.nix#L52-L58)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 406822`
 
-I remember we had a solution for this in Hyprland module too. By importing PATH explicitly to systemd user environment. (https://github.com/NixOS/nixpkgs/blob/d89fc19e405cb2d55ce7cc114356846a0ee5e956/nixos/modules/programs/wayland/hyprland.nix#L92-L96)
+---
+### `x86_64-linux`
 
-Nowadays a better approach is to use uwsm instead (available as `programs.uwsm`, once you configure it with your WM, it will automatically wrap it with appropriate systemd variables, dbus and xdg env, and manage user session.
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp

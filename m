@@ -1,39 +1,65 @@
 From: "Relief Melone" <relief.melone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] added plugins vscode-js-debug as well as nvim-dap-vscode-js
-Date: Tue, 13 May 2025 08:21:21 +0000
-Message-ID: <406702.patch.ca4397497f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] added buildNpmPackage variant
+Date: Tue, 13 May 2025 08:21:22 +0000
+Message-ID: <406702.patch.361bd25ec56f@nixpkgs.nixlore.dev>
 In-Reply-To: <406702@nixpkgs.nixlore.dev>
 References: <406702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406702/commits/ca4397497f76ac8302f2d088b6c4172463852cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406702/commits/361bd25ec56f7f265d99469dd09b2998bf2d8319
 X-GitHub-Login: relief-melone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nvim-dap-vscode-js/default.nix            |    21 +
- .../non-generated/vscode-js-debug/default.nix |    49 +
- .../vscode-js-debug/dependencies/default.nix  |    15 +
- .../vscode-js-debug/dependencies/node-env.nix |   699 +
- .../dependencies/node-packages.nix            | 11210 ++++++++++++++++
- .../vscode-js-debug/dependencies/package.json |   163 +
- 6 files changed, 12157 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/nvim-dap-vscode-js/default.nix
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/default.nix
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-env.nix
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-packages.nix
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/package.json
+ .../non-generated/vscode-js-debug/default.nix | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-[nixlore: this patch is 473460 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/nvim-dap-vscode-js/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/nvim-dap-vscode-js/default.nix
 diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/default.nix
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-env.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-env.nix
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-packages.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-packages.nix
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/package.json b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/package.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ca4397497f76ac8302f2d088b6c4172463852cd5.patch
+index ab8dbbdc2f9e..82b3de0bdbe5 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix
+@@ -1,6 +1,7 @@
+ {
+   pkgs,
+   nodejs_20,
++  buildNpmPackage,
+   fetchFromGitHub,
+   vimUtils,
+   system
+@@ -14,12 +15,16 @@ let
+     rev = "v1.100.0";
+     sha256 = "sha256-y3N54lOTI9IdRv2WgZd1e7ntUHh/qd9ybIi7Copd/wA=";
+   };
+-  srcDeps = fetchFromGitHub {
+-    owner = "relief-melone";
+-    repo = "vscode-js-debug-nixpkgs-dependencies";
+-    rev = "v1.100.0";
+-    sha256 = "sha256-gWS01tlFVyV7/VCsR1TJkaosdmcsFQI5tyUwheFnuVM=";
+-  };
++
++  nodePackage = buildNpmPackage (finalAttrs: {
++    inherit src;
++
++    pname = "vscode-js-debug";
++    version = "v1.100.0";
++
++    npmPackFlags = [ "--ignore-scripts" ];
++    NODE_OPTIONS = "--openssl-legacy-provider";
++  });
+ 
+   def = import ./dependencies/default.nix;
+ 
+@@ -37,9 +42,9 @@ vimUtils.buildVimPlugin {
+   nativeBuildInputs = [ nodejs ];
+ 
+   buildPhase = ''
+-    ln -s ${nodeDependencies}/lib/node_modules ./node_modules
++    ln -s ${nodePackage}/lib/node_modules ./node_modules
+ 
+-    export PATH="${nodeDependencies}/bin:$PATH"
++    export PATH="${nodePackage}/bin:$PATH"
+     export XDG_CACHE_HOME=$(pwd)/node-gyp-cache
+ 
+     npx gulp dapDebugServer

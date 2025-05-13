@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_013/100]_xdg-desktop-portal-gnome:_48.rc_=E2=86=92_48.0?=
-Date: Tue, 13 May 2025 11:17:46 +0000
-Message-ID: <406737.patch.b539d63b1ebd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_014/100]_gnome-terminal:_3.55.91_=E2=86=92_3.56.0?=
+Date: Tue, 13 May 2025 11:17:47 +0000
+Message-ID: <406737.patch.fd9c73b2de14@nixpkgs.nixlore.dev>
 In-Reply-To: <406737@nixpkgs.nixlore.dev>
 References: <406737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/b539d63b1ebdd9598623920afb256ac6bdbf3aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/fd9c73b2de14fd320dacc626d56d89cd1e2a028e
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/compare/48.rc...48.0
+https://gitlab.gnome.org/GNOME/gnome-terminal/-/compare/3.55.91...3.56.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-terminal/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
-index fa8071ee4cdd..9fa4feeef447 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/by-name/gn/gnome-terminal/package.nix b/pkgs/by-name/gn/gnome-terminal/package.nix
+index cf40c980e004..9fa7184768fe 100644
+--- a/pkgs/by-name/gn/gnome-terminal/package.nix
++++ b/pkgs/by-name/gn/gnome-terminal/package.nix
+@@ -30,11 +30,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-gnome";
--  version = "48.rc";
-+  version = "48.0";
+   pname = "gnome-terminal";
+-  version = "3.55.91";
++  version = "3.56.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/xdg-desktop-portal-gnome/${lib.versions.major finalAttrs.version}/xdg-desktop-portal-gnome-${finalAttrs.version}.tar.xz";
--    hash = "sha256-/ob+pnN1nkl0srEOJ/WqPlaNjvaI99fYDKvKuQqGnws=";
-+    hash = "sha256-zRWsouE2TaMI6zeWu4rkpXfmDKT+EgBrMVIyz9GciGE=";
+     url = "mirror://gnome/sources/gnome-terminal/${lib.versions.majorMinor finalAttrs.version}/gnome-terminal-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Y4lxh6VYZLnW7fMZ74RFQRYlx1BeWJBsololmtOeFeY=";
++    hash = "sha256-2yDfVfbYTGbn73Apj7rVl+rtb6iLgqegXSY8yQgR/oE=";
    };
  
    nativeBuildInputs = [

@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.guestfs: 1.40.1 -> 1.40.2; mark broken on 3.13
-Date: Tue, 13 May 2025 14:35:22 +0000
-Message-ID: <406620.c2876781389@nixpkgs.nixlore.dev>
-In-Reply-To: <406620@nixpkgs.nixlore.dev>
-References: <406620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: Fix build error
+Date: Tue, 13 May 2025 14:36:20 +0000
+Message-ID: <406760.merged.1747146980@nixpkgs.nixlore.dev>
+In-Reply-To: <406760@nixpkgs.nixlore.dev>
+References: <406760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406620#issuecomment-2876781389
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406760
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shoot. I guess `python3Packages` resolved to 3.12 on my nixpkgs.
-
-Do you have the logs for 3.13? I'm pretty sure we'll need to set it as broken.
+Merged into master as 700aa72c54a5fc6dc97dcd2c22c36093a2a1bbfe.

@@ -1,40 +1,27 @@
-From: "nat" <nat@nekopon.pl>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/limine: substituteAll -> replaceVarsWith
-Date: Tue, 13 May 2025 21:31:50 +0000
-Message-ID: <406872.patch.e51e0da386fa@nixpkgs.nixlore.dev>
-In-Reply-To: <406872@nixpkgs.nixlore.dev>
-References: <406872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taguette: init at 1.4.1, nixos/taguette: init
+Date: Tue, 13 May 2025 21:32:23 +0000
+Message-ID: <406742.rc2087667046@nixpkgs.nixlore.dev>
+In-Reply-To: <406742.patch.13a681af8bea@nixpkgs.nixlore.dev>
+References: <406742@nixpkgs.nixlore.dev> <406742.patch.13a681af8bea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406872/commits/e51e0da386fa40ba26d72c92f61e387c45ef964d
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406742#discussion_r2087667046
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/loader/limine/limine.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/taguette.nix b/nixos/modules/services/web-apps/taguette.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +          SECRET_KEY = lib.mkDefault (
+> +            if cfg.secretKeyFile != null then
+> +              ''
+> +                $(cat ${cfg.secretKeyFile})
+> +              ''
+> +            else
+> +              "{secret}"
+> +          );
 
-diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-index 182868bd6973..14aa49ae579d 100644
---- a/nixos/modules/system/boot/loader/limine/limine.nix
-+++ b/nixos/modules/system/boot/loader/limine/limine.nix
-@@ -358,12 +358,13 @@ in
- 
-       system = {
-         boot.loader.id = "limine";
--        build.installBootLoader = pkgs.substituteAll {
-+        build.installBootLoader = pkgs.replaceVarsWith {
-           src = ./limine-install.py;
-           isExecutable = true;
--
--          python3 = pkgs.python3.withPackages (python-packages: [ python-packages.psutil ]);
--          configPath = limineInstallConfig;
-+          replacements = {
-+            python3 = pkgs.python3.withPackages (python-packages: [ python-packages.psutil ]);
-+            configPath = limineInstallConfig;
-+          };
-         };
-       };
-     })
+Unless I'm missing something, this is supposed to be using `pkgs.formats.pythonVars` to generate the file, shell substitution won't work.

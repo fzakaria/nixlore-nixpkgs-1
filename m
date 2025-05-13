@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotraceui: fix build
-Date: Tue, 13 May 2025 21:38:51 +0000
-Message-ID: <406789.merged.1747172331@nixpkgs.nixlore.dev>
-In-Reply-To: <406789@nixpkgs.nixlore.dev>
-References: <406789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hobbes: 0-unstable-2023-06-03 -> 0-unstable-2025-04-23
+Date: Tue, 13 May 2025 21:39:01 +0000
+Message-ID: <406803.rc2087673890@nixpkgs.nixlore.dev>
+In-Reply-To: <406803.rc2087672123@nixpkgs.nixlore.dev>
+References: <406803@nixpkgs.nixlore.dev> <406803.rc2087672123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406789
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406803#discussion_r2087673890
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed16681819209374bc75e88374f275e2c1de53bf.
+> diff --git a/pkgs/by-name/ho/hobbes/package.nix b/pkgs/by-name/ho/hobbes/package.nix
+> @@ -14,34 +13,20 @@
+> [...]
+> -    # fix build for LLVM-12+
+> -    # https://github.com/morganstanley/hobbes/pull/452
+> -    (fetchpatch {
+> -      name = "include-cstdint.patch";
+> -      url = "https://github.com/morganstanley/hobbes/commit/924b71fca06c61e606792cc8db8521fb499d4237.patch";
+> -      hash = "sha256-/VsWtTYc3LBOnm4Obgx/MOqaaWZhUc8yzmkygtNz+mY=";
+> -    })
+> +  CXXFLAGS = [
+
+That wouldn't let me use a list.

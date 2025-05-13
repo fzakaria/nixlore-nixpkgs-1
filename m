@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ladybird: darwin not built by github actions for PRs
-Date: Mon, 12 May 2025 20:47:19 +0000
-Message-ID: <386615.closed.1747082839@nixpkgs.nixlore.dev>
-In-Reply-To: <386615@nixpkgs.nixlore.dev>
-References: <386615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-manager: build from source, 1.5.2 -> 1.5.3
+Date: Tue, 13 May 2025 13:18:43 +0000
+Message-ID: <386857.merged.1747142323@nixpkgs.nixlore.dev>
+In-Reply-To: <386857@nixpkgs.nixlore.dev>
+References: <386857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386615
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386857
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6d163fbb20c7d16db8a5e16841a0c91a0e36aa33.

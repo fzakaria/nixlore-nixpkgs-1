@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcat-gnu: use final attrs and no "with"
-Date: Tue, 13 May 2025 04:37:25 +0000
-Message-ID: <405127.merged.1747111045@nixpkgs.nixlore.dev>
-In-Reply-To: <405127@nixpkgs.nixlore.dev>
-References: <405127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan: fix static build
+Date: Tue, 13 May 2025 04:54:26 +0000
+Message-ID: <405270.c2875047536@nixpkgs.nixlore.dev>
+In-Reply-To: <405270@nixpkgs.nixlore.dev>
+References: <405270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405127
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405270#issuecomment-2875047536
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 688122cd5d3f78c45c6dbdeb2d72de41070f12ff.
+Is there anything I can do for QOwnNotes, @7c6f434c? It builds with the system botan2 (integrated in https://github.com/pbek/QOwnNotes/issues/3076 with the kind help of @NickCao), but it can also build with the bundled version of botan, if need arises.

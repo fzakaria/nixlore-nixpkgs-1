@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mcpadapt: 0.1.5 -> 0.1.7
-Date: Tue, 13 May 2025 21:37:47 +0000
-Message-ID: <406873.patch.457f2b0fb324@nixpkgs.nixlore.dev>
-In-Reply-To: <406873@nixpkgs.nixlore.dev>
-References: <406873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotraceui: fix build
+Date: Tue, 13 May 2025 21:38:27 +0000
+Message-ID: <406789.r2838192911@nixpkgs.nixlore.dev>
+In-Reply-To: <406789@nixpkgs.nixlore.dev>
+References: <406789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406873/commits/457f2b0fb32482c050598c1c5940df14e2c6bde2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406789#pullrequestreview-2838192911
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcpadapt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mcpadapt/default.nix b/pkgs/development/python-modules/mcpadapt/default.nix
-index 46fef3318315..a2b88c249f4a 100644
---- a/pkgs/development/python-modules/mcpadapt/default.nix
-+++ b/pkgs/development/python-modules/mcpadapt/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "mcpadapt";
--  version = "0.1.5";
-+  version = "0.1.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "grll";
-     repo = "mcpadapt";
-     tag = "v${version}";
--    hash = "sha256-crxruowqZ5/tLH61w+M/862rbwELEnUktFuiZCOEBfw=";
-+    hash = "sha256-YAkYktM67N/qhO27s4ZGXt2pCneA0vTMqKDrXfJ55Uw=";
-   };
- 
-   build-system = [ hatchling ];
+LGTM, `nixpkgs-review` happy, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

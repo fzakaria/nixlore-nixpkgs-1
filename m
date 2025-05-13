@@ -1,15 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Updating scipoptsuite 9.2.1 -> 9.2.2 (except `scipopt-gcg`)
-Date: Mon, 12 May 2025 07:13:02 +0000
-Message-ID: <400014.merged.1747033982@nixpkgs.nixlore.dev>
-In-Reply-To: <400014@nixpkgs.nixlore.dev>
-References: <400014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x2gokdriveclient: init at 0.0.0.1-unstable-2025-09-10
+Date: Tue, 13 May 2025 10:47:04 +0000
+Message-ID: <400046.rc2086515358@nixpkgs.nixlore.dev>
+In-Reply-To: <400046.patch.840f68ebe868@nixpkgs.nixlore.dev>
+References: <400046@nixpkgs.nixlore.dev> <400046.patch.840f68ebe868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400014
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400046#discussion_r2086515358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cbcbeec98a709a78ab85e69bbd8b30ed4894a9a.
+> diff --git a/pkgs/applications/networking/remote/x2gokdriveclient/default.nix b/pkgs/applications/networking/remote/x2gokdriveclient/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  qtWrapperArgs = [
+> +    "--set QT_QPA_PLATFORM xcb"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Graphical NoMachine NX3 remote desktop client (KDrive client)";
+> +    mainProgram = "x2gokdriveclient";
+> +    homepage = "http://x2go.org/";
+
+```suggestion
+    homepage = "https://x2go.org/";
+```
+lets use https directly without a redirect

@@ -1,17 +1,16 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lcevcdec: 3.3.5 -> 3.3.7
-Date: Tue, 13 May 2025 16:05:21 +0000
-Message-ID: <403935.c2877132736@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 16:07:11 +0000
+Message-ID: <403935.c2877138813@nixpkgs.nixlore.dev>
 In-Reply-To: <403935@nixpkgs.nixlore.dev>
 References: <403935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403935#issuecomment-2877132736
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403935#issuecomment-2877138813
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, indeed it seems to remove the flag, but it seems to keep `VN_SDK_BUILD_DETAILS`, so it seems to still be reproducible? (a quick `nix-build --check` and inspecting /nix/store/v6rywiabdxp5ccmvq83kl0mbhh20qrc7-lcevcdec-3.3.7-lib/lib//liblcevc_dec_api.so for `build_date` looks good)
-
-(updated the PR to update to 3.3.7)
+Not sure, to me it looks like they store `self.build = {'date': datetime.datetime.now().strftime("%a %d %b %Y"),` unconditionally (`cmake/tools/version_files.py`, Line 225).
+Whether they use that variable is not immediately obvious.

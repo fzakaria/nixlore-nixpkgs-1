@@ -1,23 +1,47 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_11_0.autoAddCudaCompatRunpath.libcudaPath: fix the eval
-Date: Tue, 13 May 2025 06:20:57 +0000
-Message-ID: <406668.rc2086004583@nixpkgs.nixlore.dev>
-In-Reply-To: <406668.rc2086001942@nixpkgs.nixlore.dev>
-References: <406668@nixpkgs.nixlore.dev> <406668.rc2086001942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.2.1 -> 0.2.2
+Date: Tue, 13 May 2025 06:22:12 +0000
+Message-ID: <406634.c2875187593@nixpkgs.nixlore.dev>
+In-Reply-To: <406634@nixpkgs.nixlore.dev>
+References: <406634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406668#discussion_r2086004583
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406634#issuecomment-2875187593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/package.nix b/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/package.nix
-> @@ -13,7 +13,7 @@ makeSetupHook {
->    propagatedBuildInputs = [ autoFixElfFiles ];
->  
->    substitutions = {
-> -    libcudaPath = "${cuda_compat}/compat";
-> +    libcudaPath = if cuda_compat != null then "${cuda_compat}/compat" else null;
+## `nixpkgs-review` result
 
-Tldr: we've had this exact patch before, I'm hoping to eliminate this hacks by setting the platforms right
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406634`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp

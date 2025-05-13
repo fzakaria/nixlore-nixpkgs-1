@@ -1,15 +1,26 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_bun:_1.2.12_=E2=86=92_1.2.13?=
-Date: Tue, 13 May 2025 04:07:44 +0000
-Message-ID: <406640.c2874995893@nixpkgs.nixlore.dev>
-In-Reply-To: <406640@nixpkgs.nixlore.dev>
-References: <406640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixf-diagnose: init at 0.1.2
+Date: Tue, 13 May 2025 04:10:54 +0000
+Message-ID: <406649.c2874999318@nixpkgs.nixlore.dev>
+In-Reply-To: <406649@nixpkgs.nixlore.dev>
+References: <406649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406640#issuecomment-2874995893
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406649#issuecomment-2874999318
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/406520
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406649`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixf-diagnose

@@ -1,29 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: finish moving to `by-name`; refactor
-Date: Tue, 13 May 2025 15:48:03 +0000
-Message-ID: <406638.rc2087148315@nixpkgs.nixlore.dev>
-In-Reply-To: <406638.patch.5c3b43ab65a7@nixpkgs.nixlore.dev>
-References: <406638@nixpkgs.nixlore.dev> <406638.patch.5c3b43ab65a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/periodic-merges: integrate with staging-25.05
+Date: Tue, 13 May 2025 15:48:25 +0000
+Message-ID: <406774.c2877041269@nixpkgs.nixlore.dev>
+In-Reply-To: <406774@nixpkgs.nixlore.dev>
+References: <406774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406638#discussion_r2087148315
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406774#issuecomment-2877041269
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-> @@ -1,22 +1,389 @@
-> [...]
-> +    "dev"
-> +    "boot"
-> +  ];
-> +
-> +  src = fetchgit {
-> +    url = "https://xenbits.xenproject.org/git-http/xen.git";
-> +    tag = "RELEASE-${finalAttrs.version}";
-> +    hash = "sha256-s0eCBCd6ybl+kLtXCC6E1sk++w7txXn/B/Cg5acQFfY=";
-
-Shouldn't `hash` also be moved to attrs?
-
-We can't override version without needing to override src, so using `finalAttrs.version` in tag feels wrong.
+Created branches, this should be good to go now.

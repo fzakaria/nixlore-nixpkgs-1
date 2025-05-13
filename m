@@ -1,47 +1,57 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.11] webcord: 4.10.3 -> 4.10.5
-Date: Tue, 13 May 2025 08:30:10 +0000
-Message-ID: <406704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] webcord: 4.10.3 -> 4.10.4
+Date: Tue, 13 May 2025 08:30:11 +0000
+Message-ID: <406704.patch.c68e3b912c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <406704@nixpkgs.nixlore.dev>
+References: <406704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406704/commits/c68e3b912c2b02a49613212ca33ffd8534a9a881
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Related to https://github.com/NixOS/nixpkgs/pull/406422
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 92da42954c2b47085724a39f2015909688c293ab)
 ---
+ pkgs/by-name/we/webcord/package.nix | 6 +++---
+ pkgs/top-level/all-packages.nix     | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406704
-base-commit: 990e8df430e82b05c06307ec051db40da8a8378f
+diff --git a/pkgs/by-name/we/webcord/package.nix b/pkgs/by-name/we/webcord/package.nix
+index 8372cbbad729..6cd66899c6df 100644
+--- a/pkgs/by-name/we/webcord/package.nix
++++ b/pkgs/by-name/we/webcord/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "webcord";
+-  version = "4.10.3";
++  version = "4.10.4";
+ 
+   src = fetchFromGitHub {
+     owner = "SpacingBat3";
+     repo = "WebCord";
+     tag = "v${version}";
+-    hash = "sha256-ga94CBc87q1U06Bm6ju304CHrIlFRLcIwNJx3GB2S+w=";
++    hash = "sha256-rBOQutAPmNiw9bJ3nYSddbAwSqYHAlSNHpkMvxzmUnA=";
+   };
+ 
+-  npmDepsHash = "sha256-h14sYaUeXb57kjxSSiXyvDjaswWi1qPAU/x1xQz3BaY=";
++  npmDepsHash = "sha256-CjXEwFRGVjJv+kuyq9IZHdiYKJ6lbSDZnIxBer3qnOI=";
+ 
+   makeCacheWritable = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f5357cbe12eb..3dc70dfa2e38 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18130,7 +18130,7 @@ with pkgs;
+ 
+   webcamoid = libsForQt5.callPackage ../applications/video/webcamoid { };
+ 
+-  webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_33; };
++  webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_34; };
+ 
+   webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_34; };
+ 

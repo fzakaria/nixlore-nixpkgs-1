@@ -1,47 +1,36 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] python312Packages.type-infer: mark as unsupported on Python >= 3.13 instead of broken
-Date: Tue, 13 May 2025 07:28:46 +0000
-Message-ID: <406692.patch.3952b1c10a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] python312Packages.zeroc-ice: unbreak on Darwin
+Date: Tue, 13 May 2025 07:28:47 +0000
+Message-ID: <406692.patch.688590b9ac6c@nixpkgs.nixlore.dev>
 In-Reply-To: <406692@nixpkgs.nixlore.dev>
 References: <406692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406692/commits/3952b1c10a71d27b09009cf1699d7abc1a581075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406692/commits/688590b9ac6c1430780e730f6fd49f442988ba8f
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/type-infer/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/zeroc-ice/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/type-infer/default.nix b/pkgs/development/python-modules/type-infer/default.nix
-index 97d8e1f48614..4ce88d3b049f 100644
---- a/pkgs/development/python-modules/type-infer/default.nix
-+++ b/pkgs/development/python-modules/type-infer/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/zeroc-ice/default.nix b/pkgs/development/python-modules/zeroc-ice/default.nix
+index 7d6cc236f8f4..9217dddaa6cf 100644
+--- a/pkgs/development/python-modules/zeroc-ice/default.nix
++++ b/pkgs/development/python-modules/zeroc-ice/default.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
    lib,
    buildPythonPackage,
-   pythonOlder,
-+  pythonAtLeast,
-   fetchFromGitHub,
-   poetry-core,
-   colorlog,
-@@ -36,7 +37,7 @@ buildPythonPackage {
-   inherit version;
-   pyproject = true;
+   fetchPypi,
+@@ -29,7 +28,6 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "Ice" ];
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.8" || pythonAtLeast "3.13";
- 
-   src = fetchFromGitHub {
-     owner = "mindsdb";
-@@ -87,7 +88,5 @@ buildPythonPackage {
-     homepage = "https://github.com/mindsdb/type_infer";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ mbalatsko ];
--    # ModuleNotFoundError: No module named 'imghdr', unrelated
--    broken = true;
-   };
- }
+   meta = with lib; {
+-    broken = stdenv.hostPlatform.isDarwin;
+     homepage = "https://zeroc.com/";
+     license = licenses.gpl2;
+     description = "Comprehensive RPC framework with support for Python, C++, .NET, Java, JavaScript and more";

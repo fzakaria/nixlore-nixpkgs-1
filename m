@@ -1,38 +1,34 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherry-studio: 1.3.0 -> 1.3.2
-Date: Tue, 13 May 2025 19:10:48 +0000
-Message-ID: <406826.patch.01d50d8935bb@nixpkgs.nixlore.dev>
-In-Reply-To: <406826@nixpkgs.nixlore.dev>
-References: <406826@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ci/eval/compare: don't die if there aren't enough stats to compare
+Date: Tue, 13 May 2025 19:10:49 +0000
+Message-ID: <406825.patch.d46ae8f6a200@nixpkgs.nixlore.dev>
+In-Reply-To: <406825@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406826/commits/01d50d8935bbf50a0866b761bffcd66bfa7cc1a3
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825/commits/d46ae8f6a200dd6f26ece2ad4ddcbe80218ddf9f
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Ran into this when comparing two `quickTest` evals.
 ---
- pkgs/by-name/ch/cherry-studio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ci/eval/compare/cmp-stats.py | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ch/cherry-studio/package.nix b/pkgs/by-name/ch/cherry-studio/package.nix
-index d3d42252ea29..f5ed9312b931 100644
---- a/pkgs/by-name/ch/cherry-studio/package.nix
-+++ b/pkgs/by-name/ch/cherry-studio/package.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cherry-studio";
--  version = "1.3.0";
-+  version = "1.3.2";
+diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
+index 0ef9c773163a..669f13cc96b6 100644
+--- a/ci/eval/compare/cmp-stats.py
++++ b/ci/eval/compare/cmp-stats.py
+@@ -122,6 +122,10 @@ def perform_pairwise_tests(before_metrics: dict, after_metrics: dict) -> pd.Data
+                 "t_stat": t_stat
+             })
  
-   src = fetchFromGitHub {
-     owner = "CherryHQ";
-     repo = "cherry-studio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/cj4wMYPWjO5tJxIDdP7GkciWLVZBiDivEIHiOxpk0s=";
-+    hash = "sha256-Tgd8MvxsiCDp2pdtz2MeCnTGY4Butw9V/UoTw0XEaIg=";
-   };
++    if len(results) == 0:
++        print("⚠️  Skipping comparison: we don't have enough results to compare. (Run evals without `quickTest` set to compare stats.)")
++        exit(0)
++
+     df = pd.DataFrame(results).sort_values("p_value")
+     return df
  
-   postPatch = ''

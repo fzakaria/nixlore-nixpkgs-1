@@ -1,55 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_045/100]_gnome-nibbles:_4.2.0_=E2=86=92_4.2.2?=
-Date: Tue, 13 May 2025 11:18:18 +0000
-Message-ID: <406737.patch.63f31ff3a001@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_libgepub:_0.7.1_=E2=86=92_0.7.3?=
+Date: Tue, 13 May 2025 11:18:19 +0000
+Message-ID: <406737.patch.f38a7fdac43e@nixpkgs.nixlore.dev>
 In-Reply-To: <406737@nixpkgs.nixlore.dev>
 References: <406737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/63f31ff3a0010547e27f966e3945d986a761c4bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/f38a7fdac43ec7e83a1d5da40b760651012401a1
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-nibbles/-/compare/4.2.0...4.2.2
+https://gitlab.gnome.org/GNOME/libgepub/-/compare/0.7.1...0.7.3
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-nibbles/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libgepub/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-nibbles/package.nix b/pkgs/by-name/gn/gnome-nibbles/package.nix
-index db028c03f08f..b82651f75462 100644
---- a/pkgs/by-name/gn/gnome-nibbles/package.nix
-+++ b/pkgs/by-name/gn/gnome-nibbles/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   pkg-config,
-   gnome,
-+  gsound,
-   gtk4,
-   wrapGAppsHook4,
-   librsvg,
-@@ -21,11 +22,11 @@
+diff --git a/pkgs/by-name/li/libgepub/package.nix b/pkgs/by-name/li/libgepub/package.nix
+index 1f5805ad3e2c..91b8fdcf3977 100644
+--- a/pkgs/by-name/li/libgepub/package.nix
++++ b/pkgs/by-name/li/libgepub/package.nix
+@@ -16,11 +16,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-nibbles";
--  version = "4.2.0";
-+  version = "4.2.2";
+ stdenv.mkDerivation rec {
+   pname = "libgepub";
+-  version = "0.7.1";
++  version = "0.7.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-nibbles/${lib.versions.majorMinor finalAttrs.version}/gnome-nibbles-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Umws/AsigNry9Upi5YFmVvrD3WBinQfBygbYKm1SRKE=";
-+    hash = "sha256-Pkofm68cV7joNd7fCGnjJy5lNKHdacTib64QxCAKrwA=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "o+SzGiMmWdJqVLkSGziCw9c5fDz0SuXGS4ZwCYC8f2A=";
++    sha256 = "WlZpWqipEy1nwHkqQPJSzgpI2dAytOGops6YrxT9Xhs=";
    };
  
    nativeBuildInputs = [
-@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    gsound
-     gtk4
-     librsvg
-     libadwaita

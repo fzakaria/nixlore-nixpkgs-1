@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: default withCoreText to true on darwin
-Date: Tue, 13 May 2025 13:54:02 +0000
-Message-ID: <406734.rc2086891294@nixpkgs.nixlore.dev>
-In-Reply-To: <406734@nixpkgs.nixlore.dev>
-References: <406734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: ensure standard library docs are installed
+Date: Tue, 13 May 2025 13:54:16 +0000
+Message-ID: <406741.r2836887712@nixpkgs.nixlore.dev>
+In-Reply-To: <406741@nixpkgs.nixlore.dev>
+References: <406741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406734#discussion_r2086891294
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406741#pullrequestreview-2836887712
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-> @@ -93,10 +93,14 @@ buildPythonPackage rec {
-> [...]
-> -  '';
-> +  preCheck =
-> +    ''
-> +      # Fontconfig wants to create a cache.
-> +      export HOME=$TMPDIR
-> +    ''
-> +    + lib.optionalString stdenv.isDarwin ''
-> +      export DYLD_LIBRARY_PATH="${harfbuzz.out}/lib:${pango.out}/lib:${glib.out}/lib:${fontconfig.lib}/lib:$DYLD_LIBRARY_PATH";
+Approved.
 
-Can we hardcode these paths in the weasyprint source code?
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

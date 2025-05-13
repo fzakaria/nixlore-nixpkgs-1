@@ -1,15 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ErinvanderVeen" <ErinvanderVeen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GitHub_Actions_eval_still_doesn=E2=80=99t_check_every_chann?= =?utf-8?q?el=E2=80=90blocking_eval_issue?=
-Date: Tue, 13 May 2025 07:06:07 +0000
-Message-ID: <393430.c2875288352@nixpkgs.nixlore.dev>
-In-Reply-To: <393430@nixpkgs.nixlore.dev>
-References: <393430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clean: init at 3.1
+Date: Tue, 13 May 2025 07:21:38 +0000
+Message-ID: <393363.c2875340846@nixpkgs.nixlore.dev>
+In-Reply-To: <393363@nixpkgs.nixlore.dev>
+References: <393363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393430#issuecomment-2875288352
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393363#issuecomment-2875340846
+X-GitHub-Login: ErinvanderVeen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I implemented a proper fix to both this and #397184, which I’ll PR later today.
+This at least works for me now. However, I do get this unfortunate warning.
+
+```
+❯ ./result/bin/clm test -o test.out
+Compiling test
+Generating code for test
+Linking test
+/nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: warning: /tmp/cgoptBkzVYt: missing .note.GNU-stack section implies executable stack
+/nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+```

@@ -1,15 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 7.9.0 -> 8.0.1
-Date: Tue, 13 May 2025 21:35:01 +0000
-Message-ID: <405753.c2878008260@nixpkgs.nixlore.dev>
-In-Reply-To: <405753@nixpkgs.nixlore.dev>
-References: <405753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] poppler: 24.02.0 -> 25.05.0
+Date: Tue, 13 May 2025 21:54:27 +0000
+Message-ID: <405646.c2878041338@nixpkgs.nixlore.dev>
+In-Reply-To: <405646@nixpkgs.nixlore.dev>
+References: <405646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405753#issuecomment-2878008260
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405646#issuecomment-2878041338
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Oh right, dynamic libraries have different suffixes on different platforms)
+> Woo more magic numbers. Maybe we just skip that test too? @imincik thoughts?
+
+Sent a PR skipping that test in https://github.com/NixOS/nixpkgs/pull/406876, PTAL.

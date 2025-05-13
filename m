@@ -1,26 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocksndiamonds: unbreak cross; modernize
-Date: Mon, 12 May 2025 21:59:35 +0000
-Message-ID: <403281.c2874299094@nixpkgs.nixlore.dev>
-In-Reply-To: <403281@nixpkgs.nixlore.dev>
-References: <403281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygount: 1.8.0 -> 2.0.0
+Date: Tue, 13 May 2025 00:16:52 +0000
+Message-ID: <403442.c2874627309@nixpkgs.nixlore.dev>
+In-Reply-To: <403442@nixpkgs.nixlore.dev>
+References: <403442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403281#issuecomment-2874299094
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403442#issuecomment-2874627309
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> if it is not supported on darwin, update `platforms`?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 403281 --package pkgsCross.aarch64-multiplatform.rocksndiamonds`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsCross.aarch64-multiplatform.rocksndiamonds
+It is? Does build on ofborg.

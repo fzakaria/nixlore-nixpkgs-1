@@ -1,15 +1,43 @@
-From: "geodic" <geodic@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add multiple GPIO related packages by @joan2937
-Date: Tue, 13 May 2025 10:44:18 +0000
-Message-ID: <352308.c2875979375@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 11:24:27 +0000
+Message-ID: <352308.c2876110361@nixpkgs.nixlore.dev>
 In-Reply-To: <352308@nixpkgs.nixlore.dev>
 References: <352308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352308#issuecomment-2875979375
-X-GitHub-Login: geodic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352308#issuecomment-2876110361
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have already tested the lgpio C and Python bindings, and they work flawlessly. I will see if I can test the other libraries today.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352308`
+
+---
+### `aarch64-darwin`
+
+  :x: 7 packages failed to build:
+
+- lgpio
+- pigpio
+- piscope
+- python312Packages.lgpio
+- python312Packages.lgpio.dist
+- python313Packages.lgpio
+- python313Packages.lgpio.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pigpio
+- python312Packages.pigpio.dist
+- python312Packages.rgpio
+- python312Packages.rgpio.dist
+- python313Packages.pigpio
+- python313Packages.pigpio.dist
+- python313Packages.rgpio
+- python313Packages.rgpio.dist

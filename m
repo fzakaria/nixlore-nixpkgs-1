@@ -1,16 +1,27 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/virtualisation/amazon-init: userData script depends on multi-user.target but is also wanted by multi-user.target
-Date: Tue, 13 May 2025 11:47:54 +0000
-Message-ID: <406738.c2876190689@nixpkgs.nixlore.dev>
-In-Reply-To: <406738@nixpkgs.nixlore.dev>
-References: <406738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Tue, 13 May 2025 11:53:49 +0000
+Message-ID: <406725.rc2086638567@nixpkgs.nixlore.dev>
+In-Reply-To: <406725.rc2086496483@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev> <406725.rc2086496483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406738#issuecomment-2876190689
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2086638567
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp The `userData` script mounts a disk that is required for my service, so I want to run my service only after that disk is mounted.
-It must happen in the `userData` script because the id of the disk comes from terraform.
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +
+> +    servicePath=$out/lib/systemd/system/nordvpnd.service
+> +
+> +    # can have at most one ExecStart, use Exec instead which can be overriden
+> +    substituteInPlace $servicePath --replace-fail ExecStart Exec
+> +  '';
+> +
+> +  meta = with lib; {
+
+I've seen both in nixpkgs but ok

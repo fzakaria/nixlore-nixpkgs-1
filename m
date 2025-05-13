@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synadm: 0.47 -> 0.48
-Date: Tue, 13 May 2025 16:34:53 +0000
-Message-ID: <405370.merged.1747154093@nixpkgs.nixlore.dev>
-In-Reply-To: <405370@nixpkgs.nixlore.dev>
-References: <405370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan: fix static build
+Date: Tue, 13 May 2025 18:27:48 +0000
+Message-ID: <405270.c2877555573@nixpkgs.nixlore.dev>
+In-Reply-To: <405270@nixpkgs.nixlore.dev>
+References: <405270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405370
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405270#issuecomment-2877555573
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9f6719fdddaebbc3393dcd40b6c3f764e1b9da6.
+Is it true that if you try to build it from the branch of this PR rebased on the current `master`, the build breaks for you too?

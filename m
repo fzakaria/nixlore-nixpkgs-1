@@ -1,29 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
-Date: Sun, 11 May 2025 20:24:48 +0000
-Message-ID: <388514.rc2083613566@nixpkgs.nixlore.dev>
-In-Reply-To: <388514.patch.cfe95170f104@nixpkgs.nixlore.dev>
-References: <388514@nixpkgs.nixlore.dev> <388514.patch.cfe95170f104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-secret-service: unstable-2022-07-18 -> 0-unstable-2023-12-16
+Date: Tue, 13 May 2025 14:42:14 +0000
+Message-ID: <388531.merged.1747147334@nixpkgs.nixlore.dev>
+In-Reply-To: <388531@nixpkgs.nixlore.dev>
+References: <388531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2083613566
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388531
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/fw-fanctrl.nix b/nixos/modules/hardware/fw-fanctrl.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +                            speed = lib.mkOption {
-> +                              type = lib.types.ints.between 0 100;
-> +                              default = 0;
-> +                              description = "Percent how fast the fan should run at";
-> +                            };
-> +
-> +                          };
-> +                        })
-
-```suggestion
-                        }
-```
+Merged into master as fb6edef6a7c4ee6f78231858ca9cae6d57aaaac2.

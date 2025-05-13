@@ -1,43 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/34] python312Packages.gto: use `writableTmpDirAsHomeHook`
-Date: Tue, 13 May 2025 06:13:46 +0000
-Message-ID: <406679.patch.765735758484@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/34] python312Packages.gto: remove `with lib;`
+Date: Tue, 13 May 2025 06:13:47 +0000
+Message-ID: <406679.patch.82c0e8b22be0@nixpkgs.nixlore.dev>
 In-Reply-To: <406679@nixpkgs.nixlore.dev>
 References: <406679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/7657357584844ad128faf03228b69933e62c7d57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/82c0e8b22be0db2b216685070555369d0bde2f8d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gto/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gto/default.nix b/pkgs/development/python-modules/gto/default.nix
-index 5251b6e88c87..c37cd79b9f9d 100644
+index c37cd79b9f9d..760307b92a65 100644
 --- a/pkgs/development/python-modules/gto/default.nix
 +++ b/pkgs/development/python-modules/gto/default.nix
-@@ -13,6 +13,7 @@
-   pytestCheckHook,
-   gitMinimal,
-   gitSetupHook,
-+  writableTmpDirAsHomeHook,
-   pythonOlder,
-   rich,
-   ruamel-yaml,
-@@ -63,11 +64,10 @@ buildPythonPackage rec {
-     pytest-test-utils
-     pytestCheckHook
-     gitSetupHook
-+    writableTmpDirAsHomeHook
-   ];
+@@ -81,12 +81,12 @@ buildPythonPackage rec {
  
-   preCheck = ''
--    export HOME=$(mktemp -d)
--
-     # _pygit2.GitError: OpenSSL error: failed to load certificates: error:00000000:lib(0)::reason(0)
-     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
-   '';
+   pythonImportsCheck = [ "gto" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Module for Git Tag Operations";
+     homepage = "https://github.com/iterative/gto";
+     changelog = "https://github.com/iterative/gto/releases/tag/${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "gto";
+   };
+ }

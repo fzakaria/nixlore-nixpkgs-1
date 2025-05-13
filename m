@@ -1,27 +1,31 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taguette: init at 1.4.1, nixos/taguette: init
-Date: Tue, 13 May 2025 21:36:01 +0000
-Message-ID: <406742.rc2087671089@nixpkgs.nixlore.dev>
-In-Reply-To: <406742.patch.13a681af8bea@nixpkgs.nixlore.dev>
-References: <406742@nixpkgs.nixlore.dev> <406742.patch.13a681af8bea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hobbes: 0-unstable-2023-06-03 -> 0-unstable-2025-04-23
+Date: Tue, 13 May 2025 21:37:11 +0000
+Message-ID: <406803.rc2087672123@nixpkgs.nixlore.dev>
+In-Reply-To: <406803.patch.1b09e0219fa0@nixpkgs.nixlore.dev>
+References: <406803@nixpkgs.nixlore.dev> <406803.patch.1b09e0219fa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406742#discussion_r2087671089
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406803#discussion_r2087672123
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/taguette.nix b/nixos/modules/services/web-apps/taguette.nix
-> @@ -0,0 +1,160 @@
+> diff --git a/pkgs/by-name/ho/hobbes/package.nix b/pkgs/by-name/ho/hobbes/package.nix
+> @@ -14,34 +13,20 @@
 > [...]
-> +          ];
-> +          LoadCredential = [
-> +            "admin_password:${cfg.adminPasswordFile}"
-> +          ];
-> +          DynamicUser = true;
-> +          PrivateTmp = "yes";
-> +          Restart = "on-failure";
-> +        };
+> -    # fix build for LLVM-12+
+> -    # https://github.com/morganstanley/hobbes/pull/452
+> -    (fetchpatch {
+> -      name = "include-cstdint.patch";
+> -      url = "https://github.com/morganstanley/hobbes/commit/924b71fca06c61e606792cc8db8521fb499d4237.patch";
+> -      hash = "sha256-/VsWtTYc3LBOnm4Obgx/MOqaaWZhUc8yzmkygtNz+mY=";
+> -    })
+> +  CXXFLAGS = [
 
-Can you add some hardening options (you can use `systemd-analyze security`)? This service is exposed to the internet, it should ideally be hardened.
+```suggestion
+  env.CXXFLAGS = [
+```
+
+Better for arbitrary env vars.

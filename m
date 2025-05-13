@@ -1,15 +1,15 @@
-From: "Pylgos" <Pylgos@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: 1.99.3 -> 1.100.1
-Date: Tue, 13 May 2025 06:06:04 +0000
-Message-ID: <406642.c2875156735@nixpkgs.nixlore.dev>
-In-Reply-To: <406642@nixpkgs.nixlore.dev>
-References: <406642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.1.8 -> 0.1.9
+Date: Tue, 13 May 2025 06:09:52 +0000
+Message-ID: <406567.merged.1747116592@nixpkgs.nixlore.dev>
+In-Reply-To: <406567@nixpkgs.nixlore.dev>
+References: <406567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406642#issuecomment-2875156735
-X-GitHub-Login: Pylgos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406567
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering there are multiple VSCode-based editors, it might be better to set `hasVsceSign` to `false` by default.
+Merged into master as 8b49874f4334f6eb7bab76e564a462d336e5a1cb.

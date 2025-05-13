@@ -1,36 +1,50 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update papers, fix libspelling to have gktsourceview5 in propagatedBuildInputs
-Date: Tue, 13 May 2025 16:53:14 +0000
-Message-ID: <406778.rc2087259755@nixpkgs.nixlore.dev>
-In-Reply-To: <406778.patch.8f10c7d447ed@nixpkgs.nixlore.dev>
-References: <406778@nixpkgs.nixlore.dev> <406778.patch.8f10c7d447ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] owl-compositor: fix XDG_RUNTIME_DIR not set on darwin
+Date: Tue, 13 May 2025 16:54:07 +0000
+Message-ID: <406794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406778#discussion_r2087259755
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406794
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libspelling/package.nix b/pkgs/by-name/li/libspelling/package.nix
-> @@ -44,12 +44,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    gtksourceview5
->      enchant
->      icu
->      libsysprof-capture
->    ];
->  
-> +  propagatedBuildInputs = [
-> +    gtksourceview5
+## Things done
+This PR updates the owl-compositor package to build and run on Darwin (macOS).
+- Adds XDG_RUNTIME_DIR support
+- Adds wrapper to set runtime dir and fix permissions
 
-Note that it lists `Requires: gio-2.0, gtk4, gtksourceview-5` so for completeness sake, it should be:
+Supersedes #406792
 
-```suggestion
-    # Listed in `Requires` key of `libspelling-1.pc`
-    glib
-    gtk4
-    gtksourceview5
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Also please include a comment with explanation.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406794
+base-commit: 28d82c159da5bf298bfbac87e8b3a34888658706

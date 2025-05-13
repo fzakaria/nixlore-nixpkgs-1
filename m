@@ -1,95 +1,47 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-notes: init for 25.11
-Date: Tue, 13 May 2025 15:50:36 +0000
-Message-ID: <406777.patch.95cc97659c81@nixpkgs.nixlore.dev>
-In-Reply-To: <406777@nixpkgs.nixlore.dev>
-References: <406777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] update papers, fix libspelling to have gktsourceview5 in propagatedBuildInputs
+Date: Tue, 13 May 2025 15:50:58 +0000
+Message-ID: <406778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406777/commits/95cc97659c813256dc17d2905904144c1588e6ad
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406778
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md          | 37 +++++++++++++++++++
- .../manual/release-notes/rl-2511.section.md   | 25 +++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 doc/release-notes/rl-2511.section.md
- create mode 100644 nixos/doc/manual/release-notes/rl-2511.section.md
+update papers, fix libspelling
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-new file mode 100644
-index 000000000000..95a1b1712f6b
---- /dev/null
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -0,0 +1,37 @@
-+# Nixpkgs 25.11 (2025.11/??) {#sec-nixpkgs-release-25.11}
-+
-+## Highlights {#sec-nixpkgs-release-25.11-highlights}
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+- Create the first release note entry in this section!
-+
-+## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
-+
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+- Create the first release note entry in this section!
-+
-+## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
-+
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+- Create the first release note entry in this section!
-+
-+## Nixpkgs Library {#sec-nixpkgs-release-25.11-lib}
-+
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+### Breaking changes {#sec-nixpkgs-release-25.11-lib-breaking}
-+
-+- Create the first release note entry in this section!
-+
-+
-+### Deprecations {#sec-nixpkgs-release-25.11-lib-deprecations}
-+
-+- Create the first release note entry in this section!
-+
-+
-+### Additions and Improvements {#sec-nixpkgs-release-25.11-lib-additions-improvements}
-+
-+- Create the first release note entry in this section!
-+
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-new file mode 100644
-index 000000000000..1f710ccebb7f
---- /dev/null
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -0,0 +1,25 @@
-+# Release 25.11 (2025.11/??) {#sec-release-25.11}
-+
-+## Highlights {#sec-release-25.11-highlights}
-+
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+- Create the first release note entry in this section!
-+
-+## New Modules {#sec-release-25.11-new-modules}
-+
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+- Create the first release note entry in this section!
-+
-+## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
-+
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+- Create the first release note entry in this section!
-+
-+## Other Notable Changes {#sec-release-25.11-notable-changes}
-+
-+<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+
-+- Create the first release note entry in this section!
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406778
+base-commit: bf7544999c510b97928521fbea8fd419f5ceb5e5

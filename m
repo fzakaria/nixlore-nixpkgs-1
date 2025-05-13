@@ -1,45 +1,39 @@
-From: "relief-melone" <relief-melone@users.noreply.github.com>
+From: "Relief Melone" <relief.melone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] added plugins vscode-js-debug as well as nvim-dap-vscode-js
-Date: Tue, 13 May 2025 08:21:20 +0000
-Message-ID: <406702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] added plugins vscode-js-debug as well as nvim-dap-vscode-js
+Date: Tue, 13 May 2025 08:21:21 +0000
+Message-ID: <406702.patch.ca4397497f76@nixpkgs.nixlore.dev>
+In-Reply-To: <406702@nixpkgs.nixlore.dev>
+References: <406702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406702/commits/ca4397497f76ac8302f2d088b6c4172463852cd5
 X-GitHub-Login: relief-melone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nvim-dap-vscode-js/default.nix            |    21 +
+ .../non-generated/vscode-js-debug/default.nix |    49 +
+ .../vscode-js-debug/dependencies/default.nix  |    15 +
+ .../vscode-js-debug/dependencies/node-env.nix |   699 +
+ .../dependencies/node-packages.nix            | 11210 ++++++++++++++++
+ .../vscode-js-debug/dependencies/package.json |   163 +
+ 6 files changed, 12157 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/nvim-dap-vscode-js/default.nix
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/default.nix
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-env.nix
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-packages.nix
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/package.json
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 473460 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/nvim-dap-vscode-js/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/nvim-dap-vscode-js/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-env.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-env.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-packages.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/node-packages.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/package.json b/pkgs/applications/editors/vim/plugins/non-generated/vscode-js-debug/dependencies/package.json
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406702
-base-commit: c219fb6e7c6c8a42781a0ecf76bd7b31d72a3c61
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ca4397497f76ac8302f2d088b6c4172463852cd5.patch

@@ -1,8 +1,8 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Test PR, please ignore
-Date: Tue, 13 May 2025 23:26:58 +0000
-Message-ID: <406889.reopened.1747178818@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 23:28:10 +0000
+Message-ID: <406889.closed.1747178890@nixpkgs.nixlore.dev>
 In-Reply-To: <406889@nixpkgs.nixlore.dev>
 References: <406889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

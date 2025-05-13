@@ -1,13 +1,13 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] xen: finish moving to `by-name`; refactor
-Date: Tue, 13 May 2025 15:52:33 +0000
-Message-ID: <406638.rc2087157191@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 15:53:35 +0000
+Message-ID: <406638.rc2087159339@nixpkgs.nixlore.dev>
 In-Reply-To: <406638.rc2087148315@nixpkgs.nixlore.dev>
 References: <406638@nixpkgs.nixlore.dev> <406638.rc2087148315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406638#discussion_r2087157191
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406638#discussion_r2087159339
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,22 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tag = "RELEASE-${finalAttrs.version}";
 > +    hash = "sha256-s0eCBCd6ybl+kLtXCC6E1sk++w7txXn/B/Cg5acQFfY=";
 
-Alternatively:
-
-```nix
-let
-    version = "4.19.1";
-in
-stdenv.mkDerivation (finalAttrs: {
-    inherit version;
-    upstreamVersion = finalAttrs.version;
-    
-    src = fetchgit {
-        url = "https://xenbits.xenproject.org/git-http/xen.git";
-        tag = "RELEASE-${version}";
-        hash = "sha256-s0eCBCd6ybl+kLtXCC6E1sk++w7txXn/B/Cg5acQFfY=";
-    };
-})
-```
-
-`src.tag` should not depend on `finalAttrs` unless `hash` is also taken from `finalAttrs`
+Why? That's not the case in any other package.

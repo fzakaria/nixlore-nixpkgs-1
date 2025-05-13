@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Tue, 13 May 2025 12:16:08 +0000
-Message-ID: <406531.rc2086679032@nixpkgs.nixlore.dev>
-In-Reply-To: <406531.patch.688e14d21a38@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev> <406531.patch.688e14d21a38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: replace fetchpatch with fetchpatch2
+Date: Tue, 13 May 2025 12:18:16 +0000
+Message-ID: <406131.merged.1747138696@nixpkgs.nixlore.dev>
+In-Reply-To: <406131@nixpkgs.nixlore.dev>
+References: <406131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2086679032
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406131
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/tests/flags.nix b/pkgs/development/cuda-modules/tests/flags.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +      ];
-> +
-> +      realArchs = [
-> +        "sm_75"
-> +        "sm_86"
-> +      ];
-> +
-> +      virtualArchs = [
-
-Why change the form of the plural though?
+Merged into master as a854493fc2c1e9362347b76ae8100671925004a8.

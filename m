@@ -1,17 +1,26 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci2git: init at 0.1.4
-Date: Tue, 13 May 2025 07:40:36 +0000
-Message-ID: <405014.c2875393277@nixpkgs.nixlore.dev>
-In-Reply-To: <405014@nixpkgs.nixlore.dev>
-References: <405014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: refactor
+Date: Tue, 13 May 2025 07:58:07 +0000
+Message-ID: <404945.c2875440232@nixpkgs.nixlore.dev>
+In-Reply-To: <404945@nixpkgs.nixlore.dev>
+References: <404945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405014#issuecomment-2875393277
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404945#issuecomment-2875440232
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, but all the commits should be squashed into one
+## `nixpkgs-review` result
 
-Great, will squash later today.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 404945`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas

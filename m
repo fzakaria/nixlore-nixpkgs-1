@@ -1,27 +1,17 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpr: init at 1.11.0
-Date: Tue, 13 May 2025 16:50:17 +0000
-Message-ID: <393020.rc2087255398@nixpkgs.nixlore.dev>
-In-Reply-To: <393020.rc2084958203@nixpkgs.nixlore.dev>
-References: <393020@nixpkgs.nixlore.dev> <393020.rc2084958203@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 20:44:56 +0000
+Message-ID: <393020.r2838077377@nixpkgs.nixlore.dev>
+In-Reply-To: <393020@nixpkgs.nixlore.dev>
+References: <393020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393020#discussion_r2087255398
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393020#pullrequestreview-2838077377
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cpr/package.nix b/pkgs/by-name/cp/cpr/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "cpr";
-> +  version = "1.11.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "libcpr";
-> +    repo = "cpr";
-> +    tag = "${finalAttrs.version}";
+Approved.
 
-Nice, will apply it also else where, thanks for the tip!
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

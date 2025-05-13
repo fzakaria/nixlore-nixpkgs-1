@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.xenstore_transport: 1.3.0 -> 1.4.0
-Date: Tue, 13 May 2025 19:07:55 +0000
-Message-ID: <397450.c2877654760@nixpkgs.nixlore.dev>
-In-Reply-To: <397450@nixpkgs.nixlore.dev>
-References: <397450@nixpkgs.nixlore.dev>
+Subject: Re: Eval check not catching certain eval errors
+Date: Tue, 13 May 2025 21:58:56 +0000
+Message-ID: <397184.c2878047923@nixpkgs.nixlore.dev>
+In-Reply-To: <397184@nixpkgs.nixlore.dev>
+References: <397184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397450#issuecomment-2877654760
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397184#issuecomment-2878047923
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, right.
+@emilazy This case explicitly isn't caught by the CI as it just sees it as a removed package.

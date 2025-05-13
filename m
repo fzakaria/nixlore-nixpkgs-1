@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pylgos" <Pylgos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdlfmt: 0.0.15 -> 0.0.17
-Date: Tue, 13 May 2025 02:42:49 +0000
-Message-ID: <406641.patch.e5d99cb042e9@nixpkgs.nixlore.dev>
-In-Reply-To: <406641@nixpkgs.nixlore.dev>
-References: <406641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vscode: 1.99.3 -> 1.100.1
+Date: Tue, 13 May 2025 02:47:47 +0000
+Message-ID: <406642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406641/commits/e5d99cb042e9b466b04640183894382ae6512ef3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406642
+X-GitHub-Login: Pylgos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kd/kdlfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR upgrades vscode to 1.100.0 and fixes the issue mentioned in https://github.com/NixOS/nixpkgs/issues/405528#issuecomment-2866110291.
 
-diff --git a/pkgs/by-name/kd/kdlfmt/package.nix b/pkgs/by-name/kd/kdlfmt/package.nix
-index 9dd569ba0296..b214f5e8c472 100644
---- a/pkgs/by-name/kd/kdlfmt/package.nix
-+++ b/pkgs/by-name/kd/kdlfmt/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kdlfmt";
--  version = "0.0.15";
-+  version = "0.0.17";
- 
-   src = fetchFromGitHub {
-     owner = "hougesen";
-     repo = "kdlfmt";
-     rev = "v${version}";
--    hash = "sha256-nnr3QXEXQGbJKjVvQXqhJ+iFBgI++AKK3wKMt2OqIYc=";
-+    hash = "sha256-9bn5GHlM7nYJgulNIQh1rQYuvRr5Bloyzgj2oGvBzdE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-VMjsTVJ9pyI1pdvkD5nAgFELK+o2tl5lu6peN87ssqs=";
-+  cargoHash = "sha256-BaPfYXR8aYBBspnRtL2HYikCaG7YD2bqY0dKl2lQ/YA=";
- 
-   meta = {
-     description = "Formatter for kdl documents";
+Closes #406357.
+Closes #405528.
+Closes https://github.com/NixOS/nixpkgs/issues/392444
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406642
+base-commit: d1fea30398f1e0305e7cc57ac7d0c94b5bb1e0ec

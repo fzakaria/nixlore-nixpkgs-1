@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan: fix static build
-Date: Tue, 13 May 2025 04:54:26 +0000
-Message-ID: <405270.c2875047536@nixpkgs.nixlore.dev>
-In-Reply-To: <405270@nixpkgs.nixlore.dev>
-References: <405270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-macos: init at 1.29.2-2
+Date: Tue, 13 May 2025 05:09:33 +0000
+Message-ID: <405434.merged.1747112973@nixpkgs.nixlore.dev>
+In-Reply-To: <405434@nixpkgs.nixlore.dev>
+References: <405434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405270#issuecomment-2875047536
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405434
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything I can do for QOwnNotes, @7c6f434c? It builds with the system botan2 (integrated in https://github.com/pbek/QOwnNotes/issues/3076 with the kind help of @NickCao), but it can also build with the bundled version of botan, if need arises.
+Merged into master as 3bf63b3fc5c9e8bb2c9243b4cdedd9903c9a9a20.

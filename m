@@ -1,45 +1,72 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-24.11] buildMozillaMach: reenable system-icu, use nss_esr for 128
-Date: Tue, 13 May 2025 15:07:07 +0000
-Message-ID: <406768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildMozillaMach: reenable system-icu
+Date: Tue, 13 May 2025 15:07:08 +0000
+Message-ID: <406768.patch.7c4e6933f062@nixpkgs.nixlore.dev>
+In-Reply-To: <406768@nixpkgs.nixlore.dev>
+References: <406768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406768/commits/7c4e6933f062da23687758426d376548d304ebc7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+By appling a patch from chaotic-nyx linking against icu76 and newer works
+again.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+From Firefox 139 upstream uses icu77, but it already works today on
+138.0.1.
 
+https://bugzilla.mozilla.org/show_bug.cgi?id=1927380
+(cherry picked from commit a8fe4053db91dc61ab699f5eee907ce80d691ad2)
 ---
+ .../networking/browsers/firefox/common.nix         | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406768
-base-commit: 2b9bb1b7d3cc5ef261dffca3867ae07f4f902dbf
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index fac624b1696e..6310fe0d15e1 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -65,6 +65,7 @@ in
+   gnum4,
+   gtk3,
+   icu73,
++  icu76,
+   libGL,
+   libGLU,
+   libevent,
+@@ -313,6 +314,10 @@ buildStdenv.mkDerivation {
+       rm -rf obj-x86_64-pc-linux-gnu
+       patchShebangs mach build
+     ''
++    # https://bugzilla.mozilla.org/show_bug.cgi?id=1927380
++    + lib.optionalString (lib.versionAtLeast version "134") ''
++      sed -i "s/icu-i18n/icu-uc &/" js/moz.configure
++    ''
+     + extraPostPatch;
+ 
+   # Ignore trivial whitespace changes in patches, this fixes compatibility of
+@@ -455,8 +460,7 @@ buildStdenv.mkDerivation {
+       "--with-distribution-id=org.nixos"
+       "--with-libclang-path=${lib.getLib llvmPackagesBuildBuild.libclang}/lib"
+       "--with-system-ffi"
+-      # Firefox 136 fails to link with our icu76.1
+-      (lib.optionalString (lib.versionOlder version "136") "--with-system-icu")
++      "--with-system-icu"
+       "--with-system-jpeg"
+       "--with-system-libevent"
+       "--with-system-libvpx"
+@@ -552,10 +556,8 @@ buildStdenv.mkDerivation {
+       zip
+       zlib
+     ]
+-    ++ lib.optionals (lib.versionOlder version "136") [
+-      icu73
+-      libpng
+-    ]
++    ++ [ (if (lib.versionAtLeast version "138") then icu76 else icu73) ]
++    ++ lib.optionals (lib.versionOlder version "136") [ libpng ]
+     ++ [
+       (
+         if (lib.versionAtLeast version "116") then nss_latest else nss_esr # 3.90

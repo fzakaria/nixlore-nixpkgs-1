@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pysunspec2: init at 1.2.1
-Date: Tue, 13 May 2025 18:53:52 +0000
-Message-ID: <399797.rc2087445537@nixpkgs.nixlore.dev>
-In-Reply-To: <399797.patch.bc797c58da46@nixpkgs.nixlore.dev>
-References: <399797@nixpkgs.nixlore.dev> <399797.patch.bc797c58da46@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 19:42:27 +0000
+Message-ID: <399797.rc2087511524@nixpkgs.nixlore.dev>
+In-Reply-To: <399797.rc2087445537@nixpkgs.nixlore.dev>
+References: <399797@nixpkgs.nixlore.dev> <399797.rc2087445537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399797#discussion_r2087445537
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399797#discussion_r2087511524
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "pysunspec2";
 > +  version = "1.2.1";
 
-You may want to patch the version field in setup.py, it currently states "1.2.0": https://github.com/sunspec/pysunspec2/blob/v1.2.1/setup.py#L12
-Though I am not sure whether that matters at all.
+I probably wouldn't as this version line is all over the place... Just look at the history, for v1.1.7 its 1.1.9. I'd leave it as is.

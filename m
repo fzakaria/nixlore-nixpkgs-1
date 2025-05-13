@@ -1,47 +1,51 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gz-cmake: enable tests again
-Date: Tue, 13 May 2025 12:54:09 +0000
-Message-ID: <406744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gz-cmake: enable tests again
+Date: Tue, 13 May 2025 12:54:10 +0000
+Message-ID: <406744.patch.95e07f4bd3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <406744@nixpkgs.nixlore.dev>
+References: <406744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406744/commits/95e07f4bd3a4b7f015b0bdecf9778b63649d5c18
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This follow #404235, as it was merged before my review could be applied.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gz/gz-cmake/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406744
-base-commit: dd15e449cd5c09be8d87a12beab2b89b631ab0c1
+diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
+index 6ab3dcebd263..38a825b0d4ab 100644
+--- a/pkgs/by-name/gz/gz-cmake/package.nix
++++ b/pkgs/by-name/gz/gz-cmake/package.nix
+@@ -24,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+bMOcGWfcwPhxR9CBp4iH02CZC4oplCjsTDpPDsDnSs=";
+   };
+ 
++  postPatch = ''
++    patchShebangs examples/test_c_child_requires_c_no_deps.bash
++    substituteInPlace examples/CMakeLists.txt --replace-fail \
++      "$""{CMAKE_INSTALL_LIBDIR}" "${if stdenv.isDarwin then "lib" else "lib64"}"
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     doxygen
+@@ -37,14 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeCheckInputs = [ python3 ];
+ 
+-  # 98% tests passed, 1 tests failed out of 44
+-  # 44 - c_child_requires_c_nodep (Failed)
+-  #
+-  # Package gz-c_child_private was not found in the pkg-config search path.
+-  # Perhaps you should add the directory containing `gz-c_child_private.pc'
+-  # to the PKG_CONFIG_PATH environment variable
+-  # No package 'gz-c_child_private' found
+-  doCheck = false;
++  doCheck = true;
+ 
+   # Extract the version by matching the tag's prefix.
+   passthru.updateScript = nix-update-script {

@@ -1,16 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: create model cache dir
-Date: Tue, 13 May 2025 19:26:27 +0000
-Message-ID: <405416.c2877700886@nixpkgs.nixlore.dev>
-In-Reply-To: <405416@nixpkgs.nixlore.dev>
-References: <405416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Document security expectations for new packages
+Date: Tue, 13 May 2025 20:31:41 +0000
+Message-ID: <405187.rc2087586305@nixpkgs.nixlore.dev>
+In-Reply-To: <405187.patch.6cd1df5e5979@nixpkgs.nixlore.dev>
+References: <405187@nixpkgs.nixlore.dev> <405187.patch.6cd1df5e5979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405416#issuecomment-2877700886
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405187#discussion_r2087586305
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #406831
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -30,12 +30,31 @@ Before adding a new package, please consider the following questions:
+> [...]
+> +
+> +* Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is unlikely to be fit for nixpkgs.
+> +* Any package depending on a known-vulnerable library should be considered carefully.
+> +* Packages typically used with untrusted data should have a maintained and responsible upstream. For example:
+> +  * Any package which does not follow upstream security policies should be considered vulnerable. In particular, packages that vendor or fork web engines like Blink, Gecko or Webkit need to keep up with the frequent updates of those projects.
+> +  * Services which typically work on web traffic are working on untrusted input.
+> +  * Data (such as archives or rich documents) commonly shared over untrusted channels (e.g. email) is untrusted.
+> +* Applications in the Unix authentication stack such as PAM/D-Bus-modules or SUID binaries should be considered carefully, and should have a maintained and responsible upstream.
+
+```suggestion
+* Applications in the Unix authentication stack such as PAM/D-Bus modules or SUID binaries should be considered carefully, and should have a maintained and responsible upstream.
+```
+Nit

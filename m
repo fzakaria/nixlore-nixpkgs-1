@@ -1,154 +1,30 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitnet: init at 0-unstable-2025-06-03
-Date: Tue, 13 May 2025 13:06:14 +0000
-Message-ID: <406745.patch.c2f08a9f944d@nixpkgs.nixlore.dev>
-In-Reply-To: <406745@nixpkgs.nixlore.dev>
-References: <406745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dm-mono: init at 0.0
+Date: Tue, 13 May 2025 13:09:20 +0000
+Message-ID: <406635.rc2086790894@nixpkgs.nixlore.dev>
+In-Reply-To: <406635.patch.0b3c382ad922@nixpkgs.nixlore.dev>
+References: <406635@nixpkgs.nixlore.dev> <406635.patch.0b3c382ad922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406745/commits/c2f08a9f944df4aa799bab2f0bc4f96374d902bf
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406635#discussion_r2086790894
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitnet/package.nix | 129 +++++++++++++++++++++++++++++
- 1 file changed, 129 insertions(+)
- create mode 100644 pkgs/by-name/bi/bitnet/package.nix
+> diff --git a/pkgs/by-name/dm/dm-mono/package.nix b/pkgs/by-name/dm/dm-mono/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "dm-mono";
+> +  version = "0.0";
 
-diff --git a/pkgs/by-name/bi/bitnet/package.nix b/pkgs/by-name/bi/bitnet/package.nix
-new file mode 100644
-index 000000000000..11b768d335a0
---- /dev/null
-+++ b/pkgs/by-name/bi/bitnet/package.nix
-@@ -0,0 +1,129 @@
-+{
-+  config,
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  cmake,
-+  makeBinaryWrapper,
-+  python3,
-+  # any
-+  enableImpureNativeOptimizations ? false,
-+  # x86
-+  enableAvx ? stdenv.hostPlatform.avxSupport,
-+  enableAvx2 ? stdenv.hostPlatform.avx2Support,
-+  enableFma ? stdenv.hostPlatform.fmaSupport,
-+  enableF16c ? stdenv.hostPlatform.avxSupport, # approximation with some false negatives
-+  enableAvx512 ? stdenv.hostPlatform.avx512Support,
-+  enableAvx512VBMI ? false,
-+  enableAvx512VNNI ? false,
-+  enableAvx512BF16 ? false,
-+  # arm
-+  enableSve ? false,
-+  # model selection
-+  modelName ? "microsoft/BitNet-b1.58-2B-4T",
-+  modelRepo ? fetchurl {
-+    url = "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-gguf/resolve/de6ce176e062a4c6ba0162824474c4f07490b59c/ggml-model-i2_s.gguf";
-+    hash = "sha256-QiGyUv3V/SXhWEet/rXuiIhlBrpQuKNFSDdEkohMIWI=";
-+  },
-+}:
-+
-+let
-+  x86 = stdenv.hostPlatform.isx86_64;
-+  arm = stdenv.hostPlatform.isAarch64;
-+in
-+
-+assert x86 || arm;
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bitnet";
-+  version = "0-unstable-2025-06-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "BitNet";
-+    rev = "404980eecae38affa4871c3e419eae3f44536a95";
-+    hash = "sha256-bRnrjsE+WdZXAAtDISDu8qICLI70q2TFDSZyI5mzvEY=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeBinaryWrapper
-+    python3
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup_env.py \
-+      --replace-fail '    setup_gguf()' "    print('skipped setup_gguf')" \
-+      --replace-fail '    compile()' "    print('skipped compile')" \
-+      --replace-fail '    prepare_model()' "    print('skipped prepare_model')"
-+  '';
-+
-+  preConfigure = ''
-+    python3 ./setup_env.py --hf-repo "${modelName}"
-+  '';
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BITNET_ARM_TL1" arm)
-+    (lib.cmakeBool "BITNET_X86_TL2" x86)
-+    (lib.cmakeBool "GGML_BITNET_ARM_TL1" arm)
-+    (lib.cmakeBool "GGML_BITNET_X86_TL2" x86)
-+    # loongarch64 related
-+    (lib.cmakeBool "GGML_LASX" false)
-+    (lib.cmakeBool "GGML_LSX" false)
-+    # catch-all
-+    (lib.cmakeBool "GGML_NATIVE" (!(finalAttrs.NIX_ENFORCE_NO_NATIVE or true)))
-+  ]
-+  ++ lib.optionals (finalAttrs.NIX_ENFORCE_NO_NATIVE or true) [
-+    # x86 related
-+    (lib.cmakeBool "GGML_AVX" enableAvx)
-+    (lib.cmakeBool "GGML_AVX2" enableAvx2)
-+    (lib.cmakeBool "GGML_AVX512" enableAvx512)
-+    (lib.cmakeBool "GGML_AVX512_VBMI" enableAvx512VBMI)
-+    (lib.cmakeBool "GGML_AVX512_VNNI" enableAvx512VNNI)
-+    (lib.cmakeBool "GGML_AVX512_BF16" enableAvx512BF16)
-+    (lib.cmakeBool "GGML_FMA" enableFma)
-+    (lib.cmakeBool "GGML_F16C" enableF16c)
-+    # arm related
-+    (lib.cmakeBool "GGML_SVE" enableSve)
-+  ];
-+
-+  NIX_ENFORCE_NO_NATIVE = !enableImpureNativeOptimizations;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,lib}
-+    cp bin/llama-cli $out/bin
-+    cp 3rdparty/llama.cpp/ggml/src/libggml.so $out/lib
-+    cp 3rdparty/llama.cpp/src/libllama.so $out/lib
-+
-+    patchelf --add-rpath $out/lib $out/bin/llama-cli
-+    patchelf --shrink-rpath --allowed-rpath-prefixes ${builtins.storeDir} $out/lib/* $out/bin/*
-+    wrapProgram $out/bin/llama-cli \
-+      --add-flags "-m ${modelRepo}"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Microsoft's inference framework for 1-bit LLMs";
-+    homepage = "https://github.com/microsoft/BitNet";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.fliegendewurst ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+    mainProgram = "llama-cli";
-+    broken =
-+      !(enableImpureNativeOptimizations || (x86 -> enableAvx) || arm)
-+      && (
-+        !config.allowAliases
-+        || (lib.assertMsg false "bitnet must be built with with AVX support on x86 (`enableAvx = true;`), or with impure native optimizations (`enableImpureNativeOptimizations = true;`)")
-+      );
-+  };
-+})
+```suggestion
+  version = "1.0-unstable-2020-04-15";
+```
+The changelog mention version `1.0`, if you want to add it within `meta.changelog`, make sure to use `finalAttrs` pattern

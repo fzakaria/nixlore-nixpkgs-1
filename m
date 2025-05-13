@@ -1,113 +1,401 @@
 From: "SomeoneSerge" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] cudaPackages*: pin cudnn so as to support tensorrt when possible
-Date: Tue, 13 May 2025 12:01:47 +0000
-Message-ID: <406740.patch.5038b7f0f50a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] cudaPackages._rawManifests: init
+Date: Tue, 13 May 2025 12:01:48 +0000
+Message-ID: <406740.patch.1a098ce362ae@nixpkgs.nixlore.dev>
 In-Reply-To: <406740@nixpkgs.nixlore.dev>
 References: <406740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740/commits/5038b7f0f50ad10b7021e6206a9ac085d0780ca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406740/commits/1a098ce362ae2d85e6c68448b1889f1c27709542
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix  | 65 +++++++++++++++++++++++++-------
- pkgs/top-level/cuda-packages.nix |  5 ++-
- 2 files changed, 56 insertions(+), 14 deletions(-)
+Downloads all JSON manifests published by NVIDIA at known locations
+using recursive wget. Only manifests declared in advance are kept to
+make the outputHash (more) stable.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a069244dbc7..223227660ed9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2722,21 +2722,60 @@ with pkgs;
-   # Top-level fix-point used in `cudaPackages`' internals
-   _cuda = import ../development/cuda-modules/_cuda;
- 
--  cudaPackages_11_4 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.4"; };
--  cudaPackages_11_5 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.5"; };
--  cudaPackages_11_6 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.6"; };
--  cudaPackages_11_7 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.7"; };
--  cudaPackages_11_8 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "11.8"; };
-+  cudaPackages_11_4 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "11.4";
-+    pinProducts.cudnn = "8.2";
+Passthru features a database derived from the FOD's JSONs, using IFD.
+Further, `cudaPackages._rawManifests.exportNew` can be (ab)used for
+updates: it exports a (slightly) stripped version of the database split
+into `blobs.json` and `packages.json`, which can be passed to
+_cuda/db's `extraModules` via `importJSON`.
+---
+ .../_cuda/db/bootstrap/static.nix             |   4 +-
+ .../cuda-modules/_cuda/db/schema-export.nix   |  27 ++
+ .../cuda-modules/packages/_rawManifests.nix   | 316 ++++++++++++++++++
+ 3 files changed, 345 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/_cuda/db/schema-export.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/_rawManifests.nix
+
+diff --git a/pkgs/development/cuda-modules/_cuda/db/bootstrap/static.nix b/pkgs/development/cuda-modules/_cuda/db/bootstrap/static.nix
+index 357ef63cc85b..f0ba80165c23 100644
+--- a/pkgs/development/cuda-modules/_cuda/db/bootstrap/static.nix
++++ b/pkgs/development/cuda-modules/_cuda/db/bootstrap/static.nix
+@@ -16,8 +16,8 @@ in
+     columnar.defaults "shortName"
+       {
+         compiled = lib.licenses.unfree;
+-        distribution_path = null;
+-        license_path = null;
++        distribution_path = lib.mkDefault null;
++        license_path = lib.mkDefault null;
+       }
+       {
+         shortName = {
+diff --git a/pkgs/development/cuda-modules/_cuda/db/schema-export.nix b/pkgs/development/cuda-modules/_cuda/db/schema-export.nix
+new file mode 100644
+index 000000000000..72b2a59f5bab
+--- /dev/null
++++ b/pkgs/development/cuda-modules/_cuda/db/schema-export.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  ...
++}:
++let
++  inherit (lib) types mkOption;
++  inherit (types) attrsOf submodule;
++
++  hasValue = name: value: !(value == null || value == { } || value == [ ]);
++in
++{
++  options = {
++    archive.sha256 = mkOption {
++      # Skips empty `extraConstraints`
++      apply = lib.filterAttrs hasValue;
++    };
++    license.license_path = mkOption {
++      apply = lib.filterAttrs hasValue;
++    };
++    license.distribution_path = mkOption {
++      apply = lib.filterAttrs hasValue;
++    };
 +  };
-+  cudaPackages_11_5 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "11.5";
-+    pinProducts.cudnn = "8.4";
++  config = {
++    assertions = lib.mkForce [ ];
 +  };
-+  cudaPackages_11_6 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "11.6";
-+    pinProducts.cudnn = "8.4";
++}
+diff --git a/pkgs/development/cuda-modules/packages/_rawManifests.nix b/pkgs/development/cuda-modules/packages/_rawManifests.nix
+new file mode 100644
+index 000000000000..1f7c1a6d6f2c
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/_rawManifests.nix
+@@ -0,0 +1,316 @@
++{
++  lib,
++  stdenvNoCC,
++  runCommand,
++  wget,
++  formats,
++  cacert,
++
++  _cuda,
++}:
++
++let
++  snapshots = lib.mapAttrs (_: mkManifests) known;
++  manifests = snapshots.prehistoric;
++  mkManifests =
++    { includeManifests, outputHash }:
++    let
++      manifests = stdenvNoCC.mkDerivation {
++        pname = "manifests";
++        version = "0.0.0";
++        __structuredAttrs = true;
++        nativeBuildInputs = [ wget ];
++
++        env = {
++          SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++        };
++
++        distNames = [
++          "cuda"
++          "cutensor"
++          "cusparselt"
++          "cudnn"
++        ];
++        urls = map (
++          name: "https://developer.download.nvidia.com/compute/${name}/redist/"
++        ) manifests.distNames;
++
++        # Build a bigger manifest when backporting to 25.05
++        # inherit (known."2025-05-23") includeManifests outputHash;
++
++        # Use the smaller subset on nixos-unstable (e.g. discards pre-11.4 cuda)
++        inherit includeManifests outputHash;
++        outputHashMode = "recursive";
++        outputHashAlgo = "sha256";
++
++        passthru = passthruFun manifests // {
++          inherit
++            known
++            snapshots
++            ;
++        };
++        dontUnpack = true;
++        dontInstall = true;
++        buildPhase = ''
++          set -eu
++          set -o pipefail
++
++          withTrace() {
++            echo "$@" >&2
++            $@
++          }
++
++          isKnown () {
++            for path in "''${includeManifests[@]}" ; do
++              if [[ "$1" == "$path" ]]; then
++                return
++              fi
++            done
++            return 1
++          }
++
++          for i in "''${!distNames[@]}" ; do
++            url=''${urls[$i]}
++            distName=''${distNames[$i]}
++            withTrace mkdir "$distName"
++            withTrace pushd "$distName"
++            withTrace wget "$url" --ca-certificate="$SSL_CERT_FILE" --recursive --level=1 --no-directories -A .json || true
++            withTrace popd
++          done
++
++          echo "Installing outputs" >&2
++          for i in "''${!distNames[@]}" ; do
++            distName=''${distNames[$i]}
++            withTrace mkdir -p "$out/$distName"
++            for f in ./"$distName"/*.json ; do
++              if isKnown "$f" ; then
++                withTrace cp "$f" "$out/$distName"/
++              else
++                nixErrorLog "NEW MANIFEST HAS BEEN PUBLISHED AND IS BEING OMITTED FROM THE FOD: $f"
++              fi
++            done
++          done
++
++          for f in "''${includeManifests[@]}" ; do
++            if ! [[ -f "$f" ]] ; then
++              echo "An expected manifest is missing: $f" >&2
++              exit 1
++            fi
++          done
++        '';
++      };
++    in
++    manifests;
++  passthruFun = manifests: {
++    pathsIfd =
++      let
++        root = manifests;
++        childrenPaths =
++          root:
++          lib.mapAttrs (name: type: {
++            inherit type;
++            path = root + "/${name}";
++          }) (builtins.readDir root);
++      in
++      lib.flatten (
++        lib.mapAttrsToList (
++          name:
++          { type, path }:
++          lib.optionals (type == "directory") (
++            lib.mapAttrsToList (name: { path, ... }: lib.optionals (lib.hasSuffix ".json" name) [ path ]) (
++              childrenPaths path
++            )
++          )
++        ) (childrenPaths root)
++      );
++    dbIfd = mergeData {
++      manifests = manifests.pathsIfd;
++      extraModules = [ keepOldOutputs ]; # Again, no dynamically generated feature_*.json
++    };
++    dbForExport = mergeData {
++      manifests = manifests.pathsIfd;
++      extraModules = [
++        ../_cuda/db/schema-export.nix
++        keepOldOutputs
++      ];
++      _includeReleaseFiles = false;
++    };
++    dbAfterExport = mergeData {
++      manifests = [ ];
++      extraModules = [
++        {
++          imports = [
++            (lib.importJSON (manifests.exportUnchecked + "/blobs.json"))
++            (lib.importJSON (manifests.exportUnchecked + "/outputs.json"))
++            (lib.importJSON (manifests.exportUnchecked + "/packages.json"))
++          ];
++          _file = ./_dbExport.nix;
++        }
++      ];
++    };
++    validAfterExport = manifests.dbIfd.validConfig == manifests.dbAfterExport.validConfig;
++    export =
++      assert manifests.validAfterExport;
++      manifests.exportUnchecked;
++    exportUnchecked = exportDb manifests.dbForExport.config;
++    exportUnstripped = exportDb manifests.dbIfd.config;
++    exportTwice = exportDb manifests.dbAfterExport.config;
++    exportOld = exportDb _cuda.db;
 +  };
-+  cudaPackages_11_7 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "11.7";
-+    pinProducts.cudnn = "8.4";
-+  };
-+  cudaPackages_11_8 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "11.8";
-+    pinProducts.cudnn = if stdenv.hostPlatform.isAarch64 then "8.6" else "8.9";
-+  };
-   cudaPackages_11 = recurseIntoAttrs cudaPackages_11_8;
- 
--  cudaPackages_12_0 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.0"; };
--  cudaPackages_12_1 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.1"; };
--  cudaPackages_12_2 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.2"; };
--  cudaPackages_12_3 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.3"; };
--  cudaPackages_12_4 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.4"; };
--  cudaPackages_12_5 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.5"; };
--  cudaPackages_12_6 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.6"; };
--  cudaPackages_12_8 = callPackage ./cuda-packages.nix { cudaMajorMinorVersion = "12.8"; };
-+  cudaPackages_12_0 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.0";
-+    pinProducts.cudnn = "8.9";
-+  };
-+  cudaPackages_12_1 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.1";
-+    pinProducts.cudnn = "8.9";
-+  };
-+  cudaPackages_12_2 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.2";
-+    pinProducts.cudnn = "9.7";
-+  };
-+  cudaPackages_12_3 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.3";
-+    pinProducts.cudnn = "9.7";
-+  };
-+  cudaPackages_12_4 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.4";
-+    pinProducts.cudnn = "9.7";
-+  };
-+  cudaPackages_12_5 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.5";
-+    pinProducts.cudnn = "9.7";
-+  };
-+  cudaPackages_12_6 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.6";
-+    pinProducts.cudnn = "9.7";
-+  };
-+  cudaPackages_12_8 = callPackage ./cuda-packages.nix {
-+    pinProducts.cuda = "12.8";
-+    pinProducts.cudnn = "9.7";
-+  };
-   cudaPackages_12 = cudaPackages_12_8; # Latest supported by cudnn
- 
-   cudaPackages = recurseIntoAttrs cudaPackages_12;
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index 4d0b54645667..40bbdb8a150f 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -23,7 +23,10 @@
- {
-   config,
-   _cuda,
--  cudaMajorMinorVersion, # Left for compatibility
-+  # Left for compatibility
-+  cudaMajorMinorVersion ?
-+    pinProducts.cuda
-+      or (throw "cuda-packages.nix expects `pinProducts`, `cudaBlueprint`, or `cudaMajorMinorVersion` as argument"),
-   pinProducts ? {
-     cuda = cudaMajorMinorVersion;
-   },
++
++  mergeData = import ../_cuda/db;
++
++  keepOldOutputs =
++    { config, ... }:
++    {
++      # Keep (PName ⇒ OutputName ⇒ ()) around until we can generate it dynamically.
++      config.package.outputs = lib.filterAttrs (
++        pname: _: lib.hasAttr pname config.package.pname
++      ) _cuda.db.package.outputs;
++      config.output = _cuda.db.output;
++    };
++
++  exportDb =
++    db:
++    runCommand "cudb"
++      {
++        srcs = [
++          ((formats.json { }).generate "blobs.json" {
++            archive.sha256 = db.archive.sha256;
++          })
++          ((formats.json { }).generate "outputs.json" {
++            package.outputs = db.package.outputs;
++          })
++          ((formats.json { }).generate "packages.json" {
++            package = lib.removeAttrs db.package [ "outputs" ];
++            inherit (db)
++              release
++              license
++              system
++              ;
++          })
++        ];
++      }
++      ''
++        mkdir $out
++        for s in $srcs ; do
++          cp "$s" "$out"/"''${s#*-}"
++        done
++      '';
++
++  known.prehistoric.outputHash = "sha256-ofz+wHc6Wtc0hfpgGPL/Osw+E4OOZJvvCMyVSC75DAU=";
++  known.prehistoric.includeManifests = [
++    "./cusparselt/redistrib_0.3.0.json"
++    "./cusparselt/redistrib_0.4.0.json"
++    "./cusparselt/redistrib_0.5.0.json"
++    "./cusparselt/redistrib_0.5.1.json"
++    "./cusparselt/redistrib_0.5.2.json"
++    "./cusparselt/redistrib_0.6.0.json"
++    "./cusparselt/redistrib_0.6.1.json"
++    "./cusparselt/redistrib_0.6.2.json"
++    "./cusparselt/redistrib_0.6.3.json"
++    "./cusparselt/redistrib_0.7.0.json"
++    "./cusparselt/redistrib_0.7.1.json"
++    "./cutensor/redistrib_1.3.3.json"
++    "./cutensor/redistrib_1.4.0.json"
++    "./cutensor/redistrib_1.5.0.json"
++    "./cutensor/redistrib_1.6.2.json"
++    "./cutensor/redistrib_1.7.0.json"
++    "./cutensor/redistrib_2.0.2.json"
++    "./cutensor/redistrib_2.1.0.json"
++    "./cudnn/redistrib_8.5.0.96.json"
++    "./cudnn/redistrib_8.5.0.json"
++    "./cudnn/redistrib_8.6.0.json"
++    "./cudnn/redistrib_8.7.0.84.json"
++    "./cudnn/redistrib_8.7.0.json"
++    "./cudnn/redistrib_8.8.0.121.json"
++    "./cudnn/redistrib_8.8.0.json"
++    "./cudnn/redistrib_8.8.1.3.json"
++    "./cudnn/redistrib_8.8.1.json"
++    "./cudnn/redistrib_8.9.0.131.json"
++    "./cudnn/redistrib_8.9.0.json"
++    "./cudnn/redistrib_8.9.1.23.json"
++    "./cudnn/redistrib_8.9.1.json"
++    "./cudnn/redistrib_8.9.2.26.json"
++    "./cudnn/redistrib_8.9.2.json"
++    "./cudnn/redistrib_8.9.3.json"
++    "./cudnn/redistrib_8.9.4.25.json"
++    "./cudnn/redistrib_8.9.4.json"
++    "./cudnn/redistrib_8.9.5.29.json"
++    "./cudnn/redistrib_8.9.5.30.json"
++    "./cudnn/redistrib_8.9.5.json"
++    "./cudnn/redistrib_8.9.6.50.json"
++    "./cudnn/redistrib_8.9.6.json"
++    "./cudnn/redistrib_8.9.7.29.json"
++    "./cudnn/redistrib_8.9.7.json"
++    "./cudnn/redistrib_9.0.0.json"
++    "./cudnn/redistrib_9.1.0.json"
++    "./cudnn/redistrib_9.1.1.json"
++    "./cudnn/redistrib_9.2.0.json"
++    "./cudnn/redistrib_9.2.1.json"
++    "./cudnn/redistrib_9.3.0.json"
++    "./cudnn/redistrib_9.4.0.json"
++    "./cudnn/redistrib_9.5.0.json"
++    "./cudnn/redistrib_9.5.1.json"
++    "./cudnn/redistrib_9.6.0.json"
++    "./cudnn/redistrib_9.7.0.json"
++    "./cudnn/redistrib_9.7.1.json"
++    "./cudnn/redistrib_9.8.0.json"
++    "./cudnn/redistrib_9.9.0.json"
++    "./cudnn/redistrib_9.10.0.json"
++    "./cuda/redistrib_11.4.4.json"
++    "./cuda/redistrib_11.5.2.json"
++    "./cuda/redistrib_11.6.2.json"
++    "./cuda/redistrib_11.7.1.json"
++    "./cuda/redistrib_11.8.0.json"
++    "./cuda/redistrib_12.0.1.json"
++    "./cuda/redistrib_12.1.1.json"
++    "./cuda/redistrib_12.2.2.json"
++    "./cuda/redistrib_12.3.2.json"
++    "./cuda/redistrib_12.4.1.json"
++    "./cuda/redistrib_12.5.1.json"
++    "./cuda/redistrib_12.6.3.json"
++    "./cuda/redistrib_12.8.1.json"
++  ];
++  known."2025-05-23".outputHash = "sha256-+ZHxMpXlwR67d6l+s+GqmcTqsdK81ay2q++mGb0eZjA=";
++  known."2025-05-23".includeManifests = known.prehistoric.includeManifests ++ [
++    "./cuda/redistrib_11.0.3.json"
++    "./cuda/redistrib_11.1.1.json"
++    "./cuda/redistrib_11.2.0.json"
++    "./cuda/redistrib_11.2.1.json"
++    "./cuda/redistrib_11.2.2.json"
++    "./cuda/redistrib_11.3.0.json"
++    "./cuda/redistrib_11.3.1.json"
++    "./cuda/redistrib_11.4.0.json"
++    "./cuda/redistrib_11.4.1.json"
++    "./cuda/redistrib_11.4.2.json"
++    "./cuda/redistrib_11.4.3.json"
++    "./cuda/redistrib_11.5.0.json"
++    "./cuda/redistrib_11.5.1.json"
++    "./cuda/redistrib_11.6.0.json"
++    "./cuda/redistrib_11.6.1.json"
++    "./cuda/redistrib_11.7.0.json"
++    "./cuda/redistrib_12.0.0.json"
++    "./cuda/redistrib_12.1.0.json"
++    "./cuda/redistrib_12.2.0.json"
++    "./cuda/redistrib_12.2.1.json"
++    "./cuda/redistrib_12.3.0.json"
++    "./cuda/redistrib_12.3.1.json"
++    "./cuda/redistrib_12.4.0.json"
++    "./cuda/redistrib_12.5.0.json"
++    "./cuda/redistrib_12.6.0.json"
++    "./cuda/redistrib_12.6.1.json"
++    "./cuda/redistrib_12.6.2.json"
++    "./cuda/redistrib_12.8.0.json"
++    "./cuda/redistrib_12.9.0.json"
++    "./cudnn/redistrib_9.10.1.json"
++    "./cutensor/redistrib_1.3.2.json"
++    "./cutensor/redistrib_1.6.0.json"
++    "./cutensor/redistrib_1.6.1.json"
++    "./cutensor/redistrib_2.0.0.json"
++    "./cutensor/redistrib_2.0.1.json"
++    "./cutensor/redistrib_2.0.2.1.json"
++    "./cutensor/redistrib_2.2.0.json"
++  ];
++in
++manifests

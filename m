@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use cacert in Nextcloud
-Date: Tue, 13 May 2025 10:22:33 +0000
-Message-ID: <406252.r2836092011@nixpkgs.nixlore.dev>
-In-Reply-To: <406252@nixpkgs.nixlore.dev>
-References: <406252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 2.4.2 -> 2.5.1, build from source, disable telemetry by default
+Date: Tue, 13 May 2025 10:23:16 +0000
+Message-ID: <406376.merged.1747131796@nixpkgs.nixlore.dev>
+In-Reply-To: <406376@nixpkgs.nixlore.dev>
+References: <406376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406252#pullrequestreview-2836092011
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406376
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an almost-working test btw ;-) 
-
----
-
-Paging cacert maintainers @fpletz @lukegb
+Merged into master as 8e2c3ab7e61f0f8549c1015ddf0bbdcc7e5c94ff.

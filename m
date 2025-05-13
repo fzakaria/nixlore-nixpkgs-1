@@ -1,15 +1,57 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-10
-Date: Tue, 13 May 2025 12:17:14 +0000
-Message-ID: <406665.c2876274964@nixpkgs.nixlore.dev>
-In-Reply-To: <406665@nixpkgs.nixlore.dev>
-References: <406665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: ensure standard library docs are installed
+Date: Tue, 13 May 2025 12:18:42 +0000
+Message-ID: <406741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406665#issuecomment-2876274964
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406741
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken and failed modules usually happen because they're outdated compared to the kernels and should be handled/updated by their maintainers. For instance, hydra is [failing to build 75 of the 91 failures](https://hydra.nixos.org/eval/1815192?filter=linuxPackages_xanmod&compare=1815179&full=) (Linux evaluation [1815192](https://hydra.nixos.org/eval/1815192) on 2025-05-10 20:23:52 (UTC), so before this Xanmod update has been merged in master). Searching further in the message above, it appears that 8 builds are failing for the Nvidia driver's lib32 (which either don't show up on Hydra or really broke from this change). I assume the 8 remaining modules really broke because of this.
+Fixes https://github.com/NixOS/nixpkgs/issues/405914
+
+This change should be backported to 25.05 to ensure `rustc.doc` includes the standard library.
+
+Upstream's installation script installs the `docs` component for every target that is built.
+Unfortunately, installing the docs for a target removes the previous target's docs, ultimately leaving only the docs of the last target in the list.
+In our case, that is a `no_std` target, for which no `alloc` or `std` docs are built, thus leaving `rustc.doc` without any standard library docs.
+Moving stdenv's `targetPlatform` to the end of the list ensures we get standard library docs.
+
+Ideally upstream Rust finds a way to ensure multiple targets can be installed without interference in the docs component (e.g., by installing each target's docs in its own subdirectory), but until then, this is a viable workaround.
+Upstream issue: https://github.com/rust-lang/rust/issues/140922
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406741
+base-commit: de23d4a85171c575cad9dd3aaff9b99b80aa9b94

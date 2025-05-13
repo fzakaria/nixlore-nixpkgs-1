@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Pylgos" <Pylgos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter332: 3.32.0-0.3.pre -> 3.32.0-0.4.pre
-Date: Tue, 13 May 2025 06:01:24 +0000
-Message-ID: <406579.r2835362455@nixpkgs.nixlore.dev>
-In-Reply-To: <406579@nixpkgs.nixlore.dev>
-References: <406579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: 1.99.3 -> 1.100.1
+Date: Tue, 13 May 2025 06:06:04 +0000
+Message-ID: <406642.c2875156735@nixpkgs.nixlore.dev>
+In-Reply-To: <406642@nixpkgs.nixlore.dev>
+References: <406642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406579#pullrequestreview-2835362455
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406642#issuecomment-2875156735
+X-GitHub-Login: Pylgos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Considering there are multiple VSCode-based editors, it might be better to set `hasVsceSign` to `false` by default.

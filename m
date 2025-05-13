@@ -1,82 +1,114 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.subtitle-parser: init at 2.0.1
-Date: Tue, 13 May 2025 12:41:35 +0000
-Message-ID: <406742.patch.035c092ae485@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] taguette: init at 1.4.1
+Date: Tue, 13 May 2025 12:41:36 +0000
+Message-ID: <406742.patch.f44e670f66e9@nixpkgs.nixlore.dev>
 In-Reply-To: <406742@nixpkgs.nixlore.dev>
 References: <406742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406742/commits/035c092ae4856b12cd4bd6691964b8608df83b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406742/commits/f44e670f66e953422c8a9515b13330ed6dcc6a04
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../subtitle-parser/default.nix               | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/subtitle-parser/default.nix
+ pkgs/by-name/ta/taguette/package.nix | 89 ++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/ta/taguette/package.nix
 
-diff --git a/pkgs/development/python-modules/subtitle-parser/default.nix b/pkgs/development/python-modules/subtitle-parser/default.nix
+diff --git a/pkgs/by-name/ta/taguette/package.nix b/pkgs/by-name/ta/taguette/package.nix
 new file mode 100644
-index 000000000000..b10d988dd22b
+index 000000000000..b2aa74de8882
 --- /dev/null
-+++ b/pkgs/development/python-modules/subtitle-parser/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ta/taguette/package.nix
+@@ -0,0 +1,89 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  chardet,
++  stdenvNoCC,
++  python3Packages,
++  fetchFromGitLab,
++  calibre,
++  runtimeInputs ? [
++    calibre
++  ],
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "subtitle-parser";
-+  version = "2.0.1";
++python3Packages.buildPythonApplication rec {
++  pname = "taguette";
++  version = "1.4.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
++  src = fetchFromGitLab {
 +    owner = "remram44";
-+    repo = "subtitle-parser";
++    repo = "taguette";
 +    tag = "v${version}";
-+    hash = "sha256-uqMedb/WSUaXUHccNTiin3S7V5dDMEaAxla/evIKU1E=";
++    hash = "sha256-QoVgc0jJBpJeUiWctFeNc5pBUdQ9sk6DrLERwg58vmE=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    python3Packages.poetry-core
 +  ];
 +
-+  dependencies = [
-+    chardet
++  pythonRelaxDeps = [
++    "alembic"
++    "bleach"
++    "opentelemetry-api"
++    "redis"
++    "subtitle-parser"
 +  ];
++
++  dependencies = with python3Packages; [
++    (alembic.override { sqlalchemy = sqlalchemy_1_4; })
++    beautifulsoup4
++    bleach
++    chardet
++    html5lib
++    jinja2
++    opentelemetry-api
++    prometheus-async
++    prometheus-client
++    redis
++    sentry-sdk
++    sqlalchemy_1_4
++    subtitle-parser
++    tornado
++    xlsxwriter
++  ];
++
++  optional-dependencies = with python3Packages; {
++    mysql = [
++      cryptography
++      pymysql
++    ];
++    otel = [
++      opentelemetry-distro
++      opentelemetry-instrumentation-sqlalchemy
++      opentelemetry-instrumentation-tornado
++    ];
++    postgres = [
++      psycopg2
++    ];
++  };
++
++  # Calibre is needed to convert documents. While it is available on MacOS, it
++  # is only available on Linux via Nix. Therefore, making this as conditional
++  # so that users on MacOS are not blocked by this.
++  postFixup = lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
++    wrapProgram $out/bin/taguette \
++      --suffix PATH : ${lib.makeBinPath runtimeInputs}
++  '';
 +
 +  pythonImportsCheck = [
-+    "subtitle_parser"
++    "taguette"
 +  ];
 +
-+  # No test available
-+  doCheck = false;
-+
 +  meta = {
-+    changelog = "https://github.com/remram44/subtitle-parser/blob/${src.rev}/CHANGELOG.md";
-+    description = "Parser for SRT and WebVTT subtitle files";
-+    homepage = "https://github.com/remram44/subtitle-parser";
-+    license = lib.licenses.mit;
++    description = "Free and open source qualitative research tool";
++    homepage = "https://gitlab.com/remram44/taguette";
++    changelog = "https://gitlab.com/remram44/taguette/-/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "taguette";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b57b65b78a53..d066b81c2b65 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16816,6 +16816,8 @@ self: super: with self; {
- 
-   subprocess-tee = callPackage ../development/python-modules/subprocess-tee { };
- 
-+  subtitle-parser = callPackage ../development/python-modules/subtitle-parser { };
-+
-   subunit = callPackage ../development/python-modules/subunit {
-     inherit (pkgs) subunit cppunit check;
-   };

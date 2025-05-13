@@ -1,159 +1,97 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] discourse: 3.4.2 -> 3.4.3
-Date: Tue, 13 May 2025 23:29:21 +0000
-Message-ID: <406893.patch.f3e03878e403@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] discourse.plugins: update for 3.4.3
+Date: Tue, 13 May 2025 23:29:22 +0000
+Message-ID: <406893.patch.723e0aa48f30@nixpkgs.nixlore.dev>
 In-Reply-To: <406893@nixpkgs.nixlore.dev>
 References: <406893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406893/commits/f3e03878e4036a24da3f152f4b1afae4e09bdfa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406893/commits/723e0aa48f30fd8b597b986f38e107749a4770bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://meta.discourse.org/t/3-4-3-bug-fix-and-ux-release/362895
 ---
- pkgs/servers/web-apps/discourse/default.nix   |  4 ++--
- .../web-apps/discourse/rubyEnv/Gemfile.lock   | 12 +++++------
- .../web-apps/discourse/rubyEnv/gemset.nix     | 20 +++++++++----------
- 3 files changed, 18 insertions(+), 18 deletions(-)
+ .../web-apps/discourse/plugins/discourse-assign/default.nix   | 4 ++--
+ .../web-apps/discourse/plugins/discourse-calendar/default.nix | 4 ++--
+ .../discourse/plugins/discourse-reactions/default.nix         | 4 ++--
+ .../web-apps/discourse/plugins/discourse-voting/default.nix   | 4 ++--
+ .../discourse/plugins/discourse-yearly-review/default.nix     | 4 ++--
+ 5 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index dd7ff3e0f537..c088be485201 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -46,13 +46,13 @@
- }@args:
- 
- let
--  version = "3.4.2";
-+  version = "3.4.3";
- 
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-assign/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-assign/default.nix
+index 16f470709b89..610d60a3b915 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-assign/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-assign/default.nix
+@@ -9,8 +9,8 @@ mkDiscoursePlugin {
    src = fetchFromGitHub {
      owner = "discourse";
-     repo = "discourse";
-     rev = "v${version}";
--    sha256 = "sha256-glTuY9aQ7wYvFZstOP579RkdSwKKh3q9mJt4wqg3zYk=";
-+    sha256 = "sha256-TvJKQAdtKuyiWuFrG67NkO/KiXeTjOOQrAnLeyPZ9K8=";
+     repo = "discourse-assign";
+-    rev = "bf2a4bdb3ea4e26ec493d8dbc1f4cc8680f6c543";
+-    sha256 = "sha256-inoANPG7xlKdhnuyoRay7Oyz7OSZWzphWS599kNP4Uo=";
++    rev = "261a47d119d200a8d922d008ad3d1667df869435";
++    sha256 = "sha256-0OClWO70btM7EN7Vir1LIhCTeO5+2jtkP4RozoKzp+0=";
    };
- 
-   ruby = ruby_3_3;
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-index b492ec78ffed..92f647c7d9de 100644
---- a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-+++ b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-@@ -215,7 +215,7 @@ GEM
-       rb-fsevent (~> 0.10, >= 0.10.3)
-       rb-inotify (~> 0.9, >= 0.9.10)
-     literate_randomizer (0.4.0)
--    logger (1.6.5)
-+    logger (1.7.0)
-     lograge (0.14.0)
-       actionpack (>= 4)
-       activesupport (>= 4)
-@@ -242,7 +242,7 @@ GEM
-       mini_racer (>= 0.6.3)
-     method_source (1.1.0)
-     mini_mime (1.1.5)
--    mini_portile2 (2.8.8)
-+    mini_portile2 (2.8.9)
-     mini_racer (0.17.0.pre13)
-       libv8-node (~> 22.7.0.4)
-     mini_scheduler (0.18.0)
-@@ -408,7 +408,7 @@ GEM
-       io-console (~> 0.5)
-     request_store (1.7.0)
-       rack (>= 1.4)
--    rexml (3.4.0)
-+    rexml (3.4.1)
-     rinku (2.0.6)
-     rotp (6.3.0)
-     rouge (4.5.1)
-@@ -507,9 +507,9 @@ GEM
-     sassc-embedded (1.77.7)
-       sass-embedded (~> 1.77)
-     securerandom (0.4.1)
--    selenium-devtools (0.132.0)
-+    selenium-devtools (0.135.0)
-       selenium-webdriver (~> 4.2)
--    selenium-webdriver (4.28.0)
-+    selenium-webdriver (4.31.0)
-       base64 (~> 0.2)
-       logger (~> 1.4)
-       rexml (~> 3.2, >= 3.2.5)
-@@ -745,4 +745,4 @@ DEPENDENCIES
-   zeitwerk
- 
- BUNDLED WITH
--   2.5.22
-+   2.6.6
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-index dc4a8595029d..81bfd5bf56dd 100644
---- a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-+++ b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-@@ -1337,10 +1337,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0sz584vw17pwrrc5zg6yd8lqcgfpjf4qplq3s7fr0r3505nybky3";
-+      sha256 = "00q2zznygpbls8asz5knjvvj2brr3ghmqxgr83xnrdj4rk3xwvhr";
-       type = "gem";
-     };
--    version = "1.6.5";
-+    version = "1.7.0";
+   meta = with lib; {
+     homepage = "https://github.com/discourse/discourse-docs";
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix
+index d760afafba29..ddde5a700a26 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix
+@@ -10,8 +10,8 @@ mkDiscoursePlugin {
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse-calendar";
+-    rev = "c1031224a552ea01958d153350c2d1254b323579";
+-    sha256 = "sha256-xwaYoJpBBvbmuPsDLxczLPXU862OVcirxeYpW5sfy5A=";
++    rev = "8d09cf8503b78f4c72b47a7319c0f4b9ad0247e7";
++    sha256 = "sha256-ES0/f/sv4Doao/MOdHYMwadRIVXb1I7FgSsl7790tio=";
    };
-   lograge = {
-     dependencies = [
-@@ -1541,10 +1541,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0x8asxl83msn815lwmb2d7q5p29p7drhjv5va0byhk60v9n16iwf";
-+      sha256 = "12f2830x7pq3kj0v8nz0zjvaw02sv01bqs1zwdrc04704kwcgmqc";
-       type = "gem";
-     };
--    version = "2.8.8";
-+    version = "2.8.9";
+   meta = with lib; {
+     homepage = "https://github.com/discourse/discourse-calendar";
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-reactions/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-reactions/default.nix
+index 8a1e2551666c..6733d343c1d0 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-reactions/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-reactions/default.nix
+@@ -9,8 +9,8 @@ mkDiscoursePlugin {
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse-reactions";
+-    rev = "4844fe7afc2fc6a809ed0249a6b42a4c92384461";
+-    sha256 = "sha256-iudlFK+U+FwjNbduNTdwnT7oHww+xPz0+rZgzFUKT/8=";
++    rev = "f87583d9054421869ba0de16c24ad15e32bbebe7";
++    sha256 = "sha256-v2AkpSTF3VNgBUfvRMQ3BCw0nClWjcVTdKNn9yiByBM=";
    };
-   mini_racer = {
-     dependencies = [ "libv8-node" ];
-@@ -2571,10 +2571,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1ch4k2y80r4glr579kxliqnxld2qa91ydq8fiqam38bzpbps3gpg";
-+      sha256 = "1jmbf6lf7pcyacpb939xjjpn1f84c3nw83dy3p1lwjx0l2ljfif7";
-       type = "gem";
-     };
--    version = "3.4.0";
-+    version = "3.4.1";
+   meta = with lib; {
+     homepage = "https://github.com/discourse/discourse-reactions";
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-voting/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-voting/default.nix
+index f5408d01c320..ba4344edae74 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-voting/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-voting/default.nix
+@@ -9,8 +9,8 @@ mkDiscoursePlugin {
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse-topic-voting";
+-    rev = "b31bc6e037af776d2cea3f34c44b02a105b34d24";
+-    sha256 = "sha256-835xFg2NnhE4HPju2j3w+N5rtRYinOBbBMerRJpnpxQ=";
++    rev = "d779202749e56aaee2d548b538796fb5db1b9b7c";
++    sha256 = "sha256-8YF7W5SXhI7TGJNZkx5or7bxI0MKiDtx10TE2ekBMuM=";
    };
-   rinku = {
-     groups = [ "default" ];
-@@ -3104,10 +3104,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "076vwy4x41hahcwni4bjkpc6fira79y1f9qbvx6w5ciwvn99k9qa";
-+      sha256 = "1v2i8bmf92fb6c3cs7wnkxw48mgk3b8r2dib947h62ll7qgyqqiq";
-       type = "gem";
-     };
--    version = "0.132.0";
-+    version = "0.135.0";
+   meta = with lib; {
+     homepage = "https://github.com/discourse/discourse-voting";
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-yearly-review/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-yearly-review/default.nix
+index 9b738112afa9..2d9c8240f0bd 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-yearly-review/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-yearly-review/default.nix
+@@ -9,8 +9,8 @@ mkDiscoursePlugin {
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse-yearly-review";
+-    rev = "5229931ace1ee19ef2d1b7ed2469911f315669bb";
+-    sha256 = "sha256-2xgHtXB7F5XP2OmB1QswrnPk5Sf32DFoUhlU4RMEZhI=";
++    rev = "439e0d78f1d8a0f387c0ec26f233a090ce82ef72";
++    sha256 = "sha256-DXA5P7XnItBjP4H1J/G1cGbFddSDZh0wjMZiJ5JA9s8=";
    };
-   selenium-webdriver = {
-     dependencies = [
-@@ -3121,10 +3121,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1lw9b8gxr921akpc02zvwkig5m0m6y6xd438c6f1ysf3c8h75xsc";
-+      sha256 = "1s80s7mgpwpfj4df2f43f5im37ks884xkbcxd9fxpk93xs7dicnx";
-       type = "gem";
-     };
--    version = "4.28.0";
-+    version = "4.31.0";
-   };
-   shoulda-matchers = {
-     dependencies = [ "activesupport" ];
+   meta = with lib; {
+     homepage = "https://github.com/discourse/discourse-yearly-review";

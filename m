@@ -1,17 +1,17 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass: 1.31.1 -> 1.31.2
-Date: Tue, 13 May 2025 08:40:00 +0000
-Message-ID: <406502.r2835812201@nixpkgs.nixlore.dev>
-In-Reply-To: <406502@nixpkgs.nixlore.dev>
-References: <406502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier (using markdown lists)
+Date: Tue, 13 May 2025 08:46:52 +0000
+Message-ID: <406256.c2875587083@nixpkgs.nixlore.dev>
+In-Reply-To: <406256@nixpkgs.nixlore.dev>
+References: <406256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406502#pullrequestreview-2835812201
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406256#issuecomment-2875587083
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Any chance a CI check could be added in this PR?
 
-Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
+It is already made in this commit: https://github.com/NixOS/nixpkgs/pull/406256/commits/1293107f55b9ee227fc1c930566b6e4d654cf891

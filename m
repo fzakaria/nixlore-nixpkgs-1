@@ -1,37 +1,23 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] supercollider: build with wayland; various cleanup
-Date: Tue, 13 May 2025 12:20:42 +0000
-Message-ID: <406662.rc2086687019@nixpkgs.nixlore.dev>
-In-Reply-To: <406662.patch.a74a616c9d43@nixpkgs.nixlore.dev>
-References: <406662@nixpkgs.nixlore.dev> <406662.patch.a74a616c9d43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Tue, 13 May 2025 12:21:49 +0000
+Message-ID: <406725.c2876290472@nixpkgs.nixlore.dev>
+In-Reply-To: <406725@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406662#discussion_r2086687019
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-2876290472
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6753,19 +6753,19 @@ with pkgs;
->      spidermonkey_128
->      ;
->  
-> -  supercollider = libsForQt5.callPackage ../development/interpreters/supercollider {
-> +  supercollider = libsForQt5.callPackage ../by-name/su/supercollider/package.nix {
+> For such a security relevant package such as a vpn software, we should build from source if possible. I'm not sure why you want to avoid "leaking" the salt, since it can be easily extracted from the binary in the .deb you linked.
+> 
+> This would also allow us to patch out quirks such as relying on /usr
 
-CI vet fails due to:
+Your claims about salts are valid and correct! My earlier statement was based on an incorrect misunderstanding, and I've updated the comment accordingly.
 
-```
-- Because pkgs/by-name/su/supercollider exists, the attribute `pkgs.supercollider` must be defined like
+Another way to address quirks is to make changes directly in the NordVPN repository, which was my implicit assumption for the next release.
 
-    supercollider = callPackage ./../by-name/su/supercollider/package.nix { /* ... */ };
-
-  However, in this PR, a different `callPackage` is used. See the definition in pkgs/top-level/all-packages.nix:6755:
-
-    supercollider = libsForQt5.callPackage ../by-name/su/supercollider/package.nix {
-      fftw = fftwSinglePrec;
-    };
-```
-
-however there is precedent for `libsForQt5.callPackage ../by-name/…` already, so I think the check is perhaps lacking.
+I could update this to build from scratch, but I don’t see the added security benefit. All other Linux distributions download from `repo.nordvpn.com` ([.deb](https://repo.nordvpn.com/deb/nordvpn/debian/) or [.rpm](https://repo.nordvpn.com/yum/nordvpn/centos/)) via their [install script](https://downloads.nordcdn.com/apps/linux/install.sh). I’ve also noticed that [ExpressVPN extracts their .deb](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ex/expressvpn/package.nix). Fortunately, building from source is nearly complete thanks to [community efforts](https://github.com/NordSecurity/nordvpn-linux/issues/355#issuecomment-2480381945). Regardless, I’m not convinced there’s a significant advantage. Lmk your thoughts, thanks!

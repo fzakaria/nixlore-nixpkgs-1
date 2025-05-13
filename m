@@ -1,15 +1,23 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinnia: fix compilation on darwin, update sourceRoot logic
-Date: Tue, 13 May 2025 21:39:49 +0000
-Message-ID: <406280.c2878016308@nixpkgs.nixlore.dev>
-In-Reply-To: <406280@nixpkgs.nixlore.dev>
-References: <406280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
+Date: Tue, 13 May 2025 21:42:12 +0000
+Message-ID: <406531.rc2087677212@nixpkgs.nixlore.dev>
+In-Reply-To: <406531.r2838193108@nixpkgs.nixlore.dev>
+References: <406531@nixpkgs.nixlore.dev> <406531.r2838193108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406280#issuecomment-2878016308
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2087677212
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I ended up just making a patch: it's more robust that way anyways.
+> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+> @@ -17,7 +17,7 @@
+>    cublasSupport ? config.cudaSupport,
+>    # You can find a full list here: https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
+>    # For example if you're on an RTX 3060 that means you're using "Ampere" and you need to pass "sm_86"
+> -  cudaArches ? cudaPackages.flags.realArches or [ ],
+> +  cudaArches ? cudaPackages.flags.realArchs or [ ],
+
+Idk still rubs me the wrong way, I'd keep the old 1

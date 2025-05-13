@@ -1,22 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiveris: init at 5.5.3
-Date: Mon, 12 May 2025 07:09:41 +0000
-Message-ID: <361701.c2871158363@nixpkgs.nixlore.dev>
-In-Reply-To: <361701@nixpkgs.nixlore.dev>
-References: <361701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gImageReader: 3.4.2 -> unstable-2025-06-04, add support for Qt
+Date: Tue, 13 May 2025 01:48:21 +0000
+Message-ID: <361809.rc2085780141@nixpkgs.nixlore.dev>
+In-Reply-To: <361809.patch.5dc502e01095@nixpkgs.nixlore.dev>
+References: <361809@nixpkgs.nixlore.dev> <361809.patch.5dc502e01095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361701#issuecomment-2871158363
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361809#discussion_r2085780141
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to add something like this to the update script
+> diff --git a/pkgs/by-name/gi/gImageReader/package.nix b/pkgs/by-name/gi/gImageReader/package.nix
+> @@ -28,21 +30,24 @@
+>    gtkspell3,
+>    gtkspellmm,
+>    cairomm,
+> +  withQt6 ? false ? false,
 
-```
-    gradle nixDownloadDeps -Dos.family=linux -Dos.arch=amd64
-    gradle nixDownloadDeps -Dos.family=linux -Dos.arch=aarch64
-    gradle nixDownloadDeps -Dos.name='mac os x' -Dos.arch=amd64
-    gradle nixDownloadDeps -Dos.name='mac os x' -Dos.arch=aarch64
-```
+that's odd, isn't it ?

@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitSetupHook: init
-Date: Tue, 13 May 2025 07:03:13 +0000
-Message-ID: <402320.c2875281666@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 07:05:50 +0000
+Message-ID: <402320.c2875287504@nixpkgs.nixlore.dev>
 In-Reply-To: <402320@nixpkgs.nixlore.dev>
 References: <402320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#issuecomment-2875281666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402320#issuecomment-2875287504
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 402320`
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 

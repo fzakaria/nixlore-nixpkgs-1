@@ -1,39 +1,32 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] workflows/check-format: run on all files
-Date: Tue, 13 May 2025 06:41:50 +0000
-Message-ID: <406681.patch.08cc30a4096b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] workflows/get-merge-commit: fix actionlint warning
+Date: Tue, 13 May 2025 06:41:51 +0000
+Message-ID: <406681.patch.4dad7bd07f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <406681@nixpkgs.nixlore.dev>
 References: <406681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406681/commits/08cc30a4096b01aa8b46302d968b22679a63774c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406681/commits/4dad7bd07f4b82b97a7c0543e34e9ddba92ba4ee
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was run on .nix files only, but we recently added keep-sorted,
-editorconfig-checker and actionlint to treefmt, so CI needs to check all
-files instead.
-
-(cherry picked from commit 1893f5439e495a4cd301aedd2acf45903cdb6ea7)
+(cherry picked from commit afc3b33403dc2ba5a5ba51f214e14b2cede30bb6)
 ---
- ci/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ .github/workflows/get-merge-commit.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 619580035392..dd39e082a6fb 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -63,10 +63,7 @@ let
-       fs = pkgs.lib.fileset;
-       nixFilesSrc = fs.toSource {
-         root = ../.;
--        fileset = fs.difference (fs.unions [
--          (fs.fileFilter (file: file.hasExt "nix") ../.)
--          ../.git-blame-ignore-revs
--        ]) (fs.maybeMissing ../.git);
-+        fileset = fs.difference ../. (fs.maybeMissing ../.git);
-       };
-     in
-     {
+diff --git a/.github/workflows/get-merge-commit.yml b/.github/workflows/get-merge-commit.yml
+index 7d8dd03fbf66..d39e2ad3acfc 100644
+--- a/.github/workflows/get-merge-commit.yml
++++ b/.github/workflows/get-merge-commit.yml
+@@ -40,7 +40,7 @@ jobs:
+               ;;
+             pull_request_target)
+               if commits=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
+-                echo "Checking the commits:\n$commits"
++                echo -e "Checking the commits:\n$commits"
+                 echo "$commits" >> "$GITHUB_OUTPUT"
+               else
+                 # Skipping so that no notifications are sent

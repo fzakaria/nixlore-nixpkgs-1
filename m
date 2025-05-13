@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_002/100]_pango:_1.56.2_=E2=86=92_1.56.3?=
-Date: Tue, 13 May 2025 11:17:35 +0000
-Message-ID: <406737.patch.15c07cba488f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_003/100]_gobject-introspection:_1.83.4_=E2=86=92_1.84.0?=
+Date: Tue, 13 May 2025 11:17:36 +0000
+Message-ID: <406737.patch.f79433c7b2b1@nixpkgs.nixlore.dev>
 In-Reply-To: <406737@nixpkgs.nixlore.dev>
 References: <406737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/15c07cba488feeb3ba4114055a70a4441d1743f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/f79433c7b2b197a1d6ca3cf59ef0f76359f23d1f
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pango/-/compare/1.56.2...1.56.3
+https://gitlab.gnome.org/GNOME/gobject-introspection/-/compare/1.83.4...1.84.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/pango/default.nix | 4 ++--
+ pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index 3b2bf4c6191b..6b59332bb3b4 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -29,7 +29,7 @@
- 
+diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+index 10a740fc321f..379560c263ea 100644
+--- a/pkgs/development/libraries/gobject-introspection/default.nix
++++ b/pkgs/development/libraries/gobject-introspection/default.nix
+@@ -43,7 +43,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "pango";
--  version = "1.56.2";
-+  version = "1.56.3";
+   pname = "gobject-introspection";
+-  version = "1.83.4";
++  version = "1.84.0";
  
-   outputs = [
-     "bin"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
+   # by pygobject3 (and maybe others), but it's only searched in $out
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/pango/${lib.versions.majorMinor finalAttrs.version}/pango-${finalAttrs.version}.tar.xz";
--    hash = "sha256-A7ev1+1zC+9lEVXL+1MgVWuO+SsNwEq7uXhNzUBXr+c=";
-+    hash = "sha256-JgYlK8Jc2NJOG39+ksOicrN6zWc0NHtztHpIKDS6JJE=";
+     url = "mirror://gnome/sources/gobject-introspection/${lib.versions.majorMinor finalAttrs.version}/gobject-introspection-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-hvAuaJ/03zYrLQ8KmswmKs5dw+cckHi9umkkZ0ghOFU=";
++    hash = "sha256-lFtX2n7CYuXCZrieCR0UvoAMxCQnfYKgKHK315SoR3k=";
    };
  
-   depsBuildBuild = [
+   patches =

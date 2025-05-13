@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_libspelling:_0.4.7_=E2=86=92_0.4.8?=
-Date: Tue, 13 May 2025 11:18:45 +0000
-Message-ID: <406737.patch.ed050973198b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_073/100]_gnome-panel:_3.54.0_=E2=86=92_3.56.0?=
+Date: Tue, 13 May 2025 11:18:46 +0000
+Message-ID: <406737.patch.ae1c98ddbd1f@nixpkgs.nixlore.dev>
 In-Reply-To: <406737@nixpkgs.nixlore.dev>
 References: <406737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/ed050973198b715dee869a2f42bff79e968e0a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/ae1c98ddbd1f05ecacc462038b095fb9247ba383
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libspelling/-/compare/0.4.7...0.4.8
+https://gitlab.gnome.org/GNOME/gnome-panel/-/compare/3.54.0...3.56.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/li/libspelling/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-panel/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libspelling/package.nix b/pkgs/by-name/li/libspelling/package.nix
-index 11a8f77bd700..0a81e31aa843 100644
---- a/pkgs/by-name/li/libspelling/package.nix
-+++ b/pkgs/by-name/li/libspelling/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/gn/gnome-panel/package.nix b/pkgs/by-name/gn/gnome-panel/package.nix
+index 5efd8db1e9f1..4ab8da344c09 100644
+--- a/pkgs/by-name/gn/gnome-panel/package.nix
++++ b/pkgs/by-name/gn/gnome-panel/package.nix
+@@ -25,7 +25,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libspelling";
--  version = "0.4.7";
-+  version = "0.4.8";
+   pname = "gnome-panel";
+-  version = "3.54.0";
++  version = "3.56.0";
  
    outputs = [
      "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libspelling/${lib.versions.majorMinor finalAttrs.version}/libspelling-${finalAttrs.version}.tar.xz";
--    hash = "sha256-QvEw8pX1rdtuno50zPu3CXlL0t/QISk+KHW5SBu9Tog=";
-+    hash = "sha256-J3ZGKFgY2nspXvAHssXr2BXQkws60JdQWzztlpZa9Rc=";
+     url = "mirror://gnome/sources/gnome-panel/${lib.versions.majorMinor finalAttrs.version}/gnome-panel-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-lLnNUcpQ/zKiic1QWRNuexYMHxJrXWZp4QbcqIUEXCg=";
++    hash = "sha256-UoptZ92E7a5sgKXuZW+E+9lC87Nx1g+XottgZc9P0XA=";
    };
  
-   nativeBuildInputs = [
+   patches = [

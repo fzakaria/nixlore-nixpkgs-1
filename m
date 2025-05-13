@@ -1,50 +1,60 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/34] committed: use `gitSetupHook`
-Date: Tue, 13 May 2025 06:13:26 +0000
-Message-ID: <406679.patch.2405684c8b3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/34] git-dive: use `gitSetupHook`
+Date: Tue, 13 May 2025 06:13:27 +0000
+Message-ID: <406679.patch.6dbee00f7ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <406679@nixpkgs.nixlore.dev>
 References: <406679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/2405684c8b3d1c0a7b0718a2fefeab56e3affce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/6dbee00f7ab5770d2e05dc680a58cc320cac3b75
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/committed/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/gi/git-dive/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/co/committed/package.nix b/pkgs/by-name/co/committed/package.nix
-index 8cde17a8e4f3..df84ee029ff9 100644
---- a/pkgs/by-name/co/committed/package.nix
-+++ b/pkgs/by-name/co/committed/package.nix
-@@ -5,7 +5,8 @@
-   rustPlatform,
-   versionCheckHook,
-   nix-update-script,
--  git,
-+  gitMinimal,
+diff --git a/pkgs/by-name/gi/git-dive/package.nix b/pkgs/by-name/gi/git-dive/package.nix
+index c3190b1517b3..d60b98cf47f3 100644
+--- a/pkgs/by-name/gi/git-dive/package.nix
++++ b/pkgs/by-name/gi/git-dive/package.nix
+@@ -7,6 +7,7 @@
+   oniguruma,
+   zlib,
+   gitMinimal,
 +  gitSetupHook,
-   libz,
  }:
- let
-@@ -34,15 +35,14 @@ rustPlatform.buildRustPackage {
-   ];
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -16,7 +17,7 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "gitext-rs";
+     repo = "git-dive";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-sy2qNFn8JLE173HVWfFXBx21jcx4kpFMwi9a0m38lso=";
+   };
+ 
+@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage rec {
  
    nativeCheckInputs = [
--    git
-+    gitMinimal
+     gitMinimal
 +    gitSetupHook
    ];
  
-   # Ensure libgit2 can read user.name and user.email for `git_signature_default`.
-   # https://github.com/crate-ci/committed/blob/v1.1.5/crates/committed/tests/cmd.rs#L126
-   preCheck = ''
-     export HOME=$(mktemp -d)
--    git config --global user.name nobody
--    git config --global user.email no@where
-   '';
+   # don't use vendored libgit2
+@@ -45,12 +47,6 @@ rustPlatform.buildRustPackage rec {
+     "--skip=screenshot"
+   ];
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-    git config --global user.name nixbld
+-    git config --global user.email nixbld@example.com
+-  '';
+-
+   env = {
+     LIBGIT2_NO_VENDOR = 1;
+     RUSTONIG_SYSTEM_LIBONIG = true;

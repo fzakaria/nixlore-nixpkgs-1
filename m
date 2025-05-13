@@ -1,53 +1,70 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixosTests.{lomiri-*,teleports}: Fix OCR
-Date: Tue, 13 May 2025 14:01:12 +0000
-Message-ID: <406759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixosTests.lomiri-calendar-app: Fix OCR
+Date: Tue, 13 May 2025 14:01:13 +0000
+Message-ID: <406759.patch.0e88d9381458@nixpkgs.nixlore.dev>
+In-Reply-To: <406759@nixpkgs.nixlore.dev>
+References: <406759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406759/commits/0e88d9381458845c99ebddec06635fde3d432fa2
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something caused the OCR processes in these to be significantly slower than before. I'm guessing a recent update to `icewm`, since the wallpaper and various elements of the test environment look different now?
-
-Adjust the tests to pass in an acceptable time again.
-
-Related (though not necessary): All OCR tasks get run sequentially instead of in parallel, so instead of a ~22mins long `tesseract` run causing the overall OCR runtime to get pulled up to the longest task(s), multiple slow ones add up to >1h for a single `_perform_ocr_on_screenshot` run. See #406517 for a solution to that.
-
-Kind of half-redoing #398413, but just enough that OCR doesn't get stuck anymore on my more powerful hardware.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/lomiri-calendar-app.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406759
-base-commit: 873672a3ac335dfa544ab320d5cfae8e02199c0e
+diff --git a/nixos/tests/lomiri-calendar-app.nix b/nixos/tests/lomiri-calendar-app.nix
+index 5530e9e36075..c42e0f96e52c 100644
+--- a/nixos/tests/lomiri-calendar-app.nix
++++ b/nixos/tests/lomiri-calendar-app.nix
+@@ -44,23 +44,33 @@
+ 
+     with subtest("lomiri calendar launches"):
+         machine.succeed("lomiri-calendar-app >&2 &")
+-        machine.wait_for_text(r"(January|February|March|April|May|June|July|August|September|October|November|December)")
++        machine.sleep(10)
++        machine.send_key("alt-f10")
++        machine.sleep(2)
++        # Default page is unbearably slow to OCR on, switch to another
++        machine.succeed("xdotool mousemove 580 50 click 1")
++        machine.sleep(2)
++        machine.wait_for_text(r"(January|February|March|April|May|June|July|August|September|October|November|December|Mon|Tue|Wed|Thu|Fri|Sat|Sun)")
+         machine.screenshot("lomiri-calendar")
+ 
+     with subtest("lomiri calendar works"):
+         # Switch to Agenda tab, less busy
+-        machine.succeed("xdotool mousemove 300 50 click 1")
++        machine.succeed("xdotool mousemove 380 50 click 1")
++        machine.sleep(2)
+ 
+         # Still on main page
+-        machine.succeed("xdotool mousemove 500 650 click 1")
++        machine.succeed("xdotool mousemove 500 720 click 1")
++        machine.sleep(2)
+         machine.wait_for_text(r"(Date|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|All day|Name|Details|More)")
+         machine.screenshot("lomiri-calendar_newevent")
+ 
+         # On New Event page
+         machine.succeed("xdotool mousemove 500 230 click 1")
++        machine.sleep(2)
+         machine.send_chars("foobar")
+         machine.sleep(2) # make sure they're actually in there
+-        machine.succeed("xdotool mousemove 780 40 click 1")
++        machine.succeed("xdotool mousemove 1000 40 click 1")
++        machine.sleep(2)
+         machine.wait_for_text("Agenda")
+         machine.screenshot("lomiri-calendar_eventadded")
+ 
+@@ -73,6 +83,9 @@
+ 
+     with subtest("lomiri calendar localisation works"):
+         machine.succeed("env LANG=de_DE.UTF-8 lomiri-calendar-app >&2 &")
++        machine.sleep(10)
++        machine.send_key("alt-f10")
++        machine.sleep(2)
+         machine.wait_for_text(r"(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)")
+         machine.screenshot("lomiri-calendar_localised")
+   '';

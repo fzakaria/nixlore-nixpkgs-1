@@ -1,56 +1,94 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.path.append: Accept string for first argument
-Date: Tue, 13 May 2025 22:57:23 +0000
-Message-ID: <406887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.path.append: Accept string for first argument
+Date: Tue, 13 May 2025 22:57:24 +0000
+Message-ID: <406887.patch.864e6221b995@nixpkgs.nixlore.dev>
+In-Reply-To: <406887@nixpkgs.nixlore.dev>
+References: <406887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406887/commits/864e6221b995917f254032f025aa66f486cc8f1f
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lib.path.append` is equivalent to `+` except it produces error messages if you feed it non-paths. This is frustrating for users, because many APIs in Nix do not represent paths as path-type values.
+`lib.path.append` is equivalent to `+` except it produces error messages
+if you feed it non-paths. This is frustrating for users, because many
+APIs in Nix do not represent paths as path-type values.
 
 Notably:
 - `outPath` on derivations and Flake inputs is a string, not a path.
-- `builtins.path`, bizarrely, returns a string instead of a path (not that the documentation makes this clear).
+- `builtins.path`, bizarrely, returns a string instead of a path (not
+  that the documentation makes this clear).
 
-Using path-type values often leads to duplicate copies of Nix store paths; the only workaround is to use `builtins.toString` to produce paths.
+Using path-type values often leads to duplicate copies of Nix store
+paths; the only workaround is to use `builtins.toString` to produce
+paths.
 
 See: https://github.com/NixOS/nix/issues/9428
-See: #406885
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/path/default.nix    | 12 ++++++++----
+ lib/path/tests/unit.nix |  6 +++++-
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406887
-base-commit: adaa24fbf46737f3f1b5497bf64bae750f82942e
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+index 1284bed94bb0..bbfcadc3fcad 100644
+--- a/lib/path/default.nix
++++ b/lib/path/default.nix
+@@ -175,7 +175,7 @@ in
+     Append a subpath string to a path.
+ 
+     Like `path + ("/" + string)` but safer, because it errors instead of returning potentially surprising results.
+-    More specifically, it checks that the first argument is a [path value type](https://nixos.org/manual/nix/stable/language/values.html#type-path"),
++    More specifically, it checks that the first argument is a [path value type](https://nixos.org/manual/nix/stable/language/values.html#type-path") or a string,
+     and that the second argument is a [valid subpath string](#function-library-lib.path.subpath.isValid).
+ 
+     Laws:
+@@ -217,7 +217,7 @@ in
+     => /foo/bar
+ 
+     # first argument needs to be a path value type
+-    append "/foo" "bar"
++    append 0 "bar"
+     => <error>
+ 
+     # second argument needs to be a valid subpath string
+@@ -238,8 +238,12 @@ in
+     path:
+     # The subpath string to append
+     subpath:
+-    assert assertMsg (isPath path)
+-      ''lib.path.append: The first argument is of type ${builtins.typeOf path}, but a path was expected'';
++    # Note: strings are paths in Nix:
++    # - `outPath` on derivations and Flake inputs is a string, not a path.
++    # - `builtins.path`, bizarrely, returns a string instead of a path (not
++    #   that the documentation makes this clear).
++    assert assertMsg (isPath path || isString path)
++      ''lib.path.append: The first argument is of type ${builtins.typeOf path}, but a path or string was expected'';
+     assert assertMsg (isValid subpath) ''
+       lib.path.append: Second argument is not a valid subpath string:
+           ${subpathInvalidReason subpath}'';
+diff --git a/lib/path/tests/unit.nix b/lib/path/tests/unit.nix
+index fa2e004e9c3a..63689ac4a4cd 100644
+--- a/lib/path/tests/unit.nix
++++ b/lib/path/tests/unit.nix
+@@ -30,7 +30,7 @@ let
+       expected = /foo/bar;
+     };
+     testAppendExample4 = {
+-      expr = (builtins.tryEval (append "/foo" "bar")).success;
++      expr = (builtins.tryEval (append { } "bar")).success;
+       expected = false;
+     };
+     testAppendExample5 = {
+@@ -324,6 +324,10 @@ let
+       expr = (builtins.tryEval (subpath.components "/foo")).success;
+       expected = false;
+     };
++    testAppendString = {
++      expr = append "/puppy" "doggy";
++      expected = "/puppy/doggy";
++    };
+   };
+ in
+ if cases == [ ] then

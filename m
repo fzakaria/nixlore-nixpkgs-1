@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-05-10
+Subject: Re: [PATCH 0/1] arrow: init at 3.0.0
 Date: Tue, 13 May 2025 12:34:48 +0000
-Message-ID: <406665.c2876335810@nixpkgs.nixlore.dev>
-In-Reply-To: <406665@nixpkgs.nixlore.dev>
-References: <406665@nixpkgs.nixlore.dev>
+Message-ID: <406732.rc2086714859@nixpkgs.nixlore.dev>
+In-Reply-To: <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
+References: <406732@nixpkgs.nixlore.dev> <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406665#issuecomment-2876335810
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406732#discussion_r2086714859
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Broken and failed modules usually happen
+> diff --git a/pkgs/by-name/ar/arrow/package.nix b/pkgs/by-name/ar/arrow/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +
+> +    install -d -m 755 $out/share/icons/hicolor/256x256/apps
+> +    install -vD ./build/icon.png $out/share/icons/hicolor/256x256/apps/Arrow.png
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-I know. I forgot to ask it to only build the kernels.
+remove with lib; as it increases eval times.

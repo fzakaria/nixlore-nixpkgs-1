@@ -1,17 +1,26 @@
-From: "Anninzy" <Anninzy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau-lsp: 1.45.0 -> 1.46.0
-Date: Tue, 13 May 2025 20:43:17 +0000
-Message-ID: <406857.r2838073832@nixpkgs.nixlore.dev>
-In-Reply-To: <406857@nixpkgs.nixlore.dev>
-References: <406857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 8.2.100 -> 8.4.0
+Date: Tue, 13 May 2025 20:45:15 +0000
+Message-ID: <406853.c2877899173@nixpkgs.nixlore.dev>
+In-Reply-To: <406853@nixpkgs.nixlore.dev>
+References: <406853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406857#pullrequestreview-2838073832
-X-GitHub-Login: Anninzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406853#issuecomment-2877899173
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Anninzy <Anninzy@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406853 --package calibre`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- calibre

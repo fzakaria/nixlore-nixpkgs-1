@@ -1,48 +1,56 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CONTRIBUTING: Add guideline to verify package upstreams
-Date: Tue, 13 May 2025 09:26:24 +0000
-Message-ID: <406722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CONTRIBUTING: Add guideline to verify package upstreams
+Date: Tue, 13 May 2025 09:26:25 +0000
+Message-ID: <406722.patch.06296f6b11f3@nixpkgs.nixlore.dev>
+In-Reply-To: <406722@nixpkgs.nixlore.dev>
+References: <406722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406722/commits/06296f6b11f3b7184ee68430b0d1bc72d0eddc5e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Explicit guidelines for things committers must verify are lacking. While common sense is often sufficient it is subject to our current state-of-mind and focus. We need explicit guidelines to align our values and be consistent.
-This PR is prompted by https://github.com/NixOS/nixpkgs/pull/388823, and in spirit of https://github.com/NixOS/nixpkgs/issues/387072.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/README.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406722
-base-commit: 7170d62a5a328404246fe94638578f39659def31
+diff --git a/pkgs/README.md b/pkgs/README.md
+index d1c5b1ceb525..29eebea4a1b1 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -921,6 +921,9 @@ Reviewing process:
+ - Ensure that the meta field information [fits the guidelines](#meta-attributes) and is correct:
+   - License can change with version updates, so it should be checked to match the upstream license.
+   - If the package has no maintainer, a maintainer must be set. This can be the update submitter or a community member that accepts to take maintainership of the package.
++- Verify any change of upstream.
++  - If switching from e.g. PyPi to GitHub, verify that the repo is the official one.
++  - If switching to a fork, check with external sources like other package repositories for community consensus.
+ - Ensure that the code contains no typos.
+ - Build the package locally.
+   - Pull requests are often targeted to the master or staging branch, and building the pull request locally when it is submitted can trigger many source builds.
+@@ -951,6 +954,7 @@ Sample template for a package update review is provided below.
+ - [ ] package version fits guidelines
+ - [ ] package builds on ARCHITECTURE
+ - [ ] executables tested on ARCHITECTURE
++- [ ] any change of upstream are verified
+ - [ ] all depending packages build
+ - [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+ - [ ] patches that are remotely available are fetched rather than vendored
+@@ -970,6 +974,7 @@ Review process:
+ - Ensure that the package name and version [fits the guidelines](#package-naming).
+ - Ensure that the package versioning [fits the guidelines](#versioning).
+ - Ensure that the commit text [fits the guidelines](../CONTRIBUTING.md#commit-conventions).
++- Ensure that the source is fetched from an official location, one of our [trusted mirrors](./build-support/fetchurl/mirrors.nix), or a mirror trusted by the authors.
+ - Ensure that the meta fields [fits the guidelines](#meta-attributes) and contain the correct information:
+   - License must match the upstream license.
+   - Platforms should be set (or the package will not get binary substitutes).
+@@ -998,6 +1003,7 @@ Sample template for a new package review is provided below.
+ - [ ] `meta.maintainers` is set
+ - [ ] `meta.mainProgram` is set, if applicable.
+ - [ ] build time only dependencies are declared in `nativeBuildInputs`
++- [ ] source is fetched from an official or trusted location
+ - [ ] source is fetched using the appropriate function
+ - [ ] the list of `phases` is not overridden
+ - [ ] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.

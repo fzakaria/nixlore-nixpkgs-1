@@ -1,35 +1,38 @@
 From: "Jennifer Zhou" <jennifer@jezh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Apply suggestions from code review
-Date: Tue, 13 May 2025 01:53:12 +0000
-Message-ID: <406635.patch.6f7e705a3d48@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] add changelog
+Date: Tue, 13 May 2025 01:53:13 +0000
+Message-ID: <406635.patch.0b3c382ad922@nixpkgs.nixlore.dev>
 In-Reply-To: <406635@nixpkgs.nixlore.dev>
 References: <406635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406635/commits/6f7e705a3d48371a22f2f48a61305de8e4a84e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406635/commits/0b3c382ad922cac542f574053456babde108425d
 X-GitHub-Login: jennifgcrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 ---
- pkgs/by-name/dm/dm-mono/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/dm/dm-mono/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/dm/dm-mono/package.nix b/pkgs/by-name/dm/dm-mono/package.nix
-index 3f1073c85e8b..48135ab07c9f 100644
+index 48135ab07c9f..a3f323aa6efb 100644
 --- a/pkgs/by-name/dm/dm-mono/package.nix
 +++ b/pkgs/by-name/dm/dm-mono/package.nix
-@@ -4,9 +4,9 @@
+@@ -3,7 +3,6 @@
+   stdenvNoCC,
    fetchFromGitHub,
  }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation {
+-
+ stdenvNoCC.mkDerivation {
    pname = "dm-mono";
--  version = "0.0";
-+  version = "1.0-unstable-2020-04-15";
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
+   version = "1.0-unstable-2020-04-15";
+@@ -26,6 +25,7 @@ stdenvNoCC.mkDerivation {
+   meta = {
+     description = "Monospace typeface";
+     homepage = "https://github.com/googlefonts/dm-mono";
++    changelog = "https://github.com/googlefonts/dm-mono/blob/main/CHANGELOG.md";
+     license = lib.licenses.ofl;
+     maintainers = with lib.maintainers; [ jennifgcrl ];
+   };

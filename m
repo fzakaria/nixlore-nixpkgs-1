@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.4.11 -> 2025.5.3
-Date: Tue, 13 May 2025 08:05:53 +0000
-Message-ID: <406493.c2875460366@nixpkgs.nixlore.dev>
-In-Reply-To: <406493@nixpkgs.nixlore.dev>
-References: <406493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaugePlugins.java: 0.11.3 -> 0.11.4
+Date: Tue, 13 May 2025 08:12:32 +0000
+Message-ID: <406470.r2835727091@nixpkgs.nixlore.dev>
+In-Reply-To: <406470@nixpkgs.nixlore.dev>
+References: <406470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406493#issuecomment-2875460366
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406470#pullrequestreview-2835727091
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik merge not possible, check suite failed: 
-Check suite GitHub Actions has the state: failure
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

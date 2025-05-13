@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 8.2.100 -> 8.4.0
-Date: Tue, 13 May 2025 21:19:20 +0000
-Message-ID: <406853.c2877975129@nixpkgs.nixlore.dev>
-In-Reply-To: <406853@nixpkgs.nixlore.dev>
-References: <406853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ente: init modules
+Date: Tue, 13 May 2025 21:19:29 +0000
+Message-ID: <406847.rc2087650751@nixpkgs.nixlore.dev>
+In-Reply-To: <406847.patch.84d7ec6875a4@nixpkgs.nixlore.dev>
+References: <406847@nixpkgs.nixlore.dev> <406847.patch.84d7ec6875a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406853#issuecomment-2877975129
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2087650751
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI, I've done that update in #398957
+> diff --git a/nixos/tests/ente/snakeoil-certs.nix b/nixos/tests/ente/snakeoil-certs.nix
+> @@ -0,0 +1,14 @@
+> +let
 
-Oh great thanks for letting me know. 
-
-I actually was trying to make it work on Darwin, without luck...
+Why are you re-creating the same logic as `common/acme/server/snakeoil-certs.nix` which is used in other NixOS tests?

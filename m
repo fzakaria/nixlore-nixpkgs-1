@@ -1,10 +1,10 @@
 From: "toastedcrumpets" <toastedcrumpets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python312Packages.about-time: LICENSE file causing collisions
-Date: Tue, 13 May 2025 09:20:38 +0000
-Message-ID: <406718@nixpkgs.nixlore.dev>
+Subject: python312Packages.alive_progress: LICENSE file causing collisions
+Date: Tue, 13 May 2025 09:23:34 +0000
+Message-ID: <406719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406719
 X-GitHub-Login: toastedcrumpets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-This package places its LICENSE file at the root, rather than in site-packages. This causes collisions when installed with other packages that do the same (e.g. python312Packages.alive_progress).
+This package places its LICENSE file at the root, rather than in site-packages. This causes collisions when installed with other packages that do the same (e.g. python312Packages.about_time).
 
 ### Steps to reproduce
 
-Here's a shell.nix to reproduce the error
+This shell.nix reproduces the error.
 ```
 { pkgs ? import <nixpkgs> {} }:
 pkgs.mkShell {
@@ -41,8 +41,6 @@ _No response_
 
 ### Relevant log output
 ```console
-Running the shell.nix gives this output
-
 this derivation will be built:
   /nix/store/z5n7dfiysw5jdp7n1byh25d7wlisnjzm-python3-3.12.8-env.drv
 building '/nix/store/z5n7dfiysw5jdp7n1byh25d7wlisnjzm-python3-3.12.8-env.drv'...
@@ -50,7 +48,7 @@ error: collision between `/nix/store/05pqqcf8hj946yv8m6hl2inhf7s0ddxf-python3.12
 ```
 ### Additional context
 
-_No response_
+I've left a duplicate bug report against the about_time package here #406718
 
 ### System metadata
 
@@ -83,4 +81,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/406718
+GitHub: https://github.com/NixOS/nixpkgs/issues/406719

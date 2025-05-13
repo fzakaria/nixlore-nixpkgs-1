@@ -1,15 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: don't recommend using emulator for completions
-Date: Tue, 13 May 2025 05:22:38 +0000
-Message-ID: <406310.c2875083283@nixpkgs.nixlore.dev>
-In-Reply-To: <406310@nixpkgs.nixlore.dev>
-References: <406310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] svt-av1-psy: limit x86_64-specific dependencies
+Date: Tue, 13 May 2025 05:24:30 +0000
+Message-ID: <406281.r2835301771@nixpkgs.nixlore.dev>
+In-Reply-To: <406281@nixpkgs.nixlore.dev>
+References: <406281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406310#issuecomment-2875083283
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406281#pullrequestreview-2835301771
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe also add some doc for when using emulator and when not using emulator?
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

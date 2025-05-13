@@ -1,17 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-05-01 -> 0-nightly-2025-05-11
-Date: Tue, 13 May 2025 01:23:02 +0000
-Message-ID: <406121.r2835039008@nixpkgs.nixlore.dev>
+Date: Tue, 13 May 2025 01:23:10 +0000
+Message-ID: <406121.c2874735042@nixpkgs.nixlore.dev>
 In-Reply-To: <406121@nixpkgs.nixlore.dev>
 References: <406121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406121#pullrequestreview-2835039008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406121#issuecomment-2874735042
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

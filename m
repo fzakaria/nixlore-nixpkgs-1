@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Tue, 13 May 2025 10:32:59 +0000
-Message-ID: <406725.rc2086490229@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2025-04-25 -> 0-unstable-2025-05-02
+Date: Tue, 13 May 2025 10:33:00 +0000
+Message-ID: <406726.r2836182348@nixpkgs.nixlore.dev>
+In-Reply-To: <406726@nixpkgs.nixlore.dev>
+References: <406726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2086490229
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406726#pullrequestreview-2836182348
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.nix b/nixos/modules/services/networking/nordvpn.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +  config =
-> +    let
-> +      nordvpnConf = "${cfg.package}/lib/tmpfiles.d/nordvpn.conf";
-> +    in
-> +    lib.mkIf cfg.enable {
-> +      services.nordvpn.package = lib.mkDefault pkgs.nordvpn;
-> +
+Approved.
 
-remove this
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.0 -> 0.95.1
-Date: Tue, 13 May 2025 09:45:27 +0000
-Message-ID: <406584.c2875784454@nixpkgs.nixlore.dev>
-In-Reply-To: <406584@nixpkgs.nixlore.dev>
-References: <406584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.qcengine: 0.31.0 -> 0.32.0
+Date: Tue, 13 May 2025 09:50:25 +0000
+Message-ID: <406724.r2836037608@nixpkgs.nixlore.dev>
+In-Reply-To: <406724@nixpkgs.nixlore.dev>
+References: <406724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406584#issuecomment-2875784454
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406724#pullrequestreview-2836037608
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @winterqt maybe for merge.
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

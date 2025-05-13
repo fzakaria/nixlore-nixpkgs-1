@@ -1,15 +1,15 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Fri, 09 May 2025 21:13:17 +0000
-Message-ID: <341468.c2867888818@nixpkgs.nixlore.dev>
-In-Reply-To: <341468@nixpkgs.nixlore.dev>
-References: <341468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
+Date: Tue, 13 May 2025 15:16:56 +0000
+Message-ID: <341429.closed.1747149416@nixpkgs.nixlore.dev>
+In-Reply-To: <341429@nixpkgs.nixlore.dev>
+References: <341429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341468#issuecomment-2867888818
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of https://github.com/NixOS/nixpkgs/pull/405710
+Closed without merging.

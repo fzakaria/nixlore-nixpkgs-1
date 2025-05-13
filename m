@@ -1,56 +1,63 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-authentication-service: migrate to finalAttrs
-Date: Tue, 13 May 2025 07:50:00 +0000
-Message-ID: <406697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-authentication-service: use finalAttrs
+Date: Tue, 13 May 2025 07:50:01 +0000
+Message-ID: <406697.patch.201b0e24e029@nixpkgs.nixlore.dev>
+In-Reply-To: <406697@nixpkgs.nixlore.dev>
+References: <406697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406697/commits/201b0e24e0291446134342eb70b8f730a1c67a8e
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Setting `VERGEN_GIT_DESCRIBE` turns
-```
-warning: mas-cli@0.16.0: no suitable 'git' command found!
-warning: mas-cli@0.16.0: VERGEN_GIT_DESCRIBE set to default
-```
-to
-```
-warning: mas-cli@0.16.0: no suitable 'git' command found!
-warning: mas-cli@0.16.0: VERGEN_GIT_DESCRIBE overidden
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+instead of rec
 ---
+ .../ma/matrix-authentication-service/package.nix     | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406697
-base-commit: 6240366634353a3c11b81bc05163b7c79f073ab0
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 16c3bc679a03..74aa551f9748 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -14,14 +14,14 @@
+   cctools,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+   version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "matrix-authentication-service";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-/UrMmC5DTxoN6uzvTB+V3//hGQmKlkYvi5Lv4p31fq4=";
+   };
+ 
+@@ -29,8 +29,8 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-UvRv69rHqPNqTg5nhUojTDHEFUIXF8LEB4ndzA7CHc0=";
+ 
+   npmDeps = fetchNpmDeps {
+-    name = "${pname}-${version}-npm-deps";
+-    src = "${src}/${npmRoot}";
++    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
++    src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
+     hash = "sha256-7EN8GIO8VutAZujVvgM67fGIXWD2aJhHhEJrTeHRiGE=";
+   };
+ 
+@@ -85,9 +85,9 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "OAuth2.0 + OpenID Provider for Matrix Homeservers";
+     homepage = "https://github.com/element-hq/matrix-authentication-service";
+-    changelog = "https://github.com/element-hq/matrix-authentication-service/releases/tag/v${version}";
++    changelog = "https://github.com/element-hq/matrix-authentication-service/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ teutat3s ];
+     mainProgram = "mas-cli";
+   };
+-}
++})

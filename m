@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Tue, 13 May 2025 16:23:53 +0000
-Message-ID: <406531.c2877182709@nixpkgs.nixlore.dev>
-In-Reply-To: <406531@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: disable blas by default
+Date: Tue, 13 May 2025 16:24:22 +0000
+Message-ID: <406318.c2877183876@nixpkgs.nixlore.dev>
+In-Reply-To: <406318@nixpkgs.nixlore.dev>
+References: <406318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#issuecomment-2877182709
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406318#issuecomment-2877183876
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master and introduced no-warn aliases to `cudaPackages.flags` to avoid breaking out-of-tree users. These will be moved to `pkgs/development/cuda-modules/aliases.nix` after the release branch-off.
+OK. I'm making a judgement call to go forward with the merge to unblock my work for the nixos-mailserver release.

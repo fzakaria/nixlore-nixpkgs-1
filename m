@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_058/100]_vte:_0.80.0_=E2=86=92_0.80.1?=
-Date: Tue, 13 May 2025 11:18:31 +0000
-Message-ID: <406737.patch.8a002d8c3abc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_059/100]_libmanette:_0.2.11_=E2=86=92_0.2.12?=
+Date: Tue, 13 May 2025 11:18:32 +0000
+Message-ID: <406737.patch.79b6bc743dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <406737@nixpkgs.nixlore.dev>
 References: <406737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/8a002d8c3abcedd7421c54111ad661e69d9f9721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406737/commits/79b6bc743dc5221c26f61002d21a874a68f37e67
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.80.0...0.80.1
+https://gitlab.gnome.org/GNOME/libmanette/-/compare/0.2.11...0.2.12
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/vt/vte/package.nix | 4 ++--
+ pkgs/by-name/li/libmanette/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index 3e0dec46fa7a..d8a5c60284ca 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -35,7 +35,7 @@
+diff --git a/pkgs/by-name/li/libmanette/package.nix b/pkgs/by-name/li/libmanette/package.nix
+index 1d177a86e5be..19fb8adb4a12 100644
+--- a/pkgs/by-name/li/libmanette/package.nix
++++ b/pkgs/by-name/li/libmanette/package.nix
+@@ -22,7 +22,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.80.0";
-+  version = "0.80.1";
+   pname = "libmanette";
+-  version = "0.2.11";
++  version = "0.2.12";
  
    outputs = [
      "out"
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Jn9jc5dl5WjPgRPQ4u6PWTAolGGHhUvr4mjHeOYmR8g=";
-+    hash = "sha256-DNvQ6YOv2dIuBl4yOnQxYAcr9ktFPgCxXtvm8tzdpGw=";
+     url = "mirror://gnome/sources/libmanette/${lib.versions.majorMinor finalAttrs.version}/libmanette-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-uBK5TghjK6YqMJYKjeKSF6c6L/9dovEqzIpdR3GkmnA=";
++    hash = "sha256-SLNJJnGA8dw01AWp4ekLoW8FShnOkHkw5nlJPZEeodg=";
    };
  
-   patches = [
+   nativeBuildInputs =

@@ -1,15 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: greatly reduce the chance of the bootloader script rendering the system unbootable
-Date: Tue, 13 May 2025 11:16:49 +0000
-Message-ID: <406537.c2876085779@nixpkgs.nixlore.dev>
-In-Reply-To: <406537@nixpkgs.nixlore.dev>
-References: <406537@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_codebook:_0.2.12_=E2=86=92_0.2.13?=
+Date: Tue, 13 May 2025 11:29:50 +0000
+Message-ID: <406206.c2876128272@nixpkgs.nixlore.dev>
+In-Reply-To: <406206@nixpkgs.nixlore.dev>
+References: <406206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406537#issuecomment-2876085779
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406206#issuecomment-2876128272
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thats precisely whats happening
+@NickCao Good catch, removed.

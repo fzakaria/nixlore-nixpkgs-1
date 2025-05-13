@@ -1,49 +1,71 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ath{10,11,12}k-firmware: init
-Date: Tue, 13 May 2025 08:03:13 +0000
-Message-ID: <406698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qca-swiss-army-knife: init at e53ea716
+Date: Tue, 13 May 2025 08:03:14 +0000
+Message-ID: <406698.patch.d50de3aaf84e@nixpkgs.nixlore.dev>
+In-Reply-To: <406698@nixpkgs.nixlore.dev>
+References: <406698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406698/commits/d50de3aaf84eb0d6cb6380cf13075393eb919535
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package firmware for newer Qualcomm wireless chipsets supported by Linaro.
-
-(Note that these versions may, and do, diverge from what's already in linux-firmware, and may be required to use certain newer wifi devices).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This utility is needed to package Qualcomm Atheros chipset firmware.
 ---
+ .../qc/qca-swiss-army-knife/package.nix       | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/qc/qca-swiss-army-knife/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406698
-base-commit: e394af822220ce6aa4dd3bdbcf9a415c54e26b14
+diff --git a/pkgs/by-name/qc/qca-swiss-army-knife/package.nix b/pkgs/by-name/qc/qca-swiss-army-knife/package.nix
+new file mode 100644
+index 000000000000..49f7971cd17c
+--- /dev/null
++++ b/pkgs/by-name/qc/qca-swiss-army-knife/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  python3,
++  stdenvNoCC,
++}:
++
++stdenvNoCC.mkDerivation (finalPackage: {
++  pname = "qca-swiss-army-knife";
++  version = lib.substring 0 8 finalPackage.src.rev;
++  src = fetchFromGitHub {
++    owner = "qca";
++    repo = "qca-swiss-army-knife";
++    rev = "e53ea71655c9f8a23f4bed7731fca53f0e96cdbd";
++    hash = "sha256-OtK17Wk+jKKBf1Me6pduiZUXxkK31kGva/Bf/shFU6Q=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  buildInputs = [ python3 ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp tools/scripts/ath{10,11,12}k/* $out/bin/
++    chmod +x $out/bin/*
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-branch=master"
++    ];
++  };
++
++  meta = {
++    description = "Firmware utilities for ath10k and later chipsets";
++    homepage = "https://github.com/qca/qca-swiss-army-knife";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ numinit ];
++    platforms = with lib.platforms; linux;
++  };
++})

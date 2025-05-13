@@ -1,72 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixosTests.lomiri-docviewer-app: Fix OCR
-Date: Tue, 13 May 2025 14:01:21 +0000
-Message-ID: <406759.patch.41c8686f6023@nixpkgs.nixlore.dev>
-In-Reply-To: <406759@nixpkgs.nixlore.dev>
-References: <406759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui-beta: Fix build error
+Date: Tue, 13 May 2025 14:04:28 +0000
+Message-ID: <406760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406759/commits/41c8686f602312ac09a5ffb6a3ceeaef691c73c4
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406760
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/lomiri-docviewer-app.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+"error: function 'anonymous lambda' called with unexpected argument 'polkitPolicyOwners'"
 
-diff --git a/nixos/tests/lomiri-docviewer-app.nix b/nixos/tests/lomiri-docviewer-app.nix
-index c21a121f6c02..ad9174e15d30 100644
---- a/nixos/tests/lomiri-docviewer-app.nix
-+++ b/nixos/tests/lomiri-docviewer-app.nix
-@@ -46,6 +46,9 @@ in
- 
-     with subtest("lomiri docviewer launches"):
-         machine.succeed("lomiri-docviewer-app >&2 &")
-+        machine.sleep(10)
-+        machine.send_key("alt-f10")
-+        machine.sleep(5)
-         machine.wait_for_text("No documents")
-         machine.screenshot("lomiri-docviewer_open")
- 
-@@ -57,6 +60,9 @@ in
- 
-     with subtest("lomiri docviewer txt works"):
-         machine.succeed("lomiri-docviewer-app /etc/docviewer-sampletext.txt >&2 &")
-+        machine.sleep(10)
-+        machine.send_key("alt-f10")
-+        machine.sleep(5)
-         machine.wait_for_text("${exampleText}")
-         machine.screenshot("lomiri-docviewer_txt")
- 
-@@ -64,6 +70,9 @@ in
- 
-     with subtest("lomiri docviewer odt works"):
-         machine.succeed("lomiri-docviewer-app /root/docviewer-sampletext.odt >&2 &")
-+        machine.sleep(10)
-+        machine.send_key("alt-f10")
-+        machine.sleep(5)
-         machine.wait_for_text("${exampleText}")
-         machine.screenshot("lomiri-docviewer_odt")
- 
-@@ -71,6 +80,9 @@ in
- 
-     with subtest("lomiri docviewer pdf works"):
-         machine.succeed("lomiri-docviewer-app /root/docviewer-sampletext.pdf >&2 &")
-+        machine.sleep(10)
-+        machine.send_key("alt-f10")
-+        machine.sleep(5)
-         machine.wait_for_text("${exampleText}")
-         machine.screenshot("lomiri-docviewer_pdf")
- 
-@@ -78,6 +90,9 @@ in
- 
-     with subtest("lomiri docviewer localisation works"):
-         machine.succeed("env LANG=de_DE.UTF-8 lomiri-docviewer-app >&2 &")
-+        machine.sleep(10)
-+        machine.send_key("alt-f10")
-+        machine.sleep(5)
-         machine.wait_for_text("Keine Dokumente")
-         machine.screenshot("lomiri-docviewer_localised")
-   '';
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406760
+base-commit: 873672a3ac335dfa544ab320d5cfae8e02199c0e

@@ -1,79 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappy: 1.2.1 -> 1.2.2 (take 2)
-Date: Tue, 13 May 2025 05:15:53 +0000
-Message-ID: <406663.patch.5240499fb672@nixpkgs.nixlore.dev>
-In-Reply-To: <406663@nixpkgs.nixlore.dev>
-References: <406663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.pycxx: fix postInstall
+Date: Tue, 13 May 2025 05:19:38 +0000
+Message-ID: <406664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406663/commits/5240499fb672c5f7e25cd84bff780062cb3cf75a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406664
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This time we revert interface changes to not break
-`arrow-cpp` and others.
+## Things done
 
-Changes: https://github.com/google/snappy/releases/tag/1.2.2
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/sn/snappy/package.nix         | 14 +++-----------
- pkgs/by-name/sn/snappy/revert-PUBLIC.patch | 11 +++++++++++
- 2 files changed, 14 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/by-name/sn/snappy/revert-PUBLIC.patch
 
-diff --git a/pkgs/by-name/sn/snappy/package.nix b/pkgs/by-name/sn/snappy/package.nix
-index cb6c6e559b89..566dddcc4473 100644
---- a/pkgs/by-name/sn/snappy/package.nix
-+++ b/pkgs/by-name/sn/snappy/package.nix
-@@ -3,30 +3,22 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
--  fetchpatch,
-   static ? stdenv.hostPlatform.isStatic,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "snappy";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "snappy";
-     rev = version;
--    hash = "sha256-IzKzrMDjh+Weor+OrKdX62cAKYTdDXgldxCgNE2/8vk=";
-+    hash = "sha256-bMZD8EI9dvDGupfos4hi/0ShBkrJlI5Np9FxE6FfrNE=";
-   };
- 
-   patches = [
--    # Re-enable RTTI, without which other applications can't subclass
--    # snappy::Source (this breaks Ceph, as one example)
--    # https://tracker.ceph.com/issues/53060
--    # https://build.opensuse.org/package/show/openSUSE:Factory/snappy
--    (fetchpatch {
--      url = "https://build.opensuse.org/public/source/openSUSE:Factory/snappy/reenable-rtti.patch?rev=a759aa6fba405cd40025e3f0ab89941d";
--      sha256 = "sha256-RMuM5yd6zP1eekN/+vfS54EyY4cFbGDVor1E1vj3134=";
--    })
-+    ./revert-PUBLIC.patch
-   ];
- 
-   outputs = [
-diff --git a/pkgs/by-name/sn/snappy/revert-PUBLIC.patch b/pkgs/by-name/sn/snappy/revert-PUBLIC.patch
-new file mode 100644
-index 000000000000..e08eec0d5684
---- /dev/null
-+++ b/pkgs/by-name/sn/snappy/revert-PUBLIC.patch
-@@ -0,0 +1,11 @@
-+https://github.com/google/snappy/issues/206
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -261,7 +261,6 @@ target_sources(snappy
-+     "snappy-stubs-internal.cc"
-+     "snappy.cc"
-+     "${PROJECT_BINARY_DIR}/config.h"
-+-  PUBLIC
-+     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/snappy-c.h>
-+     $<INSTALL_INTERFACE:include/snappy-c.h>
-+     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/snappy-sinksource.h>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406664
+base-commit: 9d681d74644ce6fc8c34cf3787c7373422211d24

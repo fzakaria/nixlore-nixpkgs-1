@@ -1,15 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RStudio: fails to launch
-Date: Tue, 13 May 2025 14:09:36 +0000
-Message-ID: <406473.c2876687021@nixpkgs.nixlore.dev>
-In-Reply-To: <406473@nixpkgs.nixlore.dev>
-References: <406473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trurl: 0.16 -> 0.16.1
+Date: Tue, 13 May 2025 14:12:58 +0000
+Message-ID: <406394.rc2086935352@nixpkgs.nixlore.dev>
+In-Reply-To: <406394.rc2086918305@nixpkgs.nixlore.dev>
+References: <406394@nixpkgs.nixlore.dev> <406394.rc2086918305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406473#issuecomment-2876687021
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406394#discussion_r2086935352
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is possible that your system `mesa` was different to the `mesa` used by the app, and it can cause similar issues to this if you don't restart your PC first. Maybe somehow that was the problem, though I didn't see any mesa updates... In any case, I'm glad it's working.
+> diff --git a/pkgs/by-name/tr/trurl/package.nix b/pkgs/by-name/tr/trurl/package.nix
+> @@ -29,7 +34,10 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    nativeBuildInputs = [ curl ];
+> -  buildInputs = [ curl ];
+> +  buildInputs = [
+> +    curl
+> +    perl
+
+Also please add `strictDeps = true;`

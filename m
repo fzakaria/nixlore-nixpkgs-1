@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen-awesome-css: init at 2.3.4
-Date: Tue, 13 May 2025 20:03:59 +0000
-Message-ID: <406728.c2877807624@nixpkgs.nixlore.dev>
-In-Reply-To: <406728@nixpkgs.nixlore.dev>
-References: <406728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.versatile_thermostat: 7.2.10 -> 7.3.0
+Date: Tue, 13 May 2025 20:05:18 +0000
+Message-ID: <406828.merged.1747166718@nixpkgs.nixlore.dev>
+In-Reply-To: <406828@nixpkgs.nixlore.dev>
+References: <406828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406728#issuecomment-2877807624
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406828
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to stdenvNoCC, rebased and squashed
+Merged into master as 19fccca9f02790b5fb5096f806f3199ad4c0085c.

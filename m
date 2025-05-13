@@ -1,19 +1,26 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercell-wx: 0.4.8 -> 0.4.9
-Date: Tue, 13 May 2025 02:49:47 +0000
-Message-ID: <406324.r2835137517@nixpkgs.nixlore.dev>
-In-Reply-To: <406324@nixpkgs.nixlore.dev>
-References: <406324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlx: unbreak, modernize
+Date: Tue, 13 May 2025 03:20:15 +0000
+Message-ID: <406552.c2874944909@nixpkgs.nixlore.dev>
+In-Reply-To: <406552@nixpkgs.nixlore.dev>
+References: <406552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406324#pullrequestreview-2835137517
-X-GitHub-Login: aware70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406552#issuecomment-2874944909
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me; the new version seems to run without issue.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: aware70 <aware70@users.noreply.github.com>
+Command: `nixpkgs-review pr 406552`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dlx

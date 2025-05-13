@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecopcr: fix build
-Date: Tue, 13 May 2025 03:22:26 +0000
-Message-ID: <406441.merged.1747106546@nixpkgs.nixlore.dev>
-In-Reply-To: <406441@nixpkgs.nixlore.dev>
-References: <406441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: 0.24.2 -> 0.24.3
+Date: Tue, 13 May 2025 03:56:59 +0000
+Message-ID: <406273.r2835204852@nixpkgs.nixlore.dev>
+In-Reply-To: <406273@nixpkgs.nixlore.dev>
+References: <406273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406441
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406273#pullrequestreview-2835204852
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 748fab98d6e75df9fc35ec3ccd5473ddc4cfd77a.
+Approved.
+
+Verified the build and checked that the binary runs. Thanks for the update!
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>

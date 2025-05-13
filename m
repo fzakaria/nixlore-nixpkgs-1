@@ -1,77 +1,47 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.blink-cmp-npm-nvim: init at 2025-05-12
-Date: Tue, 13 May 2025 18:58:26 +0000
-Message-ID: <406821.patch.5962dedbf77d@nixpkgs.nixlore.dev>
-In-Reply-To: <406821@nixpkgs.nixlore.dev>
-References: <406821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.blink-cmp: 1.2.0 -> 1.3.0
+Date: Tue, 13 May 2025 19:00:00 +0000
+Message-ID: <406822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406821/commits/5962dedbf77d9e025f58d2f1544815892a3f612c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406822
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 3 files changed, 24 insertions(+)
+Changelog: https://github.com/Saghen/blink.cmp/blob/v1.3.0/CHANGELOG.md
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 42cfb4421df3..7bd06028bffd 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1531,6 +1531,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  blink-cmp-npm-nvim = buildVimPlugin {
-+    pname = "blink-cmp-npm.nvim";
-+    version = "2025-05-12";
-+    src = fetchFromGitHub {
-+      owner = "alexandre-abrioux";
-+      repo = "blink-cmp-npm.nvim";
-+      rev = "364e6c21ec8b3423b8a7d0b50e541390e1d95a0f";
-+      sha256 = "07zrw4p9svlradd9pf85p8azajs8gzp8n4hmalf4ci6bl3lj6crm";
-+    };
-+    meta.homepage = "https://github.com/alexandre-abrioux/blink-cmp-npm.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   blink-cmp-spell = buildVimPlugin {
-     pname = "blink-cmp-spell";
-     version = "2025-03-05";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 6c04c61b9365..f8dca3a625e4 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -296,6 +296,16 @@ in
-     dependencies = [ self.plenary-nvim ];
-   };
- 
-+  blink-cmp-npm-nvim = super.blink-cmp-npm-nvim.overrideAttrs {
-+    nvimSkipModules = [
-+      # Test files
-+      "blink-cmp-npm.utils.compute_meta_spec"
-+      "blink-cmp-npm.utils.generate_doc_spec"
-+      "blink-cmp-npm.utils.ignore_version_spec"
-+      "blink-cmp-npm.utils.semantic_sort_spec"
-+    ];
-+  };
-+
-   blink-emoji-nvim = super.blink-emoji-nvim.overrideAttrs {
-     dependencies = [ self.blink-cmp ];
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 8ebf64fc294b..fcb5e8db7a4f 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -116,6 +116,7 @@ https://github.com/disrupted/blink-cmp-conventional-commits/,HEAD,
- https://github.com/giuxtaposition/blink-cmp-copilot/,HEAD,
- https://github.com/Kaiser-Yang/blink-cmp-dictionary/,HEAD,
- https://github.com/Kaiser-Yang/blink-cmp-git/,HEAD,
-+https://github.com/alexandre-abrioux/blink-cmp-npm.nvim/,HEAD,
- https://github.com/ribru17/blink-cmp-spell/,HEAD,
- https://github.com/fang2hou/blink-copilot/,HEAD,
- https://github.com/moyiz/blink-emoji.nvim/,HEAD,
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406822
+base-commit: 0784176a58ee388089e90134750ce963fd812a74

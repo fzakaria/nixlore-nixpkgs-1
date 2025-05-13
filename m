@@ -1,15 +1,43 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] activemq: 6.1.3 -> 6.1.6
-Date: Tue, 13 May 2025 21:03:15 +0000
-Message-ID: <405080.merged.1747170195@nixpkgs.nixlore.dev>
-In-Reply-To: <405080@nixpkgs.nixlore.dev>
-References: <405080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.deviceinfo: 0.2.2 -> 0.2.3
+Date: Tue, 13 May 2025 21:08:01 +0000
+Message-ID: <405544.r2838130261@nixpkgs.nixlore.dev>
+In-Reply-To: <405544@nixpkgs.nixlore.dev>
+References: <405544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405080
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405544#pullrequestreview-2838130261
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 09b35c919d51bc292d9de1351296b609b2dd0a6f.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405544`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- ayatana-indicator-power
+- lomiri.deviceinfo
+- lomiri.deviceinfo.bin
+- lomiri.deviceinfo.dev
+- lomiri.hfd-service
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+
+---
+
+Checked: `ayatana-indicator-power.passthru.tests lomiri.deviceinfo.passthru.tests lomiri.lomiri.passthru.tests`. Didn't run `lomiri.lomiri-system-settings.passthru.tests`, it's currently known-bad (#406759).
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

@@ -1,75 +1,20 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ocamlgraph:_2.1.0_=E2=86=92_2.2.0?=
-Date: Tue, 13 May 2025 19:22:56 +0000
-Message-ID: <406830.patch.d886930519dc@nixpkgs.nixlore.dev>
-In-Reply-To: <406830@nixpkgs.nixlore.dev>
-References: <406830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/frigate: create model cache dir
+Date: Tue, 13 May 2025 19:26:26 +0000
+Message-ID: <406831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406830/commits/d886930519dc59619fbafbddcf94b61b9c4c79dc
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocamlgraph/default.nix | 11 +++--------
- pkgs/development/ocaml-modules/ocamlgraph/gtk.nix     |  3 ---
- 2 files changed, 3 insertions(+), 11 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #405416.
 
-diff --git a/pkgs/development/ocaml-modules/ocamlgraph/default.nix b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-index a6c54e876c95..580b6894febb 100644
---- a/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-@@ -2,28 +2,23 @@
-   lib,
-   fetchurl,
-   buildDunePackage,
--  stdlib-shims,
- }:
- 
- buildDunePackage rec {
-   pname = "ocamlgraph";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/backtracking/ocamlgraph/releases/download/${version}/ocamlgraph-${version}.tbz";
--    hash = "sha256-D5YsNvklPfI5OVWvQbB0tqQmsvkqne95WyAFtX0wLWU=";
-+    hash = "sha256-sJViEIY8wk9IAgO6PC7wbfrlV5U2oFdENk595YgisjA=";
-   };
- 
-   minimalOCamlVersion = "4.08";
- 
--  propagatedBuildInputs = [
--    stdlib-shims
--  ];
--
-   meta = with lib; {
-     homepage = "https://github.com/backtracking/ocamlgraph";
-     description = "Graph library for OCaml";
--    license = licenses.gpl2Oss;
-+    license = licenses.lgpl21Only;
-     maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix b/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix
-index 6405315fc955..715957640205 100644
---- a/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix
-+++ b/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix
-@@ -2,8 +2,6 @@
-   buildDunePackage,
-   lablgtk,
-   ocamlgraph,
--  stdlib-shims,
--  ...
- }:
- 
- buildDunePackage {
-@@ -13,6 +11,5 @@ buildDunePackage {
-   propagatedBuildInputs = [
-     lablgtk
-     ocamlgraph
--    stdlib-shims
-   ];
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406831
+base-commit: a230eac5d47e67d978312d562c42600f72584e22

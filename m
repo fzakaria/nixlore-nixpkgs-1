@@ -1,69 +1,54 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/34] git-bug-migration: modernize, cleanup
-Date: Tue, 13 May 2025 06:13:23 +0000
-Message-ID: <406679.patch.24f87c9acbbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/34] git-bug-migration: use `gitSetupHook`
+Date: Tue, 13 May 2025 06:13:24 +0000
+Message-ID: <406679.patch.592c11145ff4@nixpkgs.nixlore.dev>
 In-Reply-To: <406679@nixpkgs.nixlore.dev>
 References: <406679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/24f87c9acbbc013dd19c48e0f92f63b1cdf16d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406679/commits/592c11145ff47c4d29fd25049e365cba948d2d9e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-bug-migration/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/gi/git-bug-migration/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/gi/git-bug-migration/package.nix b/pkgs/by-name/gi/git-bug-migration/package.nix
-index 4adcc8293f88..3763646a156d 100644
+index 3763646a156d..89cd810691e4 100644
 --- a/pkgs/by-name/gi/git-bug-migration/package.nix
 +++ b/pkgs/by-name/gi/git-bug-migration/package.nix
-@@ -4,14 +4,14 @@
+@@ -3,6 +3,7 @@
+   buildGoModule,
    fetchFromGitHub,
    gitMinimal,
++  gitSetupHook,
  }:
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
+ buildGoModule (finalAttrs: {
    pname = "git-bug-migration";
-   version = "0.3.4";
+@@ -17,19 +18,16 @@ buildGoModule (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "MichaelMure";
-     repo = "git-bug-migration";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-IOBgrU3C0ZHD2wx9LRVgKEJzDlUj6z2UXlHGU3tdTdQ=";
-   };
+   vendorHash = "sha256-Hid9OK91LNjLmDHam0ZlrVQopVOsqbZ+BH2rfQi5lS0=";
  
-@@ -20,8 +20,8 @@ buildGoModule rec {
-   nativeCheckInputs = [ gitMinimal ];
+-  nativeCheckInputs = [ gitMinimal ];
++  nativeCheckInputs = [
++    gitSetupHook
++    gitMinimal
++  ];
  
    ldflags = [
--    "-X main.GitExactTag=${version}"
--    "-X main.GitLastTag=${version}"
-+    "-X main.GitExactTag=${finalAttrs.version}"
-+    "-X main.GitLastTag=${finalAttrs.version}"
+     "-X main.GitExactTag=${finalAttrs.version}"
+     "-X main.GitLastTag=${finalAttrs.version}"
    ];
  
-   preCheck = ''
-@@ -30,14 +30,14 @@ buildGoModule rec {
-     git config --global user.email 'nobody@localhost'
-   '';
- 
--  meta = with lib; {
-+  meta = {
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-    git config --global user.name 'Nixpkgs Test User'
+-    git config --global user.email 'nobody@localhost'
+-  '';
+-
+   meta = {
      description = "Tool for upgrading repositories using git-bug to new versions";
      homepage = "https://github.com/MichaelMure/git-bug-migration";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-       DeeUnderscore
-       sudoforge
-     ];
-     mainProgram = "git-bug-migration";
-   };
--}
-+})

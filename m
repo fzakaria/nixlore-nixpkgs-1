@@ -1,69 +1,62 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] treewide: use `ctestCheckHook` (part 1)
-Date: Tue, 13 May 2025 00:46:17 +0000
-Message-ID: <406011.c2874675757@nixpkgs.nixlore.dev>
-In-Reply-To: <406011@nixpkgs.nixlore.dev>
-References: <406011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skorch: disable broken tests
+Date: Tue, 13 May 2025 00:58:20 +0000
+Message-ID: <405978.c2874708261@nixpkgs.nixlore.dev>
+In-Reply-To: <405978@nixpkgs.nixlore.dev>
+References: <405978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406011#issuecomment-2874675757
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405978#issuecomment-2874708261
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 406011`
+Command: `nixpkgs-review pr 405978`
+
+Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/14985672664
 
 ---
-### `x86_64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :x: 7 packages failed to build:
+  :white_check_mark: 4 packages built:
 
-- cp2k
-- python312Packages.sirius
-- python312Packages.sirius.dev
-- python313Packages.sirius
-- python313Packages.sirius.dev
-- sirius
-- sirius.dev
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.skorch
+- python312Packages.skorch.dist
 
-  :white_check_mark: 34 packages built:
+---
+### `aarch64-linux` (sandbox = true)
 
-- alembic
-- alembic.bin
-- alembic.dev
-- alembic.lib
-- blender
-- blender-hip
-- blendfarm
-- ccache
-- ccache.man
-- ccacheStdenv
-- ccacheWrapper
-- cdo
-- eccodes
-- eztrace
-- eztrace.dev
-- eztrace.lib
-- eztrace.man
-- gnudatalanguage
-- halide
-- halide.lib
-- openscad-unstable
-- openusd
-- prusa-slicer
-- prusa-slicer.debug
-- python312Packages.eccodes
-- python312Packages.halide (python312Packages.halide.lib)
-- python312Packages.openusd
-- python313Packages.eccodes
-- python313Packages.halide (python313Packages.halide.lib)
-- python313Packages.openusd
-- super-slicer (super-slicer-latest)
-- super-slicer-beta
-- super-slicer-beta.debug
-- super-slicer.debug (super-slicer-latest.debug)
+  :white_check_mark: 4 packages built:
+
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.skorch
+- python312Packages.skorch.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python312Packages.skorch
+- python312Packages.skorch.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+
+  :x: 2 packages failed to build:
+
+- python312Packages.skorch
+- python312Packages.skorch.dist

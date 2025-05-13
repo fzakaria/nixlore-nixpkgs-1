@@ -1,45 +1,120 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-wallpaperengine: 0-unstable-2024-11-08 -> 0-unstable-2025-05-15
-Date: Tue, 13 May 2025 01:04:52 +0000
-Message-ID: <406628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-wallpaperengine: 0-unstable-2024-11-08 -> 0-unstable-2025-05-15
+Date: Tue, 13 May 2025 01:04:53 +0000
+Message-ID: <406628.patch.5a6371b27df3@nixpkgs.nixlore.dev>
+In-Reply-To: <406628@nixpkgs.nixlore.dev>
+References: <406628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406628/commits/5a6371b27df392781a6bb020d79bee80c06e1e4a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../li/linux-wallpaperengine/package.nix      | 42 +++++++++++++------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406628
-base-commit: 7d4b7b7f0ded61760211ad5ad7f5d1fcbdc19c83
+diff --git a/pkgs/by-name/li/linux-wallpaperengine/package.nix b/pkgs/by-name/li/linux-wallpaperengine/package.nix
+index 5dfee0f92ad5..4edac685491f 100644
+--- a/pkgs/by-name/li/linux-wallpaperengine/package.nix
++++ b/pkgs/by-name/li/linux-wallpaperengine/package.nix
+@@ -28,41 +28,50 @@
+   cef-binary,
+   libdecor,
+   autoPatchelfHook,
++  python3,
++  libpng,
++  fftw,
++  file,
++  kissfftFloat,
+ }:
+ 
+ let
+   cef = cef-binary.overrideAttrs (oldAttrs: {
+-    version = "120.1.10";
++    version = "135.0.17";
+     __intentionallyOverridingVersion = true; # `cef-binary` uses the overridden `srcHash` values in its source FOD
+-    gitRevision = "3ce3184";
+-    chromiumVersion = "120.0.6099.129";
++    gitRevision = "cbc1c5b";
++    chromiumVersion = "135.0.7049.52";
+ 
+     srcHash =
+       {
+-        aarch64-linux = "sha256-l0PSW4ZeLhfEauf1bez1GoLfu9cwXZzEocDlGI9yFsQ=";
+-        x86_64-linux = "sha256-OdIVEy77tiYRfDWXgyceSstFqCNeZHswzkpw06LSnP0=";
++        aarch64-linux = "sha256-LK5JvtcmuwCavK7LnWmMF2UDpM5iIZOmsuZS/t9koDs=";
++        x86_64-linux = "sha256-JKwZgOYr57GuosM31r1Lx3DczYs35HxtuUs5fxPsTcY=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
+   });
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "linux-wallpaperengine";
+-  version = "0-unstable-2024-11-08";
++  version = "0-unstable-2025-05-15";
+ 
+   src = fetchFromGitHub {
+     owner = "Almamu";
+     repo = "linux-wallpaperengine";
+-    rev = "4a063d0b84d331a0086b3f4605358ee177328d41";
+-    hash = "sha256-IRTGFxHPRRRSg0J07pq8fpo1XbMT4aZC+wMVimZlH/Y=";
++    rev = "3c334aac29998d1812d1dfff51270683596f310c";
++    hash = "sha256-HDP/BLhPgWCtziTVei54Vc+7qxX4aYaNXtyYXpWVTLk=";
++    fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     autoPatchelfHook
++    python3
++    file
+   ];
+ 
+   buildInputs = [
++    libpng
+     libdecor
+     ffmpeg
+     libglut
+@@ -85,6 +94,8 @@ stdenv.mkDerivation rec {
+     libffi
+     wayland-scanner
+     libXrandr
++    fftw
++    kissfftFloat
+   ];
+ 
+   cmakeFlags = [
+@@ -93,13 +104,20 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}/app/linux-wallpaperengine"
+   ];
+ 
+-  preFixup = ''
+-    patchelf --set-rpath "${lib.makeLibraryPath buildInputs}:${cef}" $out/app/linux-wallpaperengine/linux-wallpaperengine
++  postInstall = ''
++    rm -rf $out/bin $out/lib $out/include
+     chmod 755 $out/app/linux-wallpaperengine/linux-wallpaperengine
+     mkdir $out/bin
+     ln -s $out/app/linux-wallpaperengine/linux-wallpaperengine $out/bin/linux-wallpaperengine
+   '';
+ 
++  preFixup = ''
++    find $out/app/linux-wallpaperengine -type f -exec file {} \; | grep 'ELF' | cut -d: -f1 | while read -r elf_file; do
++      patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" "$elf_file"
++    done
++    patchelf --set-rpath "${lib.makeLibraryPath finalAttrs.buildInputs}:$out/app/linux-wallpaperengine" $out/app/linux-wallpaperengine/linux-wallpaperengine
++  '';
++
+   meta = {
+     description = "Wallpaper Engine backgrounds for Linux";
+     homepage = "https://github.com/Almamu/linux-wallpaperengine";
+@@ -112,4 +130,4 @@ stdenv.mkDerivation rec {
+     ];
+     hydraPlatforms = [ "x86_64-linux" ]; # Hydra "aarch64-linux" fails with "Output limit exceeded"
+   };
+-}
++})

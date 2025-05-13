@@ -1,24 +1,17 @@
-From: "wgordon17" <wgordon17@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jinja2-git-dir: init at 0.5.0
-Date: Tue, 13 May 2025 14:43:19 +0000
-Message-ID: <406748.rc2087011180@nixpkgs.nixlore.dev>
-In-Reply-To: <406748.rc2086957076@nixpkgs.nixlore.dev>
-References: <406748@nixpkgs.nixlore.dev> <406748.rc2086957076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.guestfs: 1.40.1 -> 1.40.2; mark broken on 3.13
+Date: Tue, 13 May 2025 14:45:41 +0000
+Message-ID: <406620.c2876825780@nixpkgs.nixlore.dev>
+In-Reply-To: <406620@nixpkgs.nixlore.dev>
+References: <406620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406748#discussion_r2087011180
-X-GitHub-Login: wgordon17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406620#issuecomment-2876825780
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -53,8 +53,7 @@
->     More fields may be added in the future, however, in order to comply with GDPR this file should stay as minimal as possible.
->  
->     When editing this file:
-> -    * keep the list alphabetically sorted, check with:
-> -        nix-instantiate --eval maintainers/scripts/check-maintainers-sorted.nix
-> +    * keep the list alphabetically sorted
+https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/14999279519/job/42141579124#step:7:10437
 
-The script doesn't exist anymore (https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts), so I figured I'd remove this reference.
+failed test?

@@ -1,15 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: 3.02 -> 3.03
-Date: Tue, 13 May 2025 01:59:13 +0000
-Message-ID: <406442.merged.1747101553@nixpkgs.nixlore.dev>
-In-Reply-To: <406442@nixpkgs.nixlore.dev>
-References: <406442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2025.02.01 -> 2025.05.03
+Date: Tue, 13 May 2025 02:25:46 +0000
+Message-ID: <406479.r2835110833@nixpkgs.nixlore.dev>
+In-Reply-To: <406479@nixpkgs.nixlore.dev>
+References: <406479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406442
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406479#pullrequestreview-2835110833
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8bd2cad50b315054d94b9c9c8905dd4ac745735.
+Approved.
+
+Tested with Quake, works for me
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406479`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dosbox-x
+
+Reviewed-by: Zaechus <Zaechus@users.noreply.github.com>

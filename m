@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Tue, 13 May 2025 21:38:34 +0000
-Message-ID: <406825.c2878014440@nixpkgs.nixlore.dev>
-In-Reply-To: <406825@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotraceui: fix build
+Date: Tue, 13 May 2025 21:38:51 +0000
+Message-ID: <406789.merged.1747172331@nixpkgs.nixlore.dev>
+In-Reply-To: <406789@nixpkgs.nixlore.dev>
+References: <406789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2878014440
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406789
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright so average per system is ~6m40s with the actually correct check: https://github.com/winterqt/nixpkgs/actions/runs/15007089150
+Merged into master as ed16681819209374bc75e88374f275e2c1de53bf.

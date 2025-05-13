@@ -1,15 +1,26 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mycorrhiza: Add darwin platform; modernize
-Date: Tue, 13 May 2025 08:52:05 +0000
-Message-ID: <405826.c2875601576@nixpkgs.nixlore.dev>
-In-Reply-To: <405826@nixpkgs.nixlore.dev>
-References: <405826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 5.13.1 -> 5.14.3
+Date: Tue, 13 May 2025 09:19:28 +0000
+Message-ID: <405944.rc2086338934@nixpkgs.nixlore.dev>
+In-Reply-To: <405944.rc2085511281@nixpkgs.nixlore.dev>
+References: <405944@nixpkgs.nixlore.dev> <405944.rc2085511281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405826#issuecomment-2875601576
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405944#discussion_r2086338934
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing, approving and merging this, @risicle, very helpful and much appreciated 🙏
+> diff --git a/pkgs/by-name/td/tdlib/package.nix b/pkgs/by-name/td/tdlib/package.nix
+> @@ -85,6 +92,10 @@ stdenv.mkDerivation {
+>      ''
+>      + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
+>        sed -i "/vptr/d" test/CMakeLists.txt
+> +    ''
+> +    + lib.optionalString tde2eOnly ''
+> +      substituteInPlace CMakeLists.txt \
+> +        --replace-fail 'NAMESPACE tde2e::' 'NAMESPACE Td::'
+>      '';
+
+Yes, should I `fetchpatch` or wait for the next release?

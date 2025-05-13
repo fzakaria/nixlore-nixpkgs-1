@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_codebook:_0.2.12_=E2=86=92_0.2.13?=
-Date: Tue, 13 May 2025 20:36:34 +0000
-Message-ID: <406206.merged.1747168594@nixpkgs.nixlore.dev>
-In-Reply-To: <406206@nixpkgs.nixlore.dev>
-References: <406206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.denonavr: 1.0.1 -> 1.1.0
+Date: Tue, 13 May 2025 20:47:22 +0000
+Message-ID: <406227.c2877904130@nixpkgs.nixlore.dev>
+In-Reply-To: <406227@nixpkgs.nixlore.dev>
+References: <406227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406206
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406227#issuecomment-2877904130
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c1a443d9749d1d20981ff26e4436506f52177b9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406227`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.denonavr
+- python312Packages.denonavr
+- python312Packages.denonavr.dist
+- python313Packages.denonavr
+- python313Packages.denonavr.dist

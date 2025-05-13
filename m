@@ -1,45 +1,36 @@
-From: "jennifgcrl" <jennifgcrl@users.noreply.github.com>
+From: "Jennifer Zhou" <jennifer@jezh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dm-mono: init at 0.0
-Date: Tue, 13 May 2025 01:53:09 +0000
-Message-ID: <406635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainer-list: add jennifgcrl
+Date: Tue, 13 May 2025 01:53:10 +0000
+Message-ID: <406635.patch.64a76d7f9b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <406635@nixpkgs.nixlore.dev>
+References: <406635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406635/commits/64a76d7f9b9cd243b5144bf4f294f6e7d57555a1
 X-GitHub-Login: jennifgcrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406635
-base-commit: 05f9e0a1a3e24343dad680b8837e89aff511c68e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f96cb396fbc3..18e8e6fae08f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11347,6 +11347,13 @@
+     githubId = 19669567;
+     name = "Willy";
+   };
++  jennifgcrl = {
++    email = "jennifer@jezh.me";
++    github = "jennifgcrl";
++    githubId = 110419915;
++    matrix = "@fgcrl:matrix.org";
++    name = "Jennifer Zhou";
++  };
+   jensbin = {
+     email = "jensbin+git@pm.me";
+     github = "jensbin";

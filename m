@@ -1,41 +1,29 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: disable test_pdf_extra_rasters test
-Date: Tue, 13 May 2025 21:54:02 +0000
-Message-ID: <406876.patch.e376018b98df@nixpkgs.nixlore.dev>
-In-Reply-To: <406876@nixpkgs.nixlore.dev>
-References: <406876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Tue, 13 May 2025 21:56:32 +0000
+Message-ID: <406825.rc2087691103@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2087553126@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2087553126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406876/commits/e376018b98dfc254c7f929db89358bee2df2bcda
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2087691103
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The poppler bump from 24.02.0 to 25.05.0
-(bca7bc52d36e4957bd7abf04604d2c7acce1a784) broke this test on aarch64
-builds.
+> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+> @@ -36,26 +36,48 @@ let
+> [...]
+>  
+>    attrpathsSuperset =
+> +    {
+> +      # Evaluates attrpaths from all supported systems, then takes the unique union of the
+> +      # results. This isn't the default because it doesn't match Hydra's behavior, but this
+> +      # can be useful for testing sets whose existence is gated on some platform. For
+> +      # example, strict mode would have caught https://github.com/NixOS/nixpkgs/pull/406303.
+> +      evalSystems ? [ "x86_64-linux" ],
 
-https://github.com/OSGeo/gdal/pull/11805 suggests this isnt the first
-time, so let's disable this test.
+> Some indication that conditioning attrpath existence on platform ruins your chances for Hydra to build your package would be nice, but is not essential.
 
-See https://github.com/NixOS/nixpkgs/pull/405646#issuecomment-2874411016
-for more context.
----
- pkgs/by-name/gd/gdal/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index 7b6200793c58..5283408003d8 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -286,6 +286,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "test_vsioss_6"
-       # flaky?
-       "test_tiledb_read_arbitrary_array"
-+      # tests for magic numbers, seem to change with different poppler versions,
-+      # and architectures
-+      "test_pdf_extra_rasters"
-     ]
-     ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
-       # likely precision-related expecting x87 behaviour
+A comment, or detecting it in the job somehow?

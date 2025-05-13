@@ -1,32 +1,34 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] workflows/get-merge-commit: fix actionlint warning
-Date: Tue, 13 May 2025 06:41:51 +0000
-Message-ID: <406681.patch.4dad7bd07f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] workflows/eval: fix missing dependency of tag job
+Date: Tue, 13 May 2025 06:41:52 +0000
+Message-ID: <406681.patch.bcc5ea50719c@nixpkgs.nixlore.dev>
 In-Reply-To: <406681@nixpkgs.nixlore.dev>
 References: <406681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406681/commits/4dad7bd07f4b82b97a7c0543e34e9ddba92ba4ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406681/commits/bcc5ea50719c1958ae89b9eef123fe2370f6afb1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit afc3b33403dc2ba5a5ba51f214e14b2cede30bb6)
+Introduced in #406266.
+
+(cherry picked from commit 68bcd5e6f26da5cb4f75e5adb8a67441cb88fa88)
 ---
- .github/workflows/get-merge-commit.yml | 2 +-
+ .github/workflows/eval.yml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/get-merge-commit.yml b/.github/workflows/get-merge-commit.yml
-index 7d8dd03fbf66..d39e2ad3acfc 100644
---- a/.github/workflows/get-merge-commit.yml
-+++ b/.github/workflows/get-merge-commit.yml
-@@ -40,7 +40,7 @@ jobs:
-               ;;
-             pull_request_target)
-               if commits=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
--                echo "Checking the commits:\n$commits"
-+                echo -e "Checking the commits:\n$commits"
-                 echo "$commits" >> "$GITHUB_OUTPUT"
-               else
-                 # Skipping so that no notifications are sent
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index c887638ab9b8..55f58bf9cbac 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -166,7 +166,7 @@ jobs:
+   tag:
+     name: Tag
+     runs-on: ubuntu-24.04-arm
+-    needs: [ process ]
++    needs: [ get-merge-commit, process ]
+     if: needs.process.outputs.targetRunId
+     permissions:
+       pull-requests: write

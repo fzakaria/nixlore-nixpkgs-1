@@ -1,49 +1,98 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.polars: 1.27.1 -> 1.29.0
-Date: Tue, 13 May 2025 16:01:45 +0000
-Message-ID: <406783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.polars: 1.27.1 -> 1.28.1
+Date: Tue, 13 May 2025 16:01:46 +0000
+Message-ID: <406783.patch.cb3f832d6c91@nixpkgs.nixlore.dev>
+In-Reply-To: <406783@nixpkgs.nixlore.dev>
+References: <406783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406783/commits/cb3f832d6c9199321016e8cadc5d5da2c9a487d1
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- update version
-- remove unused attributes
-- Fix the update script to trigger only on python version updates
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/polars/default.nix         | 42 +++++++------------
+ 1 file changed, 14 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406783
-base-commit: d9f6719fdddaebbc3393dcd40b6c3f764e1b9da6
+diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
+index 5e82dbcf1641..7cb9dbfc8b43 100644
+--- a/pkgs/development/python-modules/polars/default.nix
++++ b/pkgs/development/python-modules/polars/default.nix
+@@ -17,46 +17,25 @@
+   runCommand,
+ 
+   mimalloc,
+-  jemalloc,
+-  rust-jemalloc-sys,
+   # Another alternative is to try `mimalloc`
+   polarsMemoryAllocator ? mimalloc, # polarsJemalloc,
+-  polarsJemalloc ?
+-    let
+-      jemalloc' = rust-jemalloc-sys.override {
+-        jemalloc = jemalloc.override {
+-          # "libjemalloc.so.2: cannot allocate memory in static TLS block"
+-
+-          # https://github.com/pola-rs/polars/issues/5401#issuecomment-1300998316
+-          disableInitExecTls = true;
+-        };
+-      };
+-    in
+-    assert builtins.elem "--disable-initial-exec-tls" jemalloc'.configureFlags;
+-    jemalloc',
+-
+   polars,
+   python,
++  nix-update-script,
+ }:
+ 
+ let
+-  version = "1.27.1";
+-
+-  # Hide symbols to prevent accidental use
+-  rust-jemalloc-sys = throw "polars: use polarsMemoryAllocator over rust-jemalloc-sys";
+-  jemalloc = throw "polars: use polarsMemoryAllocator over jemalloc";
+-in
+-
+-buildPythonPackage rec {
+   pname = "polars";
+-  inherit version;
+-
++  version = "1.28.1";
+   src = fetchFromGitHub {
+     owner = "pola-rs";
+     repo = "polars";
+     tag = "py-${version}";
+-    hash = "sha256-/VigBBjZglPleXB9jhWHtA+y7WixjboVbzslprZ/A98=";
++    hash = "sha256-jfmVVoFoj8MAt2TPOC2F8BLGKnijK2iNwec/PAivNIM=";
+   };
++in
++buildPythonPackage {
++  inherit src version pname;
+ 
+   # Do not type-check assertions because some of them use unstable features (`is_none_or`)
+   postPatch = ''
+@@ -67,7 +46,7 @@ buildPythonPackage rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-dbPhEMhfe8DZO1D8U+3W1goNK1TAVyLzXHwXzzRvASw=";
++    hash = "sha256-5IURp1dZuklanMF3gV95katpQAbX+VCg63GJb8d4gns=";
+   };
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
+@@ -134,6 +113,13 @@ buildPythonPackage rec {
+     "polars"
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^(\\d+\\.\\d+\\.\\d+)$"
++    ];
++  };
++
+   passthru.tests.dynloading-1 =
+     runCommand "polars-dynloading-1"
+       {

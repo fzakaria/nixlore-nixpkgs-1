@@ -1,17 +1,18 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] beets: 2.3.0 -> 2.3.1
-Date: Wed, 14 May 2025 15:41:51 +0000
-Message-ID: <407003.r2840690519@nixpkgs.nixlore.dev>
-In-Reply-To: <407003@nixpkgs.nixlore.dev>
-References: <407003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.186.8
+Date: Wed, 14 May 2025 15:42:10 +0000
+Message-ID: <407051.c2880715363@nixpkgs.nixlore.dev>
+In-Reply-To: <407051@nixpkgs.nixlore.dev>
+References: <407051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407003#pullrequestreview-2840690519
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407051#issuecomment-2880715363
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There's some weird stuff going on when I'm trying to build this in my Linux VM, I'm getting a panic at
+https://github.com/rust-secure-code/cargo-auditable/blob/ceb4475d237b0296a3ddb946e0337fb658743ccc/cargo-auditable/src/rustc_wrapper.rs#L109
 
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+which would indicate that the rustc command that cargo-auditable spawns is terminated by a signal

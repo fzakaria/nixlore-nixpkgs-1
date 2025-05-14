@@ -1,40 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] python313Packages.boto3-stubs: 1.38.13 -> 1.38.15
-Date: Wed, 14 May 2025 18:36:17 +0000
-Message-ID: <407103.patch.c95302ca8926@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] python312Packages.mypy-boto3-cognito-idp: 1.38.0 -> 1.38.16
+Date: Wed, 14 May 2025 18:36:18 +0000
+Message-ID: <407103.patch.407dc8d806b0@nixpkgs.nixlore.dev>
 In-Reply-To: <407103@nixpkgs.nixlore.dev>
 References: <407103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407103/commits/c95302ca8926eee6c905eb635b499153f46c7c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407103/commits/407dc8d806b0f612ca1a9deff5c05256c3746c6f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 4124b6c723de..304e8ba063de 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 10f54453ebea..aede66ef0ef9 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -314,8 +314,8 @@ rec {
+       "sha256-Uek62hNK0eJRxRj9YiU4R44w33IUyrXZ9AyGbEcoiyc=";
  
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.38.13";
-+  version = "1.38.15";
-   pyproject = true;
+   mypy-boto3-cognito-idp =
+-    buildMypyBoto3Package "cognito-idp" "1.38.0"
+-      "sha256-ytRI2TYHsl90U3QtD1k8QVhsd5ILcJB3YjWLIVf7qH8=";
++    buildMypyBoto3Package "cognito-idp" "1.38.16"
++      "sha256-2IExKWR4xOJkI+HHJMemU88PoBsi5lzkTq03cUhFLv0=";
  
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-j3OnRXRdXtOiBkJ/9GroLEjDf4bQ0mQ5WJi98OVWNSA=";
-+    hash = "sha256-C+C1hX0IDeksa0CzWVDGIiTFCFiyalMM3r+tmALNRn8=";
-   };
- 
-   build-system = [ setuptools ];
+   mypy-boto3-cognito-sync =
+     buildMypyBoto3Package "cognito-sync" "1.38.0"

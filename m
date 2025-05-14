@@ -1,30 +1,29 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Wed, 14 May 2025 21:39:20 +0000
-Message-ID: <406825.rc2089793591@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 21:41:13 +0000
+Message-ID: <406825.rc2089795657@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2087553126@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2087553126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2089793591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2089795657
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/release-checks.yml b/.github/workflows/release-checks.yml
-> @@ -0,0 +1,160 @@
+> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+> @@ -36,26 +36,48 @@ let
 > [...]
-> +    # Keep this synced with ci/request-reviews/dev-branches.txt
-> +    branches:
-> +      - master
-> +      - staging
-> +      - release-*
-> +      - staging-*
-> +      - haskell-updates
-> +      - python-updates
+>  
+>    attrpathsSuperset =
+> +    {
+> +      # Evaluates attrpaths from all supported systems, then takes the unique union of the
+> +      # results. This isn't the default because it doesn't match Hydra's behavior, but this
+> +      # can be useful for testing sets whose existence is gated on some platform. For
+> +      # example, strict mode would have caught https://github.com/NixOS/nixpkgs/pull/406303.
+> +      evalSystems ? [ "x86_64-linux" ],
 
-If my understanding about fetching the comparison from the same PR is correct, then we don't need to run this on `push` - that was what really confused me.
+> Indeed, and that's what we're doing with the changes in this PR.
 
-```suggestion
-```
+Ok, thanks for clarifying, then I just misunderstood the discussion in this thread.

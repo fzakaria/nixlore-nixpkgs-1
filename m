@@ -1,31 +1,39 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nqp: fix description
-Date: Wed, 14 May 2025 08:48:12 +0000
-Message-ID: <406978.patch.40dee9f7406f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] nqp: 2025.03 -> 2025.04
+Date: Wed, 14 May 2025 08:48:13 +0000
+Message-ID: <406978.patch.94a7e3ebae4c@nixpkgs.nixlore.dev>
 In-Reply-To: <406978@nixpkgs.nixlore.dev>
 References: <406978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406978/commits/40dee9f7406fadb999c20615b99bc84067f9c451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406978/commits/94a7e3ebae4cfb4bf141c5329c4d2c53e3944455
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/nqp.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/rakudo/nqp.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
-index 672a05265a1a..5c60d567d75d 100644
+index 5c60d567d75d..fa532fc94a09 100644
 --- a/pkgs/development/interpreters/rakudo/nqp.nix
 +++ b/pkgs/development/interpreters/rakudo/nqp.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-   doCheck = true;
+@@ -8,14 +8,14 @@
  
-   meta = {
--    description = "Not Quite Perl -- a lightweight Raku-like environment for virtual machines";
-+    description = "Lightweight Raku-like environment for virtual machines";
-     homepage = "https://github.com/Raku/nqp";
-     license = lib.licenses.artistic2;
-     platforms = lib.platforms.unix;
+ stdenv.mkDerivation rec {
+   pname = "nqp";
+-  version = "2025.03";
++  version = "2025.04";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "raku";
+     repo = "nqp";
+     rev = version;
+-    hash = "sha256-/+MfjR7J2fwwMu8oRaBqjKi1dI0+6WZENzpymXEYN/Q=";
++    hash = "sha256-X/xPtsGhGSV3QkD4pvuhJYueH9nksbmf+CLqORUdtJc=";
+     fetchSubmodules = true;
+   };
+ 

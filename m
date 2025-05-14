@@ -1,77 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.rns: 0.9.5 -> 0.9.6
-Date: Wed, 14 May 2025 18:40:54 +0000
-Message-ID: <407106.patch.e22948665656@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.nomadnet: 0.6.2 -> 0.7.0
+Date: Wed, 14 May 2025 18:40:55 +0000
+Message-ID: <407106.patch.ae2ba4778a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <407106@nixpkgs.nixlore.dev>
 References: <407106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407106/commits/e2294866565604678635ccaced608c495edded56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407106/commits/ae2ba4778a6c6ea8e28753b992fba7898b49c1a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.9.5...refs/tags/0.9.6
+Diff: https://github.com/markqvist/NomadNet/compare/refs/tags/0.6.2...refs/tags/0.7.0
 
-Changelog: https://github.com/markqvist/Reticulum/blob/0.9.6/Changelog.md
+Changelog: https://github.com/markqvist/NomadNet/releases/tag/0.7.0
 ---
- .../python-modules/rns/default.nix            | 24 ++++++++-----------
- 1 file changed, 10 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 7a051d988102..dabaa43dc8fb 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -1,33 +1,27 @@
- {
-   lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  replaceVars,
--  esptool,
--
--  # build-system
--  setuptools,
--
--  # dependencies
-   bleak,
-+  buildPythonPackage,
-   cryptography,
-+  esptool,
-+  fetchFromGitHub,
-   netifaces,
-   pyserial,
--
--  # tests
-+  replaceVars,
-+  setuptools,
-   versionCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
+index 8c6bda4b7f17..873e43e791fa 100644
+--- a/pkgs/development/python-modules/nomadnet/default.nix
++++ b/pkgs/development/python-modules/nomadnet/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "rns";
--  version = "0.9.5";
-+  version = "0.9.6";
+   pname = "nomadnet";
+-  version = "0.6.2";
++  version = "0.7.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "markqvist";
-     repo = "Reticulum";
+     repo = "NomadNet";
      tag = version;
--    hash = "sha256-jpmh7emJa9qy5Ge2sYgxSz2wYECG6POIEVo4hkAZI+8=";
-+    hash = "sha256-TZXImMtAesLF6u6Yw/mvpQOjXK07UI4Op4fniq+pSu0=";
+-    hash = "sha256-HBNZvU4ZCLgEn8ul1iflaY18novZMnn8GIojriX/ej0=";
++    hash = "sha256-/ITBpj5XOn+GYzc2gMg3J8c1eeKWjbyZ4rcXXo4n2Fw=";
    };
  
-   patches = [
-@@ -57,7 +51,9 @@ buildPythonPackage rec {
-     description = "Cryptography-based networking stack for wide-area networks";
-     homepage = "https://reticulum.network";
-     changelog = "https://github.com/markqvist/Reticulum/blob/${src.tag}/Changelog.md";
--    license = lib.licenses.mit;
-+    # Reticulum License
-+    # https://github.com/markqvist/Reticulum/blob/master/LICENSE
-+    license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
-       fab
-       qbit
+   build-system = [ setuptools ];

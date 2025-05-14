@@ -1,47 +1,74 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lomiri.lomiri-gallery-app: 3.1.0 -> 3.1.1
-Date: Wed, 14 May 2025 22:56:28 +0000
-Message-ID: <407191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lomiri.lomiri-gallery-app: 3.1.0 -> 3.1.1
+Date: Wed, 14 May 2025 22:56:29 +0000
+Message-ID: <407191.patch.67e81835313f@nixpkgs.nixlore.dev>
+In-Reply-To: <407191@nixpkgs.nixlore.dev>
+References: <407191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407191/commits/67e81835313fcb0ba3b0eccee7439c93734e5a3f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/v3.1.1/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lomiri-gallery-app/default.nix            | 25 +++++--------------
+ 1 file changed, 6 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407191
-base-commit: 09e52e12d4dbac8cfa8739929c63a10750be9f42
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+index a087b0f7353a..537bcaa302a8 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
+   nixosTests,
+   cmake,
+@@ -25,29 +24,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-gallery-app";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/apps/lomiri-gallery-app";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-uKGPic9XYUj0rLA05i6GjLM+n17MYgiFJMWnLXHKmIU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5/mZszPEsSZqgioJ+Mc7+0gEcpUKr7n/LgyXJ20P2Zg=";
+   };
+ 
+-  patches = [
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/152 merged & in release
+-    (fetchpatch {
+-      name = "0001-lomiri-gallery-app-bindtextdomain.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/592eff118cb5056886b73e6698f8941c7a16f2e0.patch";
+-      hash = "sha256-aR/Lnzvq4RuRLI75mMd4xTGMAcijm1adSAGVFZZ++No=";
+-    })
+-    (fetchpatch {
+-      name = "0002-lomiri-gallery-app-C++ify-i18n.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/a7582abbe0acef4d49c77a4395bc22dbd1707ef3.patch";
+-      hash = "sha256-qzqTXqIYX+enoOwwV9d9fxe7tVYLuh1WkL8Ij/Qx0H0=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Make splash path in desktop file relative
+     substituteInPlace desktop/lomiri-gallery-app.desktop.in.in \
+@@ -125,7 +110,9 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Photo gallery application for Ubuntu Touch devices";
+     homepage = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app";
+-    changelog = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/v${finalAttrs.version}/ChangeLog";
++    changelog = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/${
++      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
++    }/ChangeLog";
+     license = with lib.licenses; [
+       gpl3Only
+       cc-by-sa-30

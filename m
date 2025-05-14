@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] python312Packages.mypy-boto3-sagemaker: 1.38.11 -> 1.38.14
-Date: Wed, 14 May 2025 18:36:15 +0000
-Message-ID: <407103.patch.c87f323b33b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] python313Packages.botocore-stubs: 1.38.13 -> 1.38.15
+Date: Wed, 14 May 2025 18:36:16 +0000
+Message-ID: <407103.patch.ac7dbf0bb833@nixpkgs.nixlore.dev>
 In-Reply-To: <407103@nixpkgs.nixlore.dev>
 References: <407103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407103/commits/c87f323b33b77d08b44d73274a41b61fb2aa55df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407103/commits/ac7dbf0bb833935ce0fc6590258be6eac91d96d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 8af8199b389f..10f54453ebea 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1174,8 +1174,8 @@ rec {
-       "sha256-lBWZesgIKYnjSjUOPBhF4GNsNSk09YDSEyX0qweT3iM=";
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index e5f55369f333..40a82bfba5cc 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -10,7 +10,7 @@
  
-   mypy-boto3-sagemaker =
--    buildMypyBoto3Package "sagemaker" "1.38.11"
--      "sha256-jImugcJSB+LIaZsUBTyuI9yN3+D8Gw49l5j78VK4Now=";
-+    buildMypyBoto3Package "sagemaker" "1.38.14"
-+      "sha256-XKVR3rpjs3qNWapIjo28h2D5CywnrBYi8dEbkCtzRhg=";
+ buildPythonPackage rec {
+   pname = "botocore-stubs";
+-  version = "1.38.13";
++  version = "1.38.15";
+   pyproject = true;
  
-   mypy-boto3-sagemaker-a2i-runtime =
-     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.38.0"
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit version;
+-    hash = "sha256-x2bLqukcE3oc5RYGAfTMIzEuvWCece16Pbz2qJazs1A=";
++    hash = "sha256-+Epu/HuVVP7N9Nh1kJoovIvWOn3vI91c6ttbd1nqBSQ=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];

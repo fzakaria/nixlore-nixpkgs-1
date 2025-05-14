@@ -1,17 +1,24 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
-Date: Wed, 14 May 2025 19:36:00 +0000
-Message-ID: <407034.c2881343461@nixpkgs.nixlore.dev>
-In-Reply-To: <407034@nixpkgs.nixlore.dev>
-References: <407034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: default withCoreText to true on darwin
+Date: Wed, 14 May 2025 19:40:09 +0000
+Message-ID: <406734.rc2089620211@nixpkgs.nixlore.dev>
+In-Reply-To: <406734.rc2087295983@nixpkgs.nixlore.dev>
+References: <406734@nixpkgs.nixlore.dev> <406734.rc2087295983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#issuecomment-2881343461
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406734#discussion_r2089620211
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice ! A very few minor comments...
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -18879,7 +18879,9 @@ self: super: with self; {
+>  
+>    weasel = callPackage ../development/python-modules/weasel { };
+>  
+> -  weasyprint = callPackage ../development/python-modules/weasyprint { };
+> +  weasyprint = callPackage ../development/python-modules/weasyprint {
+> +    harfbuzz = pkgs.harfbuzz.override { withCoreText = stdenv.hostPlatform.isDarwin; };
 
-@drupol Thanks! I've made those changes and re-ran the unit tests. I forsee a future where we'll need to do a little more noodling around with symlinking the state directory to accommodate extra-custom setups (likewise with writing a passthru script for site upgrades), but I think this package is in a good state for simple, close-to-core websites. Once this is merged in, I intend to do a bit more work testing out installing modules/themes and other day-to-day tasks.
+Ah, I see. Good find. I'll change harfbuzz to use `withCoreText` on darwin by default.

@@ -1,39 +1,45 @@
 From: "Paul TREHIOU" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cython: 3.0.12 -> 3.1.0
-Date: Wed, 14 May 2025 09:37:22 +0000
-Message-ID: <406984.patch.0f6b30937fc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.lxml: fix build with cython 3.1.0
+Date: Wed, 14 May 2025 09:37:23 +0000
+Message-ID: <406984.patch.fe6e9c60a780@nixpkgs.nixlore.dev>
 In-Reply-To: <406984@nixpkgs.nixlore.dev>
 References: <406984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406984/commits/0f6b30937fc03acca76a472407f7f95d496256f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406984/commits/fe6e9c60a7800f302ad11d11fd9c4e64a5782f7a
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lxml/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index 41c4230dc194..074aa2fdb19e 100644
---- a/pkgs/development/python-modules/cython/default.nix
-+++ b/pkgs/development/python-modules/cython/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+index f3f520f6ffb8..8b117222b370 100644
+--- a/pkgs/development/python-modules/lxml/default.nix
++++ b/pkgs/development/python-modules/lxml/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
  
- buildPythonPackage rec {
-   pname = "cython";
--  version = "3.0.12";
-+  version = "3.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cython";
-     repo = "cython";
-     tag = version;
--    hash = "sha256-clJXjQb6rVECirKRUGX0vD5a6LILzPwNo7+6KKYs2pI=";
-+    hash = "sha256-3/C0+ygGgNvw75ZN02Q70TLFa1U4jVgWQDG5FGWErTg=";
+   # build-system
+   cython,
+@@ -27,6 +28,14 @@ buildPythonPackage rec {
+     hash = "sha256-TGv2ZZQ7GU+fAWRApESUL1bbxQobbmLai8wr09xYOUw=";
    };
  
-   build-system = [
++  patches = lib.optionals (lib.versionOlder version "5.5") [
++    # Fix for Cython 3.1.0 that should be included in lxml version 5.5
++    (fetchpatch {
++      url = "https://github.com/lxml/lxml/commit/6d5d6aed2e38e1abc625f29c0b3e97fc8c60ae3b.patch";
++      hash = "sha256-HQTJZTfMqRc8mwyeNoRFFbYy8f1GBScMPqUiyQB3lHE=";
++    })
++  ];
++
+   # setuptoolsBuildPhase needs dependencies to be passed through nativeBuildInputs
+   nativeBuildInputs = [
+     libxml2.dev

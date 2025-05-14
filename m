@@ -1,17 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
-Date: Sun, 11 May 2025 09:00:07 +0000
-Message-ID: <309327.r2831314169@nixpkgs.nixlore.dev>
-In-Reply-To: <309327@nixpkgs.nixlore.dev>
-References: <309327@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi could not find the Qt platform plugin "xcb" in ""
+Date: Wed, 14 May 2025 03:43:16 +0000
+Message-ID: <309056.c2878556273@nixpkgs.nixlore.dev>
+In-Reply-To: <309056@nixpkgs.nixlore.dev>
+References: <309056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#pullrequestreview-2831314169
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309056#issuecomment-2878556273
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thanks for the response, I wasn't aware of that issue and had no idea how deep this problem really is.
+> 
+> I was almost about to send a PR adding in `qt5.wrapQtAppsHook` but now I guess I shouldn't. Although I'm happy I got it running locally with the wrapping.
 
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Using wrapQtAppsHook should be the right solution https://github.com/NixOS/nixpkgs/pull/406915

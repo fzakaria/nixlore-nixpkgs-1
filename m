@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.xknx: 3.7.0 -> 3.8.0
-Date: Wed, 14 May 2025 18:58:50 +0000
-Message-ID: <407111.c2881230610@nixpkgs.nixlore.dev>
-In-Reply-To: <407111@nixpkgs.nixlore.dev>
-References: <407111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250509 -> 1.0.2.20250514
+Date: Wed, 14 May 2025 19:00:15 +0000
+Message-ID: <407108.c2881238812@nixpkgs.nixlore.dev>
+In-Reply-To: <407108@nixpkgs.nixlore.dev>
+References: <407108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407111#issuecomment-2881230610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407108#issuecomment-2881238812
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 407111`
+Command: `nixpkgs-review pr 407108`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- home-assistant-component-tests.knx
-- python312Packages.xknx
-- python312Packages.xknx.dist
-- python313Packages.xknx
-- python313Packages.xknx.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

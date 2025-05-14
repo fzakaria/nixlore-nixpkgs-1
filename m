@@ -1,49 +1,58 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_vectorcode:_0.5.6_=E2=86=92_0.6.7?=
-Date: Wed, 14 May 2025 19:26:46 +0000
-Message-ID: <407134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_vectorcode:_0.5.6_=E2=86=92_0.6.7_https://github.co?= =?utf-8?q?m/Davidyz/VectorCode/releases/tag/0.6.7?=
+Date: Wed, 14 May 2025 19:26:47 +0000
+Message-ID: <407134.patch.455ec9067d8e@nixpkgs.nixlore.dev>
+In-Reply-To: <407134@nixpkgs.nixlore.dev>
+References: <407134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407134/commits/455ec9067d8e6f0c607e531931299def7a3fb2cc
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Davidyz/VectorCode/releases/tag/0.6.7
-
-Resolves #407093
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/vectorcode/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407134
-base-commit: c5c4bd035b4f104e654b88e25f4a9c4ed45cea72
+diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
+index 51d941d15c08..7c86b426cec2 100644
+--- a/pkgs/by-name/ve/vectorcode/package.nix
++++ b/pkgs/by-name/ve/vectorcode/package.nix
+@@ -9,14 +9,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "vectorcode";
+-  version = "0.5.6";
++  version = "0.6.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Davidyz";
+     repo = "VectorCode";
+     tag = version;
+-    hash = "sha256-paFUgPf8zTtMli0qh2bXjnmny2bDQxDwWE03yn0rWUY=";
++    hash = "sha256-BDDvALeQSBVld2gEmcnlpf3GDpdEs64nFyE6cNKpeww=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -27,7 +27,9 @@ python3Packages.buildPythonApplication rec {
+     with python3Packages;
+     [
+       chromadb
++      colorlog
+       httpx
++      json5
+       numpy
+       pathspec
+       psutil
+@@ -78,6 +80,8 @@ python3Packages.buildPythonApplication rec {
+     # Require internet access
+     "test_get_embedding_function"
+     "test_get_embedding_function_fallback"
++    "test_get_reranker"
++    "test_supported_rerankers_initialization"
+   ];
+ 
+   meta = {

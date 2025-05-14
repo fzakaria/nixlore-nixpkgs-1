@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ProggerX" <ProggerX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.6.8 -> 2.6.9
-Date: Wed, 14 May 2025 20:25:18 +0000
-Message-ID: <407154.closed.1747254318@nixpkgs.nixlore.dev>
-In-Reply-To: <407154@nixpkgs.nixlore.dev>
-References: <407154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tshock_5.2.3_=E2=86=92_5.2.4?=
+Date: Wed, 14 May 2025 20:26:06 +0000
+Message-ID: <407142.c2881475909@nixpkgs.nixlore.dev>
+In-Reply-To: <407142@nixpkgs.nixlore.dev>
+References: <407142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407154
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407142#issuecomment-2881475909
+X-GitHub-Login: ProggerX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah, I know about this update, I will open pr about this soon

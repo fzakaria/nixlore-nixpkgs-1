@@ -1,17 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] mumble: Enable build on Darwin
-Date: Wed, 14 May 2025 13:01:57 +0000
-Message-ID: <384691.c2880167867@nixpkgs.nixlore.dev>
-In-Reply-To: <384691@nixpkgs.nixlore.dev>
-References: <384691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea: drop mailerUseSendmail option and use PROTOCOL as an indication instead
+Date: Wed, 14 May 2025 14:13:16 +0000
+Message-ID: <384582.r2840385910@nixpkgs.nixlore.dev>
+In-Reply-To: <384582@nixpkgs.nixlore.dev>
+References: <384582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#issuecomment-2880167867
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384582#pullrequestreview-2840385910
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @felixsinger As I'm slowly becoming a package maintainer too, where can I see the result from those @ofborg commands? I thought I should see them in the GitHub jobs section, but I'm not sure I see them there?
+Approved.
 
-I'm always going the route over the check section below. So, for example, I click on [mumble, murmur on x86_64-linux](https://github.com/NixOS/nixpkgs/pull/384691/checks?check_run_id=41923997584) and then on [View more details in OfBorg](https://logs.ofborg.org/?key=nixos/nixpkgs.384691&attempt_id=08115cbb-7da1-4366-af50-15b328cc6d2c), which is at the bottom of that page.
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

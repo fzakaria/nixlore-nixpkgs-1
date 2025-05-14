@@ -1,12 +1,12 @@
-From: "emilylange" <git@emilylange.de>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium,chromedriver: 136.0.7103.92 -> 136.0.7103.113
-Date: Wed, 14 May 2025 17:47:19 +0000
-Message-ID: <407085.patch.94a0e4e25425@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 136.0.7103.92-1 -> 136.0.7103.113-1
+Date: Wed, 14 May 2025 17:47:20 +0000
+Message-ID: <407085.patch.6f5a66f50d57@nixpkgs.nixlore.dev>
 In-Reply-To: <407085@nixpkgs.nixlore.dev>
 References: <407085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407085/commits/94a0e4e254259b8279b1ac9819efe097c382547e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407085/commits/6f5a66f50d57b95f58dc16ecb6c6c0efb1b812b9
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,29 +20,33 @@ an exploit for CVE-2025-4664 exists in the wild.
 CVEs:
 CVE-2025-4664 CVE-2025-4609
 ---
- .../networking/browsers/chromium/info.json    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ .../networking/browsers/chromium/info.json    | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index c6a08a161f98..fccbc4e94946 100644
+index fccbc4e94946..64a68d26f105 100644
 --- a/pkgs/applications/networking/browsers/chromium/info.json
 +++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
+@@ -797,7 +797,7 @@
+     }
+   },
+   "ungoogled-chromium": {
 -    "version": "136.0.7103.92",
 +    "version": "136.0.7103.113",
-     "chromedriver": {
--      "version": "136.0.7103.93",
--      "hash_darwin": "sha256-6u+hJWBZZlqjc81Hs/5dL6csWP3QiWzQvfW3O+bfaaA=",
--      "hash_darwin_aarch64": "sha256-b4MfxITtIwqV41Jc5Hv42WgOt1+U6dNjIvSDG4VNqw8="
-+      "version": "136.0.7103.114",
-+      "hash_darwin": "sha256-RAWarx2vOh23XKvhNwAkCgG9swGxX1dw8LaqIQBPJFo=",
-+      "hash_darwin_aarch64": "sha256-TZcO5RiRW0dN0+jBArclBkIvYSSirhmPgJXswfTufgk="
-     },
      "deps": {
        "depot_tools": {
-@@ -20,8 +20,8 @@
+         "rev": "f40ddcd8d51626fb7be3ab3c418b3f3be801623f",
+@@ -808,16 +808,16 @@
+         "hash": "sha256-vDKMt23RMDI+KX6CmjfeOhRv2haf/mDOuHpWKnlODcg="
+       },
+       "ungoogled-patches": {
+-        "rev": "136.0.7103.92-1",
+-        "hash": "sha256-mZ/qG7tWKJH1pGE4Onw9P50/WBYva7bvKeAiy4Ckjd0="
++        "rev": "136.0.7103.113-1",
++        "hash": "sha256-+xQvBkwza1QLwWgijoMnih2k2v0I7cBiAjxOeqMf6A0="
+       },
+       "npmHash": "sha256-QRjk9X4rJW3ofizK33R4T1qym1riqcnpBhDF+FfNZLo="
+     },
      "DEPS": {
        "src": {
          "url": "https://chromium.googlesource.com/chromium/src.git",
@@ -53,7 +57,7 @@ index c6a08a161f98..fccbc4e94946 100644
          "recompress": true
        },
        "src/third_party/clang-format/script": {
-@@ -96,8 +96,8 @@
+@@ -892,8 +892,8 @@
        },
        "src/third_party/angle": {
          "url": "https://chromium.googlesource.com/angle/angle.git",
@@ -64,7 +68,7 @@ index c6a08a161f98..fccbc4e94946 100644
        },
        "src/third_party/angle/third_party/glmark2/src": {
          "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-@@ -241,8 +241,8 @@
+@@ -1037,8 +1037,8 @@
        },
        "src/third_party/devtools-frontend/src": {
          "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
@@ -75,7 +79,7 @@ index c6a08a161f98..fccbc4e94946 100644
        },
        "src/third_party/dom_distiller_js/dist": {
          "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
-@@ -791,8 +791,8 @@
+@@ -1587,8 +1587,8 @@
        },
        "src/v8": {
          "url": "https://chromium.googlesource.com/v8/v8.git",
@@ -85,4 +89,4 @@ index c6a08a161f98..fccbc4e94946 100644
 +        "hash": "sha256-Fi4pl6xSXkHF4XaQNfNzULVjQZSzDfaHFIyIxH103go="
        }
      }
-   },
+   }

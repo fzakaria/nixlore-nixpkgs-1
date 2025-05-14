@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] hexpatch: 1.11.1 -> 1.11.2
-Date: Wed, 14 May 2025 10:24:33 +0000
-Message-ID: <406990.patch.f82ce41f5d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] cyclonedx-python: 6.0.0 -> 6.1.1
+Date: Wed, 14 May 2025 10:24:34 +0000
+Message-ID: <406990.patch.1dfd94ad55e7@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/f82ce41f5d72d46918ab0a7d7898ffd8baa65ba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/1dfd94ad55e772a667359c79a71656377f6585fd
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/hexpatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cy/cyclonedx-python/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/he/hexpatch/package.nix b/pkgs/by-name/he/hexpatch/package.nix
-index b34fc0a7bd30..22b7ad94f8b6 100644
---- a/pkgs/by-name/he/hexpatch/package.nix
-+++ b/pkgs/by-name/he/hexpatch/package.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/by-name/cy/cyclonedx-python/package.nix b/pkgs/by-name/cy/cyclonedx-python/package.nix
+index ece1d1645f5c..b9fd203b0c6a 100644
+--- a/pkgs/by-name/cy/cyclonedx-python/package.nix
++++ b/pkgs/by-name/cy/cyclonedx-python/package.nix
+@@ -6,14 +6,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "hexpatch";
--  version = "1.11.1";
-+  version = "1.11.2";
+ python3Packages.buildPythonApplication rec {
+   pname = "cyclonedx-python";
+-  version = "6.0.0";
++  version = "6.1.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Etto48";
-     repo = "HexPatch";
+     owner = "CycloneDX";
+     repo = "cyclonedx-python";
      tag = "v${version}";
--    hash = "sha256-/wPRCqHvRiH8snD6D9qyk7YdbchOi0BUz/kI5EitOls=";
-+    hash = "sha256-xeHOViakCRMXQqmuUCeekL0tyYyh61OnU0zDk767NPU=";
+-    hash = "sha256-58btE2eMX4oucgg9gbiouKZvX8TVct69YpOP2Bp2Ez8=";
++    hash = "sha256-faR7sC4ymS0g5+r++QrgX01E8CbDKCmChPFMW8jgWBg=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-bJaL2ni0ei9LeeMdt5Zo68ECbzrBtvAZULjHOLcnacY=";
-+  cargoHash = "sha256-3eaEgzGVSz6MjNqRGjzP8GoOZ/3eYOkI4Gd6+n+6vDg=";
- 
-   nativeBuildInputs = [
-     cmake
+   build-system = with python3Packages; [ poetry-core ];

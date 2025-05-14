@@ -1,73 +1,43 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/photoprism: add databasePasswordFile option
+Subject: [PATCH 1/1] python313Packages.fastcore: 1.8.1 -> 1.8.2
 Date: Wed, 14 May 2025 18:35:17 +0000
-Message-ID: <407100.patch.771a0ec70440@nixpkgs.nixlore.dev>
-In-Reply-To: <407100@nixpkgs.nixlore.dev>
-References: <407100@nixpkgs.nixlore.dev>
+Message-ID: <407101.patch.c0973b56afe7@nixpkgs.nixlore.dev>
+In-Reply-To: <407101@nixpkgs.nixlore.dev>
+References: <407101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407100/commits/771a0ec70440c501dce1f4e511e7da1fc1a527c9
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407101/commits/c0973b56afe7400551dc67534aa508acfbd365c5
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/web-apps/photoprism.nix  | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+Diff: https://github.com/fastai/fastcore/compare/refs/tags/1.8.1...refs/tags/1.8.2
 
-diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
-index 0b0cd3383fcd..22087ca6de3f 100644
---- a/nixos/modules/services/web-apps/photoprism.nix
-+++ b/nixos/modules/services/web-apps/photoprism.nix
-@@ -40,6 +40,14 @@ in
-       '';
-     };
+Changelog: https://github.com/fastai/fastcore/blob/1.8.2/CHANGELOG.md
+---
+ pkgs/development/python-modules/fastcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
+index 91465b899078..2328f4ab0918 100644
+--- a/pkgs/development/python-modules/fastcore/default.nix
++++ b/pkgs/development/python-modules/fastcore/default.nix
+@@ -9,7 +9,7 @@
  
-+    databasePasswordFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      description = ''
-+        Database password file.
-+      '';
-+    };
-+
-     address = lib.mkOption {
-       type = lib.types.str;
-       default = "localhost";
-@@ -114,9 +122,12 @@ in
-           cfg.storagePath
-         ];
+ buildPythonPackage rec {
+   pname = "fastcore";
+-  version = "1.8.1";
++  version = "1.8.2";
+   pyproject = true;
  
--        LoadCredential = lib.optionalString (
--          cfg.passwordFile != null
--        ) "PHOTOPRISM_ADMIN_PASSWORD_FILE:${cfg.passwordFile}";
-+        LoadCredential = [
-+          (lib.optionalString (cfg.passwordFile != null) "PHOTOPRISM_ADMIN_PASSWORD_FILE=${cfg.passwordFile}")
-+          (lib.optionalString (
-+            cfg.databasePasswordFile != null
-+          ) "PHOTOPRISM_DATABASE_PASSWORD=${cfg.databasePasswordFile}")
-+        ];
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "fastai";
+     repo = "fastcore";
+     tag = version;
+-    hash = "sha256-slUOh7KBVJ11NqsAR7yC+4Tyqxy3Yq6f9OTlQesJ608=";
++    hash = "sha256-GoOddw2kxOMqmV6m8E6vWdpFLyGGkooMtgE1WTAWm7U=";
+   };
  
-         LockPersonality = true;
-         PrivateDevices = true;
-@@ -151,6 +162,9 @@ in
-         ${lib.optionalString (cfg.passwordFile != null) ''
-           export PHOTOPRISM_ADMIN_PASSWORD_FILE=$CREDENTIALS_DIRECTORY/PHOTOPRISM_ADMIN_PASSWORD_FILE
-         ''}
-+        ${lib.optionalString (cfg.databasePasswordFile != null) ''
-+          export PHOTOPRISM_DATABASE_PASSWORD=$(cat "$CREDENTIALS_DIRECTORY/PHOTOPRISM_DATABASE_PASSWORD")
-+        ''}
-         exec ${cfg.package}/bin/photoprism migrations run -f
-       '';
- 
-@@ -158,6 +172,9 @@ in
-         ${lib.optionalString (cfg.passwordFile != null) ''
-           export PHOTOPRISM_ADMIN_PASSWORD_FILE=$CREDENTIALS_DIRECTORY/PHOTOPRISM_ADMIN_PASSWORD_FILE
-         ''}
-+        ${lib.optionalString (cfg.databasePasswordFile != null) ''
-+          export PHOTOPRISM_DATABASE_PASSWORD=$(cat "$CREDENTIALS_DIRECTORY/PHOTOPRISM_DATABASE_PASSWORD")
-+        ''}
-         exec ${cfg.package}/bin/photoprism start
-       '';
-     };
+   build-system = [ setuptools ];

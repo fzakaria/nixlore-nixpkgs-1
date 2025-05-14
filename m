@@ -1,15 +1,23 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canto-curses: Fix build failure using patch from arch
-Date: Wed, 14 May 2025 11:51:30 +0000
-Message-ID: <405639.c2879910484@nixpkgs.nixlore.dev>
-In-Reply-To: <405639@nixpkgs.nixlore.dev>
-References: <405639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: use named CUDA versions and CUDA version utilities
+Date: Wed, 14 May 2025 12:33:05 +0000
+Message-ID: <405664.rc2088831883@nixpkgs.nixlore.dev>
+In-Reply-To: <405664.rc2083574734@nixpkgs.nixlore.dev>
+References: <405664@nixpkgs.nixlore.dev> <405664.rc2083574734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405639#issuecomment-2879910484
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405664#discussion_r2088831883
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @RasmusRendal and @phaer! Much appreciated :beers:
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -149,7 +149,7 @@ let
+>    ];
+>  
+>    cudatoolkitDevMerged = symlinkJoin {
+> -    name = "cuda-${cudaPackages.cudaVersion}-dev-merged";
+> +    name = "cuda-${cudaPackages.cudaMajorMinorVersion}-dev-merged";
+
+Is `cudaVersion` guaranteed to be major.minor, or is that just a coincidence

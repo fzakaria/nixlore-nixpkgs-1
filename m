@@ -1,53 +1,30 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newlib: Apply patch to fix targeting MIPS
-Date: Wed, 14 May 2025 19:24:27 +0000
-Message-ID: <407132.patch.fc85657b10bb@nixpkgs.nixlore.dev>
-In-Reply-To: <407132@nixpkgs.nixlore.dev>
-References: <407132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laze: init at 0.1.35
+Date: Wed, 14 May 2025 19:25:06 +0000
+Message-ID: <407088.rc2089592223@nixpkgs.nixlore.dev>
+In-Reply-To: <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
+References: <407088@nixpkgs.nixlore.dev> <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407132/commits/fc85657b10bb9647c4f25407c9198d9ae464f4cc
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407088#discussion_r2089592223
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/newlib/default.nix | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/la/laze/package.nix b/pkgs/by-name/la/laze/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-xiJz+JEF5feytwYgml+mfrarmLPntKbxCAQQvBnwAkI=";
+> +
+> +  meta = with lib; {
+> +    description = "A fast, declarative meta build system for C/C++/Rust projects, based on Ninja, designed to handle large build matrices of highly modular projects.";
+> +    homepage = "https://github.com/kaspar030/laze";
 
-diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
-index 25eacc38f009..50d41e21e31c 100644
---- a/pkgs/development/misc/newlib/default.nix
-+++ b/pkgs/development/misc/newlib/default.nix
-@@ -20,14 +20,22 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-M/EmBeAFSWWZbCXBOCs+RjsK+ReZAB9buMBjDy7IyFI=";
-   };
- 
--  patches = lib.optionals nanoizeNewlib [
--    # https://bugs.gentoo.org/723756
--    (fetchpatch {
--      name = "newlib-3.3.0-no-nano-cxx.patch";
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/newlib/files/newlib-3.3.0-no-nano-cxx.patch?id=9ee5a1cd6f8da6d084b93b3dbd2e8022a147cfbf";
--      sha256 = "sha256-S3mf7vwrzSMWZIGE+d61UDH+/SK/ao1hTPee1sElgco=";
--    })
--  ];
-+  patches =
-+    [
-+      (fetchpatch {
-+        name = "0001-newlib-Fix-mips-libgloss-support.patch";
-+        url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=8a8fb570d7c5310a03a34b3dd6f9f8bb35ee9f40";
-+        hash = "sha256-hWS/X0jf/ZFXIR39NvNDVhkR8F81k9UWpsqDhZFxO5o=";
-+      })
-+    ]
-+    ++ lib.optionals nanoizeNewlib [
-+      # https://bugs.gentoo.org/723756
-+      (fetchpatch {
-+        name = "newlib-3.3.0-no-nano-cxx.patch";
-+        url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/newlib/files/newlib-3.3.0-no-nano-cxx.patch?id=9ee5a1cd6f8da6d084b93b3dbd2e8022a147cfbf";
-+        sha256 = "sha256-S3mf7vwrzSMWZIGE+d61UDH+/SK/ao1hTPee1sElgco=";
-+      })
-+    ];
- 
-   depsBuildBuild = [
-     buildPackages.stdenv.cc
+```suggestion
+    homepage = "https://github.com/kaspar030/laze";
+    changelog = "https://github.com/kaspar030/laze/blob/${finalAttrs.version}/CHANGELOG.md";
+```

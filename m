@@ -1,65 +1,25 @@
-From: "Berk D. Demir" <bdd@mindcast.org>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 8.10.75 -> 8.10.76
-Date: Wed, 14 May 2025 04:05:00 +0000
-Message-ID: <406929.patch.2d29806d306d@nixpkgs.nixlore.dev>
-In-Reply-To: <406929@nixpkgs.nixlore.dev>
-References: <406929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] perlPackages: unbreak packages that no longer seem to be broken
+Date: Wed, 14 May 2025 04:06:25 +0000
+Message-ID: <406708.c2878591502@nixpkgs.nixlore.dev>
+In-Reply-To: <406708@nixpkgs.nixlore.dev>
+References: <406708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406929/commits/2d29806d306d7a28a7109e5337c390b90cdfa5c2
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406708#issuecomment-2878591502
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_1/_1password-gui/sources.json  | 16 ++++++++--------
- pkgs/by-name/_1/_1password-gui/versions.json |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+> @doronbehar, yeah it's lame. I wish `nixpkgs-review` would build all unbroken packages and their dependencies (or at least provide an option for doing so), but alas it does not.
 
-diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
-index 21a56a04a856..072a76f730b0 100644
---- a/pkgs/by-name/_1/_1password-gui/sources.json
-+++ b/pkgs/by-name/_1/_1password-gui/sources.json
-@@ -1,20 +1,20 @@
- {
-   "stable": {
-     "x86_64-linux": {
--      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.75.x64.tar.gz",
--      "hash": "sha256-HCVTOWRRCyQK0ZoLyxa2QmDE13ZBkK0rgyNGkBjqJlk="
-+      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.76.x64.tar.gz",
-+      "hash": "sha256-vEbmZP0WQ0Ha92V/owFKtxavahWMpV73vRiflZ1dpzQ="
-     },
-     "aarch64-linux": {
--      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.75.arm64.tar.gz",
--      "hash": "sha256-2Ro04Ky6rs5NBmcdmVpat0dZsHux2YYQFHqW50AMk8s="
-+      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.76.arm64.tar.gz",
-+      "hash": "sha256-4GHFLlpThIJ5oAVgwXUAy4Gb0569RLXK1kdLErOr6j8="
-     },
-     "x86_64-darwin": {
--      "url": "https://downloads.1password.com/mac/1Password-8.10.75-x86_64.zip",
--      "hash": "sha256-ymYDF/4o4MKbqPumIv0+CJAHQH/JL1j+1FYMT8ddQJs="
-+      "url": "https://downloads.1password.com/mac/1Password-8.10.76-x86_64.zip",
-+      "hash": "sha256-hAIVQ7QVpZzQqW5ikCjp6HsskQWH5bbzM85DNyY0hFQ="
-     },
-     "aarch64-darwin": {
--      "url": "https://downloads.1password.com/mac/1Password-8.10.75-aarch64.zip",
--      "hash": "sha256-3YRsZPgHzNVkoc41q+RWwrO9Yz8v8Owhcvpn0aQk5Gg="
-+      "url": "https://downloads.1password.com/mac/1Password-8.10.76-aarch64.zip",
-+      "hash": "sha256-jfdtLBsd1IvntJHZOJ0pxIrwjIUOcG3thfyjTMNIMK4="
-     }
-   },
-   "beta": {
-diff --git a/pkgs/by-name/_1/_1password-gui/versions.json b/pkgs/by-name/_1/_1password-gui/versions.json
-index e7e7405d7283..93f47b2a9435 100644
---- a/pkgs/by-name/_1/_1password-gui/versions.json
-+++ b/pkgs/by-name/_1/_1password-gui/versions.json
-@@ -1,6 +1,6 @@
- {
--  "stable-linux": "8.10.75",
--  "stable-darwin": "8.10.75",
-+  "stable-linux": "8.10.76",
-+  "stable-darwin": "8.10.76",
-   "beta-linux":"8.10.76-32.BETA",
-   "beta-darwin": "8.10.76-32.BETA"
- }
+I don't think this is nixpkgs-review's fault - it just grabs the list of changed outputs from the CI artifacts... The question is, why does the GH actions don't detect these changes - something that is also apparent when looking at the commits it gives the PR. I posted this question on the tracking issue for the ofborg -> GH CI thread.
+
+However, we might be able to trigger ofborg to automatically build all of these attributes if you'd change the `perlPackages` commits' titles' prefix, to `perl540Packages` - similarly to the common mistake of `python3Packages` v.s `python312Packages`. However, I am not sure, since:
+
+https://github.com/NixOS/nixpkgs/blob/48f276a14f7ae44816ea5226d203787644fa1aeb/pkgs/top-level/all-packages.nix#L10097-L10101
+
+Is not very analogous to these:
+
+https://github.com/NixOS/nixpkgs/blob/48f276a14f7ae44816ea5226d203787644fa1aeb/pkgs/top-level/all-packages.nix#L6571-L6572

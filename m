@@ -1,37 +1,38 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] linuxPackages.nvidiaPackages.vulkan_beta: 570.123.11 -> 570.123.14
-Date: Wed, 14 May 2025 10:24:35 +0000
-Message-ID: <406990.patch.fdb8f984665d@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] bootdev-cli: 1.19.0 -> 1.19.1
+Date: Wed, 14 May 2025 10:24:36 +0000
+Message-ID: <406990.patch.9d03adc881d0@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/fdb8f984665d51589734b76ba75602ab5862eebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/9d03adc881d05e25c7bcf0fa554477d59942c586
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bo/bootdev-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index a234b6d99284..30e9884ddac8 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -102,11 +102,11 @@ rec {
-   # Vulkan developer beta driver
-   # See here for more information: https://developer.nvidia.com/vulkan-driver
-   vulkan_beta = generic rec {
--    version = "570.123.11";
-+    version = "570.123.14";
-     persistencedVersion = "550.142";
-     settingsVersion = "550.142";
--    sha256_64bit = "sha256-dExyTF5MFD9+fn/k67Yj70Gm/o3VF58SzlAd7tOmmQ4=";
--    openSha256 = "sha256-935LHP/khklap5EwBPjO9+C+acv9FhuWx21Csno5lBo=";
-+    sha256_64bit = "sha256-Tkh/zjv2G4v5TV0VkR2urQiCNPYruVdNm0qXFQ7yAqk=";
-+    openSha256 = "sha256-1The9ceUuj0VuUshQw/gRRHzKbt+PrIlmWth2qkNIkg=";
-     settingsSha256 = "sha256-Wk6IlVvs23cB4s0aMeZzSvbOQqB1RnxGMv3HkKBoIgY=";
-     persistencedSha256 = "sha256-yQFrVk4i2dwReN0XoplkJ++iA1WFhnIkP7ns4ORmkFA=";
-     url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
+index a798a8854916..780f40250026 100644
+--- a/pkgs/by-name/bo/bootdev-cli/package.nix
++++ b/pkgs/by-name/bo/bootdev-cli/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule rec {
+   pname = "bootdev-cli";
+-  version = "1.19.0";
++  version = "1.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bootdotdev";
+     repo = "bootdev";
+     tag = "v${version}";
+-    hash = "sha256-5S4XjqajX1Y9XKxfWFDeFVC2d14/C9fo6zytbwXuW7E=";
++    hash = "sha256-cAVCTA4SZdD3QVgbSbha860fExq1swWnJjpWKpfHP2Q=";
+   };
+ 
+   vendorHash = "sha256-jhRoPXgfntDauInD+F7koCaJlX4XDj+jQSe/uEEYIMM=";

@@ -1,33 +1,29 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.19.1 -> 20.19.2
-Date: Wed, 14 May 2025 21:42:44 +0000
-Message-ID: <407175.patch.2e14cbb3d844@nixpkgs.nixlore.dev>
-In-Reply-To: <407175@nixpkgs.nixlore.dev>
-References: <407175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] {SDL2_classic, sdl2-compat}: add passthru.sdlLibs
+Date: Wed, 14 May 2025 21:43:37 +0000
+Message-ID: <407174.rc2089797996@nixpkgs.nixlore.dev>
+In-Reply-To: <407174.patch.e5abe98245d0@nixpkgs.nixlore.dev>
+References: <407174@nixpkgs.nixlore.dev> <407174.patch.e5abe98245d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407175/commits/2e14cbb3d8448aa51d9a8e7b511e2bf1419b2582
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407174#discussion_r2089797996
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sd/SDL2_classic_image/package.nix b/pkgs/by-name/sd/SDL2_classic_image/package.nix
+> @@ -1,13 +1,5 @@
+> [...]
+> -(SDL2_image.override {
+> -  SDL2 = SDL2_classic;
+> -  inherit enableSTB;
+> -}).overrideAttrs
+> -  {
+> -    pname = "SDL2_classic_image";
+> -  }
+> +if enableSTB == null then SDL2_classic.sdlLibs.SDL2_image else SDL2_classic.sdlLibs.SDL2_image.override { }
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index a9ba7efe7ae5..d5c93f3bb3c2 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -18,8 +18,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.19.1";
--  sha256 = "5587b23e907d0c7af2ea8a8deb33ec50010453b46dbb3df5987c5678eee5ed51";
-+  version = "20.19.2";
-+  sha256 = "4a7ff611d5180f4e420204fa6f22f9f9deb2ac5e98619dd9a4de87edf5b03b6e";
-   patches = [
-     ./configure-emulator.patch
-     ./configure-armv6-vfpv2.patch
+```suggestion
+if enableSTB == null then SDL2_classic.sdlLibs.SDL2_image else SDL2_classic.sdlLibs.SDL2_image.override { inherit enableSTB; }
+```

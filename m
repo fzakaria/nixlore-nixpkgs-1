@@ -1,22 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.49.0 -> 0.51.0
-Date: Wed, 14 May 2025 17:58:23 +0000
-Message-ID: <407079.rc2089467073@nixpkgs.nixlore.dev>
-In-Reply-To: <407079.rc2089432204@nixpkgs.nixlore.dev>
-References: <407079@nixpkgs.nixlore.dev> <407079.rc2089432204@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 17:59:06 +0000
+Message-ID: <407079.c2881081985@nixpkgs.nixlore.dev>
+In-Reply-To: <407079@nixpkgs.nixlore.dev>
+References: <407079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079#discussion_r2089467073
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079#issuecomment-2881081985
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-> @@ -87,11 +90,14 @@ buildPythonPackage rec {
->      "ignore::DeprecationWarning"
->    ];
->  
-> -  meta = with lib; {
+> Is there any guideline for this…
 
-It does feel wierd, yet it seems to be a common pattern: ~2400 instances of `lib.maintainers.` v. 9400 instances of `lib.maintainers;`. I normally drop the `with` for a single maintainer entry but not multiples.
+There are guidelines [here](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions), but you’re right that some reviewers don’t follow them.
+
+I try to reduce diff noise as much as possible per commit so things are easier to review.

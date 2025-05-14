@@ -1,29 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sklearn-deap: mark as broken
-Date: Wed, 14 May 2025 23:33:21 +0000
-Message-ID: <407199.patch.d0858d8c5861@nixpkgs.nixlore.dev>
-In-Reply-To: <407199@nixpkgs.nixlore.dev>
-References: <407199@nixpkgs.nixlore.dev>
+Subject: Package Request: dwsim
+Date: Wed, 14 May 2025 23:33:57 +0000
+Message-ID: <407200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407199/commits/d0858d8c586111033bef6372dcfe6bff8b2082dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407200
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sklearn-deap/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+DWSIM is a Steady-State and Dynamic Sequential Modular Chemical Process Simulator for Windows, Linux and macOS.
 
-diff --git a/pkgs/development/python-modules/sklearn-deap/default.nix b/pkgs/development/python-modules/sklearn-deap/default.nix
-index 00d5dd7a784e..7de79db3f8b1 100644
---- a/pkgs/development/python-modules/sklearn-deap/default.nix
-+++ b/pkgs/development/python-modules/sklearn-deap/default.nix
-@@ -51,5 +51,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/rsteca/sklearn-deap";
-     license = licenses.mit;
-     maintainers = with maintainers; [ psyanticy ];
-+    broken = true; # incompatible with scikit-learn >= 1.6
-   };
- }
+This would be the first chemical process simulator package to be added to nixpkgs.
+
+You can find the repo here: https://github.com/DanWBR/dwsim
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407200

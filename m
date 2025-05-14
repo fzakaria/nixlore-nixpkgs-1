@@ -1,90 +1,60 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "cccslater" <cccslater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {ungoogled-,}chromium,chromedriver: 136.0.7103.92 -> 136.0.7103.113
-Date: Wed, 14 May 2025 23:08:30 +0000
-Message-ID: <407085.c2881792230@nixpkgs.nixlore.dev>
-In-Reply-To: <407085@nixpkgs.nixlore.dev>
-References: <407085@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_simp1e-cursors_20221103.2_=E2=86=92_20230817?=
+Date: Wed, 14 May 2025 23:08:57 +0000
+Message-ID: <407194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407085#issuecomment-2881792230
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407194
+X-GitHub-Login: cccslater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 407085`
+### Package name
+
+simp1e-cursors
+
+### Upstream version
+
+20230817
+
+### Nixpkgs version
+
+20221103.2
+
+### Changelog
+
+https://www.pling.com/p/1932768
+
+### Additional context
+
+The shadow bleeds and I'd like to see if updating fixes it
+
+### Notify maintainers
+
+@natto1784 
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 8 packages marked as broken and skipped:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- archivebox
-- archivebox.dist
-- froide
-- froide-govplan
-- froide-govplan.dist
-- froide.dist
-- python312Packages.froide
-- python312Packages.froide.dist
 
-  :white_check_mark: 47 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- percollate
-- pinnwand
-- pinnwand.dist
-- playwright-test
-- puppeteer-cli
-- python312Packages.django-filingcabinet
-- python312Packages.django-filingcabinet.dist
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
-- python312Packages.pytest-playwright
-- python312Packages.pytest-playwright.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
-- python313Packages.django-filingcabinet
-- python313Packages.django-filingcabinet.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.pytest-playwright
-- python313Packages.pytest-playwright.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- undetected-chromedriver
-- vhs
-- wayback
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-~~~bash
-# nix-build -A nixosTests.chromium --system x86_64-linux
-/nix/store/jcpilhmndmbgk8k85yhjddw88s6q3llj-vm-test-run-chromium-stable
-# nix-build -A nixosTests.chromium --system aarch64-linux
-/nix/store/cx3a1w2shva67ff0hm2m9qfcdgcnfcj0-vm-test-run-chromium-stable
-~~~
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407194

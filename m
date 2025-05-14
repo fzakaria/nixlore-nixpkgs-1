@@ -1,17 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk4: Fails to cross compile
-Date: Wed, 14 May 2025 03:59:53 +0000
-Message-ID: <406813.c2878584138@nixpkgs.nixlore.dev>
-In-Reply-To: <406813@nixpkgs.nixlore.dev>
-References: <406813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.107 -> 0.2.109
+Date: Wed, 14 May 2025 04:00:28 +0000
+Message-ID: <406833.merged.1747195228@nixpkgs.nixlore.dev>
+In-Reply-To: <406833@nixpkgs.nixlore.dev>
+References: <406833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406813#issuecomment-2878584138
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406833
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered a similar failure listed here https://github.com/NixOS/nixpkgs/issues/400479. the zint issue specifically starting here https://github.com/NixOS/nixpkgs/issues/400479#issuecomment-2875433215.
-
-It appears that the build failure for cross-compiled is fixed on staging-next. However, this does not address the real issue that these seemingly odd dependencies have recently been introduced.
+Merged into master as f9408353acbf050bcfa74819f51d88db24733e87.

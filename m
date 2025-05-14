@@ -1,55 +1,15 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alexandria: use cargoRoot instead of sourceRoot to avoid hacks
-Date: Wed, 14 May 2025 18:41:20 +0000
-Message-ID: <407107.patch.eca64935f24b@nixpkgs.nixlore.dev>
-In-Reply-To: <407107@nixpkgs.nixlore.dev>
-References: <407107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 12.1.4 -> 12.1.5
+Date: Wed, 14 May 2025 18:41:34 +0000
+Message-ID: <407064.merged.1747248094@nixpkgs.nixlore.dev>
+In-Reply-To: <407064@nixpkgs.nixlore.dev>
+References: <407064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407107/commits/eca64935f24bdeac849dc6acc10310376ebb5a70
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407064
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alexandria/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/al/alexandria/package.nix b/pkgs/by-name/al/alexandria/package.nix
-index a97efd139000..345f66c6470a 100644
---- a/pkgs/by-name/al/alexandria/package.nix
-+++ b/pkgs/by-name/al/alexandria/package.nix
-@@ -27,16 +27,14 @@ rustPlatform.buildRustPackage rec {
-     fetchSubmodules = true;
-   };
- 
--  prePatch = ''
--    chmod +w .. # make sure that /build/source is writeable
--  '';
--
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    sourceRoot = "${src.name}";
-     hash = "sha256-6r9bEY7e1Eef/0/CJ26ITpFJcCVUEKLrFx+TNEomLPE=";
-   };
- 
-+  cargoRoot = "src-tauri";
-+  buildAndTestSubdir = "src-tauri";
-+
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-VX/G4dF9DhlGfifp4xf9xkXli7BHFtKY2+HaMHqqPiA=";
- 
-@@ -61,12 +59,6 @@ rustPlatform.buildRustPackage rec {
-     libappindicator-gtk3
-   ];
- 
--  npmRoot = "..";
--
--  sourceRoot = "${src.name}/src-tauri";
--
--  buildAndTestDir = ".";
--
-   meta = {
-     homepage = "https://github.com/btpf/Alexandria";
-     changelog = "https://github.com/btpf/Alexandria/releases/tag/v${version}";
+Merged into master as 95c58e9d80b7d3539f363a1f395090ae638a66eb.

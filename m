@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumphfdl: init at 1.6.1
-Date: Wed, 14 May 2025 11:54:45 +0000
-Message-ID: <402475.merged.1747223685@nixpkgs.nixlore.dev>
-In-Reply-To: <402475@nixpkgs.nixlore.dev>
-References: <402475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Wed, 14 May 2025 12:49:43 +0000
+Message-ID: <402198.rc2088866066@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.rc2086272290@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.rc2086272290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402475
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2088866066
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18e02cf489d50864953e34e4cc769c5f5dc17c26.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -511,7 +511,7 @@ let
+>          DRM_AMD_DC_DCN = lib.mkIf (with stdenv.hostPlatform; isx86 || isPower64) (
+>            whenBetween "5.11" "6.4" yes
+>          );
+> -        DRM_AMD_DC_FP = whenAtLeast "6.4" yes;
+> +        DRM_AMD_DC_FP = lib.mkIf (!stdenv.cc.isClang) (whenAtLeast "6.4" yes);
+
+`pkgsLLVM.linux.configfile` at build time

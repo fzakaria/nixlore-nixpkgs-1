@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.29.0 -> 1.30.0
-Date: Wed, 14 May 2025 18:56:07 +0000
-Message-ID: <407105.c2881223391@nixpkgs.nixlore.dev>
-In-Reply-To: <407105@nixpkgs.nixlore.dev>
-References: <407105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.fastcore: 1.8.1 -> 1.8.2
+Date: Wed, 14 May 2025 18:56:12 +0000
+Message-ID: <407101.c2881223597@nixpkgs.nixlore.dev>
+In-Reply-To: <407101@nixpkgs.nixlore.dev>
+References: <407101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407105#issuecomment-2881223391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407101#issuecomment-2881223597
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,34 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 407105`
+Command: `nixpkgs-review pr 407101`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 24 packages built:
 
-- authentik
-- prowler
-- prowler.dist
-- python312Packages.msgraph-sdk
-- python312Packages.msgraph-sdk.dist
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-sdk.dist
+- ghdorker
+- ghdorker.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+- python313Packages.execnb
+- python313Packages.execnb.dist
+- python313Packages.fastcore
+- python313Packages.fastcore.dist
+- python313Packages.fastdownload
+- python313Packages.fastdownload.dist
+- python313Packages.ghapi
+- python313Packages.ghapi.dist
+- python313Packages.nbdev
+- python313Packages.nbdev.dist

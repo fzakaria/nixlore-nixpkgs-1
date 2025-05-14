@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocache: disable testing on Darwin due to redisTestHook not connecting
-Date: Wed, 14 May 2025 21:46:31 +0000
-Message-ID: <406045.c2881660168@nixpkgs.nixlore.dev>
-In-Reply-To: <406045@nixpkgs.nixlore.dev>
-References: <406045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 7.9.0 -> 8.0.1
+Date: Wed, 14 May 2025 22:00:28 +0000
+Message-ID: <405753.c2881685601@nixpkgs.nixlore.dev>
+In-Reply-To: <405753@nixpkgs.nixlore.dev>
+References: <405753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406045#issuecomment-2881660168
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405753#issuecomment-2881685601
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I get a lot of `Could not connect to Valkey at /private/tmp/nix-build-python3.13-aiocache-0.12.3.drv-0/run/redis.sock: No such file or directory` on macos 12 x86_64 during the `pytestCheckPhase` which eventually hangs.
+> I think the doc fetching needs to be patched
 
-Well $BADWORD, it's happening consistently on *any* python package that is built with python3.13 on Darwin and which uses `redisTestHook`. This hangs as soon as it tries to start redis and fails to connect.
+That error message is referring to a different python version than on my machine. Can you check the directory structure of the result from `nix build .#python3Packages.pysdl3`? There should be `sdl3/__doc__.py` in the relevant site-packages. If the rest of the .py files are in a different place that would explain this error and it would mean I messed up the paths in `postInstall`.

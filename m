@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeditor: 2.8.6 -> 2.8.9
-Date: Wed, 14 May 2025 03:23:45 +0000
-Message-ID: <406917.c2878519678@nixpkgs.nixlore.dev>
-In-Reply-To: <406917@nixpkgs.nixlore.dev>
-References: <406917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.14.7 -> 0.15.0
+Date: Wed, 14 May 2025 03:24:07 +0000
+Message-ID: <406913.merged.1747193047@nixpkgs.nixlore.dev>
+In-Reply-To: <406913@nixpkgs.nixlore.dev>
+References: <406913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406917#issuecomment-2878519678
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406913
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 7c7342b96a006d2fa2da29c40136f1a33ca3be56.

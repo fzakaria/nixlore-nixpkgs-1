@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.185.15
-Date: Wed, 14 May 2025 15:37:51 +0000
-Message-ID: <404938.closed.1747237071@nixpkgs.nixlore.dev>
-In-Reply-To: <404938@nixpkgs.nixlore.dev>
-References: <404938@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.system-fileio
+Date: Wed, 14 May 2025 16:04:17 +0000
+Message-ID: <404867.c2880784708@nixpkgs.nixlore.dev>
+In-Reply-To: <404867@nixpkgs.nixlore.dev>
+References: <404867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404938
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404867#issuecomment-2880784708
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#407043

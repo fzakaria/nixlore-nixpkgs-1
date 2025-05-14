@@ -1,45 +1,60 @@
-From: "samhatter" <samhatter@users.noreply.github.com>
+From: "samhatter" <sammyvincent2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plex-desktop: adding StartupWMClass to .desktop file
-Date: Wed, 14 May 2025 20:11:33 +0000
-Message-ID: <407151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plex-desktop: adding StartupWMClass to .desktop file
+Date: Wed, 14 May 2025 20:11:34 +0000
+Message-ID: <407151.patch.cf0b15a4b6c4@nixpkgs.nixlore.dev>
+In-Reply-To: <407151@nixpkgs.nixlore.dev>
+References: <407151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407151/commits/cf0b15a4b6c4bcebffa7ee2309d8126a1a089ea7
 X-GitHub-Login: samhatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plex-desktop/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407151
-base-commit: 9aa62c76f971db0f436e1bc2b407db8990d79cae
+diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
+index 6dae4b0a9212..aa415c458fb5 100644
+--- a/pkgs/by-name/pl/plex-desktop/package.nix
++++ b/pkgs/by-name/pl/plex-desktop/package.nix
+@@ -13,6 +13,7 @@
+   libva,
+   libxkbcommon,
+   libxml2_13,
++  makeDesktopItem,
+   makeShellWrapper,
+   minizip,
+   nss,
+@@ -40,6 +41,15 @@ let
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "plex-desktop";
+   };
++  desktopItem = makeDesktopItem {
++    name = "plex-desktop";
++    desktopName = "Plex";
++    exec = "plex-desktop";
++    icon = "${plex-desktop}/meta/gui/icon.png";
++    terminal = false;
++    categories = [ "AudioVideo" ];
++    startupWMClass = "Plex";
++  };
+   plex-desktop = stdenv.mkDerivation {
+     inherit pname version meta;
+ 
+@@ -133,11 +143,8 @@ buildFHSEnv {
+ 
+   extraInstallCommands = ''
+     mkdir -p $out/share/applications $out/share/icons/hicolor/scalable/apps
+-    install -m 444 -D ${plex-desktop}/meta/gui/plex-desktop.desktop $out/share/applications/plex-desktop.desktop
+-    substituteInPlace $out/share/applications/plex-desktop.desktop \
+-      --replace-fail \
+-      'Icon=''${SNAP}/meta/gui/icon.png' \
+-      'Icon=${plex-desktop}/meta/gui/icon.png'
++    install -m 444 -D ${desktopItem}/share/applications/plex-desktop.desktop $out/share/applications/plex-desktop.desktop
++    install -m 444 -D ${plex-desktop}/meta/gui/icon.png $out/share/icons/hicolor/scalable/apps/plex-desktop.png
+   '';
+ 
+   runScript = writeShellScript "plex-desktop.sh" ''

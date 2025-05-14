@@ -1,45 +1,46 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.pygame-ce: use 'sdlLibs' from SDL2 package to prevent mismatched dependencies
-Date: Wed, 14 May 2025 21:38:43 +0000
-Message-ID: <407174.patch.3d0a70d87f31@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] moonlight-qt: build against sdl2-compat
+Date: Wed, 14 May 2025 21:38:44 +0000
+Message-ID: <407174.patch.86959cd81486@nixpkgs.nixlore.dev>
 In-Reply-To: <407174@nixpkgs.nixlore.dev>
 References: <407174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407174/commits/3d0a70d87f3189c0509c69b20676f3abc489adce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407174/commits/86959cd8148627c7b3b5b8114ad6877293400ac7
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+sdl3 is build with drm enabled by default, which means building things
+that depend on drm through sdl2-compat should just work.
 ---
- pkgs/development/python-modules/pygame-ce/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/mo/moonlight-qt/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
-index 3df97d3af92d..d333063289c7 100644
---- a/pkgs/development/python-modules/pygame-ce/default.nix
-+++ b/pkgs/development/python-modules/pygame-ce/default.nix
-@@ -19,9 +19,6 @@
-   libX11,
-   portmidi,
-   SDL2_classic,
--  SDL2_classic_image,
--  SDL2_classic_mixer,
+diff --git a/pkgs/by-name/mo/moonlight-qt/package.nix b/pkgs/by-name/mo/moonlight-qt/package.nix
+index 2a30e68918aa..f04b26f5d82e 100644
+--- a/pkgs/by-name/mo/moonlight-qt/package.nix
++++ b/pkgs/by-name/mo/moonlight-qt/package.nix
+@@ -6,8 +6,8 @@
+   qt6,
+   pkg-config,
+   vulkan-headers,
+-  SDL2_classic,
 -  SDL2_classic_ttf,
-   numpy,
++  SDL2,
++  SDL2_ttf,
+   ffmpeg,
+   libopus,
+   libplacebo,
+@@ -51,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   pygame-gui,
-@@ -99,9 +96,9 @@ buildPythonPackage rec {
-     libpng
-     portmidi
-     SDL2_classic
--    (SDL2_classic_image.override { enableSTB = false; })
--    SDL2_classic_mixer
--    SDL2_classic_ttf
-+    (SDL2_classic.sdlLibs.SDL2_image.override { enableSTB = false; })
-+    SDL2_classic.sdlLibs.SDL2_mixer
-+    SDL2_classic.sdlLibs.SDL2_ttf
-   ];
- 
-   nativeCheckInputs = [
+   buildInputs =
+     [
+-      (SDL2_classic.override { drmSupport = stdenv.hostPlatform.isLinux; })
+-      SDL2_classic_ttf
++      SDL2
++      SDL2_ttf
+       ffmpeg
+       libopus
+       libplacebo

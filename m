@@ -1,22 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Emman-pip" <Emman-pip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from PCRE to PCRE2
-Date: Sun, 11 May 2025 10:24:23 +0000
-Message-ID: <356387.c2869673948@nixpkgs.nixlore.dev>
-In-Reply-To: <356387@nixpkgs.nixlore.dev>
-References: <356387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ciscoPacketTracer8: fix script modules
+Date: Wed, 14 May 2025 14:36:52 +0000
+Message-ID: <356289.c2880491902@nixpkgs.nixlore.dev>
+In-Reply-To: <356289@nixpkgs.nixlore.dev>
+References: <356289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-2869673948
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289#issuecomment-2880491902
+X-GitHub-Login: Emman-pip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-on  main [!] is 📦 v0.1.0 via 🐍 v3.12.10 via 🦀  in bash
-nix-closure-thingy ❯ ./closure.py pcre16
-
-on  main [!] is 📦 v0.1.0 via 🐍 v3.12.10 via 🦀  in bash
-nix-closure-thingy ❯
-```
-Comes back with no rev deps, seems droppable to me
+Hey there. I'm new to nixos and is currently facing an error in ciscoPacketTracer8 - "Required Script Modules do not appear to be running. Please reinstall Cisco Packet Tracer." - at startup. May I know how i should address it? I am running NixOS in qemu. I really want to install it on my main machine, but then I need packettracer for my classes.

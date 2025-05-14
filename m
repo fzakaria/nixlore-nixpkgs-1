@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeditor: 2.8.6 -> 2.8.9
-Date: Wed, 14 May 2025 03:24:24 +0000
-Message-ID: <406917.c2878520287@nixpkgs.nixlore.dev>
-In-Reply-To: <406917@nixpkgs.nixlore.dev>
-References: <406917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termius: 9.19.1 -> 9.19.4
+Date: Wed, 14 May 2025 03:25:39 +0000
+Message-ID: <406613.c2878521657@nixpkgs.nixlore.dev>
+In-Reply-To: <406613@nixpkgs.nixlore.dev>
+References: <406613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406917#issuecomment-2878520287
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406613#issuecomment-2878521657
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-406917-to-release-24.11 origin/release-24.11
-cd .worktree/backport-406917-to-release-24.11
-git switch --create backport-406917-to-release-24.11
-git cherry-pick -x d0b7c0cddabb6933a5f1de8cd5ccf34079f24216
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406613`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termius

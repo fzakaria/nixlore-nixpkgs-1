@@ -1,19 +1,27 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinx-markdown-builder: fix tests
-Date: Wed, 14 May 2025 20:04:35 +0000
-Message-ID: <407141.r2841369153@nixpkgs.nixlore.dev>
-In-Reply-To: <407141@nixpkgs.nixlore.dev>
-References: <407141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tftui: accept posthog 4
+Date: Wed, 14 May 2025 20:05:16 +0000
+Message-ID: <407112.c2881417383@nixpkgs.nixlore.dev>
+In-Reply-To: <407112@nixpkgs.nixlore.dev>
+References: <407112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407141#pullrequestreview-2841369153
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#issuecomment-2881417383
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds fine on NixOS, LGTM.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Erethon <Erethon@users.noreply.github.com>
+Command: `nixpkgs-review pr 407112`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tftui
+- tftui.dist

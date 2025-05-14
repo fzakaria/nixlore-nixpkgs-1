@@ -1,17 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update license
-Date: Tue, 13 May 2025 08:59:45 +0000
-Message-ID: <385857.c2875627039@nixpkgs.nixlore.dev>
-In-Reply-To: <385857@nixpkgs.nixlore.dev>
-References: <385857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrayUtilities: init
+Date: Wed, 14 May 2025 20:08:25 +0000
+Message-ID: <385960.c2881424243@nixpkgs.nixlore.dev>
+In-Reply-To: <385960@nixpkgs.nixlore.dev>
+References: <385960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385857#issuecomment-2875627039
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#issuecomment-2881424243
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it allow applying `patchelf` and other tweaks?
+I see 3,6k new lines of code in 15 functions, of which 3 are used, so far. The other 12 are not, yet.
 
-I'm not a lawyer, so take everything I say with a grain of salt. I'm also based in the USA, so depending on where you live YMMV. Since `patchelf` only touches the RPATH of ELF binaries (and not the actual creative work, i.e. the machine code instructions), my understanding is that it's not modification of a copyrighted work and is therefore permissible. Also, this only really applies to the copyright stuff, the trademark stuff is in a much bigger gray area.
+I think such functions should be roughly introduced, when they are used in multiple places. And it would make review a lot easier, if they were introduced in pieces - together with changes actually using them.

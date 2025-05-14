@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sslh: 2.2.1 -> 2.2.3
-Date: Wed, 14 May 2025 15:55:58 +0000
-Message-ID: <407061.patch.92ebb8447093@nixpkgs.nixlore.dev>
-In-Reply-To: <407061@nixpkgs.nixlore.dev>
-References: <407061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-verge-rev: use cargo-tauri.hook, refactor
+Date: Wed, 14 May 2025 15:57:41 +0000
+Message-ID: <407062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407061/commits/92ebb8447093391f117aba66f65f0d1de2256a9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407062
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sslh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Things done:
+- rename `npm-hash` to `pnpm-hash` for correctness
+- remove the entire `webui` derivation
+  - we can just use the pnpm hook in the main derivation
+- use `cargoRoot` and `buildAndTestSubdir˙ instead of `sourceRoot`
+  - we could remove the workaround for the unreadable `.cargo` directory
+  - we can properly use the pnpm hook
+- use `cargo-tauri.hook`
+  - facilitates the installation of icons, .desktop files
+  - we have to disable the updater in the configs to successfully generate our files
+  - sidenote: I removed `rustPlatform.cargoSetupHook` because it is automatically included when using `buildRustPackage`
+- remove custom `desktopItems` definitions
+  - : the `desktopItems` in `unwrapped.nix` didn't even do anything because there was no `copyDesktopItems` used
+  - after using `cargo-tauri.hook` the `.desktop` file is now present in the unwrapped package, so the wrapped package no longer needs to define custom `desktopItems` because the `share` directory of the unwrapped package is copied into it
+  - note: the generated desktop file calls itself "Clash Verge" instead of "Clash Verge Rev"
+- use jq+sponge (from `moreutils`) to patch the tauri configs instead of using jq+mv
 
-diff --git a/pkgs/by-name/ss/sslh/package.nix b/pkgs/by-name/ss/sslh/package.nix
-index eb937f3ef823..0c70cbb07023 100644
---- a/pkgs/by-name/ss/sslh/package.nix
-+++ b/pkgs/by-name/ss/sslh/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sslh";
--  version = "2.2.1";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "yrutschle";
-     repo = "sslh";
-     rev = "v${version}";
--    hash = "sha256-AAGS7/mhlPRbZ6VazVA0wnKf3SrEB/AgF8HgeICwvx4=";
-+    hash = "sha256-SWkhTgJM6s89mgvJbqa+N75+0TYCvlEH1NQgaKjocFo=";
-   };
- 
-   postPatch = "patchShebangs *.sh";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407062
+base-commit: 863da33c927ad15a242d862e02d057d33c41bfb1

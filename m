@@ -1,31 +1,23 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler-mdb: init at 1.0.0
-Date: Wed, 14 May 2025 07:38:41 +0000
-Message-ID: <403322.rc2088280148@nixpkgs.nixlore.dev>
-In-Reply-To: <403322.patch.30eebcb427ed@nixpkgs.nixlore.dev>
-References: <403322@nixpkgs.nixlore.dev> <403322.patch.30eebcb427ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] temurin-{,jre-}bin-23: drop, open{jdk,jfx}23: drop
+Date: Wed, 14 May 2025 07:40:54 +0000
+Message-ID: <403247.rc2088283953@nixpkgs.nixlore.dev>
+In-Reply-To: <403247.patch.cfafc746eaf5@nixpkgs.nixlore.dev>
+References: <403247@nixpkgs.nixlore.dev> <403247.patch.cfafc746eaf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403322#discussion_r2088280148
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247#discussion_r2088283953
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taler-mdb/package.nix b/pkgs/by-name/ta/taler-mdb/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  pname = "taler-mdb";
-> +  version = "0.14.1";
-> +
-> +  src = fetchgit {
-> +    url = "https://git.taler.net/taler-mdb.git";
-> +    tag = "v${finalAttrs.version}";
-> +    # fatal: repository 'https://git.taler.net/docs.git/' not found
-> +    fetchSubmodules = false;
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1791,6 +1791,8 @@ mapAliases {
+>    temurin-bin-16 = throw "Temurin 16 has been removed as it has reached its end of life"; # Added 2024-08-01
+>    temurin-jre-bin-22 = throw "Temurin 22 has been removed as it has reached its end of life"; # Added 2024-09-24
+>    temurin-bin-22 = throw "Temurin 22 has been removed as it has reached its end of life"; # Added 2024-09-24
+> +  temurin-jre-bin-23 = throw "Temurin 23 has been removed as it has reached its end of life"; # Added 2025-05-01
+> +  temurin-bin-23 = throw "Temurin 23 has been removed as it has reached its end of life"; # Added 2025-05-01
 
-With the `1.0.0` update
-
-```suggestion
-    fetchSubmodules = true;
-```
+Probably we want these for jdk23 too

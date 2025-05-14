@@ -1,53 +1,47 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiocache: disable time-sensitive tests
-Date: Wed, 14 May 2025 22:55:44 +0000
-Message-ID: <407189.c2881776289@nixpkgs.nixlore.dev>
-In-Reply-To: <407189@nixpkgs.nixlore.dev>
-References: <407189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lomiri.lomiri-gallery-app: 3.1.0 -> 3.1.1
+Date: Wed, 14 May 2025 22:56:28 +0000
+Message-ID: <407191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407189#issuecomment-2881776289
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407191
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/v3.1.1/ChangeLog
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 407189`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 28 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- home-assistant-component-tests.permobil
-- immich-machine-learning
-- immich-machine-learning.dist
-- open-webui
-- open-webui.dist
-- python312Packages.aiocache
-- python312Packages.aiocache.dist
-- python312Packages.mypermobil
-- python312Packages.mypermobil.dist
-- python312Packages.swh-auth
-- python312Packages.swh-auth.dist
-- python312Packages.swh-scanner
-- python312Packages.swh-scanner.dist
-- python312Packages.swh-web-client
-- python312Packages.swh-web-client.dist
-- python313Packages.aiocache
-- python313Packages.aiocache.dist
-- python313Packages.mypermobil
-- python313Packages.mypermobil.dist
-- python313Packages.swh-auth
-- python313Packages.swh-auth.dist
-- python313Packages.swh-scanner
-- python313Packages.swh-scanner.dist
-- python313Packages.swh-web-client
-- python313Packages.swh-web-client.dist
-- swh
-- wapiti
-- wapiti.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407191
+base-commit: 09e52e12d4dbac8cfa8739929c63a10750be9f42

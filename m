@@ -1,27 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hmemcpy" <hmemcpy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Wed, 14 May 2025 06:24:30 +0000
-Message-ID: <406825.rc2088141441@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2088056341@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2088056341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sourcegraph amp cli: init at 0.0.17
+Date: Wed, 14 May 2025 06:26:40 +0000
+Message-ID: <406949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2088141441
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406949
+X-GitHub-Login: hmemcpy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/release-checks.nix b/ci/eval/release-checks.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +        echo "The offending paths: $conflictingPaths"
-> +        exit 1
-> +      fi
-> +
-> +      touch "$out"
-> +    '';
-> +
-> +    attrpathsPurity = runCommand "attrpaths-purity-check" { } ''
+## Things done
 
-Channels: at a quick glance, this check is included in this job https://hydra.nixos.org/job/nixos/unstable-small/nixpkgs.release-checks which is a blocker for all channels/jobsets.
+Initial support for [Amp](https://ampcode.com/) (agentic AI) from Sourcegraph.
+This package wraps the [amp npm package](https://www.npmjs.com/package/@sourcegraph/amp) with tweaks to remove `devDependencies` because otherwise the derivation cannot be built locally. Adds ripgrep as a runtime dependency.
+
+**Note**: this package changes frequently, but can be updated with the update script
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406949
+base-commit: 8c46b1d2f4fb8b9d381e002a9c0d8c70a618a384

@@ -1,29 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Wed, 14 May 2025 21:41:13 +0000
-Message-ID: <406825.rc2089795657@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2087553126@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2087553126@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 21:41:51 +0000
+Message-ID: <406825.rc2089796357@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2089774178@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2089774178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2089795657
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2089796357
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-> @@ -36,26 +36,48 @@ let
+> diff --git a/.github/workflows/release-checks.yml b/.github/workflows/release-checks.yml
+> @@ -0,0 +1,157 @@
 > [...]
->  
->    attrpathsSuperset =
-> +    {
-> +      # Evaluates attrpaths from all supported systems, then takes the unique union of the
-> +      # results. This isn't the default because it doesn't match Hydra's behavior, but this
-> +      # can be useful for testing sets whose existence is gated on some platform. For
-> +      # example, strict mode would have caught https://github.com/NixOS/nixpkgs/pull/406303.
-> +      evalSystems ? [ "x86_64-linux" ],
+> +        uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+> +        with:
+> +          extra_nix_config: sandbox = true
+> +
+> +      - name: Get first eval run id
+> +        id: targetRunId
+> +        run: |
+> +          # Get the latest eval.yml workflow run for the head commit
 
-> Indeed, and that's what we're doing with the changes in this PR.
-
-Ok, thanks for clarifying, then I just misunderstood the discussion in this thread.
+Ah, seems that `github.sha` *isn't* what I want for the PR case, let me see what would be.

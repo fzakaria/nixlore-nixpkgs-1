@@ -1,19 +1,19 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-04-28 -> 0-unstable-2025-05-13
-Date: Wed, 14 May 2025 17:38:55 +0000
-Message-ID: <406866.r2841003918@nixpkgs.nixlore.dev>
-In-Reply-To: <406866@nixpkgs.nixlore.dev>
-References: <406866@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/i-librarian
+Date: Wed, 14 May 2025 17:52:23 +0000
+Message-ID: <407052.c2881066776@nixpkgs.nixlore.dev>
+In-Reply-To: <407052@nixpkgs.nixlore.dev>
+References: <407052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406866#pullrequestreview-2841003918
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407052#issuecomment-2881066776
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The module request form is meant to signify that an **existing** package needs a module to function properly.
 
-Built and tested on aarch64-darwin.
+Please package I, Librarian [by following the contribution guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) before we think about a module.
 
-Reviewed-by: bryango <bryango@users.noreply.github.com>
+Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).

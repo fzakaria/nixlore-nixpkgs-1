@@ -1,36 +1,25 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm: 10.10.0 -> 10.11.0
-Date: Wed, 14 May 2025 17:35:18 +0000
-Message-ID: <407080.patch.b0c17b788d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <407080@nixpkgs.nixlore.dev>
-References: <407080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.49.0 -> 0.51.0
+Date: Wed, 14 May 2025 17:36:17 +0000
+Message-ID: <407079.rc2089426852@nixpkgs.nixlore.dev>
+In-Reply-To: <407079.patch.950bf3aef402@nixpkgs.nixlore.dev>
+References: <407079@nixpkgs.nixlore.dev> <407079.patch.950bf3aef402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407080/commits/b0c17b788d8e4a5e6c61836fc36f44307e3b6e46
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079#discussion_r2089426852
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/releases/tag/v10.11.0
+> diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
+> @@ -15,9 +15,9 @@
+>    pytest-asyncio,
+>    pytestCheckHook,
+>    pythonAtLeast,
+> -  pythonOlder,
+>    respx,
+>    sniffio,
+> +  stdenvNoCC,
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 94ca53a26a36..01950cb9a86e 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.10.0";
--      hash = "sha256-+g9ROqgZF2TStrQyQgeIwnDwe0+ZkJm2W7IBDuxwKjA=";
-+      version = "10.11.0";
-+      hash = "sha256-pp6csHfaQZ1H0Y8d1S4gckWynKxuB2rO2+uL47Gme9c=";
-     };
-   };
- 
+I know it doesn’t matter given we’re just evaluating the platform, but perhaps we should use `stdenv` here just as a matter of convention?

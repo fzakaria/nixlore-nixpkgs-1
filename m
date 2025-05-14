@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.guestfs: 1.40.1 -> 1.40.2; mark broken on 3.13
-Date: Wed, 14 May 2025 14:10:51 +0000
-Message-ID: <406620.r2840376633@nixpkgs.nixlore.dev>
-In-Reply-To: <406620@nixpkgs.nixlore.dev>
-References: <406620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ente: init modules
+Date: Wed, 14 May 2025 14:11:30 +0000
+Message-ID: <406847.rc2089053697@nixpkgs.nixlore.dev>
+In-Reply-To: <406847.rc2087642791@nixpkgs.nixlore.dev>
+References: <406847@nixpkgs.nixlore.dev> <406847.rc2087642791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406620#pullrequestreview-2840376633
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2089053697
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -8,10 +8,17 @@
+> [...]
+>    extraBuildEnv ? { },
+> +  # This package contains serveral sub-applications. This specifies which of them you want to build.
+> +  enteApp ? "photos",
+> +  # Accessing some apps (such as account) directly will result in a hardcoded redirect to ente.io.
+> +  # To prevent users from accidentally logging in to ente.io instead of the selfhosted instance, you
+> +  # can set this parameter to override these occurrences with your own url. Must include the schema.
+> +  # Example: https://my-ente.example.com
+> +  enteMainUrl ? null,
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Yes, I understand that. I'm asking whether the SPA can be patched so that it doesn't need it at build-time but at runtime.

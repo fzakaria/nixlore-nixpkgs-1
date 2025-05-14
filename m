@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: 1.4.1 -> 1.4.2
-Date: Wed, 14 May 2025 18:55:33 +0000
-Message-ID: <407048.r2841197438@nixpkgs.nixlore.dev>
-In-Reply-To: <407048@nixpkgs.nixlore.dev>
-References: <407048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] taler: 0.14 -> 1.0
+Date: Wed, 14 May 2025 18:57:16 +0000
+Message-ID: <406967.r2841201109@nixpkgs.nixlore.dev>
+In-Reply-To: <406967@nixpkgs.nixlore.dev>
+References: <406967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407048#pullrequestreview-2841197438
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406967#pullrequestreview-2841201109
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Skimmed [upstream diff](https://gitlab.com/inkscape/inkscape/-/compare/INKSCAPE_1_4_1...INKSCAPE_1_4_2), LGTM. Thanks.
+Update LGTM. Did my proposed changes in other PRs
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

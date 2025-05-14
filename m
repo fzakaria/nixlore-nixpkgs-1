@@ -1,25 +1,21 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] rakudo: 2025.03 -> 2025.04
-Date: Wed, 14 May 2025 16:36:19 +0000
-Message-ID: <406978.r2840847930@nixpkgs.nixlore.dev>
-In-Reply-To: <406978@nixpkgs.nixlore.dev>
-References: <406978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathemagix: 11126 -> 11229
+Date: Wed, 14 May 2025 16:37:17 +0000
+Message-ID: <406989.c2880875446@nixpkgs.nixlore.dev>
+In-Reply-To: <406989@nixpkgs.nixlore.dev>
+References: <406989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406978#pullrequestreview-2840847930
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406989#issuecomment-2880875446
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think this PR not fix issue on ZHF because i can build on my side both version. Is probably other point. 
 
-LGTM, and thank you for wanting to maintain rakudo ❤️ 
+OK then please remove the ZHF in your first post.
 
-There appears to be an unrelated eval failure in master right now, but have built from the PR branch and tested fine.
+> Also you cannot build in parallel with this app.
 
-```
-error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "SDL2_classic_mixer_2_0" at /Users/sgo/.cache/nixpkgs-review/pr-406978-1/nixpkgs/pkgs/development/python-modules/pygame-ce/default.nix:23'
-```
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+What do you mean ?!?! Can you be a bit more specific?

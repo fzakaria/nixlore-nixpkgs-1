@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] capacities: init at 1.48.7
-Date: Wed, 14 May 2025 10:39:29 +0000
-Message-ID: <360002.rc2088635048@nixpkgs.nixlore.dev>
-In-Reply-To: <360002.rc2085028521@nixpkgs.nixlore.dev>
-References: <360002@nixpkgs.nixlore.dev> <360002.rc2085028521@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 11:06:26 +0000
+Message-ID: <360002.rc2088682521@nixpkgs.nixlore.dev>
+In-Reply-To: <360002.patch.fb45fb279970@nixpkgs.nixlore.dev>
+References: <360002@nixpkgs.nixlore.dev> <360002.patch.fb45fb279970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360002#discussion_r2088635048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360002#discussion_r2088682521
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ca/capacities/package.nix b/pkgs/by-name/ca/capacities/package.nix
 > @@ -0,0 +1,60 @@
 > [...]
-> +appimageTools.wrapType2 rec {
-> +  inherit name src;
+> +}:
+> +let
+> +  pname = "capacities";
+> +  version = "1.43.34";
+> +  name = "${pname}-${version}";
 > +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${name} $out/bin/${pname}
-> +    source "${makeWrapper}/nix-support/setup-hook"
-> +    wrapProgram $out/bin/${pname} \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+> +  src = fetchurl {
+> +    url = "https://capacities-desktop-app.fra1.cdn.digitaloceanspaces.com/Capacities-1.43.34.AppImage";
 
-Yes
+I think this url is problematic, because it seems that the entry for this version have been removed from the S3. This could happen again in the future when future release will be made, so i think we need a backup plan for this

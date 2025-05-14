@@ -1,13 +1,13 @@
-From: "seh" <seh@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nushellPlugins.semver: init at 0.11.4
-Date: Wed, 14 May 2025 17:24:00 +0000
-Message-ID: <404014.rc2089408056@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 17:27:23 +0000
+Message-ID: <404014.rc2089413382@nixpkgs.nixlore.dev>
 In-Reply-To: <404014.rc2089357398@nixpkgs.nixlore.dev>
 References: <404014@nixpkgs.nixlore.dev> <404014.rc2089357398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404014#discussion_r2089408056
-X-GitHub-Login: seh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404014#discussion_r2089413382
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "nu_plugin_semver";
 > +    platforms = lib.platforms.linux;
 
-Sadly, I don't know. Conversely, I only have an Apple computer with an X86-64 processor, so that's the only one on which I can test such a change.
+I can test aarch64-darwin

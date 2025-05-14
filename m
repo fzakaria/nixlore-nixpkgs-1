@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.186.8
-Date: Wed, 14 May 2025 16:25:41 +0000
-Message-ID: <407051.rc2089318323@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 16:27:36 +0000
+Message-ID: <407051.rc2089321466@nixpkgs.nixlore.dev>
 In-Reply-To: <407051.rc2089291081@nixpkgs.nixlore.dev>
 References: <407051@nixpkgs.nixlore.dev> <407051.rc2089291081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407051#discussion_r2089318323
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407051#discussion_r2089321466
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      substituteInPlace $cargoDepsCopy/reqwest-0.12*/src/blocking/client.rs \
 > +        --replace-fail "inner.redirect(policy)" "inner.redirect_policy(policy)"
 
-In any case, some comment justifying the patch should be added.
+If Zed itself forgot to rename a function, shouldn't the Zed code be patched instead of the reqwest dependency?

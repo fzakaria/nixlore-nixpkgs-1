@@ -1,37 +1,49 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ruby.rubygems: 3.6.8 -> 3.6.9
-Date: Wed, 14 May 2025 20:46:48 +0000
-Message-ID: <407161.patch.fb4500d095f4@nixpkgs.nixlore.dev>
-In-Reply-To: <407161@nixpkgs.nixlore.dev>
-References: <407161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fedistar: combine frontend into main derivation
+Date: Wed, 14 May 2025 20:48:21 +0000
+Message-ID: <407162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407161/commits/fb4500d095f49e53d0401632094e3c880a76a230
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407162
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rubygems/rubygems/blob/v3.6.9/CHANGELOG.md
----
- pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We can get rid of the separate frontend derivation by just putting `pnpm.configHook` in the main derivation.
 
-diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-index e921e2977f0e..5e0fd0a00f91 100644
---- a/pkgs/development/interpreters/ruby/rubygems/default.nix
-+++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rubygems";
--  version = "3.6.8";
-+  version = "3.6.9";
- 
-   src = fetchurl {
-     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
--    hash = "sha256-2lNAtCuj3cXt5Ka5SP+ltAnUjLEZ4pN+J+TAsTv5w5A=";
-+    hash = "sha256-/91Gxq2+y52sVhzAA2ZkBu/S7ZPKIbX8xHBiAlAHIJ0=";
-   };
- 
-   patches = [
+`cargoRoot` and `buildAndTestSubdir` is needed so that `buildRustPackage` can find the cargo sources correctly now that `sourceRoot` is no longer used.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407162
+base-commit: b273cf08c82a6448b5138ad4b106a04bd616aea8

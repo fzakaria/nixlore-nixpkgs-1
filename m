@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "SDL2{,_classic}_mixer_2_0: drop"
-Date: Wed, 14 May 2025 16:38:41 +0000
-Message-ID: <407070.c2880878902@nixpkgs.nixlore.dev>
-In-Reply-To: <407070@nixpkgs.nixlore.dev>
-References: <407070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] treewide: fix whitespace according to editorconfig
+Date: Wed, 14 May 2025 16:41:48 +0000
+Message-ID: <407058.c2880886798@nixpkgs.nixlore.dev>
+In-Reply-To: <407058@nixpkgs.nixlore.dev>
+References: <407058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407070#issuecomment-2880878902
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407058#issuecomment-2880886798
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all failed CI runs i found have been restarted
+Thanks!

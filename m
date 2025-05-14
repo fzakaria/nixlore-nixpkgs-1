@@ -1,23 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Wed, 14 May 2025 10:46:36 +0000
-Message-ID: <402198.rc2088645909@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2086272290@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2086272290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] keymapp: 1.3.6 -> 1.3.7; add darwin platform
+Date: Wed, 14 May 2025 11:38:47 +0000
+Message-ID: <402237.rc2088734505@nixpkgs.nixlore.dev>
+In-Reply-To: <402237.patch.0de482a5fc65@nixpkgs.nixlore.dev>
+References: <402237@nixpkgs.nixlore.dev> <402237.patch.0de482a5fc65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2088645909
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402237#discussion_r2088734505
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -511,7 +511,7 @@ let
->          DRM_AMD_DC_DCN = lib.mkIf (with stdenv.hostPlatform; isx86 || isPower64) (
->            whenBetween "5.11" "6.4" yes
->          );
-> -        DRM_AMD_DC_FP = whenAtLeast "6.4" yes;
-> +        DRM_AMD_DC_FP = lib.mkIf (!stdenv.cc.isClang) (whenAtLeast "6.4" yes);
+> diff --git a/pkgs/by-name/ke/keymapp/package.nix b/pkgs/by-name/ke/keymapp/package.nix
+> @@ -2,73 +2,74 @@
+> [...]
+>      maintainers = with lib.maintainers; [
+> +      afh
+>        jankaifer
+>        shawn8901
+>      ];
+> -    platforms = platforms.linux;
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+>      license = lib.licenses.unfree;
 
-For which attribute-path specifically? I may just have missed a case.
+`sourceProvenance` is `binaryNativeCode` if platform is darwin

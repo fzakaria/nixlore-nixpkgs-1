@@ -1,30 +1,17 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sdl3-ttf: remove unused input
-Date: Wed, 14 May 2025 17:53:03 +0000
-Message-ID: <407090.patch.a1e2df332caa@nixpkgs.nixlore.dev>
-In-Reply-To: <407090@nixpkgs.nixlore.dev>
-References: <407090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.49.0 -> 0.51.0
+Date: Wed, 14 May 2025 17:54:35 +0000
+Message-ID: <407079.c2881071955@nixpkgs.nixlore.dev>
+In-Reply-To: <407079@nixpkgs.nixlore.dev>
+References: <407079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407090/commits/a1e2df332caabcf8f5afc4b8c2fdd65e723bc139
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079#issuecomment-2881071955
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl3-ttf/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> Could you split the main change (the test stuff) and everything else (cleanup, adding yourself as a maintainer) into at least two commits?
 
-diff --git a/pkgs/by-name/sd/sdl3-ttf/package.nix b/pkgs/by-name/sd/sdl3-ttf/package.nix
-index 18c554c2e915..dbc58819aaf2 100644
---- a/pkgs/by-name/sd/sdl3-ttf/package.nix
-+++ b/pkgs/by-name/sd/sdl3-ttf/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   nix-update-script,
-   testers,
-   validatePkgConfig,
+I've had mixed feedback in the past: some expect the cleanup to happen in the same commit, some ask for split commits. Is there any guideline for this or is it up to the reviewer?  (Either way, I'm happy to do it if it's helpful.)

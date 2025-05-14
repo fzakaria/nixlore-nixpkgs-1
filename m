@@ -1,42 +1,36 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.guidata: put failing passthru.tests aside
-Date: Wed, 14 May 2025 08:47:02 +0000
-Message-ID: <406974.patch.572840e5b90e@nixpkgs.nixlore.dev>
-In-Reply-To: <406974@nixpkgs.nixlore.dev>
-References: <406974@nixpkgs.nixlore.dev>
+Subject: Package request: makepad-studio
+Date: Wed, 14 May 2025 08:47:20 +0000
+Message-ID: <406975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406974/commits/572840e5b90e23853184146ea2324d72b6cdb31b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406975
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/guidata/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Project description
 
-diff --git a/pkgs/development/python-modules/guidata/default.nix b/pkgs/development/python-modules/guidata/default.nix
-index 2acb39d51f16..4ec4ac679810 100644
---- a/pkgs/development/python-modules/guidata/default.nix
-+++ b/pkgs/development/python-modules/guidata/default.nix
-@@ -82,7 +82,6 @@ buildPythonPackage rec {
- 
-   passthru = {
-     tests = {
--      # Should be compatible with all of these Qt implementations
-       withPyQt6 = guidata.override {
-         pyqt6 = pyqt6;
-         qt6 = qt6;
-@@ -95,6 +94,11 @@ buildPythonPackage rec {
-         pyqt6 = pyqt5;
-         qt6 = qt5;
-       };
-+    };
-+    # Upstream doesn't officially supports all of them, although they use qtpy,
-+    # see: https://github.com/PlotPyStack/PlotPy/issues/20 . See also the
-+    # comment near this attribute at plotpy
-+    knownFailingTests = {
-       withPySide2 = guidata.override {
-         pyqt6 = pyside2;
-         qt6 = qt5;
+makepad-studio is an IDE for rust+makepad applications
+
+## Metadata
+
+* homepage URL: https://makepad.nl
+* source URL: https://github.com/makepad/makepad
+* license: MIT or Apache-2.0
+* platforms: unix, linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/406975

@@ -1,43 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacetimedb: 1.1.1 -> 1.1.2
-Date: Wed, 14 May 2025 19:17:43 +0000
-Message-ID: <407129.patch.330b6e97ab81@nixpkgs.nixlore.dev>
-In-Reply-To: <407129@nixpkgs.nixlore.dev>
-References: <407129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-05-02 -> 2025-05-10
+Date: Wed, 14 May 2025 19:18:15 +0000
+Message-ID: <407123.c2881297951@nixpkgs.nixlore.dev>
+In-Reply-To: <407123@nixpkgs.nixlore.dev>
+References: <407123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407129/commits/330b6e97ab8193aaa9807d8d574c61735998bd34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407123#issuecomment-2881297951
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacetimedb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-index cba31e5699b6..470c7eeaba75 100644
---- a/pkgs/by-name/sp/spacetimedb/package.nix
-+++ b/pkgs/by-name/sp/spacetimedb/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spacetimedb";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "clockworklabs";
-     repo = "spacetimedb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ay9nJ4b+lRBbZU/LmpG8agLcjp3jyDFyJdESeNoGsLQ=";
-+    hash = "sha256-eBbRdkJafkMXOEsnh1yoht8WJAwZToPobWnhjTWhnA4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-O74clwtMQ1roSy9Jg0l4vzBKuG3DXHDx4yRH/pbT8E0=";
-+  cargoHash = "sha256-gs1A/gtjA941TWZw+wxMR+9TCayRa1k49/G8XnzW2ek=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407123`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb

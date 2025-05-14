@@ -1,17 +1,17 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/binfmt: cannot build NixOS with boot.binfmt.preferStaticEmulators on aarch64
-Date: Wed, 14 May 2025 17:44:24 +0000
-Message-ID: <392673.c2881047630@nixpkgs.nixlore.dev>
-In-Reply-To: <392673@nixpkgs.nixlore.dev>
-References: <392673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
+Date: Wed, 14 May 2025 21:04:52 +0000
+Message-ID: <392769.c2881575552@nixpkgs.nixlore.dev>
+In-Reply-To: <392769@nixpkgs.nixlore.dev>
+References: <392769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392673#issuecomment-2881047630
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-2881575552
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n8henrie I've tried it myself for the past hours... no luck, no matter what I do.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Your overlay makes f2fs-tools fail with undefined references to pcre2 functions in libselinux...
+https://discourse.nixos.org/t/prs-in-distress/3604/111

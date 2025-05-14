@@ -1,45 +1,101 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offpunk: 2.6 -> 2.7.1
-Date: Wed, 14 May 2025 11:43:20 +0000
-Message-ID: <406999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offpunk: 2.6 -> 2.7.1
+Date: Wed, 14 May 2025 11:43:21 +0000
+Message-ID: <406999.patch.3d0714cbb70c@nixpkgs.nixlore.dev>
+In-Reply-To: <406999@nixpkgs.nixlore.dev>
+References: <406999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406999/commits/3d0714cbb70ccdb4ee95d583fb626b177deb9400
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/of/offpunk/package.nix | 52 ++++++++++++++---------------
+ 1 file changed, 25 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406999
-base-commit: cbe5b239c300d0aacd221d4fc52a394decc2d5fd
+diff --git a/pkgs/by-name/of/offpunk/package.nix b/pkgs/by-name/of/offpunk/package.nix
+index 332f234839dd..2359e9a0ff91 100644
+--- a/pkgs/by-name/of/offpunk/package.nix
++++ b/pkgs/by-name/of/offpunk/package.nix
+@@ -1,38 +1,20 @@
+ {
++  lib,
++  python3Packages,
+   fetchFromSourcehut,
+   file,
+   installShellFiles,
+   less,
+-  lib,
+   offpunk,
+-  python3Packages,
+   testers,
+   timg,
+   xdg-utils,
+   xsel,
+ }:
+ 
+-let
+-  pythonDependencies = with python3Packages; [
+-    beautifulsoup4
+-    chardet
+-    cryptography
+-    feedparser
+-    readability-lxml
+-    requests
+-    setproctitle
+-  ];
+-  otherDependencies = [
+-    file
+-    less
+-    timg
+-    xdg-utils
+-    xsel
+-  ];
+-in
+ python3Packages.buildPythonApplication rec {
+   pname = "offpunk";
+-  version = "2.6";
++  version = "2.7.1";
+   pyproject = true;
+ 
+   disabled = python3Packages.pythonOlder "3.7";
+@@ -41,14 +23,30 @@ python3Packages.buildPythonApplication rec {
+     owner = "~lioploum";
+     repo = "offpunk";
+     rev = "v${version}";
+-    hash = "sha256-bVWPmCs8vspW0leaNajEYy+c3WRRMzIB8b9nXDDB8tw=";
++    hash = "sha256-+Mbe1VLeF8Adf7bgVnbzvcWdPB4PXakCD9gO35jAYBY=";
+   };
+ 
+-  nativeBuildInputs = [
+-    python3Packages.hatchling
+-    installShellFiles
+-  ];
+-  propagatedBuildInputs = otherDependencies ++ pythonDependencies;
++  build-system = with python3Packages; [ hatchling ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  dependencies =
++    [
++      file
++      less
++      timg
++      xdg-utils
++      xsel
++    ]
++    ++ (with python3Packages; [
++      beautifulsoup4
++      chardet
++      cryptography
++      feedparser
++      readability-lxml
++      requests
++      setproctitle
++    ]);
+ 
+   postInstall = ''
+     installManPage man/*.1

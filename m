@@ -1,50 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
-Date: Wed, 14 May 2025 15:08:53 +0000
-Message-ID: <407034.rc2089176767@nixpkgs.nixlore.dev>
-In-Reply-To: <407034.patch.223d142ea085@nixpkgs.nixlore.dev>
-References: <407034@nixpkgs.nixlore.dev> <407034.patch.223d142ea085@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 15:09:25 +0000
+Message-ID: <407034.r2840583082@nixpkgs.nixlore.dev>
+In-Reply-To: <407034@nixpkgs.nixlore.dev>
+References: <407034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#discussion_r2089176767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#pullrequestreview-2840583082
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
-> @@ -0,0 +1,466 @@
-> [...]
-> +  cfg = config.services.drupal;
-> +  eachSite = cfg.sites;
-> +  user = "drupal";
-> +  webserver = config.services.${cfg.webserver};
-> +
-> +  pkg =
-> +    hostName: cfg:
-> +    pkgs.stdenv.mkDerivation rec {
-
-I think we should use the `finalAttrs` pattern here.
-
-The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
-
-Why is this pattern preferred to `rec` ?
-
-Let's take this simple code example:
-
-```nix
-mkDerivation rec {
-   foo = 1;
-   bar = foo + 1;
-}
-```
-
-And then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
-
-Let me share a couple of useful links regarding the `finalAttrs` pattern:
-
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent examples of implementations: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+finalAttrs+pattern+
-
-Feel free to reach out if you need some assistance.
+Nice ! A very few minor comments...

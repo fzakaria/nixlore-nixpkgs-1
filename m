@@ -1,42 +1,87 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-dict: 0.8.8 -> 0.8.9
-Date: Wed, 14 May 2025 14:49:43 +0000
-Message-ID: <407045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-dict: 0.8.8 -> 0.8.9
+Date: Wed, 14 May 2025 14:49:44 +0000
+Message-ID: <407045.patch.40f2099de3a7@nixpkgs.nixlore.dev>
+In-Reply-To: <407045@nixpkgs.nixlore.dev>
+References: <407045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407045/commits/40f2099de3a782fb90f910aaa08e6bee5c54773a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.xfce.org/apps/xfce4-dict/-/compare/xfce4-dict-0.8.8...xfce4-dict-0.8.9
-
-Another *switch to meson* update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/407045
-base-commit: 5d0a347d20f8e2ba689a9efabf32087171f6f8fb
+ .../xfce/applications/xfce4-dict/default.nix  | 42 +++++++++++++++----
+ 1 file changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+index 59862d182a86..e5adef9a0bb3 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+@@ -1,19 +1,40 @@
+ {
++  stdenv,
+   lib,
+-  mkXfceDerivation,
++  fetchFromGitLab,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook3,
+   glib,
+   gtk3,
+   libxfce4ui,
+   libxfce4util,
+   xfce4-panel,
++  gitUpdater,
+ }:
+ 
+-mkXfceDerivation {
+-  category = "apps";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xfce4-dict";
+-  version = "0.8.8";
++  version = "0.8.9";
+ 
+-  sha256 = "sha256-nVpEeOSSfXCIxuIj0qie+oi8FVRiVUmDMPZZwIZ9L/k=";
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "apps";
++    repo = "xfce4-dict";
++    tag = "xfce4-dict-${finalAttrs.version}";
++    hash = "sha256-cl5TnPlgGUZ4esdkptyXO+LagdAboSzR4m0cCre9RHA=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    glib # glib-compile-resources
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook3
++  ];
+ 
+   buildInputs = [
+     glib
+@@ -23,9 +44,14 @@ mkXfceDerivation {
+     xfce4-panel
+   ];
+ 
+-  meta = with lib; {
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-dict-"; };
++
++  meta = {
+     description = "Dictionary Client for the Xfce desktop environment";
++    homepage = "https://gitlab.xfce.org/apps/xfce4-dict";
++    license = lib.licenses.gpl2Plus;
+     mainProgram = "xfce4-dict";
+-    teams = [ teams.xfce ];
++    teams = [ lib.teams.xfce ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

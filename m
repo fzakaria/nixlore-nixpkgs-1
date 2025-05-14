@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caffe: fix compatibility with glog 0.7.x
-Date: Wed, 14 May 2025 20:18:20 +0000
-Message-ID: <404313.c2881457079@nixpkgs.nixlore.dev>
-In-Reply-To: <404313@nixpkgs.nixlore.dev>
-References: <404313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] scalar: init at 0.1.188
+Date: Wed, 14 May 2025 21:44:26 +0000
+Message-ID: <404242.c2881654334@nixpkgs.nixlore.dev>
+In-Reply-To: <404242@nixpkgs.nixlore.dev>
+References: <404242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404313#issuecomment-2881457079
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242#issuecomment-2881654334
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm given that forcing a lower c++ std version causes abseil to complain, perhaps the only way to fix that would be to do as in #406280 and convert the use to a `std::shuffle` call.
+Good luck in your investigation!

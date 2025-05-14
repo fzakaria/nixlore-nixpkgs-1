@@ -1,74 +1,272 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lomiri.lomiri-gallery-app: 3.1.0 -> 3.1.1
-Date: Wed, 14 May 2025 22:56:29 +0000
-Message-ID: <407191.patch.67e81835313f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixosTests.lomiri-gallery-app: Optimise OCR
+Date: Wed, 14 May 2025 22:56:30 +0000
+Message-ID: <407191.patch.8bf28aa1aab9@nixpkgs.nixlore.dev>
 In-Reply-To: <407191@nixpkgs.nixlore.dev>
 References: <407191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407191/commits/67e81835313fcb0ba3b0eccee7439c93734e5a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407191/commits/8bf28aa1aab925933761308db871f1dcb98ab501
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Generate image & video data once, ahead of time
+- Use wait_for_console_text to detect when we're close to displaying text
+- Programmatically generate per-image-format tests
+- Switch to fullscreen for better OCR success odds
 ---
- .../lomiri-gallery-app/default.nix            | 25 +++++--------------
- 1 file changed, 6 insertions(+), 19 deletions(-)
+ nixos/tests/lomiri-gallery-app.nix | 196 ++++++++++++++++-------------
+ 1 file changed, 109 insertions(+), 87 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-index a087b0f7353a..537bcaa302a8 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
--  fetchpatch,
-   gitUpdater,
-   nixosTests,
-   cmake,
-@@ -25,29 +24,15 @@
+diff --git a/nixos/tests/lomiri-gallery-app.nix b/nixos/tests/lomiri-gallery-app.nix
+index c7cec10d875c..c368536728c5 100644
+--- a/nixos/tests/lomiri-gallery-app.nix
++++ b/nixos/tests/lomiri-gallery-app.nix
+@@ -1,4 +1,8 @@
+ { lib, ... }:
++let
++  imageDataDir = "gallery-app-sampledata";
++  imageLabel = "Image";
++in
+ {
+   name = "lomiri-gallery-app-standalone";
+   meta.maintainers = lib.teams.lomiri.members;
+@@ -11,11 +15,38 @@
+       services.xserver.enable = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-gallery-app";
--  version = "3.1.0";
-+  version = "3.1.1";
+       environment = {
++        etc."${imageDataDir}".source =
++          pkgs.runCommand imageDataDir
++            {
++              nativeBuildInputs = with pkgs; [
++                ffmpeg # make a video from the image
++                (imagemagick.override { ghostscriptSupport = true; }) # add label for OCR
++              ];
++            }
++            ''
++              mkdir -p $out/{Pictures,Videos}
++
++              # Setup example data, OCR-friendly:
++              # - White square, black text
++              # - Small text for display OCR
++              # - Big text for gallery preview OCR
++              # - uppercase extension
++              magick -size 500x500 -background white -fill black canvas:white \
++                -pointsize 20 -annotate +100+100 '${imageLabel}' \
++                -pointsize 70 -annotate +100+300 '${imageLabel}' \
++                $out/Pictures/output.PNG
++
++              # Different image formats
++              magick $out/Pictures/output.PNG $out/Pictures/output.JPG
++              magick $out/Pictures/output.PNG $out/Pictures/output.BMP
++              magick $out/Pictures/output.PNG $out/Pictures/output.GIF
++
++              # Video for dispatching
++              ffmpeg -loop 1 -r 1 -i $out/Pictures/output.PNG -t 100 -pix_fmt yuv420p $out/Videos/output.MP4
++            '';
+         systemPackages =
+           with pkgs;
+           [
+-            ffmpeg # make a video from the image
+-            (imagemagick.override { ghostscriptSupport = true; }) # example image creation
+             mpv # URI dispatching for video support
+             xdotool # mouse movement
+           ]
+@@ -42,44 +73,30 @@
+   enableOCR = true;
  
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/apps/lomiri-gallery-app";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-uKGPic9XYUj0rLA05i6GjLM+n17MYgiFJMWnLXHKmIU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5/mZszPEsSZqgioJ+Mc7+0gEcpUKr7n/LgyXJ20P2Zg=";
-   };
+   testScript =
+-    let
+-      imageLabel = "Image";
+-    in
+     ''
+       machine.wait_for_x()
  
--  patches = [
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/152 merged & in release
--    (fetchpatch {
--      name = "0001-lomiri-gallery-app-bindtextdomain.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/592eff118cb5056886b73e6698f8941c7a16f2e0.patch";
--      hash = "sha256-aR/Lnzvq4RuRLI75mMd4xTGMAcijm1adSAGVFZZ++No=";
--    })
--    (fetchpatch {
--      name = "0002-lomiri-gallery-app-C++ify-i18n.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/a7582abbe0acef4d49c77a4395bc22dbd1707ef3.patch";
--      hash = "sha256-qzqTXqIYX+enoOwwV9d9fxe7tVYLuh1WkL8Ij/Qx0H0=";
--    })
--  ];
+       with subtest("lomiri gallery launches"):
+           machine.succeed("lomiri-gallery-app >&2 &")
+-          machine.sleep(2)
++          machine.wait_for_console_text("qq= AlbumsOverview") # logged when album page actually gets loaded
++          machine.sleep(10)
++          machine.send_key("alt-f10")
++          machine.sleep(5)
+           machine.wait_for_text(r"(Albums|Events|Photos)")
+           machine.screenshot("lomiri-gallery_open")
+ 
+-      machine.succeed("pkill -f lomiri-gallery-app")
 -
-   postPatch = ''
-     # Make splash path in desktop file relative
-     substituteInPlace desktop/lomiri-gallery-app.desktop.in.in \
-@@ -125,7 +110,9 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Photo gallery application for Ubuntu Touch devices";
-     homepage = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app";
--    changelog = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/v${finalAttrs.version}/ChangeLog";
-+    changelog = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/${
-+      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
-+    }/ChangeLog";
-     license = with lib.licenses; [
-       gpl3Only
-       cc-by-sa-30
+-      machine.succeed("mkdir /root/Pictures /root/Videos")
+-      # Setup example data, OCR-friendly:
+-      # - White square, black text
+-      # - Small text for display OCR
+-      # - Big text for gallery preview OCR
+-      # - uppercase extension
+-      machine.succeed(
+-          "magick -size 500x500 -background white -fill black canvas:white "
+-          + "-pointsize 20 -annotate +100+100 '${imageLabel}' "
+-          + "-pointsize 50 -annotate +100+300 '${imageLabel}' "
+-          + "/root/Pictures/output.PNG"
+-      )
+-
+-      # Different image formats
+-      machine.succeed("magick /root/Pictures/output.PNG /root/Pictures/output.JPG")
+-      machine.succeed("magick /root/Pictures/output.PNG /root/Pictures/output.BMP")
+-      machine.succeed("magick /root/Pictures/output.PNG /root/Pictures/output.GIF")
+-
+-      # Video for dispatching
+-      machine.succeed("ffmpeg -loop 1 -r 1 -i /root/Pictures/output.PNG -t 100 -pix_fmt yuv420p /root/Videos/output.MP4")
+-
+-      with subtest("lomiri gallery handles files"):
++      machine.succeed("pgrep -afx lomiri-gallery-app >&2")
++      machine.succeed("pkill -efx lomiri-gallery-app >&2")
++      machine.wait_until_fails("pgrep -afx lomiri-gallery-app >&2")
++
++      machine.succeed("cp -vr /etc/${imageDataDir}/* /root")
++
++      with subtest("lomiri gallery finds files"):
+           machine.succeed("lomiri-gallery-app >&2 &")
+-          machine.sleep(2)
++          machine.wait_for_console_text("qq= AlbumsOverview") # logged when album page actually gets loaded
++          machine.sleep(10)
++          machine.send_key("alt-f10")
++          machine.sleep(5)
+           machine.wait_for_text(r"(Albums|Events|Photos|${imageLabel})")
+ 
+           machine.succeed("xdotool mousemove 30 40 click 1") # burger menu for categories
+@@ -89,74 +106,79 @@
+           machine.wait_for_text("${imageLabel}") # should see thumbnail of at least one of them
+           machine.screenshot("lomiri-gallery_photos")
+ 
+-          machine.succeed("xdotool mousemove 80 140 click 1") # select newest one
+-          machine.sleep(2)
+-          machine.succeed("xdotool mousemove 80 140 click 1") # enable top-bar
+-          machine.sleep(2)
+-
+-          with subtest("lomiri gallery handles mp4"):
+-              machine.succeed("xdotool mousemove 870 50 click 1") # open media information
+-              machine.sleep(2)
+-              machine.wait_for_text("MP4") # make sure we're looking at the right file
+-              machine.screenshot("lomiri-gallery_mp4_info")
+-              machine.send_key("esc")
+-
+-              machine.wait_for_text("${imageLabel}") # make sure thumbnail rendering worked
+-
+-              machine.succeed("xdotool mousemove 450 350 click 1") # dispatch to system's video handler
+-              machine.wait_until_succeeds("pgrep -u root -f mpv") # wait for video to start
+-              machine.sleep(10)
+-              machine.succeed("pgrep -u root -f mpv") # should still be playing
+-              machine.screenshot("lomiri-gallery_mp4_dispatch")
++      machine.succeed("xdotool mousemove 80 140 click 1") # select newest one
++      machine.sleep(2)
++      machine.succeed("xdotool mousemove 80 140 click 1") # enable top-bar
++      machine.sleep(2)
+ 
+-              machine.send_key("q")
+-              machine.wait_until_fails("pgrep mpv") # wait for video to stop
+-
+-              machine.send_key("right")
+-
+-          with subtest("lomiri gallery handles gif"):
+-              machine.succeed("xdotool mousemove 870 50 click 1") # open media information
+-              machine.sleep(2)
+-              machine.wait_for_text("GIF") # make sure we're looking at the right file
+-              machine.screenshot("lomiri-gallery_gif_info")
+-              machine.send_key("esc")
++      # MP4 gets special treatment
++      with subtest("lomiri gallery handles mp4"):
++          machine.succeed("xdotool mousemove 935 40 click 1") # open media information
++          machine.sleep(2)
++          machine.wait_for_text("MP4") # make sure we're looking at the right file
++          machine.screenshot("lomiri-gallery_mp4_info")
++          machine.send_key("esc")
+ 
+-              machine.wait_for_text("${imageLabel}") # make sure media shows fine
+-              machine.send_key("right")
++          machine.wait_for_text("${imageLabel}") # make sure thumbnail processing worked
+ 
+-          with subtest("lomiri gallery handles bmp"):
+-              machine.succeed("xdotool mousemove 840 50 click 1") # open media information (extra icon, different location)
+-              machine.sleep(2)
+-              machine.wait_for_text("BMP") # make sure we're looking at the right file
+-              machine.screenshot("lomiri-gallery_bmp_info")
+-              machine.send_key("esc")
++          machine.succeed("xdotool mousemove 510 380 click 1") # dispatch to system's video handler
++          machine.wait_until_succeeds("pgrep -u root -f mpv") # wait for video to start
++          machine.sleep(10)
++          machine.succeed("pgrep -u root -f mpv") # should still be playing
++          machine.screenshot("lomiri-gallery_mp4_dispatch")
+ 
+-              machine.wait_for_text("${imageLabel}") # make sure media shows fine
+-              machine.send_key("right")
++          machine.send_key("q")
++          machine.wait_until_fails("pgrep mpv") # wait for video to stop
+ 
+-          with subtest("lomiri gallery handles jpg"):
+-              machine.succeed("xdotool mousemove 840 50 click 1") # open media information (extra icon, different location)
+-              machine.sleep(2)
+-              machine.wait_for_text("JPG") # make sure we're looking at the right file
+-              machine.screenshot("lomiri-gallery_jpg_info")
+-              machine.send_key("esc")
+-
+-              machine.wait_for_text("${imageLabel}") # make sure media shows fine
+-              machine.send_key("right")
+-
+-          with subtest("lomiri gallery handles png"):
+-              machine.succeed("xdotool mousemove 840 50 click 1") # open media information (extra icon, different location)
++      machine.send_key("right")
++    ''
++    +
++      lib.concatMapStringsSep
++        ''
++          machine.send_key("right")
++        ''
++        (format: ''
++          with subtest("lomiri gallery handles ${format.ext}"):
++              machine.succeed("xdotool mousemove ${
++                if format.buttonIsOffset then "900" else "940"
++              } 50 click 1") # open media information
+               machine.sleep(2)
+-              machine.wait_for_text("PNG") # make sure we're looking at the right file
+-              machine.screenshot("lomiri-gallery_png_info")
++              machine.wait_for_text("${format.ext}") # make sure we're looking at the right file
++              machine.screenshot("lomiri-gallery_${format.ext}_info")
+               machine.send_key("esc")
+-
+               machine.wait_for_text("${imageLabel}") # make sure media shows fine
++        '')
++        [
++          {
++            ext = "GIF";
++            buttonIsOffset = false;
++          }
++          {
++            ext = "BMP";
++            buttonIsOffset = true;
++          }
++          {
++            ext = "JPG";
++            buttonIsOffset = true;
++          }
++          {
++            ext = "PNG";
++            buttonIsOffset = true;
++          }
++        ]
++    + ''
++
++      machine.succeed("pgrep -afx lomiri-gallery-app >&2")
++      machine.succeed("pkill -efx lomiri-gallery-app >&2")
++      machine.wait_until_fails("pgrep -afx lomiri-gallery-app >&2")
+ 
+-      machine.succeed("pkill -f lomiri-gallery-app")
+ 
+       with subtest("lomiri gallery localisation works"):
+           machine.succeed("env LANG=de_DE.UTF-8 lomiri-gallery-app >&2 &")
++          machine.wait_for_console_text("qq= AlbumsOverview") # logged when album page actually gets loaded
++          machine.sleep(10)
++          machine.send_key("alt-f10")
++          machine.sleep(5)
+           machine.wait_for_text(r"(Alben|Ereignisse|Fotos)")
+           machine.screenshot("lomiri-gallery_localised")
+     '';

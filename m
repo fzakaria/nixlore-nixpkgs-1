@@ -1,21 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.system76-acpi: fix build
-Date: Wed, 14 May 2025 23:00:40 +0000
-Message-ID: <407169.c2881782067@nixpkgs.nixlore.dev>
-In-Reply-To: <407169@nixpkgs.nixlore.dev>
-References: <407169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.4.4 -> 0.5.0
+Date: Wed, 14 May 2025 23:01:14 +0000
+Message-ID: <407127.merged.1747263674@nixpkgs.nixlore.dev>
+In-Reply-To: <407127@nixpkgs.nixlore.dev>
+References: <407127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407169#issuecomment-2881782067
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407127
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you squash those commits?
-
-I made 2 commits on purpose to set the build fix apart from the other changes since the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) state that you should:
-
-> - Create a commit for each logical unit.
-
-Grouping the non-fix improvements in a separate commit makes sense to me, but please let me know what you think.
+Merged into master as ae12694b51fe9792a3e49f7ff20adbfaa6b8f403.

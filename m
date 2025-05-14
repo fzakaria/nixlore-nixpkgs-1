@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Wed, 14 May 2025 06:44:03 +0000
-Message-ID: <355847.c2878873137@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 07:17:56 +0000
+Message-ID: <355847.c2878999394@nixpkgs.nixlore.dev>
 In-Reply-To: <355847@nixpkgs.nixlore.dev>
 References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2878873137
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2878999394
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does anyone have an idea why GH actions don't detect the changed packages in this `perlPackages` PR?
+Also the `perlPackages` attrset  gets removed during ci and hydra eval, so there is not even a chance for ci to check it, but the versioned `perl*Packages` should still be checked.
 
-I'd guess that only changing `meta.broken` doesn't count as change. (Since it doesn't affect the store path)
+https://github.com/NixOS/nixpkgs/blob/3c5ac8ecfa2c25e33cbf31c6ddd0f5a9f2acec13/pkgs/top-level/release.nix#L406

@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-games: 1.10.9 -> 1.12.2
-Date: Tue, 13 May 2025 13:50:07 +0000
-Message-ID: <394576.merged.1747144207@nixpkgs.nixlore.dev>
-In-Reply-To: <394576@nixpkgs.nixlore.dev>
-References: <394576@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_14.apfs
+Date: Wed, 14 May 2025 19:23:12 +0000
+Message-ID: <394734.closed.1747250592@nixpkgs.nixlore.dev>
+In-Reply-To: <394734@nixpkgs.nixlore.dev>
+References: <394734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394576
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394734
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bae2d185e55ceda1bed8647b7f58403616e6ab02.
+Closed.

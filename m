@@ -1,25 +1,63 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.selda-sqlite: unbreak
-Date: Wed, 14 May 2025 17:47:39 +0000
-Message-ID: <405820.rc2089446607@nixpkgs.nixlore.dev>
-In-Reply-To: <405820.rc2083099510@nixpkgs.nixlore.dev>
-References: <405820@nixpkgs.nixlore.dev> <405820.rc2083099510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 7.9.0 -> 8.0.1
+Date: Wed, 14 May 2025 17:56:06 +0000
+Message-ID: <405753.c2881075636@nixpkgs.nixlore.dev>
+In-Reply-To: <405753@nixpkgs.nixlore.dev>
+References: <405753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405820#discussion_r2089446607
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405753#issuecomment-2881075636
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1057,7 +1057,12 @@ self: super:
->                }
->                + "/${name}";
->              # 2025-04-09: jailbreak to allow bytestring >= 0.12, text >= 2.1
-> -            jailbreak = true;
-> +            # Note: jailbreak can't handle constraints under an if(flag)
-> +            postPatch = ''
-> +              sed -i ${name}.cabal \
+## `nixpkgs-review` result
 
-So, I guess 3x replace-fail would be easiest to maintain for us (?)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405753`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+- tauon
+- tauon.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+- tauon
+- tauon.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pysdl3
+- python312Packages.pysdl3.dist
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist

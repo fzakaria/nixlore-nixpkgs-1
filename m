@@ -1,30 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "galderz" <galderz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler-mdb: init at 1.0.0
-Date: Wed, 14 May 2025 07:37:54 +0000
-Message-ID: <403322.rc2088278803@nixpkgs.nixlore.dev>
-In-Reply-To: <403322.patch.30eebcb427ed@nixpkgs.nixlore.dev>
-References: <403322@nixpkgs.nixlore.dev> <403322.patch.30eebcb427ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] temurin-{,jre-}bin-23: drop, open{jdk,jfx}23: drop
+Date: Wed, 14 May 2025 07:37:58 +0000
+Message-ID: <403247.c2879065811@nixpkgs.nixlore.dev>
+In-Reply-To: <403247@nixpkgs.nixlore.dev>
+References: <403247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403322#discussion_r2088278803
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247#issuecomment-2879065811
+X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taler-mdb/package.nix b/pkgs/by-name/ta/taler-mdb/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +
-> +let
-> +  docs = fetchgit {
-> +    url = "https://git.taler.net/taler-docs.git";
-> +    rev = "b97d82f99dc32b0fdb7942dbb501603a2c86f8b1";
-> +    hash = "sha256-qyp/iHHGxE0A2UCSY+muyzUd0upuJeQK1OIaacsmrjs=";
-> +  };
-> +in
-
-No longer necessary with the `1.0.0` update
-
-```suggestion
-```
+Good point, I've removed openjdk 23 now and adjusted dependencies.

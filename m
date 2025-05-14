@@ -1,34 +1,38 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] workflows/periodic-merges: integrate with staging-25.05
-Date: Wed, 14 May 2025 10:23:21 +0000
-Message-ID: <406990.patch.9d69b3d8b0d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] stevenblack-blocklist: 3.15.34 -> 3.15.37
+Date: Wed, 14 May 2025 10:23:22 +0000
+Message-ID: <406990.patch.c148e4bc6975@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/9d69b3d8b0d9012c04fc7b3ce223f8157f741604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/c148e4bc6975364eabb2f5aece01cb04e6abed7c
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now this uses master as root before branch-off.
 ---
- .github/workflows/periodic-merge-24h.yml | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/st/stevenblack-blocklist/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index 9090eb17a965..7461992ec594 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -31,6 +31,10 @@ jobs:
-             into: staging-next-24.11
-           - from: staging-next-24.11
-             into: staging-24.11
-+          - from: master
-+            into: staging-next-25.05
-+          - from: staging-next-25.05
-+            into: staging-25.05
-           - from: master staging
-             into: haskell-updates
-     uses: ./.github/workflows/periodic-merge.yml
+diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
+index 19a845a19a8d..f9074dd623e0 100644
+--- a/pkgs/by-name/st/stevenblack-blocklist/package.nix
++++ b/pkgs/by-name/st/stevenblack-blocklist/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "stevenblack-blocklist";
+-  version = "3.15.34";
++  version = "3.15.37";
+ 
+   src = fetchFromGitHub {
+     owner = "StevenBlack";
+     repo = "hosts";
+     tag = finalAttrs.version;
+-    hash = "sha256-FSZzTEQrjY4InqHo1wPbnqqwKHpbfV1Y5JJsYR/c6VU=";
++    hash = "sha256-d254AsNQgjExXaGd9EQ5dZ1xy5nP6Zqe2INtR9IKMiQ=";
+   };
+ 
+   outputs = [

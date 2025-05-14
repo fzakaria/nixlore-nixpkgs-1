@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
-Date: Wed, 14 May 2025 15:08:40 +0000
-Message-ID: <407034.rc2089176365@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 15:08:53 +0000
+Message-ID: <407034.rc2089176767@nixpkgs.nixlore.dev>
 In-Reply-To: <407034.patch.223d142ea085@nixpkgs.nixlore.dev>
 References: <407034@nixpkgs.nixlore.dev> <407034.patch.223d142ea085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#discussion_r2089176365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#discussion_r2089176767
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
 > @@ -0,0 +1,466 @@
 > [...]
+> +  cfg = config.services.drupal;
+> +  eachSite = cfg.sites;
+> +  user = "drupal";
+> +  webserver = config.services.${cfg.webserver};
+> +
 > +  pkg =
 > +    hostName: cfg:
 > +    pkgs.stdenv.mkDerivation rec {
-> +      pname = "drupal-${hostName}";
-> +      version = src.version;
-> +      src = cfg.package;
-> +
-> +      installPhase = ''
 
-If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
+I think we should use the `finalAttrs` pattern here.
 
-It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
+The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
 
-Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
+Why is this pattern preferred to `rec` ?
 
-## Examples
-
-### Before
+Let's take this simple code example:
 
 ```nix
-  installPhase = ''
-    your commands
-  '';
+mkDerivation rec {
+   foo = 1;
+   bar = foo + 1;
+}
 ```
 
-### After
+And then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
 
-```nix
-  installPhase = ''
-    runHook preInstall
+Let me share a couple of useful links regarding the `finalAttrs` pattern:
 
-    your commands
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent examples of implementations: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+finalAttrs+pattern+
 
-    runHook postInstall
-  '';
-```
-
-Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+Feel free to reach out if you need some assistance.

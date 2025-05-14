@@ -1,35 +1,63 @@
 From: "tebro" <git@tebro.simplelogin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tebro
-Date: Wed, 14 May 2025 08:59:58 +0000
-Message-ID: <406981.patch.16c302f4c3c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nvtop: init at 3.2.0
+Date: Wed, 14 May 2025 08:59:59 +0000
+Message-ID: <406981.patch.da78841d8f29@nixpkgs.nixlore.dev>
 In-Reply-To: <406981@nixpkgs.nixlore.dev>
 References: <406981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406981/commits/16c302f4c3c701f5af02157853ce3791f007560a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406981/commits/da78841d8f295a569d2e23ac51dbb89251940806
 X-GitHub-Login: Tebro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/nv/nvtop/package.nix | 38 +++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/nv/nvtop/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d023db3e0b4c..ecb83bc66986 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24070,6 +24070,12 @@
-     github = "tebriel";
-     githubId = 821688;
-   };
-+  tebro = {
-+    email = "git@tebro.simplelogin.com";
-+    name = "Richard Weber";
-+    github = "Tebro";
-+    githubId = 3861339;
+diff --git a/pkgs/by-name/nv/nvtop/package.nix b/pkgs/by-name/nv/nvtop/package.nix
+new file mode 100644
+index 000000000000..5a0fdcf458b8
+--- /dev/null
++++ b/pkgs/by-name/nv/nvtop/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  pkgs,
++  stdenv,
++}:
++stdenv.mkDerivation rec {
++  pname = "nvtop";
++  version = "3.2.0";
++
++  src = pkgs.fetchFromGitHub {
++    owner = "Syllo";
++    repo = "nvtop";
++    tag = "${version}";
++    hash = "sha256-8iChT55L2NSnHg8tLIry0rgi/4966MffShE0ib+2ywc=";
 +  };
-   techknowlogick = {
-     email = "techknowlogick@gitea.com";
-     github = "techknowlogick";
++
++  buildInputs = with pkgs; [
++    cmake
++    ncurses
++    systemd
++    udev
++    libdrm
++  ];
++
++  configurePhase = ''
++    mkdir -p build
++    mkdir $out
++    cd build
++    cmake .. -DNVIDIA_SUPPORT=ON -DAMDGPU_SUPPORT=ON -DINTEL_SUPPORT=ON -DCMAKE_INSTALL_PREFIX=$out
++  '';
++
++  meta = {
++    description = "GPU & Accelerator process monitoring for AMD, Apple, Huawei, Intel, NVIDIA and Qualcomm ";
++    homepage = "https://github.com/Syllo/nvtop";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ Tebro ];
++  };
++}

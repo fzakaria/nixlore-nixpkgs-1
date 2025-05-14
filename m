@@ -1,15 +1,25 @@
-From: "flacks" <flacks@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
-Date: Wed, 14 May 2025 08:25:35 +0000
-Message-ID: <406193.c2879271094@nixpkgs.nixlore.dev>
-In-Reply-To: <406193@nixpkgs.nixlore.dev>
-References: <406193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trurl: 0.16 -> 0.16.1
+Date: Wed, 14 May 2025 08:34:57 +0000
+Message-ID: <406394.rc2088390698@nixpkgs.nixlore.dev>
+In-Reply-To: <406394.rc2086918305@nixpkgs.nixlore.dev>
+References: <406394@nixpkgs.nixlore.dev> <406394.rc2086918305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406193#issuecomment-2879271094
-X-GitHub-Login: flacks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406394#discussion_r2088390698
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous PR: https://github.com/NixOS/nixpkgs/pull/398631
+> diff --git a/pkgs/by-name/tr/trurl/package.nix b/pkgs/by-name/tr/trurl/package.nix
+> @@ -29,7 +34,10 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    nativeBuildInputs = [ curl ];
+> -  buildInputs = [ curl ];
+> +  buildInputs = [
+> +    curl
+> +    perl
+
+Good catch, thanks!

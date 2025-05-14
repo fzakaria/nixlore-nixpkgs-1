@@ -1,33 +1,28 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: 22.15.0 -> 22.15.1
-Date: Wed, 14 May 2025 21:47:52 +0000
-Message-ID: <407179.patch.915a9a613609@nixpkgs.nixlore.dev>
-In-Reply-To: <407179@nixpkgs.nixlore.dev>
-References: <407179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] {SDL2_classic, sdl2-compat}: add passthru.sdlLibs
+Date: Wed, 14 May 2025 21:48:30 +0000
+Message-ID: <407174.r2841589457@nixpkgs.nixlore.dev>
+In-Reply-To: <407174@nixpkgs.nixlore.dev>
+References: <407174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407179/commits/915a9a613609ae016dad0b3f8355e00cde29ddab
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407174#pullrequestreview-2841589457
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+i feel like i've led us towards a dead end with the `passthru.sdlLibs` idea, due to it being incompatible with cross unless we reach for `__splicedPackages`
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 651de6bd94a8..08aa541282b3 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.15.0";
--  sha256 = "e7c4226d1d92f33ad854d6da4f7e519e77690b8e73f93496881f8c539174d9df";
-+  version = "22.15.1";
-+  sha256 = "c19f0177d21c621746625e5f37590bd0d79a72043b77b53784cba5f145e7263e";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+
+testing on this PR:
+```
+nix-repl> pkgsCross.aarch64-multiplatform.SDL2_image.override { SDL2 = SDL2_classic; enableSTB = false; }
+«derivation /nix/store/r41dgbbw1jqfnjpmhssrdf9blwyrj6kx-SDL2_image-aarch64-unknown-linux-gnu-2.8.8.drv»
+
+nix-repl> pkgsCross.aarch64-multiplatform.SDL2_classic.sdlLibs.SDL2_image.override { enableSTB = false; }
+«derivation /nix/store/2g4kb5y2mi565frknxn2q6s4h5kxgbk0-SDL2_image-aarch64-unknown-linux-gnu-2.8.8.drv»
+```
+
+more in 
+* https://github.com/NixOS/nixpkgs/issues/204303

@@ -1,27 +1,20 @@
-From: "seh" <seh@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushellPlugins.semver: init at 0.11.4
-Date: Wed, 14 May 2025 16:50:49 +0000
-Message-ID: <404014.rc2089357398@nixpkgs.nixlore.dev>
-In-Reply-To: <404014.patch.0e3a1d3cae37@nixpkgs.nixlore.dev>
-References: <404014@nixpkgs.nixlore.dev> <404014.patch.0e3a1d3cae37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] anki: add withAddons
+Date: Wed, 14 May 2025 17:16:27 +0000
+Message-ID: <404045.c2880975942@nixpkgs.nixlore.dev>
+In-Reply-To: <404045@nixpkgs.nixlore.dev>
+References: <404045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404014#discussion_r2089357398
-X-GitHub-Login: seh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404045#issuecomment-2880975942
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/plugins/semver.nix b/pkgs/shells/nushell/plugins/semver.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  meta = {
-> +    description = "A nushell plugin to work with semver versions";
-> +    homepage = "https://github.com/abusch/nu_plugin_semver";
-> +    changelog = "https://github.com/abusch/nu_plugin_semver/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ koffydrop ];
-> +    mainProgram = "nu_plugin_semver";
-> +    platforms = lib.platforms.linux;
+Thanks for the ping, and apologies for being so slow to review this!
 
-What leads to this restriction? Would this build for Darwin atop x86-64 and ARM64?
+I'm hoping I'll have time to properly review it this weekend.
+I do like the idea of having declarative addons, and at a skim of the diff, it all looks quite clean.
+
+By the way, have you checked with upstream as to whether they'd be okay taking a patch to add something like `ANKI_ADDONS`? It seems like the sorta thing they might take, and it would be nice if we didn't have to carry a patch forever.

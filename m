@@ -1,17 +1,19 @@
-From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cato-client: 5.2.1.1 -> 5.4.0.1006
-Date: Wed, 14 May 2025 09:21:09 +0000
-Message-ID: <406851.r2839428051@nixpkgs.nixlore.dev>
-In-Reply-To: <406851@nixpkgs.nixlore.dev>
-References: <406851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.9 -> 0.9.3.11.11
+Date: Wed, 14 May 2025 09:28:19 +0000
+Message-ID: <406972.r2839452213@nixpkgs.nixlore.dev>
+In-Reply-To: <406972@nixpkgs.nixlore.dev>
+References: <406972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406851#pullrequestreview-2839428051
-X-GitHub-Login: YarekTyshchenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406972#pullrequestreview-2839452213
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: YarekTyshchenko <YarekTyshchenko@users.noreply.github.com>
+Tested on x86_64-linux
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

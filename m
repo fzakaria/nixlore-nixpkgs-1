@@ -1,44 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.34.2 -> 1.34.3
-Date: Wed, 14 May 2025 06:09:15 +0000
-Message-ID: <406946.patch.eaa73bd8f151@nixpkgs.nixlore.dev>
-In-Reply-To: <406946@nixpkgs.nixlore.dev>
-References: <406946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Wed, 14 May 2025 06:12:10 +0000
+Message-ID: <406825.rc2088121550@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2088056341@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2088056341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406946/commits/eaa73bd8f151c42b59173acf41e1054d31b9b59c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2088121550
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telegraf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/ci/eval/release-checks.nix b/ci/eval/release-checks.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +        echo "The offending paths: $conflictingPaths"
+> +        exit 1
+> +      fi
+> +
+> +      touch "$out"
+> +    '';
+> +
+> +    attrpathsPurity = runCommand "attrpaths-purity-check" { } ''
 
-diff --git a/pkgs/by-name/te/telegraf/package.nix b/pkgs/by-name/te/telegraf/package.nix
-index b96d80f91f81..ba11fde28911 100644
---- a/pkgs/by-name/te/telegraf/package.nix
-+++ b/pkgs/by-name/te/telegraf/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.34.2";
-+  version = "1.34.3";
- 
-   subPackages = [ "cmd/telegraf" ];
- 
-@@ -18,10 +18,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    hash = "sha256-M11yqIPVVHmyZf2qcoVxY00P/Pr3ch0uyJn2evofDmI=";
-+    hash = "sha256-uG2u1WY63vp2jZPQl1Hfv6wvl4CYm9qkIhhi5qV6oz4=";
-   };
- 
--  vendorHash = "sha256-ldEIZFtoLJetSij614mvOos/kVQTakn2Fj0CNMEdEWE=";
-+  vendorHash = "sha256-WOnFFUmXCjdaSbykXLya0TNOqgnYL33qUq5fAho17TE=";
-   proxyVendor = true;
- 
-   ldflags = [
+I’m not sure I follow, wouldn’t all of the issues be fixed by that second push? That is:
+1. user opens PR
+2. eval runs
+3. user runs nixpkgs-review
+4. user pushes fixes to broken packages
+5. ???
+6. merge
+
+Is this what you’re saying (you don’t want people to have to wait longer to find out what to fix), or are you saying that steps 2-4 are repeated since stuff may keep breaking and the user may have to keep pushing?<hr>How about running it as a separate job on new commits to the branches, reusing the first eval output to not block nixpkgs-review or mess with our concurrency too much?

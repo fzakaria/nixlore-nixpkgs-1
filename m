@@ -1,20 +1,15 @@
-From: "Felipe-9" <Felipe-9@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: dwsim
-Date: Wed, 14 May 2025 23:33:57 +0000
-Message-ID: <407200@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: dwsim
+Date: Wed, 14 May 2025 23:34:23 +0000
+Message-ID: <407200.c2881828122@nixpkgs.nixlore.dev>
+In-Reply-To: <407200@nixpkgs.nixlore.dev>
+References: <407200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407200
-X-GitHub-Login: Felipe-9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-2881828122
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DWSIM is a Steady-State and Dynamic Sequential Modular Chemical Process Simulator for Windows, Linux and macOS.
-
-This would be the first chemical process simulator package to be added to nixpkgs.
-
-You can find the repo here: https://github.com/DanWBR/dwsim
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/407200
+Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).

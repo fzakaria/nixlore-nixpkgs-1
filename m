@@ -1,29 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 7.9.0 -> 8.0.1
-Date: Wed, 14 May 2025 13:59:41 +0000
-Message-ID: <405753.rc2089027609@nixpkgs.nixlore.dev>
-In-Reply-To: <405753.patch.c223facf3ad0@nixpkgs.nixlore.dev>
-References: <405753@nixpkgs.nixlore.dev> <405753.patch.c223facf3ad0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.selda-sqlite: unbreak
+Date: Wed, 14 May 2025 14:30:53 +0000
+Message-ID: <405820.rc2089096029@nixpkgs.nixlore.dev>
+In-Reply-To: <405820.patch.6d7682b4a036@nixpkgs.nixlore.dev>
+References: <405820@nixpkgs.nixlore.dev> <405820.patch.6d7682b4a036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405753#discussion_r2089027609
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405820#discussion_r2089096029
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1057,7 +1057,13 @@ self: super:
 > [...]
-> +    tag = "v${version}";
-> +    hash = "sha256-FVUCcqKTq6qdNkYHTYFiUxt2HIaNC5LK0BEUfz8Mue8=";
-> +  };
-> +
-> +  docfile = fetchurl {
-> +    url = "https://github.com/Aermoss/PySDL3/releases/download/v${version}/${stdenv.hostPlatform.uname.system}-Docs.py";
-> +    hash = "${dochash}";
-> +  };
+>              # 2025-04-09: jailbreak to allow bytestring >= 0.12, text >= 2.1
+> -            jailbreak = true;
+> +            # Note: jailbreak can't handle constraints under an if(flag)
+> +            postPatch = ''
+> +              sed -i ${name}.cabal \
+> +                -e 's/\(bytestring\) .*/\1/w c1' \
+> +                -e 's/\(text\) .*/\1/w c2'
+> +              test -s c1 && test -s c2
 
-rather than fetching this generated asset, please generate it in the derivation if possible. The procedure seems to be in https://github.com/Aermoss/PySDL3/blob/main/.github/workflows/generate_docs.yml.
-
-If we do have to fetch it, then we should set `meta.sourceProvenance` accordingly.
+That's just gonna have the build fail without any message which will cost whoever is going to debug this some time…

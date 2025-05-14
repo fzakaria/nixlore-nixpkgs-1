@@ -1,47 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.91.2 -> 0.92.0
-Date: Wed, 14 May 2025 20:08:20 +0000
-Message-ID: <407149.patch.2396c1532bae@nixpkgs.nixlore.dev>
-In-Reply-To: <407149@nixpkgs.nixlore.dev>
-References: <407149@nixpkgs.nixlore.dev>
+Subject: element-desktop: Cannot handle `io.element.desktop:` URL
+Date: Wed, 14 May 2025 20:09:40 +0000
+Message-ID: <407150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407149/commits/2396c1532baea81a9f4b588f24f5de10b1288e46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407150
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index 30b331f98f08..c860fed3838f 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grype";
--  version = "0.91.2";
-+  version = "0.92.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = "grype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y1uq7tNTzAhEAX/LZkrwfAanWDJpzuM+AWHlVcOVpqg=";
-+    hash = "sha256-DwPKhUIBQYbFEYi3EmDQ4hWDLksexTOoPZCL4G+VXks=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-A0YvbCI2n67Q9vA86PMY3DUGi6zbTgR8iWg8Nfvy9IQ=";
-+  vendorHash = "sha256-4yE8NIFVMikGXd44K9ysXKGzoMyW8sQcAzy61RNR/Jo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Stable (24.11)
+
+### Describe the bug
+
+Cannot handle `io.element.desktop:` URL (initiated by `xdg-open` or `gio`). This makes the user unable to log in matrix.org server.
+
+### Steps to reproduce
+
+1. Install `element-desktop`.
+2. Run `xdg-open io.element.desktop:/vector/webapp/` or `gio open io.element.desktop:/vector/webapp/`.
+
+### Expected behaviour
+
+Launches Element.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+gio: io.element.desktop:/vector/webapp/: The specified location is not supported
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.89, NixOS, 24.11 (Vicuna), 24.11.717703.5b35d248e920`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.14`
+ - channels(root): `"nixos-24.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+### Notify maintainers
+
+@Ma27 @fadenb @mguentner @Ralith @dali99 @sumnerevans @NickCao @teutat3s
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407150

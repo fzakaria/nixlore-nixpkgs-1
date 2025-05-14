@@ -1,49 +1,64 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pot: use cargoRoot instead of sourceRoot to avoid hack
-Date: Wed, 14 May 2025 20:26:49 +0000
-Message-ID: <407155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pot: use cargoRoot instead of sourceRoot to avoid hack
+Date: Wed, 14 May 2025 20:26:50 +0000
+Message-ID: <407155.patch.52591a80f426@nixpkgs.nixlore.dev>
+In-Reply-To: <407155@nixpkgs.nixlore.dev>
+References: <407155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407155/commits/52591a80f426c9253533dca59c1f60a5580180f7
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also removed the TODO since we're not really doing anything hacky anymore.
-
-Also: I supplied pname and version to fetchCargoVendor for easier hash invalidation.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/pot/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407155
-base-commit: 53476f4c10fe354dad082f6165d2f3f9c9ece042
+diff --git a/pkgs/by-name/po/pot/package.nix b/pkgs/by-name/po/pot/package.nix
+index bf23b4401ef9..10098cccb472 100644
+--- a/pkgs/by-name/po/pot/package.nix
++++ b/pkgs/by-name/po/pot/package.nix
+@@ -34,8 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-0Q1hf1AGAZv6jt05tV3F6++lzLpddvjhiykIhV40cPs=";
+   };
+ 
+-  sourceRoot = "${finalAttrs.src.name}/src-tauri";
+-
+   postPatch = ''
+     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+@@ -46,11 +44,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-iYQNGRWqXYBU+WIH/Xm8qndgOQ6RKYCtAyi93kb7xrQ=";
+   };
+ 
+-  pnpmRoot = "..";
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = "src-tauri";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) src;
+-    sourceRoot = "${finalAttrs.src.name}/src-tauri";
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      cargoRoot
++      ;
+     hash = "sha256-dyXINRttgsqCfmgtZNXxr/Rl8Yn0F2AVm8v2Ao+OBsw=";
+   };
+ 
+@@ -93,12 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+     }
+   )}";
+ 
+-  preConfigure = ''
+-    # pnpm.configHook has to write to .., as our sourceRoot is set to src-tauri
+-    # TODO: move frontend into its own drv
+-    chmod +w ..
+-  '';
+-
+   meta = {
+     description = "Cross-platform translation software";
+     mainProgram = "pot";

@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ziglang.vscode-zig: 0.6.8 -> 0.6.9
-Date: Wed, 14 May 2025 00:04:59 +0000
-Message-ID: <406895.patch.de6a72670c9a@nixpkgs.nixlore.dev>
-In-Reply-To: <406895@nixpkgs.nixlore.dev>
-References: <406895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treefmt: refactor `withConfig` and `buildConfig` to use `evalConfig`
+Date: Wed, 14 May 2025 00:05:34 +0000
+Message-ID: <406685.rc2087790616@nixpkgs.nixlore.dev>
+In-Reply-To: <406685.rc2087772113@nixpkgs.nixlore.dev>
+References: <406685@nixpkgs.nixlore.dev> <406685.rc2087772113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406895/commits/de6a72670c9a21ace701537320c4fc3c11896e53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406685#discussion_r2087790616
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/treefmt/build-config.nix b/pkgs/by-name/tr/treefmt/build-config.nix
+> @@ -1,30 +1,32 @@
+> [...]
+> +
+> +/**
+> +  Build a treefmt config file from structured settings.
+> +
+> +  # Type
+> +
+> +  ```
+> +  Module -> Derivation
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index a0b1f3421dcf..6d16d856985d 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5721,8 +5721,8 @@ let
-         mktplcRef = {
-           name = "vscode-zig";
-           publisher = "ziglang";
--          version = "0.6.8";
--          hash = "sha256-u4Vd2YP47ccpz4ZMOGDN1eFS8qiC7nGIbo6YtvxNHFM=";
-+          version = "0.6.9";
-+          hash = "sha256-R18NnnsYVLmCNdGU0plIYn2MKrlSedfJoXH/amxKKaY=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/ziglang.vscode-zig/changelog";
+It can take either a single module or a list of modules.
+
+However I'm currently leaning towards list-of-modules being an undocumented/internal behaviour, in case we decide to make breaking changes in the future.

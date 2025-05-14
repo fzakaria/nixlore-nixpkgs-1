@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdeltachat: pin libdeltachat at 1.155.6
-Date: Wed, 14 May 2025 01:12:21 +0000
-Message-ID: <406901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdeltachat: pin libdeltachat at 1.155.6
+Date: Wed, 14 May 2025 01:12:22 +0000
+Message-ID: <406901.patch.6d6e907dbc46@nixpkgs.nixlore.dev>
+In-Reply-To: <406901@nixpkgs.nixlore.dev>
+References: <406901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406901/commits/6d6e907dbc4618f5fff2d9c746710aebdb78ff4e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,37 +19,54 @@ Otherwise kdeltachat fails to build with
        93 |     return dc_msg_set_file(m_message, utf8File.constData(), NULL);
           |            ^~~~~~~~~~~~~~~
           |            dc_msg_get_file
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/kdeltachat/default.nix | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406901
-base-commit: ca4df92de809533792269e79fe6c83a323fa4185
+diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+index f84eb379fec8..6584d64e94ba 100644
+--- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   mkDerivation,
++  fetchFromGitHub,
+   fetchFromSourcehut,
+   cmake,
+   extra-cmake-modules,
+@@ -11,8 +12,25 @@
+   qtimageformats,
+   qtmultimedia,
+   qtwebengine,
++  rustPlatform,
+ }:
+ 
++let
++  libdeltachat' = libdeltachat.overrideAttrs rec {
++    version = "1.155.6";
++    src = fetchFromGitHub {
++      owner = "chatmail";
++      repo = "core";
++      tag = "v${version}";
++      hash = "sha256-d7EmmyLSJjFIZM1j6LP8f4WnXiptNTAqOdJD/oPL02Y=";
++    };
++    cargoDeps = rustPlatform.fetchCargoVendor {
++      pname = "deltachat-core-rust";
++      inherit version src;
++      hash = "sha256-E01aEzNi06LQntrlA+342a8Nl5API6v7HbdmuKpfajs=";
++    };
++  };
++in
+ mkDerivation {
+   pname = "kdeltachat";
+   version = "unstable-2024-01-14";
+@@ -32,7 +50,7 @@ mkDerivation {
+ 
+   buildInputs = [
+     kirigami2
+-    libdeltachat
++    libdeltachat'
+     qtimageformats
+     qtmultimedia
+     qtwebengine

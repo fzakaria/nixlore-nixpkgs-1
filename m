@@ -1,65 +1,203 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] squirreldisk: use cargo-tauri.hook, add darwin support, refactor
-Date: Wed, 14 May 2025 01:51:37 +0000
-Message-ID: <406914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] squirreldisk: use cargo-tauri.hook, build frontend in main derivation
+Date: Wed, 14 May 2025 01:51:38 +0000
+Message-ID: <406914.patch.4cc6bdd7375f@nixpkgs.nixlore.dev>
+In-Reply-To: <406914@nixpkgs.nixlore.dev>
+References: <406914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406914/commits/4cc6bdd7375f437ad93a9dd0cb1d43ccc877d0de
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes made to the `squirreldisk` package in this PR:
-- migrate the package to using `cargo-tauri.hook`
-  - it can automatically generate your `.desktop` files and icons and all that
-    - minor difference in the generated `.desktop` file is that there is no "Comment" field
-    - a bigger difference is that the output binary name to `squirrel-disk` whereas before we had `squirreldisk` (renamed from `squirreldisk-tauri`).
-      - I think this is the name intended by upstream, so I think this is fine
-        - I updated `meta.mainProgram` to reflect this
-  - it also facilitates adding darwin support
-- don't use a separate `buildNpmPackage` derivation to build the frontend
-  - just use `npmHooks.npmConfigHook` + `npmDeps = fetchNpmDeps {...}` in the main derivation
-- don't double wrap the exectuable and only wrap the main executable
-  - `dontWrapGApps = true` disables auto-wrapping
-  - we can use `wrapGApps` to wrap manually
-  - this way we no longer wrap the `pdu` binary unnecessarily
-- add darwin support
-  - just make most `buildInputs` optional because only linux needs them
-  - since `cargo-tauri.hook` only generates the `.app` bundle, I also needed to use `makeWrapper` to make the binary available in `$out/bin` as well so that `nix run` works properly
-- categorize and sort dependencies
-  - categories: helpers, nativeBuildInputs, buildInputs/runtime deps
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/squirreldisk/package.json | 40 -----------
+ pkgs/by-name/sq/squirreldisk/package.nix  | 85 ++++++++---------------
+ 2 files changed, 30 insertions(+), 95 deletions(-)
+ delete mode 100644 pkgs/by-name/sq/squirreldisk/package.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/406914
-base-commit: 12b46122bccc5de9440a3fc60cc16d67667f50d2
+diff --git a/pkgs/by-name/sq/squirreldisk/package.json b/pkgs/by-name/sq/squirreldisk/package.json
+deleted file mode 100644
+index b3b80859ef64..000000000000
+--- a/pkgs/by-name/sq/squirreldisk/package.json
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  "name": "squirreldisk-tauri",
+-  "private": true,
+-  "version": "0.0.0",
+-  "type": "module",
+-  "scripts": {
+-    "dev": "vite",
+-    "build": "tsc && vite build",
+-    "preview": "vite preview",
+-    "tauri": "tauri"
+-  },
+-  "dependencies": {
+-    "@tauri-apps/api": "^1.2.0",
+-    "d3": "^7.8.2",
+-    "mongoid-js": "^1.3.0",
+-    "pretty-bytes": "^6.0.0",
+-    "react": "^18.2.0",
+-    "react-beautiful-dnd": "^13.1.1",
+-    "react-dom": "^18.2.0",
+-    "react-router-dom": "^6.8.0",
+-    "shade-blend-color": "^1.0.0",
+-    "uuid": "^9.0.0",
+-    "vscode-icons-js": "^11.6.1"
+-  },
+-  "devDependencies": {
+-    "@tauri-apps/cli": "^1.2.2",
+-    "@types/d3": "^7.4.0",
+-    "@types/node": "^18.7.10",
+-    "@types/react": "^18.0.15",
+-    "@types/react-beautiful-dnd": "^13.1.3",
+-    "@types/react-dom": "^18.0.6",
+-    "@types/uuid": "^9.0.0",
+-    "@vitejs/plugin-react": "^3.0.0",
+-    "autoprefixer": "^10.4.13",
+-    "postcss": "^8.4.21",
+-    "tailwindcss": "^3.2.4",
+-    "typescript": "^4.6.4",
+-    "vite": "^4.0.0"
+-  }
+-}
+diff --git a/pkgs/by-name/sq/squirreldisk/package.nix b/pkgs/by-name/sq/squirreldisk/package.nix
+index f355ea24e34d..a09266e1f901 100644
+--- a/pkgs/by-name/sq/squirreldisk/package.nix
++++ b/pkgs/by-name/sq/squirreldisk/package.nix
+@@ -9,14 +9,16 @@
+   wrapGAppsHook3,
+   parallel-disk-usage,
+   fetchFromGitHub,
+-  buildNpmPackage,
++  fetchNpmDeps,
++  npmHooks,
++  nodejs,
+   rustPlatform,
++  cargo-tauri_1,
+   lib,
+   stdenv,
+-  copyDesktopItems,
+-  makeDesktopItem,
+ }:
+-let
++
++rustPlatform.buildRustPackage rec {
+   pname = "squirreldisk";
+   version = "0.3.4";
+ 
+@@ -26,51 +28,39 @@ let
+     rev = "v${version}";
+     hash = "sha256-As2nvc68knjeLPuX0QLBoybj8vuvkpS5Vr+7U7E5CjA=";
+   };
+-  frontend-build = buildNpmPackage {
+-    inherit version src;
+-    pname = "squirreldisk-ui";
+-
+-    npmDepsHash = "sha256-Japcn0KYP7aYIDK8+Ns+mrnbbAb0fLWXHIV2+yltI6I=";
+-
+-    packageJSON = ./package.json;
+-    postBuild = ''
+-      cp -r dist/ $out
+-    '';
+-    distPhase = "true";
+-    dontInstall = true;
+-
+-    patches = [
+-      # Update field names to work with pdu versions >=0.10.0
+-      # https://github.com/adileo/squirreldisk/pull/47
+-      ./update-pdu-json-format.patch
+-    ];
+-  };
+-in
+-rustPlatform.buildRustPackage rec {
+-  inherit version src pname;
+ 
+-  sourceRoot = "${src.name}/src-tauri";
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = "src-tauri";
+ 
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-dFTdbMX355klZ2wY160bYcgMiOiOGplEU7/e6Btv5JI=";
+ 
+-  # copy the frontend static resources to final build directory
+-  # Also modify tauri.conf.json so that it expects the resources at the new location
+-  postPatch = ''
+-    mkdir -p frontend-build
+-    cp -r ${frontend-build}/* frontend-build
++  npmDeps = fetchNpmDeps {
++    name = "squirreldisk-${version}-npm-deps";
++    inherit src;
++    hash = "sha256-Japcn0KYP7aYIDK8+Ns+mrnbbAb0fLWXHIV2+yltI6I=";
++  };
+ 
+-    substituteInPlace tauri.conf.json --replace-fail '"distDir": "../dist"' '"distDir": "./frontend-build"'
++  patches = [
++    # Update field names to work with pdu versions >=0.10.0
++    # https://github.com/adileo/squirreldisk/pull/47
++    ./update-pdu-json-format.patch
++  ];
+ 
+-    # Copy pdu binary from nixpkgs, since the default packaged binary has issues.
+-    cp ${parallel-disk-usage}/bin/pdu bin/pdu-${stdenv.hostPlatform.config}
++  postPatch = ''
++    # Use pdu binary from nixpkgs instead of the vendored prebuilt binary
++    rm src-tauri/bin/pdu-*
++    cp ${parallel-disk-usage}/bin/pdu src-tauri/bin/pdu-${stdenv.hostPlatform.rust.rustcTarget}
+   '';
+ 
+   nativeBuildInputs = [
+     pkg-config
+     wrapGAppsHook3
+-    copyDesktopItems
++    npmHooks.npmConfigHook
++    nodejs
++    cargo-tauri_1.hook
+   ];
++
+   buildInputs = [
+     dbus
+     openssl
+@@ -83,35 +73,20 @@ rustPlatform.buildRustPackage rec {
+   # Disable checkPhase, since the project doesn't contain tests
+   doCheck = false;
+ 
+-  postInstall = ''
+-    mv $out/bin/squirreldisk-tauri $out/bin/squirreldisk
+-    install -DT icons/256x256.png $out/share/icons/hicolor/256x256/apps/squirrel-disk.png
+-    install -DT icons/128x128@2x.png $out/share/icons/hicolor/128x128@2/apps/squirrel-disk.png
+-    install -DT icons/128x128.png $out/share/icons/hicolor/128x128/apps/squirrel-disk.png
+-    install -DT icons/32x32.png $out/share/icons/hicolor/32x32/apps/squirrel-disk.png
+-  '';
++  # We'll wrap the main binary manually
++  dontWrapGApps = true;
+ 
+   # WEBKIT_DISABLE_COMPOSITING_MODE essential in NVIDIA + compositor https://github.com/NixOS/nixpkgs/issues/212064#issuecomment-1400202079
+   postFixup = ''
+-    wrapProgram "$out/bin/squirreldisk" \
++    wrapGApp "$out/bin/squirrel-disk" \
+       --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+   '';
+ 
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "SquirrelDisk";
+-      exec = "squirreldisk";
+-      icon = "squirrel-disk";
+-      desktopName = "SquirrelDisk";
+-      comment = meta.description;
+-    })
+-  ];
+-
+   meta = with lib; {
+     description = "Cross-platform disk usage analysis tool";
+     homepage = "https://www.squirreldisk.com/";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ peret ];
+-    mainProgram = "squirreldisk";
++    mainProgram = "squirrel-disk";
+   };
+ }

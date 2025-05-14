@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netease-cloud-music-gtk: 2.5.0 -> 2.5.2
-Date: Wed, 14 May 2025 19:06:48 +0000
-Message-ID: <406348.c2881254850@nixpkgs.nixlore.dev>
-In-Reply-To: <406348@nixpkgs.nixlore.dev>
-References: <406348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.llama-index-core: 0.12.23 -> 0.12.35
+Date: Wed, 14 May 2025 19:09:54 +0000
+Message-ID: <406499.c2881261399@nixpkgs.nixlore.dev>
+In-Reply-To: <406499@nixpkgs.nixlore.dev>
+References: <406499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406348#issuecomment-2881254850
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406499#issuecomment-2881261399
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did we ever ask upstream why they removed the lock file in https://github.com/gmg137/netease-cloud-music-gtk/commit/742e39e1eddbfe92445461656bb404de810ec51c?
+Any chance you can give `llama-parse` the same treatment? It's currently failing on Hydra: https://hydra.nixos.org/build/297017631

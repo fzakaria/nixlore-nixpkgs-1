@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: makepad-studio
-Date: Wed, 14 May 2025 13:24:35 +0000
-Message-ID: <406975.closed.1747229075@nixpkgs.nixlore.dev>
-In-Reply-To: <406975@nixpkgs.nixlore.dev>
-References: <406975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-fido2-hmac: 0.2.4 -> 0.3.0
+Date: Wed, 14 May 2025 13:24:37 +0000
+Message-ID: <406903.c2880238464@nixpkgs.nixlore.dev>
+In-Reply-To: <406903@nixpkgs.nixlore.dev>
+References: <406903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406975
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406903#issuecomment-2880238464
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Verified it builds on aarch64-darwin manually

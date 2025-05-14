@@ -1,38 +1,35 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] SDL2_classic_image: defer to SDL2.sdlLibs
-Date: Wed, 14 May 2025 21:38:39 +0000
-Message-ID: <407174.patch.51516772fae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] SDL2_classic_mixer: defer to SDL2.sdlLibs
+Date: Wed, 14 May 2025 21:38:40 +0000
+Message-ID: <407174.patch.32e84d4aad91@nixpkgs.nixlore.dev>
 In-Reply-To: <407174@nixpkgs.nixlore.dev>
 References: <407174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407174/commits/51516772fae280dd1183ee299610a369c40dfec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407174/commits/32e84d4aad919d2ddd7378ca065efa82da012c98
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL2_classic_image/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/by-name/sd/SDL2_classic_mixer/package.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL2_classic_image/package.nix b/pkgs/by-name/sd/SDL2_classic_image/package.nix
-index 6a6f58fc573a..650593394f56 100644
---- a/pkgs/by-name/sd/SDL2_classic_image/package.nix
-+++ b/pkgs/by-name/sd/SDL2_classic_image/package.nix
-@@ -1,13 +1,5 @@
- {
--  SDL2_image,
-   SDL2_classic,
--  enableSTB ? true,
-+  enableSTB ? null,
- }:
+diff --git a/pkgs/by-name/sd/SDL2_classic_mixer/package.nix b/pkgs/by-name/sd/SDL2_classic_mixer/package.nix
+index 4aaf22b7cd6e..87ae38a2491d 100644
+--- a/pkgs/by-name/sd/SDL2_classic_mixer/package.nix
++++ b/pkgs/by-name/sd/SDL2_classic_mixer/package.nix
+@@ -1,11 +1 @@
+-{
+-  SDL2_mixer,
+-  SDL2_classic,
+-}:
 -
--(SDL2_image.override {
+-(SDL2_mixer.override {
 -  SDL2 = SDL2_classic;
--  inherit enableSTB;
 -}).overrideAttrs
 -  {
--    pname = "SDL2_classic_image";
+-    pname = "SDL2_classic_mixer";
 -  }
-+if enableSTB == null then SDL2_classic.sdlLibs.SDL2_image else SDL2_classic.sdlLibs.SDL2_image.override { }
++{ SDL2_classic }: SDL2_classic.sdlLibs.SDL2_mixer

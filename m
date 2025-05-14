@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yarek" <yarekt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] maa-assistant-arknights: 5.15.1 -> 5.16.4
-Date: Wed, 14 May 2025 10:23:15 +0000
-Message-ID: <406990.patch.69e6c0ed4d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] maintainers: add yarekt
+Date: Wed, 14 May 2025 10:23:16 +0000
+Message-ID: <406990.patch.20c1772a56de@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/69e6c0ed4d96ecc141826c2788db69eb3cb9af28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/20c1772a56de40dc61a20e69d51e28a4d71c0ea4
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maa-assistant-arknights/pin.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ma/maa-assistant-arknights/pin.json b/pkgs/by-name/ma/maa-assistant-arknights/pin.json
-index ea4a9001efe2..1e2ba69c807e 100644
---- a/pkgs/by-name/ma/maa-assistant-arknights/pin.json
-+++ b/pkgs/by-name/ma/maa-assistant-arknights/pin.json
-@@ -1,10 +1,10 @@
- {
-   "stable": {
--    "version": "5.15.1",
--    "hash": "sha256-nN5bOoLtj5zL5dXZkA/P3sDxZwu/LKfXnMnCxtKJbC0="
-+    "version": "5.16.4",
-+    "hash": "sha256-1ERKook2z8fKHOkAi43fU0amBgQaxYewFYCQGjFcF3o="
-   },
-   "beta": {
--    "version": "5.15.1",
--    "hash": "sha256-nN5bOoLtj5zL5dXZkA/P3sDxZwu/LKfXnMnCxtKJbC0="
-+    "version": "5.16.4",
-+    "hash": "sha256-1ERKook2z8fKHOkAi43fU0amBgQaxYewFYCQGjFcF3o="
-   }
- }
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f96cb396fbc3..ee49d7a7d0ef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26844,6 +26844,12 @@
+     githubId = 15948162;
+     name = "Yanni Papandreou";
+   };
++  yarekt = {
++    name = "Yarek T";
++    email = "yarekt+nixpkgs@gmail.com";
++    github = "yarektyshchenko";
++    githubId = 185304;
++  };
+   yarny = {
+     github = "Yarny0";
+     githubId = 41838844;

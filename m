@@ -1,38 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] git-town: 19.0.0 -> 20.1.0
-Date: Wed, 14 May 2025 10:23:24 +0000
-Message-ID: <406990.patch.ac91f99fcfba@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] release-notes: init for 25.11
+Date: Wed, 14 May 2025 10:23:25 +0000
+Message-ID: <406990.patch.ab10c6870dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/ac91f99fcfba40829051b8243f2e11fcb0c4017b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/ab10c6870dc2a3bcae5797a570b0f7c8521000f3
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-town/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/release-notes/rl-2511.section.md          | 37 +++++++++++++++++++
+ .../manual/release-notes/rl-2511.section.md   | 25 +++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 doc/release-notes/rl-2511.section.md
+ create mode 100644 nixos/doc/manual/release-notes/rl-2511.section.md
 
-diff --git a/pkgs/by-name/gi/git-town/package.nix b/pkgs/by-name/gi/git-town/package.nix
-index c6c6798a8cbf..95bcf73dcdd4 100644
---- a/pkgs/by-name/gi/git-town/package.nix
-+++ b/pkgs/by-name/gi/git-town/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "git-town";
--  version = "19.0.0";
-+  version = "20.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "git-town";
-     repo = "git-town";
-     tag = "v${version}";
--    hash = "sha256-To+WtPkMbVDuUBaOkemua9i7WOs/X214YunWtbKt02Y=";
-+    hash = "sha256-RoSLRGi//vk/jp/6rxI//cKdeoNL8nI73ZdeRKDesfs=";
-   };
- 
-   vendorHash = null;
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+new file mode 100644
+index 000000000000..95a1b1712f6b
+--- /dev/null
++++ b/doc/release-notes/rl-2511.section.md
+@@ -0,0 +1,37 @@
++# Nixpkgs 25.11 (2025.11/??) {#sec-nixpkgs-release-25.11}
++
++## Highlights {#sec-nixpkgs-release-25.11-highlights}
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Nixpkgs Library {#sec-nixpkgs-release-25.11-lib}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++### Breaking changes {#sec-nixpkgs-release-25.11-lib-breaking}
++
++- Create the first release note entry in this section!
++
++
++### Deprecations {#sec-nixpkgs-release-25.11-lib-deprecations}
++
++- Create the first release note entry in this section!
++
++
++### Additions and Improvements {#sec-nixpkgs-release-25.11-lib-additions-improvements}
++
++- Create the first release note entry in this section!
++
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+new file mode 100644
+index 000000000000..1f710ccebb7f
+--- /dev/null
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -0,0 +1,25 @@
++# Release 25.11 (2025.11/??) {#sec-release-25.11}
++
++## Highlights {#sec-release-25.11-highlights}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## New Modules {#sec-release-25.11-new-modules}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Other Notable Changes {#sec-release-25.11-notable-changes}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!

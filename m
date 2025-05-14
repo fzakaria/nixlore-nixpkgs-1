@@ -1,40 +1,61 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taler-merchant: fix and enable strictDeps
-Date: Wed, 14 May 2025 14:34:09 +0000
-Message-ID: <407038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taler-merchant: fix and enable strictDeps
+Date: Wed, 14 May 2025 14:34:10 +0000
+Message-ID: <407038.patch.7fafe9307332@nixpkgs.nixlore.dev>
+In-Reply-To: <407038@nixpkgs.nixlore.dev>
+References: <407038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407038/commits/7fafe9307332cbd66971b1c14ee0468c93406ee8
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes regular strictDeps build, ref. #178468
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/407038
-base-commit: 5d0a347d20f8e2ba689a9efabf32087171f6f8fb
+ pkgs/by-name/ta/taler-merchant/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ta/taler-merchant/package.nix b/pkgs/by-name/ta/taler-merchant/package.nix
+index c144c8a607b6..4372de34d697 100644
+--- a/pkgs/by-name/ta/taler-merchant/package.nix
++++ b/pkgs/by-name/ta/taler-merchant/package.nix
+@@ -11,6 +11,9 @@
+   autoreconfHook,
+   makeWrapper,
+   jq,
++  libgcrypt,
++  texinfo,
++  curl,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -42,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     autoreconfHook
+     makeWrapper
++    libgcrypt # AM_PATH_LIBGCRYPT
++    texinfo # makeinfo
+   ];
+ 
+   buildInputs = taler-exchange.buildInputs ++ [
+@@ -51,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libtool
+   ];
+ 
++  strictDeps = true;
++
+   propagatedBuildInputs = [ gnunet ];
+ 
+   # From ./bootstrap
+@@ -62,6 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
+     popd
+   '';
+ 
++  configureFlags = [
++    "ac_cv_path__libcurl_config=${lib.getDev curl}/bin/curl-config"
++  ];
++
+   # NOTE: The executables that need database access fail to detect the
+   # postgresql library in `$out/lib/taler`, so we need to wrap them.
+   postInstall = ''

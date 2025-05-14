@@ -1,15 +1,26 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Wed, 14 May 2025 07:12:55 +0000
-Message-ID: <406825.c2878979297@nixpkgs.nixlore.dev>
-In-Reply-To: <406825@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compress-man-pages: optimize, use multiple cores
+Date: Wed, 14 May 2025 07:14:03 +0000
+Message-ID: <406922.c2878983220@nixpkgs.nixlore.dev>
+In-Reply-To: <406922@nixpkgs.nixlore.dev>
+References: <406922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2878979297
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406922#issuecomment-2878983220
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Left minor nits/comments which is about all my brain can offer right now; many thanks for working on this!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406922 --package automake`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- automake

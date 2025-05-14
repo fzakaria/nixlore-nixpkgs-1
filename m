@@ -1,42 +1,19 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libeufin: do not override patchPhase
-Date: Wed, 14 May 2025 14:12:44 +0000
-Message-ID: <407028.patch.0824c31d31b2@nixpkgs.nixlore.dev>
-In-Reply-To: <407028@nixpkgs.nixlore.dev>
-References: <407028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: 1.99.3 -> 1.100.1
+Date: Wed, 14 May 2025 14:14:41 +0000
+Message-ID: <406642.r2840391028@nixpkgs.nixlore.dev>
+In-Reply-To: <406642@nixpkgs.nixlore.dev>
+References: <406642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407028/commits/0824c31d31b29e7082c119525482a1bedd4cdd21
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406642#pullrequestreview-2840391028
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libeufin/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libeufin/package.nix b/pkgs/by-name/li/libeufin/package.nix
-index 07f0344163ea..e6bb25489684 100644
---- a/pkgs/by-name/li/libeufin/package.nix
-+++ b/pkgs/by-name/li/libeufin/package.nix
-@@ -34,9 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   };
- 
--  patchPhase = ''
--    runHook prePatch
--
-+  postPatch = ''
-     substituteInPlace Makefile \
-       --replace-fail "install: build install-nobuild-files" "install: install-nobuild-files"
- 
-@@ -47,8 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # Use gradle repo to download dependencies
-     substituteInPlace build.gradle \
-       --replace-fail 'mavenCentral()' "gradlePluginPortal()"
--
--    runHook postPatch
-   '';
- 
-   preConfigure = ''
+Works on `aarch64-darwin`.
+
+Reviewed-by: samestep <samestep@users.noreply.github.com>

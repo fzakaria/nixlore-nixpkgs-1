@@ -1,15 +1,26 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensnitch{,-ui}: modernize, adopt
-Date: Wed, 14 May 2025 03:58:35 +0000
-Message-ID: <406829.c2878582687@nixpkgs.nixlore.dev>
-In-Reply-To: <406829@nixpkgs.nixlore.dev>
-References: <406829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.107 -> 0.2.109
+Date: Wed, 14 May 2025 03:59:32 +0000
+Message-ID: <406833.c2878583730@nixpkgs.nixlore.dev>
+In-Reply-To: <406833@nixpkgs.nixlore.dev>
+References: <406833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406829#issuecomment-2878582687
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406833#issuecomment-2878583730
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406833`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code

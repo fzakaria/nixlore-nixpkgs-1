@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twingate: 2025.72.142645 -> 2025.114.149890
-Date: Wed, 14 May 2025 08:48:37 +0000
-Message-ID: <401440.merged.1747212517@nixpkgs.nixlore.dev>
-In-Reply-To: <401440@nixpkgs.nixlore.dev>
-References: <401440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
+Date: Wed, 14 May 2025 15:46:01 +0000
+Message-ID: <401159.c2880726713@nixpkgs.nixlore.dev>
+In-Reply-To: <401159@nixpkgs.nixlore.dev>
+References: <401159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401440
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#issuecomment-2880726713
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14171fb0a8c0997d0b02c1bb56d5dc83ac073680.
+> > I prefer the core packages list to be just the 4 packages that when removed will crash the session, but I am fine with having all of the above too
+> 
+> That would be the wrong approach to be honest. We are not shipping a minimal window manager. We are shipping a desktop environment which is supposed to provide a more "full-er" experience.
+
+As far as I understand, what's in core packages and what's additional is just an implementation detail. As a user, I'm getting a full experience whether a package is marked core or additional; this only changes the behaviour when excluding packages, which if I'm doing, I'm making an intentional choice to compromise on the "full" experience.

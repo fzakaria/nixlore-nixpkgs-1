@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.15.10 -> 1.15.11
-Date: Wed, 14 May 2025 20:28:45 +0000
-Message-ID: <406140.merged.1747254525@nixpkgs.nixlore.dev>
-In-Reply-To: <406140@nixpkgs.nixlore.dev>
-References: <406140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [24.11] electron{-source,-bin,-chromedriver}: updates, electron-{bin,source,chromedriver}_36: init at 36.1.0
+Date: Wed, 14 May 2025 21:21:36 +0000
+Message-ID: <406425.merged.1747257696@nixpkgs.nixlore.dev>
+In-Reply-To: <406425@nixpkgs.nixlore.dev>
+References: <406425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406140
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406425
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 573d951ae6e48eb8f4c0a8ab9c8eba53bb4b9f86.
+Merged into release-24.11 as 2589c813e138db4ecab0912798c0b65512dba1e8.

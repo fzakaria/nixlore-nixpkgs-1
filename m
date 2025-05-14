@@ -1,17 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: don't recommend using emulator for completions
-Date: Wed, 14 May 2025 18:42:04 +0000
-Message-ID: <406310.c2881189595@nixpkgs.nixlore.dev>
-In-Reply-To: <406310@nixpkgs.nixlore.dev>
-References: <406310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.llama-index-core: 0.12.23 -> 0.12.35
+Date: Wed, 14 May 2025 18:51:46 +0000
+Message-ID: <406499.c2881213183@nixpkgs.nixlore.dev>
+In-Reply-To: <406499@nixpkgs.nixlore.dev>
+References: <406499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406310#issuecomment-2881189595
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406499#issuecomment-2881213183
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe also add some doc for when using emulator and when not using emulator?
-
-I don't entirely understand why using an emulator is necessary in some cases, it would probably be best for someone else to write that.
+The `langgraph-*` failures are addressed in #407079 -- it's an issue with an older anthropic sdk.

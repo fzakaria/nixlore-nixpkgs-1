@@ -1,18 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] notion: 4.0.2 -> 4.0.3; fix build failure
-Date: Tue, 13 May 2025 23:13:07 +0000
-Message-ID: <401134.c2878157793@nixpkgs.nixlore.dev>
-In-Reply-To: <401134@nixpkgs.nixlore.dev>
-References: <401134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 2.1.4 -> 3.0.0
+Date: Wed, 14 May 2025 02:21:45 +0000
+Message-ID: <401290.c2878443602@nixpkgs.nixlore.dev>
+In-Reply-To: <401290@nixpkgs.nixlore.dev>
+References: <401290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401134#issuecomment-2878157793
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401290#issuecomment-2878443602
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, but:
-> When creating a PR to fix one of these packages, mention both this issue and https://github.com/NixOS/nixpkgs/pull/356812.
-
-So I just did as they said
+Reverted the commit that had removed abbradar. This PR is ready to merge.

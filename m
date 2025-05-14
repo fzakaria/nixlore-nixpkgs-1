@@ -1,78 +1,49 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] insync-emblem-icons: drop
-Date: Wed, 14 May 2025 19:09:05 +0000
-Message-ID: <407124.patch.40b9a8acac48@nixpkgs.nixlore.dev>
-In-Reply-To: <407124@nixpkgs.nixlore.dev>
-References: <407124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.alarmdecoder: 1.13.13 -> 1.13.14, python313Packages.adext: 0.4.6 -> 0.4.7
+Date: Wed, 14 May 2025 19:09:12 +0000
+Message-ID: <407125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407124/commits/40b9a8acac481e4281e4929911d94ee2523d380a
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407125
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is no longer updated upstream.
----
- .../in/insync-emblem-icons/package.nix        | 39 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 2 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/in/insync-emblem-icons/package.nix
+Changelog: https://github.com/nutechsoftware/alarmdecoder/releases/tag/1.13.14
 
-diff --git a/pkgs/by-name/in/insync-emblem-icons/package.nix b/pkgs/by-name/in/insync-emblem-icons/package.nix
-deleted file mode 100644
-index c6969afe2e67..000000000000
---- a/pkgs/by-name/in/insync-emblem-icons/package.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  dpkg,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "insync-emblem-icons";
--  version = "3.8.7.50516";
--
--  src = fetchurl rec {
--    urls = [
--      "https://cdn.insynchq.com/builds/linux/insync-emblem-icons_${finalAttrs.version}_all.deb"
--      "https://web.archive.org/web/20240409081214/${builtins.elemAt urls 0}"
--    ];
--    hash = "sha256-uALaIxETEEkjDTx331uIsb4VswWk2K0dGuDMYH8v5U8=";
--  };
--
--  nativeBuildInputs = [ dpkg ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp -R usr/* $out/
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    platforms = [ "x86_64-linux" ];
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [ hellwolf ];
--    homepage = "https://www.insynchq.com";
--    description = "This package contains the file manager emblem icons for Insync file manager extensions";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4ad5e23bd746..bc86d61e1a46 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -873,6 +873,7 @@ mapAliases {
-   input-utils = throw "The input-utils package was dropped since it was unmaintained."; # Added 2024-06-21
-   index-fm = libsForQt5.mauiPackages.index; # added 2022-05-17
-   inotifyTools = inotify-tools;
-+  insync-emblem-icons = throw "'insync-emblem-icons' has been removed, use 'insync-nautilus' instead"; # Added 2025-05-14
-   inter-ui = throw "'inter-ui' has been renamed to/replaced by 'inter'"; # Converted to throw 2024-10-17
-   ipfs = kubo; # Added 2022-09-27
-   ipfs-migrator-all-fs-repo-migrations = kubo-fs-repo-migrations; # Added 2022-09-27
+Changelog: https://github.com/ajschmidt8/adext/releases/tag/v0.4.7
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407125
+base-commit: d420cf07b4dcaa8e1dc1ad57ed2977ddb36fc934

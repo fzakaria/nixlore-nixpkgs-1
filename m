@@ -1,26 +1,18 @@
-From: "JoaquinTrinanes" <JoaquinTrinanes@users.noreply.github.com>
+From: "Tebro" <Tebro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: Disable self-update
-Date: Wed, 14 May 2025 08:57:10 +0000
-Message-ID: <406977.c2879382963@nixpkgs.nixlore.dev>
-In-Reply-To: <406977@nixpkgs.nixlore.dev>
-References: <406977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvtop
+Date: Wed, 14 May 2025 08:59:57 +0000
+Message-ID: <406981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406977#issuecomment-2879382963
-X-GitHub-Login: JoaquinTrinanes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406981
+X-GitHub-Login: Tebro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 406977`
+- **maintainers: add tebro**
+- **nvtop: init at 3.2.0**
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mise
+GitHub: https://github.com/NixOS/nixpkgs/pull/406981
+base-commit: 14171fb0a8c0997d0b02c1bb56d5dc83ac073680

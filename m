@@ -1,27 +1,19 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Wed, 14 May 2025 21:48:03 +0000
-Message-ID: <406825.rc2089802701@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2089793591@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2089793591@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 21:51:11 +0000
+Message-ID: <406825.c2881669484@nixpkgs.nixlore.dev>
+In-Reply-To: <406825@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2089802701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#issuecomment-2881669484
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/release-checks.yml b/.github/workflows/release-checks.yml
-> @@ -0,0 +1,160 @@
-> [...]
-> +    # Keep this synced with ci/request-reviews/dev-branches.txt
-> +    branches:
-> +      - master
-> +      - staging
-> +      - release-*
-> +      - staging-*
-> +      - haskell-updates
-> +      - python-updates
+Trying to figure out why the process job is suddenly complaining, it wasn't on my fork. Rebased fork and testing to see.
 
-Why don't we want to do the same on pushes? We're running eval on pushes after all.
+So that also fails... I guess *some* recent change to the workflows broke it? No idea what.
+
+~~Going to try reverting the CI Nixpkgs bump, though I doubt it.~~ It was the bump. Cool! Will test and see what could possibly be going wrong that stuff is now being pulled into the closure. Update: *it's Nix itself.* Going to try smuggling the outpaths across the ~~border~~ boundary with crimes.

@@ -1,38 +1,38 @@
-From: "Jennifer Zhou" <jennifer@jezh.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] add changelog
-Date: Wed, 14 May 2025 10:24:26 +0000
-Message-ID: <406990.patch.4741fe1fd2c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] vendir: 0.43.2 -> 0.44.0
+Date: Wed, 14 May 2025 10:24:27 +0000
+Message-ID: <406990.patch.41bb9a5175ae@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/4741fe1fd2c6a6190f72288eb3c45ebd27a69531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/41bb9a5175ae22f3422b66cd729a2664369d183d
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dm/dm-mono/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ve/vendir/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dm/dm-mono/package.nix b/pkgs/by-name/dm/dm-mono/package.nix
-index 48135ab07c9f..a3f323aa6efb 100644
---- a/pkgs/by-name/dm/dm-mono/package.nix
-+++ b/pkgs/by-name/dm/dm-mono/package.nix
-@@ -3,7 +3,6 @@
-   stdenvNoCC,
-   fetchFromGitHub,
- }:
--
- stdenvNoCC.mkDerivation {
-   pname = "dm-mono";
-   version = "1.0-unstable-2020-04-15";
-@@ -26,6 +25,7 @@ stdenvNoCC.mkDerivation {
-   meta = {
-     description = "Monospace typeface";
-     homepage = "https://github.com/googlefonts/dm-mono";
-+    changelog = "https://github.com/googlefonts/dm-mono/blob/main/CHANGELOG.md";
-     license = lib.licenses.ofl;
-     maintainers = with lib.maintainers; [ jennifgcrl ];
+diff --git a/pkgs/by-name/ve/vendir/package.nix b/pkgs/by-name/ve/vendir/package.nix
+index 1d6608c77ad1..f83b2cd16777 100644
+--- a/pkgs/by-name/ve/vendir/package.nix
++++ b/pkgs/by-name/ve/vendir/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "vendir";
+-  version = "0.43.2";
++  version = "0.44.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vmware-tanzu";
+     repo = "carvel-vendir";
+     rev = "v${version}";
+-    sha256 = "sha256-OCFXgVMFEKh3ImKQy4m2HVycyvt9IWJKd5Ng6rjNuzA=";
++    sha256 = "sha256-J+i0AdNw35Ccb/QtvKk4U5eA9uAZUv47GrqJMii/cTg=";
    };
+ 
+   vendorHash = null;

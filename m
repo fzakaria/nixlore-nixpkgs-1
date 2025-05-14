@@ -1,19 +1,27 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gancio: fix cli not passing all args
-Date: Wed, 14 May 2025 07:45:49 +0000
-Message-ID: <401581.r2839122090@nixpkgs.nixlore.dev>
-In-Reply-To: <401581@nixpkgs.nixlore.dev>
-References: <401581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
+Date: Wed, 14 May 2025 08:03:09 +0000
+Message-ID: <401753.rc2088327107@nixpkgs.nixlore.dev>
+In-Reply-To: <401753.rc2072049039@nixpkgs.nixlore.dev>
+References: <401753@nixpkgs.nixlore.dev> <401753.rc2072049039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401581#pullrequestreview-2839122090
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2088327107
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    gz-cmake
+> +  ];
+> +
+> +  buildInputs = [
 
-thanks
-
-Reviewed-by: amozeo <amozeo@users.noreply.github.com>
+I think using `python3Packages.pybind11` is enough

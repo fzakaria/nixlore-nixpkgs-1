@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.apfs: 0.3.12 -> 0.3.13
-Date: Wed, 14 May 2025 19:57:38 +0000
-Message-ID: <404969.c2881399600@nixpkgs.nixlore.dev>
-In-Reply-To: <404969@nixpkgs.nixlore.dev>
-References: <404969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiter: 0.8.2 -> 0.9.0
+Date: Wed, 14 May 2025 21:12:48 +0000
+Message-ID: <404561.c2881593304@nixpkgs.nixlore.dev>
+In-Reply-To: <404561@nixpkgs.nixlore.dev>
+References: <404561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404969#issuecomment-2881399600
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404561#issuecomment-2881593304
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@ofborg build python3.pkgs.instructor

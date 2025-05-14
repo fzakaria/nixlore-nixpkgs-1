@@ -1,90 +1,45 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.chewing: init at 2.1.4
-Date: Wed, 14 May 2025 21:27:14 +0000
-Message-ID: <407171.patch.bfa36019b94e@nixpkgs.nixlore.dev>
-In-Reply-To: <407171@nixpkgs.nixlore.dev>
-References: <407171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laze: init at 0.1.35
+Date: Wed, 14 May 2025 21:30:04 +0000
+Message-ID: <407088.rc2089783870@nixpkgs.nixlore.dev>
+In-Reply-To: <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
+References: <407088@nixpkgs.nixlore.dev> <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407171/commits/bfa36019b94e1a452161b97dc9e42d1e65223f6a
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407088#discussion_r2089783870
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ibus-engines/ibus-chewing/default.nix     | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix
+> diff --git a/pkgs/by-name/la/laze/package.nix b/pkgs/by-name/la/laze/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    repo = "laze";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-/ACHYaAR9xtC7r5+bn1mXGr1eM3kV0L68+YMRIgxAsI=";
+> +  };
+> +
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-xiJz+JEF5feytwYgml+mfrarmLPntKbxCAQQvBnwAkI=";
+> +
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix
-new file mode 100644
-index 000000000000..392406b32eec
---- /dev/null
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-chewing/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  glib,
-+  gtk4,
-+  ibus,
-+  libadwaita,
-+  libchewing,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ibus-chewing";
-+  version = "2.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "chewing";
-+    repo = "ibus-chewing";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-l2sXjXpiParDslVDG1mXmtGNj6qcLJMPxeaBYNQkqZA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    ibus
-+    libadwaita
-+    libchewing
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    isIbusEngine = true;
-+    description = "Chewing engine for IBus";
-+    homepage = "https://github.com/chewing/ibus-chewing";
-+    changelog = "https://github.com/chewing/ibus-chewing/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ ShamrockLee ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4d72af0de67..162c365b79e1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2643,6 +2643,8 @@ with pkgs;
- 
-     cangjie = callPackage ../tools/inputmethods/ibus-engines/ibus-cangjie { };
- 
-+    chewing = callPackage ../tools/inputmethods/ibus-engines/ibus-chewing { };
-+
-     hangul = callPackage ../tools/inputmethods/ibus-engines/ibus-hangul { };
- 
-     kkc = callPackage ../tools/inputmethods/ibus-engines/ibus-kkc { };
+```suggestion
+
+  nativeBuildInputs = [
+    makeWrapper
+    installShellFiles
+    writableTmpDirAsHomeHook
+  ];
+
+  postInstall = ''
+    wrapProgram "$out/bin/laze" \
+      --suffix PATH : ${lib.makeBinPath [ ninja ]}
+
+    installShellCompletion --cmd laze \
+      --bash <($out/bin/laze completion --generate bash) \
+      --fish <($out/bin/laze completion --generate fish) \
+      --zsh <($out/bin/laze completion --generate zsh)
+  '';
+
+```

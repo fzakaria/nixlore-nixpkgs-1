@@ -1,13 +1,13 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 0.184.10 -> 0.186.8
-Date: Wed, 14 May 2025 16:15:59 +0000
-Message-ID: <407051.rc2089302928@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 16:18:42 +0000
+Message-ID: <407051.rc2089307248@nixpkgs.nixlore.dev>
 In-Reply-To: <407051.rc2089291081@nixpkgs.nixlore.dev>
 References: <407051@nixpkgs.nixlore.dev> <407051.rc2089291081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407051#discussion_r2089302928
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407051#discussion_r2089307248
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      substituteInPlace $cargoDepsCopy/reqwest-0.12*/src/blocking/client.rs \
 > +        --replace-fail "inner.redirect(policy)" "inner.redirect_policy(policy)"
 
-Zed team actually just hadn't renamed a function correctly but this part of the code is feature gated so it didn't error out
+Was this reported upstream already?

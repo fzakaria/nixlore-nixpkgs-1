@@ -1,22 +1,84 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: remove linux.dev references
-Date: Mon, 12 May 2025 17:30:53 +0000
-Message-ID: <391352.rc2085140552@nixpkgs.nixlore.dev>
-In-Reply-To: <391352.rc2063573715@nixpkgs.nixlore.dev>
-References: <391352@nixpkgs.nixlore.dev> <391352.rc2063573715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakeroot: 1.36 -> 1.37.1.2
+Date: Wed, 14 May 2025 18:52:29 +0000
+Message-ID: <391553.c2881214872@nixpkgs.nixlore.dev>
+In-Reply-To: <391553@nixpkgs.nixlore.dev>
+References: <391553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391352#discussion_r2085140552
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391553#issuecomment-2881214872
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/opensnitch-ebpf/default.nix b/pkgs/os-specific/linux/opensnitch-ebpf/default.nix
-> @@ -46,6 +48,7 @@ stdenv.mkDerivation rec {
->      for file in opensnitch*.o; do
->        install -Dm644 "$file" "$out/etc/opensnitchd/$file"
->      done
-> +    find "$out" -type f -exec remove-references-to -t ${kernel.dev}/lib/modules/${kernel.modDirVersion}/ '{}' +
+## `nixpkgs-review` result
 
-Thanks for the feedback, fixed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 391553`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/15027539546
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- apkg
+- apkg.dist
+- apptainer
+- apptainer-overriden-nixos
+- autofs5
+- fakeroot
+- freeipa
+- hylafaxplus
+- singularity
+- singularity-overriden-nixos
+- sssd
+- tests.devShellTools.nixos
+- udocker
+- udocker.dist
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :x: 5 packages failed to build:
+
+- autofs5
+- freeipa
+- singularity-overriden-nixos
+- sssd
+- tests.devShellTools.nixos
+
+  :white_check_mark: 9 packages built:
+
+- apkg
+- apkg.dist
+- apptainer
+- apptainer-overriden-nixos
+- fakeroot
+- hylafaxplus
+- singularity
+- udocker
+- udocker.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- apkg
+- apkg.dist
+- fakeroot
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- apkg
+- apkg.dist
+- fakeroot

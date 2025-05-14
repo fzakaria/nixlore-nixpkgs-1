@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Subject: Re: [PATCH 0/1] goto: 2.1.0-unstable-2020-11-15 -> 2.0.0-unstable-2020-11-15
 Date: Wed, 14 May 2025 07:44:29 +0000
-Message-ID: <406725.rc2088290072@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.patch.f65e0d1c5f59@nixpkgs.nixlore.dev>
+Message-ID: <406944.r2839118075@nixpkgs.nixlore.dev>
+In-Reply-To: <406944@nixpkgs.nixlore.dev>
+References: <406944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2088290072
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406944#pullrequestreview-2839118075
+X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.nix b/nixos/modules/services/networking/nordvpn.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    enable = lib.mkEnableOption "Enable NordVPN";
-> +
-> +    package = lib.mkPackageOption pkgs "nordvpn" { };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.tmpfiles.rules = [
-> +      # nordvpnd relies on hardcorded path to the following
-
-Since we are building it from the source, I guess we can change that ?
+The update script does not work as expected since the 2.1.0 release is not tagged. I'll remove the script in a separate PR.

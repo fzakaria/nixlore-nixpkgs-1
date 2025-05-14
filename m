@@ -1,40 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] commitizen: 4.6.2 -> 4.7.0 (#406405)
-Date: Wed, 14 May 2025 10:24:43 +0000
-Message-ID: <406990.patch.1e2f3a3f2df0@nixpkgs.nixlore.dev>
-In-Reply-To: <406990@nixpkgs.nixlore.dev>
-References: <406990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.composable_kernel: Fix kernel compilation for gfx1010
+Date: Wed, 14 May 2025 10:27:51 +0000
+Message-ID: <406991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/1e2f3a3f2df0542be1dbac68cf8854b1eeeba4a6
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406991
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/commitizen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+composable_kernel is broken on some RDNA1 architectures, so applying some patches from https://github.com/GZGavinZhao/composable_kernel/tree/ck-rdna1 to make it workable.
 
-diff --git a/pkgs/development/python-modules/commitizen/default.nix b/pkgs/development/python-modules/commitizen/default.nix
-index 7ea7661dfb09..57831c87e135 100644
---- a/pkgs/development/python-modules/commitizen/default.nix
-+++ b/pkgs/development/python-modules/commitizen/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "commitizen";
--  version = "4.6.2";
-+  version = "4.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "commitizen-tools";
-     repo = "commitizen";
-     tag = "v${version}";
--    hash = "sha256-RJf1lxuti9mAEPBgRr3fH75hb3bc4NsK64HpHAJCNhI=";
-+    hash = "sha256-fCQtSzOUezd3UE8bktn2cw4qwnl2pM6L7bBgKKFq5AM=";
-   };
- 
-   pythonRelaxDeps = [
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/406991
+base-commit: 872bd5a0a7245403ff5c9125989a1e97f21f87b7

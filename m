@@ -1,84 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakeroot: 1.36 -> 1.37.1.2
-Date: Wed, 14 May 2025 18:52:29 +0000
-Message-ID: <391553.c2881214872@nixpkgs.nixlore.dev>
-In-Reply-To: <391553@nixpkgs.nixlore.dev>
-References: <391553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt-tree: refactor impl to use `treefmt.withConfig`
+Date: Wed, 14 May 2025 19:20:54 +0000
+Message-ID: <391319.c2881304722@nixpkgs.nixlore.dev>
+In-Reply-To: <391319@nixpkgs.nixlore.dev>
+References: <391319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391553#issuecomment-2881214872
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391319#issuecomment-2881304722
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 391553`
-
-Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/15027539546
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 16 packages built:
-
-- apkg
-- apkg.dist
-- apptainer
-- apptainer-overriden-nixos
-- autofs5
-- fakeroot
-- freeipa
-- hylafaxplus
-- singularity
-- singularity-overriden-nixos
-- sssd
-- tests.devShellTools.nixos
-- udocker
-- udocker.dist
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :x: 5 packages failed to build:
-
-- autofs5
-- freeipa
-- singularity-overriden-nixos
-- sssd
-- tests.devShellTools.nixos
-
-  :white_check_mark: 9 packages built:
-
-- apkg
-- apkg.dist
-- apptainer
-- apptainer-overriden-nixos
-- fakeroot
-- hylafaxplus
-- singularity
-- udocker
-- udocker.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- apkg
-- apkg.dist
-- fakeroot
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- apkg
-- apkg.dist
-- fakeroot
+@MattSturgeon could this be backported to 24.11? EDIT: oops I meant https://github.com/NixOS/nixpkgs/pull/390147, but this would also be good. Also thinking about it more the branch off of 25.05 is in only a few days so it probably doesn't make sense to do a significant backport like this. Basically what I'm saying is ignore this.

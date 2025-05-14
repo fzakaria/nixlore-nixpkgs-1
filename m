@@ -1,38 +1,55 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] beets-unstable: 2.3.0 -> 2.3.1
-Date: Wed, 14 May 2025 12:03:21 +0000
-Message-ID: <407003.patch.be0f7980b913@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] beets: Remove <2.2.0 conditionals
+Date: Wed, 14 May 2025 12:03:22 +0000
+Message-ID: <407003.patch.522dee299270@nixpkgs.nixlore.dev>
 In-Reply-To: <407003@nixpkgs.nixlore.dev>
 References: <407003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407003/commits/be0f7980b913d80a1a2381fc917aebdf3c6e4db1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407003/commits/522dee2992701669db9cf1cf71330bddb6816f63
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/beets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/audio/beets/builtin-plugins.nix | 3 ---
+ pkgs/tools/audio/beets/common.nix          | 4 ----
+ 2 files changed, 7 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 7cbac4e46809..d13ce2d71c5c 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -44,12 +44,12 @@ lib.makeExtensible (
- 
-     beets-unstable = callPackage ./common.nix {
-       inherit python3Packages;
--      version = "2.3.0";
-+      version = "2.3.1";
-       src = fetchFromGitHub {
-         owner = "beetbox";
-         repo = "beets";
--        rev = "250b0da900c095a09bedc1a0717381010c01a3c6";
--        hash = "sha256-mH3m2O+q5Ys9DJD3ulmhViyf/VPEpHevjmNerVe327s=";
-+        rev = "d487d675b9115672c484eab8a6729b1f0fd24b68";
-+        hash = "sha256-INxL2XDn8kwRYYcZATv/NdLmAtfQvxVDWKB1OYo8dxY=";
-       };
-     };
- 
+diff --git a/pkgs/tools/audio/beets/builtin-plugins.nix b/pkgs/tools/audio/beets/builtin-plugins.nix
+index ece354ab29e7..432780d0455c 100644
+--- a/pkgs/tools/audio/beets/builtin-plugins.nix
++++ b/pkgs/tools/audio/beets/builtin-plugins.nix
+@@ -171,9 +171,6 @@
+     flask-cors
+   ];
+   zero = { };
+-}
+-# NOTE: There will be no need for this conditional once beets is updated.
+-// lib.optionalAttrs (lib.versionAtLeast version "2.2.0-unstable-2025-03-12") {
+   _typing = {
+     testPaths = [ ];
+   };
+diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+index d06e10494b59..c914a44ef616 100644
+--- a/pkgs/tools/audio/beets/common.nix
++++ b/pkgs/tools/audio/beets/common.nix
+@@ -101,8 +101,6 @@ python3Packages.buildPythonApplication {
+       pyyaml
+       unidecode
+       typing-extensions
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast version "2.2.0-unstable-2025-03-12") [
+       lap
+     ]
+     ++ (concatMap (p: p.propagatedBuildInputs) (attrValues enabledPlugins));
+@@ -151,8 +149,6 @@ python3Packages.buildPythonApplication {
+       mock
+       rarfile
+       responses
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast version "2.2.0-unstable-2025-03-12") [
+       requests-mock
+     ]
+     ++ [

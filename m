@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst: 1.216.2 -> 1.219.0
-Date: Wed, 14 May 2025 13:20:34 +0000
-Message-ID: <407017.patch.e0652c95d465@nixpkgs.nixlore.dev>
-In-Reply-To: <407017@nixpkgs.nixlore.dev>
-References: <407017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] degit-rs: init at 0.1.3-unstable
+Date: Wed, 14 May 2025 13:21:10 +0000
+Message-ID: <406990.rc2088930101@nixpkgs.nixlore.dev>
+In-Reply-To: <406990.r2840170089@nixpkgs.nixlore.dev>
+References: <406990@nixpkgs.nixlore.dev> <406990.r2840170089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407017/commits/e0652c95d465692e78bea4fe656ec26614724e5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990#discussion_r2088930101
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  pkg-config,
+> +  openssl,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 35b5bedcf2c9..961f26239391 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1228,13 +1228,13 @@
-     "vendorHash": "sha256-oEamCseBGmETqeBLiBHfh81oQNUHWfTrsegkFijvb20="
-   },
-   "spotinst": {
--    "hash": "sha256-dQeOucXwHW0GeZ2irKbdx+GvnjuA1PKnW+RFjvjwNc0=",
-+    "hash": "sha256-gRR0Ie27Wsc8Hf4u5gto2tkuZp/VoPbKBfDcJYN4W9A=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.216.2",
-+    "rev": "v1.219.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-STIPYBMj6r630/J71fAeLTkrvop/8u7gToGcijopqCo="
-+    "vendorHash": "sha256-M6MkqX8iVeP9IpLSLfkl7cMDDtO1VLw1YpODd0zPJvU="
-   },
-   "ssh": {
-     "hash": "sha256-1UN5QJyjCuxs2vQYlSuz2jsu/HgGTxOoWWRcv4qcwow=",
+I think we should use the `finalAttrs` pattern here.
+
+The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
+
+Why is this pattern preferred to `rec` ?
+
+Let's take this simple code example:
+
+```nix
+mkDerivation rec {
+   foo = 1;
+   bar = foo + 1;
+}
+```
+
+And then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
+
+Let me share a couple of useful links regarding the `finalAttrs` pattern:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent examples of implementations: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+finalAttrs+pattern+
+
+Feel free to reach out if you need some assistance.

@@ -1,43 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] mise: 2025.4.11 -> 2025.5.3
-Date: Wed, 14 May 2025 10:23:20 +0000
-Message-ID: <406990.patch.a622e404c4fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] workflows/periodic-merges: integrate with staging-25.05
+Date: Wed, 14 May 2025 10:23:21 +0000
+Message-ID: <406990.patch.9d69b3d8b0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/a622e404c4fb07ca81e972e42fc3b7e8874211a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/9d69b3d8b0d9012c04fc7b3ce223f8157f741604
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For now this uses master as root before branch-off.
 ---
- pkgs/by-name/mi/mise/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .github/workflows/periodic-merge-24h.yml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index 7c9f33511237..59bbc8ed4346 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -21,17 +21,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mise";
--  version = "2025.4.11";
-+  version = "2025.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     rev = "v${version}";
--    hash = "sha256-qnVLVT+evB/gUxU8HQaOhT3imdtVN2Iwh+7ldx6NR6s=";
-+    hash = "sha256-BNGjkWBw2RKHmZH5HYy7AGALaVLStXK91ilw9K8iO0U=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-TBkU10eqNT5825QlDyeBUAw3CZXUGSu4ufoC5XrmJ04=";
-+  cargoHash = "sha256-1bbj66+h9gnXqpf55cprqzZ5Ld44dsfET3FldututR4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 9090eb17a965..7461992ec594 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -31,6 +31,10 @@ jobs:
+             into: staging-next-24.11
+           - from: staging-next-24.11
+             into: staging-24.11
++          - from: master
++            into: staging-next-25.05
++          - from: staging-next-25.05
++            into: staging-25.05
+           - from: master staging
+             into: haskell-updates
+     uses: ./.github/workflows/periodic-merge.yml

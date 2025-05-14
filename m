@@ -1,23 +1,63 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: cudaPackages.cudaFlags -> cudaPackages.flags
-Date: Wed, 14 May 2025 02:39:51 +0000
-Message-ID: <406545.rc2087926586@nixpkgs.nixlore.dev>
-In-Reply-To: <406545.patch.4938f79c957d@nixpkgs.nixlore.dev>
-References: <406545@nixpkgs.nixlore.dev> <406545.patch.4938f79c957d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixf: 2.6.3 -> 2.6.4
+Date: Wed, 14 May 2025 02:57:46 +0000
+Message-ID: <406478.c2878490251@nixpkgs.nixlore.dev>
+In-Reply-To: <406478@nixpkgs.nixlore.dev>
+References: <406478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406545#discussion_r2087926586
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406478#issuecomment-2878490251
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -82,9 +82,6 @@ let
->        __attrsFailEvaluation = true;
->      };
->  
-> -    # TODO(@connorbaker): `cudaFlags` is an alias for `flags` which should be removed in the future.
-> -    cudaFlags = flags;
+## `nixpkgs-review` result
 
-This should probably be kept with a warning until 25.05 branchoff, no?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406478`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev

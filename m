@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reflex: 0.7.10 -> 0.7.11
-Date: Wed, 14 May 2025 17:37:51 +0000
-Message-ID: <407082.patch.ca5017670f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <407082@nixpkgs.nixlore.dev>
-References: <407082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.49.0 -> 0.51.0
+Date: Wed, 14 May 2025 17:38:40 +0000
+Message-ID: <407079.rc2089432204@nixpkgs.nixlore.dev>
+In-Reply-To: <407079.patch.950bf3aef402@nixpkgs.nixlore.dev>
+References: <407079@nixpkgs.nixlore.dev> <407079.patch.950bf3aef402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407082/commits/ca5017670f5b593c80b8782d894fbfdf001abb3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079#discussion_r2089432204
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reflex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
+> @@ -87,11 +90,14 @@ buildPythonPackage rec {
+>      "ignore::DeprecationWarning"
+>    ];
+>  
+> -  meta = with lib; {
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index 2dc27793c2ba..9fbbe8210278 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -43,14 +43,14 @@
- 
- buildPythonPackage rec {
-   pname = "reflex";
--  version = "0.7.10";
-+  version = "0.7.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "reflex-dev";
-     repo = "reflex";
-     tag = "v${version}";
--    hash = "sha256-4A/pemu8inIoHjF1Q7INtaEQe4zOU48n4DpwQogtzb4=";
-+    hash = "sha256-WL61XQGBkTXHQBMEbw/pr+PrkinUGT8cPGhquduPgRY=";
-   };
- 
-   # 'rich' is also somehow checked when building the wheel,
+Removing the `with lib` here but then using `with lib.maintainers` below seems a bit counterintuitive, but it’s fine I guess.

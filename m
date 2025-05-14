@@ -1,53 +1,27 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.77.101 -> 1.78.97
-Date: Wed, 14 May 2025 05:15:09 +0000
-Message-ID: <406937.patch.3fb8f03fd7f0@nixpkgs.nixlore.dev>
-In-Reply-To: <406937@nixpkgs.nixlore.dev>
-References: <406937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Wed, 14 May 2025 05:18:29 +0000
+Message-ID: <406825.rc2088056341@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406937/commits/3fb8f03fd7f0d2ca1999434d99a1adf6a69b98a5
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2088056341
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-78-97/616793
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/ci/eval/release-checks.nix b/ci/eval/release-checks.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +        echo "The offending paths: $conflictingPaths"
+> +        exit 1
+> +      fi
+> +
+> +      touch "$out"
+> +    '';
+> +
+> +    attrpathsPurity = runCommand "attrpaths-purity-check" { } ''
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index 86bede7a095f..3690ace8ee78 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.77.101";
-+  version = "1.78.97";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-/JY1eBLw3xTxeAinctlpTSbwk6QibPdMVhZcBkbe7G4=";
-+      hash = "sha256-7j03rArdHXYlB8g72DeXivnPVhmCjPd3rtbTsH4nAiU=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-mRbRGCsvkrNVfwYrlfgGyU94dEezFTI/ittkbVynp7Q=";
-+      hash = "sha256-SjaYmLCV/od2J6HFNyhh43/swQupl+rXfU8B1VvNXf8=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-tn5HdMLoVRY1oLAYc/O2v2mVblb6KYud53yoHloEQ44=";
-+      hash = "sha256-12z9MMUkSOZn7vg7VZ8i/dVdxHGTRcVe4M8ryInEdHw=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-HJel3HVz5MoOWXGTEH8Gu+Fq2Xur7xHXeZTUmWcWksk=";
-+      hash = "sha256-UMwwpn+ag9dDU0/YHr21a1494wTahsHdyjDnme88m7Q=";
-     };
-   };
- 
+How often did this actually happened in practice that accidentally depend on pkgs.path that justifies that we run every evaluation on every pull request twice?

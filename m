@@ -1,17 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] scalar: init at 0.1.188
-Date: Wed, 14 May 2025 11:39:36 +0000
-Message-ID: <404242.c2879863228@nixpkgs.nixlore.dev>
-In-Reply-To: <404242@nixpkgs.nixlore.dev>
-References: <404242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plant-it: init at 0.10.0
+Date: Wed, 14 May 2025 11:55:31 +0000
+Message-ID: <404158.rc2088762285@nixpkgs.nixlore.dev>
+In-Reply-To: <404158.patch.e2b421c16910@nixpkgs.nixlore.dev>
+References: <404158@nixpkgs.nixlore.dev> <404158.patch.e2b421c16910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404242#issuecomment-2879863228
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404158#discussion_r2088762285
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- We should probably file an issue upstream about the app being shipped in debug mode, right?
+> diff --git a/pkgs/by-name/pl/plant-it/package.nix b/pkgs/by-name/pl/plant-it/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    install -Dm644 target/plant-it-*.jar $out/share/plant-it/plant-it.jar
+> +
+> +    makeBinaryWrapper ${jdk21_headless}/bin/java $out/bin/plant-it --add-flags "-jar $out/share/plant-it/plant-it.jar"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  doCheck = true; # An integration test requires an Internet access, and therefore breaks sandbox mode
 
-No really sure about how to handle that on our side for now :sweat_smile:
+What? Then why is this true?

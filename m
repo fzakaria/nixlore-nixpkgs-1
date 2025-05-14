@@ -1,27 +1,22 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Wed, 14 May 2025 08:08:11 +0000
-Message-ID: <406531.c2879202439@nixpkgs.nixlore.dev>
-In-Reply-To: <406531@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
+Date: Wed, 14 May 2025 08:22:50 +0000
+Message-ID: <406193.c2879261181@nixpkgs.nixlore.dev>
+In-Reply-To: <406193@nixpkgs.nixlore.dev>
+References: <406193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#issuecomment-2879202439
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406193#issuecomment-2879261181
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Awesome, thanks! Overall, want to merge asap. The only parts I felt any opposition to are `Archs` and the exposure of the complete lib as public api.
+Getting the following errors on machine launch with this release:
 
-Alright, you've won me over on `arches` vs `archs` -- I'll change it back to `archs` when I get a chance.
-
-As for the library, are the leading underscores and added comments not enough? I'm okay with making more of it private (in the same way as before, with underscores and comments) -- I really just want to be able to re-use it immediately.
-
-> Synchronization-wise, would be nice to come up with something regarding the `data.nix` comment.
-
-Agreed! Brain is all out, so I'll have to come back around to this.
-
-> I only briefly glanced at `cuda-packages.nix`, it's getting late on this hemisphere...
-
-Sleep is good!
+```
+May 14 04:19:21 ruin citrix-adapter[6255]: Failed to connect with logd.
+May 14 04:19:21 ruin citrix-icasessionmgr[6264]: Failed to connect with logd.
+May 14 04:19:21 ruin receiver.desktop[6255]: [libprotobuf ERROR /home/jenkins/agent/workspace/XDOPEN_ctxgrpc_master/1.43.0/third_party/protobuf/src/google/protobuf/wire_format_lite.cc:577] String field 'cmapi.v1.LaunchSessionRequest.current_wi' contains invalid UTF-8 data when serializing a protocol buffer. Use the 'bytes' type if you intend to send raw bytes.
+May 14 04:19:21 ruin citrix-adapter[6255]: Failed to launch session, error code [13] : error message
+```

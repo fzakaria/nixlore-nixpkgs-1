@@ -1,64 +1,40 @@
-From: "auipga" <auipga@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vectorcode_0.5.6_=E2=86=92_0.6.7?=
-Date: Wed, 14 May 2025 18:11:21 +0000
-Message-ID: <407093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: remove mold on darwin by default
+Date: Wed, 14 May 2025 18:13:41 +0000
+Message-ID: <407087.rc2089490714@nixpkgs.nixlore.dev>
+In-Reply-To: <407087.patch.8ddb97b75af6@nixpkgs.nixlore.dev>
+References: <407087@nixpkgs.nixlore.dev> <407087.patch.8ddb97b75af6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407093
-X-GitHub-Login: auipga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407087#discussion_r2089490714
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ev/evcxr/package.nix b/pkgs/by-name/ev/evcxr/package.nix
+> @@ -67,12 +69,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +            lib.makeBinPath (
+> +              [
+> +                cargo
+> +                gcc
+> +              ]
+> +              ++ lib.optional withMold mold
+> +              ++ [ rustc ]
+> +            )
 
-- Unstable (25.05)
+1. I don't think `rustc` needs to be in its own list, just to avoid a rebuild
+2. IMO we don't need `withMold` since the condition already covers all the platforms that `mold` works on
+3. Maybe add a comment that `mold` is the [default linker](https://github.com/evcxr/evcxr/blob/b1e3f75e18dd1dd4d4f3b51b97d1014b41997a12/evcxr/src/eval_context.rs#L109-L111) for non-darwin
 
-### Package name
-
-vectorcode
-
-### Upstream version
-
-0.6.7
-
-### Nixpkgs version
-
-0.5.6
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-If someone could point out how the hash has been obtained I would update the package myself.
-I can't reproduce the hash for 0.5.5 and 0.5.6 using `nix-prefetch-url` and `nix hash convert`.
-
-PR of last update: #400519
-Changes to the install documentation (cli.md) since the last update: [click](https://github.com/Davidyz/VectorCode/commits/0be48d75aff47c9d29d448766eacb946844bc718/docs/cli.md?since=2025-04-25&until=2025-05-14)
-
-### Notify maintainers
-
-@GaetanLepage 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/407093
+```suggestion
+            lib.makeBinPath (
+              [
+                cargo
+                gcc
+                rustc
+              ]
+              ++ lib.optional (stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isDarwin) mold
+            )
+```

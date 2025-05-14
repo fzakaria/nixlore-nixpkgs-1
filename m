@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kompose: 1.35.0 -> 1.36.0
-Date: Wed, 14 May 2025 19:52:48 +0000
-Message-ID: <407145.patch.49b7a0a7e73b@nixpkgs.nixlore.dev>
-In-Reply-To: <407145@nixpkgs.nixlore.dev>
-References: <407145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-markdown-builder: fix tests
+Date: Wed, 14 May 2025 19:54:06 +0000
+Message-ID: <407141.c2881392403@nixpkgs.nixlore.dev>
+In-Reply-To: <407141@nixpkgs.nixlore.dev>
+References: <407141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407145/commits/49b7a0a7e73b39effcf593ea68fc8cf0827ab6c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407141#issuecomment-2881392403
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kompose/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/kompose/package.nix b/pkgs/by-name/ko/kompose/package.nix
-index bad37825a1f4..6ced90ad3eef 100644
---- a/pkgs/by-name/ko/kompose/package.nix
-+++ b/pkgs/by-name/ko/kompose/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "kompose";
--  version = "1.35.0";
-+  version = "1.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kompose";
-     rev = "v${version}";
--    hash = "sha256-M1d1pSIMRIlLKob9D8MzrUuPm+h9C5sSC8L+uIdU1Ic=";
-+    hash = "sha256-OnVJkAZqN0/V0tHtDpsZDN2gIvEpI5z2Pv0lspr6ZTg=";
-   };
- 
-   vendorHash = "sha256-UQnhakHAyldESYhQlHe5mHVv5jFB7DUp+mNo0Q0iDkc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 407141`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15029599633
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sphinx-markdown-builder
+- python312Packages.sphinx-markdown-builder.dist
+- python313Packages.sphinx-markdown-builder
+- python313Packages.sphinx-markdown-builder.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sphinx-markdown-builder
+- python312Packages.sphinx-markdown-builder.dist
+- python313Packages.sphinx-markdown-builder
+- python313Packages.sphinx-markdown-builder.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sphinx-markdown-builder
+- python312Packages.sphinx-markdown-builder.dist
+- python313Packages.sphinx-markdown-builder
+- python313Packages.sphinx-markdown-builder.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sphinx-markdown-builder
+- python312Packages.sphinx-markdown-builder.dist
+- python313Packages.sphinx-markdown-builder
+- python313Packages.sphinx-markdown-builder.dist

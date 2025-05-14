@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.10.75 -> 8.10.76
-Date: Wed, 14 May 2025 13:22:18 +0000
-Message-ID: <406929.merged.1747228938@nixpkgs.nixlore.dev>
-In-Reply-To: <406929@nixpkgs.nixlore.dev>
-References: <406929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] degit-rs: init at 0.1.3-unstable
+Date: Wed, 14 May 2025 13:22:47 +0000
+Message-ID: <406990.rc2088933437@nixpkgs.nixlore.dev>
+In-Reply-To: <406990.r2840170089@nixpkgs.nixlore.dev>
+References: <406990@nixpkgs.nixlore.dev> <406990.r2840170089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406929
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990#discussion_r2088933437
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc3f59b899e7864163add27309ab10187fdb65a5.
+> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ openssl ];
+> +
+> +  # skip test cases
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+
+Remove `with lib;`, adjust the meta stuff too accordingly.

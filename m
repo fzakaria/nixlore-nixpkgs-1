@@ -1,19 +1,33 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sourcegraph amp cli: init at 0.0.17
-Date: Wed, 14 May 2025 07:09:32 +0000
-Message-ID: <406949.r2839000775@nixpkgs.nixlore.dev>
-In-Reply-To: <406949@nixpkgs.nixlore.dev>
-References: <406949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Wed, 14 May 2025 07:11:05 +0000
+Message-ID: <406825.rc2088215659@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.patch.c5ecf2ed1ed2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406949#pullrequestreview-2839000775
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2088215659
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/ci/eval/release-checks.nix b/ci/eval/release-checks.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +
+> +      touch "$out"
+> +    '';
+> +
+> +    attrpathsPurity = runCommand "attrpaths-purity-check" { } ''
+> +      if ! diff -u ${attrpaths}/paths.json ${attrpaths'}/paths.json; then
+> +        echo
+> +        echo "Error: Nixpkgs evaluation depends on Nixpkgs path"
 
-please amend the commit to have the name `amp-cli: init at 0.0.17` (and if you do add a maintainer entry, have a separate commit for that as well) - [repo standards](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+```suggestion
+        nixErrorLog "Nixpkgs evaluation depends on Nixpkgs path"
+```
 
-also you'll need to mention the package in `pkgs/top-level/all-packages.nix` for it to be picked up when you try to e.g. `nix shell nixpkgs#amp-cli`.
+uses https://github.com/NixOS/nixpkgs/blob/3c5ac8ecfa2c25e33cbf31c6ddd0f5a9f2acec13/pkgs/stdenv/generic/setup.sh#L109-L113
+
+Imagine I also made this same suggestion a few lines down for the other `echo` followed by `echo "Error:...`

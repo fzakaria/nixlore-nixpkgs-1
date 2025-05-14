@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.denonavr: 1.0.1 -> 1.1.0
-Date: Wed, 14 May 2025 18:19:52 +0000
-Message-ID: <406227.merged.1747246792@nixpkgs.nixlore.dev>
-In-Reply-To: <406227@nixpkgs.nixlore.dev>
-References: <406227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iana-etc: 20250108 -> 20250505
+Date: Wed, 14 May 2025 18:24:04 +0000
+Message-ID: <406524.c2881141596@nixpkgs.nixlore.dev>
+In-Reply-To: <406524@nixpkgs.nixlore.dev>
+References: <406524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406227
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406524#issuecomment-2881141596
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 851c8b9a53e81dd748a649470b23ff17eee43b64.
+Sure! Done as: https://github.com/NixOS/nixpkgs/pull/407097
+
+I wonder if you could later diff your local file with the one that is available by the URL now.

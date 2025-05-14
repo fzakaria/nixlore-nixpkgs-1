@@ -1,23 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: use named CUDA versions and CUDA version utilities
-Date: Wed, 14 May 2025 12:33:05 +0000
-Message-ID: <405664.rc2088831883@nixpkgs.nixlore.dev>
-In-Reply-To: <405664.rc2083574734@nixpkgs.nixlore.dev>
-References: <405664@nixpkgs.nixlore.dev> <405664.rc2083574734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: add missing gtk3 gsettings-schemas
+Date: Wed, 14 May 2025 13:18:22 +0000
+Message-ID: <405950.merged.1747228702@nixpkgs.nixlore.dev>
+In-Reply-To: <405950@nixpkgs.nixlore.dev>
+References: <405950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405664#discussion_r2088831883
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405950
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -149,7 +149,7 @@ let
->    ];
->  
->    cudatoolkitDevMerged = symlinkJoin {
-> -    name = "cuda-${cudaPackages.cudaVersion}-dev-merged";
-> +    name = "cuda-${cudaPackages.cudaMajorMinorVersion}-dev-merged";
-
-Is `cudaVersion` guaranteed to be major.minor, or is that just a coincidence
+Merged into master as b9d6a6c193bedd3433e464179bbe6bfc4a59f6f2.

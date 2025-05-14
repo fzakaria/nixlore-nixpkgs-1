@@ -1,56 +1,93 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ogdf: 2022.02 -> 2023.09
-Date: Wed, 14 May 2025 12:00:02 +0000
-Message-ID: <407001.patch.eb6bae152d92@nixpkgs.nixlore.dev>
-In-Reply-To: <407001@nixpkgs.nixlore.dev>
-References: <407001@nixpkgs.nixlore.dev>
+Subject: magnetophonDSP.VoiceOfFaust: pd part doesn't run
+Date: Wed, 14 May 2025 12:00:12 +0000
+Message-ID: <407002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407001/commits/eb6bae152d924aa87013a7e9dcd1155e45529177
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407002
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/og/ogdf/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/og/ogdf/package.nix b/pkgs/by-name/og/ogdf/package.nix
-index 8fcb1db5a393..4d666933ad42 100644
---- a/pkgs/by-name/og/ogdf/package.nix
-+++ b/pkgs/by-name/og/ogdf/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation {
-   pname = "ogdf";
--  version = "2022.02";
-+  version = "2023.09";
- 
-   src = fetchFromGitHub {
-     owner = "ogdf";
-     repo = "ogdf";
--    rev = "dogwood-202202";
--    sha256 = "sha256-zkQ6sS0EUmiigv3T7To+tG3XbFbR3XEbFo15oQ0bWf0=";
-+    tag = "elderberry-202309";
-+    hash = "sha256-vnhPuMhz+pE4ExhRhjwHy4OilIkJ/kXc2LWU+9auY9k=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,12 +28,12 @@ stdenv.mkDerivation {
-     "-DOGDF_WARNING_ERRORS=OFF"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Open Graph Drawing Framework/Open Graph algorithms and Data structure Framework";
-     homepage = "http://www.ogdf.net";
--    license = licenses.gpl2;
--    maintainers = [ maintainers.ianwookim ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl2;
-+    maintainers = [ lib.maintainers.ianwookim ];
-+    platforms = lib.platforms.all;
-     longDescription = ''
-       OGDF stands both for Open Graph Drawing Framework (the original name) and
-       Open Graph algorithms and Data structures Framework.
+- Unstable (25.05)
+
+### Describe the bug
+
+When I try to run one of the scripts that call pd, I get errors from the externals. 
+(see log output below)
+
+### Steps to reproduce
+
+Install ``magnetophonDSP.VoiceOfFaust`` and run ``CZringmod_PT``
+
+### Expected behaviour
+
+pd should run without errors.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+verbose(0): osc/packOSC
+verbose(1): ... couldn't create
+verbose(0): net/udpsend
+verbose(1): ... couldn't create
+fiddle version 1.1 TEST4
+error: /nix/store/icsrr8vdj7vl0r7sc9gm84dq4zbkp0lz-VoiceOfFaust-1.1.5/bin/PureData/helmholtz~.pd_linux:libstdc++.so.6: cannot open shared object file: No such file or directory
+verbose(0): helmholtz~
+verbose(1): ... couldn't create
+verbose(0): net/udpreceive 5511
+verbose(1): ... couldn't create
+verbose(0): osc/unpackOSC
+verbose(1): ... couldn't create
+verbose(0): osc/pipelist
+verbose(1): ... couldn't create
+verbose(0): osc/routeOSC /VoiceOfFaust/OSC/max_pitch /VoiceOfFaust/OSC/min_pitch
+verbose(1): ... couldn't create
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.28, NixOS, 25.05 (Warbler), 25.05pre797896.d89fc19e405c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/store/r0b5iy5x3s7vwj3fsf0v1snm19qi65m6-nixos/nixos`
+
+
+### Notify maintainers
+
+The maintainer of this package is me, but @FliegendeWurst and @JohnRTitor  have been active in this space ( https://github.com/NixOS/nixpkgs/pull/370993 and https://github.com/NixOS/nixpkgs/pull/371495 ), so I'm hoping they could have a look. 
+The issue seems to be in the externals ``helmholtz ``and ``mrpeach``, which provides ``net`` and ``osc``.
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/407002

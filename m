@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compress-man-pages: optimize, use multiple cores
-Date: Wed, 14 May 2025 07:36:03 +0000
-Message-ID: <406922.rc2088275124@nixpkgs.nixlore.dev>
-In-Reply-To: <406922.patch.8d022c6c7c57@nixpkgs.nixlore.dev>
-References: <406922@nixpkgs.nixlore.dev> <406922.patch.8d022c6c7c57@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 07:36:25 +0000
+Message-ID: <406922.rc2088275863@nixpkgs.nixlore.dev>
+In-Reply-To: <406922.rc2088275124@nixpkgs.nixlore.dev>
+References: <406922@nixpkgs.nixlore.dev> <406922.rc2088275124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406922#discussion_r2088275124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406922#discussion_r2088275863
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        if gzip -c -n "{}" > "{}.gz"; then
 > +            rm "{}"
 
-We can just do this and call it a day:
-
-```suggestion
-    | xargs -0 -P "$NIX_BUILD_CORES" gzip
-```
+gzip will already remove the original file when it's done.

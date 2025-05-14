@@ -2,14 +2,14 @@ From: "Tebro" <Tebro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvtop
 Date: Wed, 14 May 2025 09:04:44 +0000
-Message-ID: <406981.c2879409370@nixpkgs.nixlore.dev>
+Message-ID: <406981.closed.1747213484@nixpkgs.nixlore.dev>
 In-Reply-To: <406981@nixpkgs.nixlore.dev>
 References: <406981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406981#issuecomment-2879409370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406981
 X-GitHub-Login: Tebro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll reopen with template and fixes, the `gh` command did a bit too much
+Closed without merging.

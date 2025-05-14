@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roddhjav-apparmor-rules: 0-unstable-2025-05-03 -> 0-unstable-2025-05-14
-Date: Wed, 14 May 2025 21:53:43 +0000
-Message-ID: <407184.patch.def0c0ce93dc@nixpkgs.nixlore.dev>
-In-Reply-To: <407184@nixpkgs.nixlore.dev>
-References: <407184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freelens-bin: init at 1.6.1
+Date: Wed, 14 May 2025 21:53:48 +0000
+Message-ID: <407120.rc2089809775@nixpkgs.nixlore.dev>
+In-Reply-To: <407120.r2841601021@nixpkgs.nixlore.dev>
+References: <407120@nixpkgs.nixlore.dev> <407120.r2841601021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407184/commits/def0c0ce93dc9d3dbf9bdbf42ba6301c75e2ed06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407120#discussion_r2089809775
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fr/freelens/package.nix b/pkgs/by-name/fr/freelens/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  src = fetchurl {
+> +    inherit (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}")) url hash;
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      Freelens is a free and open-source user interface designed for managing Kubernetes clusters. It provides a standalone application compatible with macOS, Windows, and Linux operating systems, making it accessible to a wide range of users. The application aims to simplify the complexities of Kubernetes management by offering an intuitive and user-friendly interface.
+> +    '';
 
-diff --git a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-index 0c51f82571a2..70ae5a6af2ba 100644
---- a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-+++ b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "roddhjav-apparmor-rules";
--  version = "0-unstable-2025-05-03";
-+  version = "0-unstable-2025-05-14";
- 
-   src = fetchFromGitHub {
-     owner = "roddhjav";
-     repo = "apparmor.d";
--    rev = "6d8eda6b8735626d5c2d25a810fb7600a4e3d60e";
--    hash = "sha256-y0qdiijSZligYPpt5qbK36KAt+q6mHN03lOqq6HPSRA=";
-+    rev = "877452519d3138bd4a98dc7ef3cd3dec78a5b9dc";
-+    hash = "sha256-uqtCB636qAe6c/dokLsbbTGw3oeo+93YhnGfPUwg7WI=";
-   };
- 
-   dontConfigure = true;
+Description must be a single short sentence
+```suggestion
+    description = "Free IDE for Kubernetes";
+    longDescription = ''
+      Freelens is a free and open-source user interface designed for managing Kubernetes clusters. It provides a standalone application compatible with macOS, Windows, and Linux operating systems, making it accessible to a wide range of users. The application aims to simplify the complexities of Kubernetes management by offering an intuitive and user-friendly interface.
+    '';
+```

@@ -1,25 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Wed, 14 May 2025 08:05:19 +0000
-Message-ID: <406531.rc2088330796@nixpkgs.nixlore.dev>
-In-Reply-To: <406531.rc2087725218@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev> <406531.rc2087725218@nixpkgs.nixlore.dev>
+Date: Wed, 14 May 2025 08:08:11 +0000
+Message-ID: <406531.c2879202439@nixpkgs.nixlore.dev>
+In-Reply-To: <406531@nixpkgs.nixlore.dev>
+References: <406531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2088330796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#issuecomment-2879202439
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/backendStdenv.nix b/pkgs/development/cuda-modules/packages/backendStdenv.nix
-> @@ -1,32 +1,154 @@
-> -# Exposed as cudaPackages.backendStdenv.
-> -# This is what nvcc uses as a backend,
-> -# and it has to be an officially supported one (e.g. gcc11 for cuda11).
-> -#
-> -# It, however, propagates current stdenv's libstdc++ to avoid "GLIBCXX_* not found errors"
-> -# when linked with other C++ libraries.
-> -# E.g. for cudaPackages_11_8 we use gcc11 with gcc12's libstdc++
+> Awesome, thanks! Overall, want to merge asap. The only parts I felt any opposition to are `Archs` and the exposure of the complete lib as public api.
 
-I felt the comment block should be attached to the actual definition of `backendStdenv` since the file is longer now
+Alright, you've won me over on `arches` vs `archs` -- I'll change it back to `archs` when I get a chance.
+
+As for the library, are the leading underscores and added comments not enough? I'm okay with making more of it private (in the same way as before, with underscores and comments) -- I really just want to be able to re-use it immediately.
+
+> Synchronization-wise, would be nice to come up with something regarding the `data.nix` comment.
+
+Agreed! Brain is all out, so I'll have to come back around to this.
+
+> I only briefly glanced at `cuda-packages.nix`, it's getting late on this hemisphere...
+
+Sleep is good!

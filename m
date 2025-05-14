@@ -1,55 +1,38 @@
-From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] vlc: disable VDPAU for now
-Date: Wed, 14 May 2025 10:24:05 +0000
-Message-ID: <406990.patch.cf36813cce0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] vimPlugins.blink-cmp: 1.2.0 -> 1.3.0
+Date: Wed, 14 May 2025 10:24:06 +0000
+Message-ID: <406990.patch.c6c9aacad52d@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/cf36813cce0e2636fb456d61dfab05c2494ba2ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/c6c9aacad52d5e1980507d7ab5607974da897c68
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is reportedly [1] broken, and I am not able to work out the reason. As
-videos playing properly without hardware acceleration is better than videos
-not playing at all, disable it for now.
-
-[1] https://github.com/NixOS/nixpkgs/issues/299174
+Changelog: https://github.com/Saghen/blink.cmp/blob/v1.3.0/CHANGELOG.md
 ---
- pkgs/by-name/vl/vlc/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../editors/vim/plugins/non-generated/blink-cmp/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index 4fbb5acc6394..97e688c1f2e7 100644
---- a/pkgs/by-name/vl/vlc/package.nix
-+++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -61,7 +61,6 @@
-   libupnp,
-   libv4l,
-   libva,
--  libvdpau,
-   libvorbis,
-   libxml2,
-   live555,
-@@ -184,7 +183,6 @@ stdenv.mkDerivation (finalAttrs: {
-       libupnp
-       libv4l
-       libva
--      libvdpau
-       libvorbis
-       libxml2
-       lua5
-@@ -289,11 +287,6 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i 's|^#define CONFIGURE_LINE.*$|#define CONFIGURE_LINE "<removed>"|g' config.h
-   '';
- 
--  # fails on high core machines
--  # ld: cannot find -lvlc_vdpau: No such file or directory
--  # https://code.videolan.org/videolan/vlc/-/issues/27338
--  enableParallelInstalling = false;
--
-   # Add missing SOFA files
-   # Given in EXTRA_DIST, but not in install-data target
-   postInstall = ''
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+index d367c812d93d..26735f7a0be4 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+@@ -8,12 +8,12 @@
+   gitMinimal,
+ }:
+ let
+-  version = "1.2.0";
++  version = "1.3.0";
+   src = fetchFromGitHub {
+     owner = "Saghen";
+     repo = "blink.cmp";
+     tag = "v${version}";
+-    hash = "sha256-bKe8SSg1HPWE7b4iRQJwiOVCrvvgttuHCOIa4U/38AY=";
++    hash = "sha256-8lyDDrsh3sY7l0i0TPyhL69Oq0l63+/QPnLaU/mhq5A=";
+   };
+   blink-fuzzy-lib = rustPlatform.buildRustPackage {
+     inherit version src;

@@ -1,71 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] synadm: 0.47 -> 0.48
-Date: Wed, 14 May 2025 10:23:32 +0000
-Message-ID: <406990.patch.19122fb5d34e@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] homebox: 1.18.0 -> 1.19.0
+Date: Wed, 14 May 2025 10:23:33 +0000
+Message-ID: <406990.patch.fd063e1e8cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <406990@nixpkgs.nixlore.dev>
 References: <406990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/19122fb5d34ed001e8f1ce2d93e8896f3d14b6f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406990/commits/fd063e1e8cd2a8b054952636fbd3acc365585c12
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/synadm/synadm/releases/tag/v0.48
 ---
- pkgs/by-name/sy/synadm/package.nix | 28 +++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ pkgs/by-name/ho/homebox/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sy/synadm/package.nix b/pkgs/by-name/sy/synadm/package.nix
-index da29e374d217..9abb85fb09bd 100644
---- a/pkgs/by-name/sy/synadm/package.nix
-+++ b/pkgs/by-name/sy/synadm/package.nix
-@@ -1,21 +1,26 @@
- {
-   lib,
--  python3,
--  fetchPypi,
-+  python3Packages,
-+  fetchFromGitea,
-   nix-update-script,
+diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
+index 5df79e2f4928..951a2f8a29d6 100644
+--- a/pkgs/by-name/ho/homebox/package.nix
++++ b/pkgs/by-name/ho/homebox/package.nix
+@@ -11,18 +11,18 @@
  }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "synadm";
--  version = "0.47";
--  format = "setuptools";
-+  version = "0.48";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Ts/WPonVa+DUvKKa/XbmDDWx3vW17z0orVaIREJfnO0=";
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "synadm";
-+    repo = "synadm";
-+    tag = "v${version}";
-+    hash = "sha256-6t4CXXt22/yR0gIxSsM/r+zJQeoKz5q/Ifg8PLNojLI=";
+ let
+   pname = "homebox";
+-  version = "0.18.0";
++  version = "0.19.0";
+   src = fetchFromGitHub {
+     owner = "sysadminsmedia";
+     repo = "homebox";
+     rev = "v${version}";
+-    hash = "sha256-6iNlx0lBVU/awUZHqRYFKe84D86EJNFF7Nm1XChs75w=";
++    hash = "sha256-98V2JnxHnMkW8YD8QekNgKeh9aPp0mcosmGh07GAFaU=";
    };
+ in
+ buildGo123Module {
+   inherit pname version src;
  
--  propagatedBuildInputs = with python3.pkgs; [
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies = with python3Packages; [
-     click
-     click-option-group
-     dnspython
-@@ -41,8 +46,9 @@ python3.pkgs.buildPythonApplication rec {
-       conveniently issue commands available via its admin API's
-       (element-hq/synapse@master/docs/admin_api)
-     '';
--    changelog = "https://github.com/JOJ0/synadm/releases/tag/v${version}";
--    homepage = "https://github.com/JOJ0/synadm";
-+    changelog = "https://codeberg.org/synadm/synadm/releases/tag/${src.tag}";
-+    downloadPage = "https://codeberg.org/synadm/synadm";
-+    homepage = "https://synadm.readthedocs.io/";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ hexa ];
+-  vendorHash = "sha256-TxuydZjlT8Y4BB77Z8Tyn8j0SPTU2O12TNm9PQGZXTw=";
++  vendorHash = "sha256-SkfYNOyRlcUSfga0g8o7yIvxgdL9SMxgVgRjIcPru0A=";
+   modRoot = "backend";
+   # the goModules derivation inherits our buildInputs and buildPhases
+   # Since we do pnpm thing in those it fails if we don't explicitly remove them
+@@ -38,7 +38,7 @@ buildGo123Module {
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit pname version;
+     src = "${src}/frontend";
+-    hash = "sha256-NjuthspxojlrCofAj4Egre8s5PG7vvPJW5mzrvAW4TQ=";
++    hash = "sha256-6Q+tIY5dl5jCQyv1F8btLdJg0oEUGs0Wyu/joVdVhf8=";
    };
+   pnpmRoot = "../frontend";
+ 

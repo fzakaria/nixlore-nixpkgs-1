@@ -1,25 +1,23 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kickoff: use `finalAttrs`
-Date: Wed, 14 May 2025 00:04:31 +0000
-Message-ID: <406511.rc2087789958@nixpkgs.nixlore.dev>
-In-Reply-To: <406511.patch.cd7bb909278d@nixpkgs.nixlore.dev>
-References: <406511@nixpkgs.nixlore.dev> <406511.patch.cd7bb909278d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: cudaPackages.cudaFlags -> cudaPackages.flags
+Date: Wed, 14 May 2025 02:39:51 +0000
+Message-ID: <406545.rc2087926586@nixpkgs.nixlore.dev>
+In-Reply-To: <406545.patch.4938f79c957d@nixpkgs.nixlore.dev>
+References: <406545@nixpkgs.nixlore.dev> <406545.patch.4938f79c957d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406511#discussion_r2087789958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406545#discussion_r2087926586
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kickoff/package.nix b/pkgs/by-name/ki/kickoff/package.nix
-> @@ -38,7 +38,7 @@ rustPlatform.buildRustPackage rec {
->    ];
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -82,9 +82,6 @@ let
+>        __attrsFailEvaluation = true;
+>      };
 >  
->    postInstall = ''
-> -    wrapProgram "$out/bin/kickoff" --prefix LD_LIBRARY_PATH : "${libPath}"
-> +    wrapProgram "$out/bin/kickoff" --prefix LD_LIBRARY_PATH : "${finalAttrs.libPath}"
+> -    # TODO(@connorbaker): `cudaFlags` is an alias for `flags` which should be removed in the future.
+> -    cudaFlags = flags;
 
-I'd argue this is actually fine given it's used here and not just in `src.version`.
-
-cc @superherointj, given your -1, what do you think?
+This should probably be kept with a warning until 25.05 branchoff, no?

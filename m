@@ -1,15 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.49.0 -> 0.51.0
-Date: Wed, 14 May 2025 19:19:40 +0000
-Message-ID: <407079.c2881301482@nixpkgs.nixlore.dev>
-In-Reply-To: <407079@nixpkgs.nixlore.dev>
-References: <407079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laze: init at 0.1.35
+Date: Wed, 14 May 2025 19:20:39 +0000
+Message-ID: <407088.rc2089585378@nixpkgs.nixlore.dev>
+In-Reply-To: <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
+References: <407088@nixpkgs.nixlore.dev> <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079#issuecomment-2881301482
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407088#discussion_r2089585378
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I'll run one on Darwin shortly (unless you were going to).
+> diff --git a/pkgs/by-name/la/laze/package.nix b/pkgs/by-name/la/laze/package.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```

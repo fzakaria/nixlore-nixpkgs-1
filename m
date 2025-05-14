@@ -1,42 +1,17 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teams/sdl: add members
-Date: Wed, 14 May 2025 15:03:20 +0000
-Message-ID: <407049.patch.ca86336a1dee@nixpkgs.nixlore.dev>
-In-Reply-To: <407049@nixpkgs.nixlore.dev>
-References: <407049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_11_0.autoAddCudaCompatRunpath.libcudaPath: fix the eval
+Date: Wed, 14 May 2025 15:04:27 +0000
+Message-ID: <406668.c2880590289@nixpkgs.nixlore.dev>
+In-Reply-To: <406668@nixpkgs.nixlore.dev>
+References: <406668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407049/commits/ca86336a1dee9dd496bb018ce4fbab37a9a9427c
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406668#issuecomment-2880590289
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+> builtins.tryEval
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 85ffc27ca193..c46260d483e0 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -1119,9 +1119,17 @@ with lib.maintainers;
-   };
- 
-   sdl = {
--    members = [ ];
--    scope = "Maintain SDL libraries.";
-+    members = [
-+      evythedemon
-+      grimmauld
-+      jansol
-+      marcin-serwin
-+      pbsds
-+    ];
-+    githubTeams = [ "SDL" ];
-+    scope = "Maintain core SDL libraries.";
-     shortName = "SDL";
-+    enableFeatureFreezePing = true;
-   };
- 
-   sphinx = {
+That's a good distinction! Anyway, if you're ok with the alternative "fix" I pushed feel free to squash & merge

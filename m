@@ -1,12 +1,12 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.v86d: fix build
-Date: Wed, 14 May 2025 21:43:49 +0000
-Message-ID: <407173.c2881653295@nixpkgs.nixlore.dev>
-In-Reply-To: <407173@nixpkgs.nixlore.dev>
-References: <407173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.system76-acpi: fix build
+Date: Wed, 14 May 2025 21:43:54 +0000
+Message-ID: <407169.c2881653439@nixpkgs.nixlore.dev>
+In-Reply-To: <407169@nixpkgs.nixlore.dev>
+References: <407169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407173#issuecomment-2881653295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407169#issuecomment-2881653439
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

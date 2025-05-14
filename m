@@ -1,15 +1,17 @@
-From: "hale" <hale@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_dbus:_1.14.10_=E2=86=92_1.16.2?=
-Date: Tue, 13 May 2025 04:22:34 +0000
-Message-ID: <386170.c2875011422@nixpkgs.nixlore.dev>
-In-Reply-To: <386170@nixpkgs.nixlore.dev>
-References: <386170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux-rpi & raspberrypifw: stable_20241008 -> stable_20250127, raspberrypiWirelessFirmware: unstable-2024-02-26 -> unstable-2024-12-23
+Date: Wed, 14 May 2025 09:44:39 +0000
+Message-ID: <386454.c2879537278@nixpkgs.nixlore.dev>
+In-Reply-To: <386454@nixpkgs.nixlore.dev>
+References: <386454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386170#issuecomment-2875011422
-X-GitHub-Login: hale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386454#issuecomment-2879537278
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry yes, you're right - was confused by DAST false positives; thanks.
+> Latest tag is now 20250428
+
+20250428 would entail upgrading kernel from 6.6.y series to 6.12.y series. We might want to avoid that until NixOS 25.05 branch off?

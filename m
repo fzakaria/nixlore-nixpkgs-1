@@ -1,19 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic: allow users to exclude packages
-Date: Wed, 14 May 2025 15:46:01 +0000
-Message-ID: <401159.c2880726713@nixpkgs.nixlore.dev>
-In-Reply-To: <401159@nixpkgs.nixlore.dev>
-References: <401159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rakudo_2025.03_=E2=86=92_2025.04?=
+Date: Wed, 14 May 2025 17:37:41 +0000
+Message-ID: <401507.closed.1747244261@nixpkgs.nixlore.dev>
+In-Reply-To: <401507@nixpkgs.nixlore.dev>
+References: <401507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401159#issuecomment-2880726713
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401507
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I prefer the core packages list to be just the 4 packages that when removed will crash the session, but I am fine with having all of the above too
-> 
-> That would be the wrong approach to be honest. We are not shipping a minimal window manager. We are shipping a desktop environment which is supposed to provide a more "full-er" experience.
-
-As far as I understand, what's in core packages and what's additional is just an implementation detail. As a user, I'm getting a full experience whether a package is marked core or additional; this only changes the behaviour when excluding packages, which if I'm doing, I'm making an intentional choice to compromise on the "full" experience.
+Closed.

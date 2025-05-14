@@ -1,21 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jeffutter" <jeffutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2{,_classic}_mixer_2_0: drop
-Date: Wed, 14 May 2025 16:47:58 +0000
-Message-ID: <402279.c2880902396@nixpkgs.nixlore.dev>
-In-Reply-To: <402279@nixpkgs.nixlore.dev>
-References: <402279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] evcxr: 0.17.0 -> 0.19.0
+Date: Wed, 14 May 2025 17:25:57 +0000
+Message-ID: <402167.c2880999286@nixpkgs.nixlore.dev>
+In-Reply-To: <402167@nixpkgs.nixlore.dev>
+References: <402167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402279#issuecomment-2880902396
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402167#issuecomment-2880999286
+X-GitHub-Login: jeffutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retrospectives are not IMO to assign blame, but to prevent future cases like it :)
+Just wanted to drop here that this now requires `mold` which isn't supported on `darwin`. I had `evcxr` in my nix manifest and was getting errors that I couldn't rebuild due to `mold`. I don't really use `evcxr` so I just removed it and the `mold` issues went away.
 
-* https://github.com/NixOS/nixpkgs/pull/407073
-
-> Do we have anyone with a darwin builder on the new sdl team?
-
-Consider https://nix-community.org/community-builders/, it is what i use. You two getting access should IMO not be an issue
+Ideally the usage of `mold` would be restricted to linux _or_ if it's required `evcxr` would be marked as broken on `darwin`.

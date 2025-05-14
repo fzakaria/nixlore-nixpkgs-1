@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.14.7 -> 0.15.0
-Date: Wed, 14 May 2025 03:24:07 +0000
-Message-ID: <406913.merged.1747193047@nixpkgs.nixlore.dev>
-In-Reply-To: <406913@nixpkgs.nixlore.dev>
-References: <406913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skeditor: 2.8.6 -> 2.8.9
+Date: Wed, 14 May 2025 03:24:21 +0000
+Message-ID: <406917.c2878520225@nixpkgs.nixlore.dev>
+In-Reply-To: <406917@nixpkgs.nixlore.dev>
+References: <406917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406913
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406917#issuecomment-2878520225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c7342b96a006d2fa2da29c40136f1a33ca3be56.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-406917-to-release-24.11 origin/release-24.11
+cd .worktree/backport-406917-to-release-24.11
+git switch --create backport-406917-to-release-24.11
+git cherry-pick -x d0b7c0cddabb6933a5f1de8cd5ccf34079f24216
+```

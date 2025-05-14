@@ -1,27 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Wed, 14 May 2025 06:33:47 +0000
-Message-ID: <406825.rc2088154707@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2087553126@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2087553126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.guestfs: 1.40.1 -> 1.40.2; mark broken on 3.13
+Date: Wed, 14 May 2025 06:34:23 +0000
+Message-ID: <406620.rc2088155596@nixpkgs.nixlore.dev>
+In-Reply-To: <406620.patch.8f60e7ea6f0a@nixpkgs.nixlore.dev>
+References: <406620@nixpkgs.nixlore.dev> <406620.patch.8f60e7ea6f0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2088154707
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406620#discussion_r2088155596
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-> @@ -36,26 +36,48 @@ let
-> [...]
->  
->    attrpathsSuperset =
-> +    {
-> +      # Evaluates attrpaths from all supported systems, then takes the unique union of the
-> +      # results. This isn't the default because it doesn't match Hydra's behavior, but this
-> +      # can be useful for testing sets whose existence is gated on some platform. For
-> +      # example, strict mode would have caught https://github.com/NixOS/nixpkgs/pull/406303.
-> +      evalSystems ? [ "x86_64-linux" ],
+> diff --git a/pkgs/development/python-modules/guestfs/default.nix b/pkgs/development/python-modules/guestfs/default.nix
+> @@ -31,5 +32,6 @@ buildPythonPackage rec {
+>      license = licenses.lgpl2Plus;
+>      maintainers = with maintainers; [ grahamc ];
+>      inherit (libguestfs.meta) platforms;
+> +    broken = pythonOlder "3.12"; # FIXME: "error: implicit declaration of function 'PyEval_ThreadsInitialized'" on Python 3.13.
 
-Could one of you, @emilazy @winterqt, make an example of something that is not caught, when the attrpaths are generated for the same platform that eval is happening for? This seems to be strictly superior to me. Why bother with x86_64-linux-only attrpaths, when I want to eval for aarch64-darwin? I don't get it, yet.
+This is fixed in 1.42 https://bugzilla.redhat.com/show_bug.cgi?id=2343777

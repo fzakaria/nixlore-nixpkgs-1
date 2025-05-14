@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.gala: 8.1.0 -> 8.2.0
-Date: Wed, 14 May 2025 06:26:48 +0000
-Message-ID: <406950.patch.7190fbf3d769@nixpkgs.nixlore.dev>
-In-Reply-To: <406950@nixpkgs.nixlore.dev>
-References: <406950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Wed, 14 May 2025 06:28:33 +0000
+Message-ID: <406825.rc2088147311@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2088056341@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2088056341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406950/commits/7190fbf3d76981c6096b69535326b6156f89c9b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2088147311
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/desktop/gala/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/eval/release-checks.nix b/ci/eval/release-checks.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +        echo "The offending paths: $conflictingPaths"
+> +        exit 1
+> +      fi
+> +
+> +      touch "$out"
+> +    '';
+> +
+> +    attrpathsPurity = runCommand "attrpaths-purity-check" { } ''
 
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index f5a1a89121cc..9af3038cf7b4 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gala";
--  version = "8.1.0";
-+  version = "8.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    hash = "sha256-C0Vct2xuGHd/G5x0Faif0DfpyNyCLJDxki+O9697c2s=";
-+    hash = "sha256-GvkWUYYUa/Ttz0OzwSGMKeLVVj657NJOkGrUzOB2a4I=";
-   };
- 
-   patches = [
+> Relying on github actions is actually a big win over what we had before because we can now also easier test different architectures in parallel with this feature. This would usually than require more than 4 x 16G RAM to reproduce locally if you test all 4 systems we officially support.
+
+Right, but you’d still need remote builders for the other three architectures. 😉
+
+> Having the second run in a separate action would be already an improvement.
+
+Alright, I’ll do that for now then.

@@ -1,15 +1,15 @@
-From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pulumiPackages: update
-Date: Wed, 14 May 2025 03:48:14 +0000
-Message-ID: <394166.c2878566645@nixpkgs.nixlore.dev>
-In-Reply-To: <394166@nixpkgs.nixlore.dev>
-References: <394166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thrift: fix cross build
+Date: Wed, 14 May 2025 04:16:48 +0000
+Message-ID: <394387.c2878604294@nixpkgs.nixlore.dev>
+In-Reply-To: <394387@nixpkgs.nixlore.dev>
+References: <394387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166#issuecomment-2878566645
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394387#issuecomment-2878604294
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I request the addition of `pulumiPackages.pulumi-aws` package here? We already have `python3Packages.pulumi-aws` in nixpkgs.
+Is this because it's failing during some sort of test phase?

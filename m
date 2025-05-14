@@ -1,112 +1,77 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.anthropic: cleanup, add maintainer
-Date: Wed, 14 May 2025 17:31:01 +0000
-Message-ID: <407079.patch.1820c412ab2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.anthropic: 0.49.0 -> 0.51.0
+Date: Wed, 14 May 2025 17:31:02 +0000
+Message-ID: <407079.patch.950bf3aef402@nixpkgs.nixlore.dev>
 In-Reply-To: <407079@nixpkgs.nixlore.dev>
 References: <407079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079/commits/1820c412ab2bfc97fb6bc520512948e4a700886b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079/commits/950bf3aef402607945b8fe47f7314d1da1dc2a37
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.51.0
+
+diff: https://github.com/anthropics/anthropic-sdk-python/compare/v0.49.0...v0.51.0
 ---
- .../python-modules/anthropic/default.nix      | 42 +++++++++++--------
- 1 file changed, 25 insertions(+), 17 deletions(-)
+ .../python-modules/anthropic/default.nix      | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index aea6f985f2a5..50127effdede 100644
+index 50127effdede..2bbe891870ef 100644
 --- a/pkgs/development/python-modules/anthropic/default.nix
 +++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -1,25 +1,32 @@
- {
-   lib,
--  anyio,
-   buildPythonPackage,
--  dirty-equals,
--  distro,
-   fetchFromGitHub,
--  google-auth,
-+
-+  # build-system
+@@ -6,7 +6,6 @@
+   # build-system
    hatch-fancy-pypi-readme,
    hatchling,
-+  pythonAtLeast,
-+
-+  # dependencies
-+  anyio,
-+  distro,
-   httpx,
-   jiter,
--  nest-asyncio,
-   pydantic,
--  pytest-asyncio,
--  pytestCheckHook,
 -  pythonAtLeast,
--  pythonOlder,
--  respx,
-   sniffio,
-   tokenizers,
-   typing-extensions,
-+
-+  # optional dependencies
-+  google-auth,
-+
-+  # test
-+  dirty-equals,
-+  nest-asyncio,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  respx,
- }:
+ 
+   # dependencies
+   anyio,
+@@ -31,16 +30,21 @@
  
  buildPythonPackage rec {
-@@ -27,8 +34,6 @@ buildPythonPackage rec {
-   version = "0.49.0";
+   pname = "anthropic";
+-  version = "0.49.0";
++  version = "0.51.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
      owner = "anthropics";
      repo = "anthropic-sdk-python";
-@@ -46,8 +51,8 @@ buildPythonPackage rec {
-     distro
-     httpx
-     jiter
--    sniffio
-     pydantic
-+    sniffio
-     tokenizers
-     typing-extensions
-   ];
-@@ -58,8 +63,8 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     dirty-equals
--    pytest-asyncio
-     nest-asyncio
-+    pytest-asyncio
-     pytestCheckHook
-     respx
-   ];
-@@ -87,11 +92,14 @@ buildPythonPackage rec {
-     "ignore::DeprecationWarning"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Anthropic's safety-first language model APIs";
-     homepage = "https://github.com/anthropics/anthropic-sdk-python";
-     changelog = "https://github.com/anthropics/anthropic-sdk-python/releases/tag/${src.tag}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ natsukium ];
-+    license = lib.licenses.mit;
-+    maintainers = [
-+      lib.maintainers.natsukium
-+      lib.maintainers.sarahec
-+    ];
+     tag = "v${version}";
+-    hash = "sha256-vbK8rqCekWbgLAU7YlHUhfV+wB7Q3Rpx0OUYvq3WYWw=";
++    hash = "sha256-gD3qZpPKtKZtuoGqnKVgFp0gCxpL0Aq5NGFCMk+z3cQ=";
    };
- }
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"hatchling==1.26.3"' '"hatchling>=1.26.3"'
++  '';
++
+   build-system = [
+     hatchling
+     hatch-fancy-pypi-readme
+@@ -71,15 +75,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "anthropic" ];
+ 
+-  disabledTests =
+-    [
+-      # Test require network access
+-      "test_copy_build_request"
+-    ]
+-    ++ lib.optionals (pythonAtLeast "3.13") [
+-      # Fails on RuntimeWarning: coroutine method 'aclose' of 'AsyncStream._iter_events' was never awaited
+-      "test_multi_byte_character_multiple_chunks[async]"
+-    ];
++  disabledTests = [
++    # Test require network access
++    "test_copy_build_request"
++  ];
+ 
+   disabledTestPaths = [
+     # Test require network access

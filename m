@@ -1,15 +1,30 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: disable test_pdf_extra_rasters test
-Date: Wed, 14 May 2025 01:40:11 +0000
-Message-ID: <406876.merged.1747186811@nixpkgs.nixlore.dev>
-In-Reply-To: <406876@nixpkgs.nixlore.dev>
-References: <406876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: Remove built-in composable_kernel headers search path
+Date: Wed, 14 May 2025 01:42:41 +0000
+Message-ID: <406716.c2878384355@nixpkgs.nixlore.dev>
+In-Reply-To: <406716@nixpkgs.nixlore.dev>
+References: <406716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406876
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406716#issuecomment-2878384355
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93e1fe9e78de5be2cc8f9fc4d5ca3472c5b55231.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406716 --checkout commit --skip-package-regex python313Packages.* --skip-package-regex rocmPackages_5.* --skip-package-regex .*mivisionx.*`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- python312Packages.torchWithRocm
+- python312Packages.torchWithRocm.cxxdev
+- python312Packages.torchWithRocm.dev
+- python312Packages.torchWithRocm.dist
+- python312Packages.torchWithRocm.lib

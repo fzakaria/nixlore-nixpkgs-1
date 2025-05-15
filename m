@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.postgres-websockets: fix at run-time
-Date: Thu, 15 May 2025 07:22:23 +0000
-Message-ID: <407098.c2882825146@nixpkgs.nixlore.dev>
-In-Reply-To: <407098@nixpkgs.nixlore.dev>
-References: <407098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: fix document formatting
+Date: Thu, 15 May 2025 07:25:29 +0000
+Message-ID: <407223.c2882833593@nixpkgs.nixlore.dev>
+In-Reply-To: <407223@nixpkgs.nixlore.dev>
+References: <407223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407098#issuecomment-2882825146
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407223#issuecomment-2882833593
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is being worked on in https://github.com/diogob/postgres-websockets/pull/106, so yes this will be available soon.
+Not sure if it's possible as I don't have commit access, but I think we don't generally squash merge

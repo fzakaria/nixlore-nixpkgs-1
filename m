@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] signal-desktop-bin(x86_64-linux; aarch64-linux; darwin): 7.52.0 -> 7.55.0
-Date: Thu, 15 May 2025 09:25:35 +0000
-Message-ID: <403255.rc2090711086@nixpkgs.nixlore.dev>
-In-Reply-To: <403255.patch.1ca8ec60b04d@nixpkgs.nixlore.dev>
-References: <403255@nixpkgs.nixlore.dev> <403255.patch.1ca8ec60b04d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "ci/compare: Bring back nix stats comparison"
+Date: Thu, 15 May 2025 09:30:12 +0000
+Message-ID: <403448.c2883170755@nixpkgs.nixlore.dev>
+In-Reply-To: <403448@nixpkgs.nixlore.dev>
+References: <403448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403255#discussion_r2090711086
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403448#issuecomment-2883170755
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-aarch64.nix
-> @@ -1,7 +1,7 @@
->  { callPackage }:
->  callPackage ./generic.nix { } {
->    pname = "signal-desktop-bin";
-> -  version = "7.52.0";
-> +  version = "7.54.0-1";
+> https://github.com/NixOS/nixpkgs/actions/runs/14783264902/job/41507002379?pr=391544
 
-```suggestion
-  version = "7.54.0";
-```
-based on the previous version I think we want this instead
+Is that the reason the commit got reverted? Or is there some context somewhere? Just for future reference/curiosity :)

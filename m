@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: Disable self-update
-Date: Thu, 15 May 2025 13:36:50 +0000
-Message-ID: <406977.merged.1747316210@nixpkgs.nixlore.dev>
-In-Reply-To: <406977@nixpkgs.nixlore.dev>
-References: <406977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] framework-tool: 0.4.0 -> 0.4.2
+Date: Thu, 15 May 2025 13:37:07 +0000
+Message-ID: <406618.c2883848937@nixpkgs.nixlore.dev>
+In-Reply-To: <406618@nixpkgs.nixlore.dev>
+References: <406618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406977
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406618#issuecomment-2883848937
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26c1570b15e275a8a0f9baff475258a5a4148544.
+Hi @NickCao, thanks for the update. I just released another version and took the liberty to push that to your branch.
+
+I also tested it on Framework Desktop to make sure it runs fine.

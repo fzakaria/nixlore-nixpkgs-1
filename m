@@ -1,27 +1,21 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Thu, 15 May 2025 12:11:57 +0000
-Message-ID: <404906.rc2091031141@nixpkgs.nixlore.dev>
-In-Reply-To: <404906.rc2090712617@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev> <404906.rc2090712617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmic: 3.5.3 -> 3.5.4
+Date: Thu, 15 May 2025 15:42:57 +0000
+Message-ID: <404588.r2844221830@nixpkgs.nixlore.dev>
+In-Reply-To: <404588@nixpkgs.nixlore.dev>
+References: <404588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#discussion_r2091031141
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404588#pullrequestreview-2844221830
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
-> @@ -173,47 +172,44 @@ let
-> [...]
-> +      substituteInPlace $out/share/applications/slack.desktop \
-> +        --replace-fail /usr/bin/ $out/bin/ \
-> +        --replace-fail /usr/share/pixmaps/slack.png slack \
-> +        --replace-fail bin/slack "bin/slack -s"
-> +
-> +      # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
-> +      # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
-> +      sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
+Approved.
 
-IIRC `substituteInPlace` didn't work in this case because the file is binary.
+Built with nixpkgs-review on nixos x64.
+gmic command works and I tried a couple of the demos.
+I also ran gimp from gimp-with-plugins and the GMIC plugin seems functional.
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>

@@ -1,29 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "auipga" <auipga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wtf: init at 0.5.7
-Date: Thu, 15 May 2025 12:42:16 +0000
-Message-ID: <407342.rc2091085198@nixpkgs.nixlore.dev>
-In-Reply-To: <407342.patch.64b81fdebfa8@nixpkgs.nixlore.dev>
-References: <407342@nixpkgs.nixlore.dev> <407342.patch.64b81fdebfa8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vectorcode:_0.5.6_=E2=86=92_0.6.7?=
+Date: Thu, 15 May 2025 12:42:43 +0000
+Message-ID: <407134.c2883682575@nixpkgs.nixlore.dev>
+In-Reply-To: <407134@nixpkgs.nixlore.dev>
+References: <407134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407342#discussion_r2091085198
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407134#issuecomment-2883682575
+X-GitHub-Login: auipga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wt/wtf/package.nix b/pkgs/by-name/wt/wtf/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "0vercl0k";
-> +    repo = "wtf";
-> +    tag = "v${version}";
-> +    hash = "sha256-lfPx9RQEW457VQkDbvu/D9EFZrdNLz2ToQ9dfa7+tzY=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkgs.cmake pkgs.ninja pkgs.pkg-config ];
-
-```suggestion
-  nativeBuildInputs = [ cmake ninja pkg-config ];
-```
+That was fast. Thanks you! 👍🏻

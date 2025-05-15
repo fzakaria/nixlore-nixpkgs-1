@@ -1,30 +1,27 @@
-From: "Tim Schumacher" <timschumi@gmx.de>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] heimdall: Add timschumi to maintainers
-Date: Thu, 15 May 2025 21:18:40 +0000
-Message-ID: <407464.patch.6a293f6a8128@nixpkgs.nixlore.dev>
-In-Reply-To: <407464@nixpkgs.nixlore.dev>
-References: <407464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] heimdall: Bring back the other platforms
+Date: Thu, 15 May 2025 21:23:02 +0000
+Message-ID: <407464.rc2091979277@nixpkgs.nixlore.dev>
+In-Reply-To: <407464.r2845000939@nixpkgs.nixlore.dev>
+References: <407464@nixpkgs.nixlore.dev> <407464.r2845000939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464/commits/6a293f6a8128f3a1925ad186bff3108a39a35189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407464#discussion_r2091979277
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heimdall/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/misc/heimdall/default.nix b/pkgs/tools/misc/heimdall/default.nix
+> @@ -51,17 +49,16 @@ mkDerivation rec {
+> [...]
+> -      install -m644 ../Linux/README   $out/share/doc/heimdall/README.linux
+> -      install -m644 ../OSX/README.txt $out/share/doc/heimdall/README.osx
+> +      install -m644 ../README.md               $out/share/doc/heimdall/README.md
+> +      install -m644 ../doc/*                   $out/share/doc/heimdall/
+>      '';
+>  
+>    meta = with lib; {
+>      broken = stdenv.hostPlatform.isDarwin;
 
-diff --git a/pkgs/by-name/he/heimdall/package.nix b/pkgs/by-name/he/heimdall/package.nix
-index 972811d010c8..6ab267055764 100644
---- a/pkgs/by-name/he/heimdall/package.nix
-+++ b/pkgs/by-name/he/heimdall/package.nix
-@@ -66,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-       + lib.optionalString stdenv.hostPlatform.isWindows ".exe";
-     maintainers = with lib.maintainers; [
-       surfaceflinger
-+      timschumi
-     ];
-     platforms = with lib.platforms; unix ++ windows;
-   };
+Keeping this for now, upstream (the new one) considers Darwin to be untested, so I'll leave it until I get around to testing on my macOS machine (which may be during the lifecycle of this PR or later).

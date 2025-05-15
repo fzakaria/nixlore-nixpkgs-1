@@ -1,19 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/image/repart: Use own assertions / warnings.
-Date: Thu, 15 May 2025 08:11:40 +0000
-Message-ID: <406940.r2842716789@nixpkgs.nixlore.dev>
-In-Reply-To: <406940@nixpkgs.nixlore.dev>
-References: <406940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taler-merchant: fix and enable strictDeps
+Date: Thu, 15 May 2025 08:24:33 +0000
+Message-ID: <407038.merged.1747297473@nixpkgs.nixlore.dev>
+In-Reply-To: <407038@nixpkgs.nixlore.dev>
+References: <407038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406940#pullrequestreview-2842716789
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407038
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice.
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Merged into master as 872bd5a0a7245403ff5c9125989a1e97f21f87b7.

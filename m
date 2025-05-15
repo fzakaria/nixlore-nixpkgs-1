@@ -1,31 +1,24 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uemacs: format with nixfmt-rfc-style
-Date: Thu, 15 May 2025 05:18:59 +0000
-Message-ID: <407248.patch.65ef02cb141e@nixpkgs.nixlore.dev>
-In-Reply-To: <407248@nixpkgs.nixlore.dev>
-References: <407248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ploomber-extension: disable tests that fail on Darwin
+Date: Thu, 15 May 2025 05:19:37 +0000
+Message-ID: <407133.rc2090269609@nixpkgs.nixlore.dev>
+In-Reply-To: <407133.rc2090154500@nixpkgs.nixlore.dev>
+References: <407133@nixpkgs.nixlore.dev> <407133.rc2090154500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407248/commits/65ef02cb141ef4c9ae057f2118ccd1dbd9d67059
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407133#discussion_r2090269609
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ue/uemacs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/ploomber-extension/default.nix b/pkgs/development/python-modules/ploomber-extension/default.nix
+> @@ -40,6 +40,15 @@ buildPythonPackage rec {
+>      pytest-jupyter
+>    ];
+>  
+> +  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
 
-diff --git a/pkgs/by-name/ue/uemacs/package.nix b/pkgs/by-name/ue/uemacs/package.nix
-index 0be797814adb..b665aece99d6 100644
---- a/pkgs/by-name/ue/uemacs/package.nix
-+++ b/pkgs/by-name/ue/uemacs/package.nix
-@@ -24,7 +24,7 @@ gccStdenv.mkDerivation {
- 
-     substituteInPlace epath.h --replace "/usr/global/lib/" "$out/share/uemacs/"
-   '';
--  
-+
-   makeFlags = [ "CC=${gccStdenv.cc.targetPrefix}cc" ];
- 
-   strictDeps = true;
+I will note that even my own patches for sandbox issues just do `stdenv.isDarwin`… probably incorrectly, but it’s not like you’d ever be in a situation where buildPlatform == Darwin, hostPlatform != Darwin, *and*, doCheck = true.
+
+So really it doesn’t matter tbh, but given you were explicitly specifying stdenv.hostPlatform, I figured I’d mention it. :)

@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: accept posthog 4
-Date: Thu, 15 May 2025 20:24:45 +0000
-Message-ID: <407112.c2884972316@nixpkgs.nixlore.dev>
-In-Reply-To: <407112@nixpkgs.nixlore.dev>
-References: <407112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 3.3.2 -> 3.4.0
+Date: Thu, 15 May 2025 20:24:48 +0000
+Message-ID: <407265.c2884972469@nixpkgs.nixlore.dev>
+In-Reply-To: <407265@nixpkgs.nixlore.dev>
+References: <407265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#issuecomment-2884972316
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407265#issuecomment-2884972469
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This one is not under `python3Packages`, you need to keep the `with python3Packages;`.
-
-Yeah, I just learned that the hard way.
+Just skip it in this PR.

@@ -1,49 +1,53 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <code@usertam.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debsigs: init at 0.2.2
-Date: Thu, 15 May 2025 11:33:05 +0000
-Message-ID: <407328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debsigs: init at 0.2.2
+Date: Thu, 15 May 2025 11:33:06 +0000
+Message-ID: <407328.patch.c198aabe1033@nixpkgs.nixlore.dev>
+In-Reply-To: <407328@nixpkgs.nixlore.dev>
+References: <407328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407328/commits/c198aabe103308f66d77390022e9d00ef8beaf5c
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://packages.debian.org/sid/debsigs
-
-debsigs is a package that allows GPG signatures to be embedded inside Debian packages. These signatures can later be verified by package retrieval and installation tools to ensure the authenticity of the contents of the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/debsigs/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/de/debsigs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407328
-base-commit: 60783b25fba9b13675031244a309e4a23468e222
+diff --git a/pkgs/by-name/de/debsigs/package.nix b/pkgs/by-name/de/debsigs/package.nix
+new file mode 100644
+index 000000000000..ce9cba98f6d0
+--- /dev/null
++++ b/pkgs/by-name/de/debsigs/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  perlPackages,
++  fetchFromGitLab,
++}:
++
++perlPackages.buildPerlPackage rec {
++  pname = "debsigs";
++  version = "0.2.2";
++
++  src = fetchFromGitLab {
++    owner = "debsigs";
++    repo = "debsigs";
++    tag = "release/${version}";
++    hash = "sha256-gCc5JmmdhTAUQqkMOK/0YmlCRD0JcpemCpqusYmpoKU=";
++  };
++
++  sourceRoot = "${src.name}/perl";
++
++  meta = {
++    description = "Manipulate the cryptographic signatures stored inside a .deb file";
++    mainProgram = "debsigs";
++    homepage = "https://gitlab.com/debsigs/debsigs";
++    changelog = "https://gitlab.com/debsigs/debsigs/-/tags/release/${version}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ usertam ];
++  };
++}

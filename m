@@ -1,25 +1,27 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Thu, 15 May 2025 23:16:49 +0000
-Message-ID: <406531.rc2092087594@nixpkgs.nixlore.dev>
-In-Reply-To: <406531.rc2087725218@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev> <406531.rc2087725218@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 23:17:24 +0000
+Message-ID: <406531.rc2092088027@nixpkgs.nixlore.dev>
+In-Reply-To: <406531.rc2089161563@nixpkgs.nixlore.dev>
+References: <406531@nixpkgs.nixlore.dev> <406531.rc2089161563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2092087594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2092088027
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/backendStdenv.nix b/pkgs/development/cuda-modules/packages/backendStdenv.nix
-> @@ -1,32 +1,154 @@
-> -# Exposed as cudaPackages.backendStdenv.
-> -# This is what nvcc uses as a backend,
-> -# and it has to be an officially supported one (e.g. gcc11 for cuda11).
-> -#
-> -# It, however, propagates current stdenv's libstdc++ to avoid "GLIBCXX_* not found errors"
-> -# when linked with other C++ libraries.
-> -# E.g. for cudaPackages_11_8 we use gcc11 with gcc12's libstdc++
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -37,41 +38,35 @@ let
+> [...]
+> +  ) cudaLib.data.allSortedCudaCapabilities;
+> +  hasJetsonCudaCapability =
+> +    lib.intersectLists jetsonCudaCapabilities (config.cudaCapabilities or [ ]) != [ ];
+> +  redistSystem = cudaLib.utils.getRedistSystem hasJetsonCudaCapability stdenv.hostPlatform.system;
+>  
+>    passthruFunction = final: {
+>      inherit
+> +      cudaLib
 
-Moved back to the top of the file in the latest
+I like how you phrased that -- in the latest I added a comment in `pkgs/top-level/cuda-packages.nix` which says about as much.

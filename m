@@ -1,37 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 15:32:41 +0000
-Message-ID: <406825.rc2091468109@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drupal: init at 11.1.7, nixos/drupal: init
+Date: Thu, 15 May 2025 15:33:34 +0000
+Message-ID: <407034.rc2091469811@nixpkgs.nixlore.dev>
+In-Reply-To: <407034.rc2090232590@nixpkgs.nixlore.dev>
+References: <407034@nixpkgs.nixlore.dev> <407034.rc2090232590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091468109
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407034#discussion_r2091469811
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -58,11 +58,13 @@ jobs:
->              --arg chunkSize 10000
->            # If it uses too much memory, slightly decrease chunkSize
->  
-> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
+> diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = "drupal";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-jf28r44VDP9MzShoJMFD+6xSUcKBRGYJ1/ruQ3nGTRE=";
+> +  };
+> +
+> +  vendorHash = "sha256-LUZTf/Zn8p+V2K1LjhvrgaGBiTcSmGRsG1t9vXUcbeY=";
+> +  composerNoPlugins = false;
 > +
 
-I remember that to make this work with JSON files, we had to add the `builtins.unsafeDiscardStringContext` in `ci/eval/compare/default.nix`:
+Thanks for catching this. I've made the requisite updates like so 
 
-```nix
-  getAttrs =
-    dir:
-    let
-      raw = builtins.readFile "${dir}/outpaths.json";
-      # The file contains Nix paths; we need to ignore them for evaluation purposes,
-      # else there will be a "is not allowed to refer to a store path" error.
-      data = builtins.unsafeDiscardStringContext raw;
-    in
-    builtins.fromJSON data;
+``` nix
+  passthru = {
+    tests = {
+      inherit (nixosTests) drupal;
+    };
+  };
 ```
 
-Maybe you hit the same error and worked around it with what you propose here?
+I tried following the pattern established by similar software, and it seems to do the the trick.

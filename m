@@ -1,22 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
-Date: Thu, 15 May 2025 21:56:43 +0000
-Message-ID: <406531.rc2092013964@nixpkgs.nixlore.dev>
-In-Reply-To: <406531.patch.688e14d21a38@nixpkgs.nixlore.dev>
-References: <406531@nixpkgs.nixlore.dev> <406531.patch.688e14d21a38@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 22:07:11 +0000
+Message-ID: <406531.c2885158252@nixpkgs.nixlore.dev>
+In-Reply-To: <406531@nixpkgs.nixlore.dev>
+References: <406531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2092013964
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#issuecomment-2885158252
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/lib/default.nix b/pkgs/development/cuda-modules/lib/default.nix
-> @@ -0,0 +1,13 @@
-> +let
-> +  lib = import ../../../../lib;
-> +in
-> +lib.fixedPoints.makeExtensible (final: {
+Rebased on master, changed `archs` back to `arches`, split up the directory structure of `cudaLib` to group functions semantically and make more clear what's being exported.
 
-Side note: do I understand correctly that with auto-called args the `import ./default.nix { }` would always be a thunk even though the function object itself is in the import cache?
+Also moved `cudaLib`, `cudaFixups` (was `fixups`) to the top level and removed them from the package fixed-point, along with `lib` and `pkgs` (which were both available through `newscope` anyway).

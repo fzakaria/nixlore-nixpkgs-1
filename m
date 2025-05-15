@@ -1,17 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermostLatest: 10.7.1 -> 10.8.0
-Date: Thu, 15 May 2025 10:27:53 +0000
-Message-ID: <404615.c2883332855@nixpkgs.nixlore.dev>
-In-Reply-To: <404615@nixpkgs.nixlore.dev>
-References: <404615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: use our own esbuild
+Date: Thu, 15 May 2025 10:36:04 +0000
+Message-ID: <404977.c2883351898@nixpkgs.nixlore.dev>
+In-Reply-To: <404977@nixpkgs.nixlore.dev>
+References: <404977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404615#issuecomment-2883332855
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404977#issuecomment-2883351898
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No security updates, will backport if one comes up.
-
-Appears to fix MMSA-2025-00448 (medium), fix is also available in 10.7.2 if needed.
+Do you know why the NixOS test failed on aarch64-linux?

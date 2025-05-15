@@ -1,27 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioopenssl: disable failing network tests
-Date: Thu, 15 May 2025 16:55:42 +0000
-Message-ID: <406044.rc2091616872@nixpkgs.nixlore.dev>
-In-Reply-To: <406044.rc2091561587@nixpkgs.nixlore.dev>
-References: <406044@nixpkgs.nixlore.dev> <406044.rc2091561587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioimaplib: disable flaky test
+Date: Thu, 15 May 2025 16:56:52 +0000
+Message-ID: <405980.rc2091618879@nixpkgs.nixlore.dev>
+In-Reply-To: <405980.rc2091210157@nixpkgs.nixlore.dev>
+References: <405980@nixpkgs.nixlore.dev> <405980.rc2091210157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406044#discussion_r2091616872
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405980#discussion_r2091618879
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioopenssl/default.nix b/pkgs/development/python-modules/aioopenssl/default.nix
-> @@ -19,12 +26,36 @@ buildPythonPackage rec {
-> [...]
->  
->    nativeCheckInputs = [ pytestCheckHook ];
->  
-> +  disabledTests = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-> +    # address already in use
-> +    "test_renegotiate"
-> +
-> +    # network access (fails in sandbox)
+> diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
+> @@ -8,17 +8,15 @@
+>    pyopenssl,
+>    pytest-asyncio,
+>    pytestCheckHook,
+> -  pythonOlder,
+>    pytz,
+> +  stdenvNoCC,
 
-I'm not super familiar with our Darwin infrastructure, but it works on the community builder. Does Hydra enable the sandbox?
+Happy to do so. One of my first PRs, I was told to use `stdenvNoCC` unless there was a need for the  compiler "to not pull all that extra code into the closure". So I got into the habit.

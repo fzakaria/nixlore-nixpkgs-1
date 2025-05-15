@@ -1,36 +1,29 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aldente: 1.32 -> 1.33
-Date: Thu, 15 May 2025 20:01:02 +0000
-Message-ID: <407450.patch.07f2db67e1c4@nixpkgs.nixlore.dev>
-In-Reply-To: <407450@nixpkgs.nixlore.dev>
-References: <407450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tftui: accept posthog 4
+Date: Thu, 15 May 2025 20:01:12 +0000
+Message-ID: <407112.rc2091877870@nixpkgs.nixlore.dev>
+In-Reply-To: <407112.patch.6174410ae7a3@nixpkgs.nixlore.dev>
+References: <407112@nixpkgs.nixlore.dev> <407112.patch.6174410ae7a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407450/commits/07f2db67e1c4a2ad2babed0aa96e6596ee5381f1
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#discussion_r2091877870
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aldente/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
+> @@ -19,15 +19,16 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -  nativeBuildInputs = with python3.pkgs; [
+> +  nativeBuildInputs = with python3Packages; [
+>      makeWrapper
+>      poetry-core
+>    ];
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [
+> +  propagatedBuildInputs = with python3Packages; [
 
-diff --git a/pkgs/by-name/al/aldente/package.nix b/pkgs/by-name/al/aldente/package.nix
-index b951c444ace3..f3a63b58a25d 100644
---- a/pkgs/by-name/al/aldente/package.nix
-+++ b/pkgs/by-name/al/aldente/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "aldente";
--  version = "1.32";
-+  version = "1.33";
- 
-   src = fetchurl {
-     url = "https://github.com/davidwernhart/aldente-charge-limiter/releases/download/${finalAttrs.version}/AlDente.dmg";
--    hash = "sha256-pUFcP7J60lLeuX9v3qhCMcsRmurfw0LnoCcbRONnxKM=";
-+    hash = "sha256-uUklxpQEVVXp2eZLYBpmAsVo5ziV0zvHRJA4JRiJAJk=";
-   };
- 
-   dontBuild = true;
+```suggestion
+  dependencies = with python3Packages; [
+```

@@ -1,46 +1,43 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] kdePackages.ktextaddons: 1.5.4 -> 1.6.0
-Date: Thu, 15 May 2025 17:00:06 +0000
-Message-ID: <407400.patch.0449e3faecfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] kdePackages: add debug aliases
+Date: Thu, 15 May 2025 17:00:07 +0000
+Message-ID: <407400.patch.42ceb2d5e5e1@nixpkgs.nixlore.dev>
 In-Reply-To: <407400@nixpkgs.nixlore.dev>
 References: <407400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407400/commits/0449e3faecfaa439bbad0785933e2502858e9038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407400/commits/42ceb2d5e5e1214a92572b7d1e9e175d87da03e5
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/misc/ktextaddons/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/kde/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/kde/misc/ktextaddons/default.nix b/pkgs/kde/misc/ktextaddons/default.nix
-index 2c960ad813e4..767bf3212a62 100644
---- a/pkgs/kde/misc/ktextaddons/default.nix
-+++ b/pkgs/kde/misc/ktextaddons/default.nix
-@@ -9,21 +9,13 @@
- }:
- mkKdeDerivation rec {
-   pname = "ktextaddons";
--  version = "1.5.4";
-+  version = "1.6.0";
+diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+index 14acfe0f2f7f..ed123cffdb7f 100644
+--- a/pkgs/kde/default.nix
++++ b/pkgs/kde/default.nix
+@@ -38,6 +38,8 @@ let
+           inherit (v) version;
+         }
+       ) allUrls;
++
++      debugAlias = set: lib.dontRecurseIntoAttrs (lib.filterAttrs (k: v: !v.meta.broken) set);
+     in
+     (
+       qt6Packages
+@@ -47,6 +49,11 @@ let
+       // {
+         inherit sources;
  
-   src = fetchurl {
-     url = "mirror://kde/stable/ktextaddons/ktextaddons-${version}.tar.xz";
--    hash = "sha256-ZLgGAuhLJekWRiCvP2NB+oZbhegmq49eAgYa4koneyA=";
-+    hash = "sha256-2YRlBaUvl72mTq0ZMDK8KVc+wxSB9HO+PFhvW4Mh7Nw=";
-   };
++        # Aliases to simplify test-building entire package sets
++        frameworks = debugAlias frameworks;
++        gear = debugAlias gear;
++        plasma = debugAlias plasma;
++
+         mkKdeDerivation = self.callPackage (import ./lib/mk-kde-derivation.nix self) { };
  
--  # Backport fix for Qt 6.9
--  # FIXME: remove in next update
--  patches = [
--    (fetchpatch {
--      url = "https://invent.kde.org/libraries/ktextaddons/-/commit/fdbb082aaa0125d60fdf819c9cb95c40bdb98800.patch";
--      hash = "sha256-S+yGXXhZ/OdIgMGgyzofr1BzNV44/Uz/6NAoxdN9wRk=";
--    })
--  ];
- 
-   extraBuildInputs = [
-     qtspeech
+         # THIRD PARTY

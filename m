@@ -1,37 +1,29 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeciv: 3.1.4 -> 3.1.5
-Date: Thu, 15 May 2025 14:33:38 +0000
-Message-ID: <406820.r2843960055@nixpkgs.nixlore.dev>
-In-Reply-To: <406820@nixpkgs.nixlore.dev>
-References: <406820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Thu, 15 May 2025 14:37:07 +0000
+Message-ID: <406825.rc2091345204@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406820#pullrequestreview-2843960055
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091345204
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -58,11 +58,13 @@ jobs:
+>              --arg chunkSize 10000
+>            # If it uses too much memory, slightly decrease chunkSize
+>  
+> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
+> +
 
-Thanks, I built on x64 nixos and ran all builds of the game:
+tbh, I don't see the advantage, yet. We passed .json files around before, now we pass a .nar.gz file around. But we still pass files around!
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-406820]$ freeciv-qt
-3: Didn't find the option file. Creating a new one.
-Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
-1: Failed to setup font for role gui_qt_font_city_productions.
-1: Failed to setup font for role gui_qt_font_reqtree_text.
+And the .json file is easier to look at manually, so it's easier to follow the flow when debugging / trying to understand the eval action.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-406820]$ freeciv-sdl2
-3: Migrating options from sdl to sdl2 client
-3: Using Video Output: x11
+Also, the new approach comes with it's own challenges, see the IFD stuff at the end etc.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-406820]$ freeciv-gtk3.22 
-3: Migrating options from gtk2 to gtk3 client
-3: Migrating options from gtk3 to gtk3.22 client
-```
-
-seems to run and play just fine.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+To me, it seems like this increases the complexity. And I don't see the benefit, yet. It's probably in the "what would this look like if we kept using .json files?" - which you might have already tried and seen. But I didn't, so for me it's hard to justify it.

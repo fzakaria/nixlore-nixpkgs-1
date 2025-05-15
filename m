@@ -1,25 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 18:45:13 +0000
-Message-ID: <406825.rc2091777195@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ente: init modules
+Date: Thu, 15 May 2025 18:46:40 +0000
+Message-ID: <406847.rc2091779166@nixpkgs.nixlore.dev>
+In-Reply-To: <406847.rc2087642791@nixpkgs.nixlore.dev>
+References: <406847@nixpkgs.nixlore.dev> <406847.rc2087642791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091777195
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2091779166
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -58,11 +58,13 @@ jobs:
->              --arg chunkSize 10000
->            # If it uses too much memory, slightly decrease chunkSize
->  
-> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
-> +
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -8,10 +8,17 @@
+> [...]
+>    extraBuildEnv ? { },
+> +  # This package contains serveral sub-applications. This specifies which of them you want to build.
+> +  enteApp ? "photos",
+> +  # Accessing some apps (such as account) directly will result in a hardcoded redirect to ente.io.
+> +  # To prevent users from accidentally logging in to ente.io instead of the selfhosted instance, you
+> +  # can set this parameter to override these occurrences with your own url. Must include the schema.
+> +  # Example: https://my-ente.example.com
+> +  enteMainUrl ? null,
 
-> No, _there is no duplicate_.
-
-That's what the second sentence in that quote says. If there is no duplicate, then the situation is unchanged. `AAAA` is now missing.
+I'm going to mark this as resolved for the time being. If we find a good way to prevent rebuilds later, we can easily refactor that in a separate PR without any breaking changes.

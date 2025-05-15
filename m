@@ -1,27 +1,27 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv.mkDerivation: warn when overriding version without also overriding src
-Date: Thu, 15 May 2025 03:03:09 +0000
-Message-ID: <406535.rc2090112308@nixpkgs.nixlore.dev>
-In-Reply-To: <406535.rc2090104891@nixpkgs.nixlore.dev>
-References: <406535@nixpkgs.nixlore.dev> <406535.rc2090104891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/eval: add darwin support
+Date: Thu, 15 May 2025 03:05:17 +0000
+Message-ID: <406307.rc2090113876@nixpkgs.nixlore.dev>
+In-Reply-To: <406307.patch.8d49a2fb2196@nixpkgs.nixlore.dev>
+References: <406307@nixpkgs.nixlore.dev> <406307.patch.8d49a2fb2196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535#discussion_r2090112308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406307#discussion_r2090113876
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -87,7 +87,51 @@ let
+> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+> @@ -74,6 +82,28 @@ let
 > [...]
-> +              let
-> +                prev = f final;
-> +                thisOverlay = overlay final prev;
-> +                # warnForBadVersionOverride = (thisOverlay ? version && !(thisOverlay ? src));
-> +                warnForBadVersionOverride = (
-> +                  thisOverlay ? version
-> +                  && !(thisOverlay ? src)
-> +                  && args.src ? outputHash
+> +            # will at least guarantee that the iteration
+> +            # will be stopped.
+> +            #
+> +            # (Yes, technically we can just keep the `kill`
+> +            # command so that xargs dies and then the pending
+> +            # chunks will finish, but I'd rather just do this
+> +            # if it's going to have the same effect anyways.)
+> +            exit 255
 
-(Let me know if that makes sense though.)
+Maybe there is a way to get this to work if there's a way to get the parent's process group ID? Not sure.

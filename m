@@ -1,29 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python31{2,3}Packages.pysequoia: 0.1.26 -> 0.1.28
-Date: Thu, 15 May 2025 12:04:35 +0000
-Message-ID: <407309.rc2091017106@nixpkgs.nixlore.dev>
-In-Reply-To: <407309.rc2090871443@nixpkgs.nixlore.dev>
-References: <407309@nixpkgs.nixlore.dev> <407309.rc2090871443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kompose: 1.35.0 -> 1.36.0
+Date: Thu, 15 May 2025 12:05:22 +0000
+Message-ID: <407145.r2843441795@nixpkgs.nixlore.dev>
+In-Reply-To: <407145@nixpkgs.nixlore.dev>
+References: <407145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407309#discussion_r2091017106
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407145#pullrequestreview-2843441795
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
-> @@ -5,18 +5,12 @@
-> [...]
-> -  pcsclite,
->    stdenv,
-> -  libiconv,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "pysequoia";
-> -  version = "0.1.26";
+Approved.
 
-Oh I'm sorry, I meant `nix-update` (Freudian slip when thinking about `nix-update --commit`). URL is:
+LGTM 🐯
 
-https://github.com/Mic92/nix-update
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

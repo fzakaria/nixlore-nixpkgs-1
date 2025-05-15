@@ -1,34 +1,47 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "bglgwyng" <bglgwyng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostty: fix `meta.outputsToInstall`
-Date: Thu, 15 May 2025 01:27:18 +0000
-Message-ID: <407222.patch.baddcd7228f3@nixpkgs.nixlore.dev>
-In-Reply-To: <407222@nixpkgs.nixlore.dev>
-References: <407222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: fix document formatting
+Date: Thu, 15 May 2025 01:27:32 +0000
+Message-ID: <407223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407222/commits/baddcd7228f39b263b53556ace346d14ff1e775d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407223
+X-GitHub-Login: bglgwyng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/397822
-(cherry picked from commit f4e5e3e54914cc449a68a72b17b3d6159c3eb336)
----
- pkgs/by-name/gh/ghostty/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Code formatting block was ill-formed.
 
-diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-index 795f765d6e39..12062de70a45 100644
---- a/pkgs/by-name/gh/ghostty/package.nix
-+++ b/pkgs/by-name/gh/ghostty/package.nix
-@@ -188,9 +188,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     outputsToInstall = [
-       "out"
--      "man"
--      "shell_integration"
--      "terminfo"
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     # Issues finding the SDK in the sandbox
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407223
+base-commit: 73109eb7927eb5dfb8cfb305525e84e6c63d41eb

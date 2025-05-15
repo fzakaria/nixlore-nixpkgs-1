@@ -1,23 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: remove tomfitzhenry as maintainer
-Date: Thu, 15 May 2025 17:47:24 +0000
-Message-ID: <407356.rc2091694426@nixpkgs.nixlore.dev>
-In-Reply-To: <407356.patch.8c469ad5922b@nixpkgs.nixlore.dev>
-References: <407356@nixpkgs.nixlore.dev> <407356.patch.8c469ad5922b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: use cargo-tauri.hook
+Date: Thu, 15 May 2025 17:48:28 +0000
+Message-ID: <407144.rc2091695895@nixpkgs.nixlore.dev>
+In-Reply-To: <407144.rc2090538067@nixpkgs.nixlore.dev>
+References: <407144@nixpkgs.nixlore.dev> <407144.rc2090538067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407356#discussion_r2091694426
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407144#discussion_r2091695895
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/spiped.nix b/nixos/tests/spiped.nix
-> @@ -4,9 +4,6 @@ let
->  in
->  {
->    name = "spiped";
-> -  meta = with pkgs.lib.maintainers; {
-> -    maintainers = [ tomfitzhenry ];
+> diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
+> @@ -112,7 +111,7 @@ rustPlatform.buildRustPackage rec {
+>        anas
+>        Scrumplex
+>      ];
+> -    mainProgram = "lrcget";
+> +    mainProgram = "LRCGET";
 
-Leaving an empty list is better.
+So, this is kinda necessary at least by my understanding

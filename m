@@ -1,49 +1,47 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] simp1e-cursors: 20221103.2 -> 20250223
-Date: Thu, 15 May 2025 19:16:23 +0000
-Message-ID: <407436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] simp1e-cursors: 20221103.2 -> 20250223
+Date: Thu, 15 May 2025 19:16:24 +0000
+Message-ID: <407436.patch.2a197c435059@nixpkgs.nixlore.dev>
+In-Reply-To: <407436@nixpkgs.nixlore.dev>
+References: <407436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407436/commits/2a197c435059218bd08180d29a2a0b097b664916
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/cursors/simp1e/-/tags
-
-Resolves #407194
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/simp1e-cursors/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407436
-base-commit: 94cd675011ef7082f8262b8d873b3bc70c0b977a
+diff --git a/pkgs/by-name/si/simp1e-cursors/package.nix b/pkgs/by-name/si/simp1e-cursors/package.nix
+index 394f362cd562..8de23ffe963a 100644
+--- a/pkgs/by-name/si/simp1e-cursors/package.nix
++++ b/pkgs/by-name/si/simp1e-cursors/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "simp1e-cursors";
+-  version = "20221103.2";
++  version = "20250223";
+ 
+   src = fetchFromGitLab {
+     owner = "cursors";
+     repo = "simp1e";
+-    rev = version;
+-    hash = "sha256-3DCF6TwxWwYK5pF2Ykr3OwF76H7J03vLNZch/XoZZZk=";
++    tag = version;
++    hash = "sha256-mNuGjpNZCaOlGLkHez4pFMPdCCbSoYQx1HTs7BI0DJA=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -42,6 +42,7 @@ stdenvNoCC.mkDerivation rec {
+   meta = with lib; {
+     description = "Aesthetic cursor theme for Linux desktops";
+     homepage = "https://gitlab.com/cursors/simp1e";
++    changelog = "https://gitlab.com/cursors/simp1e/-/tags/${version}";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ natto1784 ];

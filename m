@@ -1,42 +1,59 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-vm-tools: 12.5.0 -> 12.5.2
-Date: Thu, 15 May 2025 10:59:45 +0000
-Message-ID: <407323.patch.9d80569f4671@nixpkgs.nixlore.dev>
-In-Reply-To: <407323@nixpkgs.nixlore.dev>
-References: <407323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 10.10.0 -> 10.11.0
+Date: Thu, 15 May 2025 10:59:49 +0000
+Message-ID: <407080.c2883413378@nixpkgs.nixlore.dev>
+In-Reply-To: <407080@nixpkgs.nixlore.dev>
+References: <407080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407323/commits/9d80569f4671b4e2dcd199983fe1a98d34ac6eb6
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407080#issuecomment-2883413378
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-22247.
+## `nixpkgs-review` result
 
-https://github.com/vmware/open-vm-tools/releases/tag/stable-12.5.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407080`
+
 ---
- pkgs/by-name/op/open-vm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-index aa5290520a8c..b24a8459b35b 100644
---- a/pkgs/by-name/op/open-vm-tools/package.nix
-+++ b/pkgs/by-name/op/open-vm-tools/package.nix
-@@ -51,13 +51,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open-vm-tools";
--  version = "12.5.0";
-+  version = "12.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "vmware";
-     repo = "open-vm-tools";
--    rev = "stable-${finalAttrs.version}";
--    hash = "sha256-pjMXhVN4xdmPCk1Aeb83VZjDJ1t1mb9wryC6h3O+Qvc=";
-+    tag = "stable-${finalAttrs.version}";
-+    hash = "sha256-gKtPyLsmTrbA3aG/Jiod/oAl5aMpVm3enuCe+b7jsY4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/open-vm-tools";
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :white_check_mark: 25 packages built:
+
+- authelia
+- codex
+- fedistar
+- homepage-dashboard
+- legcord
+- moonlight
+- n8n
+- paperless-ngx
+- paperless-ngx.dist
+- pnpm (pnpm_10)
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- renovate
+- signal-desktop
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- vencord
+- vencord-web-extension
+- vesktop
+- webcord-vencord
+- youtube-music

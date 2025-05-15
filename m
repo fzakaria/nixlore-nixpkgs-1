@@ -1,43 +1,35 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] kdePackages: add debug aliases
-Date: Thu, 15 May 2025 17:00:07 +0000
-Message-ID: <407400.patch.42ceb2d5e5e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] kdePackages.extra-cmake-modules: stop propagating userEnvPkgs
+Date: Thu, 15 May 2025 17:00:08 +0000
+Message-ID: <407400.patch.6b9c56b07a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <407400@nixpkgs.nixlore.dev>
 References: <407400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407400/commits/42ceb2d5e5e1214a92572b7d1e9e175d87da03e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407400/commits/6b9c56b07a5c201c344fcd1a2ac84619aca428ee
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is stupid. We should not be doing this. I'm sure we're about
+to find that it's somehow load bearing.
 ---
- pkgs/kde/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/kde/frameworks/extra-cmake-modules/ecm-hook.sh | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index 14acfe0f2f7f..ed123cffdb7f 100644
---- a/pkgs/kde/default.nix
-+++ b/pkgs/kde/default.nix
-@@ -38,6 +38,8 @@ let
-           inherit (v) version;
-         }
-       ) allUrls;
-+
-+      debugAlias = set: lib.dontRecurseIntoAttrs (lib.filterAttrs (k: v: !v.meta.broken) set);
-     in
-     (
-       qt6Packages
-@@ -47,6 +49,11 @@ let
-       // {
-         inherit sources;
- 
-+        # Aliases to simplify test-building entire package sets
-+        frameworks = debugAlias frameworks;
-+        gear = debugAlias gear;
-+        plasma = debugAlias plasma;
-+
-         mkKdeDerivation = self.callPackage (import ./lib/mk-kde-derivation.nix self) { };
- 
-         # THIRD PARTY
+diff --git a/pkgs/kde/frameworks/extra-cmake-modules/ecm-hook.sh b/pkgs/kde/frameworks/extra-cmake-modules/ecm-hook.sh
+index 10ec8fb85485..51152abbc3a9 100644
+--- a/pkgs/kde/frameworks/extra-cmake-modules/ecm-hook.sh
++++ b/pkgs/kde/frameworks/extra-cmake-modules/ecm-hook.sh
+@@ -104,10 +104,5 @@ ecmHostPathHook() {
+             break
+         fi
+     done
+-
+-    if [ -d "$1/share/dbus-1" ]
+-    then
+-        appendToVar propagatedUserEnvPkgs "$1"
+-    fi
+ }
+ addEnvHooks "$hostOffset" ecmHostPathHook

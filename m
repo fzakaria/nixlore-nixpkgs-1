@@ -1,27 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathemagix: 11126 -> 11229
-Date: Thu, 15 May 2025 06:56:08 +0000
-Message-ID: <406989.c2882766521@nixpkgs.nixlore.dev>
-In-Reply-To: <406989@nixpkgs.nixlore.dev>
-References: <406989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Thu, 15 May 2025 06:56:21 +0000
+Message-ID: <406825.rc2090423335@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2090055550@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2090055550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406989#issuecomment-2882766521
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2090423335
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think this PR not fix issue on ZHF because i can build on my side both version. Is probably other point.
-> 
-> OK then please remove the ZHF in your first post.
-> 
-> > Also you cannot build in parallel with this app.
-> 
-> What do you mean ?!?! Can you be a bit more specific?
+> diff --git a/.github/workflows/release-checks.yml b/.github/workflows/release-checks.yml
+> @@ -0,0 +1,150 @@
+> [...]
+> +
+> +      - name: Get first eval run id
+> +        id: evalRunId
+> +        run: |
+> +          # Get the latest eval.yml workflow run for the head commit
+> +          if ! run=$(gh api --method GET /repos/"$REPOSITORY"/actions/workflows/eval.yml/runs \
+> +            -f head_sha="$HEAD_SHA" \
+> +            --jq '.workflow_runs | sort_by(.run_started_at) | .[-1]') \
 
-Yes, I removed the reference to ZHF. 
+The api docs mention that there is a query parameter `event`, which you could set to the current event, either `pull_request` or `pull_request_target` to get the correct run?
 
-I was saying that this application does not seem to support compilation with all cores.
-When I looked at the ZHF part, I initially thought that the compilation was taking too long and that it had timed out.
-It does take a long time to compile, but I didn't get any errors.
+https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#list-workflow-runs-for-a-repository

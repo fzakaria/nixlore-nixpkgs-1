@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 18:09:50 +0000
-Message-ID: <406825.rc2091727658@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 18:13:18 +0000
+Message-ID: <406825.rc2091732633@nixpkgs.nixlore.dev>
 In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
 References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091727658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091732633
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,10 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
 > +
 
-> Also, the JSON file will **not** contain any references to the pinned tools, no matter how big the drift is.
-
-Yes it will. See above -- right now, the drift is small enough that it does contain the entire stdenv/Nix/jq/etc.
-
-> What exactly is meant by "obfuscating"?
-
-Compressing them obfuscates them so that the reference scanner doesn't catch them.
+I only somehow just realized the `combine` output isn't something we pass around as a store path, so we can just remove the IFD entirely.

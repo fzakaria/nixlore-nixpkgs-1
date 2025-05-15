@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdrview: 0.1.3 -> 0.1.4
-Date: Thu, 15 May 2025 12:13:11 +0000
-Message-ID: <407338.patch.139fbb4c8d05@nixpkgs.nixlore.dev>
-In-Reply-To: <407338@nixpkgs.nixlore.dev>
-References: <407338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] rime-wanxiang: init at 6.7.8
+Date: Thu, 15 May 2025 12:14:41 +0000
+Message-ID: <407339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407338/commits/139fbb4c8d052637212b20605dda0c88a28fe0b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rd/rdrview/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #406648.
 
-diff --git a/pkgs/by-name/rd/rdrview/package.nix b/pkgs/by-name/rd/rdrview/package.nix
-index ad50b473490a..f9e8796b588c 100644
---- a/pkgs/by-name/rd/rdrview/package.nix
-+++ b/pkgs/by-name/rd/rdrview/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rdrview";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "eafer";
-     repo = "rdrview";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-UFHRsaLGa/jv/S+VXtXIMgLuQUPgqbRgD35bBrJyuZA=";
-+    hash = "sha256-wYeDtgfq6/W92WguPh9wiFaxR7CWSfLnfqTX1N7eT10=";
-   };
- 
-   buildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407339
+base-commit: ed8ec80540abb9a7e69da65916cf3d0b26174555

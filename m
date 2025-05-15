@@ -1,23 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 16:24:41 +0000
-Message-ID: <406825.rc2091565899@nixpkgs.nixlore.dev>
-In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
-References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aioxmpp: fix tests
+Date: Thu, 15 May 2025 16:28:26 +0000
+Message-ID: <406835.c2884418776@nixpkgs.nixlore.dev>
+In-Reply-To: <406835@nixpkgs.nixlore.dev>
+References: <406835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091565899
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406835#issuecomment-2884418776
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -58,11 +58,13 @@ jobs:
->              --arg chunkSize 10000
->            # If it uses too much memory, slightly decrease chunkSize
->  
-> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
-> +
+> probably needs darwinAllowLocalNetworking
 
-Not the host Nix, but the pinned CI Nix, since that’s what we use to eval in drvs. Let me see if I can write a better explanation.
+That's aioopenssl, see https://github.com/NixOS/nixpkgs/pull/406044.

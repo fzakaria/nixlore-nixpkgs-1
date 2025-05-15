@@ -1,47 +1,55 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "Nikita Pedorich" <pedorich.n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpit: use bashInteractive instead of which
-Date: Thu, 15 May 2025 14:41:30 +0000
-Message-ID: <407372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockpit: use bashInteractive instead of which
+Date: Thu, 15 May 2025 14:41:31 +0000
+Message-ID: <407372.patch.b5d5f0b7a7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <407372@nixpkgs.nixlore.dev>
+References: <407372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407372/commits/b5d5f0b7a7c271bc6efdeac8556410f1dbcee364
 X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We shouldn't be using `which`, as this will insert a path from the build environment rather than runtime.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/cockpit/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407372
-base-commit: b21c2d0de40eb518bf373bc3ef4417703377ddc9
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index bc307ee5d9ed..a58a3ee4c2be 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -36,7 +36,6 @@
+   systemd,
+   udev,
+   xmlto,
+-  which,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -67,7 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
+     python3Packages.setuptools
+     systemd
+     xmlto
+-    which
+   ];
+ 
+   buildInputs = [
+@@ -81,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     udev
+     python3Packages.pygobject3
+     python3Packages.pip
++    bashInteractive
+   ];
+ 
+   postPatch = ''
+@@ -99,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail 'const char *cockpit_config_dirs[] = { PACKAGE_SYSCONF_DIR' 'const char *cockpit_config_dirs[] = { "/etc"'
+ 
+     substituteInPlace src/**/*.c \
+-      --replace '"/bin/sh"' "\"$(which sh)\""
++      --replace-quiet "/bin/sh" "${lib.getExe bashInteractive}"
+ 
+     # instruct users with problems to create a nixpkgs issue instead of nagging upstream directly
+     substituteInPlace configure.ac \

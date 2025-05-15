@@ -1,49 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outfieldr: init at 1.1.0
-Date: Thu, 15 May 2025 10:32:23 +0000
-Message-ID: <407214.c2883343314@nixpkgs.nixlore.dev>
-In-Reply-To: <407214@nixpkgs.nixlore.dev>
-References: <407214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rembg: 2.0.65 -> 2.0.66
+Date: Thu, 15 May 2025 10:33:48 +0000
+Message-ID: <407226.merged.1747305228@nixpkgs.nixlore.dev>
+In-Reply-To: <407226@nixpkgs.nixlore.dev>
+References: <407226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407214#issuecomment-2883343314
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407226
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 407214`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/15042647771
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- outfieldr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- outfieldr
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- outfieldr
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- outfieldr
+Merged into master as 67f508e66b48aeed408d0e84e1b6ad5da515ca3f.

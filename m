@@ -1,27 +1,27 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
-Date: Thu, 15 May 2025 12:18:39 +0000
-Message-ID: <407279.rc2091042438@nixpkgs.nixlore.dev>
-In-Reply-To: <407279.rc2090966453@nixpkgs.nixlore.dev>
-References: <407279@nixpkgs.nixlore.dev> <407279.rc2090966453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: use cargo-tauri.hook
+Date: Thu, 15 May 2025 12:22:03 +0000
+Message-ID: <407144.rc2091048919@nixpkgs.nixlore.dev>
+In-Reply-To: <407144.rc2090538067@nixpkgs.nixlore.dev>
+References: <407144@nixpkgs.nixlore.dev> <407144.rc2090538067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#discussion_r2091042438
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407144#discussion_r2091048919
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "psnszsn";
-> +    repo = "degit-rs";
-> +    rev = "c7dbeb75131510a79400838e081b90665c654c80";
-> +    hash = "sha256-swyfKnYQ+I4elnDnJ0yPDUryiFXEVnrGt9xHWiEe6wo=";
-> +  };
-> +
-> +  sourceRoot = finalAttrs.src.name;
+> diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
+> @@ -112,7 +111,7 @@ rustPlatform.buildRustPackage rec {
+>        anas
+>        Scrumplex
+>      ];
+> -    mainProgram = "lrcget";
+> +    mainProgram = "LRCGET";
 
-emmm, it can not find the cargo lock file if the `sourceRoot` is not set.
+Okay so: if you don't use cargo-tauri.hook, you might get a different binary name then if you used cargo-tauri.hook.
+So assuming we want to use cargo-tauri.hook, we need to set mainProgram to the new binary name.
+
+I could add `ln -s $out/bin/LRCGET $out/bin/lrcget`
+to make an alias, though, if you want me to.

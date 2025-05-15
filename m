@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-05-13 -> 0-unstable-2025-05-15
-Date: Thu, 15 May 2025 10:15:21 +0000
-Message-ID: <407276.r2843123909@nixpkgs.nixlore.dev>
-In-Reply-To: <407276@nixpkgs.nixlore.dev>
-References: <407276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
+Date: Thu, 15 May 2025 10:16:32 +0000
+Message-ID: <407279.c2883303150@nixpkgs.nixlore.dev>
+In-Reply-To: <407279@nixpkgs.nixlore.dev>
+References: <407279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407276#pullrequestreview-2843123909
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#issuecomment-2883303150
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+I set the `maintainers` field to `[ ]` in the first commit and then populated it in the second commit. Is it acceptable?

@@ -1,22 +1,23 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: 1.12.8 -> 1.12.10
-Date: Thu, 15 May 2025 14:20:40 +0000
-Message-ID: <406834.r2843889807@nixpkgs.nixlore.dev>
-In-Reply-To: <406834@nixpkgs.nixlore.dev>
-References: <406834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pycxx: fix postInstall
+Date: Thu, 15 May 2025 14:21:08 +0000
+Message-ID: <406664.rc2091294696@nixpkgs.nixlore.dev>
+In-Reply-To: <406664.rc2091234178@nixpkgs.nixlore.dev>
+References: <406664@nixpkgs.nixlore.dev> <406664.rc2091234178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406834#pullrequestreview-2843889807
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406664#discussion_r2091294696
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pycxx/default.nix b/pkgs/development/python-modules/pycxx/default.nix
+> @@ -25,7 +25,7 @@ buildPythonPackage rec {
+>  
+>    postInstall = ''
+>      mkdir -p $dev/include
+> -    mv $out/include/${python.libPrefix}*/CXX/ $dev/include/CXX/
+> +    mv $out/include/${python.libPrefix}*/cxx/ $dev/include/CXX/
 
-Thanks for fixing it!
-
-I built on nixos x64 with nixpkgs-review and it can build just fine.
-It also launches and seems to be working ok.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+At least that's what I assumed. But actually that can't be it. I'll try to bisect.

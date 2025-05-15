@@ -1,17 +1,26 @@
-From: "fullmetalsheep" <fullmetalsheep@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] posting: 2.6.0 -> 2.7.0
-Date: Thu, 15 May 2025 18:57:54 +0000
-Message-ID: <395888.c2884790384@nixpkgs.nixlore.dev>
-In-Reply-To: <395888@nixpkgs.nixlore.dev>
-References: <395888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-trimmer: 0.9.0 -> 25.03
+Date: Thu, 15 May 2025 23:15:29 +0000
+Message-ID: <395836.c2885251623@nixpkgs.nixlore.dev>
+In-Reply-To: <395836@nixpkgs.nixlore.dev>
+References: <395836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395888#issuecomment-2884790384
-X-GitHub-Login: fullmetalsheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395836#issuecomment-2885251623
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, Didn't search for this open PR first and ended up creating a duplicate branch [with the upgrade to 2.6.0 -> 2.7.0](https://github.com/fullmetalsheep/nixpkgs/commit/bc5fa205c4387932b6912bde9e494cf5dc3d5c80) 😅
+## `nixpkgs-review` result
 
-Would be nice to get this merged. Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395836`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- video-trimmer

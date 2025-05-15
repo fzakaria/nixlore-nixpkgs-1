@@ -1,42 +1,46 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rnnoise-plugin: split outputs
-Date: Thu, 15 May 2025 11:57:53 +0000
-Message-ID: <407334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rnnoise-plugin: split outputs
+Date: Thu, 15 May 2025 11:57:54 +0000
+Message-ID: <407334.patch.de7174dc7442@nixpkgs.nixlore.dev>
+In-Reply-To: <407334@nixpkgs.nixlore.dev>
+References: <407334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407334/commits/de7174dc744236d617b762fbabc459486b065583
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split `rnnoise-plugin` with per-plugin-type derivation outputs.
-
-The build remains monolithic, and the default output functionally identical (using symlinks from `lib/*` to the individual outputs)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rn/rnnoise-plugin/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407334
-base-commit: 60783b25fba9b13675031244a309e4a23468e222
+diff --git a/pkgs/by-name/rn/rnnoise-plugin/package.nix b/pkgs/by-name/rn/rnnoise-plugin/package.nix
+index af7cf9108cac..ffb0c4683f66 100644
+--- a/pkgs/by-name/rn/rnnoise-plugin/package.nix
++++ b/pkgs/by-name/rn/rnnoise-plugin/package.nix
+@@ -13,6 +13,7 @@
+ stdenv.mkDerivation rec {
+   pname = "rnnoise-plugin";
+   version = "1.10";
++  outputs = [ "out" "ladspa" "lv2" "lxvst" "vst3" ];
+ 
+   src = fetchFromGitHub {
+     owner = "werman";
+@@ -43,6 +44,15 @@ stdenv.mkDerivation rec {
+       webkitgtk_4_0
+     ];
+ 
++  # Move each plugin into a dedicated output, leaving a symlink in $out for backwards compatibility
++  postInstall = ''
++    for plugin in ladspa lv2 lxvst vst3; do
++      mkdir -p ''${!plugin}/lib
++      mv $out/lib/$plugin ''${!plugin}/lib/$plugin
++      ln -s ''${!plugin}/lib/$plugin $out/lib/$plugin
++    done
++  '';
++
+   meta = with lib; {
+     description = "Real-time noise suppression plugin for voice based on Xiph's RNNoise";
+     homepage = "https://github.com/werman/noise-suppression-for-voice";

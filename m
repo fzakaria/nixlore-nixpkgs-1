@@ -1,12 +1,12 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions.ms-dotnettools.csharp: 2.72.34 -> 2.76.27
-Date: Thu, 15 May 2025 05:04:50 +0000
-Message-ID: <407244.r2842242595@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 05:07:44 +0000
+Message-ID: <407244.r2842246251@nixpkgs.nixlore.dev>
 In-Reply-To: <407244@nixpkgs.nixlore.dev>
 References: <407244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407244#pullrequestreview-2842242595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407244#pullrequestreview-2842246251
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

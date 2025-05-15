@@ -1,19 +1,21 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: Libheif 1.19.8 backport 24.11
+Subject: [PATCH 0/1] llvmPackages_20: 20.1.4 -> 20.1.5
 Date: Thu, 15 May 2025 08:38:10 +0000
-Message-ID: <407293@nixpkgs.nixlore.dev>
+Message-ID: <407294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407293
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407294
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Things done
 
+Bumping LLVM 20, does not build until https://github.com/llvm/llvm-project/issues/140024 is resolved so keeping as a draft until fixed.
+
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -41,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/407293
-base-commit: 71653fb5f77201327d38d968edae50e8f54cd25d
+GitHub: https://github.com/NixOS/nixpkgs/pull/407294
+base-commit: 51724280f5689fc22d763bdc8ed3529e29214ce2

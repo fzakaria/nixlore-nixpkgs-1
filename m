@@ -1,19 +1,17 @@
-From: "andrioli" <andrioli@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zeronsd: acl permissions, missing mask
-Date: Thu, 15 May 2025 22:12:50 +0000
-Message-ID: <402359.c2885166164@nixpkgs.nixlore.dev>
-In-Reply-To: <402359@nixpkgs.nixlore.dev>
-References: <402359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
+Date: Thu, 15 May 2025 22:30:31 +0000
+Message-ID: <402220.c2885193326@nixpkgs.nixlore.dev>
+In-Reply-To: <402220@nixpkgs.nixlore.dev>
+References: <402220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402359#issuecomment-2885166164
-X-GitHub-Login: andrioli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#issuecomment-2885193326
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ferrine 
+GE-Proton runners are working as expected, even with the experimental Wayland/HDR options. No issues I could identify.
 
-I was also facing this service start up issue: `Error: Permission denied (os error 13)` after initial installation. I struggled to figure out the cause for a while. Eventually, I noticed that if I run `nixos-rebuild` after the initial installation seems to resolve it.
-
-Not sure why that does the trick, but it worked for me!
+UMU runners (with no prior setup excluding having `umu-launcher` installed in the config.nix) have an 'onboarding' issue. To get it working as intended, you have to first create an UMU prefix of an existing game and run it so it downloads the latest UMU and places it in `~/.steam/steam/compatibilitytools.d`. Afterward, you'll be able to add something like Battle.net with the downloaded runner. In my case, UMU-Proton-9.0-4e. You cannot use the UMU-Proton Latest runner for Battle.net/EA App/Epic Games/Ubisoft Connect until after you install it with the specific runner it downloaded.

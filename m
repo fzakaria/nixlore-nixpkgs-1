@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: accept posthog 4
-Date: Thu, 15 May 2025 20:35:03 +0000
-Message-ID: <407112.rc2091920863@nixpkgs.nixlore.dev>
-In-Reply-To: <407112.patch.6174410ae7a3@nixpkgs.nixlore.dev>
-References: <407112@nixpkgs.nixlore.dev> <407112.patch.6174410ae7a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
+Date: Thu, 15 May 2025 20:35:54 +0000
+Message-ID: <407423.rc2091921846@nixpkgs.nixlore.dev>
+In-Reply-To: <407423.rc2091865542@nixpkgs.nixlore.dev>
+References: <407423@nixpkgs.nixlore.dev> <407423.rc2091865542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#discussion_r2091920863
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2091921846
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
-> @@ -19,15 +19,17 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->  
->    pythonRelaxDeps = [
-> +    "posthog"
->      "textual"
->    ];
->  
-> -  nativeBuildInputs = with python3.pkgs; [
-> +  nativeBuildInputs = with python3Packages; [
+> diff --git a/pkgs/development/python-modules/omemo/default.nix b/pkgs/development/python-modules/omemo/default.nix
 
-```suggestion
-  nativeBuildInputs = [
-```
-This one can go.
+I suggest packaging oldmemo or alternatively disabling specific tests.

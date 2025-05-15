@@ -1,37 +1,33 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: 1.3.16 -> 1.3.18
-Date: Thu, 15 May 2025 14:16:23 +0000
-Message-ID: <407365.r2843874271@nixpkgs.nixlore.dev>
-In-Reply-To: <407365@nixpkgs.nixlore.dev>
-References: <407365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wtf: init at 0.5.7
+Date: Thu, 15 May 2025 14:16:32 +0000
+Message-ID: <407342.rc2091284218@nixpkgs.nixlore.dev>
+In-Reply-To: <407342.patch.64b81fdebfa8@nixpkgs.nixlore.dev>
+References: <407342@nixpkgs.nixlore.dev> <407342.patch.64b81fdebfa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407365#pullrequestreview-2843874271
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407342#discussion_r2091284218
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wt/wtf/package.nix b/pkgs/by-name/wt/wtf/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    cmake
+> +    ninja
+> +    pkg-config
+> +  ];
+> +
+> +  sourceRoot = "source/src";
+> +
+> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407365`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- moonlight
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- moonlight
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Isn't the default build type release (worth checking)? Otherwise let use
+```
+```suggestion
+  cmakeFlags = [
+    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
+  ];
+```

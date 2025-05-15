@@ -1,41 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wiktor-k" <wiktor-k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ploomber-extension: disable tests that fail on Darwin
-Date: Thu, 15 May 2025 11:07:10 +0000
-Message-ID: <407133.c2883432179@nixpkgs.nixlore.dev>
-In-Reply-To: <407133@nixpkgs.nixlore.dev>
-References: <407133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python31{2,3}Packages.pysequoia: 0.1.26 -> 0.1.28
+Date: Thu, 15 May 2025 11:08:15 +0000
+Message-ID: <407309.rc2090921176@nixpkgs.nixlore.dev>
+In-Reply-To: <407309.rc2090871443@nixpkgs.nixlore.dev>
+References: <407309@nixpkgs.nixlore.dev> <407309.rc2090871443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407133#issuecomment-2883432179
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407309#discussion_r2090921176
+X-GitHub-Login: wiktor-k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
+> @@ -5,18 +5,12 @@
+> [...]
+> -  pcsclite,
+>    stdenv,
+> -  libiconv,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pysequoia";
+> -  version = "0.1.26";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Sorry for the confusion. I tried looking up `nix-commit` but failed (I looked through google, github and in here: https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ni ).
 
-Command: `nixpkgs-review pr 407133`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/15043290856
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ploomber-extension
-- python312Packages.ploomber-extension.dist
-- python313Packages.ploomber-extension
-- python313Packages.ploomber-extension.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ploomber-extension
-- python312Packages.ploomber-extension.dist
-- python313Packages.ploomber-extension
-- python313Packages.ploomber-extension.dist
+Would you mind giving me an URL?

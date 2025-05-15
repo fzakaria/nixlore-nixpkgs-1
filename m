@@ -1,49 +1,90 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-system-settings-unwrapped: 1.3.0 -> 1.3.2
-Date: Thu, 15 May 2025 13:26:59 +0000
-Message-ID: <407354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-system-settings-unwrapped: 1.3.0 -> 1.3.2
+Date: Thu, 15 May 2025 13:27:00 +0000
+Message-ID: <407354.patch.80eaabf92838@nixpkgs.nixlore.dev>
+In-Reply-To: <407354@nixpkgs.nixlore.dev>
+References: <407354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407354/commits/80eaabf92838903945860ed1cebdb278be8a61de
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-system-settings/-/blob/1.3.2/ChangeLog
-
-ICU still needs to be pinned, issue is unresolved :slightly_frowning_face:.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lomiri-system-settings/default.nix        | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407354
-base-commit: 8098aca451198aea944b2d6850ed78ff75ff1a70
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
+index 9dfb27913bea..5c771772e58a 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
+   testers,
+   accountsservice,
+@@ -49,13 +48,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-system-settings-unwrapped";
+-  version = "1.3.0";
++  version = "1.3.2";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-system-settings";
+-    rev = finalAttrs.version;
+-    hash = "sha256-8X5a2zJ0y8bSSnbqDvRoYm/2VPAWcfZZuiH+5p8eXi4=";
++    tag = finalAttrs.version;
++    hash = "sha256-bVBxJgOy1eXqwzcgBRUTlFoJxxw9I1Qc+Wn92U0QzA4=";
+   };
+ 
+   outputs = [
+@@ -64,14 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   patches = [
+-    # Fixes compat with newer ICU
+-    # Remove when version > 1.3.0
+-    (fetchpatch {
+-      name = "0001-lomiri-system-settings-unwrapped-Unpin-Cxx-standard.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-system-settings/-/commit/c0b1c773237b28ea50850810b8844033b13fb666.patch";
+-      hash = "sha256-M73gQxstKyuzzx1VxdOiNYyfQbSZPIy2gxiCtKcdS1M=";
+-    })
+-
+     ./2000-Support-wrapping-for-Nixpkgs.patch
+   ];
+ 
+@@ -80,8 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}" \
+ 
+     # Port from lomiri-keyboard to maliit-keyboard
+-    substituteInPlace plugins/language/CMakeLists.txt \
+-      --replace-fail 'LOMIRI_KEYBOARD_PLUGIN_PATH=\"''${CMAKE_INSTALL_FULL_LIBDIR}/lomiri-keyboard/plugins\"' 'LOMIRI_KEYBOARD_PLUGIN_PATH=\"${lib.getLib maliit-keyboard}/lib/maliit/keyboard2/languages\"'
+     substituteInPlace plugins/language/{PageComponent,SpellChecking,ThemeValues}.qml plugins/language/onscreenkeyboard-plugin.cpp plugins/sound/PageComponent.qml \
+       --replace-fail 'com.lomiri.keyboard.maliit' 'org.maliit.keyboard.maliit'
+ 
+@@ -164,6 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeBool "ENABLE_LIBDEVICEINFO" true)
+     (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeFeature "LOMIRI_KEYBOARD_PLUGIN_PATH" "${lib.getLib maliit-keyboard}/lib/maliit/keyboard2/languages")
+   ];
+ 
+   # The linking for this normally ignores missing symbols, which is inconvenient for figuring out why subpages may be
+@@ -207,7 +197,9 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "System Settings application for Lomiri";
+     homepage = "https://gitlab.com/ubports/development/core/lomiri-system-settings";
+-    changelog = "https://gitlab.com/ubports/development/core/lomiri-system-settings/-/blob/${finalAttrs.version}/ChangeLog";
++    changelog = "https://gitlab.com/ubports/development/core/lomiri-system-settings/-/blob/${
++      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
++    }/ChangeLog";
+     license = licenses.gpl3Only;
+     mainProgram = "lomiri-system-settings";
+     teams = [ teams.lomiri ];

@@ -1,64 +1,59 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-desktop: adding StartupWMClass to .desktop file
-Date: Thu, 15 May 2025 02:14:55 +0000
-Message-ID: <407151.r2841978807@nixpkgs.nixlore.dev>
-In-Reply-To: <407151@nixpkgs.nixlore.dev>
-References: <407151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Thu, 15 May 2025 02:20:53 +0000
+Message-ID: <407195.c2882025219@nixpkgs.nixlore.dev>
+In-Reply-To: <407195@nixpkgs.nixlore.dev>
+References: <407195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407151#pullrequestreview-2841978807
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407195#issuecomment-2882025219
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I believe the changes are okay, as there's no more collisions for 46-48. `fuzzy-clock` is handled in https://github.com/NixOS/nixpkgs/commit/e3e9b33034606c86544862cb9d08173f94ae2733.
 
-Hi, could we potentially use `makeDesktopItem`? I think that would be cleaner. Could you also provide a very brief sentence for why you want this included or what issue this fixes? Thanks!
-
-Something like this might work:
-
-```patch
-diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
-index 8d114601d7..4c93205019 100644
---- a/pkgs/by-name/pl/plex-desktop/package.nix
-+++ b/pkgs/by-name/pl/plex-desktop/package.nix
-@@ -12,6 +12,7 @@
-   libpulseaudio,
-   libva,
-   libxkbcommon,
-+  makeDesktopItem,
-   makeShellWrapper,
-   minizip,
-   nss,
-@@ -39,6 +40,15 @@ let
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "plex-desktop";
-   };
-+  desktopItem = makeDesktopItem {
-+    name = "plex-desktop";
-+    desktopName = "Plex";
-+    exec = "plex-desktop";
-+    icon = "${plex-desktop}/meta/gui/icon.png";
-+    terminal = false;
-+    categories = [ "AudioVideo" ];
-+    startupWMClass = "Plex";
-+  };
-   plex-desktop = stdenv.mkDerivation {
-     inherit pname version meta;
+`./update-extensions.py --skip-fetch` result:
+```diff
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+index 7aa61aa30e1d..aa244d164046 100644
+--- a/pkgs/desktops/gnome/extensions/collisions.json
++++ b/pkgs/desktops/gnome/extensions/collisions.json
+@@ -11,11 +11,6 @@
+     "System_Monitor@bghome.gmail.com",
+     "system-monitor@gnome-shell-extensions.gcampax.github.com"
+   ],
+-  "fuzzy-clock": [
+-    "FuzzyClock@fire-man-x",
+-    "FuzzyClock@johngoetz",
+-    "fuzzy-clock@keepawayfromfire.co.uk"
+-  ],
+   "battery-time": [
+     "batime@martin.zurowietz.de",
+     "battery-time@eetumos.github.com",
+@@ -29,6 +24,10 @@
+     "mouse-follows-focus@crisidev.org",
+     "mousefollowsfocus@matthes.biz"
+   ],
++  "fuzzy-clock": [
++    "FuzzyClock@fire-man-x",
++    "FuzzyClock@johngoetz"
++  ],
+   "power-profile-indicator": [
+     "power-profile-indicator@laux.wtf",
+     "power-profile@fthx"
+diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+index 222d9b77c8f3..b7dccfb07068 100755
+--- a/pkgs/desktops/gnome/extensions/update-extensions.py
++++ b/pkgs/desktops/gnome/extensions/update-extensions.py
+@@ -35,7 +35,7 @@ supported_versions = {
+ }
  
-@@ -132,11 +142,8 @@ buildFHSEnv {
+ # shell versions that we want to put into the gnomeExtensions attr set
+-versions_to_merge = ["45", "46", "47"]
++versions_to_merge = ["46", "47", "48"]
  
-   extraInstallCommands = ''
-     mkdir -p $out/share/applications $out/share/icons/hicolor/scalable/apps
--    install -m 444 -D ${plex-desktop}/meta/gui/plex-desktop.desktop $out/share/applications/plex-desktop.desktop
--    substituteInPlace $out/share/applications/plex-desktop.desktop \
--      --replace-fail \
--      'Icon=''${SNAP}/meta/gui/icon.png' \
--      'Icon=${plex-desktop}/meta/gui/icon.png'
-+    install -m 444 -D ${desktopItem}/share/applications/plex-desktop.desktop $out/share/applications/plex-desktop.desktop
-+    install -m 444 -D ${plex-desktop}/meta/gui/icon.png $out/share/icons/hicolor/scalable/apps/plex-desktop.png
-   '';
- 
-   runScript = writeShellScript "plex-desktop.sh" ''
+ # Some type alias to increase readability of complex compound types
+ PackageName = str
 ```

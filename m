@@ -1,17 +1,26 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
-Date: Wed, 14 May 2025 18:32:25 +0000
-Message-ID: <387363.r2841145048@nixpkgs.nixlore.dev>
-In-Reply-To: <387363@nixpkgs.nixlore.dev>
-References: <387363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] roc: init at alpha3
+Date: Thu, 15 May 2025 00:41:17 +0000
+Message-ID: <387308.c2881904609@nixpkgs.nixlore.dev>
+In-Reply-To: <387308@nixpkgs.nixlore.dev>
+References: <387308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#pullrequestreview-2841145048
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#issuecomment-2881904609
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387308`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- roc

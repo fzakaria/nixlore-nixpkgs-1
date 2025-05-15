@@ -1,399 +1,101 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zint: split library and GUI
-Date: Thu, 15 May 2025 09:41:11 +0000
-Message-ID: <407308.patch.c866bcb72751@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aliases: sort some unsorted aliases
+Date: Thu, 15 May 2025 09:41:12 +0000
+Message-ID: <407308.patch.4cdaf74416bc@nixpkgs.nixlore.dev>
 In-Reply-To: <407308@nixpkgs.nixlore.dev>
 References: <407308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407308/commits/c866bcb727514b43e046057cce00c2ebd330268c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407308/commits/4cdaf74416bcf787bd796ab531a8472bd3754acb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/pa/passes/package.nix            |  6 +-
- .../fix-installation-of-cmake-files.patch     | 39 ++++++++
- pkgs/by-name/zi/zint-qt/package.nix           | 88 +++++++++++++++++++
- .../fix-installation-of-cmake-files.patch     | 39 --------
- pkgs/by-name/zi/zint/package.nix              | 78 ----------------
- pkgs/by-name/zx/zxing-cpp/package.nix         |  4 +-
- .../python-modules/zxing-cpp/default.nix      |  4 +-
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 +
- 9 files changed, 137 insertions(+), 124 deletions(-)
- create mode 100644 pkgs/by-name/zi/zint-qt/fix-installation-of-cmake-files.patch
- create mode 100644 pkgs/by-name/zi/zint-qt/package.nix
- delete mode 100644 pkgs/by-name/zi/zint/fix-installation-of-cmake-files.patch
- delete mode 100644 pkgs/by-name/zi/zint/package.nix
+ pkgs/top-level/aliases.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/pa/passes/package.nix b/pkgs/by-name/pa/passes/package.nix
-index 5d0e37b8d651..60fda3dff640 100644
---- a/pkgs/by-name/pa/passes/package.nix
-+++ b/pkgs/by-name/pa/passes/package.nix
-@@ -13,7 +13,7 @@
-   pkg-config,
-   python3,
-   wrapGAppsHook4,
--  zint,
-+  libzint,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace src/model/meson.build \
--      --replace-fail /app/lib ${lib.getLib zint}/lib
-+      --replace-fail /app/lib ${lib.getLib libzint}/lib
-   '';
- 
-   strictDeps = true;
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gtk4
-     libadwaita
--    zint
-+    libzint
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/by-name/zi/zint-qt/fix-installation-of-cmake-files.patch b/pkgs/by-name/zi/zint-qt/fix-installation-of-cmake-files.patch
-new file mode 100644
-index 000000000000..7bbe0b23508c
---- /dev/null
-+++ b/pkgs/by-name/zi/zint-qt/fix-installation-of-cmake-files.patch
-@@ -0,0 +1,39 @@
-+From ba86d5d0826d221075329aaf67f1f4f8f868550f Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Sandro=20J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
-+Date: Fri, 11 Apr 2025 03:24:38 +0200
-+Subject: [PATCH] Fix installation of cmake files
-+
-+When binaries, libs and development files like include or cmake files
-+are installed to different target directories then those where before
-+relatively installed to the binary and not in the correct directory
-+where other development related files where installed.
-+
-+Tested inside of nixpkgs with zxing using the system library of zint.
-+---
-+ CMakeLists.txt         | 2 +-
-+ backend/CMakeLists.txt | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 6f7cf220..ecfe53c3 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -201,4 +201,4 @@ if(ZINT_UNINSTALL)
-+ endif()
-+ 
-+ configure_file("zint-config.cmake.in" "zint-config.cmake" @ONLY)
-+-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/zint-config.cmake" DESTINATION "${CMAKE_INSTALL_DATADIR}/zint")
-++install(FILES "${CMAKE_CURRENT_BINARY_DIR}/zint-config.cmake" DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/zint")
-+diff --git a/backend/CMakeLists.txt b/backend/CMakeLists.txt
-+index 45538515..1e7e40b3 100644
-+--- a/backend/CMakeLists.txt
-++++ b/backend/CMakeLists.txt
-+@@ -131,7 +131,7 @@ endif()
-+ if(ZINT_STATIC)
-+     install(TARGETS zint-static EXPORT zint-targets ${INSTALL_TARGETS_DEFAULT_ARGS})
-+ endif()
-+-install(EXPORT zint-targets NAMESPACE zint:: DESTINATION "${CMAKE_INSTALL_DATADIR}/zint")
-++install(EXPORT zint-targets NAMESPACE zint:: DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/zint")
-+ install(FILES zint.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT Devel)
-+ 
-+ if(ZINT_TEST)
-diff --git a/pkgs/by-name/zi/zint-qt/package.nix b/pkgs/by-name/zi/zint-qt/package.nix
-new file mode 100644
-index 000000000000..624a0e9fb4b7
---- /dev/null
-+++ b/pkgs/by-name/zi/zint-qt/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
-+  libpng,
-+  qt6,
-+  versionCheckHook,
-+  zlib,
-+  withGUI ? true,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zint${lib.optionalString withGUI "-qt"}";
-+  version = "2.15.0";
-+
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "zint";
-+    repo = "zint";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+dXIU66HIS2mE0pa99UemMMFBGCYjupUX8P7q3G7Nis=";
-+  };
-+
-+  patches = [
-+    # Fix cmake file installation
-+    # https://github.com/zint/zint/pull/8
-+    ./fix-installation-of-cmake-files.patch
-+  ];
-+
-+  nativeBuildInputs =
-+    [
-+      cmake
-+      ninja
-+    ]
-+    ++ lib.optionals withGUI [
-+      qt6.wrapQtAppsHook
-+    ];
-+
-+  buildInputs = lib.optionals withGUI [
-+    qt6.qtbase
-+    qt6.qtsvg
-+    qt6.qttools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    libpng
-+    zlib
-+  ];
-+
-+  cmakeFlags =
-+    [
-+      (lib.cmakeBool "ZINT_USE_QT" withGUI)
-+    ]
-+    ++ lib.optionals withGUI [
-+      (lib.cmakeBool "ZINT_QT6" true) # do not use Qt 5
-+    ];
-+
-+  doInstallCheck = true;
-+  nativeCheckInputs = [ versionCheckHook ];
-+
-+  postInstall = lib.optionalString withGUI ''
-+    install -Dm644 -t $out/share/applications $src/zint-qt.desktop
-+    install -Dm644 -t $out/share/pixmaps $src/zint-qt.png
-+    install -Dm644 -t $out/share/icons/hicolor/scalable/apps $src/frontend_qt/images/scalable/zint-qt.svg
-+  '';
-+
-+  meta = with lib; {
-+    description = "Barcode generating tool and library";
-+    longDescription = ''
-+      The Zint project aims to provide a complete cross-platform open source
-+      barcode generating solution. The package currently consists of "${lib.optionalString withGUI "a Qt based GUI, "}
-+      a CLI command line executable and a library with an API to allow
-+      developers access to the capabilities of Zint.
-+    '';
-+    homepage = "https://www.zint.org.uk";
-+    changelog = "https://github.com/zint/zint/blob/${finalAttrs.src.rev}/ChangeLog";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.azahi ];
-+    platforms = platforms.all;
-+    mainProgram = "zint${lib.optionalString withGUI "-qt"}";
-+  };
-+})
-diff --git a/pkgs/by-name/zi/zint/fix-installation-of-cmake-files.patch b/pkgs/by-name/zi/zint/fix-installation-of-cmake-files.patch
-deleted file mode 100644
-index 7bbe0b23508c..000000000000
---- a/pkgs/by-name/zi/zint/fix-installation-of-cmake-files.patch
-+++ /dev/null
-@@ -1,39 +0,0 @@
--From ba86d5d0826d221075329aaf67f1f4f8f868550f Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Sandro=20J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
--Date: Fri, 11 Apr 2025 03:24:38 +0200
--Subject: [PATCH] Fix installation of cmake files
--
--When binaries, libs and development files like include or cmake files
--are installed to different target directories then those where before
--relatively installed to the binary and not in the correct directory
--where other development related files where installed.
--
--Tested inside of nixpkgs with zxing using the system library of zint.
-----
-- CMakeLists.txt         | 2 +-
-- backend/CMakeLists.txt | 2 +-
-- 2 files changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 6f7cf220..ecfe53c3 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -201,4 +201,4 @@ if(ZINT_UNINSTALL)
-- endif()
-- 
-- configure_file("zint-config.cmake.in" "zint-config.cmake" @ONLY)
---install(FILES "${CMAKE_CURRENT_BINARY_DIR}/zint-config.cmake" DESTINATION "${CMAKE_INSTALL_DATADIR}/zint")
--+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/zint-config.cmake" DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/zint")
--diff --git a/backend/CMakeLists.txt b/backend/CMakeLists.txt
--index 45538515..1e7e40b3 100644
----- a/backend/CMakeLists.txt
--+++ b/backend/CMakeLists.txt
--@@ -131,7 +131,7 @@ endif()
-- if(ZINT_STATIC)
--     install(TARGETS zint-static EXPORT zint-targets ${INSTALL_TARGETS_DEFAULT_ARGS})
-- endif()
---install(EXPORT zint-targets NAMESPACE zint:: DESTINATION "${CMAKE_INSTALL_DATADIR}/zint")
--+install(EXPORT zint-targets NAMESPACE zint:: DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/zint")
-- install(FILES zint.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT Devel)
-- 
-- if(ZINT_TEST)
-diff --git a/pkgs/by-name/zi/zint/package.nix b/pkgs/by-name/zi/zint/package.nix
-deleted file mode 100644
-index 605e6c26ce29..000000000000
---- a/pkgs/by-name/zi/zint/package.nix
-+++ /dev/null
-@@ -1,78 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  ninja,
--  libpng,
--  qt6,
--  versionCheckHook,
--  zlib,
--}:
--stdenv.mkDerivation (finalAttrs: {
--  pname = "zint";
--  version = "2.15.0";
--
--  outputs = [
--    "out"
--    "lib"
--    "dev"
--  ];
--
--  src = fetchFromGitHub {
--    owner = "zint";
--    repo = "zint";
--    tag = finalAttrs.version;
--    hash = "sha256-+dXIU66HIS2mE0pa99UemMMFBGCYjupUX8P7q3G7Nis=";
--  };
--
--  patches = [
--    # Fix cmake file installation
--    # https://github.com/zint/zint/pull/8
--    ./fix-installation-of-cmake-files.patch
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    ninja
--    qt6.wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    qt6.qtbase
--    qt6.qtsvg
--    qt6.qttools
--  ];
--
--  propagatedBuildInputs = [
--    libpng
--    zlib
--  ];
--
--  cmakeFlags = [ (lib.cmakeBool "ZINT_QT6" true) ];
--
--  doInstallCheck = true;
--  nativeCheckInputs = [ versionCheckHook ];
--
--  postInstall = ''
--    install -Dm644 -t $out/share/applications $src/zint-qt.desktop
--    install -Dm644 -t $out/share/pixmaps $src/zint-qt.png
--    install -Dm644 -t $out/share/icons/hicolor/scalable/apps $src/frontend_qt/images/scalable/zint-qt.svg
--  '';
--
--  meta = with lib; {
--    description = "Barcode generating tool and library";
--    longDescription = ''
--      The Zint project aims to provide a complete cross-platform open source
--      barcode generating solution. The package currently consists of a Qt based
--      GUI, a CLI command line executable and a library with an API to allow
--      developers access to the capabilities of Zint.
--    '';
--    homepage = "https://www.zint.org.uk";
--    changelog = "https://github.com/zint/zint/blob/${finalAttrs.src.rev}/ChangeLog";
--    license = licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.azahi ];
--    platforms = platforms.all;
--    mainProgram = "zint";
--  };
--})
-diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
-index df47193fa32c..684152b4d73c 100644
---- a/pkgs/by-name/zx/zxing-cpp/package.nix
-+++ b/pkgs/by-name/zx/zxing-cpp/package.nix
-@@ -5,7 +5,7 @@
-   gitUpdater,
-   python3,
-   stdenv,
--  zint,
-+  libzint,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    zint
-+    libzint
-   ];
- 
-   cmakeFlags = [
-diff --git a/pkgs/development/python-modules/zxing-cpp/default.nix b/pkgs/development/python-modules/zxing-cpp/default.nix
-index 0f900b55b7c2..cc6d821abba5 100644
---- a/pkgs/development/python-modules/zxing-cpp/default.nix
-+++ b/pkgs/development/python-modules/zxing-cpp/default.nix
-@@ -7,7 +7,7 @@
-   pybind11,
-   libzxing-cpp,
-   pytestCheckHook,
--  zint,
-+  libzint,
- }:
- 
- buildPythonPackage rec {
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     cmake
-   ];
- 
--  buildInputs = [ zint ];
-+  buildInputs = [ libzint ];
- 
-   nativeCheckInputs = [
-     pillow
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2ec215065942..0e01d567d36e 100644
+index 0e01d567d36e..09a6fa7d56c4 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2148,6 +2148,7 @@ mapAliases {
-   zig_0_11 = throw "zig 0.11 has been removed, upgrade to a newer version instead"; # Added 2025-04-09
+@@ -540,6 +540,7 @@ mapAliases {
+   dgsh = throw "'dgsh' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+   dibbler = throw "dibbler was removed because it is not maintained anymore"; # Added 2024-05-14
+   dillong = throw "'dillong' has been removed, as upstream is abandoned since 2021-12-13. Use either 'dillo' or 'dillo-plus'. The latter integrates features from dillong."; # Added 2024-10-07
++  dina-font-pcf = throw "'dina-font-pcf' has been renamed to/replaced by 'dina-font'"; # Converted to throw 2024-10-17
+   directvnc = throw "'directvnc' has been removed as it was unmaintained upstream since 2015 and failed to build with gcc 14"; # Added 2025-05-17
+   diskonaut = throw "'diskonaut' was removed due to lack of upstream maintenance"; # Added 2025-01-25
+   dispad = throw "dispad has been remove because it doesn't compile and has been unmaintained since 2014"; # Added 2025-04-25
+@@ -548,6 +549,7 @@ mapAliases {
+   dleyna-renderer = dleyna; # Added 2025-04-19
+   dleyna-server = dleyna; # Added 2025-04-19
+   dnnl = throw "'dnnl' has been renamed to/replaced by 'oneDNN'"; # Converted to throw 2024-10-17
++  dnscrypt-proxy2 = dnscrypt-proxy; # Added 2023-02-02
+   dnscrypt-wrapper = throw "dnscrypt-wrapper was removed because it has been effectively unmaintained since 2018. Use DNSCcrypt support in dnsdist instead"; # Added 2024-09-14
+   docear = throw "Docear was removed because it was unmaintained upstream. JabRef, Zotero, or Mendeley are potential replacements."; # Added 2024-11-02
+   docker_24 = throw "'docker_24' has been removed because it has been unmaintained since June 2024. Use docker_25 or newer instead."; # Added 2024-12-21
+@@ -1409,6 +1411,7 @@ mapAliases {
+   offrss = throw "offrss has been removed due to lack of upstream maintenance; consider using another rss reader"; # Added 2025-06-01
+   oil = lib.warnOnInstantiate "Oil has been replaced with the faster native C++ version and renamed to 'oils-for-unix'. See also https://github.com/oils-for-unix/oils/wiki/Oils-Deployments" oils-for-unix; # Added 2024-10-22
+   onevpl-intel-gpu = lib.warnOnInstantiate "onevpl-intel-gpu has been renamed to vpl-gpu-rt" vpl-gpu-rt; # Added 2024-06-04
++  openai-triton-llvm = triton-llvm; # added 2024-07-18
+   openai-whisper-cpp = whisper-cpp; # Added 2024-12-13
+   opencv2 = throw "opencv2 has been removed as it is obsolete and was not used by any other package; please migrate to OpenCV 4"; # Added 2024-08-20
+   opencv3 = throw "opencv3 has been removed as it is obsolete and was not used by any other package; please migrate to OpenCV 4"; # Added 2024-08-20
+@@ -1535,6 +1538,7 @@ mapAliases {
+     Note that Qt 5 versions of most KDE software will be removed in NixOS 25.11.
+   ''; # Added 2025-03-07
+   poretools = throw "poretools has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-06-03
++  posix_man_pages = throw "'posix_man_pages' has been renamed to/replaced by 'man-pages-posix'"; # Converted to throw 2024-10-17
+   powerdns = pdns; # Added 2022-03-28
+   projectm = throw "Since version 4, 'projectm' has been split into 'libprojectm' (the library) and 'projectm-sdl-cpp' (the SDL2 frontend). ProjectM 3 has been moved to 'projectm_3'"; # Added 2024-11-10
+ 
+@@ -1948,8 +1952,9 @@ mapAliases {
+   transifex-client = transifex-cli; # Added 2023-12-29
+   trfl = throw "trfl has been removed, because it has not received an update for 3 years and was broken"; # Added 2024-07-25
+   trezor_agent = trezor-agent; # Added 2024-01-07
+-  openai-triton-llvm = triton-llvm; # added 2024-07-18
+   trust-dns = hickory-dns; # Added 2024-08-07
++  ttyrec = throw "'ttyrec' has been renamed to/replaced by 'ovh-ttyrec'"; # Converted to throw 2024-10-17
++  tuic = throw "`tuic` has been removed due to lack of upstream maintenance, consider using other tuic implementations"; # Added 2025-02-08
+   tumpa = throw "tumpa has been removed, as it is broken"; # Added 2024-07-15
+   turbogit = throw "turbogit has been removed as it is unmaintained upstream and depends on an insecure version of libgit2"; # Added 2024-08-25
+   tvbrowser-bin = tvbrowser; # Added 2023-03-02
+@@ -1957,7 +1962,6 @@ mapAliases {
+   typst-fmt = typstfmt; # Added 2023-07-15
+   typst-lsp = throw "'typst-lsp' has been removed due to lack of upstream maintenance, consider using 'tinymist' instead"; # Added 2025-01-25
+   typst-preview = throw "The features of 'typst-preview' have been consolidated to 'tinymist', an all-in-one language server for typst"; # Added 2024-07-07
+-  tuic = throw "`tuic` has been removed due to lack of upstream maintenance, consider using other tuic implementations"; # Added 2025-02-08
+ 
+   ### U ###
+ 
+@@ -2149,6 +2153,7 @@ mapAliases {
    zimlib = throw "'zimlib' has been removed because it was an outdated and unused version of 'libzim'"; # Added 2025-03-07
    zinc = zincsearch; # Added 2023-05-28
-+  zint = zint-qt; # Added 2025-05-15
+   zint = zint-qt; # Added 2025-05-15
++  zplugin = throw "'zplugin' has been renamed to/replaced by 'zinit'"; # Converted to throw 2024-10-17
    zk-shell = throw "zk-shell has been removed as it was broken and unmaintained"; # Added 2024-08-10
    zkg = throw "'zkg' has been replaced by 'zeek'";
    zsh-history = throw "'zsh-history' has been removed as it was unmaintained"; # Added 2025-04-17
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf24872632db..0992cff0889d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9839,6 +9839,8 @@ with pkgs;
+@@ -2157,18 +2162,11 @@ mapAliases {
+       mainProgram = "zq";
+     };
+   }); # Added 2023-02-06
++  zyn-fusion = zynaddsubfx; # Added 2022-08-05
+   zz = throw "'zz' has been removed because it was archived in 2022 and had no maintainer"; # added 2024-05-10
  
-   zigStdenv = if stdenv.cc.isZig then stdenv else lowPrio zig.passthru.stdenv;
+   ### UNSORTED ###
  
-+  libzint = zint-qt.override { withGUI = false; };
-+
-   aroccPackages = recurseIntoAttrs (callPackage ../development/compilers/arocc { });
-   arocc = aroccPackages.latest;
+-  dina-font-pcf = throw "'dina-font-pcf' has been renamed to/replaced by 'dina-font'"; # Converted to throw 2024-10-17
+-  dnscrypt-proxy2 = dnscrypt-proxy; # Added 2023-02-02
+-
+-  posix_man_pages = throw "'posix_man_pages' has been renamed to/replaced by 'man-pages-posix'"; # Converted to throw 2024-10-17
+-  ttyrec = throw "'ttyrec' has been renamed to/replaced by 'ovh-ttyrec'"; # Converted to throw 2024-10-17
+-  zplugin = throw "'zplugin' has been renamed to/replaced by 'zinit'"; # Converted to throw 2024-10-17
+-  zyn-fusion = zynaddsubfx; # Added 2022-08-05
+-
+   inherit (stdenv.hostPlatform) system; # Added 2021-10-22
+   inherit (stdenv) buildPlatform hostPlatform targetPlatform; # Added 2023-01-09
  

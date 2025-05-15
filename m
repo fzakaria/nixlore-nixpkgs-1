@@ -1,86 +1,45 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sparkle: 1.6.2 -> 1.6.4
-Date: Thu, 15 May 2025 16:59:08 +0000
-Message-ID: <407399.patch.9f8aa837879b@nixpkgs.nixlore.dev>
-In-Reply-To: <407399@nixpkgs.nixlore.dev>
-References: <407399@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] kdePackages: Frameworks 6.14 -> 6.15, Plasma 6.3.5 -> 6.4
+Date: Thu, 15 May 2025 17:00:05 +0000
+Message-ID: <407400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407399/commits/9f8aa837879b7ab992de0d0645f73b0ab20665b7
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407400
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sparkle/package.nix | 12 ++++++------
- pkgs/by-name/sp/sparkle/update.sh   |  6 +++---
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
-index 6ebb29124fef..406b801fe134 100644
---- a/pkgs/by-name/sp/sparkle/package.nix
-+++ b/pkgs/by-name/sp/sparkle/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sparkle";
--  version = "1.6.2";
-+  version = "1.6.4";
- 
-   src =
-     let
-@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchurl {
-       url = "https://github.com/xishang0128/sparkle/releases/download/${finalAttrs.version}/sparkle-linux-${finalAttrs.version}-${arch}.deb";
-       hash = selectSystem {
--        x86_64-linux = "sha256-lUsKTEtUevBKmz21gu/AEAGXCmp0zcdSafRdncLBlQk=";
--        aarch64-linux = "sha256-sdsrUnOnvZYxs9tHSFf1k4sgJ9anp9P4s3Wz4oJY5ZU=";
-+        x86_64-linux = "sha256-Q2TWrYNz3BAV8rBflxMuIQOogs+QJmmEidnGSOXaZgQ=";
-+        aarch64-linux = "sha256-m/aAnAJpu9ycXECQJNrCpwFN76kWGFKvWfLXiJQbrWE=";
-       };
-     };
- 
-@@ -57,8 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r opt $out/opt
-     cp -r usr/share $out/share
-     substituteInPlace $out/share/applications/sparkle.desktop \
--      --replace-fail "/opt/Sparkle/sparkle" "sparkle"
--    ln -s $out/opt/Sparkle/sparkle $out/bin/sparkle
-+      --replace-fail "/opt/sparkle/sparkle" "sparkle"
-+    ln -s $out/opt/sparkle/sparkle $out/bin/sparkle
- 
-     runHook postInstall
-   '';
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-           udev
-           libayatana-appindicator
-         ]
--      } $out/opt/Sparkle/sparkle
-+      } $out/opt/sparkle/sparkle
-   '';
- 
-   passthru.updateScript = ./update.sh;
-diff --git a/pkgs/by-name/sp/sparkle/update.sh b/pkgs/by-name/sp/sparkle/update.sh
-index 76c09d502e29..2aa1a555d142 100755
---- a/pkgs/by-name/sp/sparkle/update.sh
-+++ b/pkgs/by-name/sp/sparkle/update.sh
-@@ -1,9 +1,8 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p bash nix curl coreutils common-updater-scripts nix-update
-+#!nix-shell -i bash -p bash nix curl coreutils common-updater-scripts nix-update jq
- 
- currentVersion=$(nix-instantiate --eval -E "with import ./. {}; sparkle.version or (lib.getVersion sparkle)" | tr -d '"')
--nix-update sparkle
--latestVersion=$(nix-instantiate --eval -E "with import ./. {}; sparkle.version or (lib.getVersion sparkle)" | tr -d '"')
-+latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/xishang0128/sparkle/releases/latest | jq --raw-output .tag_name)
- 
- echo "latest  version: $latestVersion"
- echo "current version: $currentVersion"
-@@ -13,5 +12,6 @@ if [[ "$latestVersion" == "$currentVersion" ]]; then
-     exit 0
- fi
- 
-+nix-update sparkle --version $latestVersion --system x86_64-linux
- hash=$(nix hash convert --to sri --hash-algo sha256 $(nix-prefetch-url $(nix-instantiate --eval -E "with import ./. {}; sparkle.src.url" --system aarch64-linux | tr -d '"')))
- update-source-version sparkle $latestVersion $hash --system=aarch64-linux --ignore-same-version
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407400
+base-commit: 56354abcaded17f7da768b274027a6caaa492b46

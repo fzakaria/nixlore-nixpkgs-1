@@ -1,62 +1,26 @@
-From: "ShaddyDC" <shaddythefirst@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] f3d: Add openusd plugin
-Date: Thu, 15 May 2025 12:56:01 +0000
-Message-ID: <407347.patch.9f25810cd546@nixpkgs.nixlore.dev>
-In-Reply-To: <407347@nixpkgs.nixlore.dev>
-References: <407347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: Add option for password unlock retries + fix annoying issue
+Date: Thu, 15 May 2025 13:00:03 +0000
+Message-ID: <407078.c2883730712@nixpkgs.nixlore.dev>
+In-Reply-To: <407078@nixpkgs.nixlore.dev>
+References: <407078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407347/commits/9f25810cd54623ce0ed6816118147efabb3185ff
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407078#issuecomment-2883730712
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/f3/f3d/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> > Hm. I'm conflicted. On the one hand, scripted initrd _does_ allow infinite tries by default, and we usually try to do what scripted initrd did. On the other hand, we usually try to leave systemd's defaults in place and let the user explicitly configure any difference.
+> > Personally, I value the latter more than the former. I think letting systemd handle its own default behavior is best, especially since it's easily configurable by the user with `crypttabExtraOpts` in this case. As for whether I actually like systemd's default behavior in this case, I think I do, because being sent to emergency mode when things aren't working is generally quite useful, and you can get out of it and retry the boot anyway pretty easily.
+> 
+> ![image](https://private-user-images.githubusercontent.com/167621692/444044620-402f202d-632d-4351-8898-d9165feba753.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDczMTQwNzQsIm5iZiI6MTc0NzMxMzc3NCwicGF0aCI6Ii8xNjc2MjE2OTIvNDQ0MDQ0NjIwLTQwMmYyMDJkLTYzMmQtNDM1MS04ODk4LWQ5MTY1ZmViYTc1My5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwNTE1JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDUxNVQxMjU2MTRaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1jMmUxNmQ2NjE3OWMxZjZkNTI4N2UzMWNjOGU2MzNjMzExMGRmMmIxM2ZmMzg0ZDNkZDI2NTVhMzA3ZTViYjU1JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.nUJyo32Msb2bO_6PK6e6nOsleM_d0hl2Xvv66xD7Rw8)
+> 
+> This will trigger emergency mode if you put the wrong password 3 times when trying to unlock / (and all you have is password unlock)
+> 
+> Honestly, the only time setting this to a value other than 0 is useful is when you have a shared computer and unlocking an encrypted drive is optional but preferred on boot.
 
-diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
-index 9ca7fcb6e3ae..24636fa72fd3 100644
---- a/pkgs/by-name/f3/f3d/package.nix
-+++ b/pkgs/by-name/f3/f3d/package.nix
-@@ -6,6 +6,9 @@
-   cmake,
-   help2man,
-   gzip,
-+  libXt,
-+  openusd,
-+  tbb,
-   # There is a f3d overridden with EGL enabled vtk in top-level/all-packages.nix
-   # compiling with EGL enabled vtk will result in f3d running in headless mode
-   # See https://github.com/NixOS/nixpkgs/pull/324022. This may change later.
-@@ -17,6 +20,7 @@
-   fontconfig,
-   withManual ? !stdenv.hostPlatform.isDarwin,
-   withPythonBinding ? false,
-+  withUsd ? openusd.meta.available,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -66,6 +70,11 @@ stdenv.mkDerivation rec {
-       python3Packages.python
-       # Using C++ header files, not Python import
-       python3Packages.pybind11
-+    ]
-+    ++ lib.optionals withUsd [
-+      libXt
-+      openusd
-+      tbb
-     ];
- 
-   cmakeFlags =
-@@ -84,6 +93,9 @@ stdenv.mkDerivation rec {
-     ]
-     ++ lib.optionals withPythonBinding [
-       "-DF3D_BINDINGS_PYTHON=ON"
-+    ]
-+    ++ lib.optionals withUsd [
-+      "-DF3D_PLUGIN_BUILD_USD=ON"
-     ];
- 
-   meta = with lib; {
+But this PR now defaults that value to 0, breaking this functionality.  You won't get dropped into emergency nice anymore, after failing to enter the passphrase.
+
+I think we should stick to the defaults here, maybe document more prominently how `crypttabExtraOpts` can be used to set this to infinite attempts to enter the password (or just a larger value).

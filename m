@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-notes: make Mattermost shorter
-Date: Thu, 15 May 2025 04:01:21 +0000
-Message-ID: <406955.c2882171982@nixpkgs.nixlore.dev>
-In-Reply-To: <406955@nixpkgs.nixlore.dev>
-References: <406955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coulomb: init at 0.6.1
+Date: Thu, 15 May 2025 04:02:48 +0000
+Message-ID: <406870.rc2090190595@nixpkgs.nixlore.dev>
+In-Reply-To: <406870.patch.690123f7bcc5@nixpkgs.nixlore.dev>
+References: <406870@nixpkgs.nixlore.dev> <406870.patch.690123f7bcc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406955#issuecomment-2882171982
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406870#discussion_r2090190595
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries. Took one look at it and decided it didn't look quite right given the other context around it for what's effectively a random module. (Albeit one that multiple people have contributed a ton of work to, in order to deblob and remove the telemetry).
+> diff --git a/pkgs/by-name/co/coulomb/package.nix b/pkgs/by-name/co/coulomb/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    data = ./deps.json;
+> +  };
+> +
+> +  gradleFlags = [ "-Dfile.encoding=utf-8" ];
+> +
+> +  doCheck = true;
+> +
+> +  patchPhase = ''
+
+Move this just after src, use postPatch

@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pycxx: fix postInstall
-Date: Thu, 15 May 2025 15:17:15 +0000
-Message-ID: <406664.rc2091433676@nixpkgs.nixlore.dev>
-In-Reply-To: <406664.rc2091234178@nixpkgs.nixlore.dev>
-References: <406664@nixpkgs.nixlore.dev> <406664.rc2091234178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/sdl: add members, adopt and drop packages
+Date: Thu, 15 May 2025 15:18:43 +0000
+Message-ID: <407049.r2844137962@nixpkgs.nixlore.dev>
+In-Reply-To: <407049@nixpkgs.nixlore.dev>
+References: <407049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406664#discussion_r2091433676
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407049#pullrequestreview-2844137962
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycxx/default.nix b/pkgs/development/python-modules/pycxx/default.nix
-> @@ -25,7 +25,7 @@ buildPythonPackage rec {
->  
->    postInstall = ''
->      mkdir -p $dev/include
-> -    mv $out/include/${python.libPrefix}*/CXX/ $dev/include/CXX/
-> +    mv $out/include/${python.libPrefix}*/cxx/ $dev/include/CXX/
+Approved.
 
-It turns out this was caused by ba49db003e4e9ecb43d737d75bb9402d25d102e9.
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

@@ -1,45 +1,90 @@
-From: "cococolanosugar" <cococolanosugar@users.noreply.github.com>
+From: "George" <cococolanosugar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goctl: init at 1.8.3
-Date: Thu, 15 May 2025 10:13:07 +0000
-Message-ID: <407314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goctl: init at 1.8.3
+Date: Thu, 15 May 2025 10:13:08 +0000
+Message-ID: <407314.patch.8e7e2e274c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <407314@nixpkgs.nixlore.dev>
+References: <407314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407314/commits/8e7e2e274c4d6ffe36af01a0f95b70f397e81d8d
 X-GitHub-Login: cococolanosugar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Update pkgs/by-name/go/go-zero-cli/package.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [1.8.3 Release Notes](https://github.com/zeromicro/go-zero/releases/tag/tools%2Fgoctl%2Fv1.8.3) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 
+goctl: init at 1.8.3
 ---
+ maintainers/maintainer-list.nix   |  6 +++++
+ pkgs/by-name/go/goctl/package.nix | 42 +++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/go/goctl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407314
-base-commit: dfcc388ca99518d17b7cd23f392f059145b3284d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 25e657c37d32..23e9410f6ded 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4811,6 +4811,12 @@
+     name = "Coca";
+     keys = [ { fingerprint = "99CB 86FF 62BB 7DA4 8903  B16D 0328 2DF8 8179 AB19"; } ];
+   };
++  cococolanosugar = {
++    name = "George Xu";
++    github = "cococolanosugar";
++    githubId = 1736138;
++    email = "cococolanosugar@gmail.com";
++  };
+   coconnor = {
+     email = "coreyoconnor@gmail.com";
+     github = "coreyoconnor";
+diff --git a/pkgs/by-name/go/goctl/package.nix b/pkgs/by-name/go/goctl/package.nix
+new file mode 100644
+index 000000000000..95c9c1befec9
+--- /dev/null
++++ b/pkgs/by-name/go/goctl/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "goctl";
++  version = "1.8.3";
++
++  src = fetchFromGitHub {
++    owner = "zeromicro";
++    repo = "go-zero";
++    tag = "v${version}";
++    hash = "sha256-v5WzqMotF9C7i9hTYSjaPmTwveBVDVn+SKQXYuS4Rdc=";
++  };
++
++  vendorHash = "sha256-tOIlfYiAI9m7oTZyPDCzTXg9XTwBb6EOVLzDfZnzL4E=";
++
++  modRoot = "tools/goctl";
++  subPackages = [ "." ];
++
++  doCheck = true;
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "CLI handcuffle of go-zero, a cloud-native Go microservices framework";
++    longDescription = ''
++      goctl is a go-zero's built-in handcuffle that is a major
++      lever to increase development efficiency, generating code,
++      document, deploying k8s yaml, dockerfile, etc.
++    '';
++    homepage = "https://go-zero.dev";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ cococolanosugar ];
++    mainProgram = "goctl";
++  };
++}

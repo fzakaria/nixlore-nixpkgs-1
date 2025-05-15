@@ -1,30 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: 1.12.8 -> 1.12.10
-Date: Thu, 15 May 2025 14:59:59 +0000
-Message-ID: <406834.rc2091399470@nixpkgs.nixlore.dev>
-In-Reply-To: <406834.patch.09f2af8d4294@nixpkgs.nixlore.dev>
-References: <406834@nixpkgs.nixlore.dev> <406834.patch.09f2af8d4294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: 21.0.4 -> 21.0.6, jetbrains.jcef: 867 -> 1014
+Date: Thu, 15 May 2025 15:00:32 +0000
+Message-ID: <406654.c2884153774@nixpkgs.nixlore.dev>
+In-Reply-To: <406654@nixpkgs.nixlore.dev>
+References: <406654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406834#discussion_r2091399470
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406654#issuecomment-2884153774
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeplane/package.nix b/pkgs/by-name/fr/freeplane/package.nix
-> @@ -37,10 +37,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->    patches = [
-> -    # Plugin update to support Gradle 8.13; remove when included in a release.
-> +    # freeplane is using the wrong repository for a plugin
-> +    # remove when https://github.com/freeplane/freeplane/pull/2453 is merged and released
->      (fetchpatch {
-> -      url = "https://github.com/freeplane/freeplane/commit/e58958783ef6f85ab00bf270c1f897093c4d7006.patch";
-> -      hash = "sha256-oQF/GbItl2ZEVlTKzojqk9xTWl8CVP7V3yig/py71hk=";
-> +      url = "https://github.com/freeplane/freeplane/commit/973c49b7a73622e434bb86c8caea15383201b58a.patch";
+> This PR needs to be merged manually by a maintainer.
 
-Hmm I don't think you should take advantage of github's feature to pretend commits in your repository are part of the upstream repo. That's misleading.
-```suggestion
-      url = "https://github.com/amadejkastelic/freeplane/commit/973c49b7a73622e434bb86c8caea15383201b58a.patch";
-```
+I'm the project maintainer but I don't have permission to write to this repo. It seems that only [committers](https://github.com/NixOS/org/blob/main/doc/nixpkgs-committers.md) can do that right now.

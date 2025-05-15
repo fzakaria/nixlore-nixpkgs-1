@@ -1,15 +1,15 @@
-From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wtf: init at 0.5.7
-Date: Thu, 15 May 2025 13:10:55 +0000
-Message-ID: <407342.c2883762914@nixpkgs.nixlore.dev>
-In-Reply-To: <407342@nixpkgs.nixlore.dev>
-References: <407342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded: fix hardcoded library paths on x86_64-darwin
+Date: Thu, 15 May 2025 13:10:58 +0000
+Message-ID: <407272.merged.1747314658@nixpkgs.nixlore.dev>
+In-Reply-To: <407272@nixpkgs.nixlore.dev>
+References: <407272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407342#issuecomment-2883762914
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407272
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your help @Sigmanificient . I fix things. Now CI failed on maintainers.
+Merged into master as 8098aca451198aea944b2d6850ed78ff75ff1a70.

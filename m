@@ -1,40 +1,55 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: 1.18.2 -> 1.19.8, adopt orphan, CVE-2025-43966, CVE-2025-43967
+Subject: [PATCH 1/1] llvmPackages_20: 20.1.4 -> 20.1.5
 Date: Thu, 15 May 2025 08:38:11 +0000
-Message-ID: <407293.patch.eec2e83a3e84@nixpkgs.nixlore.dev>
-In-Reply-To: <407293@nixpkgs.nixlore.dev>
-References: <407293@nixpkgs.nixlore.dev>
+Message-ID: <407294.patch.bc8ee2f85190@nixpkgs.nixlore.dev>
+In-Reply-To: <407294@nixpkgs.nixlore.dev>
+References: <407294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407293/commits/eec2e83a3e846048bf342c3d49f3f4cb8b6fb866
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407294/commits/bc8ee2f85190d32f939c8a6c028d70b9dc326ab7
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libheif/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/llvm/common/llvm/default.nix           | 12 +++++++++++-
+ pkgs/development/compilers/llvm/default.nix          |  2 +-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index 449e8789b81d..592a565cec9e 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index d9a6f8087496..fb83f2e70f22 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -294,7 +294,17 @@ stdenv.mkDerivation (
+       ++
+         lib.optional (lib.versionAtLeast release_version "15")
+           # Just like the `llvm-lit-cfg` patch, but for `polly`.
+-          (getVersionFile "llvm/polly-lit-cfg-add-libs-to-dylib-path.patch");
++          (getVersionFile "llvm/polly-lit-cfg-add-libs-to-dylib-path.patch")
++      ++
++        lib.optional (lib.versions.major release_version == "20")
++          # https://github.com/llvm/llvm-project/pull/139822 adds a commit which didn't get backported but is necessary for tests.
++          (
++            fetchpatch {
++              url = "https://github.com/llvm/llvm-project/commit/ff2e8f93f6090965e82d799af43f6dfef52baa66.patch";
++              stripLen = 1;
++              hash = "sha256-CZBTZKzi4cYkZhgTB5oXIo1UdEAArg9I4vR/m0upSRk=";
++            }
++          );
  
- stdenv.mkDerivation rec {
-   pname = "libheif";
--  version = "1.18.2";
-+  version = "1.19.8";
- 
-   outputs = [
-     "bin"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${version}";
--    hash = "sha256-Z21E2b4E9jGtwR1RpFMAbGsWFw6jXn++WexlzdoyZzE=";
-+    hash = "sha256-p+VkIJrX/aN2ohSiDmev+6fbS9Lc7Jh14YwW5vLIjJw=";
-   };
- 
-   nativeBuildInputs = [
+     nativeBuildInputs =
+       [
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 8800a6408c01..e88e419132b1 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -31,7 +31,7 @@ let
+     "17.0.6".officialRelease.sha256 = "sha256-8MEDLLhocshmxoEBRSKlJ/GzJ8nfuzQ8qn0X/vLA+ag=";
+     "18.1.8".officialRelease.sha256 = "sha256-iiZKMRo/WxJaBXct9GdAcAT3cz9d9pnAcO1mmR6oPNE=";
+     "19.1.7".officialRelease.sha256 = "sha256-cZAB5vZjeTsXt9QHbP5xluWNQnAHByHtHnAhVDV0E6I=";
+-    "20.1.4".officialRelease.sha256 = "sha256-/WomqG2DdnUHwlVsMfpzaK/dhGV3zychfU0wLmihQac=";
++    "20.1.5".officialRelease.sha256 = "sha256-WKfY+VvAsZEEc0xYgF6+MsXDXZz7haMU6bxqmUpaHuQ=";
+     "21.0.0-git".gitRelease = {
+       rev = "5b91756c0ca7ef4d75c33c2617bfd0f9719907dc";
+       rev-version = "21.0.0-unstable-2025-05-11";

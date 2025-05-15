@@ -1,63 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv.mkDerivation: warn when overriding version without also overriding src
-Date: Thu, 15 May 2025 23:03:48 +0000
-Message-ID: <406535.c2885236986@nixpkgs.nixlore.dev>
-In-Reply-To: <406535@nixpkgs.nixlore.dev>
-References: <406535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cudaPackages: introduce and use cudaLib
+Date: Thu, 15 May 2025 23:15:59 +0000
+Message-ID: <406531.rc2092087084@nixpkgs.nixlore.dev>
+In-Reply-To: <406531.rc2087674342@nixpkgs.nixlore.dev>
+References: <406531@nixpkgs.nixlore.dev> <406531.rc2087674342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406535#issuecomment-2885236986
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406531#discussion_r2092087084
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran some benchmarks (with three warmup runs each):
+> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+> @@ -115,8 +115,8 @@ All new projects should use the CUDA redistributables available in [`cudaPackage
+>  
+>  ### Updating supported compilers and GPUs {#updating-supported-compilers-and-gpus}
+>  
+> -1. Update `nvcc-compatibilities.nix` in `pkgs/development/cuda-modules/` to include the newest release of NVCC, as well as any newly supported host compilers.
+> -2. Update `gpus.nix` in `pkgs/development/cuda-modules/` to include any new GPUs supported by the new release of CUDA.
+> +1. Update `nvccCompatibilities` in `pkgs/development/cuda-modules/lib/data.nix` to include the newest release of NVCC, as well as any newly supported host compilers.
 
-### Overlay without `version`
-
-```
-Benchmark 1: nix-instantiate --expr --eval "((import ./nixpkgs { }).hello.overrideAttrs (_: { a = 1; })).outPath"
-  Time (mean ± σ):     256.5 ms ±   0.7 ms    [User: 206.8 ms, System: 44.2 ms]
-  Range (min … max):   255.4 ms … 257.8 ms    11 runs
-
-Benchmark 2: nix-instantiate --expr --eval "((import ./nixpkgs-before { }).hello.overrideAttrs (_: { a = 1; })).outPath"
-  Time (mean ± σ):     256.8 ms ±   1.0 ms    [User: 206.8 ms, System: 44.2 ms]
-  Range (min … max):   255.7 ms … 259.0 ms    11 runs
-
-Summary
-  nix-instantiate --expr --eval "((import ./nixpkgs { }).hello.overrideAttrs (_: { a = 1; })).outPath" ran
-    1.00 ± 0.00 times faster than nix-instantiate --expr --eval "((import ./nixpkgs-before { }).hello.overrideAttrs (_: { a = 1; })).outPath"
-```
-
-### Overlay with `version`
-
-```
-Benchmark 1: nix-instantiate --expr --eval "((import ./nixpkgs { }).hello.overrideAttrs (_: { version = \"meow\"; })).outPath"
-  Time (mean ± σ):     257.3 ms ±   0.5 ms    [User: 206.9 ms, System: 44.8 ms]
-  Range (min … max):   256.2 ms … 257.9 ms    11 runs
-
-Benchmark 2: nix-instantiate --expr --eval "((import ./nixpkgs-before { }).hello.overrideAttrs (_: { version = \"meow\"; })).outPath"
-  Time (mean ± σ):     257.6 ms ±   1.1 ms    [User: 207.1 ms, System: 44.6 ms]
-  Range (min … max):   256.5 ms … 260.3 ms    11 runs
-
-Summary
-  nix-instantiate --expr --eval "((import ./nixpkgs { }).hello.overrideAttrs (_: { version = \"meow\"; })).outPath" ran
-    1.00 ± 0.00 times faster than nix-instantiate --expr --eval "((import ./nixpkgs-before { }).hello.overrideAttrs (_: { version = \"meow\"; })).outPath"
-```
-
-### Overlay with both `version` and `src`
-
-```
-Benchmark 1: nix-instantiate --expr --eval "((import ./nixpkgs { }).hello.overrideAttrs (_: { version = \"meow\"; src = \"\"; })).outPath"
-  Time (mean ± σ):     253.7 ms ±   0.6 ms    [User: 204.0 ms, System: 44.3 ms]
-  Range (min … max):   252.8 ms … 254.6 ms    11 runs
-
-Benchmark 2: nix-instantiate --expr --eval "((import ./nixpkgs-before { }).hello.overrideAttrs (_: { version = \"meow\"; src = \"\"; })).outPath"
-  Time (mean ± σ):     254.5 ms ±   0.6 ms    [User: 204.5 ms, System: 44.7 ms]
-  Range (min … max):   253.6 ms … 256.0 ms    11 runs
-
-Summary
-  nix-instantiate --expr --eval "((import ./nixpkgs { }).hello.overrideAttrs (_: { version = \"meow\"; src = \"\"; })).outPath" ran
-    1.00 ± 0.00 times faster than nix-instantiate --expr --eval "((import ./nixpkgs-before { }).hello.overrideAttrs (_: { version = \"meow\"; src = \"\"; })).outPath"
-```
+See changes in latest

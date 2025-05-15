@@ -1,27 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioopenssl: disable failing network tests
-Date: Thu, 15 May 2025 17:09:57 +0000
-Message-ID: <406044.rc2091639366@nixpkgs.nixlore.dev>
-In-Reply-To: <406044.rc2091561587@nixpkgs.nixlore.dev>
-References: <406044@nixpkgs.nixlore.dev> <406044.rc2091561587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-pijul: init
+Date: Thu, 15 May 2025 17:17:14 +0000
+Message-ID: <405600.c2884539774@nixpkgs.nixlore.dev>
+In-Reply-To: <405600@nixpkgs.nixlore.dev>
+References: <405600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406044#discussion_r2091639366
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405600#issuecomment-2884539774
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioopenssl/default.nix b/pkgs/development/python-modules/aioopenssl/default.nix
-> @@ -19,12 +26,36 @@ buildPythonPackage rec {
-> [...]
->  
->    nativeCheckInputs = [ pytestCheckHook ];
->  
-> +  disabledTests = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-> +    # address already in use
-> +    "test_renegotiate"
-> +
-> +    # network access (fails in sandbox)
-
-Works for me. I removed the tests from the list and added a comment.
+Oops, noticed I had removed `gawk` from the Git instead of the Pijul, whose implementation now doesn’t require awk. Rebased too.

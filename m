@@ -1,12 +1,12 @@
 From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.23.1 -> 1.24.0
-Date: Thu, 15 May 2025 02:46:23 +0000
-Message-ID: <407118.c2882054655@nixpkgs.nixlore.dev>
-In-Reply-To: <407118@nixpkgs.nixlore.dev>
-References: <407118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.91.2 -> 0.92.0
+Date: Thu, 15 May 2025 02:46:31 +0000
+Message-ID: <407149.c2882054848@nixpkgs.nixlore.dev>
+In-Reply-To: <407149@nixpkgs.nixlore.dev>
+References: <407149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407118#issuecomment-2882054655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407149#issuecomment-2882054848
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

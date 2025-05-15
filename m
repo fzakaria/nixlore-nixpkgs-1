@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.selda-sqlite: unbreak
-Date: Thu, 15 May 2025 10:20:26 +0000
-Message-ID: <405820.c2883314039@nixpkgs.nixlore.dev>
-In-Reply-To: <405820@nixpkgs.nixlore.dev>
-References: <405820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adlplug: modernize, move to by-name
+Date: Thu, 15 May 2025 13:34:20 +0000
+Message-ID: <406015.merged.1747316060@nixpkgs.nixlore.dev>
+In-Reply-To: <406015@nixpkgs.nixlore.dev>
+References: <406015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405820#issuecomment-2883314039
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406015
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would rather suggest to them doing a Hackage takeover request if they're serious. Their talk of “company specific fixes” is not too confidence inspiring.
+Merged into master as 459cfc88733fdc40fab981122c1e90a405e7a019.

@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sagemaker-core: 1.0.31 -> 1.0.34
-Date: Thu, 15 May 2025 12:14:57 +0000
-Message-ID: <407340.patch.82655c30a588@nixpkgs.nixlore.dev>
-In-Reply-To: <407340@nixpkgs.nixlore.dev>
-References: <407340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
+Date: Thu, 15 May 2025 12:18:39 +0000
+Message-ID: <407279.rc2091042438@nixpkgs.nixlore.dev>
+In-Reply-To: <407279.rc2090966453@nixpkgs.nixlore.dev>
+References: <407279@nixpkgs.nixlore.dev> <407279.rc2090966453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407340/commits/82655c30a588e6178c0939d0f34143d7c021d6d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#discussion_r2091042438
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "psnszsn";
+> +    repo = "degit-rs";
+> +    rev = "c7dbeb75131510a79400838e081b90665c654c80";
+> +    hash = "sha256-swyfKnYQ+I4elnDnJ0yPDUryiFXEVnrGt9xHWiEe6wo=";
+> +  };
+> +
+> +  sourceRoot = finalAttrs.src.name;
 
-diff --git a/pkgs/development/python-modules/sagemaker-core/default.nix b/pkgs/development/python-modules/sagemaker-core/default.nix
-index 0a15f5b918aa..1660a2b56389 100644
---- a/pkgs/development/python-modules/sagemaker-core/default.nix
-+++ b/pkgs/development/python-modules/sagemaker-core/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker-core";
--  version = "1.0.31";
-+  version = "1.0.34";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "sagemaker-core";
-     tag = "v${version}";
--    hash = "sha256-cZbGma/H8XrQwuyXCPxwjPe3b9w21DXoWAWgqaoBYJE=";
-+    hash = "sha256-ZkV4SfJS+3otrzYFZH7lt/tBsFTbfss9Yt7OKgl3fSQ=";
-   };
- 
-   build-system = [
+emmm, it can not find the cargo lock file if the `sourceRoot` is not set.

@@ -1,50 +1,86 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty-graphics: init at 0.15.1
-Date: Thu, 15 May 2025 06:22:26 +0000
-Message-ID: <407258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty-graphics: init at 0.15.1
+Date: Thu, 15 May 2025 06:22:27 +0000
+Message-ID: <407258.patch.a1d904f9a480@nixpkgs.nixlore.dev>
+In-Reply-To: <407258@nixpkgs.nixlore.dev>
+References: <407258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407258/commits/a1d904f9a4803e5c1a411e01307de25f212d6658
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the upstream-maintainer of alacritty will probably never merge https://github.com/alacritty/alacritty/pull/4763 the contributer of the PR vowed to maintain his fork as a steady feature-fork.
-
-For convenience of installing this patch I thought adding this as `alacritty-graphics` package might be valuable.
-Following the example of `blender-hip` I added it as an option `withGraphics` that defaults to `false` and set to `true` via `pkgs/top-level/all-packages.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/alacritty/package.nix | 34 ++++++++++++++++++++-------
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 27 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407258
-base-commit: f71ccdc1bc17dffc83a8c49d0aa9ae92644572ab
+diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
+index 6fd102d45387..b1e36dd0ea31 100644
+--- a/pkgs/by-name/al/alacritty/package.nix
++++ b/pkgs/by-name/al/alacritty/package.nix
+@@ -23,6 +23,7 @@
+   xdg-utils,
+ 
+   nix-update-script,
++  withGraphics ? false,
+ }:
+ let
+   rpathLibs =
+@@ -44,17 +45,32 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "alacritty";
+-  version = "0.15.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "alacritty";
+-    repo = "alacritty";
+-    tag = "v${version}";
+-    hash = "sha256-/yERMNfCFLPb1S17Y9OacVH8UobDIIZDhM2qPzf5Vds=";
+-  };
++  version = "0.15.1" + lib.optionalString withGraphics "-graphics";
++
++  src =
++    # by default we want the official package
++    if !withGraphics then
++      fetchFromGitHub {
++        owner = "alacritty";
++        repo = "alacritty";
++        tag = "v${version}";
++        hash = "sha256-/yERMNfCFLPb1S17Y9OacVH8UobDIIZDhM2qPzf5Vds=";
++      }
++    # optionally we want to build the sixels feature fork
++    else
++      fetchFromGitHub {
++        owner = "ayosec";
++        repo = "alacritty";
++        tag = "v${version}";
++        hash = "sha256-n8vO6Q4bzWLaOqg8YhZ+aLOtBBTQ9plKIEJHXq+hhnM=";
++      };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-uXwefUV1NAKqwwPIWj4Slkx0c5b+RfLR3caTb42fc4M=";
++  cargoHash =
++    if !withGraphics then
++      "sha256-uXwefUV1NAKqwwPIWj4Slkx0c5b+RfLR3caTb42fc4M="
++    else
++      "sha256-UtxZFqU974N+YcHoEHifBjNSyaVuMvuc1clTDgUPuoQ=";
+ 
+   nativeBuildInputs = [
+     cmake
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57c631edd034..3221dff980ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -274,6 +274,8 @@ with pkgs;
+         ''
+       );
+ 
++  alacritty-graphics = callPackage ../by-name/al/alacritty/package.nix { withGraphics = true; };
++
+   # addDriverRunpath is the preferred package name, as this enables
+   # many more scenarios than just opengl now.
+   aocd = with python3Packages; toPythonApplication aocd;

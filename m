@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
-Date: Thu, 15 May 2025 14:25:36 +0000
-Message-ID: <406825.rc2091308176@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 14:25:54 +0000
+Message-ID: <406825.rc2091308776@nixpkgs.nixlore.dev>
 In-Reply-To: <406825.rc2090363871@nixpkgs.nixlore.dev>
 References: <406825@nixpkgs.nixlore.dev> <406825.rc2090363871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091308176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091308776
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  - `evalSystems`: The set of systems for which `nixpkgs` should be evaluated. Defaults to the four official platforms (`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`).
 > +- `hydraEmulation`: If `true`, the eval will behave as if it is on Hydra. If `false` (the default), the eval will inherit the same evaluation properties as the release checks run in CI. In order to be 100% sure that a change doesn't break something, you'll need to eval twice for both `hydraEmulation` values (though most of the time, the default mode will suffice).
 
-The gist of it is that I’m not really sure if breaking it is really easily possible.
-
-With that being said: once I get master in a better place with regards to attrpath differences per platform for Hydra and non-Hydra, I would like to add some checks to full coverage mode so that we don’t get these mismatches again.
+Probably a poor reason for keeping it, lol.

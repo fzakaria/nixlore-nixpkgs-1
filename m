@@ -1,28 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow: init at 3.0.0
-Date: Thu, 15 May 2025 11:38:23 +0000
-Message-ID: <406732.rc2090972291@nixpkgs.nixlore.dev>
-In-Reply-To: <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
-References: <406732@nixpkgs.nixlore.dev> <406732.patch.f94d0e7ca60b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update LXQt to version 2.2.0
+Date: Thu, 15 May 2025 12:05:48 +0000
+Message-ID: <406875.merged.1747310748@nixpkgs.nixlore.dev>
+In-Reply-To: <406875@nixpkgs.nixlore.dev>
+References: <406875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406732#discussion_r2090972291
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406875
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arrow/package.nix b/pkgs/by-name/ar/arrow/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +    ln -s "${godot_4_4.export-templates-bin}" $HOME/.local
-> +
-> +    mkdir -p build
-> +    godot4 --headless --export-release Linux ./build/Arrow
-> +
-> +    inkscape -w 256 -h 256 icon.svg -o ./build/icon.png
-> +
-
-```suggestion
-```
+Merged into master as d71a6bf8d90976242fa049e7151a0649ff14e653.

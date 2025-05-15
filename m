@@ -1,51 +1,89 @@
-From: "wiktor-k" <wiktor-k@users.noreply.github.com>
+From: "Wiktor Kwapisiewicz" <wiktor@metacode.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python31{2,3}Packages.pysequoia: 0.1.26 -> 0.1.28
-Date: Thu, 15 May 2025 09:47:54 +0000
-Message-ID: <407309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.pysequoia: 0.1.26 -> 0.1.28
+Date: Thu, 15 May 2025 09:47:55 +0000
+Message-ID: <407309.patch.69bdca49a070@nixpkgs.nixlore.dev>
+In-Reply-To: <407309@nixpkgs.nixlore.dev>
+References: <407309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407309/commits/69bdca49a070aa098f6fa316c6787101c1513b1e
 X-GitHub-Login: wiktor-k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The newer version is using more purer Rust so it shouldn't need these native components. Also updates the links to current repository.
-
-Note that I'm no Nix expert and file this as a draft PR that may help the maintainer (CC @doronbehar :pray: ) with updating the dependency.
-
-Link to changelog for [version 0.1.27](https://github.com/wiktor-k/pysequoia/releases/tag/v0.1.27) and [version 0.1.28](https://github.com/wiktor-k/pysequoia/releases/tag/v0.1.28).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Wiktor Kwapisiewicz <wiktor@metacode.biz>
 ---
+ .../python-modules/pysequoia/default.nix      | 31 +++----------------
+ 1 file changed, 5 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407309
-base-commit: b25119122ddd7536fa4353a965d75340d1c10749
+diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
+index 852f1d64433c..19d911ccd807 100644
+--- a/pkgs/development/python-modules/pysequoia/default.nix
++++ b/pkgs/development/python-modules/pysequoia/default.nix
+@@ -2,60 +2,39 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pkg-config,
+   rustPlatform,
+   cargo,
+-  rustc,
+-  bzip2,
+-  nettle,
+-  openssl,
+-  pcsclite,
+-  stdenv,
+-  libiconv,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pysequoia";
+-  version = "0.1.26";
++  version = "0.1.28";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Ip4yv54e1c+zshEtLVgK5D2VcB41AzSEJHuD5t8akXI=";
++    hash = "sha256-ixTszL2IN50SDYTDZqzlMI1nY6yNkEUnK5VxCoAG0jk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-vm9PpJHRznxNVtL28PBGnQcMUHwFn5uxW7Y9UufAUPg=";
++    hash = "sha256-cq55j3wNcV8CRbnqZPV8zrRzvUud5RXJDX1oh7WZoiU=";
+   };
+ 
+   nativeBuildInputs = [
+-    pkg-config
+     rustPlatform.bindgenHook
+     rustPlatform.cargoSetupHook
+     rustPlatform.maturinBuildHook
+     cargo
+-    rustc
+   ];
+ 
+-  buildInputs =
+-    [
+-      bzip2
+-      nettle
+-      openssl
+-      pcsclite
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      libiconv
+-    ];
+-
+   pythonImportsCheck = [ "pysequoia" ];
+ 
+   meta = with lib; {
+     description = "This library provides OpenPGP facilities in Python through the Sequoia PGP library";
+-    downloadPage = "https://codeberg.org/wiktor/pysequoia";
+-    homepage = "https://sequoia-pgp.gitlab.io/pysequoia";
++    downloadPage = "https://github.com/wiktor-k/pysequoia";
++    homepage = "https://github.com/wiktor-k/pysequoia";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ doronbehar ];
+   };

@@ -1,17 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augeas: disable parallel building
-Date: Thu, 15 May 2025 00:16:44 +0000
-Message-ID: <402469.r2841775806@nixpkgs.nixlore.dev>
-In-Reply-To: <402469@nixpkgs.nixlore.dev>
-References: <402469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortune-kind: fix FORTUNE_DIR wrapping
+Date: Thu, 15 May 2025 03:10:04 +0000
+Message-ID: <402130.merged.1747278604@nixpkgs.nixlore.dev>
+In-Reply-To: <402130@nixpkgs.nixlore.dev>
+References: <402130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402469#pullrequestreview-2841775806
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402130
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+Merged into master as 858bf5b2a28a533682c102b9fd2fbcd35e8c3608.

@@ -1,31 +1,15 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
-Date: Thu, 15 May 2025 19:00:33 +0000
-Message-ID: <407418.c2884796963@nixpkgs.nixlore.dev>
-In-Reply-To: <407418@nixpkgs.nixlore.dev>
-References: <407418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.moreorless: 0.4.0 -> 0.5.0
+Date: Thu, 15 May 2025 19:00:45 +0000
+Message-ID: <407235.merged.1747335645@nixpkgs.nixlore.dev>
+In-Reply-To: <407235@nixpkgs.nixlore.dev>
+References: <407235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418#issuecomment-2884796963
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407235
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407418`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.llama-index
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
+Merged into master as 168897884db6b5a0f571c71dba2e96752d5a32b7.

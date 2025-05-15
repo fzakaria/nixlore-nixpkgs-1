@@ -1,17 +1,15 @@
-From: "PollastreGH" <PollastreGH@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: feishin
-Date: Thu, 15 May 2025 13:17:02 +0000
-Message-ID: <404494.c2883781793@nixpkgs.nixlore.dev>
-In-Reply-To: <404494@nixpkgs.nixlore.dev>
-References: <404494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] particle-cli: init at 3.35.8
+Date: Thu, 15 May 2025 13:32:34 +0000
+Message-ID: <404510.merged.1747315954@nixpkgs.nixlore.dev>
+In-Reply-To: <404510@nixpkgs.nixlore.dev>
+References: <404510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404494#issuecomment-2883781793
-X-GitHub-Login: PollastreGH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404510
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think nixos-unstable was just recently updated. Can you try again?
-
-Ah, thank you! That worked. My apologies, I wasn't familiar with nixos-unstable's update cycle.
+Merged into master as 40b7556649cdda22e20bbc1d67b053bade066d29.

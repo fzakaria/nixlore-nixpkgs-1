@@ -1,21 +1,20 @@
-From: "phlip9" <phlip9@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: fails due to permission denied
-Date: Thu, 15 May 2025 08:34:39 +0000
-Message-ID: <405066.c2883021593@nixpkgs.nixlore.dev>
-In-Reply-To: <405066@nixpkgs.nixlore.dev>
-References: <405066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.19.7 -> 1.19.8, adopt orphan, CVE-2025-29482
+Date: Thu, 15 May 2025 09:07:47 +0000
+Message-ID: <405259.c2883110470@nixpkgs.nixlore.dev>
+In-Reply-To: <405259@nixpkgs.nixlore.dev>
+References: <405259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405066#issuecomment-2883021593
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405259#issuecomment-2883110470
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hit this after upgrading to macOS Sequoia 15.4.
+CVE-2025-29482 should have been affected to libde265 instead. libde265 >= 1.0.5 is not impacted.
 
-It looks like with nixpkgs flutter, the `Flutter.framework/Flutter` file is getting copied into the build directory with `.r-xr-xr-x` permissions, probably because it's copied from the nix store (?).
+https://github.com/strukturag/libde265/issues/472
+https://github.com/strukturag/libheif/issues/1513
 
-In contrast, the same file with standard flutter shows up with `.rwxr-xr-x` permissions.
-
-With nixpkgs flutter, `codesign` is then failing to sign the .framework because it doesn't have write permissions.
+For 24.11, we still need a solution for CVE-2025-43966 and CVE-2025-43967 but backporting the whole 1.19.x branch is likely to be a bit too disruptive for what seems to be relatively low risk issues.

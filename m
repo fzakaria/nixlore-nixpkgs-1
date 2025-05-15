@@ -1,49 +1,46 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
-Date: Thu, 15 May 2025 18:24:03 +0000
-Message-ID: <407418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.llama-parse: fix missing deps
+Date: Thu, 15 May 2025 18:24:04 +0000
+Message-ID: <407418.patch.56fc64a3989e@nixpkgs.nixlore.dev>
+In-Reply-To: <407418@nixpkgs.nixlore.dev>
+References: <407418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418/commits/56fc64a3989ed6d82ccd62e5022475ccd89b968a
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package `llama-parse` did not build without the dependency `llama-cloud-services`.
+The package `llama-parse` did not build without
+the dependency `llama-cloud-services`.
 
-Fixes https://github.com/NixOS/nixpkgs/issues/405231
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Solves https://github.com/NixOS/nixpkgs/issues/405231
 ---
+ pkgs/development/python-modules/llama-parse/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407418
-base-commit: 5b168317149fcd19b35f9c9ff0889fef6c179eb5
+diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
+index 31e4f3cb0e6c..333ccf577131 100644
+--- a/pkgs/development/python-modules/llama-parse/default.nix
++++ b/pkgs/development/python-modules/llama-parse/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  llama-index-core,
++  llama-cloud-services,
+   poetry-core,
+   pythonOlder,
+ }:
+@@ -22,7 +22,9 @@ buildPythonPackage rec {
+ 
+   build-system = [ poetry-core ];
+ 
+-  dependencies = [ llama-index-core ];
++  dependencies = [
++    llama-cloud-services
++  ];
+ 
+   pythonImportsCheck = [ "llama_parse" ];
+ 

@@ -1,15 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortune-kind: fix FORTUNE_DIR wrapping
-Date: Thu, 15 May 2025 03:10:04 +0000
-Message-ID: <402130.merged.1747278604@nixpkgs.nixlore.dev>
-In-Reply-To: <402130@nixpkgs.nixlore.dev>
-References: <402130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.{idea,pycharm}-community-src: 2024.3.1.1 -> 2025.1.1.1, refactor
+Date: Thu, 15 May 2025 04:55:33 +0000
+Message-ID: <402057.rc2090246053@nixpkgs.nixlore.dev>
+In-Reply-To: <402057.rc2086641016@nixpkgs.nixlore.dev>
+References: <402057@nixpkgs.nixlore.dev> <402057.rc2086641016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402130
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402057#discussion_r2090246053
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 858bf5b2a28a533682c102b9fd2fbcd35e8c3608.
+> diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
+> @@ -30,16 +30,27 @@
+> [...]
+>    mvnDeps,
+> +  repositories,
+> +  kotlin-jps-plugin,
+> +  kotlinc,
+>  }:
+>  
+>  let
+> -  kotlin_2_0_21 = kotlin.overrideAttrs (oldAttrs: {
+
+@theCapypara it's actually because we're changing the pinned Kotlin version source to be inside the IDEA source.
+
+In IDEA source the `.idea/kotlinc.xml` file specified a Kotlin version that would always properly build the IDEA source, thus minimized the conflicts that can arise from different Kotlin versions.
+
+Modifing `unpackPhase` is required because the source is also changed to use the JetBrains cache redirector (like in standard build process) for the ease of prefetching, but it returns a JAR file which `stdenv` doesn't know how to unpack.

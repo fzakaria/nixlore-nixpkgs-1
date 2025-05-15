@@ -1,19 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.49.0 -> 0.51.0
-Date: Thu, 15 May 2025 03:20:26 +0000
-Message-ID: <407079.r2842086793@nixpkgs.nixlore.dev>
-In-Reply-To: <407079@nixpkgs.nixlore.dev>
-References: <407079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: remove update script
+Date: Thu, 15 May 2025 03:20:38 +0000
+Message-ID: <407178.c2882106135@nixpkgs.nixlore.dev>
+In-Reply-To: <407178@nixpkgs.nixlore.dev>
+References: <407178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407079#pullrequestreview-2842086793
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407178#issuecomment-2882106135
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Thanks!
+> Since #404503 has already provided a default update script for vscode-utils.buildVscodeExtension, it should be sufficient to replace the update script functionality of this package.
 
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Oh I hadn't seen that PR, thanks for your work!
+
+The same is being done in `ms-dotnettools.csharp` so I assume we can get rid of that update script as well?

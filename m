@@ -1,30 +1,69 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Add option for password unlock retries + fix annoying issue
-Date: Thu, 15 May 2025 19:29:56 +0000
-Message-ID: <407078.c2884860817@nixpkgs.nixlore.dev>
-In-Reply-To: <407078@nixpkgs.nixlore.dev>
-References: <407078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.*: update
+Date: Thu, 15 May 2025 19:31:08 +0000
+Message-ID: <407441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407078#issuecomment-2884860817
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407441
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Hm. I'm conflicted. On the one hand, scripted initrd _does_ allow infinite tries by default, and we usually try to do what scripted initrd did. On the other hand, we usually try to leave systemd's defaults in place and let the user explicitly configure any difference.
-> > > Personally, I value the latter more than the former. I think letting systemd handle its own default behavior is best, especially since it's easily configurable by the user with `crypttabExtraOpts` in this case. As for whether I actually like systemd's default behavior in this case, I think I do, because being sent to emergency mode when things aren't working is generally quite useful, and you can get out of it and retry the boot anyway pretty easily.
-> > 
-> > 
-> > ![image](https://private-user-images.githubusercontent.com/167621692/444044620-402f202d-632d-4351-8898-d9165feba753.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDczMTQwNzQsIm5iZiI6MTc0NzMxMzc3NCwicGF0aCI6Ii8xNjc2MjE2OTIvNDQ0MDQ0NjIwLTQwMmYyMDJkLTYzMmQtNDM1MS04ODk4LWQ5MTY1ZmViYTc1My5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwNTE1JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDUxNVQxMjU2MTRaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1jMmUxNmQ2NjE3OWMxZjZkNTI4N2UzMWNjOGU2MzNjMzExMGRmMmIxM2ZmMzg0ZDNkZDI2NTVhMzA3ZTViYjU1JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.nUJyo32Msb2bO_6PK6e6nOsleM_d0hl2Xvv66xD7Rw8)
-> > This will trigger emergency mode if you put the wrong password 3 times when trying to unlock / (and all you have is password unlock)
-> > Honestly, the only time setting this to a value other than 0 is useful is when you have a shared computer and unlocking an encrypted drive is optional but preferred on boot.
-> 
-> But this PR now defaults that value to 0, breaking this functionality. You won't get dropped into emergency nice anymore, after failing to enter the passphrase.
-> 
-> I think we should stick to the defaults here, maybe document more prominently how `crypttabExtraOpts` can be used to set this to infinite attempts to enter the password (or just a larger value).
+Using `update.py`.
 
-Tell me a single situation where you went "man, I wish I was dropped in emergency mode for typing my password wrong 3 times even though i know i set up everything correctly".
+- Tested that all updated packages build.
+- Marked `xf86videoast` as broken. It [doesn't build](https://hydra.nixos.org/eval/1815263?filter=xf86videoast&compare=1815236&full=) on current master. Doesn't seem to be present on [Archlinux](https://archlinux.org/groups/x86_64/xorg-drivers/) either.
 
+oclock: 1.0.5 -> 1.0.6
+transset: 1.0.3 -> 1.0.4
+twm: 1.0.12 -> 1.0.13.1
+xbacklight: 1.2.3 -> 1.2.4
+xcompmgr: 1.1.9 -> 1.1.10
+xdm: 1.1.16 -> 1.1.17
+xhost: 1.0.9 -> 1.0.10
+xinit: 1.4.2 -> 1.4.4
+xkbevd: 1.1.5 -> 1.1.6
+xprop: 1.2.7 -> 1.2.8
+xrandr: 1.5.2 -> 1.5.3
+xf86-input-keyboard: 2.0.0 -> 2.1.0
+xf86-input-synaptics: 1.9.2 -> 1.10.0
+xf86-video-fbdev: 0.5.0 -> 0.5.1
+xf86-video-geode: 2.11.21 -> 2.18.1
+**xf86-video-nouveau: 3ee7cbca -> 1.0.18**
+libSM: 1.2.5 -> 1.2.6
+libXft: 2.3.8 -> 2.3.9
 
-You can literally change the behavior (I added a parameter so you can change it in a more guided way)-
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407441
+base-commit: ca8177283cad19087c684d4559bb52832db86e47

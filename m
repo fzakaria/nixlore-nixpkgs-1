@@ -1,26 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: expose update.sh under generate-dotnet-sdk
-Date: Thu, 15 May 2025 17:31:42 +0000
-Message-ID: <405282.rc2091671705@nixpkgs.nixlore.dev>
-In-Reply-To: <405282.rc2087435276@nixpkgs.nixlore.dev>
-References: <405282@nixpkgs.nixlore.dev> <405282.rc2087435276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memos: 0.13.2 -> 0.24.2, move to by-name, adopt
+Date: Thu, 15 May 2025 17:54:32 +0000
+Message-ID: <405121.rc2091704909@nixpkgs.nixlore.dev>
+In-Reply-To: <405121.rc2091507315@nixpkgs.nixlore.dev>
+References: <405121@nixpkgs.nixlore.dev> <405121.rc2091507315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405282#discussion_r2091671705
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405121#discussion_r2091704909
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-> @@ -70,6 +70,11 @@ let
->        // {
->          inherit callPackage fetchNupkg buildDotnetSdk;
->  
-> +        generateBuildDotnetInputScript = writeScript "generate-build-dotnet-input.sh" (
+> diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    inherit version src;
+> +    pnpmDeps = pnpm.fetchDeps {
+> +      inherit (finalAttrs) pname version src;
+> +      sourceRoot = "${finalAttrs.src.name}/web";
+> +      hash = "sha256-lopCa7F/foZ42cAwCxE+TWAnglTZg8jY8eRWmeck/W8=";
+> +    };
+> +    pnpmRoot = "web";
+> +    nativeBuildInputs = with pkgs; [
 
-> `generate-dotnet-sdk-input` would be even clearer, but also the most verbose, and we'd be almost back at square one 😅 
-
-I believe the `-input` is overly verbose and possibly redundant even. At least other nix code generators don't seem to add this from what I know.
-
-I'm okay with either one though, I'll only be copy pasting the name around most likely 😅
+woah, i am surprised i even added that

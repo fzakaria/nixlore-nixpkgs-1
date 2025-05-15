@@ -1,17 +1,17 @@
-From: "hamzaremmal" <hamzaremmal@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala: 3.3.5 -> 3.3.6; scala-next: 3.6.4 -> 3.7.0
-Date: Thu, 15 May 2025 16:05:41 +0000
-Message-ID: <407352.r2844292382@nixpkgs.nixlore.dev>
-In-Reply-To: <407352@nixpkgs.nixlore.dev>
-References: <407352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 1.1.1 -> 1.1.2
+Date: Thu, 15 May 2025 16:06:02 +0000
+Message-ID: <407129.r2844293433@nixpkgs.nixlore.dev>
+In-Reply-To: <407129@nixpkgs.nixlore.dev>
+References: <407129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407352#pullrequestreview-2844292382
-X-GitHub-Login: hamzaremmal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407129#pullrequestreview-2844293433
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: hamzaremmal <hamzaremmal@users.noreply.github.com>
+Reviewed-by: akotro <akotro@users.noreply.github.com>

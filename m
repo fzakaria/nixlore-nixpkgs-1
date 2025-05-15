@@ -1,28 +1,25 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magika: 0.6.1 -> 0.6.2
-Date: Thu, 15 May 2025 14:38:50 +0000
-Message-ID: <406805.r2843982120@nixpkgs.nixlore.dev>
-In-Reply-To: <406805@nixpkgs.nixlore.dev>
-References: <406805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Thu, 15 May 2025 14:41:55 +0000
+Message-ID: <406825.rc2091355996@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406805#pullrequestreview-2843982120
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091355996
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -58,11 +58,13 @@ jobs:
+>              --arg chunkSize 10000
+>            # If it uses too much memory, slightly decrease chunkSize
+>  
+> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
+> +
 
-Does not run:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-406805]$ magika results/magika-x86_64-linux/bin/magika                                                                                                                                                  
-Traceback (most recent call last):                                                                                                                                                                                                            
-  File "/nix/store/wjsdvphg822bifxpj69xwg9qhfpwfvh5-python3.13-numpy-2.2.5/lib/python3.13/site-packages/numpy/_core/__init__.py", line 23, in <module>                                                                                        
-    from . import multiarray                                                                                                                                                                                                                  
-  File "/nix/store/wjsdvphg822bifxpj69xwg9qhfpwfvh5-python3.13-numpy-2.2.5/lib/python3.13/site-packages/numpy/_core/multiarray.py", line 10, in <module>                                                                                      
-    from . import overrides
-  File "/nix/store/wjsdvphg822bifxpj69xwg9qhfpwfvh5-python3.13-numpy-2.2.5/lib/python3.13/site-packages/numpy/_core/overrides.py", line 7, in <module>
-    from numpy._core._multiarray_umath import (
-ModuleNotFoundError: No module named 'numpy._core._multiarray_umath'
-```
+Yes, we still pass files around, but this lets the release checks run as easily locally as they do in CI; you don’t need to manually specify eval results as arguments.
+
+It’s an unfortunate consequence of the fact that we have to pass files between machines in the first place, but IMO it’s much more preferable to the alternative of requiring that the eval paths get manually passed to to relchecks.

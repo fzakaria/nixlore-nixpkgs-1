@@ -1,15 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Wed, 14 May 2025 23:26:08 +0000
-Message-ID: <385960.c2881818262@nixpkgs.nixlore.dev>
-In-Reply-To: <385960@nixpkgs.nixlore.dev>
-References: <385960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: init at version 0.21.0
+Date: Thu, 15 May 2025 07:54:03 +0000
+Message-ID: <385824.c2882907485@nixpkgs.nixlore.dev>
+In-Reply-To: <385824@nixpkgs.nixlore.dev>
+References: <385824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#issuecomment-2881818262
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385824#issuecomment-2882907485
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on `master`, greatly reduced the number of functions included in this PR (to just those required for the rewrite of `testers.testEqualArrayOrMap`), updated the PR description, and included a breakdown of the line count (most lines belong to tests).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hawkmoth
+- python312Packages.hawkmoth.dist
+- python313Packages.hawkmoth
+- python313Packages.hawkmoth.dist

@@ -1,74 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tinygrad: 0.10.2 -> 0.10.3
-Date: Thu, 15 May 2025 11:35:13 +0000
-Message-ID: <407329.patch.6abf5db60336@nixpkgs.nixlore.dev>
-In-Reply-To: <407329@nixpkgs.nixlore.dev>
-References: <407329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] degit-rs: init at 0.1.2-unstable-2021-09-22
+Date: Thu, 15 May 2025 11:36:02 +0000
+Message-ID: <407279.rc2090968684@nixpkgs.nixlore.dev>
+In-Reply-To: <407279.rc2090966453@nixpkgs.nixlore.dev>
+References: <407279@nixpkgs.nixlore.dev> <407279.rc2090966453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407329/commits/6abf5db6033690c5ca61fc6274617fe079e0447b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407279#discussion_r2090968684
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tinygrad/tinygrad/compare/refs/tags/v0.10.2...refs/tags/v0.10.3
+> diff --git a/pkgs/by-name/de/degit-rs/package.nix b/pkgs/by-name/de/degit-rs/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "psnszsn";
+> +    repo = "degit-rs";
+> +    rev = "c7dbeb75131510a79400838e081b90665c654c80";
+> +    hash = "sha256-swyfKnYQ+I4elnDnJ0yPDUryiFXEVnrGt9xHWiEe6wo=";
+> +  };
+> +
+> +  sourceRoot = finalAttrs.src.name;
 
-Changelog: https://github.com/tinygrad/tinygrad/releases/tag/v0.10.3
----
- pkgs/development/python-modules/tinygrad/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-index 5619e20d518d..cf4e0c43162a 100644
---- a/pkgs/development/python-modules/tinygrad/default.nix
-+++ b/pkgs/development/python-modules/tinygrad/default.nix
-@@ -32,6 +32,7 @@
-   hypothesis,
-   jax,
-   librosa,
-+  ml-dtypes,
-   networkx,
-   numpy,
-   onnx,
-@@ -44,6 +45,7 @@
-   torch,
-   tqdm,
-   transformers,
-+  z3-solver,
- 
-   # passthru
-   tinygrad,
-@@ -54,14 +56,14 @@
- 
- buildPythonPackage rec {
-   pname = "tinygrad";
--  version = "0.10.2";
-+  version = "0.10.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tinygrad";
-     repo = "tinygrad";
-     tag = "v${version}";
--    hash = "sha256-BXQMacp6QjlgsVwhp2pxEZkRylZfKQhqIh92/0dPlfg=";
-+    hash = "sha256-IQ0EAjj8kYUwzvMsAiNnvRm/twC40r9JWXUocaETjC8=";
-   };
- 
-   patches = [
-@@ -150,6 +152,7 @@ buildPythonPackage rec {
-     hypothesis
-     jax
-     librosa
-+    ml-dtypes
-     networkx
-     numpy
-     onnx
-@@ -162,6 +165,7 @@ buildPythonPackage rec {
-     torch
-     tqdm
-     transformers
-+    z3-solver
-   ] ++ networkx.optional-dependencies.extra;
- 
-   disabledTests =
+Yes, this looks like a no-op.

@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.aioimaplib: disable flaky test
-Date: Thu, 15 May 2025 18:19:21 +0000
-Message-ID: <405980.rc2091741020@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 18:22:42 +0000
+Message-ID: <405980.rc2091745793@nixpkgs.nixlore.dev>
 In-Reply-To: <405980.rc2091676678@nixpkgs.nixlore.dev>
 References: <405980@nixpkgs.nixlore.dev> <405980.rc2091676678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405980#discussion_r2091741020
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405980#discussion_r2091745793
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +    ++ lib.optionals stdenv.isDarwin [
 
-Please always use the long form: https://github.com/NixOS/nixpkgs/pull/341407
+Thank you. I'll provide the feedback to the other reviewer.

@@ -1,214 +1,780 @@
 From: "aMOPel" <momoPFL@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] added test case and improved api
-Date: Thu, 15 May 2025 19:12:19 +0000
-Message-ID: <407434.patch.02b2beed9e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] bumped deno.lock files to version 5 and added extra test case for binary without npm packages
+Date: Thu, 15 May 2025 19:12:20 +0000
+Message-ID: <407434.patch.083cd0a8a544@nixpkgs.nixlore.dev>
 In-Reply-To: <407434@nixpkgs.nixlore.dev>
 References: <407434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/02b2beed9e15f40fa3d68e1fcf160b7ffedacf7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/083cd0a8a5448dab2dfe9260f081634d27f662f4
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../javascript.section.md                     | 14 +++++++--
- .../deno/build-deno-package/default.nix       | 14 +++++++--
- .../hooks/deno-build-hook.sh                  | 14 +++++++--
- pkgs/test/build-deno-package/default.nix      |  1 +
- .../build-deno-package/external/default.nix   | 30 +++++++++++++++++++
- .../build-deno-package/workspaces/default.nix |  5 ++--
- 6 files changed, 67 insertions(+), 11 deletions(-)
+ .../build-deno-package/binaries/.gitignore    |   3 -
+ .../build-deno-package/binaries/default.nix   |  16 +-
+ .../build-deno-package/binaries/deno.json     |  13 --
+ .../build-deno-package/binaries/deno.lock     | 217 ------------------
+ pkgs/test/build-deno-package/binaries/main.ts |  15 --
+ .../binaries/with-npm/.gitignore              |   3 +
+ .../binaries/with-npm/deno.json               |  13 ++
+ .../binaries/with-npm/deno.lock               | 215 +++++++++++++++++
+ .../binaries/with-npm/main.ts                 |  15 ++
+ .../binaries/without-npm/.gitignore           |   3 +
+ .../binaries/without-npm/deno.json            |  12 +
+ .../binaries/without-npm/deno.lock            |  44 ++++
+ .../binaries/without-npm/main.ts              |  14 ++
+ pkgs/test/build-deno-package/default.nix      |  19 +-
+ .../build-deno-package/workspaces/default.nix |   2 +-
+ .../build-deno-package/workspaces/deno.lock   |   8 +-
+ 16 files changed, 338 insertions(+), 274 deletions(-)
+ delete mode 100644 pkgs/test/build-deno-package/binaries/.gitignore
+ delete mode 100644 pkgs/test/build-deno-package/binaries/deno.json
+ delete mode 100644 pkgs/test/build-deno-package/binaries/deno.lock
+ delete mode 100644 pkgs/test/build-deno-package/binaries/main.ts
+ create mode 100644 pkgs/test/build-deno-package/binaries/with-npm/.gitignore
+ create mode 100644 pkgs/test/build-deno-package/binaries/with-npm/deno.json
+ create mode 100644 pkgs/test/build-deno-package/binaries/with-npm/deno.lock
+ create mode 100644 pkgs/test/build-deno-package/binaries/with-npm/main.ts
+ create mode 100644 pkgs/test/build-deno-package/binaries/without-npm/.gitignore
+ create mode 100644 pkgs/test/build-deno-package/binaries/without-npm/deno.json
+ create mode 100644 pkgs/test/build-deno-package/binaries/without-npm/deno.lock
+ create mode 100644 pkgs/test/build-deno-package/binaries/without-npm/main.ts
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 3ec282ee737c..96865722a9b8 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -908,8 +908,8 @@ Related options:
- 
- : The Flags passed to `deno install`.
- 
--: _Default:_ `[ "--allow-scripts" "--frozen" ]` for `buildDenoDeps`
- : _Default:_ `[ "--allow-scripts" "--frozen" "--cached-only" ]` for `buildDenoPackage`
-+: _Default:_ `[ "--allow-scripts" "--frozen" ]` for `buildDenoDeps` (`"--cached-only"` is filtered out)
- 
- #### Private registries {#javascript-buildDenoPackage-private-registries}
- There are currently 2 options, which enable the use of private registries in a `buildDenoPackage` derivation.
-@@ -1017,7 +1017,11 @@ Related options:
- 
- *`denoCompileFlags`* (Array of string; optional)
- 
--: Flags passed to `deno compile`.
-+: Flags passed to `deno compile [denoTaskFlags] ${binaryEntrypointPath} [extraCompileFlags]`.
-+
-+*`extraCompileFlags`* (Array of string; optional)
-+
-+: Flags passed to `deno compile [denoTaskFlags] ${binaryEntrypointPath} [extraCompileFlags]`.
- 
- *`binaryEntrypointPath`* (String or null; optional)
- 
-@@ -1093,7 +1097,11 @@ Related options:
- 
- *`denoTaskFlags`* (Array of strings; optional)
- 
--: The flags passed to `deno task`.
-+: The flags passed to `deno task [denoTaskFlags] ${denoTaskScript} [extraTaskFlags]`.
-+
-+*`extraTaskFlags`* (Array of strings; optional)
-+
-+: The flags passed to `deno task [denoTaskFlags] ${denoTaskScript} [extraTaskFlags]`.
- 
- *`denoTaskPrefix`* (String; optional)
- 
-diff --git a/pkgs/build-support/deno/build-deno-package/default.nix b/pkgs/build-support/deno/build-deno-package/default.nix
-index 358034bd735a..d29bc07acd43 100644
---- a/pkgs/build-support/deno/build-deno-package/default.nix
-+++ b/pkgs/build-support/deno/build-deno-package/default.nix
-@@ -65,16 +65,20 @@
-   binaryEntrypointPath ? null,
-   # Flags to pass to all deno commands.
-   denoFlags ? [ ],
--  # Flags to pass to `deno task ${denoTaskScript}`.
-+  # Flags to pass to `deno task [denoTaskFlags] ${denoTaskScript}`.
-   denoTaskFlags ? [ ],
--  # Flags to pass to `deno compile`.
-+  # Flags to pass to `deno compile [denoTaskFlags] ${binaryEntrypointPath}`.
-   denoCompileFlags ? [ ],
--  # Flags to pass to `deno install`.
-+  # Flags to pass to `deno install [denoInstallFlags]`.
-   denoInstallFlags ? [
-     "--allow-scripts"
-     "--frozen"
-     "--cached-only"
-   ],
-+  # Flags to pass to `deno task [denoTaskFlags] ${denoTaskScript} [extraTaskFlags]`.
-+  extraTaskFlags ? [ ],
-+  # Flags to pass to `deno compile [denoTaskFlags] ${binaryEntrypointPath} [extraCompileFlags]`.
-+  extraCompileFlags ? [ ],
-   nativeBuildInputs ? [ ],
-   dontFixup ? true,
-   # Custom denoConfigHook
-@@ -98,6 +102,8 @@ let
-   denoTaskFlags_ = builtins.concatStringsSep " " denoTaskFlags;
-   denoCompileFlags_ = builtins.concatStringsSep " " denoCompileFlags;
-   denoInstallFlags_ = builtins.concatStringsSep " " denoInstallFlags;
-+  extraTaskFlags_ = builtins.concatStringsSep " " extraTaskFlags;
-+  extraCompileFlags_ = builtins.concatStringsSep " " extraCompileFlags;
- 
-   args' = builtins.removeAttrs args [ "denoDepsInjectedEnvVars" ];
- 
-@@ -133,6 +139,8 @@ stdenvNoCC.mkDerivation (
-       denoTaskFlags_
-       denoCompileFlags_
-       denoInstallFlags_
-+      extraTaskFlags_
-+      extraCompileFlags_
-       binaryEntrypointPath
-       hostPlatform_
-       denoWorkspacePath
-diff --git a/pkgs/build-support/deno/build-deno-package/hooks/deno-build-hook.sh b/pkgs/build-support/deno/build-deno-package/hooks/deno-build-hook.sh
-index cdb3051eaa6d..66ffb51d3efa 100644
---- a/pkgs/build-support/deno/build-deno-package/hooks/deno-build-hook.sh
-+++ b/pkgs/build-support/deno/build-deno-package/hooks/deno-build-hook.sh
-@@ -16,12 +16,20 @@ denoBuildHook() {
-     deno compile \
-       --output "$package_name" \
-       --target "$hostPlatform_" \
--      "${denoWorkspacePath+$denoWorkspacePath/}$binaryEntrypointPath" \
-       $denoCompileFlags \
--      $denoFlags
-+      $denoFlags \
-+      "${denoWorkspacePath+$denoWorkspacePath/}$binaryEntrypointPath"
-+      $extraCompileFlags \
- 
-   elif [ -n "${denoTaskScript-}" ]; then
--    if ! @denoTaskPrefix@ deno task ${denoWorkspacePath+--cwd=$denoWorkspacePath} "$denoTaskScript" $denoTaskFlags $denoFlags @denoTaskSuffix@; then
-+    if ! @denoTaskPrefix@ \
-+      deno task \
-+      ${denoWorkspacePath+--cwd=$denoWorkspacePath} \
-+      $denoTaskFlags \
-+      $denoFlags \
-+      "$denoTaskScript" \
-+      $extraTaskFlags \
-+      @denoTaskSuffix@; then
-       echo
-       echo 'ERROR: `deno task` failed'
-       echo
-diff --git a/pkgs/test/build-deno-package/default.nix b/pkgs/test/build-deno-package/default.nix
-index 3529a2ca15ee..9b57c65a1a35 100644
---- a/pkgs/test/build-deno-package/default.nix
-+++ b/pkgs/test/build-deno-package/default.nix
-@@ -12,5 +12,6 @@
-   inherit (pkgs.callPackage ./external { })
-     readma-cli-linux
-     fresh-init-cli-linux
-+    invidious-companion-cli-linux
-     ;
- }
-diff --git a/pkgs/test/build-deno-package/external/default.nix b/pkgs/test/build-deno-package/external/default.nix
-index 3a8e123d3f61..4eb0b5d9eec0 100644
---- a/pkgs/test/build-deno-package/external/default.nix
-+++ b/pkgs/test/build-deno-package/external/default.nix
-@@ -27,4 +27,34 @@
-     binaryEntrypointPath = "./src/mod.ts";
-     targetSystem = "x86_64-linux";
-   };
-+  invidious-companion-cli-linux = buildDenoPackage {
-+    pname = "invidious-companion-cli";
-+    version = "";
-+    denoDepsHash = "sha256-z78m/Na2jvUARi4cTQvtFnD6iF7YX9Vzh2D6DBSj/HA=";
-+    src = fetchFromGitHub {
-+      owner = "iv-org";
-+      repo = "invidious-companion";
-+      rev = "a34c27ff63e51f9e3adc0e8647cd12382f8f1ffe";
-+      hash = "sha256-/S8F7G8li12k0objsdFuh+mle6p2mk8zNUUCrG9hgns=";
-+    };
-+    binaryEntrypointPath = "src/main.ts";
-+    denoCompileFlags = [
-+      "--include=./src/lib/helpers/youtubePlayerReq.ts"
-+      "--include=./src/lib/helpers/getFetchClient.ts"
-+      "--allow-import=github.com:443,jsr.io:443,cdn.jsdelivr.net:443,esm.sh:443,deno.land:443"
-+      "--allow-net"
-+      "--allow-env"
-+      "--allow-read"
-+      "--allow-sys=hostname"
-+      "--allow-write=/var/tmp/youtubei.js"
-+    ];
-+    denoInstallFlags = [
-+      "--allow-scripts"
-+      "--frozen"
-+      "--cached-only"
-+      "--entrypoint"
-+      "src/main.ts"
-+    ];
+diff --git a/pkgs/test/build-deno-package/binaries/.gitignore b/pkgs/test/build-deno-package/binaries/.gitignore
+deleted file mode 100644
+index cb92b2a7589f..000000000000
+--- a/pkgs/test/build-deno-package/binaries/.gitignore
++++ /dev/null
+@@ -1,3 +0,0 @@
+-.deno/
+-node_modules/
+-vendor/
+diff --git a/pkgs/test/build-deno-package/binaries/default.nix b/pkgs/test/build-deno-package/binaries/default.nix
+index 3c2f9fbf364d..9b6203392545 100644
+--- a/pkgs/test/build-deno-package/binaries/default.nix
++++ b/pkgs/test/build-deno-package/binaries/default.nix
+@@ -1,10 +1,18 @@
+ { nix-gitignore, buildDenoPackage }:
+ {
+-  linux = buildDenoPackage rec {
+-    pname = "test-deno-build-binaries-${targetSystem}";
++  with-npm-linux = buildDenoPackage rec {
++    pname = "test-deno-build-binaries-with-npm-${targetSystem}";
+     version = "0.1.0";
+-    denoDepsHash = "sha256-oSCeCTujkOq3dRzQlMaKfcqishgAvI9+LYZx69PR48c=";
+-    src = nix-gitignore.gitignoreSource [ ] ./.;
++    denoDepsHash = "sha256-qHnbucFuPassVF/OuL3/FKbgehXWEQ/WDbw5icxFUzI=";
++    src = nix-gitignore.gitignoreSource [ ] ./with-npm;
++    binaryEntrypointPath = "./main.ts";
 +    targetSystem = "x86_64-linux";
 +  };
- }
++  without-npm-linux = buildDenoPackage rec {
++    pname = "test-deno-build-binaries-without-npm-${targetSystem}";
++    version = "0.1.0";
++    denoDepsHash = "sha256-keshKcgawVcuSGNYAIepUrRl7iqpp0ExRJag4aiV18c=";
++    src = nix-gitignore.gitignoreSource [ ] ./without-npm;
+     binaryEntrypointPath = "./main.ts";
+     targetSystem = "x86_64-linux";
+   };
+diff --git a/pkgs/test/build-deno-package/binaries/deno.json b/pkgs/test/build-deno-package/binaries/deno.json
+deleted file mode 100644
+index 5e8a1c53d6a2..000000000000
+--- a/pkgs/test/build-deno-package/binaries/deno.json
++++ /dev/null
+@@ -1,13 +0,0 @@
+-{
+-  "name": "binary build",
+-  "tasks": {
+-      "build": "deno run --allow-all main.ts"
+-  },
+-  "imports": {
+-      "@luca/cases": "jsr:@luca/cases@1.0.0",
+-      "@std/cli": "jsr:@std/cli@1.0.17",
+-      "cowsay": "npm:cowsay@1.6.0",
+-      "cases": "https://deno.land/x/case@2.2.0/mod.ts"
+-  },
+-  "vendor": true
+-}
+diff --git a/pkgs/test/build-deno-package/binaries/deno.lock b/pkgs/test/build-deno-package/binaries/deno.lock
+deleted file mode 100644
+index 8b78a2e14575..000000000000
+--- a/pkgs/test/build-deno-package/binaries/deno.lock
++++ /dev/null
+@@ -1,217 +0,0 @@
+-{
+-  "version": "4",
+-  "specifiers": {
+-    "jsr:@luca/cases@1.0.0": "1.0.0",
+-    "jsr:@std/cli@1.0.17": "1.0.17",
+-    "npm:cowsay@1.6.0": "1.6.0"
+-  },
+-  "jsr": {
+-    "@luca/cases@1.0.0": {
+-      "integrity": "b5f9471f1830595e63a2b7d62821ac822a19e16899e6584799be63f17a1fbc30"
+-    },
+-    "@std/cli@1.0.17": {
+-      "integrity": "e15b9abe629e17be90cc6216327f03a29eae613365f1353837fa749aad29ce7b"
+-    }
+-  },
+-  "npm": {
+-    "ansi-regex@3.0.1": {
+-      "integrity": "sha512-+O9Jct8wf++lXxxFc4hc8LsjaSq0HFzzL7cVsw8pRDIPdjKD2mT4ytDZlLuSBZ4cLKZFXIrMGO7DbQCtMJJMKw=="
+-    },
+-    "ansi-regex@5.0.1": {
+-      "integrity": "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ=="
+-    },
+-    "ansi-styles@4.3.0": {
+-      "integrity": "sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==",
+-      "dependencies": [
+-        "color-convert"
+-      ]
+-    },
+-    "camelcase@5.3.1": {
+-      "integrity": "sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg=="
+-    },
+-    "cliui@6.0.0": {
+-      "integrity": "sha512-t6wbgtoCXvAzst7QgXxJYqPt0usEfbgQdftEPbLL/cvv6HPE5VgvqCuAIDR0NgU52ds6rFwqrgakNLrHEjCbrQ==",
+-      "dependencies": [
+-        "string-width@4.2.3",
+-        "strip-ansi@6.0.1",
+-        "wrap-ansi"
+-      ]
+-    },
+-    "color-convert@2.0.1": {
+-      "integrity": "sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==",
+-      "dependencies": [
+-        "color-name"
+-      ]
+-    },
+-    "color-name@1.1.4": {
+-      "integrity": "sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA=="
+-    },
+-    "cowsay@1.6.0": {
+-      "integrity": "sha512-8C4H1jdrgNusTQr3Yu4SCm+ZKsAlDFbpa0KS0Z3im8ueag+9pGOf3CrioruvmeaW/A5oqg9L0ar6qeftAh03jw==",
+-      "dependencies": [
+-        "get-stdin",
+-        "string-width@2.1.1",
+-        "strip-final-newline",
+-        "yargs"
+-      ]
+-    },
+-    "decamelize@1.2.0": {
+-      "integrity": "sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA=="
+-    },
+-    "emoji-regex@8.0.0": {
+-      "integrity": "sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A=="
+-    },
+-    "find-up@4.1.0": {
+-      "integrity": "sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw==",
+-      "dependencies": [
+-        "locate-path",
+-        "path-exists"
+-      ]
+-    },
+-    "get-caller-file@2.0.5": {
+-      "integrity": "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg=="
+-    },
+-    "get-stdin@8.0.0": {
+-      "integrity": "sha512-sY22aA6xchAzprjyqmSEQv4UbAAzRN0L2dQB0NlN5acTTK9Don6nhoc3eAbUnpZiCANAMfd/+40kVdKfFygohg=="
+-    },
+-    "is-fullwidth-code-point@2.0.0": {
+-      "integrity": "sha512-VHskAKYM8RfSFXwee5t5cbN5PZeq1Wrh6qd5bkyiXIf6UQcN6w/A0eXM9r6t8d+GYOh+o6ZhiEnb88LN/Y8m2w=="
+-    },
+-    "is-fullwidth-code-point@3.0.0": {
+-      "integrity": "sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg=="
+-    },
+-    "locate-path@5.0.0": {
+-      "integrity": "sha512-t7hw9pI+WvuwNJXwk5zVHpyhIqzg2qTlklJOf0mVxGSbe3Fp2VieZcduNYjaLDoy6p9uGpQEGWG87WpMKlNq8g==",
+-      "dependencies": [
+-        "p-locate"
+-      ]
+-    },
+-    "p-limit@2.3.0": {
+-      "integrity": "sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w==",
+-      "dependencies": [
+-        "p-try"
+-      ]
+-    },
+-    "p-locate@4.1.0": {
+-      "integrity": "sha512-R79ZZ/0wAxKGu3oYMlz8jy/kbhsNrS7SKZ7PxEHBgJ5+F2mtFW2fK2cOtBh1cHYkQsbzFV7I+EoRKe6Yt0oK7A==",
+-      "dependencies": [
+-        "p-limit"
+-      ]
+-    },
+-    "p-try@2.2.0": {
+-      "integrity": "sha512-R4nPAVTAU0B9D35/Gk3uJf/7XYbQcyohSKdvAxIRSNghFl4e71hVoGnBNQz9cWaXxO2I10KTC+3jMdvvoKw6dQ=="
+-    },
+-    "path-exists@4.0.0": {
+-      "integrity": "sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w=="
+-    },
+-    "require-directory@2.1.1": {
+-      "integrity": "sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q=="
+-    },
+-    "require-main-filename@2.0.0": {
+-      "integrity": "sha512-NKN5kMDylKuldxYLSUfrbo5Tuzh4hd+2E8NPPX02mZtn1VuREQToYe/ZdlJy+J3uCpfaiGF05e7B8W0iXbQHmg=="
+-    },
+-    "set-blocking@2.0.0": {
+-      "integrity": "sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw=="
+-    },
+-    "string-width@2.1.1": {
+-      "integrity": "sha512-nOqH59deCq9SRHlxq1Aw85Jnt4w6KvLKqWVik6oA9ZklXLNIOlqg4F2yrT1MVaTjAqvVwdfeZ7w7aCvJD7ugkw==",
+-      "dependencies": [
+-        "is-fullwidth-code-point@2.0.0",
+-        "strip-ansi@4.0.0"
+-      ]
+-    },
+-    "string-width@4.2.3": {
+-      "integrity": "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==",
+-      "dependencies": [
+-        "emoji-regex",
+-        "is-fullwidth-code-point@3.0.0",
+-        "strip-ansi@6.0.1"
+-      ]
+-    },
+-    "strip-ansi@4.0.0": {
+-      "integrity": "sha512-4XaJ2zQdCzROZDivEVIDPkcQn8LMFSa8kj8Gxb/Lnwzv9A8VctNZ+lfivC/sV3ivW8ElJTERXZoPBRrZKkNKow==",
+-      "dependencies": [
+-        "ansi-regex@3.0.1"
+-      ]
+-    },
+-    "strip-ansi@6.0.1": {
+-      "integrity": "sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==",
+-      "dependencies": [
+-        "ansi-regex@5.0.1"
+-      ]
+-    },
+-    "strip-final-newline@2.0.0": {
+-      "integrity": "sha512-BrpvfNAE3dcvq7ll3xVumzjKjZQ5tI1sEUIKr3Uoks0XUl45St3FlatVqef9prk4jRDzhW6WZg+3bk93y6pLjA=="
+-    },
+-    "which-module@2.0.1": {
+-      "integrity": "sha512-iBdZ57RDvnOR9AGBhML2vFZf7h8vmBjhoaZqODJBFWHVtKkDmKuHai3cx5PgVMrX5YDNp27AofYbAwctSS+vhQ=="
+-    },
+-    "wrap-ansi@6.2.0": {
+-      "integrity": "sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==",
+-      "dependencies": [
+-        "ansi-styles",
+-        "string-width@4.2.3",
+-        "strip-ansi@6.0.1"
+-      ]
+-    },
+-    "y18n@4.0.3": {
+-      "integrity": "sha512-JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ=="
+-    },
+-    "yargs-parser@18.1.3": {
+-      "integrity": "sha512-o50j0JeToy/4K6OZcaQmW6lyXXKhq7csREXcDwk2omFPJEwUNOVtJKvmDr9EI1fAJZUyZcRF7kxGBWmRXudrCQ==",
+-      "dependencies": [
+-        "camelcase",
+-        "decamelize"
+-      ]
+-    },
+-    "yargs@15.4.1": {
+-      "integrity": "sha512-aePbxDmcYW++PaqBsJ+HYUFwCdv4LVvdnhBy78E57PIor8/OVvhMrADFFEDh8DHDFRv/O9i3lPhsENjO7QX0+A==",
+-      "dependencies": [
+-        "cliui",
+-        "decamelize",
+-        "find-up",
+-        "get-caller-file",
+-        "require-directory",
+-        "require-main-filename",
+-        "set-blocking",
+-        "string-width@4.2.3",
+-        "which-module",
+-        "y18n",
+-        "yargs-parser"
+-      ]
+-    }
+-  },
+-  "redirects": {
+-    "https://deno.land/x/case/mod.ts": "https://deno.land/x/case@2.2.0/mod.ts"
+-  },
+-  "remote": {
+-    "https://deno.land/x/case@2.2.0/camelCase.ts": "b9a4cf361a7c9740ecb75e00b5e2c006bd4e5d40e442d26c5f2760286fa66796",
+-    "https://deno.land/x/case@2.2.0/constantCase.ts": "c698fc32f00cd267c1684b1d413d784260d7e7798f2bf506803e418497d839b5",
+-    "https://deno.land/x/case@2.2.0/dotCase.ts": "03ae55d5635e6a4ca894a003d9297cd9cd283af2e7d761dd3de13663849a9423",
+-    "https://deno.land/x/case@2.2.0/headerCase.ts": "3f6c8ab2ab30a88147326bce28a00d1189ec98ab61c83ab72ce79e852afddc4a",
+-    "https://deno.land/x/case@2.2.0/lowerCase.ts": "d75eb55cadfa589f9f2a973924a8a209054477d9574da669410f4d817ab25b41",
+-    "https://deno.land/x/case@2.2.0/lowerFirstCase.ts": "b001efbf2d715b53d066b22cdbf8eda7f99aa7108e3d12fb02f80d499bae93d9",
+-    "https://deno.land/x/case@2.2.0/mod.ts": "28b0b1329c7b18730799ac05627a433d9547c04b9bfb429116247c60edecd97b",
+-    "https://deno.land/x/case@2.2.0/normalCase.ts": "085c8b6f9d69283c8b86f2e504d43278c2be8b7e56a3ed8d4a5f395e398bdc29",
+-    "https://deno.land/x/case@2.2.0/paramCase.ts": "a234c9c17dfbaddee647b6571c2c90e8f6530123fed26c4546f4063d67c1609f",
+-    "https://deno.land/x/case@2.2.0/pascalCase.ts": "4b3ef0a68173871a821d306d4067e8f72d42aeeef1eea6aeab30af6bfa3d7427",
+-    "https://deno.land/x/case@2.2.0/pathCase.ts": "330a34b4df365b0291d8e36158235340131730aae6f6add66962ed2d0fbead4a",
+-    "https://deno.land/x/case@2.2.0/sentenceCase.ts": "b312cef147a13b58ffdf3c36bf55b33aa8322c91f4aa9b32318f3911bb92327f",
+-    "https://deno.land/x/case@2.2.0/snakeCase.ts": "e5ac1e08532ca397aa3150a0a3255d59f63a186d934e5094a8ffd24cbca7f955",
+-    "https://deno.land/x/case@2.2.0/swapCase.ts": "bb03742fcf613f733890680ceca1b39b65ed290f36a317fcd47edd517c4e0e1e",
+-    "https://deno.land/x/case@2.2.0/titleCase.ts": "c287131ea2c955e67cdd5cf604de96d31a8e2813305759922b9ed27e3be354e7",
+-    "https://deno.land/x/case@2.2.0/types.ts": "8e2bd6edaa27c0d1972c0d5b76698564740f37b4d3787d58d1fb5f48de611e61",
+-    "https://deno.land/x/case@2.2.0/upperCase.ts": "6cca267bb04d098bf4abf21e42e60c3e68ede89b12e525643c6b6eff3e10de34",
+-    "https://deno.land/x/case@2.2.0/upperFirstCase.ts": "b964c2d8d3a85c78cd35f609135cbde99d84b9522a21470336b5af80a37facbd",
+-    "https://deno.land/x/case@2.2.0/vendor/camelCaseRegexp.ts": "7d9ff02aad4ab6429eeab7c7353f7bcdd6cc5909a8bd3dda97918c8bbb7621ae",
+-    "https://deno.land/x/case@2.2.0/vendor/camelCaseUpperRegexp.ts": "292de54a698370f90adcdf95727993d09888b7f33d17f72f8e54ba75f7791787",
+-    "https://deno.land/x/case@2.2.0/vendor/nonWordRegexp.ts": "c1a052629a694144b48c66b0175a22a83f4d61cb40f4e45293fc5d6b123f927e"
+-  },
+-  "workspace": {
+-    "dependencies": [
+-      "jsr:@luca/cases@1.0.0",
+-      "jsr:@std/cli@1.0.17",
+-      "npm:cowsay@1.6.0"
+-    ]
+-  }
+-}
+diff --git a/pkgs/test/build-deno-package/binaries/main.ts b/pkgs/test/build-deno-package/binaries/main.ts
+deleted file mode 100644
+index 0d8b922bac22..000000000000
+--- a/pkgs/test/build-deno-package/binaries/main.ts
++++ /dev/null
+@@ -1,15 +0,0 @@
+-import { camelCase } from "@luca/cases";
+-import { say } from "cowsay";
+-import { pascalCase } from "cases";
+-import { parseArgs } from "@std/cli";
+-
+-const flags = parseArgs(Deno.args, {
+-  string: ["text"],
+-});
+-
+-if (!flags.text) {
+-  throw "--text required but not specified";
+-}
+-
+-console.log(camelCase(say({ text: flags.text })));
+-console.log(pascalCase(say({ text: flags.text })));
+diff --git a/pkgs/test/build-deno-package/binaries/with-npm/.gitignore b/pkgs/test/build-deno-package/binaries/with-npm/.gitignore
+new file mode 100644
+index 000000000000..cb92b2a7589f
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/with-npm/.gitignore
+@@ -0,0 +1,3 @@
++.deno/
++node_modules/
++vendor/
+diff --git a/pkgs/test/build-deno-package/binaries/with-npm/deno.json b/pkgs/test/build-deno-package/binaries/with-npm/deno.json
+new file mode 100644
+index 000000000000..5e8a1c53d6a2
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/with-npm/deno.json
+@@ -0,0 +1,13 @@
++{
++  "name": "binary build",
++  "tasks": {
++      "build": "deno run --allow-all main.ts"
++  },
++  "imports": {
++      "@luca/cases": "jsr:@luca/cases@1.0.0",
++      "@std/cli": "jsr:@std/cli@1.0.17",
++      "cowsay": "npm:cowsay@1.6.0",
++      "cases": "https://deno.land/x/case@2.2.0/mod.ts"
++  },
++  "vendor": true
++}
+diff --git a/pkgs/test/build-deno-package/binaries/with-npm/deno.lock b/pkgs/test/build-deno-package/binaries/with-npm/deno.lock
+new file mode 100644
+index 000000000000..56656abe3767
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/with-npm/deno.lock
+@@ -0,0 +1,215 @@
++{
++  "version": "5",
++  "specifiers": {
++    "jsr:@luca/cases@1.0.0": "1.0.0",
++    "jsr:@std/cli@1.0.17": "1.0.17",
++    "npm:cowsay@1.6.0": "1.6.0"
++  },
++  "jsr": {
++    "@luca/cases@1.0.0": {
++      "integrity": "b5f9471f1830595e63a2b7d62821ac822a19e16899e6584799be63f17a1fbc30"
++    },
++    "@std/cli@1.0.17": {
++      "integrity": "e15b9abe629e17be90cc6216327f03a29eae613365f1353837fa749aad29ce7b"
++    }
++  },
++  "npm": {
++    "ansi-regex@3.0.1": {
++      "integrity": "sha512-+O9Jct8wf++lXxxFc4hc8LsjaSq0HFzzL7cVsw8pRDIPdjKD2mT4ytDZlLuSBZ4cLKZFXIrMGO7DbQCtMJJMKw=="
++    },
++    "ansi-regex@5.0.1": {
++      "integrity": "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ=="
++    },
++    "ansi-styles@4.3.0": {
++      "integrity": "sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==",
++      "dependencies": [
++        "color-convert"
++      ]
++    },
++    "camelcase@5.3.1": {
++      "integrity": "sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg=="
++    },
++    "cliui@6.0.0": {
++      "integrity": "sha512-t6wbgtoCXvAzst7QgXxJYqPt0usEfbgQdftEPbLL/cvv6HPE5VgvqCuAIDR0NgU52ds6rFwqrgakNLrHEjCbrQ==",
++      "dependencies": [
++        "string-width@4.2.3",
++        "strip-ansi@6.0.1",
++        "wrap-ansi"
++      ]
++    },
++    "color-convert@2.0.1": {
++      "integrity": "sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==",
++      "dependencies": [
++        "color-name"
++      ]
++    },
++    "color-name@1.1.4": {
++      "integrity": "sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA=="
++    },
++    "cowsay@1.6.0": {
++      "integrity": "sha512-8C4H1jdrgNusTQr3Yu4SCm+ZKsAlDFbpa0KS0Z3im8ueag+9pGOf3CrioruvmeaW/A5oqg9L0ar6qeftAh03jw==",
++      "dependencies": [
++        "get-stdin",
++        "string-width@2.1.1",
++        "strip-final-newline",
++        "yargs"
++      ],
++      "bin": true
++    },
++    "decamelize@1.2.0": {
++      "integrity": "sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA=="
++    },
++    "emoji-regex@8.0.0": {
++      "integrity": "sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A=="
++    },
++    "find-up@4.1.0": {
++      "integrity": "sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw==",
++      "dependencies": [
++        "locate-path",
++        "path-exists"
++      ]
++    },
++    "get-caller-file@2.0.5": {
++      "integrity": "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg=="
++    },
++    "get-stdin@8.0.0": {
++      "integrity": "sha512-sY22aA6xchAzprjyqmSEQv4UbAAzRN0L2dQB0NlN5acTTK9Don6nhoc3eAbUnpZiCANAMfd/+40kVdKfFygohg=="
++    },
++    "is-fullwidth-code-point@2.0.0": {
++      "integrity": "sha512-VHskAKYM8RfSFXwee5t5cbN5PZeq1Wrh6qd5bkyiXIf6UQcN6w/A0eXM9r6t8d+GYOh+o6ZhiEnb88LN/Y8m2w=="
++    },
++    "is-fullwidth-code-point@3.0.0": {
++      "integrity": "sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg=="
++    },
++    "locate-path@5.0.0": {
++      "integrity": "sha512-t7hw9pI+WvuwNJXwk5zVHpyhIqzg2qTlklJOf0mVxGSbe3Fp2VieZcduNYjaLDoy6p9uGpQEGWG87WpMKlNq8g==",
++      "dependencies": [
++        "p-locate"
++      ]
++    },
++    "p-limit@2.3.0": {
++      "integrity": "sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w==",
++      "dependencies": [
++        "p-try"
++      ]
++    },
++    "p-locate@4.1.0": {
++      "integrity": "sha512-R79ZZ/0wAxKGu3oYMlz8jy/kbhsNrS7SKZ7PxEHBgJ5+F2mtFW2fK2cOtBh1cHYkQsbzFV7I+EoRKe6Yt0oK7A==",
++      "dependencies": [
++        "p-limit"
++      ]
++    },
++    "p-try@2.2.0": {
++      "integrity": "sha512-R4nPAVTAU0B9D35/Gk3uJf/7XYbQcyohSKdvAxIRSNghFl4e71hVoGnBNQz9cWaXxO2I10KTC+3jMdvvoKw6dQ=="
++    },
++    "path-exists@4.0.0": {
++      "integrity": "sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w=="
++    },
++    "require-directory@2.1.1": {
++      "integrity": "sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q=="
++    },
++    "require-main-filename@2.0.0": {
++      "integrity": "sha512-NKN5kMDylKuldxYLSUfrbo5Tuzh4hd+2E8NPPX02mZtn1VuREQToYe/ZdlJy+J3uCpfaiGF05e7B8W0iXbQHmg=="
++    },
++    "set-blocking@2.0.0": {
++      "integrity": "sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw=="
++    },
++    "string-width@2.1.1": {
++      "integrity": "sha512-nOqH59deCq9SRHlxq1Aw85Jnt4w6KvLKqWVik6oA9ZklXLNIOlqg4F2yrT1MVaTjAqvVwdfeZ7w7aCvJD7ugkw==",
++      "dependencies": [
++        "is-fullwidth-code-point@2.0.0",
++        "strip-ansi@4.0.0"
++      ]
++    },
++    "string-width@4.2.3": {
++      "integrity": "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==",
++      "dependencies": [
++        "emoji-regex",
++        "is-fullwidth-code-point@3.0.0",
++        "strip-ansi@6.0.1"
++      ]
++    },
++    "strip-ansi@4.0.0": {
++      "integrity": "sha512-4XaJ2zQdCzROZDivEVIDPkcQn8LMFSa8kj8Gxb/Lnwzv9A8VctNZ+lfivC/sV3ivW8ElJTERXZoPBRrZKkNKow==",
++      "dependencies": [
++        "ansi-regex@3.0.1"
++      ]
++    },
++    "strip-ansi@6.0.1": {
++      "integrity": "sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==",
++      "dependencies": [
++        "ansi-regex@5.0.1"
++      ]
++    },
++    "strip-final-newline@2.0.0": {
++      "integrity": "sha512-BrpvfNAE3dcvq7ll3xVumzjKjZQ5tI1sEUIKr3Uoks0XUl45St3FlatVqef9prk4jRDzhW6WZg+3bk93y6pLjA=="
++    },
++    "which-module@2.0.1": {
++      "integrity": "sha512-iBdZ57RDvnOR9AGBhML2vFZf7h8vmBjhoaZqODJBFWHVtKkDmKuHai3cx5PgVMrX5YDNp27AofYbAwctSS+vhQ=="
++    },
++    "wrap-ansi@6.2.0": {
++      "integrity": "sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==",
++      "dependencies": [
++        "ansi-styles",
++        "string-width@4.2.3",
++        "strip-ansi@6.0.1"
++      ]
++    },
++    "y18n@4.0.3": {
++      "integrity": "sha512-JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ=="
++    },
++    "yargs-parser@18.1.3": {
++      "integrity": "sha512-o50j0JeToy/4K6OZcaQmW6lyXXKhq7csREXcDwk2omFPJEwUNOVtJKvmDr9EI1fAJZUyZcRF7kxGBWmRXudrCQ==",
++      "dependencies": [
++        "camelcase",
++        "decamelize"
++      ]
++    },
++    "yargs@15.4.1": {
++      "integrity": "sha512-aePbxDmcYW++PaqBsJ+HYUFwCdv4LVvdnhBy78E57PIor8/OVvhMrADFFEDh8DHDFRv/O9i3lPhsENjO7QX0+A==",
++      "dependencies": [
++        "cliui",
++        "decamelize",
++        "find-up",
++        "get-caller-file",
++        "require-directory",
++        "require-main-filename",
++        "set-blocking",
++        "string-width@4.2.3",
++        "which-module",
++        "y18n",
++        "yargs-parser"
++      ]
++    }
++  },
++  "remote": {
++    "https://deno.land/x/case@2.2.0/camelCase.ts": "b9a4cf361a7c9740ecb75e00b5e2c006bd4e5d40e442d26c5f2760286fa66796",
++    "https://deno.land/x/case@2.2.0/constantCase.ts": "c698fc32f00cd267c1684b1d413d784260d7e7798f2bf506803e418497d839b5",
++    "https://deno.land/x/case@2.2.0/dotCase.ts": "03ae55d5635e6a4ca894a003d9297cd9cd283af2e7d761dd3de13663849a9423",
++    "https://deno.land/x/case@2.2.0/headerCase.ts": "3f6c8ab2ab30a88147326bce28a00d1189ec98ab61c83ab72ce79e852afddc4a",
++    "https://deno.land/x/case@2.2.0/lowerCase.ts": "d75eb55cadfa589f9f2a973924a8a209054477d9574da669410f4d817ab25b41",
++    "https://deno.land/x/case@2.2.0/lowerFirstCase.ts": "b001efbf2d715b53d066b22cdbf8eda7f99aa7108e3d12fb02f80d499bae93d9",
++    "https://deno.land/x/case@2.2.0/mod.ts": "28b0b1329c7b18730799ac05627a433d9547c04b9bfb429116247c60edecd97b",
++    "https://deno.land/x/case@2.2.0/normalCase.ts": "085c8b6f9d69283c8b86f2e504d43278c2be8b7e56a3ed8d4a5f395e398bdc29",
++    "https://deno.land/x/case@2.2.0/paramCase.ts": "a234c9c17dfbaddee647b6571c2c90e8f6530123fed26c4546f4063d67c1609f",
++    "https://deno.land/x/case@2.2.0/pascalCase.ts": "4b3ef0a68173871a821d306d4067e8f72d42aeeef1eea6aeab30af6bfa3d7427",
++    "https://deno.land/x/case@2.2.0/pathCase.ts": "330a34b4df365b0291d8e36158235340131730aae6f6add66962ed2d0fbead4a",
++    "https://deno.land/x/case@2.2.0/sentenceCase.ts": "b312cef147a13b58ffdf3c36bf55b33aa8322c91f4aa9b32318f3911bb92327f",
++    "https://deno.land/x/case@2.2.0/snakeCase.ts": "e5ac1e08532ca397aa3150a0a3255d59f63a186d934e5094a8ffd24cbca7f955",
++    "https://deno.land/x/case@2.2.0/swapCase.ts": "bb03742fcf613f733890680ceca1b39b65ed290f36a317fcd47edd517c4e0e1e",
++    "https://deno.land/x/case@2.2.0/titleCase.ts": "c287131ea2c955e67cdd5cf604de96d31a8e2813305759922b9ed27e3be354e7",
++    "https://deno.land/x/case@2.2.0/types.ts": "8e2bd6edaa27c0d1972c0d5b76698564740f37b4d3787d58d1fb5f48de611e61",
++    "https://deno.land/x/case@2.2.0/upperCase.ts": "6cca267bb04d098bf4abf21e42e60c3e68ede89b12e525643c6b6eff3e10de34",
++    "https://deno.land/x/case@2.2.0/upperFirstCase.ts": "b964c2d8d3a85c78cd35f609135cbde99d84b9522a21470336b5af80a37facbd",
++    "https://deno.land/x/case@2.2.0/vendor/camelCaseRegexp.ts": "7d9ff02aad4ab6429eeab7c7353f7bcdd6cc5909a8bd3dda97918c8bbb7621ae",
++    "https://deno.land/x/case@2.2.0/vendor/camelCaseUpperRegexp.ts": "292de54a698370f90adcdf95727993d09888b7f33d17f72f8e54ba75f7791787",
++    "https://deno.land/x/case@2.2.0/vendor/nonWordRegexp.ts": "c1a052629a694144b48c66b0175a22a83f4d61cb40f4e45293fc5d6b123f927e"
++  },
++  "workspace": {
++    "dependencies": [
++      "jsr:@luca/cases@1.0.0",
++      "jsr:@std/cli@1.0.17",
++      "npm:cowsay@1.6.0"
++    ]
++  }
++}
+diff --git a/pkgs/test/build-deno-package/binaries/with-npm/main.ts b/pkgs/test/build-deno-package/binaries/with-npm/main.ts
+new file mode 100644
+index 000000000000..0d8b922bac22
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/with-npm/main.ts
+@@ -0,0 +1,15 @@
++import { camelCase } from "@luca/cases";
++import { say } from "cowsay";
++import { pascalCase } from "cases";
++import { parseArgs } from "@std/cli";
++
++const flags = parseArgs(Deno.args, {
++  string: ["text"],
++});
++
++if (!flags.text) {
++  throw "--text required but not specified";
++}
++
++console.log(camelCase(say({ text: flags.text })));
++console.log(pascalCase(say({ text: flags.text })));
+diff --git a/pkgs/test/build-deno-package/binaries/without-npm/.gitignore b/pkgs/test/build-deno-package/binaries/without-npm/.gitignore
+new file mode 100644
+index 000000000000..cb92b2a7589f
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/without-npm/.gitignore
+@@ -0,0 +1,3 @@
++.deno/
++node_modules/
++vendor/
+diff --git a/pkgs/test/build-deno-package/binaries/without-npm/deno.json b/pkgs/test/build-deno-package/binaries/without-npm/deno.json
+new file mode 100644
+index 000000000000..c9a829c9c1ab
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/without-npm/deno.json
+@@ -0,0 +1,12 @@
++{
++  "name": "binary build",
++  "tasks": {
++      "build": "deno run --allow-all main.ts"
++  },
++  "imports": {
++      "@luca/cases": "jsr:@luca/cases@1.0.0",
++      "@std/cli": "jsr:@std/cli@1.0.17",
++      "cases": "https://deno.land/x/case@2.2.0/mod.ts"
++  },
++  "vendor": true
++}
+diff --git a/pkgs/test/build-deno-package/binaries/without-npm/deno.lock b/pkgs/test/build-deno-package/binaries/without-npm/deno.lock
+new file mode 100644
+index 000000000000..3f40f2593aa5
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/without-npm/deno.lock
+@@ -0,0 +1,44 @@
++{
++  "version": "5",
++  "specifiers": {
++    "jsr:@luca/cases@1.0.0": "1.0.0",
++    "jsr:@std/cli@1.0.17": "1.0.17"
++  },
++  "jsr": {
++    "@luca/cases@1.0.0": {
++      "integrity": "b5f9471f1830595e63a2b7d62821ac822a19e16899e6584799be63f17a1fbc30"
++    },
++    "@std/cli@1.0.17": {
++      "integrity": "e15b9abe629e17be90cc6216327f03a29eae613365f1353837fa749aad29ce7b"
++    }
++  },
++  "remote": {
++    "https://deno.land/x/case@2.2.0/camelCase.ts": "b9a4cf361a7c9740ecb75e00b5e2c006bd4e5d40e442d26c5f2760286fa66796",
++    "https://deno.land/x/case@2.2.0/constantCase.ts": "c698fc32f00cd267c1684b1d413d784260d7e7798f2bf506803e418497d839b5",
++    "https://deno.land/x/case@2.2.0/dotCase.ts": "03ae55d5635e6a4ca894a003d9297cd9cd283af2e7d761dd3de13663849a9423",
++    "https://deno.land/x/case@2.2.0/headerCase.ts": "3f6c8ab2ab30a88147326bce28a00d1189ec98ab61c83ab72ce79e852afddc4a",
++    "https://deno.land/x/case@2.2.0/lowerCase.ts": "d75eb55cadfa589f9f2a973924a8a209054477d9574da669410f4d817ab25b41",
++    "https://deno.land/x/case@2.2.0/lowerFirstCase.ts": "b001efbf2d715b53d066b22cdbf8eda7f99aa7108e3d12fb02f80d499bae93d9",
++    "https://deno.land/x/case@2.2.0/mod.ts": "28b0b1329c7b18730799ac05627a433d9547c04b9bfb429116247c60edecd97b",
++    "https://deno.land/x/case@2.2.0/normalCase.ts": "085c8b6f9d69283c8b86f2e504d43278c2be8b7e56a3ed8d4a5f395e398bdc29",
++    "https://deno.land/x/case@2.2.0/paramCase.ts": "a234c9c17dfbaddee647b6571c2c90e8f6530123fed26c4546f4063d67c1609f",
++    "https://deno.land/x/case@2.2.0/pascalCase.ts": "4b3ef0a68173871a821d306d4067e8f72d42aeeef1eea6aeab30af6bfa3d7427",
++    "https://deno.land/x/case@2.2.0/pathCase.ts": "330a34b4df365b0291d8e36158235340131730aae6f6add66962ed2d0fbead4a",
++    "https://deno.land/x/case@2.2.0/sentenceCase.ts": "b312cef147a13b58ffdf3c36bf55b33aa8322c91f4aa9b32318f3911bb92327f",
++    "https://deno.land/x/case@2.2.0/snakeCase.ts": "e5ac1e08532ca397aa3150a0a3255d59f63a186d934e5094a8ffd24cbca7f955",
++    "https://deno.land/x/case@2.2.0/swapCase.ts": "bb03742fcf613f733890680ceca1b39b65ed290f36a317fcd47edd517c4e0e1e",
++    "https://deno.land/x/case@2.2.0/titleCase.ts": "c287131ea2c955e67cdd5cf604de96d31a8e2813305759922b9ed27e3be354e7",
++    "https://deno.land/x/case@2.2.0/types.ts": "8e2bd6edaa27c0d1972c0d5b76698564740f37b4d3787d58d1fb5f48de611e61",
++    "https://deno.land/x/case@2.2.0/upperCase.ts": "6cca267bb04d098bf4abf21e42e60c3e68ede89b12e525643c6b6eff3e10de34",
++    "https://deno.land/x/case@2.2.0/upperFirstCase.ts": "b964c2d8d3a85c78cd35f609135cbde99d84b9522a21470336b5af80a37facbd",
++    "https://deno.land/x/case@2.2.0/vendor/camelCaseRegexp.ts": "7d9ff02aad4ab6429eeab7c7353f7bcdd6cc5909a8bd3dda97918c8bbb7621ae",
++    "https://deno.land/x/case@2.2.0/vendor/camelCaseUpperRegexp.ts": "292de54a698370f90adcdf95727993d09888b7f33d17f72f8e54ba75f7791787",
++    "https://deno.land/x/case@2.2.0/vendor/nonWordRegexp.ts": "c1a052629a694144b48c66b0175a22a83f4d61cb40f4e45293fc5d6b123f927e"
++  },
++  "workspace": {
++    "dependencies": [
++      "jsr:@luca/cases@1.0.0",
++      "jsr:@std/cli@1.0.17"
++    ]
++  }
++}
+diff --git a/pkgs/test/build-deno-package/binaries/without-npm/main.ts b/pkgs/test/build-deno-package/binaries/without-npm/main.ts
+new file mode 100644
+index 000000000000..2bfff532685c
+--- /dev/null
++++ b/pkgs/test/build-deno-package/binaries/without-npm/main.ts
+@@ -0,0 +1,14 @@
++import { camelCase } from "@luca/cases";
++import { pascalCase } from "cases";
++import { parseArgs } from "@std/cli";
++
++const flags = parseArgs(Deno.args, {
++  string: ["text"],
++});
++
++if (!flags.text) {
++  throw "--text required but not specified";
++}
++
++console.log(camelCase(flags.text));
++console.log(pascalCase(flags.text));
+diff --git a/pkgs/test/build-deno-package/default.nix b/pkgs/test/build-deno-package/default.nix
+index 9b57c65a1a35..dd72e45292ce 100644
+--- a/pkgs/test/build-deno-package/default.nix
++++ b/pkgs/test/build-deno-package/default.nix
+@@ -1,17 +1,4 @@
+ { pkgs }:
+-{
+-  inherit (pkgs.callPackage ./workspaces { })
+-    sub1
+-    sub2
+-    sub1Binary
+-    ;
+-  inherit (pkgs.callPackage ./binaries { })
+-    linux
+-    # mac
+-    ;
+-  inherit (pkgs.callPackage ./external { })
+-    readma-cli-linux
+-    fresh-init-cli-linux
+-    invidious-companion-cli-linux
+-    ;
+-}
++(pkgs.callPackage ./workspaces { })
++// (pkgs.callPackage ./binaries { })
++// (pkgs.callPackage ./external { })
 diff --git a/pkgs/test/build-deno-package/workspaces/default.nix b/pkgs/test/build-deno-package/workspaces/default.nix
-index 64134c388886..59113e3bba90 100644
+index 59113e3bba90..b0ad2a9fe6a6 100644
 --- a/pkgs/test/build-deno-package/workspaces/default.nix
 +++ b/pkgs/test/build-deno-package/workspaces/default.nix
-@@ -6,11 +6,12 @@ rec {
-     denoDepsHash = "sha256-Qvn3g+2NeWpNCfmfqXtPcJU4+LwrOSh1nq51xAbZZhk=";
+@@ -3,7 +3,7 @@ rec {
+   sub1 = buildDenoPackage {
+     pname = "test-deno-build-workspaces-sub1";
+     version = "0.1.0";
+-    denoDepsHash = "sha256-Qvn3g+2NeWpNCfmfqXtPcJU4+LwrOSh1nq51xAbZZhk=";
++    denoDepsHash = "sha256-71Gz9ALWG0VKedz3mx7QORpJnY5tzPeHDUrltCWwASE=";
      src = nix-gitignore.gitignoreSource [ ] ./.;
      denoWorkspacePath = "./sub1";
--    denoTaskFlags = [
-+    extraTaskFlags = [
-       "--text"
-       "sub1"
-     ];
-     denoTaskSuffix = ">out.txt";
-+
-     installPhase = ''
-       cp out.txt $out
-     '';
-@@ -20,7 +21,7 @@ rec {
-     version = "0.1.0";
-     inherit (sub1) denoDeps src;
-     denoWorkspacePath = "./sub2";
--    denoTaskFlags = [
-+    extraTaskFlags = [
-       "--text"
-       "sub2"
-     ];
+     extraTaskFlags = [
+diff --git a/pkgs/test/build-deno-package/workspaces/deno.lock b/pkgs/test/build-deno-package/workspaces/deno.lock
+index 5bebad8a64ef..e9007eb56670 100644
+--- a/pkgs/test/build-deno-package/workspaces/deno.lock
++++ b/pkgs/test/build-deno-package/workspaces/deno.lock
+@@ -1,5 +1,5 @@
+ {
+-  "version": "4",
++  "version": "5",
+   "specifiers": {
+     "jsr:@luca/cases@1.0.0": "1.0.0",
+     "jsr:@std/cli@1.0.17": "1.0.17",
+@@ -53,7 +53,8 @@
+         "string-width@2.1.1",
+         "strip-final-newline",
+         "yargs"
+-      ]
++      ],
++      "bin": true
+     },
+     "decamelize@1.2.0": {
+       "integrity": "sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA=="
+@@ -181,9 +182,6 @@
+       ]
+     }
+   },
+-  "redirects": {
+-    "https://deno.land/x/case/mod.ts": "https://deno.land/x/case@2.2.0/mod.ts"
+-  },
+   "remote": {
+     "https://deno.land/x/case@2.2.0/camelCase.ts": "b9a4cf361a7c9740ecb75e00b5e2c006bd4e5d40e442d26c5f2760286fa66796",
+     "https://deno.land/x/case@2.2.0/constantCase.ts": "c698fc32f00cd267c1684b1d413d784260d7e7798f2bf506803e418497d839b5",

@@ -1,53 +1,246 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windsurf: 1.8.2 -> 1.9.0
-Date: Thu, 15 May 2025 22:36:07 +0000
-Message-ID: <407468.patch.b1bd9c3f6a69@nixpkgs.nixlore.dev>
-In-Reply-To: <407468@nixpkgs.nixlore.dev>
-References: <407468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet: may 2025 releases
+Date: Thu, 15 May 2025 22:41:16 +0000
+Message-ID: <407447.c2885207702@nixpkgs.nixlore.dev>
+In-Reply-To: <407447@nixpkgs.nixlore.dev>
+References: <407447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407468/commits/b1bd9c3f6a69b5ea03a2bbf69c3a6670a0f1b4af
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407447#issuecomment-2885207702
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://windsurf.com/changelog
----
- pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index f8176221facc..a765700b327c 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "1.8.2",
-+    "version": "1.9.0",
-     "vscodeVersion": "1.99.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/eccc45da0d0c40e57275e0cce7db644c7b1278d8/Windsurf-darwin-arm64-1.8.2.zip",
--    "sha256": "d1d353f6f78b570500546a1a1ee140d195df7497ce3eb946fb159afd0cc34a67"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/fbebfca390b10f7a152fd231f94606109d576e12/Windsurf-darwin-arm64-1.9.0.zip",
-+    "sha256": "44706f90321bdc4c2a2320a03c79fdd01c911236daa4cc675c597851974a268c"
-   },
-   "x86_64-darwin": {
--    "version": "1.8.2",
-+    "version": "1.9.0",
-     "vscodeVersion": "1.99.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/eccc45da0d0c40e57275e0cce7db644c7b1278d8/Windsurf-darwin-x64-1.8.2.zip",
--    "sha256": "920ea85cdb98755eeadabf69fa2ed56baf24df7273aa28a1ad7b33f2d4acb862"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/fbebfca390b10f7a152fd231f94606109d576e12/Windsurf-darwin-x64-1.9.0.zip",
-+    "sha256": "ae398d597cd143144c2bdc8bf0a853a1c57b6de2c86c95087a4be5db78252e75"
-   },
-   "x86_64-linux": {
--    "version": "1.8.2",
-+    "version": "1.9.0",
-     "vscodeVersion": "1.99.1",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/eccc45da0d0c40e57275e0cce7db644c7b1278d8/Windsurf-linux-x64-1.8.2.tar.gz",
--    "sha256": "677793a06575428d95e1ad73a0063580f116c9467c100ca0b218b6a89262ba2b"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/fbebfca390b10f7a152fd231f94606109d576e12/Windsurf-linux-x64-1.9.0.tar.gz",
-+    "sha256": "941640e3514a5ee524943135b439219243adb288fec484712ebc2935173aa938"
-   }
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407447`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- eddie
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- python313Packages.pythonnet
+- python313Packages.pythonnet.dist
+
+  :x: 8 packages failed to build:
+
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
+
+  :white_check_mark: 202 packages built:
+
+- ArchiSteamFarm
+- alcom
+- alttpr-opentracker
+- am2rlauncher
+- audiothekar
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- avalonia-ilspy
+- avdump3
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- bililiverecorder
+- blendfarm
+- bms-to-osu
+- boogie (dotnetPackages.Boogie)
+- bs-manager
+- btcpayserver
+- btcpayserver-altcoins
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- cavalier
+- celeste64
+- certdump
+- clps2c-compiler
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- docfx
+- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
+- dotnet-aspnetcore.man (dotnet-aspnetcore_8.man, dotnetCorePackages.aspnetcore_8_0.man, dotnetCorePackages.dotnet_8.aspnetcore.man)
+- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
+- dotnet-aspnetcore_9.man (dotnetCorePackages.aspnetcore_9_0.man, dotnetCorePackages.dotnet_9.aspnetcore.man)
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
+- dotnet-runtime.man (dotnet-runtime_8.man, dotnetCorePackages.dotnet_8.runtime.man, dotnetCorePackages.runtime_8_0.man)
+- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
+- dotnet-runtime_9.man (dotnetCorePackages.dotnet_9.runtime.man, dotnetCorePackages.runtime_9_0.man)
+- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_2xx)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
+- dotnetCorePackages.sdk_8_0_1xx.man (dotnetCorePackages.dotnet_8.sdk.man)
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
+- dotnetCorePackages.sdk_9_0_1xx.man (dotnetCorePackages.dotnet_9.sdk.man)
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_1xx-bin)
+- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_8_0_3xx
+- dotnetCorePackages.sdk_8_0_3xx-bin
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_3xx-bin)
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- dotnetCorePackages.sdk_9_0_2xx-bin
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_4.godot-mono, godot_4-mono, godot_4_4-mono)
+- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_4.godot-mono.debug, godot_4-mono.debug, godot_4_4-mono.debug)
+- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_4.godot-mono.man, godot_4-mono.man, godot_4_4-mono.man)
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godotPackages.export-template-mono (godotPackages_4.export-template-mono, godotPackages_4_4.export-template-mono)
+- godotPackages.export-template-mono.debug (godotPackages_4.export-template-mono.debug, godotPackages_4_4.export-template-mono.debug)
+- godotPackages_4_3.export-template-mono
+- godotPackages_4_3.export-template-mono.debug
+- godot_4_3-mono (godotPackages_4_3.godot-mono)
+- godot_4_3-mono.debug (godotPackages_4_3.godot-mono.debug)
+- godot_4_3-mono.man (godotPackages_4_3.godot-mono.man)
+- grayjay
+- ilspycmd
+- imewlconverter
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.clion
+- jetbrains.rider
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- liborbispkg-pkgtool
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mesen
+- min-ed-launcher
+- mqttmultimeter
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- naps2
+- nbxplorer
+- netcoredbg
+- nexusmods-app
+- nexusmods-app-unfree
+- obj2tiles
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- patchcil
+- pbm
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- pupdate
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python313Packages.bump-my-version
+- python313Packages.bump-my-version.dist
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist
+- qbittorrent-cli
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-unstable
+- retrospy
+- rockstarlang
+- roslyn-ls
+- ryubing
+- ryujinx
+- rzls
+- scarab
+- seq-cli
+- skeditor
+- slskd
+- smtp4dev
+- sonarr
+- sourcegit
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.nuget-deps.derivation
+- tests.dotnet.nuget-deps.json-file
+- tests.dotnet.nuget-deps.list
+- tests.dotnet.nuget-deps.nix-file
+- tests.dotnet.nuget-deps.null
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tests.writers.simple.fsharpNoNugetDeps
+- tone
+- torrentstream
+- upgrade-assistant
+- v2rayn
+- vrcadvert
+- vrcx
+- vscode-extensions.ms-azuretools.vscode-bicep
+- whisparr
+- windmill
+- wiseunpacker
+- xivlauncher
+- yafc-ce

@@ -1,19 +1,32 @@
-From: "jpaju" <jpaju@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.5.2 -> 1.5.3
-Date: Thu, 15 May 2025 14:15:32 +0000
-Message-ID: <406997.r2843870938@nixpkgs.nixlore.dev>
-In-Reply-To: <406997@nixpkgs.nixlore.dev>
-References: <406997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harbor-cli: 0.0.5 -> 0.0.6
+Date: Thu, 15 May 2025 14:16:27 +0000
+Message-ID: <406842.r2843874530@nixpkgs.nixlore.dev>
+In-Reply-To: <406842@nixpkgs.nixlore.dev>
+References: <406842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406997#pullrequestreview-2843870938
-X-GitHub-Login: jpaju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406842#pullrequestreview-2843874530
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks 🙏🏼
+I don't have an account but I can build and run it locally.
 
-Reviewed-by: jpaju <jpaju@users.noreply.github.com>
+I noticed:
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-406842]$ harbor version
+Version:      0.0.6
+Go version:   
+Git commit:   
+Built:        
+OS/Arch:      linux/amd64
+```
+
+would be nice if we could make this show something useful. But not sure if it's worth to patch something in an early stage project like this.
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>

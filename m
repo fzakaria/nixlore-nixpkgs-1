@@ -1,15 +1,40 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: deprecate zotero_7 alias
-Date: Thu, 15 May 2025 10:07:33 +0000
-Message-ID: <407297.c2883277189@nixpkgs.nixlore.dev>
-In-Reply-To: <407297@nixpkgs.nixlore.dev>
-References: <407297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: change alias zotero_7 to refer to zotero, not zotero-beta
+Date: Thu, 15 May 2025 10:08:25 +0000
+Message-ID: <407313.c2883279377@nixpkgs.nixlore.dev>
+In-Reply-To: <407313@nixpkgs.nixlore.dev>
+References: <407313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407297#issuecomment-2883277189
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407313#issuecomment-2883279377
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made a PR with commit  [bf259bc](https://github.com/NixOS/nixpkgs/pull/407297/commits/bf259bc8ec0fb07246b731ab44a3ef8f62e5a7c5), this PR could be merged after that one without any problems (I think).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407313`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zotero_7
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zotero_7
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zotero_7

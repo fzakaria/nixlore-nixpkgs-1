@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-bootstrap-tools-cross: add riscv64-unknown-linux-musl
-Date: Thu, 15 May 2025 12:44:58 +0000
-Message-ID: <406996.merged.1747313098@nixpkgs.nixlore.dev>
-In-Reply-To: <406996@nixpkgs.nixlore.dev>
-References: <406996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/meson: set crt-static for rustc
+Date: Thu, 15 May 2025 12:45:12 +0000
+Message-ID: <406966.c2883689424@nixpkgs.nixlore.dev>
+In-Reply-To: <406966@nixpkgs.nixlore.dev>
+References: <406966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406996
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406966#issuecomment-2883689424
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d14281d913000f937e6d0b493c1b6f905c32708.
+Successfully created backport PR for `staging-25.05`:
+- #407345

@@ -1,27 +1,22 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
-Date: Thu, 15 May 2025 17:49:19 +0000
-Message-ID: <402399.rc2091697113@nixpkgs.nixlore.dev>
-In-Reply-To: <402399.rc2091554465@nixpkgs.nixlore.dev>
-References: <402399@nixpkgs.nixlore.dev> <402399.rc2091554465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] keymapp: 1.3.6 -> 1.3.7; add darwin platform
+Date: Thu, 15 May 2025 20:58:30 +0000
+Message-ID: <402237.r2844958733@nixpkgs.nixlore.dev>
+In-Reply-To: <402237@nixpkgs.nixlore.dev>
+References: <402237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#discussion_r2091697113
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402237#pullrequestreview-2844958733
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
-> @@ -138,20 +154,11 @@ in
-> [...]
-> -              --set-default 'DIRENV_CONFIG' '/etc/direnv'
-> -            rm -rf "$out/share/fish"
-> -          '';
-> -        })
-> +        cfg.finalPackage
->        ];
->  
-> +      variables.DIRENV_CONFIG = "/etc/direnv";
+Approved.
 
-Right, I only had the HM module enabled, not the nixos one. Testing this PR on my machine now.
+diff lgtm i guess.
+
+we could also ask zsa support, if its a doable thing for them to provide versions for dmg images too.
+I asked that for the linux version also, when i packaged the linux version here.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

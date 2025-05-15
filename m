@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vencord: 1.12.0 -> 1.12.1
-Date: Thu, 15 May 2025 06:00:26 +0000
-Message-ID: <407166.merged.1747288826@nixpkgs.nixlore.dev>
-In-Reply-To: <407166@nixpkgs.nixlore.dev>
-References: <407166@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: deadd-notification-center
+Date: Thu, 15 May 2025 06:01:09 +0000
+Message-ID: <407249.c2882649248@nixpkgs.nixlore.dev>
+In-Reply-To: <407249@nixpkgs.nixlore.dev>
+References: <407249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407166
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407249#issuecomment-2882649248
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4ddeaa37bb046707a06af839ae72b867cf7d58e0.
+FYI the package ConfigFile is apparently broken and Deadd depends upon it, so there's not much I can do...

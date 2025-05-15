@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: deprecate zotero_7 alias
-Date: Thu, 15 May 2025 18:24:36 +0000
-Message-ID: <407297.rc2091748713@nixpkgs.nixlore.dev>
-In-Reply-To: <407297.rc2091704390@nixpkgs.nixlore.dev>
-References: <407297@nixpkgs.nixlore.dev> <407297.rc2091704390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
+Date: Thu, 15 May 2025 18:25:24 +0000
+Message-ID: <407418.c2884713351@nixpkgs.nixlore.dev>
+In-Reply-To: <407418@nixpkgs.nixlore.dev>
+References: <407418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407297#discussion_r2091748713
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418#issuecomment-2884713351
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2050,6 +2050,7 @@ mapAliases {
->    zinc = zincsearch; # Added 2023-05-28
->    zk-shell = throw "zk-shell has been removed as it was broken and unmaintained"; # Added 2024-08-10
->    zkg = throw "'zkg' has been replaced by 'zeek'";
-> +  zotero_7 = throw "'zotero_7' has been renamed to/replaced by 'zotero'"; # Added 2025-05-15
-
-The `aliases.nix` is cleaned up regularly.
+cc @fabaff

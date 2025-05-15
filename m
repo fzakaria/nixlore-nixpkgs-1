@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish76: drop
-Date: Thu, 15 May 2025 08:58:00 +0000
-Message-ID: <407274.merged.1747299480@nixpkgs.nixlore.dev>
-In-Reply-To: <407274@nixpkgs.nixlore.dev>
-References: <407274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: 2.3.0 -> 2.3.1
+Date: Thu, 15 May 2025 08:59:11 +0000
+Message-ID: <407299.r2842867813@nixpkgs.nixlore.dev>
+In-Reply-To: <407299@nixpkgs.nixlore.dev>
+References: <407299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407274
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407299#pullrequestreview-2842867813
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7b6b1ea1abb5f0b630bd9a1765bdb99ae19c313.
+Approved.
+
+Briefly tested on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

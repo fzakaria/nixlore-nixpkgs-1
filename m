@@ -1,55 +1,49 @@
-From: "Nikita Pedorich" <pedorich.n@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit: use bashInteractive instead of which
-Date: Thu, 15 May 2025 14:41:31 +0000
-Message-ID: <407372.patch.b5d5f0b7a7c2@nixpkgs.nixlore.dev>
-In-Reply-To: <407372@nixpkgs.nixlore.dev>
-References: <407372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperswarm: 4.11.5 -> 4.11.7
+Date: Thu, 15 May 2025 14:41:59 +0000
+Message-ID: <407369.c2884079844@nixpkgs.nixlore.dev>
+In-Reply-To: <407369@nixpkgs.nixlore.dev>
+References: <407369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407372/commits/b5d5f0b7a7c271bc6efdeac8556410f1dbcee364
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407369#issuecomment-2884079844
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index bc307ee5d9ed..a58a3ee4c2be 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -36,7 +36,6 @@
-   systemd,
-   udev,
-   xmlto,
--  which,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -67,7 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
-     python3Packages.setuptools
-     systemd
-     xmlto
--    which
-   ];
- 
-   buildInputs = [
-@@ -81,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     udev
-     python3Packages.pygobject3
-     python3Packages.pip
-+    bashInteractive
-   ];
- 
-   postPatch = ''
-@@ -99,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'const char *cockpit_config_dirs[] = { PACKAGE_SYSCONF_DIR' 'const char *cockpit_config_dirs[] = { "/etc"'
- 
-     substituteInPlace src/**/*.c \
--      --replace '"/bin/sh"' "\"$(which sh)\""
-+      --replace-quiet "/bin/sh" "${lib.getExe bashInteractive}"
- 
-     # instruct users with problems to create a nixpkgs issue instead of nagging upstream directly
-     substituteInPlace configure.ac \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 407369`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/15047532212
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyperswarm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyperswarm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hyperswarm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hyperswarm

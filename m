@@ -1,27 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Feat/build deno package
-Date: Thu, 15 May 2025 20:03:19 +0000
-Message-ID: <407434.rc2091880547@nixpkgs.nixlore.dev>
-In-Reply-To: <407434.patch.32a9eaae701b@nixpkgs.nixlore.dev>
-References: <407434@nixpkgs.nixlore.dev> <407434.patch.32a9eaae701b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
+Date: Thu, 15 May 2025 20:03:23 +0000
+Message-ID: <407423.rc2091880634@nixpkgs.nixlore.dev>
+In-Reply-To: <407423.rc2091871204@nixpkgs.nixlore.dev>
+References: <407423@nixpkgs.nixlore.dev> <407423.rc2091871204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434#discussion_r2091880547
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2091880634
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -871,6 +871,251 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/twomemo/default.nix b/pkgs/development/python-modules/twomemo/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +* `denoInstallFlags`: Flags passed to `deno install`.
-> +Defaults to `[ "--allow-scripts" "--frozen" ]` for `buildDenoDeps`
-> +and `[ "--allow-scripts" "--frozen" "--cached-only" ]` for `buildDenoPackage`
+> +  ];
 > +
-> +#### Private registries {#javascript-buildDenoPackage-private-registries}
-> +There are currently 2 options, which enable the use of private registries in a `buildDenoPackage` derivation.
-> +
-> +**`denoDepsImpureEnvVars`**:
+> +  meta = {
+> +    description = "Backend implementation of the urn:xmpp:omemo:2 namespace for python-omemo";
+> +    homepage = "https://github.com/Syndace/python-twomemo";
+> +    changelog = "https://github.com/Syndace/python-twomemo/blob/v${version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    teams = with lib.teams; [ ngi ];
 
-Please use definition lists for documenting arguments
+Yes. It's part of a [migration from ngipkgs to nixpkgs](https://github.com/ngi-nix/ngipkgs/issues)

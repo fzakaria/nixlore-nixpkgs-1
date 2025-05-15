@@ -1,51 +1,98 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.unsloth: 2025.4.1 -> 2025.5.9
-Date: Thu, 15 May 2025 18:40:49 +0000
-Message-ID: <407424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.unsloth-zoo: 2025.4.1 -> 2025.5.11
+Date: Thu, 15 May 2025 18:40:50 +0000
+Message-ID: <407424.patch.3ef7fc315455@nixpkgs.nixlore.dev>
+In-Reply-To: <407424@nixpkgs.nixlore.dev>
+References: <407424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407424/commits/3ef7fc3154555c1bca06f2e7ed3909228721b968
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blog notes: https://unsloth.ai/blog/tts
-
-> You can now train Text-to-Speech (TTS) models in Unsloth! Fine-tuning TTS models enables them to adapt to your specific dataset, use case, or desired vocal style and tone. The goal is to customize these models for tasks such as voice cloning, speaking style adaptation, tone modulation, multilingual support, and other specialized applications.
-
-Updated `unsloth` and `unsloth-zoo`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/unsloth-zoo/default.nix       |  7 +++++--
+ .../unsloth-zoo/dont-require-unsloth.patch       | 16 ++++++++++++++--
+ 2 files changed, 19 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407424
-base-commit: 642aca4199e417dd83ffcfff6f8394e735577219
+diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
+index 163361671cae..16dc99b9c96a 100644
+--- a/pkgs/development/python-modules/unsloth-zoo/default.nix
++++ b/pkgs/development/python-modules/unsloth-zoo/default.nix
+@@ -13,6 +13,7 @@
+   datasets,
+   hf-transfer,
+   huggingface-hub,
++  msgspec,
+   packaging,
+   peft,
+   psutil,
+@@ -26,14 +27,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "unsloth-zoo";
+-  version = "2025.4.1";
++  version = "2025.5.11";
+   pyproject = true;
+ 
+   # no tags on GitHub
+   src = fetchPypi {
+     pname = "unsloth_zoo";
+     inherit version;
+-    hash = "sha256-mRs/NMCNJWT52S7mtbQI332IQR6+/IaL29XmtMOz3fE=";
++    hash = "sha256-QRKcFkNlr7pICEy3il+za6hDYjvsSxHIBM6VaB1c5mk=";
+   };
+ 
+   # pyproject.toml requires an obsolete version of protobuf,
+@@ -41,6 +42,7 @@ buildPythonPackage rec {
+   # Upstream issue: https://github.com/unslothai/unsloth-zoo/pull/68
+   pythonRelaxDeps = [
+     "protobuf"
++    "transformers"
+   ];
+ 
+   patches = [
+@@ -59,6 +61,7 @@ buildPythonPackage rec {
+     datasets
+     hf-transfer
+     huggingface-hub
++    msgspec
+     packaging
+     peft
+     psutil
+diff --git a/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch b/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
+index 6c06b8537115..4d4bdb13a05c 100644
+--- a/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
++++ b/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
+@@ -1,8 +1,9 @@
+ diff --git a/unsloth_zoo/__init__.py b/unsloth_zoo/__init__.py
++index a629854..06014b1 100644
+ --- a/unsloth_zoo/__init__.py
+ +++ b/unsloth_zoo/__init__.py
+-@@ -17,14 +17,10 @@
+- __version__ = "2025.3.17"
++@@ -17,8 +17,6 @@
++ __version__ = "2025.5.11"
+  
+  from importlib.util import find_spec
+ -if find_spec("unsloth") is None:
+@@ -10,6 +11,17 @@ diff --git a/unsloth_zoo/__init__.py b/unsloth_zoo/__init__.py
+  pass
+  del find_spec
+  
++@@ -28,13 +26,14 @@ def get_device_type():
++         return "cuda"
++     elif hasattr(torch, "xpu") and torch.xpu.is_available():
++         return "xpu"
+++    else:
+++        # Allow import during tests
+++        return None
++     raise NotImplementedError("Unsloth currently only works on NVIDIA GPUs and Intel GPUs.")
++ pass
++ DEVICE_TYPE : str = get_device_type()
++ 
+  import os
+ -if not ("UNSLOTH_IS_PRESENT" in os.environ):
+ -    raise ImportError("Please install Unsloth via `pip install unsloth`!")

@@ -1,15 +1,26 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "supinie" <supinie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: deprecate zotero_7 alias
-Date: Thu, 15 May 2025 10:22:39 +0000
-Message-ID: <407297.c2883319799@nixpkgs.nixlore.dev>
-In-Reply-To: <407297@nixpkgs.nixlore.dev>
-References: <407297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-05-13 -> 0-unstable-2025-05-15
+Date: Thu, 15 May 2025 10:23:03 +0000
+Message-ID: <407276.c2883320832@nixpkgs.nixlore.dev>
+In-Reply-To: <407276@nixpkgs.nixlore.dev>
+References: <407276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407297#issuecomment-2883319799
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407276#issuecomment-2883320832
+X-GitHub-Login: supinie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against bbb51e93e6394a8cf113634e5d43983caf4934b4
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407276`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- servo

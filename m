@@ -1,30 +1,21 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "zoenglinghou" <zoenglinghou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brscan5: remove deprecated SYSFS udev rule
-Date: Thu, 15 May 2025 11:19:47 +0000
-Message-ID: <332311.r2843306682@nixpkgs.nixlore.dev>
-In-Reply-To: <332311@nixpkgs.nixlore.dev>
-References: <332311@nixpkgs.nixlore.dev>
+Subject: Re: brscan5's udev rule contains deprecated key "SYSFS"
+Date: Thu, 15 May 2025 16:07:31 +0000
+Message-ID: <332307.c2884363315@nixpkgs.nixlore.dev>
+In-Reply-To: <332307@nixpkgs.nixlore.dev>
+References: <332307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332311#pullrequestreview-2843306682
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332307#issuecomment-2884363315
+X-GitHub-Login: zoenglinghou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 332311`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brscan5
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+In the latest `nixos-unstable`, the `udev` rules builder verifies the rules w/ `udevadm`, and it causes the build to fail
+```
+       > Checking that all programs called by absolute paths in udev rules exist... OK
+       > Verifying udev rules using udevadm verify...
+       > /nix/store/r04cgapxy0xhwjfbvmw7rxzvc5rm1yzn-udev-rules/49-brother-mfp-brscan5-1.0.2-2.rules:17 Invalid key 'SYSFS'.
+       > /nix/store/r04cgapxy0xhwjfbvmw7rxzvc5rm1yzn-udev-rules/49-brother-mfp-brscan5-1.0.2-2.rules: udev rules check failed.
+```

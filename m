@@ -1,20 +1,25 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: 0.10.2 -> 0.10.3
-Date: Thu, 15 May 2025 15:25:04 +0000
-Message-ID: <406671.r2844163890@nixpkgs.nixlore.dev>
-In-Reply-To: <406671@nixpkgs.nixlore.dev>
-References: <406671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/eval/release-checks: init
+Date: Thu, 15 May 2025 15:30:40 +0000
+Message-ID: <406825.rc2091463486@nixpkgs.nixlore.dev>
+In-Reply-To: <406825.rc2090371630@nixpkgs.nixlore.dev>
+References: <406825@nixpkgs.nixlore.dev> <406825.rc2090371630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406671#pullrequestreview-2844163890
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406825#discussion_r2091463486
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -58,11 +58,13 @@ jobs:
+>              --arg chunkSize 10000
+>            # If it uses too much memory, slightly decrease chunkSize
+>  
+> +          nix-store --export "$(readlink result)" | gzip -n -9 > eval.nar.gz
+> +
 
-Built with nixpkgs-review and starts just fine, I can browse.
-But if I want to start from the nixpkgs-review shell I have to add `--no-sandbox` (https://github.com/Mic92/nixpkgs-review/issues/245)
+You’re right that this could be done with plaintext files just fine, but then we’d lose being able to encode/uphold that we want two eval results from the same Nixpkgs checkout (just with different path names) — of course, there would never be a mismatch, but it’s a useful property to have especially when running locally.
 
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+Sorry, this is… hard to explain for sure.

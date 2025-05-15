@@ -1,33 +1,15 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] doc/rl-2505: re-introduce note about __structuredAttrs & python
-Date: Thu, 15 May 2025 20:14:42 +0000
-Message-ID: <407453.patch.59b2dd24961f@nixpkgs.nixlore.dev>
-In-Reply-To: <407453@nixpkgs.nixlore.dev>
-References: <407453@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ollama_0.6.7_=E2=86=92_0.6.8?=
+Date: Thu, 15 May 2025 20:14:48 +0000
+Message-ID: <407410.closed.1747340088@nixpkgs.nixlore.dev>
+In-Reply-To: <407410@nixpkgs.nixlore.dev>
+References: <407410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407453/commits/59b2dd24961f2e016aa497f837d89961fe907f3f
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407410
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems this was accidentally removed in 8ae9309 instead of only being
-moved from the highlight section
----
- doc/release-notes/rl-2505.section.md | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index c5392f690139..ae591ca87f1c 100644
---- a/doc/release-notes/rl-2505.section.md
-+++ b/doc/release-notes/rl-2505.section.md
-@@ -454,6 +454,8 @@
- 
- - `gerbera` now has wavpack support.
- 
-+- `buildPythonPackage`, `buildPythonApplication` and the Python building setup hooks now support both `__structuredAttrs = true` and `__structuredAttrs = false`.
-+
- - `buildGoModule` now supports a self-referencing `finalAttrs:` parameter
-   containing the final arguments including overrides.
-   This allows packaging configuration to be overridden in a consistent manner by
+Closed.

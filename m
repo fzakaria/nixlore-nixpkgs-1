@@ -1,27 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/eval: add darwin support
-Date: Thu, 15 May 2025 03:05:17 +0000
-Message-ID: <406307.rc2090113876@nixpkgs.nixlore.dev>
-In-Reply-To: <406307.patch.8d49a2fb2196@nixpkgs.nixlore.dev>
-References: <406307@nixpkgs.nixlore.dev> <406307.patch.8d49a2fb2196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netease-cloud-music-gtk: 2.5.0 -> 2.5.2
+Date: Thu, 15 May 2025 04:03:06 +0000
+Message-ID: <406348.c2882173736@nixpkgs.nixlore.dev>
+In-Reply-To: <406348@nixpkgs.nixlore.dev>
+References: <406348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406307#discussion_r2090113876
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406348#issuecomment-2882173736
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-> @@ -74,6 +82,28 @@ let
-> [...]
-> +            # will at least guarantee that the iteration
-> +            # will be stopped.
-> +            #
-> +            # (Yes, technically we can just keep the `kill`
-> +            # command so that xargs dies and then the pending
-> +            # chunks will finish, but I'd rather just do this
-> +            # if it's going to have the same effect anyways.)
-> +            exit 255
+> Did we ever ask upstream why they removed the lock file in [gmg137/netease-cloud-music-gtk@742e39e](https://github.com/gmg137/netease-cloud-music-gtk/commit/742e39e1eddbfe92445461656bb404de810ec51c)?
 
-Maybe there is a way to get this to work if there's a way to get the parent's process group ID? Not sure.
+Yes, they refused to add lockfile 4 years ago https://github.com/gmg137/netease-cloud-music-gtk/issues/118

@@ -1,61 +1,45 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geolite-legacy: add updateScript
-Date: Thu, 15 May 2025 07:00:07 +0000
-Message-ID: <407267.patch.b5ca9bcd757b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] geolite-legacy: 20240720 -> 20250129
+Date: Thu, 15 May 2025 07:00:08 +0000
+Message-ID: <407267.patch.8025c0e6f8cc@nixpkgs.nixlore.dev>
 In-Reply-To: <407267@nixpkgs.nixlore.dev>
 References: <407267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407267/commits/b5ca9bcd757b37879ac894811367197f1a7dfcda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407267/commits/8025c0e6f8cc897592644d832cb7ff1b7cb5ffb6
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/geolite-legacy/package.nix | 25 ++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/by-name/ge/geolite-legacy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ge/geolite-legacy/package.nix b/pkgs/by-name/ge/geolite-legacy/package.nix
-index 6cbf620388d9..b0dedfb01c08 100644
+index b0dedfb01c08..eb12e7e498d7 100644
 --- a/pkgs/by-name/ge/geolite-legacy/package.nix
 +++ b/pkgs/by-name/ge/geolite-legacy/package.nix
-@@ -3,6 +3,9 @@
-   stdenv,
-   fetchzip,
-   zstd,
-+  writeShellApplication,
-+  common-updater-scripts,
-+  pcre2,
- }:
+@@ -10,19 +10,19 @@
  
  stdenv.mkDerivation rec {
-@@ -30,6 +33,28 @@ stdenv.mkDerivation rec {
-     cp ${extra}/usr/share/GeoIP/*.dat $out/share/GeoIP
-   '';
+   pname = "geolite-legacy";
+-  version = "20240720";
++  version = "20250129";
  
-+  passthru = {
-+    updateScript = lib.getExe (writeShellApplication {
-+      name = "update-geolite-legacy";
-+      runtimeInputs = [
-+        common-updater-scripts
-+        pcre2
-+      ];
-+      text = ''
-+        url=https://archive.archlinux.org/packages/g/geoip-database/
-+
-+        version=$(list-directory-versions --pname geoip-database --url $url |
-+                  pcre2grep -o1 '^(\d{8})-1-any\.pkg\.tar\.zst$' |
-+                  sort -n |
-+                  tail -1)
-+
-+        for key in geoip extra; do
-+            update-source-version "$UPDATE_NIX_ATTR_PATH" "$version" --source-key=$key --ignore-same-version
-+        done
-+      '';
-+    });
-+  };
-+
-   meta = {
-     description = "GeoLite Legacy IP geolocation databases";
-     homepage = "https://mailfud.org/geoip-legacy/";
+   # We use Arch Linux package as a snapshot, because upstream database is updated in-place.
+   geoip = fetchzip {
+     url = "https://archive.archlinux.org/packages/g/geoip-database/geoip-database-${version}-1-any.pkg.tar.zst";
+-    hash = "sha256-9rPp1Lu6Q4+Cb4N4e/ezHacpLuUwbGQefEPuSrH8O6o=";
++    hash = "sha256-/aT/ndml7a3P9/1CM3KhB4/L+F0CDHpHj/NnKWOv2G0=";
+     nativeBuildInputs = [ zstd ];
+     stripRoot = false;
+   };
+ 
+   extra = fetchzip {
+     url = "https://archive.archlinux.org/packages/g/geoip-database-extra/geoip-database-extra-${version}-1-any.pkg.tar.zst";
+-    hash = "sha256-sb06yszstKalc+b9rSuStRuY3YRebAL1Q4jEJkbGiMI=";
++    hash = "sha256-qFJKeLEWag5Wvzye5heDs79ai0pkJndmZgS8Ip5T3G4=";
+     nativeBuildInputs = [ zstd ];
+     stripRoot = false;
+   };

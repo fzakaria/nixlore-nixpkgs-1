@@ -1,19 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc-arm-embedded: fix hardcoded library paths on x86_64-darwin
-Date: Thu, 15 May 2025 07:34:53 +0000
-Message-ID: <407272.c2882856009@nixpkgs.nixlore.dev>
-In-Reply-To: <407272@nixpkgs.nixlore.dev>
-References: <407272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish76: drop
+Date: Thu, 15 May 2025 07:35:10 +0000
+Message-ID: <407274.c2882856701@nixpkgs.nixlore.dev>
+In-Reply-To: <407274@nixpkgs.nixlore.dev>
+References: <407274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407272#issuecomment-2882856009
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407274#issuecomment-2882856701
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407272`
+Hold up. Why are we dropping that? Isn't EOL in like 4 months

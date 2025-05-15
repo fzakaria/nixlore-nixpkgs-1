@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftk: use minimal jre
-Date: Thu, 15 May 2025 19:50:57 +0000
-Message-ID: <407442.c2884903629@nixpkgs.nixlore.dev>
-In-Reply-To: <407442@nixpkgs.nixlore.dev>
-References: <407442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
+Date: Thu, 15 May 2025 19:51:46 +0000
+Message-ID: <407423.rc2091865542@nixpkgs.nixlore.dev>
+In-Reply-To: <407423.patch.5ad9000aba60@nixpkgs.nixlore.dev>
+References: <407423@nixpkgs.nixlore.dev> <407423.patch.5ad9000aba60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407442#issuecomment-2884903629
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2091865542
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tests run: 11, Failures: 8, Errors: 0, Skipped: 0, Time elapsed: 1.366 sec
+> diff --git a/pkgs/development/python-modules/omemo/default.nix b/pkgs/development/python-modules/omemo/default.nix
 
-I wouldn't say that all tests passed, quite a few could not be run.
+Add `pytestCheckHook` to `nativeCheckInputs`.

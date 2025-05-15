@@ -1,27 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memos: 0.13.2 -> 0.24.2, move to by-name, adopt
-Date: Thu, 15 May 2025 17:54:32 +0000
-Message-ID: <405121.rc2091704909@nixpkgs.nixlore.dev>
-In-Reply-To: <405121.rc2091507315@nixpkgs.nixlore.dev>
-References: <405121@nixpkgs.nixlore.dev> <405121.rc2091507315@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.llama-index: fails to build on master
+Date: Thu, 15 May 2025 18:24:50 +0000
+Message-ID: <405231.c2884711837@nixpkgs.nixlore.dev>
+In-Reply-To: <405231@nixpkgs.nixlore.dev>
+References: <405231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405121#discussion_r2091704909
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405231#issuecomment-2884711837
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    inherit version src;
-> +    pnpmDeps = pnpm.fetchDeps {
-> +      inherit (finalAttrs) pname version src;
-> +      sourceRoot = "${finalAttrs.src.name}/web";
-> +      hash = "sha256-lopCa7F/foZ42cAwCxE+TWAnglTZg8jY8eRWmeck/W8=";
-> +    };
-> +    pnpmRoot = "web";
-> +    nativeBuildInputs = with pkgs; [
+The issue was not fixed since the dependency was not added to `llama-parse`, the dependency of `llama-index` that failed.
 
-woah, i am surprised i even added that
+I fix it in https://github.com/NixOS/nixpkgs/pull/407418

@@ -1,43 +1,26 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uv: 0.7.3 -> 0.7.4
-Date: Thu, 15 May 2025 18:09:20 +0000
-Message-ID: <407414.patch.a880c7950f71@nixpkgs.nixlore.dev>
-In-Reply-To: <407414@nixpkgs.nixlore.dev>
-References: <407414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: deprecate zotero_7 alias
+Date: Thu, 15 May 2025 18:11:13 +0000
+Message-ID: <407297.rc2091729721@nixpkgs.nixlore.dev>
+In-Reply-To: <407297.rc2091704390@nixpkgs.nixlore.dev>
+References: <407297@nixpkgs.nixlore.dev> <407297.rc2091704390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407414/commits/a880c7950f714966e3ba016c794612ab624a03f9
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407297#discussion_r2091729721
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2050,6 +2050,7 @@ mapAliases {
+>    zinc = zincsearch; # Added 2023-05-28
+>    zk-shell = throw "zk-shell has been removed as it was broken and unmaintained"; # Added 2024-08-10
+>    zkg = throw "'zkg' has been replaced by 'zeek'";
+> +  zotero_7 = throw "'zotero_7' has been renamed to/replaced by 'zotero'"; # Added 2025-05-15
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index fcf1096769bf..c068002c920c 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -20,17 +20,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-8yQnBAAzt6kjg1F1AVdLX4z4at8+vCA4lcSclkzXXGw=";
-+    hash = "sha256-Lj+qznkYIO7tu12Db2k6hzfh02Ph+Nj6n6j7ncTbPXE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-kPJrVHFJcw3tHvLm0ddn4iBoBNK1MDDF0WNcqFfmA4o=";
-+  cargoHash = "sha256-awKbKDyU8r7pdPlce0a0mLavrfnvMssyf/VDD6LRm7Q=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+I feel like it is better to clean up unnecessary aliases. At some point `zotero_7` will point to zotero version 8 and this will have to be updated again. People installing `zotero_7` might wrongly assume that by installing this version, it will always point to zotero version 7 - when in fact that was never the intention.
+
+`zotero_7` is an artifact from when `zotero` was pointing to zotero version 6 and zotero version 7 was in beta. After `zotero` was updated to version 7 upstream `zotero_7` was renamed to `zotero_beta`. In hindsight, `zotero_7` should have been depracted back then already.
+
+In my eyes, this is only pushing back the inevitable and creates more confusion than anything else.

@@ -1,19 +1,26 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] catppuccin-plymouth: fix variant selection
-Date: Thu, 15 May 2025 18:20:51 +0000
-Message-ID: <407409.r2844632348@nixpkgs.nixlore.dev>
-In-Reply-To: <407409@nixpkgs.nixlore.dev>
-References: <407409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ploomber-extension: disable tests that fail on Darwin
+Date: Thu, 15 May 2025 18:22:22 +0000
+Message-ID: <407133.rc2091745353@nixpkgs.nixlore.dev>
+In-Reply-To: <407133.patch.43a0e341d08a@nixpkgs.nixlore.dev>
+References: <407133@nixpkgs.nixlore.dev> <407133.patch.43a0e341d08a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407409#pullrequestreview-2844632348
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407133#discussion_r2091745353
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/ploomber-extension/default.nix b/pkgs/development/python-modules/ploomber-extension/default.nix
+> @@ -40,12 +38,15 @@ buildPythonPackage rec {
+>      pytest-jupyter
+>    ];
+>  
+> +  # Tests fail on Darwin when sandboxed
+> +  doCheck = !stdenv.isDarwin;
 
-Hi @palumbou, thanks for contributing to nixpkgs!
-
-Please make sure you read [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), especially the section on formatting your code.
+```suggestion
+  doCheck = !stdenv.buildPlatform.isDarwin;
+```
+otherwise it will be changed by treewide PRs like https://github.com/NixOS/nixpkgs/pull/341407 or https://github.com/NixOS/nixpkgs/pull/386584

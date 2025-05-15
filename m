@@ -1,26 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.aioimaplib: disable flaky test
-Date: Thu, 15 May 2025 20:10:17 +0000
-Message-ID: <405980.rc2091889020@nixpkgs.nixlore.dev>
-In-Reply-To: <405980.patch.bff2027933a7@nixpkgs.nixlore.dev>
-References: <405980@nixpkgs.nixlore.dev> <405980.patch.bff2027933a7@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 20:15:09 +0000
+Message-ID: <405980.c2884953826@nixpkgs.nixlore.dev>
+In-Reply-To: <405980@nixpkgs.nixlore.dev>
+References: <405980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405980#discussion_r2091889020
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405980#issuecomment-2884953826
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
-> @@ -17,10 +17,8 @@ buildPythonPackage rec {
->    version = "2.0.1";
->    pyproject = true;
->  
-> -  disabled = pythonOlder "3.9";
-> -
->    src = fetchFromGitHub {
-> -    owner = "bamthomas";
-> +    owner = "iroco-co";
+## `nixpkgs-review` result
 
-This change should go in a separate commit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405980`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aioimaplib
+- python312Packages.aioimaplib.dist
+- python313Packages.aioimaplib
+- python313Packages.aioimaplib.dist

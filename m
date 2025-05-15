@@ -1,24 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/image/repart: Use own assertions / warnings.
-Date: Thu, 15 May 2025 08:28:24 +0000
-Message-ID: <406940.r2842764576@nixpkgs.nixlore.dev>
-In-Reply-To: <406940@nixpkgs.nixlore.dev>
-References: <406940@nixpkgs.nixlore.dev>
+Subject: Re: k3s: setting `prefer-bundled-bin` does not work
+Date: Thu, 15 May 2025 09:02:57 +0000
+Message-ID: <406570.c2883097066@nixpkgs.nixlore.dev>
+In-Reply-To: <406570@nixpkgs.nixlore.dev>
+References: <406570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406940#pullrequestreview-2842764576
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406570#issuecomment-2883097066
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> You don't have
-to use `toplevel` in a repart image, so its assertions / warnings
-would have been ignored in that case anyway. This way they're *always*
-checked when you build an image.
-
-I agree, this is very nice!
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+Good catch. I agree that `USAGE.md` is a good place to document this.

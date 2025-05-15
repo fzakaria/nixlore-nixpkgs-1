@@ -1,45 +1,158 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] micropython: fix cross
-Date: Thu, 15 May 2025 03:55:13 +0000
-Message-ID: <407238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] micropython: fix cross
+Date: Thu, 15 May 2025 03:55:14 +0000
+Message-ID: <407238.patch.c1c39904a2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <407238@nixpkgs.nixlore.dev>
+References: <407238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238/commits/c1c39904a2d678d7dccb71d2056d79025f1bcbfd
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../micropython/fix-cross-compilation.patch   | 31 +++++++++++++
+ .../mi/micropython/fix-mpy-cross-path.patch   | 13 ++++++
+ pkgs/by-name/mi/micropython/package.nix       | 46 ++++++++++++++++++-
+ 3 files changed, 89 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/mi/micropython/fix-cross-compilation.patch
+ create mode 100644 pkgs/by-name/mi/micropython/fix-mpy-cross-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407238
-base-commit: 2ab9850a46051d5f26077d9a12313378367a89c2
+diff --git a/pkgs/by-name/mi/micropython/fix-cross-compilation.patch b/pkgs/by-name/mi/micropython/fix-cross-compilation.patch
+new file mode 100644
+index 000000000000..cfbae1de1c3c
+--- /dev/null
++++ b/pkgs/by-name/mi/micropython/fix-cross-compilation.patch
+@@ -0,0 +1,31 @@
++--- a/ports/unix/Makefile
+++++ b/ports/unix/Makefile
++@@ -31,7 +31,7 @@
++ QSTR_GLOBAL_DEPENDENCIES += $(VARIANT_DIR)/mpconfigvariant.h
++ 
++ # OS name, for simple autoconfig
++-UNAME_S := $(shell uname -s)
+++UNAME_S := @UNAME_S@
++ 
++ # include py core make definitions
++ include $(TOP)/py/py.mk
++@@ -151,7 +151,7 @@
++ # If the variant enables it, enable modbluetooth.
++ ifeq ($(MICROPY_PY_BLUETOOTH),1)
++ ifeq ($(MICROPY_BLUETOOTH_BTSTACK),1)
++-HAVE_LIBUSB := $(shell (which pkg-config > /dev/null && pkg-config --exists libusb-1.0) 2>/dev/null && echo '1')
+++HAVE_LIBUSB := $(shell (which @PKG_CONFIG@ > /dev/null && @PKG_CONFIG@ --exists libusb-1.0) 2>/dev/null && echo '1')
++ 
++ # Figure out which BTstack transport to use.
++ ifeq ($(HAVE_LIBUSB),1)
++@@ -180,8 +180,8 @@
++  endif
++ else
++ # Use system version of libffi.
++-LIBFFI_CFLAGS := $(shell pkg-config --cflags libffi)
++-LIBFFI_LDFLAGS := $(shell pkg-config --libs libffi)
+++LIBFFI_CFLAGS := $(shell @PKG_CONFIG@ --cflags libffi)
+++LIBFFI_LDFLAGS := $(shell @PKG_CONFIG@ --libs libffi)
++ endif
++ 
++ ifeq ($(UNAME_S),Linux)
+diff --git a/pkgs/by-name/mi/micropython/fix-mpy-cross-path.patch b/pkgs/by-name/mi/micropython/fix-mpy-cross-path.patch
+new file mode 100644
+index 000000000000..a69b021c7062
+--- /dev/null
++++ b/pkgs/by-name/mi/micropython/fix-mpy-cross-path.patch
+@@ -0,0 +1,13 @@
++--- a/mpy-cross/mpy_cross/__init__.py
+++++ b/mpy-cross/mpy_cross/__init__.py
++@@ -61,6 +61,10 @@
++ def _find_mpy_cross_binary(mpy_cross):
++     if mpy_cross:
++         return mpy_cross
+++    # Check for MPY_CROSS environment variable first (for cross-compilation)
+++    env_mpy_cross = os.environ.get("MPY_CROSS")
+++    if env_mpy_cross:
+++        return env_mpy_cross
++     return os.path.abspath(os.path.join(os.path.dirname(__file__), "../build/mpy-cross"))
++ 
++ 
+diff --git a/pkgs/by-name/mi/micropython/package.nix b/pkgs/by-name/mi/micropython/package.nix
+index efb64c675551..dadd165c0785 100644
+--- a/pkgs/by-name/mi/micropython/package.nix
++++ b/pkgs/by-name/mi/micropython/package.nix
+@@ -7,6 +7,7 @@
+   python3,
+   libffi,
+   readline,
++  buildPackages,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -43,6 +44,33 @@ stdenv.mkDerivation rec {
+       extraPrefix = "lib/mbedtls/";
+       hash = "sha256-Sllp/iWWEhykMJ3HALw5KzR4ta22120Jcl51JZCkZE0=";
+     })
++    ./fix-cross-compilation.patch
++    ./fix-mpy-cross-path.patch
++  ];
++
++  postPatch = ''
++    # Fix cross-compilation by replacing uname and pkg-config
++    substituteInPlace ports/unix/Makefile \
++      --subst-var-by UNAME_S "${
++        {
++          "x86_64-linux" = "Linux";
++          "i686-linux" = "Linux";
++          "aarch64-linux" = "Linux";
++          "armv7l-linux" = "Linux";
++          "armv6l-linux" = "Linux";
++          "riscv64-linux" = "Linux";
++          "powerpc64le-linux" = "Linux";
++          "x86_64-darwin" = "Darwin";
++          "aarch64-darwin" = "Darwin";
++        }
++        .${stdenv.hostPlatform.system} or stdenv.hostPlatform.parsed.kernel.name
++      }" \
++      --subst-var-by PKG_CONFIG "${stdenv.cc.targetPrefix}pkg-config"
++  '';
++
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++    buildPackages.python3
+   ];
+ 
+   nativeBuildInputs = [
+@@ -58,8 +86,25 @@ stdenv.mkDerivation rec {
+   makeFlags = [
+     "-C"
+     "ports/unix"
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
++    # Workaround for false positive gcc warning in mbedtls on aarch64
++    "CFLAGS_EXTRA=-Wno-array-bounds"
+   ]; # also builds mpy-cross
+ 
++  # Build mpy-cross for the build platform first when cross-compiling
++  preBuild = ''
++    # Build mpy-cross for the build platform
++    make -C mpy-cross \
++      CC="${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc" \
++      CROSS_COMPILE=""
++  ''
++  + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
++    # Set MPY_CROSS environment variable for cross-compilation
++    export MPY_CROSS="$PWD/mpy-cross/build/mpy-cross"
++  '';
++
+   enableParallelBuilding = true;
+ 
+   doCheck = true;
+@@ -87,7 +132,6 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $out/bin
+     install -Dm755 ports/unix/build-standard/micropython -t $out/bin
+-    install -Dm755 mpy-cross/build/mpy-cross -t $out/bin
+     runHook postInstall
+   '';
+ 

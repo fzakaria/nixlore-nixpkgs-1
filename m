@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_14.apfs
-Date: Wed, 14 May 2025 19:23:12 +0000
-Message-ID: <394734.closed.1747250592@nixpkgs.nixlore.dev>
-In-Reply-To: <394734@nixpkgs.nixlore.dev>
-References: <394734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hddfancontrol: use attrset for config
+Date: Thu, 15 May 2025 17:35:48 +0000
+Message-ID: <394826.c2884584890@nixpkgs.nixlore.dev>
+In-Reply-To: <394826@nixpkgs.nixlore.dev>
+References: <394826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394734
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394826#issuecomment-2884584890
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval

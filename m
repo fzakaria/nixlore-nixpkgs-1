@@ -1,23 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pycxx: fix postInstall
-Date: Thu, 15 May 2025 15:24:22 +0000
-Message-ID: <406664.rc2091450281@nixpkgs.nixlore.dev>
-In-Reply-To: <406664.rc2091234178@nixpkgs.nixlore.dev>
-References: <406664@nixpkgs.nixlore.dev> <406664.rc2091234178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-casts: 0.10.2 -> 0.10.3
+Date: Thu, 15 May 2025 15:25:04 +0000
+Message-ID: <406671.r2844163890@nixpkgs.nixlore.dev>
+In-Reply-To: <406671@nixpkgs.nixlore.dev>
+References: <406671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406664#discussion_r2091450281
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406671#pullrequestreview-2844163890
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycxx/default.nix b/pkgs/development/python-modules/pycxx/default.nix
-> @@ -25,7 +25,7 @@ buildPythonPackage rec {
->  
->    postInstall = ''
->      mkdir -p $dev/include
-> -    mv $out/include/${python.libPrefix}*/CXX/ $dev/include/CXX/
-> +    mv $out/include/${python.libPrefix}*/cxx/ $dev/include/CXX/
+Approved.
 
-More specifically, https://github.com/pypa/setuptools/pull/4766.
+Built with nixpkgs-review and starts just fine, I can browse.
+But if I want to start from the nixpkgs-review shell I have to add `--no-sandbox` (https://github.com/Mic92/nixpkgs-review/issues/245)
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>

@@ -1,26 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "fullmetalsheep" <fullmetalsheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: accept posthog 4
-Date: Thu, 15 May 2025 20:27:38 +0000
-Message-ID: <407112.rc2091911521@nixpkgs.nixlore.dev>
-In-Reply-To: <407112.rc2091908543@nixpkgs.nixlore.dev>
-References: <407112@nixpkgs.nixlore.dev> <407112.rc2091908543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] posting: add fullmetalsheep to maintainers
+Date: Thu, 15 May 2025 20:28:52 +0000
+Message-ID: <407449.c2884980958@nixpkgs.nixlore.dev>
+In-Reply-To: <407449@nixpkgs.nixlore.dev>
+References: <407449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#discussion_r2091911521
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407449#issuecomment-2884980958
+X-GitHub-Login: fullmetalsheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
-> @@ -19,15 +19,17 @@ python3.pkgs.buildPythonApplication rec {
->    };
->  
->    pythonRelaxDeps = [
-> +    "posthog"
->      "textual"
->    ];
->  
->    nativeBuildInputs = with python3.pkgs; [
-
-Done
+Thank you, i've addressed the issues

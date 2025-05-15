@@ -1,18 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.omemo: init at 1.2.0, python3Packages.twomemo: init at 1.1.0, python3Packages.oldmemo: init at 1.1.0
-Date: Thu, 15 May 2025 20:06:50 +0000
-Message-ID: <407423.rc2091884641@nixpkgs.nixlore.dev>
-In-Reply-To: <407423.rc2091869239@nixpkgs.nixlore.dev>
-References: <407423@nixpkgs.nixlore.dev> <407423.rc2091869239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tftui: accept posthog 4
+Date: Thu, 15 May 2025 20:06:58 +0000
+Message-ID: <407112.rc2091884819@nixpkgs.nixlore.dev>
+In-Reply-To: <407112.patch.6174410ae7a3@nixpkgs.nixlore.dev>
+References: <407112@nixpkgs.nixlore.dev> <407112.patch.6174410ae7a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407423#discussion_r2091884641
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#discussion_r2091884819
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/twomemo/default.nix b/pkgs/development/python-modules/twomemo/default.nix
+> diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
+> @@ -19,15 +19,16 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>      "textual"
+>    ];
+>  
+> -  nativeBuildInputs = with python3.pkgs; [
+> +  nativeBuildInputs = with python3Packages; [
+>      makeWrapper
+>      poetry-core
+>    ];
 
-https://nixos.org/manual/nixpkgs/unstable/#python-optional-dependencies
-https://github.com/Syndace/python-twomemo/blob/v1.1.0/setup.py#L68-L72
+```suggestion
+  nativeBuildInputs = [
+    makeWrapper
+  ];
+
+  build-system = with python3Packages; [
+    poetry-core
+  ];
+```

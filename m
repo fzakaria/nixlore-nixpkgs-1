@@ -1,15 +1,22 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: arm-embedded
-Date: Thu, 15 May 2025 20:22:56 +0000
-Message-ID: <407402.c2884968625@nixpkgs.nixlore.dev>
-In-Reply-To: <407402@nixpkgs.nixlore.dev>
-References: <407402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc/rl-2505: wrangle in nixpkgs and nixos split
+Date: Thu, 15 May 2025 20:23:44 +0000
+Message-ID: <407453.rc2091906157@nixpkgs.nixlore.dev>
+In-Reply-To: <407453.patch.59b2dd24961f@nixpkgs.nixlore.dev>
+References: <407453@nixpkgs.nixlore.dev> <407453.patch.59b2dd24961f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407402#issuecomment-2884968625
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407453#discussion_r2091906157
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for linking the PR. I should make it a habit to check those too.
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -272,27 +294,6 @@
+>  
+>  - The default version of `z3` has been updated from 4.8 to 4.14, and all old versions have been dropped. Note that `fstar` still depends on specific versions, and maintains them as overrides.
+>  
+> -- `prometheus` has been updated from 2.55.0 to 3.1.0.
+
+Why are these removed?

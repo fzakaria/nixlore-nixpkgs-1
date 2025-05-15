@@ -1,15 +1,15 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Heimdall (by ~grimler)
-Date: Thu, 15 May 2025 21:20:05 +0000
-Message-ID: <393181.c2885078428@nixpkgs.nixlore.dev>
-In-Reply-To: <393181@nixpkgs.nixlore.dev>
-References: <393181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] headphones-toolbox: 0.0.5 -> 0.0.7
+Date: Thu, 15 May 2025 23:19:54 +0000
+Message-ID: <393404.c2885256830@nixpkgs.nixlore.dev>
+In-Reply-To: <393404@nixpkgs.nixlore.dev>
+References: <393404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393181#issuecomment-2885078428
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393404#issuecomment-2885256830
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm starting to draft together a version bump in #407464, given that there is no real upside to keeping the old version around it's somewhat of a package upgrade rather than a new package.
+Rust supports `finalAttrs` now btw

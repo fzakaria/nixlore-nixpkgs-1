@@ -1,15 +1,25 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ollama_0.6.7_=E2=86=92_0.6.8?=
-Date: Thu, 15 May 2025 20:14:48 +0000
-Message-ID: <407410.closed.1747340088@nixpkgs.nixlore.dev>
-In-Reply-To: <407410@nixpkgs.nixlore.dev>
-References: <407410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
+Date: Thu, 15 May 2025 20:15:34 +0000
+Message-ID: <407418.rc2091895659@nixpkgs.nixlore.dev>
+In-Reply-To: <407418.rc2091805169@nixpkgs.nixlore.dev>
+References: <407418@nixpkgs.nixlore.dev> <407418.rc2091805169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407410
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418#discussion_r2091895659
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
+> @@ -22,7 +23,10 @@ buildPythonPackage rec {
+>  
+>    build-system = [ poetry-core ];
+>  
+> -  dependencies = [ llama-index-core ];
+> +  dependencies = [
+> +    llama-cloud-services
+> +    llama-index-core
+
+Now really gone.

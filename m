@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noBrokenSymlinks when using nordic in home-manager
-Date: Thu, 15 May 2025 14:02:20 +0000
-Message-ID: <405154.c2883931699@nixpkgs.nixlore.dev>
-In-Reply-To: <405154@nixpkgs.nixlore.dev>
-References: <405154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debase: 2 -> 3
+Date: Thu, 15 May 2025 14:54:32 +0000
+Message-ID: <405330.merged.1747320872@nixpkgs.nixlore.dev>
+In-Reply-To: <405330@nixpkgs.nixlore.dev>
+References: <405330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405154#issuecomment-2883931699
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405330
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aacebedo With PR https://github.com/NixOS/nixpkgs/pull/407363 broken symbolics are removed.
+Merged into master as d595f1a94888205a96554345ee9e0f21abd6a6ed.

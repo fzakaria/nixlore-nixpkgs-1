@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Thu, 15 May 2025 09:26:26 +0000
-Message-ID: <404906.rc2090712617@nixpkgs.nixlore.dev>
-In-Reply-To: <404906.patch.b205906bd461@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev> <404906.patch.b205906bd461@nixpkgs.nixlore.dev>
+Date: Thu, 15 May 2025 10:19:51 +0000
+Message-ID: <404906.rc2090838527@nixpkgs.nixlore.dev>
+In-Reply-To: <404906.rc2090712617@nixpkgs.nixlore.dev>
+References: <404906@nixpkgs.nixlore.dev> <404906.rc2090712617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#discussion_r2090712617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#discussion_r2090838527
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
 > +      sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
 
-Naive question but why are we not using substituteInPlace here?
+I guess the fix was just copy pasted from the linked issue: 5f6b9d7b7dc6d3631688f3aa071d0a893f4fbfa6

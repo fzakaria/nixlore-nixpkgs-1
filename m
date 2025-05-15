@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] posting: add fullmetalsheep to maintainers
-Date: Thu, 15 May 2025 20:53:37 +0000
-Message-ID: <407449.r2844949309@nixpkgs.nixlore.dev>
-In-Reply-To: <407449@nixpkgs.nixlore.dev>
-References: <407449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.86.0 -> 1.87.0
+Date: Thu, 15 May 2025 20:56:39 +0000
+Message-ID: <407461.closed.1747342599@nixpkgs.nixlore.dev>
+In-Reply-To: <407461@nixpkgs.nixlore.dev>
+References: <407461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407449#pullrequestreview-2844949309
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407461
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Same for me!
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Closed without merging.

@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.moreorless: 0.4.0 -> 0.5.0
-Date: Thu, 15 May 2025 19:00:45 +0000
-Message-ID: <407235.merged.1747335645@nixpkgs.nixlore.dev>
-In-Reply-To: <407235@nixpkgs.nixlore.dev>
-References: <407235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-parse: fix missing deps
+Date: Thu, 15 May 2025 19:02:35 +0000
+Message-ID: <407418.rc2091801501@nixpkgs.nixlore.dev>
+In-Reply-To: <407418.rc2091773698@nixpkgs.nixlore.dev>
+References: <407418@nixpkgs.nixlore.dev> <407418.rc2091773698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407235
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407418#discussion_r2091801501
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 168897884db6b5a0f571c71dba2e96752d5a32b7.
+> diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
+> @@ -22,7 +23,7 @@ buildPythonPackage rec {
+>  
+>    build-system = [ poetry-core ];
+>  
+> -  dependencies = [ llama-index-core ];
+> +  dependencies = [ llama-cloud-services llama-index-core ];
+
+Solved, thx

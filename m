@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
-Date: Thu, 15 May 2025 22:30:31 +0000
-Message-ID: <402220.c2885193326@nixpkgs.nixlore.dev>
-In-Reply-To: <402220@nixpkgs.nixlore.dev>
-References: <402220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option... again
+Date: Thu, 15 May 2025 23:08:47 +0000
+Message-ID: <402399.rc2092082029@nixpkgs.nixlore.dev>
+In-Reply-To: <402399.rc2091554465@nixpkgs.nixlore.dev>
+References: <402399@nixpkgs.nixlore.dev> <402399.rc2091554465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#issuecomment-2885193326
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402399#discussion_r2092082029
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GE-Proton runners are working as expected, even with the experimental Wayland/HDR options. No issues I could identify.
+> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
+> @@ -138,20 +154,11 @@ in
+> [...]
+> -              --set-default 'DIRENV_CONFIG' '/etc/direnv'
+> -            rm -rf "$out/share/fish"
+> -          '';
+> -        })
+> +        cfg.finalPackage
+>        ];
+>  
+> +      variables.DIRENV_CONFIG = "/etc/direnv";
 
-UMU runners (with no prior setup excluding having `umu-launcher` installed in the config.nix) have an 'onboarding' issue. To get it working as intended, you have to first create an UMU prefix of an existing game and run it so it downloads the latest UMU and places it in `~/.steam/steam/compatibilitytools.d`. Afterward, you'll be able to add something like Battle.net with the downloaded runner. In my case, UMU-Proton-9.0-4e. You cannot use the UMU-Proton Latest runner for Battle.net/EA App/Epic Games/Ubisoft Connect until after you install it with the specific runner it downloaded.
+The code in the global direnvrc takes care of sourcing `~/.config/direnv/.direnvrc`, but not `~/.config/direnv/.direnv.toml`, so I'm still not convinced that this is actually the right thing to do.

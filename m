@@ -1,31 +1,47 @@
-From: "aMOPel" <momoPFL@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] fix: delete reproducible
-Date: Thu, 15 May 2025 19:12:29 +0000
-Message-ID: <407434.patch.60f39b66f57f@nixpkgs.nixlore.dev>
-In-Reply-To: <407434@nixpkgs.nixlore.dev>
-References: <407434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nest-cli: 10.4.9 -> 11.0.7
+Date: Thu, 15 May 2025 19:15:45 +0000
+Message-ID: <407435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434/commits/60f39b66f57f45ef248ac16ba72bd943bc9ba323
-X-GitHub-Login: aMOPel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407435
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/deno/fetch-deno-deps/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+auto updates were silently failing for a while
 
-diff --git a/pkgs/build-support/deno/fetch-deno-deps/default.nix b/pkgs/build-support/deno/fetch-deno-deps/default.nix
-index d0afad44da86..a676deeb6d92 100644
---- a/pkgs/build-support/deno/fetch-deno-deps/default.nix
-+++ b/pkgs/build-support/deno/fetch-deno-deps/default.nix
-@@ -127,7 +127,7 @@
- 
-                 # sometimes a .deno dir is slipped into a node_modules package
-                 # it's unclear why. but it can just be deleted
--                find -L ./node_modules/* -name ".deno" -type d | xargs rm -rf
-+                find -L ./node_modules -name ".deno" -type d | sort -r | head -n-1 | xargs rm -rf
-               fi
- 
-               rm -f "$DENO_DIR"/dep_analysis_cache_v2-shm
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/407435
+base-commit: 94cd675011ef7082f8262b8d873b3bc70c0b977a

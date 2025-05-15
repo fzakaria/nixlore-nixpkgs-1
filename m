@@ -1,47 +1,74 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.GPTModels-nvim: init at 2025-05-15
-Date: Thu, 15 May 2025 20:34:47 +0000
-Message-ID: <407458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.GPTModels-nvim: init at 2025-05-15
+Date: Thu, 15 May 2025 20:34:48 +0000
+Message-ID: <407458.patch.2ce3372ba2cf@nixpkgs.nixlore.dev>
+In-Reply-To: <407458@nixpkgs.nixlore.dev>
+References: <407458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407458/commits/2ce3372ba2cffb5761d8c734fc8018863d020dbe
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [GPTModels.nvim](https://github.com/Aaronik/GPTModels.nvim), which is an improvement of [ChatGPT.nvim](https://github.com/jackMort/ChatGPT.nvim) (already included in nixpkgs). It also adds a "code" window layout next to the "chat" window, has tests (some weird bugs I've found in ChatGPT.nvim don't exist here), supports ollama and currently it's more maintained.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  7 +++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/407458
-base-commit: 7e594435ff20e097ef1b334f1122a39cfdebb24b
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 8710ab266168..c7341ee70a04 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -137,6 +137,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  GPTModels-nvim = buildVimPlugin {
++    pname = "GPTModels.nvim";
++    version = "2025-05-15";
++    src = fetchFromGitHub {
++      owner = "Aaronik";
++      repo = "GPTModels.nvim";
++      rev = "04d91c778d74f762143203ab81e155eec642b5f6";
++      sha256 = "06spvkfc1bhckq8w56w6ha4gzk60wfhjlyivrx51awz20sd6hyw0";
++    };
++    meta.homepage = "https://github.com/Aaronik/GPTModels.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   Improved-AnsiEsc = buildVimPlugin {
+     pname = "Improved-AnsiEsc";
+     version = "2015-08-26";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 5acf77734986..71339e13dcfa 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1314,6 +1314,13 @@ in
+     ];
+   };
+ 
++  GPTModels-nvim = super.GPTModels-nvim.overrideAttrs {
++    dependencies = with self; [
++      nui-nvim
++      telescope-nvim
++    ];
++  };
++
+   guard-collection = super.guard-collection.overrideAttrs {
+     dependencies = [ self.guard-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b2272aa48d35..09a1abd40879 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -9,6 +9,7 @@ https://github.com/whonore/Coqtail/,,
+ https://github.com/vim-scripts/DoxygenToolkit.vim/,,
+ https://github.com/numToStr/FTerm.nvim/,,
+ https://github.com/antoinemadec/FixCursorHold.nvim/,,
++https://github.com/Aaronik/GPTModels.nvim/,HEAD,
+ https://github.com/vim-scripts/Improved-AnsiEsc/,,
+ https://github.com/ionide/Ionide-vim/,HEAD,
+ https://github.com/martinda/Jenkinsfile-vim-syntax/,,

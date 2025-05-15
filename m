@@ -1,17 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thimic" <thimic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GitHub_Actions_eval_still_doesn=E2=80=99t_check_every_chann?= =?utf-8?q?el=E2=80=90blocking_eval_issue?=
-Date: Thu, 15 May 2025 07:19:50 +0000
-Message-ID: <393430.c2882819044@nixpkgs.nixlore.dev>
-In-Reply-To: <393430@nixpkgs.nixlore.dev>
-References: <393430@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fishPlugins.pure
+Date: Thu, 15 May 2025 11:33:46 +0000
+Message-ID: <393104.c2883499393@nixpkgs.nixlore.dev>
+In-Reply-To: <393104@nixpkgs.nixlore.dev>
+References: <393104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393430#issuecomment-2882819044
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393104#issuecomment-2883499393
+X-GitHub-Login: thimic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Evaluating `tarball` would have caught it at least, which I don’t think involves the lib tests?
+Is there anything I can put in my local Nix config to work around this temporarily?
 
-The stacktrace in the problematic PR started with evaluating the tarball, and then shows traces of `nixpkgs-lib-tests`, so I assume it does involve them.
+Edit: To answer my own question:
+
+```nix
+{ config, lib, pkgs, ... }:
+
+let 
+  pure = pkgs.fishPlugins.pure.overrideAttrs {
+    nativeCheckInputs = [];
+    checkPlugins = [];
+    checkPhase = "";
+  };
+in 
+{
+  environment.systemPackages = with pkgs; [
+    pure
+  ];
+}
+```

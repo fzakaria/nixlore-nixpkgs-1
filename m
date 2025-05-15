@@ -1,26 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: accept posthog 4
-Date: Thu, 15 May 2025 16:37:08 +0000
-Message-ID: <407112.rc2091588050@nixpkgs.nixlore.dev>
-In-Reply-To: <407112.rc2090961714@nixpkgs.nixlore.dev>
-References: <407112@nixpkgs.nixlore.dev> <407112.rc2090961714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.elvia: init at 0.1.0
+Date: Thu, 15 May 2025 16:37:17 +0000
+Message-ID: <407320.rc2091588291@nixpkgs.nixlore.dev>
+In-Reply-To: <407320.patch.ad313a28ae4c@nixpkgs.nixlore.dev>
+References: <407320@nixpkgs.nixlore.dev> <407320.patch.ad313a28ae4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407112#discussion_r2091588050
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407320#discussion_r2091588291
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
-> @@ -18,6 +18,11 @@ python3.pkgs.buildPythonApplication rec {
->      hash = "sha256-xOlPuPVwfVT7jfBJPqZ5FbOs80HE0k2ZqcA+Jcxh9p4=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace "posthog = \"^3.1.0\"" "posthog = \"^4.0.0\""
-> +  '';
-> +
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
 
-That was the first thing I tried, without any luck.
+Updating home-assistant component packages should in a dedicated commit, check the file's history.

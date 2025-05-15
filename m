@@ -1,29 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "hamzaremmal" <hamzaremmal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laze: init at 0.1.35
-Date: Thu, 15 May 2025 16:04:28 +0000
-Message-ID: <407088.rc2091531417@nixpkgs.nixlore.dev>
-In-Reply-To: <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
-References: <407088@nixpkgs.nixlore.dev> <407088.patch.7224f6300c66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala: 3.3.5 -> 3.3.6; scala-next: 3.6.4 -> 3.7.0
+Date: Thu, 15 May 2025 16:05:41 +0000
+Message-ID: <407352.r2844292382@nixpkgs.nixlore.dev>
+In-Reply-To: <407352@nixpkgs.nixlore.dev>
+References: <407352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407088#discussion_r2091531417
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407352#pullrequestreview-2844292382
+X-GitHub-Login: hamzaremmal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/laze/package.nix b/pkgs/by-name/la/laze/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  versionCheckProgramArg = "--version";
-> +  doInstallCheck = true;
-> +
-> +  meta = {
-> +    description = "Fast, declarative meta build system for C/C++/Rust projects, based on Ninja.";
+Approved.
 
-```suggestion
-    description = "Fast, declarative meta build system for C/C++/Rust projects, based on Ninja";
-```
+Reviewed-by: hamzaremmal <hamzaremmal@users.noreply.github.com>

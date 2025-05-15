@@ -1,27 +1,17 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debsigs: init at 0.2.2
-Date: Thu, 15 May 2025 11:46:23 +0000
-Message-ID: <407328.rc2090985064@nixpkgs.nixlore.dev>
-In-Reply-To: <407328.rc2090979257@nixpkgs.nixlore.dev>
-References: <407328@nixpkgs.nixlore.dev> <407328.rc2090979257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlib: Apply patch to fix targeting MIPS
+Date: Thu, 15 May 2025 11:51:25 +0000
+Message-ID: <407132.c2883545745@nixpkgs.nixlore.dev>
+In-Reply-To: <407132@nixpkgs.nixlore.dev>
+References: <407132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407328#discussion_r2090985064
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407132#issuecomment-2883545745
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/debsigs/package.nix b/pkgs/by-name/de/debsigs/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Manipulate the cryptographic signatures stored inside a .deb file";
-> +    mainProgram = "debsigs";
-> +    homepage = "https://gitlab.com/debsigs/debsigs";
-> +    changelog = "https://gitlab.com/debsigs/debsigs/-/tags/release/${version}";
-> +    license = licenses.gpl2Plus;
-> +    platforms = lib.platforms.all;
-> +    maintainers = with maintainers; [ usertam ];
+This seems to work at least when using the toolchain to target the Nintendo 64.
 
-Squashed, thanks!
+If you want, you can test it with a flake-based setup for the libdragon toolchain I have been messing with by doing `nix develop github:nadiaholmquist/libdragon-flake --override-input nixpkgs github:NixOS/nixpkgs/refs/pull/407132/merge` and building the examples from [libdragon's unstable branch](https://github.com/DragonMinded/libdragon/tree/unstable/examples).

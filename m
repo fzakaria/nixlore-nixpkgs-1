@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.0.17 -> 1.0.23
-Date: Thu, 15 May 2025 13:33:26 +0000
-Message-ID: <402247.merged.1747316006@nixpkgs.nixlore.dev>
-In-Reply-To: <402247@nixpkgs.nixlore.dev>
-References: <402247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mar1d: unbreak aarch64
+Date: Thu, 15 May 2025 13:43:36 +0000
+Message-ID: <402274.merged.1747316616@nixpkgs.nixlore.dev>
+In-Reply-To: <402274@nixpkgs.nixlore.dev>
+References: <402274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402274
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff931e16391f0ed917ca29a57e9a0caa1ef8adac.
+Merged into master as b55be968665da1df577384ce36ce2071cef8afee.
